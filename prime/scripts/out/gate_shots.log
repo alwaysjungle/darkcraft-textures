@@ -1,0 +1,11 @@
+     start at frame 137: 0 pieces, undo 0, anchors: 
+     L4 player at [2048.00, 45.00, 3347.00] (fly)
+     L6 cam [2048.00, 50.00, 3420.00] -> [2048.00, 300.00, 2700.00]: hits nothing
+     shot scripts\out\ab_foot.png
+     L9 cam [2048.00, 2400.00, 5600.00] -> [2048.00, 500.00, 2048.00]: hits nothing
+     shot scripts\out\ab_overview.png
+     L12 cam [1700.00, 700.00, 2600.00] -> [2600.00, 400.00, 1500.00]: hits voxel [3737, 1287, 4786] mat 2 n [0, 0, 1] at 272.7 m
+     shot scripts\out\ab_flank.png
+     L15 player at [2048.00, 44.50, 3347.00] (walk)
+     shot scripts\out\ab_play.png
+     SCRIPT scripts/gate_shots.wps: 0 passed, 0 failed (frame 2339)

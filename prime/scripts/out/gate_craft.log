@@ -1,0 +1,5 @@
+     start at frame 504: 0 pieces, undo 0, anchors: 
+     L5 player at [240.00, 32.00, 313.00] (fly)
+     L7 cam [240.00, 34.50, 317.00] -> [240.00, 30.00, 295.00]: hits voxel [480, 59, 590] mat 1 n [0, 1, 0] at 22.3 m
+     shot scripts\out\ab_craft.png
+     SCRIPT scripts/gate_craft.wps: 0 passed, 0 failed (frame 1402)

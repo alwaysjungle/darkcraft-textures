@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>GOAL actions: results</title>
+<style>
+:root { --bg: #f4f1ea; --fg: #1d1b18; --card: #fffdf8; --line: #d8d2c4; --ok: #2f6b3a; --bad: #9a3324; --code: #efeadd; }
+@media (prefers-color-scheme: dark) { :root { --bg: #17161a; --fg: #e9e6df; --card: #201f24; --line: #36343c; --ok: #7fc48b; --bad: #e58a78; --code: #2a2930; } }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 Georgia, 'Times New Roman', serif; margin: 0; padding: 24px 16px 60px; }
+main { max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 28px; margin: 0 0 4px; }
+.lead { margin: 0 0 24px; max-width: 70ch; }
+.card { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--ok); border-radius: 6px; padding: 16px 18px; margin: 0 0 22px; }
+.card.bad { border-left-color: var(--bad); }
+h2 { font-size: 21px; margin: 0 0 6px; }
+.tag { font: 13px/1 system-ui, sans-serif; color: var(--ok); border: 1px solid currentColor; border-radius: 10px; padding: 3px 8px; margin-left: 8px; vertical-align: middle; }
+.bad .tag { color: var(--bad); }
+.about { margin: 0 0 8px; }
+pre { background: var(--code); padding: 10px 12px; border-radius: 4px; overflow-x: auto; font: 13px/1.45 Consolas, 'Courier New', monospace; margin: 0 0 8px; }
+.nums { font: 14px/1.4 system-ui, sans-serif; margin: 2px 0; }
+.fail { color: var(--bad); font: 14px/1.4 system-ui, sans-serif; }
+.pics { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-start; margin-top: 10px; }
+.gif { width: 300px; max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+.sheet { width: 620px; max-width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+</style></head><body><main>
+<h1>Actions made with the tool</h1>
+<p class='lead'>16 of 16 pass the engine's check on both rigs. Each card shows the few lines that made the animation, what the engine said about it, a GIF, and the engine's picture sheet (click it for full size). They are proofs of the tool, not a library: change a line and evaluate it again.</p>
+<section class='card ok'>
+<h2>my_cut <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A level cut, one hand, medium weight. One line.</p>
+<pre>(defaction my_cut (:class &quot;medium&quot;) (archetype &quot;slash&quot;))</pre>
+<p class='nums'>mannequin: score 96.0 &middot; stocky mannequin: score 93.5 &middot; 54 frames (1.8 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 14, hit_off at frame 19, cancel_ok at frame 43</p>
+<p class='nums'>frame data: hit 1: startup 14, active 5; recovery 24; free to act at frame 43</p>
+
+<div class='pics'><img class='gif' src='my_cut.gif' alt='my_cut playing'><a href='my_cut.png'><img class='sheet' src='my_cut.png' alt='picture sheet of my_cut'></a></div>
+</section><section class='card ok'>
+<h2>my_slam <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A heavy cut from above with two hands, written out phase by phase: a step in, a pause at the top, the hit, the weapon carried down.</p>
+<pre>(defaction my_slam &quot;a heavy cut from above, two hands&quot; (:class &quot;heavy&quot; :grip 2)
+  (phase ready)
+  (phase windup 22 (hands [0.35 0.7 0.6] 0.5 :grip [0.08 -0.2 -0.16])   ; the hands rise in front of the head
+    (torso -15 :bend -10) (weight &quot;back&quot;) (sink 0.05) (stride 0.24))    ; and the fighter steps in under them
+  (phase hold 8)                                                        ; the pause that makes it hard to time
+  (phase strike 5 (hands [0.35 -0.15 0.9] 0.85 :grip [0.16 -0.12 -0.16])
+    (torso 13 :bend 24) (weight &quot;front&quot; 0.11) (sink 0.16))
+  (phase follow 10 (hands [0.35 -0.6 0.7] 0.8 :grip [0.16 0 -0.16])
+    (torso 15 :bend 32) (sink 0.2) (weight &quot;center&quot;))
+  (phase recover 28))</pre>
+<p class='nums'>mannequin: score 96.6 &middot; stocky mannequin: score 92.9 &middot; 86 frames (2.9 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 31, hit_off at frame 37, cancel_ok at frame 73</p>
+<p class='nums'>frame data: hit 1: startup 31, active 6; recovery 36; free to act at frame 73</p>
+
+<div class='pics'><img class='gif' src='my_slam.gif' alt='my_slam playing'><a href='my_slam.png'><img class='sheet' src='my_slam.png' alt='picture sheet of my_slam'></a></div>
+</section><section class='card ok'>
+<h2>my_cut_left <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>The first cut, mirrored for the left hand.</p>
+<pre>(defmirror my_cut_left my_cut)</pre>
+<p class='nums'>mannequin: score 96.0 &middot; stocky mannequin: score 93.5 &middot; 54 frames (1.8 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 14, hit_off at frame 19, cancel_ok at frame 43</p>
+<p class='nums'>frame data: hit 1: startup 14, active 5; recovery 24; free to act at frame 43</p>
+
+<div class='pics'><img class='gif' src='my_cut_left.gif' alt='my_cut_left playing'><a href='my_cut_left.png'><img class='sheet' src='my_cut_left.png' alt='picture sheet of my_cut_left'></a></div>
+</section><section class='card ok'>
+<h2>my_lunge <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>The numbers found by the engine: sweep tries six combinations of stride and weight shift on both rigs and keeps the best.</p>
+<pre>(sweep &quot;my_lunge&quot; {:class &quot;medium&quot;} {:stride [0.1 0.2 0.3] :front [0.05 0.1]}
+  (lambda (p)
+    (phase ready)
+    (phase windup auto (hands [-0.9 0.35 0.1] 0.8) (torso -34) (weight &quot;back&quot;) (sink 0.06) (stride (get p :stride)))
+    (phase strike auto (hands [0.3 0.05 0.95] 0.95) (torso 27 :bend 10) (weight &quot;front&quot; (get p :front)) (sink 0.1))
+    (phase follow auto (hands [0.7 -0.3 0.6] 0.85) (torso 34 :bend 14) (weight &quot;center&quot;))
+    (phase recover auto))
+  :rigs [&quot;mannequin&quot; &quot;mannequin_stocky&quot;])</pre>
+<p class='nums'>mannequin: score 96.0 &middot; stocky mannequin: score 92.9 &middot; 54 frames (1.8 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 14, hit_off at frame 19, cancel_ok at frame 43</p>
+<p class='nums'>frame data: hit 1: startup 14, active 5; recovery 24; free to act at frame 43</p>
+
+<div class='pics'><img class='gif' src='my_lunge.gif' alt='my_lunge playing'><a href='my_lunge.png'><img class='sheet' src='my_lunge.png' alt='picture sheet of my_lunge'></a></div>
+</section><section class='card ok'>
+<h2>my_stab <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A quick stab, light weight.</p>
+<pre>(defaction my_stab (:class &quot;light&quot;) (archetype &quot;thrust&quot;))</pre>
+<p class='nums'>mannequin: score 96.0 &middot; stocky mannequin: score 96.0 &middot; 38 frames (1.3 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 9, hit_off at frame 13, cancel_ok at frame 29</p>
+<p class='nums'>frame data: hit 1: startup 9, active 4; recovery 16; free to act at frame 29</p>
+
+<div class='pics'><img class='gif' src='my_stab.gif' alt='my_stab playing'><a href='my_stab.png'><img class='sheet' src='my_stab.png' alt='picture sheet of my_stab'></a></div>
+</section><section class='card ok'>
+<h2>my_great_cut <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A colossal weapon in two hands, left-handed: the longest windup and the longest recovery.</p>
+<pre>(defaction my_great_cut (:class &quot;colossal&quot; :grip 2 :hand &quot;L&quot;) (archetype &quot;slash&quot;))</pre>
+<p class='nums'>mannequin: score 98.4 &middot; stocky mannequin: score 92.6 &middot; 112 frames (3.7 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 42, hit_off at frame 50, cancel_ok at frame 97</p>
+<p class='nums'>frame data: hit 1: startup 42, active 8; recovery 47; free to act at frame 97</p>
+
+<div class='pics'><img class='gif' src='my_great_cut.gif' alt='my_great_cut playing'><a href='my_great_cut.png'><img class='sheet' src='my_great_cut.png' alt='picture sheet of my_great_cut'></a></div>
+</section><section class='card ok'>
+<h2>my_backstep <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A dodge backwards, with the frames in which the fighter cannot be hit marked for the game.</p>
+<pre>(defaction my_backstep (:class &quot;light&quot;) (archetype &quot;backstep&quot;))</pre>
+<p class='nums'>mannequin: score 100.0 &middot; stocky mannequin: score 100.0 &middot; 41 frames (1.4 s at 30 a second)</p>
+<p class='nums'>events for the game: iframes_on at frame 4, iframes_off at frame 19, cancel_ok at frame 32</p>
+<p class='nums'>frame data: cannot be hit for 15 frames (from frame 4); free to act at frame 32</p>
+
+<div class='pics'><img class='gif' src='my_backstep.gif' alt='my_backstep playing'><a href='my_backstep.png'><img class='sheet' src='my_backstep.png' alt='picture sheet of my_backstep'></a></div>
+</section><section class='card ok'>
+<h2>my_stagger <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>The body taking a heavy hit from the front.</p>
+<pre>(defaction my_stagger (:class &quot;heavy&quot;) (archetype &quot;stagger&quot;))</pre>
+<p class='nums'>mannequin: score 93.6 &middot; stocky mannequin: score 93.1 &middot; 62 frames (2.1 s at 30 a second)</p>
+<p class='nums'>events for the game: cancel_ok at frame 49</p>
+<p class='nums'>frame data: free to act at frame 49</p>
+
+<div class='pics'><img class='gif' src='my_stagger.gif' alt='my_stagger playing'><a href='my_stagger.png'><img class='sheet' src='my_stagger.png' alt='picture sheet of my_stagger'></a></div>
+</section><section class='card ok'>
+<h2>my_drink <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>An action of its own kind, with phases named by the writer: a hand to the belt, a flask to the mouth.</p>
+<pre>(defaction my_drink &quot;takes a flask from the belt and drinks&quot; (:kind &quot;free&quot; :class &quot;medium&quot;)
+  (phase ready)
+  (phase reach 10 (offhand [0.25 -0.75 0.3] 0.7) (weight &quot;main&quot; 0.03) (sink 0.09))   ; the free hand goes to the belt
+  (phase lift 12 (offhand [0.05 0.4 0.8] 0.5) (torso -14 :bend 2))                   ; up to the mouth
+  (phase drink 26 :ease &quot;sine&quot; (offhand [0.05 0.5 0.75] 0.48) (torso -10 :bend -8)
+    (weight &quot;off&quot; 0.02) (sink 0.06) (target head :bend -14))
+  (phase recover auto))</pre>
+<p class='nums'>mannequin: score 100.0 &middot; stocky mannequin: score 100.0 &middot; 77 frames (2.6 s at 30 a second)</p>
+<p class='nums'>events for the game: cancel_ok at frame 66</p>
+<p class='nums'>frame data: free to act at frame 66</p>
+
+<div class='pics'><img class='gif' src='my_drink.gif' alt='my_drink playing'><a href='my_drink.png'><img class='sheet' src='my_drink.png' alt='picture sheet of my_drink'></a></div>
+</section><section class='card ok'>
+<h2>my_guard_idle <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A loop that stands in the same stance the actions start from, so they blend: breathing, the weight drifting.</p>
+<pre>(defclip my_guard_idle &quot;the stance, breathing, the weight drifting from foot to foot&quot;
+  (:loop #t :length 64 :units &quot;leg&quot; :balance &quot;dynamic&quot;)
+  (beat 0 :pose &quot;idle&quot; (ready-pose))
+  (after 32 &quot;drift&quot; :ease &quot;sine&quot; (weight &quot;main&quot; 0.03) (sink 0.09) (torso -24))
+  (layer breathe :amount 0.6))</pre>
+<p class='nums'>mannequin: score 100.0 &middot; stocky mannequin: score 100.0 &middot; 64 frames (2.1 s at 30 a second)</p>
+<p class='nums'>events for the game: none</p>
+
+
+<div class='pics'><img class='gif' src='my_guard_idle.gif' alt='my_guard_idle playing'><a href='my_guard_idle.png'><img class='sheet' src='my_guard_idle.png' alt='picture sheet of my_guard_idle'></a></div>
+</section><section class='card ok'>
+<h2>my_chain <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>Three hits as one action, from one line: a level cut, a stab and a cut from above. The feet step, gather and step again, and the game is told where the next hit may be asked for.</p>
+<pre>(defaction my_chain (:class &quot;medium&quot;) (combo &quot;slash&quot; &quot;thrust&quot; &quot;overhead&quot;))</pre>
+<p class='nums'>mannequin: score 96.0 &middot; stocky mannequin: score 92.6 &middot; 104 frames (3.5 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 14, hit_off at frame 19, chain_ok at frame 25, hit_on at frame 39, hit_off at frame 44, chain_ok at frame 50, hit_on at frame 64, hit_off at frame 69, cancel_ok at frame 93</p>
+<p class='nums'>frame data: hit 1: startup 14, active 5; hit 2: startup 14, active 5; hit 3: startup 14, active 5; recovery 24; free to act at frame 93</p>
+
+<div class='pics'><img class='gif' src='my_chain.gif' alt='my_chain playing'><a href='my_chain.png'><img class='sheet' src='my_chain.png' alt='picture sheet of my_chain'></a></div>
+</section><section class='card ok'>
+<h2>my_heavy_chain <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A two-handed chain with a heavy weapon: a rising cut that ends where the cut from above begins.</p>
+<pre>(defaction my_heavy_chain (:class &quot;heavy&quot; :grip 2) (combo &quot;rising&quot; &quot;overhead&quot;))</pre>
+<p class='nums'>mannequin: score 98.0 &middot; stocky mannequin: score 91.4 &middot; 119 frames (4.0 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 28, hit_off at frame 35, chain_ok at frame 43, hit_on at frame 65, hit_off at frame 72, cancel_ok at frame 106</p>
+<p class='nums'>frame data: hit 1: startup 28, active 7; hit 2: startup 22, active 7; recovery 34; free to act at frame 106</p>
+
+<div class='pics'><img class='gif' src='my_heavy_chain.gif' alt='my_heavy_chain playing'><a href='my_heavy_chain.png'><img class='sheet' src='my_heavy_chain.png' alt='picture sheet of my_heavy_chain'></a></div>
+</section><section class='card ok'>
+<h2>my_reap <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A level cut at the knees, the body sunk low.</p>
+<pre>(defaction my_reap (:class &quot;medium&quot;) (archetype &quot;low&quot;))</pre>
+<p class='nums'>mannequin: score 94.5 &middot; stocky mannequin: score 91.8 &middot; 54 frames (1.8 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 14, hit_off at frame 19, cancel_ok at frame 43</p>
+<p class='nums'>frame data: hit 1: startup 14, active 5; recovery 24; free to act at frame 43</p>
+
+<div class='pics'><img class='gif' src='my_reap.gif' alt='my_reap playing'><a href='my_reap.png'><img class='sheet' src='my_reap.png' alt='picture sheet of my_reap'></a></div>
+</section><section class='card ok'>
+<h2>my_uppercut <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A cut from below with a light weapon.</p>
+<pre>(defaction my_uppercut (:class &quot;light&quot;) (archetype &quot;rising&quot;))</pre>
+<p class='nums'>mannequin: score 100.0 &middot; stocky mannequin: score 100.0 &middot; 38 frames (1.3 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 9, hit_off at frame 13, cancel_ok at frame 29</p>
+<p class='nums'>frame data: hit 1: startup 9, active 4; recovery 16; free to act at frame 29</p>
+
+<div class='pics'><img class='gif' src='my_uppercut.gif' alt='my_uppercut playing'><a href='my_uppercut.png'><img class='sheet' src='my_uppercut.png' alt='picture sheet of my_uppercut'></a></div>
+</section><section class='card ok'>
+<h2>my_sidestep <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A dodge to the left, written phase by phase: both feet hop sideways.</p>
+<pre>(defaction my_sidestep &quot;a hop to the left&quot; (:class &quot;light&quot; :kind &quot;dodge&quot;)
+  (phase ready)
+  (phase dip auto (sink 0.1) (weight &quot;main&quot; 0.04) (torso -8 :lean 6))        ; the body gathers
+  (phase burst auto (stride [0.7 0] :feet &quot;both&quot;) (sink 0.06) (torso 8 :lean -8))   ; [x z]: x is to the fighter&#x27;s left
+  (phase land auto (sink 0.11) (torso 4 :lean 4))
+  (phase recover auto))</pre>
+<p class='nums'>mannequin: score 100.0 &middot; stocky mannequin: score 100.0 &middot; 41 frames (1.4 s at 30 a second)</p>
+<p class='nums'>events for the game: iframes_on at frame 4, iframes_off at frame 19, cancel_ok at frame 32</p>
+<p class='nums'>frame data: cannot be hit for 15 frames (from frame 4); free to act at frame 32</p>
+
+<div class='pics'><img class='gif' src='my_sidestep.gif' alt='my_sidestep playing'><a href='my_sidestep.png'><img class='sheet' src='my_sidestep.png' alt='picture sheet of my_sidestep'></a></div>
+</section><section class='card ok'>
+<h2>my_jab <span class='tag'>passes on both rigs</span></h2>
+<p class='about'>A style of your own: &quot;brisk&quot; shortens the light windup and recovery; the same one-line stab is quicker in it.</p>
+<pre>(defstyle &quot;brisk&quot; {:from &quot;souls&quot; :classes {:light {:frames {:windup [4 8] :recover [8 12]}}}})
+(defaction my_jab (:style &quot;brisk&quot; :class &quot;light&quot;) (archetype &quot;thrust&quot;))</pre>
+<p class='nums'>mannequin: score 88.0 &middot; stocky mannequin: score 88.0 &middot; 33 frames (1.1 s at 30 a second)</p>
+<p class='nums'>events for the game: hit_on at frame 7, hit_off at frame 11, cancel_ok at frame 24</p>
+<p class='nums'>frame data: hit 1: startup 7, active 4; recovery 13; free to act at frame 24</p>
+
+<div class='pics'><img class='gif' src='my_jab.gif' alt='my_jab playing'><a href='my_jab.png'><img class='sheet' src='my_jab.png' alt='picture sheet of my_jab'></a></div>
+</section>
+</main></body></html>
