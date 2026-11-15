@@ -1,0 +1,10 @@
+# biome_look: an overview and a ground view of a 1 km map (run with --world maps/<name>)
+player (512,0,512)^3 fly
+wait 40
+tap F1
+cam (512,0,980)^150 (512,0,470)^0
+wait 90
+shot biome_over
+cam (330,0,640)^12 (540,0,430)^8
+wait 70
+shot biome_ground

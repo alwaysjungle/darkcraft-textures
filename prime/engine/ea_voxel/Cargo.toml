@@ -1,0 +1,10 @@
+# Vendored from D:/EverAfter_Builder/Source/engine/voxel for World Planner (ruin lane); src/ unmodified.
+[package]
+name = "ea_voxel"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy_math = { version = "0.20", features = ["serialize"] }
+serde = { version = "1", features = ["derive"] }
+

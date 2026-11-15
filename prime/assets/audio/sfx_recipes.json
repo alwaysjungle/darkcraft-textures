@@ -1,0 +1,2008 @@
+{
+ "about": "World Planner first-party SFX recipes, rendered by `cargo run --release --bin sfxgen` into assets/audio/sfx/*.ogg and assets/audio/sfx.json. Craft medium (felt, yarn, cardboard, papier-mache): soft felt thumps, paper rustles, wooden clacks, yarn swishes, cardboard thunks, bell and marimba pickups; warm, toy-like palette: marimba, celesta, soft plucks, airy whooshes, padded thumps. Original sounds; no imitation of any game's sounds.",
+ "targets": {
+  "ui": -24,
+  "footstep": -27,
+  "player": -21,
+  "impact": -20,
+  "pickup": -20,
+  "enemy": -20,
+  "sting": -21,
+  "ambient": -30
+ },
+ "presets": {
+  "marimba": {
+   "osc": "fm",
+   "ratio": 4.0,
+   "index": 1.8,
+   "index_decay": 0.02,
+   "a": 0.002,
+   "d": 0.5,
+   "curve": 3.5,
+   "filter": "lp",
+   "cutoff": 3500,
+   "cutoff_env": 1.0
+  },
+  "mbody": {
+   "osc": "sine",
+   "a": 0.002,
+   "d": 0.6,
+   "curve": 3.0
+  },
+  "celesta": {
+   "osc": "fm",
+   "ratio": 4.0,
+   "index": 1.0,
+   "index_decay": 0.15,
+   "a": 0.001,
+   "d": 1.1,
+   "curve": 4.0,
+   "filter": "lp",
+   "cutoff": 6000
+  },
+  "bell": {
+   "osc": "fm",
+   "ratio": 3.5,
+   "index": 2.4,
+   "index_decay": 0.4,
+   "a": 0.001,
+   "d": 1.6,
+   "curve": 3.5,
+   "filter": "lp",
+   "cutoff": 7000
+  },
+  "pluck": {
+   "osc": "pluck",
+   "damp": 0.5,
+   "a": 0.001,
+   "d": 0.8,
+   "curve": 1.5,
+   "filter": "lp",
+   "cutoff": 3000
+  },
+  "whoosh": {
+   "osc": "noise",
+   "noise": "pink",
+   "filter": "bp",
+   "q": 1.1,
+   "cutoff": 500,
+   "cutoff_to": 2200,
+   "a": 0.08,
+   "d": 0.22,
+   "curve": 2.0,
+   "lfo_rate": 7,
+   "lfo_cut": 0.2
+  },
+  "thump": {
+   "osc": "sine",
+   "freq": 110,
+   "to": 0.45,
+   "sweep_t": 0.1,
+   "a": 0.001,
+   "d": 0.2,
+   "curve": 2.5,
+   "drive": 0.3,
+   "filter": "lp",
+   "cutoff": 700
+  },
+  "knock": {
+   "osc": "noise",
+   "noise": "pink",
+   "filter": "lp",
+   "cutoff": 900,
+   "a": 0.001,
+   "d": 0.04,
+   "curve": 2.0
+  },
+  "sparkle": {
+   "osc": "dust",
+   "density": 90,
+   "filter": "hp",
+   "cutoff": 6000,
+   "a": 0.01,
+   "d": 0.5,
+   "curve": 1.5
+  },
+  "padsaw": {
+   "osc": "saw",
+   "detune": 12,
+   "filter": "lp",
+   "cutoff": 900,
+   "q": 0.8,
+   "a": 0.3,
+   "s": 1,
+   "d": 0.01,
+   "hold": 0.5,
+   "r": 0.8,
+   "curve": 1.5
+  },
+  "softsq": {
+   "osc": "square",
+   "pw": 0.35,
+   "pwm_rate": 5,
+   "pwm_depth": 0.1,
+   "filter": "lp",
+   "cutoff": 1500,
+   "cutoff_env": 1.2,
+   "a": 0.003,
+   "d": 0.18,
+   "curve": 2.5
+  },
+  "bed": {
+   "a": 0.01,
+   "s": 1,
+   "d": 0.01,
+   "hold": 9,
+   "r": 0.01
+  },
+  "rustle": {
+   "osc": "dust",
+   "density": 1800,
+   "filter": "bp",
+   "cutoff": 4200,
+   "q": 0.7,
+   "a": 0.01,
+   "d": 0.12,
+   "curve": 1.5
+  },
+  "clack": {
+   "osc": "fm",
+   "ratio": 2.3,
+   "index": 1.6,
+   "index_decay": 0.006,
+   "a": 0.001,
+   "d": 0.05,
+   "curve": 3.0
+  },
+  "box": {
+   "osc": "noise",
+   "noise": "pink",
+   "filter": "bp",
+   "cutoff": 600,
+   "q": 2.2,
+   "a": 0.002,
+   "d": 0.12,
+   "curve": 2.5
+  }
+ },
+ "sounds": [
+  {
+   "id": "jump_1",
+   "cat": "player",
+   "priority": 6,
+   "pitch_var": 0.3,
+   "vol_var": 1.5,
+   "reverb": 0.12,
+   "room": 0.3,
+   "layers": [
+    {
+     "use": "marimba",
+     "note": "G4",
+     "to": 1.12,
+     "sweep_t": 0.08,
+     "d": 0.3,
+     "gain": 0.8
+    },
+    {
+     "use": "mbody",
+     "note": "G4",
+     "to": 1.12,
+     "sweep_t": 0.08,
+     "d": 0.25,
+     "gain": 0.5
+    },
+    {
+     "osc": "sine",
+     "freq": 260,
+     "to": 1.9,
+     "sweep_t": 0.09,
+     "sweep_curve": 0.7,
+     "a": 0.004,
+     "d": 0.14,
+     "gain": 0.45
+    },
+    {
+     "use": "whoosh",
+     "cutoff": 700,
+     "cutoff_to": 2000,
+     "a": 0.02,
+     "d": 0.12,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "jump_2",
+   "cat": "player",
+   "priority": 6,
+   "pitch_var": 0.3,
+   "vol_var": 1.5,
+   "reverb": 0.14,
+   "room": 0.35,
+   "layers": [
+    {
+     "use": "marimba",
+     "note": "B4",
+     "arp": [
+      0,
+      5
+     ],
+     "arp_step": 0.05,
+     "d": 0.3,
+     "gain": 0.75
+    },
+    {
+     "use": "mbody",
+     "note": "B4",
+     "arp": [
+      0,
+      5
+     ],
+     "arp_step": 0.05,
+     "d": 0.25,
+     "gain": 0.45
+    },
+    {
+     "osc": "sine",
+     "freq": 300,
+     "to": 2.0,
+     "sweep_t": 0.1,
+     "sweep_curve": 0.7,
+     "a": 0.004,
+     "d": 0.16,
+     "gain": 0.45
+    },
+    {
+     "use": "whoosh",
+     "cutoff": 800,
+     "cutoff_to": 2400,
+     "a": 0.02,
+     "d": 0.14,
+     "gain": 0.32
+    }
+   ]
+  },
+  {
+   "id": "jump_3",
+   "cat": "player",
+   "priority": 7,
+   "pitch_var": 0.2,
+   "reverb": 0.18,
+   "room": 0.45,
+   "echo": [
+    [
+     0.11,
+     0.25
+    ],
+    [
+     0.22,
+     0.12
+    ]
+   ],
+   "layers": [
+    {
+     "use": "celesta",
+     "note": "D5",
+     "arp": [
+      0,
+      4,
+      7,
+      12
+     ],
+     "arp_step": 0.045,
+     "arp_gain": 0.92,
+     "d": 0.6,
+     "gain": 0.6
+    },
+    {
+     "use": "marimba",
+     "note": "D5",
+     "arp": [
+      0,
+      7,
+      12
+     ],
+     "arp_step": 0.06,
+     "d": 0.3,
+     "gain": 0.5
+    },
+    {
+     "osc": "sine",
+     "freq": 280,
+     "to": 2.2,
+     "sweep_t": 0.14,
+     "sweep_curve": 0.7,
+     "a": 0.004,
+     "d": 0.2,
+     "gain": 0.4
+    },
+    {
+     "use": "whoosh",
+     "cutoff": 600,
+     "cutoff_to": 3000,
+     "a": 0.04,
+     "d": 0.25,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "id": "land_soft",
+   "cat": "impact",
+   "priority": 4,
+   "variants": 3,
+   "vary_semi": 1.0,
+   "vary_cut": 0.2,
+   "pitch_var": 0.4,
+   "vol_var": 2,
+   "lowpass": 4000,
+   "layers": [
+    {
+     "use": "thump",
+     "freq": 95,
+     "to": 0.6,
+     "d": 0.1,
+     "gain": 0.9
+    },
+    {
+     "use": "knock",
+     "cutoff": 700,
+     "d": 0.05,
+     "gain": 0.5
+    },
+    {
+     "use": "rustle",
+     "density": 900,
+     "d": 0.06,
+     "gain": 0.18
+    }
+   ]
+  },
+  {
+   "id": "land_cardboard",
+   "cat": "impact",
+   "priority": 5,
+   "variants": 2,
+   "vary_semi": 1.0,
+   "pitch_var": 0.3,
+   "vol_var": 1.5,
+   "reverb": 0.1,
+   "room": 0.25,
+   "layers": [
+    {
+     "osc": "sine",
+     "freq": 100,
+     "to": 0.5,
+     "sweep_t": 0.12,
+     "a": 0.001,
+     "d": 0.2,
+     "drive": 0.2,
+     "gain": 0.8
+    },
+    {
+     "use": "box",
+     "cutoff": 480,
+     "q": 2.6,
+     "d": 0.16,
+     "gain": 0.8
+    },
+    {
+     "use": "box",
+     "cutoff": 1150,
+     "q": 2.0,
+     "d": 0.08,
+     "gain": 0.35
+    },
+    {
+     "use": "rustle",
+     "at": 0.01,
+     "d": 0.1,
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "id": "land_hard",
+   "cat": "impact",
+   "priority": 6,
+   "pitch_var": 0.3,
+   "reverb": 0.15,
+   "room": 0.4,
+   "layers": [
+    {
+     "use": "thump",
+     "freq": 110,
+     "to": 0.4,
+     "d": 0.28,
+     "drive": 0.8
+    },
+    {
+     "use": "knock",
+     "cutoff": 1200,
+     "d": 0.12,
+     "gain": 0.7
+    },
+    {
+     "use": "marimba",
+     "note": "G2",
+     "d": 0.25,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "skid",
+   "cat": "player",
+   "priority": 5,
+   "pitch_var": 0.4,
+   "layers": [
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "bp",
+     "q": 2.2,
+     "cutoff": 1900,
+     "cutoff_to": 1100,
+     "a": 0.02,
+     "s": 1,
+     "d": 0.01,
+     "hold": 0.22,
+     "r": 0.15,
+     "gain": 0.8
+    },
+    {
+     "osc": "sine",
+     "freq": 880,
+     "to": 0.8,
+     "vib_rate": 28,
+     "vib_depth": 0.35,
+     "a": 0.02,
+     "s": 1,
+     "d": 0.01,
+     "hold": 0.15,
+     "r": 0.12,
+     "gain": 0.12
+    },
+    {
+     "use": "knock",
+     "cutoff": 500,
+     "a": 0.01,
+     "d": 0.2,
+     "gain": 0.3
+    },
+    {
+     "use": "rustle",
+     "density": 2500,
+     "a": 0.02,
+     "s": 1,
+     "d": 0.01,
+     "hold": 0.2,
+     "r": 0.12,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "id": "longjump",
+   "cat": "player",
+   "priority": 6,
+   "pitch_var": 0.3,
+   "reverb": 0.1,
+   "layers": [
+    {
+     "use": "whoosh",
+     "cutoff": 300,
+     "cutoff_to": 2600,
+     "a": 0.12,
+     "d": 0.38,
+     "q": 0.9
+    },
+    {
+     "osc": "sine",
+     "freq": 240,
+     "to": 2.1,
+     "sweep_t": 0.25,
+     "a": 0.02,
+     "d": 0.3,
+     "gain": 0.25
+    },
+    {
+     "use": "marimba",
+     "note": "E4",
+     "to": 1.25,
+     "sweep_t": 0.12,
+     "d": 0.3,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "id": "backflip",
+   "cat": "player",
+   "priority": 6,
+   "pitch_var": 0.2,
+   "reverb": 0.15,
+   "room": 0.4,
+   "layers": [
+    {
+     "use": "whoosh",
+     "cutoff": 500,
+     "cutoff_to": 2800,
+     "a": 0.1,
+     "d": 0.3
+    },
+    {
+     "use": "celesta",
+     "note": "A5",
+     "arp": [
+      0,
+      7
+     ],
+     "arp_step": 0.12,
+     "d": 0.5,
+     "gain": 0.35
+    },
+    {
+     "osc": "sine",
+     "freq": 300,
+     "to": 2.4,
+     "sweep_t": 0.2,
+     "a": 0.01,
+     "d": 0.25,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "wallkick",
+   "cat": "player",
+   "priority": 6,
+   "pitch_var": 0.3,
+   "layers": [
+    {
+     "use": "marimba",
+     "note": "C4",
+     "d": 0.16,
+     "index": 2.4,
+     "gain": 0.8
+    },
+    {
+     "use": "thump",
+     "freq": 170,
+     "to": 0.55,
+     "d": 0.07,
+     "gain": 0.6
+    },
+    {
+     "use": "whoosh",
+     "cutoff": 900,
+     "cutoff_to": 2400,
+     "a": 0.01,
+     "d": 0.12,
+     "gain": 0.35,
+     "at": 0.02
+    },
+    {
+     "use": "clack",
+     "freq": 900,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "id": "groundpound",
+   "cat": "impact",
+   "priority": 7,
+   "pitch_var": 0.2,
+   "reverb": 0.2,
+   "room": 0.6,
+   "layers": [
+    {
+     "use": "whoosh",
+     "cutoff": 2400,
+     "cutoff_to": 350,
+     "a": 0.03,
+     "s": 1,
+     "d": 0.01,
+     "hold": 0.14,
+     "r": 0.08,
+     "gain": 0.6
+    },
+    {
+     "osc": "sine",
+     "freq": 700,
+     "to": 0.4,
+     "sweep_t": 0.22,
+     "a": 0.01,
+     "d": 0.22,
+     "gain": 0.2
+    },
+    {
+     "use": "thump",
+     "at": 0.24,
+     "freq": 90,
+     "to": 0.38,
+     "d": 0.42,
+     "drive": 1.0
+    },
+    {
+     "use": "knock",
+     "at": 0.24,
+     "cutoff": 1000,
+     "d": 0.25,
+     "gain": 0.8
+    },
+    {
+     "use": "marimba",
+     "at": 0.24,
+     "note": "C2",
+     "d": 0.4,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "dive",
+   "cat": "player",
+   "priority": 6,
+   "pitch_var": 0.3,
+   "layers": [
+    {
+     "use": "whoosh",
+     "cutoff": 1400,
+     "cutoff_to": 320,
+     "a": 0.03,
+     "d": 0.32
+    },
+    {
+     "osc": "sine",
+     "freq": 220,
+     "to": 0.6,
+     "a": 0.005,
+     "d": 0.2,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "punch",
+   "cat": "player",
+   "priority": 6,
+   "pitch_var": 0.5,
+   "vol_var": 1.5,
+   "lowpass": 6000,
+   "layers": [
+    {
+     "use": "whoosh",
+     "cutoff": 1200,
+     "cutoff_to": 2600,
+     "a": 0.005,
+     "d": 0.06,
+     "gain": 0.5
+    },
+    {
+     "use": "thump",
+     "at": 0.03,
+     "freq": 180,
+     "to": 0.55,
+     "d": 0.08
+    },
+    {
+     "use": "knock",
+     "at": 0.03,
+     "cutoff": 1600,
+     "d": 0.05,
+     "gain": 0.6
+    },
+    {
+     "use": "rustle",
+     "d": 0.05,
+     "gain": 0.2
+    }
+   ]
+  },
+  {
+   "id": "ledgegrab",
+   "cat": "player",
+   "priority": 5,
+   "pitch_var": 0.3,
+   "layers": [
+    {
+     "use": "marimba",
+     "note": "F4",
+     "d": 0.2,
+     "gain": 0.6
+    },
+    {
+     "use": "rustle",
+     "d": 0.09,
+     "gain": 0.4
+    },
+    {
+     "use": "thump",
+     "freq": 140,
+     "to": 0.6,
+     "d": 0.06,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "step_grass",
+   "cat": "footstep",
+   "priority": 2,
+   "variants": 4,
+   "vary_semi": 1.5,
+   "vary_cut": 0.35,
+   "pitch_var": 0.5,
+   "vol_var": 2,
+   "ref_dist": 1.5,
+   "max_dist": 18,
+   "lowpass": 7000,
+   "fade_ms": 15,
+   "layers": [
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "lp",
+     "cutoff": 1500,
+     "a": 0.008,
+     "d": 0.07,
+     "curve": 2.5
+    },
+    {
+     "use": "rustle",
+     "density": 1200,
+     "at": 0.015,
+     "d": 0.06,
+     "gain": 0.3
+    },
+    {
+     "use": "thump",
+     "freq": 115,
+     "to": 0.7,
+     "d": 0.05,
+     "drive": 0,
+     "gain": 0.45
+    }
+   ]
+  },
+  {
+   "id": "step_stone",
+   "cat": "footstep",
+   "priority": 2,
+   "variants": 4,
+   "vary_semi": 1.5,
+   "vary_cut": 0.3,
+   "pitch_var": 0.5,
+   "vol_var": 2,
+   "ref_dist": 1.5,
+   "max_dist": 18,
+   "reverb": 0.1,
+   "room": 0.25,
+   "fade_ms": 15,
+   "layers": [
+    {
+     "osc": "sine",
+     "freq": 420,
+     "to": 0.75,
+     "sweep_t": 0.03,
+     "a": 0.001,
+     "d": 0.04,
+     "gain": 0.5
+    },
+    {
+     "osc": "noise",
+     "filter": "bp",
+     "q": 1.6,
+     "cutoff": 3200,
+     "a": 0.001,
+     "d": 0.03,
+     "gain": 0.7
+    },
+    {
+     "osc": "fm",
+     "freq": 1300,
+     "ratio": 2.7,
+     "index": 1.2,
+     "index_decay": 0.01,
+     "a": 0.001,
+     "d": 0.025,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "id": "step_wood",
+   "cat": "footstep",
+   "priority": 2,
+   "variants": 4,
+   "vary_semi": 1.5,
+   "vary_cut": 0.3,
+   "pitch_var": 0.5,
+   "vol_var": 2,
+   "ref_dist": 1.5,
+   "max_dist": 18,
+   "fade_ms": 15,
+   "layers": [
+    {
+     "osc": "sine",
+     "freq": 190,
+     "to": 0.85,
+     "a": 0.001,
+     "d": 0.09,
+     "gain": 0.7
+    },
+    {
+     "osc": "fm",
+     "freq": 380,
+     "ratio": 3.1,
+     "index": 1.6,
+     "index_decay": 0.012,
+     "a": 0.001,
+     "d": 0.06,
+     "gain": 0.45
+    },
+    {
+     "use": "knock",
+     "cutoff": 1600,
+     "d": 0.03,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "id": "step_water",
+   "cat": "footstep",
+   "priority": 2,
+   "variants": 4,
+   "vary_semi": 1.5,
+   "vary_cut": 0.35,
+   "pitch_var": 0.5,
+   "vol_var": 2,
+   "ref_dist": 1.5,
+   "max_dist": 18,
+   "fade_ms": 20,
+   "layers": [
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "bp",
+     "q": 1.4,
+     "cutoff": 1100,
+     "cutoff_to": 2600,
+     "a": 0.006,
+     "d": 0.13,
+     "gain": 0.8
+    },
+    {
+     "osc": "sine",
+     "freq": 480,
+     "to": 1.9,
+     "sweep_t": 0.05,
+     "a": 0.003,
+     "d": 0.06,
+     "gain": 0.3
+    },
+    {
+     "osc": "noise",
+     "filter": "bp",
+     "q": 2,
+     "cutoff": 3000,
+     "at": 0.045,
+     "a": 0.004,
+     "d": 0.06,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "step_sand",
+   "cat": "footstep",
+   "priority": 2,
+   "variants": 4,
+   "vary_semi": 1.5,
+   "vary_cut": 0.35,
+   "pitch_var": 0.5,
+   "vol_var": 2,
+   "ref_dist": 1.5,
+   "max_dist": 18,
+   "fade_ms": 20,
+   "layers": [
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "lp",
+     "cutoff": 2600,
+     "cutoff_to": 1100,
+     "a": 0.012,
+     "d": 0.12,
+     "gain": 0.8
+    },
+    {
+     "osc": "dust",
+     "density": 900,
+     "filter": "bp",
+     "cutoff": 4000,
+     "q": 0.8,
+     "a": 0.01,
+     "d": 0.1,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "cat": "footstep",
+   "priority": 2,
+   "variants": 4,
+   "vary_semi": 1.5,
+   "vary_cut": 0.3,
+   "pitch_var": 0.5,
+   "vol_var": 2,
+   "ref_dist": 1.5,
+   "max_dist": 18,
+   "fade_ms": 15,
+   "id": "step_cardboard",
+   "layers": [
+    {
+     "osc": "sine",
+     "freq": 150,
+     "to": 0.6,
+     "sweep_t": 0.05,
+     "a": 0.001,
+     "d": 0.07,
+     "gain": 0.7
+    },
+    {
+     "use": "box",
+     "cutoff": 700,
+     "d": 0.06,
+     "gain": 0.6
+    },
+    {
+     "osc": "fm",
+     "freq": 300,
+     "ratio": 1.5,
+     "index": 0.8,
+     "index_decay": 0.02,
+     "a": 0.001,
+     "d": 0.05,
+     "gain": 0.25
+    },
+    {
+     "use": "rustle",
+     "d": 0.04,
+     "gain": 0.15
+    }
+   ]
+  },
+  {
+   "id": "coin",
+   "cat": "pickup",
+   "priority": 7,
+   "pitch_var": 0.15,
+   "reverb": 0.15,
+   "room": 0.4,
+   "layers": [
+    {
+     "use": "celesta",
+     "note": "E6",
+     "d": 0.7,
+     "gain": 0.8
+    },
+    {
+     "use": "bell",
+     "note": "E6",
+     "semi": 7,
+     "d": 0.6,
+     "gain": 0.18
+    },
+    {
+     "use": "mbody",
+     "note": "E5",
+     "d": 0.35,
+     "gain": 0.3
+    },
+    {
+     "use": "sparkle",
+     "d": 0.25,
+     "gain": 0.12
+    }
+   ]
+  },
+  {
+   "id": "red_coin",
+   "cat": "pickup",
+   "priority": 8,
+   "series": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    11,
+    12
+   ],
+   "reverb": 0.18,
+   "room": 0.45,
+   "echo": [
+    [
+     0.14,
+     0.22
+    ]
+   ],
+   "layers": [
+    {
+     "use": "marimba",
+     "note": "C5",
+     "d": 0.45,
+     "gain": 0.8
+    },
+    {
+     "use": "celesta",
+     "note": "C6",
+     "d": 0.6,
+     "gain": 0.35
+    },
+    {
+     "use": "mbody",
+     "note": "C5",
+     "d": 0.4,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "blue_coin",
+   "cat": "pickup",
+   "priority": 8,
+   "reverb": 0.22,
+   "room": 0.55,
+   "layers": [
+    {
+     "use": "bell",
+     "note": "A5",
+     "arp": [
+      0,
+      4,
+      7
+     ],
+     "arp_step": 0.035,
+     "arp_gain": 0.85,
+     "d": 1.0,
+     "gain": 0.6
+    },
+    {
+     "use": "mbody",
+     "note": "A4",
+     "d": 0.6,
+     "gain": 0.4
+    },
+    {
+     "use": "sparkle",
+     "d": 0.5,
+     "gain": 0.12
+    }
+   ]
+  },
+  {
+   "id": "sun_appear",
+   "cat": "sting",
+   "priority": 8,
+   "reverb": 0.35,
+   "room": 0.75,
+   "pre": 0.02,
+   "max_dist": 120,
+   "layers": [
+    {
+     "use": "padsaw",
+     "note": "D4",
+     "chord": [
+      0,
+      7,
+      12
+     ],
+     "a": 0.5,
+     "hold": 0.5,
+     "r": 0.9,
+     "cutoff": 500,
+     "cutoff_to": 2600,
+     "sweep_t": 1.2,
+     "gain": 0.5
+    },
+    {
+     "use": "celesta",
+     "note": "D6",
+     "arp": [
+      0,
+      7,
+      12,
+      16,
+      19,
+      24
+     ],
+     "arp_step": 0.11,
+     "arp_gain": 0.9,
+     "d": 0.8,
+     "gain": 0.35,
+     "at": 0.25
+    },
+    {
+     "use": "sparkle",
+     "density": 60,
+     "a": 0.4,
+     "d": 1.6,
+     "gain": 0.15
+    }
+   ]
+  },
+  {
+   "id": "sun_collect",
+   "cat": "sting",
+   "priority": 9,
+   "reverb": 0.35,
+   "room": 0.7,
+   "layers": [
+    {
+     "use": "celesta",
+     "note": "F5",
+     "chord": [
+      0,
+      4,
+      7,
+      11,
+      14
+     ],
+     "d": 1.4,
+     "gain": 0.8
+    },
+    {
+     "use": "bell",
+     "note": "F6",
+     "d": 1.2,
+     "gain": 0.25
+    },
+    {
+     "use": "mbody",
+     "note": "F4",
+     "d": 0.9,
+     "gain": 0.35
+    },
+    {
+     "use": "sparkle",
+     "density": 140,
+     "d": 1.0,
+     "gain": 0.18
+    },
+    {
+     "use": "padsaw",
+     "note": "F3",
+     "chord": [
+      0,
+      7,
+      16
+     ],
+     "a": 0.05,
+     "hold": 0.3,
+     "r": 0.9,
+     "cutoff": 1400,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "id": "one_up",
+   "cat": "pickup",
+   "priority": 8,
+   "reverb": 0.2,
+   "echo": [
+    [
+     0.18,
+     0.2
+    ]
+   ],
+   "layers": [
+    {
+     "use": "pluck",
+     "note": "G4",
+     "arp": [
+      0,
+      4,
+      7,
+      12,
+      16
+     ],
+     "arp_step": 0.07,
+     "d": 0.5,
+     "gain": 0.7
+    },
+    {
+     "use": "marimba",
+     "note": "G5",
+     "arp": [
+      0,
+      4,
+      7,
+      12,
+      16
+     ],
+     "arp_step": 0.07,
+     "d": 0.3,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "hurt",
+   "cat": "player",
+   "priority": 8,
+   "pitch_var": 0.3,
+   "layers": [
+    {
+     "osc": "sine",
+     "freq": 560,
+     "to": 0.5,
+     "sweep_t": 0.16,
+     "a": 0.002,
+     "d": 0.2,
+     "drive": 0.4,
+     "gain": 0.6
+    },
+    {
+     "use": "marimba",
+     "note": "E4",
+     "arp": [
+      0,
+      -3
+     ],
+     "arp_step": 0.07,
+     "d": 0.22,
+     "gain": 0.5
+    },
+    {
+     "use": "thump",
+     "freq": 130,
+     "to": 0.6,
+     "d": 0.1,
+     "gain": 0.6
+    },
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "lp",
+     "cutoff": 1200,
+     "a": 0.002,
+     "d": 0.08,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "heartbeat",
+   "cat": "ui",
+   "bus": "ui",
+   "priority": 5,
+   "lowpass": 400,
+   "layers": [
+    {
+     "use": "thump",
+     "freq": 62,
+     "to": 0.75,
+     "d": 0.13,
+     "drive": 0.3,
+     "gain": 1.0
+    },
+    {
+     "use": "thump",
+     "at": 0.2,
+     "freq": 58,
+     "to": 0.75,
+     "d": 0.15,
+     "drive": 0.3,
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "id": "death",
+   "cat": "sting",
+   "priority": 9,
+   "reverb": 0.35,
+   "room": 0.7,
+   "layers": [
+    {
+     "use": "celesta",
+     "note": "A5",
+     "arp": [
+      0,
+      -2,
+      -5,
+      -9
+     ],
+     "arp_step": 0.2,
+     "arp_gain": 0.9,
+     "d": 0.8,
+     "gain": 0.5
+    },
+    {
+     "use": "marimba",
+     "note": "A4",
+     "arp": [
+      0,
+      -2,
+      -5,
+      -9
+     ],
+     "arp_step": 0.2,
+     "d": 0.4,
+     "gain": 0.4
+    },
+    {
+     "use": "padsaw",
+     "note": "A2",
+     "chord": [
+      0,
+      3,
+      7
+     ],
+     "a": 0.6,
+     "hold": 0.6,
+     "r": 1.0,
+     "cutoff": 600,
+     "cutoff_to": 250,
+     "sweep_t": 2.0,
+     "gain": 0.45,
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "id": "enemy_stomp",
+   "cat": "enemy",
+   "priority": 7,
+   "pitch_var": 0.6,
+   "layers": [
+    {
+     "osc": "sine",
+     "freq": 200,
+     "to": 3.2,
+     "sweep_t": 0.035,
+     "sweep_curve": 0.6,
+     "a": 0.001,
+     "d": 0.07,
+     "gain": 0.6
+    },
+    {
+     "osc": "sine",
+     "freq": 640,
+     "to": 0.35,
+     "sweep_t": 0.14,
+     "at": 0.035,
+     "vib_rate": 22,
+     "vib_depth": 0.6,
+     "a": 0.003,
+     "d": 0.14,
+     "gain": 0.45
+    },
+    {
+     "use": "thump",
+     "freq": 110,
+     "to": 0.55,
+     "d": 0.1,
+     "gain": 0.6
+    },
+    {
+     "osc": "noise",
+     "filter": "bp",
+     "cutoff": 1500,
+     "q": 1.2,
+     "a": 0.001,
+     "d": 0.03,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "id": "enemy_puff",
+   "cat": "enemy",
+   "priority": 6,
+   "pitch_var": 0.5,
+   "reverb": 0.2,
+   "room": 0.5,
+   "layers": [
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "lp",
+     "cutoff": 2600,
+     "cutoff_to": 280,
+     "a": 0.006,
+     "d": 0.38,
+     "gain": 0.8
+    },
+    {
+     "use": "celesta",
+     "note": "C7",
+     "arp": [
+      0,
+      7
+     ],
+     "arp_step": 0.06,
+     "d": 0.35,
+     "gain": 0.18,
+     "at": 0.06
+    },
+    {
+     "use": "sparkle",
+     "density": 70,
+     "d": 0.4,
+     "gain": 0.12
+    }
+   ]
+  },
+  {
+   "id": "enemy_alert",
+   "cat": "enemy",
+   "priority": 6,
+   "pitch_var": 0.3,
+   "echo": [
+    [
+     0.12,
+     0.18
+    ]
+   ],
+   "layers": [
+    {
+     "use": "softsq",
+     "note": "E5",
+     "arp": [
+      0,
+      7
+     ],
+     "arp_step": 0.065,
+     "d": 0.14,
+     "gain": 0.6
+    },
+    {
+     "use": "marimba",
+     "note": "E6",
+     "arp": [
+      0,
+      7
+     ],
+     "arp_step": 0.065,
+     "d": 0.18,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "boss_hit",
+   "cat": "enemy",
+   "priority": 8,
+   "pitch_var": 0.3,
+   "reverb": 0.25,
+   "room": 0.6,
+   "max_dist": 80,
+   "layers": [
+    {
+     "use": "thump",
+     "freq": 85,
+     "to": 0.42,
+     "d": 0.42,
+     "drive": 1.0
+    },
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "bp",
+     "cutoff": 900,
+     "q": 0.9,
+     "a": 0.001,
+     "d": 0.26,
+     "gain": 0.7
+    },
+    {
+     "osc": "fm",
+     "freq": 150,
+     "ratio": 1.41,
+     "index": 4,
+     "index_decay": 0.06,
+     "a": 0.001,
+     "d": 0.32,
+     "gain": 0.45
+    },
+    {
+     "use": "knock",
+     "cutoff": 2200,
+     "d": 0.06,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "boss_roar",
+   "cat": "enemy",
+   "priority": 9,
+   "reverb": 0.3,
+   "room": 0.8,
+   "pre": 0.03,
+   "max_dist": 120,
+   "layers": [
+    {
+     "osc": "fm",
+     "freq": 68,
+     "ratio": 0.5,
+     "index": 3.0,
+     "vib_rate": 17,
+     "vib_depth": 0.7,
+     "a": 0.18,
+     "s": 1,
+     "d": 0.01,
+     "hold": 0.7,
+     "r": 0.7,
+     "curve": 1.6,
+     "to": 0.8,
+     "sweep_t": 1.6,
+     "drive": 0.7,
+     "filter": "lp",
+     "cutoff": 900,
+     "gain": 0.8
+    },
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "bp",
+     "cutoff": 320,
+     "cutoff_to": 520,
+     "q": 1.5,
+     "lfo_rate": 17,
+     "lfo_cut": 0.5,
+     "a": 0.22,
+     "s": 1,
+     "d": 0.01,
+     "hold": 0.7,
+     "r": 0.6,
+     "gain": 0.7
+    },
+    {
+     "osc": "saw",
+     "freq": 54,
+     "detune": 14,
+     "filter": "lp",
+     "cutoff": 320,
+     "a": 0.25,
+     "s": 1,
+     "d": 0.01,
+     "hold": 0.6,
+     "r": 0.7,
+     "drive": 0.8,
+     "gain": 0.45
+    },
+    {
+     "osc": "noise",
+     "noise": "brown",
+     "filter": "lp",
+     "cutoff": 200,
+     "a": 0.1,
+     "s": 1,
+     "d": 0.01,
+     "hold": 0.8,
+     "r": 0.6,
+     "gain": 0.5
+    }
+   ]
+  },
+  {
+   "id": "splash_small",
+   "cat": "impact",
+   "priority": 5,
+   "pitch_var": 0.5,
+   "reverb": 0.1,
+   "layers": [
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "bp",
+     "q": 1.1,
+     "cutoff": 1400,
+     "cutoff_to": 3200,
+     "a": 0.005,
+     "d": 0.26,
+     "gain": 0.8
+    },
+    {
+     "osc": "sine",
+     "freq": 380,
+     "to": 3.0,
+     "sweep_t": 0.05,
+     "a": 0.002,
+     "d": 0.07,
+     "gain": 0.3
+    },
+    {
+     "osc": "sine",
+     "freq": 1500,
+     "arp": [
+      0,
+      7,
+      3
+     ],
+     "arp_step": 0.055,
+     "arp_gain": 0.8,
+     "at": 0.08,
+     "to": 1.5,
+     "sweep_t": 0.03,
+     "a": 0.001,
+     "d": 0.04,
+     "gain": 0.12
+    }
+   ]
+  },
+  {
+   "id": "splash_big",
+   "cat": "impact",
+   "priority": 7,
+   "pitch_var": 0.3,
+   "reverb": 0.18,
+   "room": 0.5,
+   "layers": [
+    {
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "lp",
+     "cutoff": 4000,
+     "cutoff_to": 800,
+     "a": 0.01,
+     "d": 0.65,
+     "gain": 0.8
+    },
+    {
+     "use": "thump",
+     "freq": 90,
+     "to": 0.5,
+     "d": 0.26,
+     "drive": 0.3,
+     "gain": 0.7
+    },
+    {
+     "osc": "noise",
+     "filter": "bp",
+     "cutoff": 2600,
+     "q": 0.9,
+     "at": 0.08,
+     "a": 0.02,
+     "d": 0.45,
+     "gain": 0.45
+    },
+    {
+     "osc": "sine",
+     "freq": 1200,
+     "arp": [
+      0,
+      5,
+      9,
+      2,
+      7
+     ],
+     "arp_step": 0.07,
+     "arp_gain": 0.8,
+     "at": 0.18,
+     "to": 1.6,
+     "sweep_t": 0.03,
+     "a": 0.001,
+     "d": 0.05,
+     "gain": 0.12
+    }
+   ]
+  },
+  {
+   "id": "launch_boing",
+   "cat": "player",
+   "priority": 7,
+   "pitch_var": 0.2,
+   "reverb": 0.15,
+   "layers": [
+    {
+     "osc": "sine",
+     "freq": 170,
+     "to": 2.6,
+     "sweep_t": 0.3,
+     "sweep_curve": 0.6,
+     "vib_rate": 15,
+     "vib_depth": 0.9,
+     "a": 0.004,
+     "d": 0.55,
+     "curve": 1.8,
+     "gain": 0.7
+    },
+    {
+     "osc": "tri",
+     "freq": 340,
+     "to": 2.6,
+     "sweep_t": 0.3,
+     "sweep_curve": 0.6,
+     "vib_rate": 15,
+     "vib_depth": 0.9,
+     "a": 0.004,
+     "d": 0.4,
+     "gain": 0.25
+    },
+    {
+     "use": "whoosh",
+     "cutoff": 400,
+     "cutoff_to": 3000,
+     "a": 0.1,
+     "d": 0.35,
+     "gain": 0.4
+    },
+    {
+     "use": "marimba",
+     "note": "G4",
+     "d": 0.3,
+     "gain": 0.35
+    }
+   ]
+  },
+  {
+   "id": "switch_click",
+   "cat": "impact",
+   "priority": 6,
+   "reverb": 0.08,
+   "layers": [
+    {
+     "use": "clack",
+     "freq": 1800,
+     "d": 0.03,
+     "gain": 0.6
+    },
+    {
+     "use": "thump",
+     "freq": 240,
+     "to": 0.6,
+     "d": 0.045,
+     "drive": 0,
+     "gain": 0.5
+    },
+    {
+     "osc": "fm",
+     "freq": 1400,
+     "ratio": 2.3,
+     "index": 1.2,
+     "index_decay": 0.004,
+     "at": 0.07,
+     "a": 0.001,
+     "d": 0.025,
+     "gain": 0.35
+    },
+    {
+     "use": "knock",
+     "at": 0.07,
+     "cutoff": 1400,
+     "d": 0.03,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "menu_move",
+   "cat": "ui",
+   "bus": "ui",
+   "priority": 4,
+   "lowpass": 5000,
+   "pitch_var": 0.1,
+   "layers": [
+    {
+     "use": "marimba",
+     "note": "E6",
+     "d": 0.09,
+     "index": 1.2,
+     "gain": 0.8
+    },
+    {
+     "use": "mbody",
+     "note": "E6",
+     "d": 0.07,
+     "gain": 0.3
+    },
+    {
+     "use": "clack",
+     "freq": 2400,
+     "d": 0.02,
+     "gain": 0.15
+    }
+   ]
+  },
+  {
+   "id": "menu_confirm",
+   "cat": "ui",
+   "bus": "ui",
+   "priority": 6,
+   "reverb": 0.12,
+   "layers": [
+    {
+     "use": "marimba",
+     "note": "C6",
+     "arp": [
+      0,
+      7
+     ],
+     "arp_step": 0.06,
+     "d": 0.2,
+     "gain": 0.8
+    },
+    {
+     "use": "celesta",
+     "note": "C7",
+     "at": 0.06,
+     "d": 0.35,
+     "gain": 0.25
+    }
+   ]
+  },
+  {
+   "id": "menu_back",
+   "cat": "ui",
+   "bus": "ui",
+   "priority": 6,
+   "lowpass": 4000,
+   "layers": [
+    {
+     "use": "marimba",
+     "note": "G5",
+     "arp": [
+      0,
+      -5
+     ],
+     "arp_step": 0.055,
+     "d": 0.16,
+     "gain": 0.7
+    }
+   ]
+  },
+  {
+   "id": "pause",
+   "cat": "ui",
+   "bus": "ui",
+   "priority": 7,
+   "reverb": 0.15,
+   "room": 0.4,
+   "layers": [
+    {
+     "osc": "tri",
+     "note": "G4",
+     "chord": [
+      0,
+      7,
+      12
+     ],
+     "filter": "lp",
+     "cutoff": 1600,
+     "cutoff_to": 400,
+     "a": 0.01,
+     "d": 0.4,
+     "gain": 0.6
+    },
+    {
+     "use": "marimba",
+     "note": "G5",
+     "d": 0.25,
+     "gain": 0.4
+    }
+   ]
+  },
+  {
+   "id": "amb_river",
+   "cat": "ambient",
+   "bus": "ambient",
+   "priority": 3,
+   "loop": true,
+   "len": 6,
+   "max_dist": 30,
+   "layers": [
+    {
+     "use": "bed",
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "bp",
+     "q": 0.5,
+     "cutoff": 800,
+     "lfo_rate": 0.33,
+     "lfo_cut": 0.35,
+     "gain": 0.8
+    },
+    {
+     "use": "bed",
+     "osc": "noise",
+     "filter": "bp",
+     "q": 1.2,
+     "cutoff": 3200,
+     "lfo_rate": 1.7,
+     "lfo_cut": 0.4,
+     "gain": 0.25
+    },
+    {
+     "use": "bed",
+     "osc": "dust",
+     "density": 25,
+     "filter": "bp",
+     "cutoff": 2200,
+     "q": 2.5,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb_wind",
+   "cat": "ambient",
+   "bus": "ambient",
+   "priority": 3,
+   "loop": true,
+   "len": 8,
+   "max_dist": 60,
+   "layers": [
+    {
+     "use": "bed",
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "bp",
+     "q": 1.6,
+     "cutoff": 450,
+     "lfo_rate": 0.125,
+     "lfo_cut": 1.0,
+     "gain": 0.8
+    },
+    {
+     "use": "bed",
+     "osc": "noise",
+     "noise": "pink",
+     "filter": "bp",
+     "q": 3,
+     "cutoff": 1100,
+     "lfo_rate": 0.25,
+     "lfo_cut": 0.6,
+     "gain": 0.3
+    }
+   ]
+  },
+  {
+   "id": "amb_fire",
+   "cat": "ambient",
+   "bus": "ambient",
+   "priority": 3,
+   "loop": true,
+   "len": 5,
+   "max_dist": 20,
+   "layers": [
+    {
+     "use": "bed",
+     "osc": "noise",
+     "noise": "brown",
+     "filter": "lp",
+     "cutoff": 500,
+     "lfo_rate": 0.6,
+     "lfo_cut": 0.4,
+     "gain": 0.6
+    },
+    {
+     "use": "bed",
+     "osc": "dust",
+     "density": 14,
+     "filter": "bp",
+     "cutoff": 2600,
+     "q": 1.2,
+     "gain": 0.9
+    },
+    {
+     "use": "bed",
+     "osc": "dust",
+     "density": 60,
+     "filter": "hp",
+     "cutoff": 5000,
+     "gain": 0.25
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "about": "Platformer Controller test gym (A1): steps, a 45 deg terrain slope, wall-kick walls, ledges, a pit, triple-jump platforms, a long-jump gap, a fall-damage tower. Metres; the slab top is y 2.",
+  "spawn": [32.0, 2.0, 54.0, 0.0],
+  "boxes": [
+    { "min": [20, 2, 40], "max": [24, 2.5, 42], "mat": 12 },
+    { "min": [20, 2, 38], "max": [24, 3.0, 40], "mat": 12 },
+    { "min": [20, 2, 36], "max": [24, 3.5, 38], "mat": 12 },
+    { "min": [20, 2, 34], "max": [24, 4.0, 36], "mat": 12 },
+    { "min": [40, 2, 22], "max": [46, 8, 28], "mat": 30 },
+    { "min": [8, 2, 18], "max": [9, 13, 30], "mat": 10 },
+    { "min": [12, 2, 18], "max": [13, 13, 30], "mat": 10 },
+    { "min": [26, 2, 30], "max": [30, 4, 34], "mat": 14 },
+    { "min": [26, 2, 24], "max": [30, 4.5, 28], "mat": 14 },
+    { "min": [30, 0.5, 12], "max": [36, 2, 18], "mat": 0 },
+    { "min": [14, 2, 44], "max": [18, 4.5, 48], "mat": 22 },
+    { "min": [8, 2, 44], "max": [12, 5.5, 48], "mat": 22 },
+    { "min": [44, 2, 6], "max": [50, 6, 12], "mat": 16 },
+    { "min": [44, 2, 17], "max": [50, 6, 23], "mat": 16 },
+    { "min": [44, 2, 12], "max": [50, 2.5, 17], "mat": 0 },
+    { "min": [52, 2, 40], "max": [56, 11, 44], "mat": 11 }
+  ],
+  "ramps": [
+    { "min": [40, 2, 28], "max": [46, 8, 34], "rise": "-z", "mat": 1 }
+  ]
+}

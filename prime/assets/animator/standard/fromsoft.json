@@ -1,0 +1,322 @@
+{
+ "format": "wp.animator.standard/2",
+ "name": "fromsoft",
+ "fps": 30,
+ "about": "The FromSoft standard the checks, the score and animator.tune read. Every entry: lo, hi (the pass band), c (the centre a clip should sit on) and src. Keys with a .class suffix are looked up by the clip's ATTACK class (quick | heavy | delayed | combo); intent_contact_mps by weapon class (sword | great). Score per metric: 1 at c, 0.5 at the band edge, 0 at twice the half-width outside; clip score = weighted mean (intent 2, standard 1, sanity 0.5). src 'estimate' = no measured source yet. Only ANIMATION_RULES.md and the user's directions are cited.",
+ "sources": {
+  "ANIMATION_RULES.md": "D:/Unreal Projects/MyProject 5.8/MountTithe_build/CHARMING_DEMO_ALL/06_Animations/ANIMATION_RULES.md",
+  "Direction 2": "D:/WorldPlanner_bench/briefs/ANIMATOR.md ## Direction 2"
+ },
+ "bar": {
+  "value": 0.75,
+  "src": "estimate: every intent and standard metric in band AND the clip score >= 0.75 (in-band metrics score 0.5-1; 0.75 = on average half-way from the edge to the centre)"
+ },
+ "entries": {
+  "frames_windup.quick": {
+   "lo": 3.0,
+   "hi": 5.0,
+   "c": 4.0,
+   "src": "ANIMATION_RULES.md:9 'quick attack windup 6-10 f' (frames @60 fps, halved to our 30 fps)"
+  },
+  "frames_windup.heavy": {
+   "lo": 12.0,
+   "hi": 20.0,
+   "c": 16.0,
+   "src": "ANIMATION_RULES.md:10 'heavy attack windup: delayed windup 24-40 f' (frames @60 fps, halved to our 30 fps); the windup + hold beats"
+  },
+  "frames_windup.delayed": {
+   "lo": 12.0,
+   "hi": 20.0,
+   "c": 16.0,
+   "src": "ANIMATION_RULES.md:10 'delayed windup 24-40 f (hold/hitch at 40-60 % of the windup for 8-16 f)' (frames @60 fps, halved to our 30 fps); the whole wind-up including the hitch"
+  },
+  "frames_windup.combo": {
+   "lo": 3.0,
+   "hi": 5.0,
+   "c": 4.0,
+   "src": "ANIMATION_RULES.md:9 'quick attack windup 6-10 f' (frames @60 fps, halved to our 30 fps); derived: a combo opens like a quick attack"
+  },
+  "frames_delay.delayed": {
+   "lo": 4.0,
+   "hi": 8.0,
+   "c": 6.0,
+   "src": "ANIMATION_RULES.md:10 'hold/hitch ... for 8-16 f' (frames @60 fps, halved to our 30 fps)"
+  },
+  "delay_at.delayed": {
+   "lo": 0.4,
+   "hi": 0.6,
+   "c": 0.5,
+   "src": "ANIMATION_RULES.md:10 'hold/hitch at 40-60 % of the windup'; measured as the share of the wind-up's motion before the hitch"
+  },
+  "frames_active": {
+   "lo": 1.0,
+   "hi": 2.0,
+   "c": 1.5,
+   "src": "ANIMATION_RULES.md:11 'contact / active 2-4 f' (frames @60 fps, halved to our 30 fps); the weapon's window after the chain lead"
+  },
+  "frames_link.combo": {
+   "lo": 4.0,
+   "hi": 7.0,
+   "c": 5.5,
+   "src": "derived: ANIMATION_RULES.md:9 quick windup 6-10 f + ANIMATION_RULES.md:11 active 2-4 f per link (frames @60 fps, halved to our 30 fps)"
+  },
+  "frames_recovery.quick": {
+   "lo": 7.0,
+   "hi": 12.0,
+   "c": 9.5,
+   "src": "ANIMATION_RULES.md:13 'recovery light 14-24 f' (frames @60 fps, halved to our 30 fps)"
+  },
+  "frames_recovery.heavy": {
+   "lo": 14.0,
+   "hi": 24.0,
+   "c": 19.0,
+   "src": "ANIMATION_RULES.md:13 'recovery ... heavy 28-48 f' (frames @60 fps, halved to our 30 fps)"
+  },
+  "frames_recovery.delayed": {
+   "lo": 14.0,
+   "hi": 24.0,
+   "c": 19.0,
+   "src": "ANIMATION_RULES.md:13 'recovery ... heavy 28-48 f' (frames @60 fps, halved to our 30 fps)"
+  },
+  "frames_recovery.combo": {
+   "lo": 14.0,
+   "hi": 24.0,
+   "c": 19.0,
+   "src": "derived: ANIMATION_RULES.md:13 'heavy 28-48 f' (frames @60 fps, halved to our 30 fps) (the last link is an overhead finisher)"
+  },
+  "hitstop_frames.quick": {
+   "lo": 1.5,
+   "hi": 2.0,
+   "c": 2.0,
+   "src": "ANIMATION_RULES.md:12 'hitstop on contact light 3-4 f' (frames @60 fps, halved to our 30 fps)"
+  },
+  "hitstop_frames.combo": {
+   "lo": 1.5,
+   "hi": 2.0,
+   "c": 2.0,
+   "src": "ANIMATION_RULES.md:12 'hitstop on contact light 3-4 f' (frames @60 fps, halved to our 30 fps)"
+  },
+  "hitstop_frames.heavy": {
+   "lo": 3.0,
+   "hi": 4.0,
+   "c": 3.5,
+   "src": "ANIMATION_RULES.md:12 'hitstop on contact ... heavy 6-8 f' (frames @60 fps, halved to our 30 fps)"
+  },
+  "hitstop_frames.delayed": {
+   "lo": 3.0,
+   "hi": 4.0,
+   "c": 3.5,
+   "src": "ANIMATION_RULES.md:12 'hitstop on contact ... heavy 6-8 f' (frames @60 fps, halved to our 30 fps)"
+  },
+  "cancel_frac.quick": {
+   "lo": 0.5,
+   "hi": 0.5,
+   "c": 0.5,
+   "src": "ANIMATION_RULES.md:13 'early cancel window ... light: from 50 % of recovery'"
+  },
+  "cancel_frac.combo": {
+   "lo": 0.65,
+   "hi": 0.65,
+   "c": 0.65,
+   "src": "ANIMATION_RULES.md:13 'heavy: from 65 %' (the finisher is heavy)"
+  },
+  "cancel_frac.heavy": {
+   "lo": 0.65,
+   "hi": 0.65,
+   "c": 0.65,
+   "src": "ANIMATION_RULES.md:13 'heavy: from 65 %'"
+  },
+  "cancel_frac.delayed": {
+   "lo": 0.65,
+   "hi": 0.65,
+   "c": 0.65,
+   "src": "ANIMATION_RULES.md:13 'heavy: from 65 %'"
+  },
+  "intent_miss_cm": {
+   "lo": 0.0,
+   "hi": 6.0,
+   "c": 0.0,
+   "src": "Direction 2 item 1 'the tip path passes THROUGH the victim'; 6 cm slack = estimate"
+  },
+  "intent_contact_mps.sword": {
+   "lo": 9.0,
+   "hi": 30.0,
+   "c": 18.0,
+   "src": "estimate (AN-A2 minimum 9 m/s kept; ceiling 30 m/s and centre 18 = estimate)"
+  },
+  "intent_contact_mps.great": {
+   "lo": 12.0,
+   "hi": 30.0,
+   "c": 20.0,
+   "src": "estimate (AN-A2 minimum 12 m/s kept; ceiling and centre = estimate)"
+  },
+  "intent_contact_of_peak": {
+   "lo": 0.6,
+   "hi": 1.0,
+   "c": 0.95,
+   "src": "ANIMATION_RULES.md:77 'Strikes accelerate and are fastest at impact' (centre 0.95); minimum 0.6 = AN-A2 estimate"
+  },
+  "intent_com_push_m": {
+   "lo": 0.08,
+   "hi": 0.8,
+   "c": 0.35,
+   "src": "Direction 2 item 3 'the centre of mass travels toward the victim during the strike'; numbers = estimate"
+  },
+  "intent_chain_inversion_frames": {
+   "lo": 0.0,
+   "hi": 1.0,
+   "c": 0.0,
+   "src": "Direction 2 item 2 (peak speed runs body out to weapon); ANIMATION_RULES.md:106 'WRIST-LED POWER' fail"
+  },
+  "intent_gaze_mean_deg": {
+   "lo": 0.0,
+   "hi": 15.0,
+   "c": 0.0,
+   "src": "Direction 2 item 1 'head and neck stay locked on the victim'; 15 deg = estimate"
+  },
+  "intent_gaze_max_deg": {
+   "lo": 0.0,
+   "hi": 60.0,
+   "c": 15.0,
+   "src": "Direction 2 item 1; 60 deg = estimate"
+  },
+  "intent_strike_windup_ratio": {
+   "lo": 3.0,
+   "hi": 12.0,
+   "c": 6.0,
+   "src": "ANIMATION_RULES.md:76 'Lifts are slow and effortful' + :77 'Strikes accelerate'; 3x minimum = AN-A2 estimate"
+  },
+  "chain_lag_frames": {
+   "lo": 1.0,
+   "hi": 2.0,
+   "c": 1.5,
+   "src": "Direction 2 item 2 'Each link fires 1-2 frames (at 30 fps) after the one before it'"
+  },
+  "windup_hip_share": {
+   "lo": 0.3,
+   "hi": 0.8,
+   "c": 0.5,
+   "src": "ANIMATION_RULES.md:76 'Wind-ups load from the hips and legs, not the arm alone'; share numbers = estimate"
+  },
+  "windup_hip_lead_frames": {
+   "lo": 0.0,
+   "hi": 6.0,
+   "c": 2.0,
+   "src": "ANIMATION_RULES.md:72 'answered in cascade (hips, spine, clavicle, arm ...)' + :76; numbers = estimate"
+  },
+  "hold_still_mps": {
+   "lo": 0.0,
+   "hi": 0.6,
+   "c": 0.1,
+   "src": "Direction 2 item 3 'The hold stays a still, loaded coil'; ANIMATION_RULES.md:15 'hold'; numbers = estimate"
+  },
+  "telegraph_deg_6m": {
+   "lo": 5.0,
+   "hi": 30.0,
+   "c": 12.0,
+   "src": "ANIMATION_RULES.md:62 'the windup is visible at gameplay camera distance (3-6 m)'; degrees at 6 m = estimate"
+  },
+  "spacing_drift_into_hold": {
+   "lo": 0.0,
+   "hi": 0.25,
+   "c": 0.0,
+   "src": "ANIMATION_RULES.md:15 'last 20 % of any action uses in (arrive fast) or hold; never a slow drift into a pose'"
+  },
+  "spacing_strike_late": {
+   "lo": 0.0,
+   "hi": 0.45,
+   "c": 0.15,
+   "src": "ANIMATION_RULES.md:63 'heavy things accelerate late' + :77; numbers = estimate"
+  },
+  "overshoot_m": {
+   "lo": 0.2,
+   "hi": 1.6,
+   "c": 0.6,
+   "src": "ANIMATION_RULES.md:78 'Momentum carries past the hit into an overshoot or drag-through'; metres = estimate"
+  },
+  "settle_frames": {
+   "lo": 2.0,
+   "hi": 8.0,
+   "c": 4.0,
+   "src": "ANIMATION_RULES.md:14 'stop in 4-6 f with a 2-3 f overshoot settle' (@60 -> ~3-4.5 @30), widened for heavy drag (:78-80) = estimate"
+  },
+  "arc_kink_deg": {
+   "lo": 0.0,
+   "hi": 40.0,
+   "c": 0.0,
+   "src": "ANIMATION_RULES.md:80 'arcs follow pendulum and lever physics'; 40 deg = estimate"
+  },
+  "free_limb_pop_deg": {
+   "lo": 0.0,
+   "hi": 20.0,
+   "c": 6.0,
+   "src": "ANIMATION_RULES.md:69 'No stiff parts (17)' / AN-A3 gap 4 (free-arm pop); 20 deg/frame = estimate"
+  },
+  "weapon_pop_deg": {
+   "lo": 0.0,
+   "hi": 45.0,
+   "c": 15.0,
+   "src": "estimate (strikes may snap; AN-A2 pop 25 raised for the weapon chain)"
+  },
+  "foot_slide_cm": {
+   "lo": 0.0,
+   "hi": 0.3,
+   "c": 0.0,
+   "src": "ANIMATION_RULES.md:74 'planted feet slide and float under 0.3 cm'"
+  },
+  "grip_gap_cm_R": {
+   "lo": 0.0,
+   "hi": 1.5,
+   "c": 0.0,
+   "src": "estimate (AN-A2 1.5 cm)"
+  },
+  "grip_gap_cm_L": {
+   "lo": 0.0,
+   "hi": 3.0,
+   "c": 0.0,
+   "src": "estimate (AN-A2 3 cm)"
+  },
+  "ground_pen_cm_body": {
+   "lo": 0.0,
+   "hi": 1.0,
+   "c": 0.0,
+   "src": "ANIMATION_RULES.md:64 'do not pass through the body or ground (> 1 cm)'"
+  },
+  "ground_pen_cm_weapon": {
+   "lo": 0.0,
+   "hi": 2.5,
+   "c": 0.0,
+   "src": "ANIMATION_RULES.md:64 (> 1 cm) widened to 2.5 cm for a blade biting the ground = estimate"
+  },
+  "windup_reach_frac": {
+   "lo": 0.6,
+   "hi": 1.5,
+   "c": 0.9,
+   "src": "estimate (AN-A2: the physics does not rush the wind-up)"
+  },
+  "com_support_cm": {
+   "lo": 0.0,
+   "hi": 12.0,
+   "c": 0.0,
+   "src": "Direction 4 item 7 'the centre of mass stays over the support polygon, or a planned step'; 12 cm of attack lean past the feet = estimate"
+  },
+  "plant_float_cm": {
+   "lo": 0.0,
+   "hi": 0.5,
+   "c": 0.0,
+   "src": "Direction 4 item 7 'planted feet are exact (foot IK on the ground)'; 0.5 cm = estimate"
+  },
+  "root_from_plants_cm": {
+   "lo": 0.0,
+   "hi": 15.0,
+   "c": 0.0,
+   "src": "Direction 4 item 7 'root motion comes from foot plants'; 15 cm = estimate"
+  },
+  "torque_ratio": {
+   "lo": 0.0,
+   "hi": 1.0,
+   "c": 0.6,
+   "src": "Direction 4 item 7 'implied joint torque within strength x recklessness (reckless may exceed human limits)'; human peaks lumbar 220 thorax 180 neck 40 shoulder 110 elbow 75 wrist 18 N m at 75 kg x (1 + 1.5 recklessness) = estimate (literature-level, no ANIMATION_RULES.md source)"
+  }
+ }
+}

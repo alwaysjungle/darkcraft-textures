@@ -1,0 +1,59 @@
+WORLDPLANNER: ANIMATED CHARACTER AND PLAY MODE
+
+Run play_game.bat, or target\debug\worldplanner.exe --play.
+To choose a map: play_game.bat --world "maps\your_map".
+In the editor, F4 starts or ends Play at the current player location.
+
+CONTROLS
+WASD move; Shift run; Space jump/swim upward; mouse look.
+Escape pauses and releases the mouse. Enter or Resume continues.
+F4 restores the previous editor position, camera, and display settings.
+Editor tools, fly/noclip hotkeys, and level F5/F9 are disabled during Play.
+Water and other live simulation can evolve during Play; returning to the editor
+restores the editor viewpoint, not a complete rollback of simulated world state.
+
+CHARACTERS
+The bundled original mannequin is a 1.8 m skinned humanoid with 16 joints and
+Idle, Walk, Run, Jump, Fall, Land, Swim, and Fly animation clips. It is a functional
+test asset for the character pipeline, not final production character artwork.
+
+Replace it by placing your own rigged, animated GLB under assets/ and editing
+assets/characters/player.json. Alternatively pass --character path\config.json.
+Model paths in the JSON are relative to assets/, with no parent-directory paths.
+
+Settings:
+- model: GLB path under assets/.
+- scene: zero-based glTF scene index.
+- scale: uniform model scale; the controller remains 0.6 m wide and 1.8 m tall.
+- yaw_degrees: align the model's forward direction to -Z.
+- foot_offset: model translation relative to the controller's feet, in metres.
+- walk_speed / run_speed: source clip travel speeds, in metres per second.
+- clips: names in order Idle, Walk, Run, Jump, Fall, Land, Swim, Fly.
+
+Use in-place animations; the controller owns movement and collision. Clips are
+resolved by name, not exported animation index. Idle and Walk are required.
+Missing optional clips use logged fallbacks. A failed custom model falls back to
+the bundled mannequin with a diagnostic. Keep both assets when distributing.
+The animation state follows resolved movement, so a blocked player stops walking.
+Transitions crossfade; walk/run clip playback follows actual travel speed.
+
+SAVES
+F5 in the editor writes a new immutable snapshot under <map>\.snapshots\.
+Only after every file is complete and flushed does save.current select it.
+Previous snapshots are retained. Failed saves leave the previous selection intact.
+F9 checks snapshot file sizes/hashes and voxel/water structure before replacing
+the live world. It clears old undo/redo and pending water meshes.
+Flat legacy saves are still readable. New snapshots are the authoritative state;
+external tools should resolve save.current before reading edited level files.
+Terrain base files and automatic sprite saves continue to live at the map root.
+Sky Studio uses the active map and updates its selected snapshot on a sky-only save.
+Snapshots currently require manual retention management; there is no autosave timer.
+
+TESTS
+cargo test --offline --bin worldplanner
+target\debug\worldplanner.exe --script scripts\playtest.wps
+target\debug\worldplanner.exe --script scripts\save_reload.wps
+The save/reload script writes a save; use it from a disposable working directory.
+Existing scripts\smoke.wps remains the broad editor regression suite.
+
+Rebuild the original mannequin with python tools\make_player.py.

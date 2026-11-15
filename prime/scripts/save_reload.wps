@@ -1,0 +1,19 @@
+# New snapshot save, then reload must clear pre-load history and retain saved content.
+pick COLUMNS/Column
+cam ach+(4,2.5,5) ach+(4,0.5,8)
+tap lmb
+expect undo > 0
+let saved_pieces = pieces
+tap F5
+expect msg ~ level saved
+cam ach+(8,2.5,5) ach+(8,0.5,8)
+tap lmb
+expect pieces == saved_pieces+1
+tap F9
+wait 30
+expect msg ~ loaded
+expect pieces == saved_pieces
+expect undo == 0
+expect redo == 0
+tap KeyY
+expect pieces == saved_pieces

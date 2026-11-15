@@ -1,0 +1,13 @@
+# G7 render gate (R1, tools/gate.sh --g7): the RX0 a01 views, each settled then held 1000 frames (GPU csv windows of 60)
+player (2048,0,2056)^0 fly
+tap F1
+cam (2048.0,40.85,2054.0) (2048.0,39.16,2044.0)
+wait 600
+log v_a01
+wait 1000
+cam (2048.0,40.85,2054.0) (2040.0,42.1,2032.0)
+wait 300
+log v_a01_back
+wait 1000
+log end
+wait 2

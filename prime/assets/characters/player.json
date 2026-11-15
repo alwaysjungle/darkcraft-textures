@@ -1,0 +1,10 @@
+{
+  "model": "characters/mannequin.glb",
+  "scene": 0,
+  "scale": 1.0,
+  "yaw_degrees": 0.0,
+  "foot_offset": [0.0, 0.0, 0.0],
+  "walk_speed": 3.0,
+  "run_speed": 6.0,
+  "clips": ["Idle", "Walk", "Run", "Jump", "Fall", "Land", "Swim", "Fly"]
+}

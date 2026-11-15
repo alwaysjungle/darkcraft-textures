@@ -1,0 +1,16 @@
+{
+  "about": "look.compare rubric (round C3). Score each item 0-10 by eye from the side-by-side and close-ups; numbers (SSIM, edge density, value/saturation histograms, structure map) only guide the pass. Order of work: forms first, then material, then decay, then colour and light. A scene passes when forms, materials and decay are each 9 or more, with an honest written verdict.",
+  "items": {
+    "material_0_3m": "at 0.3 m the material reads as the real craft material: felt fibre and thickness, cardboard liners and fluted core at every cut, paper fold and fibre",
+    "forms": "forms and silhouettes match the target: terraces, cliffs, mesas, walls, their proportion and edge shape (torn, rolled, staggered)",
+    "scale": "scale against the 0.9 m doll knight (1 real mm = 1 game cm): board 4-7 cm, felt 2-3 mm real, pom-poms, trees",
+    "decay": "decay reads as geometry where the target has it: holes onto backing, warp and sag, delamination, char, mould and stains",
+    "composition": "the camera-matched frame places the same masses in the same parts of the frame",
+    "light": "graded last: key direction, warmth, contrast and haze like the target"
+  },
+  "pass": {"forms": 9, "material_0_3m": 9, "decay": 9},
+  "targets": {
+    "A01": {"image": "D:/WorldPlanner_bench/style/craft/A01_felt_cardboard.png", "cam": "third person 1.75 m over the path, 4 m behind the knight's spot, looking down the river valley, vertical fov 62", "cues": "horizon at 0.28 of frame height; knight 0.9 m fills 0.37 of the frame height at about 2.3 m"},
+    "B13": {"image": "D:/WorldPlanner_bench/style/craft/B13_siege_cardboard_wall.png", "cam": "walk height 1.4 m, 15 m from the breached wall, looking slightly up, vertical fov 58", "cues": "wall top at 0.12 of frame height; knight at the left third"}
+  }
+}

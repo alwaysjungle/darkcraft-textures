@@ -1,0 +1,66 @@
+{
+  "name": "craft",
+  "about": "Craft medium (round B2): a handcrafted tabletop diorama at full scale. Felt, cardboard, papier-mache, painted wood, cotton, pom-poms and yarn; warm studio key, tilt-shift DOF, painted-paper sky, resin water.",
+  "classes": "felt=1 cardboard=2 paper=3 wood=4 cotton=5 pompom=6 yarn=7",
+  "layers": {
+    "0":  { "file": "assets/textures/craft/C00.png", "tile": 3.2, "class": "felt" },
+    "1":  { "file": "assets/textures/craft/C01.png", "tile": 2.8, "class": "felt" },
+    "2":  { "file": "assets/textures/craft/C02.png", "tile": 6.0, "class": "cardboard" },
+    "3":  { "file": "assets/textures/craft/C03.png", "tile": 3.0, "class": "paper" },
+    "4":  { "file": "assets/textures/craft/C01.png", "tile": 2.8, "class": "felt" },
+    "5":  { "file": "assets/textures/craft/C06.png", "tile": 3.5, "class": "cotton" },
+    "6":  { "file": "assets/textures/craft/C02.png", "tile": 5.0, "class": "cardboard" },
+    "7":  { "file": "assets/textures/craft/C01.png", "tile": 2.8, "class": "felt" },
+    "8":  { "file": "assets/textures/craft/C03.png", "tile": 2.4, "class": "paper" },
+    "9":  { "file": "assets/textures/craft/C02.png", "tile": 4.0, "class": "cardboard" },
+    "10": { "file": "assets/textures/craft/C02.png", "tile": 5.0, "class": "cardboard" },
+    "11": { "file": "assets/textures/craft/C07.png", "tile": 2.0, "class": "wood" },
+    "12": { "file": "assets/textures/craft/C07.png", "tile": 2.0, "class": "wood" },
+    "13": { "file": "assets/textures/craft/C02.png", "tile": 3.0, "class": "cardboard" },
+    "14": { "file": "assets/textures/craft/C09.png", "tile": 2.5, "class": "paper" },
+    "15": { "file": "assets/textures/craft/C07.png", "tile": 2.0, "class": "wood" },
+    "16": { "file": "assets/textures/craft/C03.png", "tile": 2.0, "class": "paper" },
+    "17": { "file": "assets/textures/craft/C03.png", "tile": 2.4, "class": "paper" },
+    "20": { "file": "assets/textures/craft/C09.png", "tile": 2.5, "class": "paper" },
+    "21": { "class": "yarn" },
+    "22": { "class": "yarn" },
+    "24": { "file": "assets/textures/craft/C05.png", "tile": 1.6, "class": "pompom" },
+    "25": { "file": "assets/textures/craft/C08.png", "tile": 2.0, "class": "felt" }
+  },
+  "albedo_gain": 0.92,
+  "light": {
+    "sun_az_deg": 215.0, "sun_el_deg": 40.0,
+    "sun_color": [1.0, 0.90, 0.76], "sun_lux": 95000.0,
+    "ambient": 9000.0, "ambient_color": [0.74, 0.84, 1.0],
+    "bounce_lux": 14000.0, "bounce_color": [1.0, 0.80, 0.58],
+    "shadow_filter": "temporal",
+    "wrap": 0.55, "sheen": 0.45, "sheen_color": [1.0, 0.96, 0.88]
+  },
+  "grade": {
+    "tonemap": "tony",
+    "ev100": 14.6,
+    "exposure": 0.0,
+    "post_saturation": 1.28,
+    "contrast": 1.06,
+    "lift": 0.012,
+    "gamma": 1.04,
+    "temperature": 0.02,
+    "vignette": 0.14,
+    "bloom": 0.16, "fov_deg": 60.0
+  },
+  "dof": {
+    "enabled": true, "mode": "gaussian",
+    "aperture_f_stops": 2.0, "sensor_height": 0.16, "max_coc": 36.0,
+    "focus_fallback": 9.0
+  },
+  "sky": {
+    "backdrop": "textures/craft/SKY.png", "repeat": 3.0, "radius": 1800.0, "below": 260.0,
+    "tint": [0.88, 0.96, 1.0],
+    "fog_color": [0.86, 0.91, 0.97], "fog_density": 0.0016, "fog_gain": 2.6,
+    "fog_sun_color": [1.0, 0.92, 0.78, 0.18]
+  },
+  "water": {
+    "shallow": [0.18, 0.78, 0.72], "deep": [0.02, 0.36, 0.42], "rim": [0.70, 0.95, 0.86],
+    "bubbles": 1.0
+  }
+}

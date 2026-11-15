@@ -1,0 +1,70 @@
+# nav12: Unreal-style navigation in pointer mode (fed as raw mouse input, like a real mouse)
+# (1) right-drag looks around (here: down at the ground) and is no click for the tools
+# (2) a short, still right-click still reaches the tools: the block tool removes a voxel
+# (3) the wheel while the right button is held sets the fly speed (no zoom, no tool)
+# (4) holding the right button and W flies along the view (looking down: the camera drops)
+# (5) a long right-button hold with no movement is no click (nothing removed)
+# (6) middle-drag pans without turning (facing +z, dragging right slides the camera along +x)
+# Run: target/debug/worldplanner.exe --script scripts/nav12.wps
+player ach+(0,0,-30)^2 fly
+pointer on
+pick 1M/Single Wall Block
+cursor 640 360
+wait 30
+expect navrmb == 0
+# (1)
+let u0 = undo
+rawpress rmb
+rawmove 0 30 12
+rawrelease rmb
+wait 4
+expect navrmb == 0
+expect campitch < -30
+expect undo == u0
+log right-drag looked down
+# (2)
+rawpress rmb
+wait 3
+expect navrmb == 1
+rawrelease rmb
+wait 4
+expect undo == u0+1
+expect lastvox >= 1
+log quick right-click reached the tool
+# (3)
+rawpress rmb
+wait 2
+wheel 3
+wait 3
+expect flyspeed > 15
+rawrelease rmb
+wait 3
+# (4)
+let u1 = undo
+let y0 = py
+rawpress rmb
+press KeyW
+wait 40
+release KeyW
+rawrelease rmb
+wait 4
+expect py < y0-2
+expect undo == u1
+log flew along the view
+# (5)
+rawpress rmb
+wait 40
+rawrelease rmb
+wait 4
+expect undo == u1
+# (6)
+let a1 = camyaw
+let x1 = px
+rawpress mmb
+rawmove 60 0 10
+rawrelease mmb
+wait 3
+expect camyaw > a1-0.5
+expect camyaw < a1+0.5
+expect px > x1+0.5
+log middle-drag panned

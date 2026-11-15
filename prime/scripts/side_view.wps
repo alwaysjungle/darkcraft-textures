@@ -1,0 +1,47 @@
+# side_view: F6 side view; one part on each of three depth layers (a nearer part never blocks a
+# farther layer); walking the play plane
+player (500,0,545)^1 fly
+tap F6
+wait 5
+pick MOUNTAIN KIT/MT01 Limestone Cliff Panel
+cam (500,0,560)^1 (500,0,512)^1
+wait 20
+let u0 = undo
+tap lmb
+wait 20
+expect undo == u0+1
+tap PageDown
+wait 2
+tap PageDown
+wait 2
+cam (478,0,560)^1 (478,0,492)^1
+wait 10
+tap lmb
+wait 20
+expect undo == u0+2
+tap PageDown
+wait 2
+cam (540,0,560)^1 (540,0,442)^1
+wait 10
+tap lmb
+wait 20
+expect undo == u0+3
+log three layers built
+cam (561,0,526)^3 (561,0,512)^3
+wait 120
+shot sv_edit
+tap F1
+wait 40
+shot sv_clean
+tap F1
+player (462,0,512)^3 walk
+wait 90
+shot sv_walk
+press KeyD
+wait 60
+release KeyD
+wait 30
+shot sv_run
+player (500,0,545)^1 fly
+tap F6
+wait 5

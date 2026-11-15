@@ -1,0 +1,176 @@
+# vcb7: typed dimensions (SketchUp's VCB) for every sized placement, round 7
+# (1) voxel stretch-stamp drags: while held, or the one just let go, typed metres go to the
+#     drag (6 = length along it, 6,3 = length and width, 6,3,4 = and height; an empty field
+#     keeps the dragged size), shown live, Backspace edits, Enter applies (one undo step),
+#     Esc / RMB cancel; it works from the bird's-eye view (O) where Shift-lift can't
+# (2) a structure in hand: W,D,H + Enter builds it at the cursor; ,,30 sets the height only
+# (3) architecture runs (Line / Level / Ground / Deck): a length + Enter while dragging
+# (4) the script player: type <keys> and wheel <n>
+# (5) with nothing dragged or sized the digits pick hotbar slots (a lone digit with a
+#     structure in hand still does; more typing takes the pick back)
+# Run: target/debug/worldplanner.exe --script scripts/vcb7.wps
+# ---- (1) a one-voxel block click, then typed sizes resize it (the step replaced)
+pick 1M/Single Wall Block
+cam ach+(-31,0,1)^3 ach+(-33,0,6)^0
+wait 5
+let u1 = undo
+let sb = slot
+tap lmb
+wait 3
+expect undo == u1+1
+expect lastvox == 1
+type 6,3,4
+wait 1
+expect msg ~ resize the last Single Wall Block to 6.0 x 4.0 x 3.0 m
+type Enter
+wait 3
+expect msg ~ Single Wall Block resized to 6.0 x 4.0 x 3.0 m (576 voxels)
+expect lastvox == 576
+expect undo == u1+1
+expect slot == sb
+# only the height: the rest stays as typed
+type ,,2 Enter
+wait 3
+expect msg ~ resized to 6.0 x 2.0 x 3.0 m (288 voxels)
+expect lastvox == 288
+expect undo == u1+1
+cam ach+(-27,0,-2)^4 ach+(-33,0,6)^1
+wait 5
+shot vcb7_block
+undo 1
+wait 3
+expect undo == u1
+# ---- a wall drag typed while it is held: Backspace edits, Enter applies
+pick 4M/Wide Wall
+cam ach+(-31,0,1)^3 ach+(-33,0,6)^0
+wait 5
+let u2 = undo
+press lmb
+wait 2
+cam ach+(-31,0,1)^3 ach+(-30,0,6)^0
+wait 3
+type 6,,3
+wait 1
+expect msg ~ typed 6,,3
+type Backspace
+wait 1
+expect msg ~ typed 6,,
+type 4 Enter
+wait 2
+release lmb
+wait 2
+expect msg ~ 6.0
+expect msg ~ x 4.0 x
+expect undo == u2+1
+expect lastvox >= 96
+expect lastvox <= 288
+cam ach+(-27,0,-2)^4 ach+(-32,0,6)^1
+wait 5
+shot vcb7_wall
+# the wheel (script: wheel n) adds height rows to a held drag; Esc cancels it
+cam ach+(-31,0,1)^3 ach+(-36,0,5)^0
+wait 4
+press lmb
+wait 2
+wheel 2
+wait 2
+expect msg ~ wheel adds height (3)
+type 5
+wait 1
+expect msg ~ typed 5
+type Esc
+wait 2
+expect msg ~ drag cancelled
+release lmb
+wait 2
+expect undo == u2+1
+# ---- (5) nothing dragged or sized: a digit picks its hotbar slot
+pick 1M/Single Wall Block
+wait 2
+tap Digit2
+wait 2
+expect slot == 1
+# ---- (3) an architecture run: Grand Stair dragged, 7.5 typed + Enter
+pick Grand Stair
+cam ach+(-31,0,-3)^3 ach+(-31,0,1)^0
+wait 5
+let p0 = pieces
+press lmb
+wait 2
+cam ach+(-31,0,-3)^3 ach+(-28,0,3)^0
+wait 3
+type 7.5
+wait 1
+expect msg ~ typed 7.5
+type Enter
+wait 3
+release lmb
+wait 2
+expect pieces == p0+1
+expect len:GStair ~= 7.5 0.05
+# ---- (2) a structure in hand: 8,8,20 + Enter builds it at the cursor (the first digit's
+# hotbar pick is taken back), ,,30 sets the height only, then 8,8 builds it that tall
+pick STRUCTURES/Square Tower
+cam ach+(-20,0,-30)^14 ach+(-20,0,-14)^0
+wait 6
+let s0 = slot
+let u3 = undo
+type 8,8,20
+wait 1
+expect slot == s0
+expect msg ~ typed 8,8,20
+type Enter
+wait 4
+expect msg ~ built Square Tower 8.0 x 8.0 m, 20.0 m tall
+expect undo == u3+1
+expect lastvox > 1000
+wait 4
+shot vcb7_tower
+undo 1
+wait 4
+type ,,30 Enter
+wait 2
+expect msg ~ Square Tower height set to 30.0 m
+expect undo == u3
+type 8,8 Enter
+wait 4
+expect msg ~ built Square Tower 8.0 x 8.0 m, 30.0 m tall
+expect undo == u3+1
+expect slot == s0
+# a lone digit with a structure in hand is still a hotbar pick
+tap Digit1
+wait 100
+expect slot == 0
+# the tower goes (the bird's-eye wall stands where it was)
+undo 1
+wait 4
+# ---- last, the bird's-eye view: a wall typed 8 m long, 5 m tall (Shift-lift can't from up here)
+player ach+(-20,0,-14)^1 fly
+camoff
+wait 2
+pick 4M/Wide Wall
+wait 2
+tap KeyO
+wait 3
+expect msg ~ Bird's-eye
+let u0 = undo
+press lmb
+wait 2
+type 8,,5
+wait 1
+expect msg ~ typed 8,,5
+type Enter
+wait 2
+release lmb
+wait 2
+expect msg ~ x 5.0 x
+expect msg ~ 8.0
+expect undo == u0+1
+expect lastvox >= 160
+expect lastvox <= 480
+shot vcb7_birdseye
+undo 1
+wait 3
+expect undo == u0
+tap KeyO
+wait 3

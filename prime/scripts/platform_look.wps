@@ -1,0 +1,11 @@
+# platform_look: the default start level (platform.rs) as it opens, from above a corner, in play
+wait 30
+shot pf_start
+tap F1
+cam (3,14,54) (24,2,24)
+wait 60
+shot pf_corner
+tap F1
+tap F4
+wait 180
+shot pf_play

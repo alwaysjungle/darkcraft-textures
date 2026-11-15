@@ -1,0 +1,9 @@
+{
+  "title": "Keeper Mountain",
+  "version": "0.1.0",
+  "title_map": "maps/b_mountain",
+  "start_map": "maps/b_mountain",
+  "title_cam": { "pos": [2048.0, 1700.0, 2500.0], "target": [2048.0, 1300.0, 2048.0], "yaw": 0.0, "pitch": -30.0, "orbit_deg_per_s": 2.0 },
+  "controller": "platformer",
+  "character": "explorer"
+}

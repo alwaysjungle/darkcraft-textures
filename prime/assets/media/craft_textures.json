@@ -1,0 +1,2947 @@
+{
+ "sets": {
+  "boxboard_print": {
+   "class": "print",
+   "material": "printed box board (print-only)",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5120,
+   "height_m": 0.0009,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/boxboard_print/albedo.png",
+   "normal": "assets_src/textures/craft2/boxboard_print/normal.png",
+   "height": "assets_src/textures/craft2/boxboard_print/height.png",
+   "rough": "assets_src/textures/craft2/boxboard_print/rough.png",
+   "ao": "assets_src/textures/craft2/boxboard_print/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 143.1,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/boxboard_print/albedo.ktx2",
+    "normal": "assets/textures/craft2/boxboard_print/normal.ktx2",
+    "orm": "assets/textures/craft2/boxboard_print/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 57.56,
+    "ao": 53.03,
+    "height": 50.85,
+    "normal": 51.11,
+    "orm_b": 63.7,
+    "rough": 51.4
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "burlap": {
+   "class": "cotton",
+   "material": "burlap / jute",
+   "tile_m": 2.0,
+   "phys_mm": 200,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 1024,
+   "height_m": 0.0125,
+   "metal": 0,
+   "alpha": "cutout",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/burlap/albedo.png",
+   "normal": "assets_src/textures/craft2/burlap/normal.png",
+   "height": "assets_src/textures/craft2/burlap/height.png",
+   "rough": "assets_src/textures/craft2/burlap/rough.png",
+   "ao": "assets_src/textures/craft2/burlap/ao.png",
+   "albedo_src": "Golden_Jute_Burlap_PBR.zip (Codex, 2026-11-14), 4K PNG masters, 2x box to 2048; ao = ORM.R x Cavity",
+   "seconds": 65.7,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/burlap/albedo.ktx2",
+    "normal": "assets/textures/craft2/burlap/normal.ktx2",
+    "orm": "assets/textures/craft2/burlap/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 49.63,
+    "alpha": 48.85,
+    "ao": 39.36,
+    "height": 40.02,
+    "normal": 38.34,
+    "orm_b": 54.08,
+    "rough": 43.45
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)",
+   "detail": "burlap_detail"
+  },
+  "chipboard": {
+   "class": "cardboard",
+   "material": "grey chipboard",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5120,
+   "height_m": 0.0018,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/chipboard/albedo.png",
+   "normal": "assets_src/textures/craft2/chipboard/normal.png",
+   "height": "assets_src/textures/craft2/chipboard/height.png",
+   "rough": "assets_src/textures/craft2/chipboard/rough.png",
+   "ao": "assets_src/textures/craft2/chipboard/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 131.1,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/chipboard/albedo.ktx2",
+    "normal": "assets/textures/craft2/chipboard/normal.ktx2",
+    "orm": "assets/textures/craft2/chipboard/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 55.73,
+    "ao": 50.49,
+    "height": 48.78,
+    "normal": 42.74,
+    "orm_b": 61.05,
+    "rough": 49.64
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "clay_plasticine": {
+   "class": "clay",
+   "material": "plasticine with thumbprints",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.004,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/clay_plasticine/albedo.png",
+   "normal": "assets_src/textures/craft2/clay_plasticine/normal.png",
+   "height": "assets_src/textures/craft2/clay_plasticine/height.png",
+   "rough": "assets_src/textures/craft2/clay_plasticine/rough.png",
+   "ao": "assets_src/textures/craft2/clay_plasticine/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 64.5,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/clay_plasticine/albedo.ktx2",
+    "normal": "assets/textures/craft2/clay_plasticine/normal.ktx2",
+    "orm": "assets/textures/craft2/clay_plasticine/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 75.01,
+    "ao": 64.13,
+    "height": 59.31,
+    "normal": 60.08,
+    "orm_b": 78.62,
+    "rough": 60.53
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "cork": {
+   "class": "wood",
+   "material": "agglomerated cork",
+   "tile_m": 0.65,
+   "phys_mm": 65,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 3151,
+   "height_m": 0.002,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/cork/albedo.png",
+   "normal": "assets_src/textures/craft2/cork/normal.png",
+   "height": "assets_src/textures/craft2/cork/height.png",
+   "rough": "assets_src/textures/craft2/cork/rough.png",
+   "ao": "assets_src/textures/craft2/cork/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 55.7,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/cork/albedo.ktx2",
+    "normal": "assets/textures/craft2/cork/normal.ktx2",
+    "orm": "assets/textures/craft2/cork/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 50.2,
+    "ao": 44.72,
+    "height": 42.71,
+    "normal": 40.79,
+    "orm_b": 55.26,
+    "rough": 49.88
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "corrugated_edge": {
+   "class": "cardboard",
+   "material": "C-flute cut edge strip",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5120,
+   "height_m": 0.004,
+   "metal": 0,
+   "alpha": "cutout",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/corrugated_edge/albedo.png",
+   "normal": "assets_src/textures/craft2/corrugated_edge/normal.png",
+   "height": "assets_src/textures/craft2/corrugated_edge/height.png",
+   "rough": "assets_src/textures/craft2/corrugated_edge/rough.png",
+   "ao": "assets_src/textures/craft2/corrugated_edge/ao.png",
+   "tile_v_m": 0.04,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 3.4,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/corrugated_edge/albedo.ktx2",
+    "normal": "assets/textures/craft2/corrugated_edge/normal.ktx2",
+    "orm": "assets/textures/craft2/corrugated_edge/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 52.12,
+    "alpha": 48.92,
+    "ao": 52.59,
+    "height": 50.54,
+    "normal": 45.17,
+    "orm_b": 59.95,
+    "rough": 64.02
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "denim": {
+   "class": "cotton",
+   "material": "denim 3/1 twill",
+   "tile_m": 0.35,
+   "phys_mm": 35,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5851,
+   "height_m": 0.0018,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/denim/albedo.png",
+   "normal": "assets_src/textures/craft2/denim/normal.png",
+   "height": "assets_src/textures/craft2/denim/height.png",
+   "rough": "assets_src/textures/craft2/denim/rough.png",
+   "ao": "assets_src/textures/craft2/denim/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 59.7,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/denim/albedo.ktx2",
+    "normal": "assets/textures/craft2/denim/normal.ktx2",
+    "orm": "assets/textures/craft2/denim/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 51.51,
+    "ao": 43.05,
+    "height": 41.68,
+    "normal": 38.66,
+    "orm_b": 62.69,
+    "rough": 42.73
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "felt_acrylic": {
+   "class": "felt",
+   "material": "acrylic craft felt",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "height_m": 0.0048,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/felt_acrylic/albedo.png",
+   "normal": "assets_src/textures/craft2/felt_acrylic/normal.png",
+   "height": "assets_src/textures/craft2/felt_acrylic/height.png",
+   "rough": "assets_src/textures/craft2/felt_acrylic/rough.png",
+   "ao": "assets_src/textures/craft2/felt_acrylic/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 112.6,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/felt_acrylic/albedo.ktx2",
+    "normal": "assets/textures/craft2/felt_acrylic/normal.ktx2",
+    "orm": "assets/textures/craft2/felt_acrylic/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 57.55,
+    "ao": 50.5,
+    "height": 51.06,
+    "normal": 49.84,
+    "orm_b": 62.84,
+    "rough": 50.06
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "felt_needle": {
+   "class": "felt",
+   "material": "needle felt",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "height_m": 0.004,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/felt_needle/albedo.png",
+   "normal": "assets_src/textures/craft2/felt_needle/normal.png",
+   "height": "assets_src/textures/craft2/felt_needle/height.png",
+   "rough": "assets_src/textures/craft2/felt_needle/rough.png",
+   "ao": "assets_src/textures/craft2/felt_needle/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 87.4,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/felt_needle/albedo.ktx2",
+    "normal": "assets/textures/craft2/felt_needle/normal.ktx2",
+    "orm": "assets/textures/craft2/felt_needle/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 55.46,
+    "ao": 52.76,
+    "height": 51.06,
+    "normal": 46.87,
+    "orm_b": 75.26,
+    "rough": 51.45
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "felt_wool": {
+   "class": "felt",
+   "material": "wool felt",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "height_m": 0.006,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/felt_wool/albedo.png",
+   "normal": "assets_src/textures/craft2/felt_wool/normal.png",
+   "height": "assets_src/textures/craft2/felt_wool/height.png",
+   "rough": "assets_src/textures/craft2/felt_wool/rough.png",
+   "ao": "assets_src/textures/craft2/felt_wool/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 101.4,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/felt_wool/albedo.ktx2",
+    "normal": "assets/textures/craft2/felt_wool/normal.ktx2",
+    "orm": "assets/textures/craft2/felt_wool/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 58.04,
+    "ao": 50.53,
+    "height": 51.06,
+    "normal": 48.25,
+    "orm_b": 62.85,
+    "rough": 50.08
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)",
+   "detail": "felt_wool_detail"
+  },
+  "foil_crumpled": {
+   "class": "metal",
+   "material": "crumpled aluminium foil",
+   "tile_m": 0.65,
+   "phys_mm": 65,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 3151,
+   "height_m": 0.009,
+   "metal": 1,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/foil_crumpled/albedo.png",
+   "normal": "assets_src/textures/craft2/foil_crumpled/normal.png",
+   "height": "assets_src/textures/craft2/foil_crumpled/height.png",
+   "rough": "assets_src/textures/craft2/foil_crumpled/rough.png",
+   "ao": "assets_src/textures/craft2/foil_crumpled/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 64.3,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/foil_crumpled/albedo.ktx2",
+    "normal": "assets/textures/craft2/foil_crumpled/normal.ktx2",
+    "orm": "assets/textures/craft2/foil_crumpled/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 83.58,
+    "ao": 53.62,
+    "height": 49.64,
+    "normal": 38.86,
+    "orm_b": 67.31,
+    "rough": 53.56
+   },
+   "orm_layout": "R ao, G rough (alpha^2 averaged, widened per mip by the normal spread), B metal, A height (linear)"
+  },
+  "kraft_liner": {
+   "class": "cardboard",
+   "material": "kraft liner (flute ridges along v)",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5120,
+   "height_m": 0.0024,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/kraft_liner/albedo.png",
+   "normal": "assets_src/textures/craft2/kraft_liner/normal.png",
+   "height": "assets_src/textures/craft2/kraft_liner/height.png",
+   "rough": "assets_src/textures/craft2/kraft_liner/rough.png",
+   "ao": "assets_src/textures/craft2/kraft_liner/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 85.7,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/kraft_liner/albedo.ktx2",
+    "normal": "assets/textures/craft2/kraft_liner/normal.ktx2",
+    "orm": "assets/textures/craft2/kraft_liner/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 54.86,
+    "ao": 50.86,
+    "height": 50.73,
+    "normal": 46.19,
+    "orm_b": 59.38,
+    "rough": 48.67
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)",
+   "detail": "kraft_liner_detail"
+  },
+  "lace": {
+   "class": "cotton",
+   "material": "cotton bobbin lace",
+   "tile_m": 0.5,
+   "phys_mm": 50,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 4096,
+   "height_m": 0.0012,
+   "metal": 0,
+   "alpha": "cutout",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/lace/albedo.png",
+   "normal": "assets_src/textures/craft2/lace/normal.png",
+   "height": "assets_src/textures/craft2/lace/height.png",
+   "rough": "assets_src/textures/craft2/lace/rough.png",
+   "ao": "assets_src/textures/craft2/lace/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 64.2,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/lace/albedo.ktx2",
+    "normal": "assets/textures/craft2/lace/normal.ktx2",
+    "orm": "assets/textures/craft2/lace/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 53.03,
+    "alpha": 46.3,
+    "ao": 40.49,
+    "height": 40.61,
+    "normal": 37.38,
+    "orm_b": 47.74,
+    "rough": 51.81
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "linen": {
+   "class": "cotton",
+   "material": "linen",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "height_m": 0.002,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/linen/albedo.png",
+   "normal": "assets_src/textures/craft2/linen/normal.png",
+   "height": "assets_src/textures/craft2/linen/height.png",
+   "rough": "assets_src/textures/craft2/linen/rough.png",
+   "ao": "assets_src/textures/craft2/linen/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 39.2,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/linen/albedo.ktx2",
+    "normal": "assets/textures/craft2/linen/normal.ktx2",
+    "orm": "assets/textures/craft2/linen/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 54.21,
+    "ao": 43.91,
+    "height": 42.75,
+    "normal": 41.07,
+    "orm_b": 62.01,
+    "rough": 43.03
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "paper_cartridge": {
+   "class": "paper",
+   "material": "cartridge paper",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "height_m": 0.0008,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/paper_cartridge/albedo.png",
+   "normal": "assets_src/textures/craft2/paper_cartridge/normal.png",
+   "height": "assets_src/textures/craft2/paper_cartridge/height.png",
+   "rough": "assets_src/textures/craft2/paper_cartridge/rough.png",
+   "ao": "assets_src/textures/craft2/paper_cartridge/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 102.4,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/paper_cartridge/albedo.ktx2",
+    "normal": "assets/textures/craft2/paper_cartridge/normal.ktx2",
+    "orm": "assets/textures/craft2/paper_cartridge/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 62.24,
+    "ao": 52.99,
+    "height": 50.81,
+    "normal": 50.0,
+    "orm_b": 63.45,
+    "rough": 51.42
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "paper_newsprint": {
+   "class": "paper",
+   "material": "newsprint",
+   "tile_m": 0.48,
+   "phys_mm": 48,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 4267,
+   "height_m": 0.0009,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/paper_newsprint/albedo.png",
+   "normal": "assets_src/textures/craft2/paper_newsprint/normal.png",
+   "height": "assets_src/textures/craft2/paper_newsprint/height.png",
+   "rough": "assets_src/textures/craft2/paper_newsprint/rough.png",
+   "ao": "assets_src/textures/craft2/paper_newsprint/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 94.9,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/paper_newsprint/albedo.ktx2",
+    "normal": "assets/textures/craft2/paper_newsprint/normal.ktx2",
+    "orm": "assets/textures/craft2/paper_newsprint/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 52.97,
+    "ao": 51.78,
+    "height": 49.82,
+    "normal": 50.89,
+    "orm_b": 64.0,
+    "rough": 50.33
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "paper_tissue": {
+   "class": "paper",
+   "material": "tissue (translucent)",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5120,
+   "height_m": 0.002,
+   "metal": 0,
+   "alpha": "blend",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/paper_tissue/albedo.png",
+   "normal": "assets_src/textures/craft2/paper_tissue/normal.png",
+   "height": "assets_src/textures/craft2/paper_tissue/height.png",
+   "rough": "assets_src/textures/craft2/paper_tissue/rough.png",
+   "ao": "assets_src/textures/craft2/paper_tissue/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 65.9,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/paper_tissue/albedo.ktx2",
+    "normal": "assets/textures/craft2/paper_tissue/normal.ktx2",
+    "orm": "assets/textures/craft2/paper_tissue/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 58.05,
+    "alpha": 81.25,
+    "ao": 55.72,
+    "height": 53.38,
+    "normal": 49.06,
+    "orm_b": 64.55,
+    "rough": 56.06
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "paper_washi": {
+   "class": "paper",
+   "material": "washi (kozo)",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "height_m": 0.0013,
+   "metal": 0,
+   "alpha": "blend",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/paper_washi/albedo.png",
+   "normal": "assets_src/textures/craft2/paper_washi/normal.png",
+   "height": "assets_src/textures/craft2/paper_washi/height.png",
+   "rough": "assets_src/textures/craft2/paper_washi/rough.png",
+   "ao": "assets_src/textures/craft2/paper_washi/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 334.2,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/paper_washi/albedo.ktx2",
+    "normal": "assets/textures/craft2/paper_washi/normal.ktx2",
+    "orm": "assets/textures/craft2/paper_washi/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 56.89,
+    "alpha": 67.81,
+    "ao": 51.01,
+    "height": 49.1,
+    "normal": 43.44,
+    "orm_b": 62.36,
+    "rough": 49.56
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "paper_watercolour": {
+   "class": "paper",
+   "material": "cold-press watercolour",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "height_m": 0.0015,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/paper_watercolour/albedo.png",
+   "normal": "assets_src/textures/craft2/paper_watercolour/normal.png",
+   "height": "assets_src/textures/craft2/paper_watercolour/height.png",
+   "rough": "assets_src/textures/craft2/paper_watercolour/rough.png",
+   "ao": "assets_src/textures/craft2/paper_watercolour/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 63.1,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/paper_watercolour/albedo.ktx2",
+    "normal": "assets/textures/craft2/paper_watercolour/normal.ktx2",
+    "orm": "assets/textures/craft2/paper_watercolour/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 56.4,
+    "ao": 49.66,
+    "height": 47.75,
+    "normal": 43.66,
+    "orm_b": 59.76,
+    "rough": 48.78
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "papier_mache": {
+   "class": "paper",
+   "material": "papier-mache strips",
+   "tile_m": 0.45,
+   "phys_mm": 45,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 4551,
+   "height_m": 0.006,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/papier_mache/albedo.png",
+   "normal": "assets_src/textures/craft2/papier_mache/normal.png",
+   "height": "assets_src/textures/craft2/papier_mache/height.png",
+   "rough": "assets_src/textures/craft2/papier_mache/rough.png",
+   "ao": "assets_src/textures/craft2/papier_mache/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 134.6,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/papier_mache/albedo.ktx2",
+    "normal": "assets/textures/craft2/papier_mache/normal.ktx2",
+    "orm": "assets/textures/craft2/papier_mache/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 58.45,
+    "ao": 54.24,
+    "height": 52.27,
+    "normal": 38.14,
+    "orm_b": 64.8,
+    "rough": 54.95
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "quilt_calico": {
+   "class": "cotton",
+   "material": "quilt cotton calico",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0004,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/quilt_calico/albedo.png",
+   "normal": "assets_src/textures/craft2/quilt_calico/normal.png",
+   "height": "assets_src/textures/craft2/quilt_calico/height.png",
+   "rough": "assets_src/textures/craft2/quilt_calico/rough.png",
+   "ao": "assets_src/textures/craft2/quilt_calico/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 67.3,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/quilt_calico/albedo.ktx2",
+    "normal": "assets/textures/craft2/quilt_calico/normal.ktx2",
+    "orm": "assets/textures/craft2/quilt_calico/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 52.1,
+    "ao": 37.48,
+    "height": 36.34,
+    "normal": 46.31,
+    "orm_b": 43.71,
+    "rough": 42.97
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "quilt_gingham": {
+   "class": "cotton",
+   "material": "quilt cotton gingham (yarn dyed)",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0004,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/quilt_gingham/albedo.png",
+   "normal": "assets_src/textures/craft2/quilt_gingham/normal.png",
+   "height": "assets_src/textures/craft2/quilt_gingham/height.png",
+   "rough": "assets_src/textures/craft2/quilt_gingham/rough.png",
+   "ao": "assets_src/textures/craft2/quilt_gingham/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 66.2,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/quilt_gingham/albedo.ktx2",
+    "normal": "assets/textures/craft2/quilt_gingham/normal.ktx2",
+    "orm": "assets/textures/craft2/quilt_gingham/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 52.89,
+    "ao": 37.49,
+    "height": 36.33,
+    "normal": 46.31,
+    "orm_b": 43.73,
+    "rough": 42.98
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "quilt_paisley": {
+   "class": "cotton",
+   "material": "quilt cotton paisley",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0004,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/quilt_paisley/albedo.png",
+   "normal": "assets_src/textures/craft2/quilt_paisley/normal.png",
+   "height": "assets_src/textures/craft2/quilt_paisley/height.png",
+   "rough": "assets_src/textures/craft2/quilt_paisley/rough.png",
+   "ao": "assets_src/textures/craft2/quilt_paisley/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 67.7,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/quilt_paisley/albedo.ktx2",
+    "normal": "assets/textures/craft2/quilt_paisley/normal.ktx2",
+    "orm": "assets/textures/craft2/quilt_paisley/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 45.08,
+    "ao": 37.48,
+    "height": 36.33,
+    "normal": 46.31,
+    "orm_b": 43.74,
+    "rough": 42.99
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "quilt_polka": {
+   "class": "cotton",
+   "material": "quilt cotton polka dot",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0004,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/quilt_polka/albedo.png",
+   "normal": "assets_src/textures/craft2/quilt_polka/normal.png",
+   "height": "assets_src/textures/craft2/quilt_polka/height.png",
+   "rough": "assets_src/textures/craft2/quilt_polka/rough.png",
+   "ao": "assets_src/textures/craft2/quilt_polka/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 67.9,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/quilt_polka/albedo.ktx2",
+    "normal": "assets/textures/craft2/quilt_polka/normal.ktx2",
+    "orm": "assets/textures/craft2/quilt_polka/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 55.06,
+    "ao": 37.49,
+    "height": 36.33,
+    "normal": 46.31,
+    "orm_b": 43.73,
+    "rough": 42.97
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "quilt_repro": {
+   "class": "cotton",
+   "material": "quilt cotton 1860s repro",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0004,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/quilt_repro/albedo.png",
+   "normal": "assets_src/textures/craft2/quilt_repro/normal.png",
+   "height": "assets_src/textures/craft2/quilt_repro/height.png",
+   "rough": "assets_src/textures/craft2/quilt_repro/rough.png",
+   "ao": "assets_src/textures/craft2/quilt_repro/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 66.6,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/quilt_repro/albedo.ktx2",
+    "normal": "assets/textures/craft2/quilt_repro/normal.ktx2",
+    "orm": "assets/textures/craft2/quilt_repro/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 52.64,
+    "ao": 37.5,
+    "height": 36.32,
+    "normal": 46.31,
+    "orm_b": 43.73,
+    "rough": 42.97
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "quilt_star": {
+   "class": "cotton",
+   "material": "quilt cotton star print",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0004,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/quilt_star/albedo.png",
+   "normal": "assets_src/textures/craft2/quilt_star/normal.png",
+   "height": "assets_src/textures/craft2/quilt_star/height.png",
+   "rough": "assets_src/textures/craft2/quilt_star/rough.png",
+   "ao": "assets_src/textures/craft2/quilt_star/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 68.1,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/quilt_star/albedo.ktx2",
+    "normal": "assets/textures/craft2/quilt_star/normal.ktx2",
+    "orm": "assets/textures/craft2/quilt_star/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 53.87,
+    "ao": 37.48,
+    "height": 36.34,
+    "normal": 46.32,
+    "orm_b": 43.74,
+    "rough": 42.97
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "thread_wound": {
+   "class": "yarn",
+   "material": "2-ply cotton thread wound",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "height_m": 0.0015,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/thread_wound/albedo.png",
+   "normal": "assets_src/textures/craft2/thread_wound/normal.png",
+   "height": "assets_src/textures/craft2/thread_wound/height.png",
+   "rough": "assets_src/textures/craft2/thread_wound/rough.png",
+   "ao": "assets_src/textures/craft2/thread_wound/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 54.7,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/thread_wound/albedo.ktx2",
+    "normal": "assets/textures/craft2/thread_wound/normal.ktx2",
+    "orm": "assets/textures/craft2/thread_wound/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 55.07,
+    "ao": 43.67,
+    "height": 42.71,
+    "normal": 40.41,
+    "orm_b": 49.5,
+    "rough": 46.36
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "tin_sheet": {
+   "class": "metal",
+   "material": "tinplate sheet",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0035,
+   "metal": 1,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/tin_sheet/albedo.png",
+   "normal": "assets_src/textures/craft2/tin_sheet/normal.png",
+   "height": "assets_src/textures/craft2/tin_sheet/height.png",
+   "rough": "assets_src/textures/craft2/tin_sheet/rough.png",
+   "ao": "assets_src/textures/craft2/tin_sheet/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 61.9,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/tin_sheet/albedo.ktx2",
+    "normal": "assets/textures/craft2/tin_sheet/normal.ktx2",
+    "orm": "assets/textures/craft2/tin_sheet/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 61.86,
+    "ao": 59.11,
+    "height": 57.71,
+    "normal": 70.59,
+    "orm_b": 70.35,
+    "rough": 57.58
+   },
+   "orm_layout": "R ao, G rough (alpha^2 averaged, widened per mip by the normal spread), B metal, A height (linear)"
+  },
+  "wax_candle": {
+   "class": "wax",
+   "material": "candle wax",
+   "tile_m": 0.6,
+   "phys_mm": 60,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 3413,
+   "height_m": 0.001,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/wax_candle/albedo.png",
+   "normal": "assets_src/textures/craft2/wax_candle/normal.png",
+   "height": "assets_src/textures/craft2/wax_candle/height.png",
+   "rough": "assets_src/textures/craft2/wax_candle/rough.png",
+   "ao": "assets_src/textures/craft2/wax_candle/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 54.4,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/wax_candle/albedo.ktx2",
+    "normal": "assets/textures/craft2/wax_candle/normal.ktx2",
+    "orm": "assets/textures/craft2/wax_candle/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 69.29,
+    "ao": 63.0,
+    "height": 58.51,
+    "normal": 99.0,
+    "orm_b": 79.06,
+    "rough": 59.99
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "wood_balsa": {
+   "class": "wood",
+   "material": "balsa",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0012,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/wood_balsa/albedo.png",
+   "normal": "assets_src/textures/craft2/wood_balsa/normal.png",
+   "height": "assets_src/textures/craft2/wood_balsa/height.png",
+   "rough": "assets_src/textures/craft2/wood_balsa/rough.png",
+   "ao": "assets_src/textures/craft2/wood_balsa/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 37.3,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/wood_balsa/albedo.ktx2",
+    "normal": "assets/textures/craft2/wood_balsa/normal.ktx2",
+    "orm": "assets/textures/craft2/wood_balsa/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 56.9,
+    "ao": 49.55,
+    "height": 47.79,
+    "normal": 50.83,
+    "orm_b": 59.0,
+    "rough": 48.9
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "wood_craftstick": {
+   "class": "wood",
+   "material": "birch craft stick",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0008,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/wood_craftstick/albedo.png",
+   "normal": "assets_src/textures/craft2/wood_craftstick/normal.png",
+   "height": "assets_src/textures/craft2/wood_craftstick/height.png",
+   "rough": "assets_src/textures/craft2/wood_craftstick/rough.png",
+   "ao": "assets_src/textures/craft2/wood_craftstick/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 35.8,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/wood_craftstick/albedo.ktx2",
+    "normal": "assets/textures/craft2/wood_craftstick/normal.ktx2",
+    "orm": "assets/textures/craft2/wood_craftstick/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 55.86,
+    "ao": 49.57,
+    "height": 47.79,
+    "normal": 54.03,
+    "orm_b": 59.02,
+    "rough": 48.91
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "wood_matchstick": {
+   "class": "wood",
+   "material": "aspen matchstick splint",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0008,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/wood_matchstick/albedo.png",
+   "normal": "assets_src/textures/craft2/wood_matchstick/normal.png",
+   "height": "assets_src/textures/craft2/wood_matchstick/height.png",
+   "rough": "assets_src/textures/craft2/wood_matchstick/rough.png",
+   "ao": "assets_src/textures/craft2/wood_matchstick/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 56.4,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/wood_matchstick/albedo.ktx2",
+    "normal": "assets/textures/craft2/wood_matchstick/normal.ktx2",
+    "orm": "assets/textures/craft2/wood_matchstick/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 56.32,
+    "ao": 49.36,
+    "height": 47.6,
+    "normal": 53.6,
+    "orm_b": 58.74,
+    "rough": 48.78
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "wood_toy_paint": {
+   "class": "wood",
+   "material": "painted toy wood (enamel)",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "height_m": 0.0008,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/wood_toy_paint/albedo.png",
+   "normal": "assets_src/textures/craft2/wood_toy_paint/normal.png",
+   "height": "assets_src/textures/craft2/wood_toy_paint/height.png",
+   "rough": "assets_src/textures/craft2/wood_toy_paint/rough.png",
+   "ao": "assets_src/textures/craft2/wood_toy_paint/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 34.9,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/wood_toy_paint/albedo.ktx2",
+    "normal": "assets/textures/craft2/wood_toy_paint/normal.ktx2",
+    "orm": "assets/textures/craft2/wood_toy_paint/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 56.66,
+    "ao": 52.28,
+    "height": 51.97,
+    "normal": 63.87,
+    "orm_b": 61.26,
+    "rough": 53.15
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "yarn_knit": {
+   "class": "yarn",
+   "material": "4-ply wool stockinette",
+   "tile_m": 0.42,
+   "phys_mm": 42,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 4876,
+   "height_m": 0.0085,
+   "metal": 0,
+   "alpha": "cutout",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/yarn_knit/albedo.png",
+   "normal": "assets_src/textures/craft2/yarn_knit/normal.png",
+   "height": "assets_src/textures/craft2/yarn_knit/height.png",
+   "rough": "assets_src/textures/craft2/yarn_knit/rough.png",
+   "ao": "assets_src/textures/craft2/yarn_knit/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 137.3,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/yarn_knit/albedo.ktx2",
+    "normal": "assets/textures/craft2/yarn_knit/normal.ktx2",
+    "orm": "assets/textures/craft2/yarn_knit/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 54.72,
+    "alpha": 49.82,
+    "ao": 44.19,
+    "height": 43.25,
+    "normal": 41.87,
+    "orm_b": 52.78,
+    "rough": 43.63
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)",
+   "detail": "yarn_knit_detail"
+  },
+  "yarn_wrap": {
+   "class": "yarn",
+   "material": "4-ply wool wound",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5120,
+   "height_m": 0.004,
+   "metal": 0,
+   "alpha": "opaque",
+   "vram_mb": 16.0,
+   "albedo": "assets_src/textures/craft2/yarn_wrap/albedo.png",
+   "normal": "assets_src/textures/craft2/yarn_wrap/normal.png",
+   "height": "assets_src/textures/craft2/yarn_wrap/height.png",
+   "rough": "assets_src/textures/craft2/yarn_wrap/rough.png",
+   "ao": "assets_src/textures/craft2/yarn_wrap/ao.png",
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "seconds": 33.9,
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/yarn_wrap/albedo.ktx2",
+    "normal": "assets/textures/craft2/yarn_wrap/normal.ktx2",
+    "orm": "assets/textures/craft2/yarn_wrap/orm.ktx2"
+   },
+   "psnr": {
+    "albedo": 55.95,
+    "ao": 47.82,
+    "height": 46.67,
+    "normal": 40.06,
+    "orm_b": 57.13,
+    "rough": 50.97
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "kraft_liner_weathered": {
+   "class": "cardboard",
+   "material": "weathered kraft liner (wetness + exposure masks)",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/kraft_liner_weathered/albedo.png",
+   "normal": "assets_src/textures/craft2/kraft_liner_weathered/normal.png",
+   "height": "assets_src/textures/craft2/kraft_liner_weathered/height.png",
+   "rough": "assets_src/textures/craft2/kraft_liner_weathered/rough.png",
+   "ao": "assets_src/textures/craft2/kraft_liner_weathered/ao.png",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "height_m": 0.001,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5120,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/kraft_liner_weathered/albedo.ktx2",
+    "normal": "assets/textures/craft2/kraft_liner_weathered/normal.ktx2",
+    "orm": "assets/textures/craft2/kraft_liner_weathered/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 58.36,
+    "ao": 49.8,
+    "height": 47.49,
+    "normal": 47.51,
+    "orm_b": 58.59,
+    "rough": 49.4
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "burlap_detail": {
+   "class": "cotton",
+   "material": "burlap / jute (micro detail)",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/burlap_detail/albedo.png",
+   "normal": "assets_src/textures/craft2/burlap_detail/normal.png",
+   "height": "assets_src/textures/craft2/burlap_detail/height.png",
+   "rough": "assets_src/textures/craft2/burlap_detail/rough.png",
+   "ao": "assets_src/textures/craft2/burlap_detail/ao.png",
+   "detail_of": "burlap",
+   "detail_contract": "Atelier V2 micro: colour is a neutral ratio field (divide the decoded linear colour by its per-channel mean, then a restrained modulation); height is zero-centred ((h - 0.5) * height_m added to the macro height, which stays); roughness is a small modulation; normal and height fade from full at fade_m[0] (0.3 m) to zero at fade_m[1] (1 m)",
+   "fade_m": [
+    0.3,
+    1.0
+   ],
+   "tile_m": 0.05,
+   "phys_mm": 5,
+   "height_m": 0.0004,
+   "res": [
+    1024,
+    1024
+   ],
+   "px_per_m": 20480,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 1K (Codex), native 1024",
+   "vram_mb_png": 14.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/burlap_detail/albedo.ktx2",
+    "normal": "assets/textures/craft2/burlap_detail/normal.ktx2",
+    "orm": "assets/textures/craft2/burlap_detail/orm.ktx2"
+   },
+   "vram_mb": 4.0,
+   "psnr": {
+    "albedo": 99.0,
+    "ao": 42.69,
+    "height": 41.08,
+    "normal": 37.74,
+    "orm_b": 55.36,
+    "rough": 43.92
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "cardboard_painted": {
+   "class": "cardboard",
+   "material": "poster-painted cardboard, chipped",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/cardboard_painted/albedo.png",
+   "normal": "assets_src/textures/craft2/cardboard_painted/normal.png",
+   "height": "assets_src/textures/craft2/cardboard_painted/height.png",
+   "rough": "assets_src/textures/craft2/cardboard_painted/rough.png",
+   "ao": "assets_src/textures/craft2/cardboard_painted/ao.png",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "height_m": 0.0024,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5120,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/cardboard_painted/albedo.ktx2",
+    "normal": "assets/textures/craft2/cardboard_painted/normal.ktx2",
+    "orm": "assets/textures/craft2/cardboard_painted/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 54.34,
+    "ao": 51.33,
+    "height": 51.09,
+    "normal": 46.14,
+    "orm_b": 58.68,
+    "rough": 51.33
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "cardboard_water_rot": {
+   "class": "cardboard_decay",
+   "material": "water-rotted cardboard",
+   "alpha": "cutout",
+   "albedo": "assets_src/textures/craft2/cardboard_water_rot/albedo.png",
+   "normal": "assets_src/textures/craft2/cardboard_water_rot/normal.png",
+   "height": "assets_src/textures/craft2/cardboard_water_rot/height.png",
+   "rough": "assets_src/textures/craft2/cardboard_water_rot/rough.png",
+   "ao": "assets_src/textures/craft2/cardboard_water_rot/ao.png",
+   "decay_of": "kraft_liner",
+   "endpoint_maps": true,
+   "decay_mask": "cardboard_water_rot_decay_mask",
+   "decay_contract": "Atelier V2 decay: endpoint maps are NOT pre-multiplied. M = clamp(P,0,1) * D (P = the painted location amount, D = the decay_mask row, graded); result = mix(clean, endpoint, M) applied once: albedo in linear, roughness and metal by their fields, normals renormalised; opacity = mix(clean opacity (1 if opaque), endpoint opacity, M); elevation in metres = mix((h_clean - 0.5) * decay_of height_m, (h - 0.5) * height_m, M)",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "height_m": 0.008,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 5120,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/cardboard_water_rot/albedo.ktx2",
+    "normal": "assets/textures/craft2/cardboard_water_rot/normal.ktx2",
+    "orm": "assets/textures/craft2/cardboard_water_rot/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 54.45,
+    "alpha": 57.75,
+    "ao": 48.05,
+    "height": 49.74,
+    "normal": 42.37,
+    "orm_b": 59.8,
+    "rough": 47.27
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "corrugated_edge_strip": {
+   "class": "cardboard",
+   "material": "C-flute cut edge strip",
+   "alpha": "cutout",
+   "albedo": "assets_src/textures/craft2/corrugated_edge_strip/albedo.png",
+   "normal": "assets_src/textures/craft2/corrugated_edge_strip/normal.png",
+   "height": "assets_src/textures/craft2/corrugated_edge_strip/height.png",
+   "rough": "assets_src/textures/craft2/corrugated_edge_strip/rough.png",
+   "ao": "assets_src/textures/craft2/corrugated_edge_strip/ao.png",
+   "shape": "strip",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "height_m": 0.0012,
+   "res": [
+    4096,
+    512
+   ],
+   "px_per_m": 10240,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), native 4096x512",
+   "tile_v_m": 0.05,
+   "px_per_m_v": 10240,
+   "wrap": "repeat U along the cut edge, clamp V (tile_v_m spans the board thickness)",
+   "vram_mb_png": 29.3,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/corrugated_edge_strip/albedo.ktx2",
+    "normal": "assets/textures/craft2/corrugated_edge_strip/normal.ktx2",
+    "orm": "assets/textures/craft2/corrugated_edge_strip/orm.ktx2"
+   },
+   "vram_mb": 8.0,
+   "psnr": {
+    "albedo": 52.9,
+    "alpha": 51.47,
+    "ao": 53.47,
+    "height": 51.71,
+    "normal": 53.09,
+    "orm_b": 77.89,
+    "rough": 59.72
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "cotton_stuffing": {
+   "class": "cotton",
+   "material": "loose cotton stuffing (airy puffs, curling filaments)",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/cotton_stuffing/albedo.png",
+   "normal": "assets_src/textures/craft2/cotton_stuffing/normal.png",
+   "height": "assets_src/textures/craft2/cotton_stuffing/height.png",
+   "rough": "assets_src/textures/craft2/cotton_stuffing/rough.png",
+   "ao": "assets_src/textures/craft2/cotton_stuffing/ao.png",
+   "tile_m": 0.5,
+   "phys_mm": 50,
+   "height_m": 0.022,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 4096,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/cotton_stuffing/albedo.ktx2",
+    "normal": "assets/textures/craft2/cotton_stuffing/normal.ktx2",
+    "orm": "assets/textures/craft2/cotton_stuffing/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 55.77,
+    "ao": 55.57,
+    "height": 55.88,
+    "normal": 40.7,
+    "orm_b": 68.8,
+    "rough": 56.58
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "cotton_wadding": {
+   "class": "cotton",
+   "material": "pressed cotton wadding",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/cotton_wadding/albedo.png",
+   "normal": "assets_src/textures/craft2/cotton_wadding/normal.png",
+   "height": "assets_src/textures/craft2/cotton_wadding/height.png",
+   "rough": "assets_src/textures/craft2/cotton_wadding/rough.png",
+   "ao": "assets_src/textures/craft2/cotton_wadding/ao.png",
+   "tile_m": 0.5,
+   "phys_mm": 50,
+   "height_m": 0.005,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 4096,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/cotton_wadding/albedo.ktx2",
+    "normal": "assets/textures/craft2/cotton_wadding/normal.ktx2",
+    "orm": "assets/textures/craft2/cotton_wadding/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 56.56,
+    "ao": 54.66,
+    "height": 54.6,
+    "normal": 43.02,
+    "orm_b": 64.21,
+    "rough": 55.01
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "dried_moss_tufts": {
+   "class": "felt",
+   "material": "dried craft moss tufts (plant fibre mat, alpha gaps)",
+   "alpha": "cutout",
+   "albedo": "assets_src/textures/craft2/dried_moss_tufts/albedo.png",
+   "normal": "assets_src/textures/craft2/dried_moss_tufts/normal.png",
+   "height": "assets_src/textures/craft2/dried_moss_tufts/height.png",
+   "rough": "assets_src/textures/craft2/dried_moss_tufts/rough.png",
+   "ao": "assets_src/textures/craft2/dried_moss_tufts/ao.png",
+   "tile_m": 0.6,
+   "phys_mm": 60,
+   "height_m": 0.024,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 3413,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/dried_moss_tufts/albedo.ktx2",
+    "normal": "assets/textures/craft2/dried_moss_tufts/normal.ktx2",
+    "orm": "assets/textures/craft2/dried_moss_tufts/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 50.34,
+    "alpha": 45.03,
+    "ao": 55.98,
+    "height": 54.53,
+    "normal": 39.33,
+    "orm_b": 72.08,
+    "rough": 55.19
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "embroidery_thread": {
+   "class": "yarn",
+   "material": "embroidery thread",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/embroidery_thread/albedo.png",
+   "normal": "assets_src/textures/craft2/embroidery_thread/normal.png",
+   "height": "assets_src/textures/craft2/embroidery_thread/height.png",
+   "rough": "assets_src/textures/craft2/embroidery_thread/rough.png",
+   "ao": "assets_src/textures/craft2/embroidery_thread/ao.png",
+   "tile_m": 0.014,
+   "phys_mm": 1,
+   "height_m": 0.0008,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 146286,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "tile_v_m": 0.3,
+   "px_per_m_v": 6827,
+   "uv": "cylindrical: U wraps the circumference once; V runs along the string axis. tile_m is circumference, tile_v_m is axial length. Diameter = tile_m / pi = 0.0045 m.",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/embroidery_thread/albedo.ktx2",
+    "normal": "assets/textures/craft2/embroidery_thread/normal.ktx2",
+    "orm": "assets/textures/craft2/embroidery_thread/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 56.93,
+    "ao": 52.97,
+    "height": 52.25,
+    "normal": 43.05,
+    "orm_b": 62.81,
+    "rough": 52.45
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "felt_moth_rot": {
+   "class": "felt_decay",
+   "material": "moth-rotted wool felt",
+   "alpha": "cutout",
+   "albedo": "assets_src/textures/craft2/felt_moth_rot/albedo.png",
+   "normal": "assets_src/textures/craft2/felt_moth_rot/normal.png",
+   "height": "assets_src/textures/craft2/felt_moth_rot/height.png",
+   "rough": "assets_src/textures/craft2/felt_moth_rot/rough.png",
+   "ao": "assets_src/textures/craft2/felt_moth_rot/ao.png",
+   "decay_of": "felt_wool",
+   "endpoint_maps": true,
+   "decay_mask": "felt_moth_rot_decay_mask",
+   "decay_contract": "Atelier V2 decay: endpoint maps are NOT pre-multiplied. M = clamp(P,0,1) * D (P = the painted location amount, D = the decay_mask row, graded); result = mix(clean, endpoint, M) applied once: albedo in linear, roughness and metal by their fields, normals renormalised; opacity = mix(clean opacity (1 if opaque), endpoint opacity, M); elevation in metres = mix((h_clean - 0.5) * decay_of height_m, (h - 0.5) * height_m, M)",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "height_m": 0.006,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/felt_moth_rot/albedo.ktx2",
+    "normal": "assets/textures/craft2/felt_moth_rot/normal.ktx2",
+    "orm": "assets/textures/craft2/felt_moth_rot/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 58.02,
+    "alpha": 60.02,
+    "ao": 60.72,
+    "height": 52.43,
+    "normal": 47.64,
+    "orm_b": 69.44,
+    "rough": 61.56
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "felt_wool_detail": {
+   "class": "felt",
+   "material": "wool felt (micro detail)",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/felt_wool_detail/albedo.png",
+   "normal": "assets_src/textures/craft2/felt_wool_detail/normal.png",
+   "height": "assets_src/textures/craft2/felt_wool_detail/height.png",
+   "rough": "assets_src/textures/craft2/felt_wool_detail/rough.png",
+   "ao": "assets_src/textures/craft2/felt_wool_detail/ao.png",
+   "detail_of": "felt_wool",
+   "detail_contract": "Atelier V2 micro: colour is a neutral ratio field (divide the decoded linear colour by its per-channel mean, then a restrained modulation); height is zero-centred ((h - 0.5) * height_m added to the macro height, which stays); roughness is a small modulation; normal and height fade from full at fade_m[0] (0.3 m) to zero at fade_m[1] (1 m)",
+   "fade_m": [
+    0.3,
+    1.0
+   ],
+   "tile_m": 0.04,
+   "phys_mm": 4,
+   "height_m": 0.00032,
+   "res": [
+    1024,
+    1024
+   ],
+   "px_per_m": 25600,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 1K (Codex), native 1024",
+   "vram_mb_png": 14.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/felt_wool_detail/albedo.ktx2",
+    "normal": "assets/textures/craft2/felt_wool_detail/normal.ktx2",
+    "orm": "assets/textures/craft2/felt_wool_detail/orm.ktx2"
+   },
+   "vram_mb": 4.0,
+   "psnr": {
+    "albedo": 105.33,
+    "ao": 41.21,
+    "height": 40.07,
+    "normal": 36.63,
+    "orm_b": 54.75,
+    "rough": 44.21
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "jute_string": {
+   "class": "yarn",
+   "material": "jute string",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/jute_string/albedo.png",
+   "normal": "assets_src/textures/craft2/jute_string/normal.png",
+   "height": "assets_src/textures/craft2/jute_string/height.png",
+   "rough": "assets_src/textures/craft2/jute_string/rough.png",
+   "ao": "assets_src/textures/craft2/jute_string/ao.png",
+   "tile_m": 0.038,
+   "phys_mm": 4,
+   "height_m": 0.0034,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 53895,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "tile_v_m": 0.3,
+   "px_per_m_v": 6827,
+   "uv": "cylindrical: U wraps the circumference once; V runs along the string axis. tile_m is circumference, tile_v_m is axial length. Diameter = tile_m / pi = 0.0121 m.",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/jute_string/albedo.ktx2",
+    "normal": "assets/textures/craft2/jute_string/normal.ktx2",
+    "orm": "assets/textures/craft2/jute_string/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 56.31,
+    "ao": 51.34,
+    "height": 50.7,
+    "normal": 37.79,
+    "orm_b": 62.52,
+    "rough": 50.6
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "knit_laddered": {
+   "class": "yarn_decay",
+   "material": "laddered knit",
+   "alpha": "cutout",
+   "albedo": "assets_src/textures/craft2/knit_laddered/albedo.png",
+   "normal": "assets_src/textures/craft2/knit_laddered/normal.png",
+   "height": "assets_src/textures/craft2/knit_laddered/height.png",
+   "rough": "assets_src/textures/craft2/knit_laddered/rough.png",
+   "ao": "assets_src/textures/craft2/knit_laddered/ao.png",
+   "decay_of": "yarn_knit",
+   "endpoint_maps": true,
+   "decay_mask": "knit_laddered_decay_mask",
+   "decay_contract": "Atelier V2 decay: endpoint maps are NOT pre-multiplied. M = clamp(P,0,1) * D (P = the painted location amount, D = the decay_mask row, graded); result = mix(clean, endpoint, M) applied once: albedo in linear, roughness and metal by their fields, normals renormalised; opacity = mix(clean opacity (1 if opaque), endpoint opacity, M); elevation in metres = mix((h_clean - 0.5) * decay_of height_m, (h - 0.5) * height_m, M)",
+   "tile_m": 0.42,
+   "phys_mm": 42,
+   "height_m": 0.0085,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 4876,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/knit_laddered/albedo.ktx2",
+    "normal": "assets/textures/craft2/knit_laddered/normal.ktx2",
+    "orm": "assets/textures/craft2/knit_laddered/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 55.47,
+    "alpha": 49.77,
+    "ao": 45.91,
+    "height": 44.81,
+    "normal": 42.02,
+    "orm_b": 58.08,
+    "rough": 52.45
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "kraft_liner_detail": {
+   "class": "cardboard",
+   "material": "kraft liner (flute ridges along v) (micro detail)",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/kraft_liner_detail/albedo.png",
+   "normal": "assets_src/textures/craft2/kraft_liner_detail/normal.png",
+   "height": "assets_src/textures/craft2/kraft_liner_detail/height.png",
+   "rough": "assets_src/textures/craft2/kraft_liner_detail/rough.png",
+   "ao": "assets_src/textures/craft2/kraft_liner_detail/ao.png",
+   "detail_of": "kraft_liner",
+   "detail_contract": "Atelier V2 micro: colour is a neutral ratio field (divide the decoded linear colour by its per-channel mean, then a restrained modulation); height is zero-centred ((h - 0.5) * height_m added to the macro height, which stays); roughness is a small modulation; normal and height fade from full at fade_m[0] (0.3 m) to zero at fade_m[1] (1 m)",
+   "fade_m": [
+    0.3,
+    1.0
+   ],
+   "tile_m": 0.035,
+   "phys_mm": 4,
+   "height_m": 0.00022,
+   "res": [
+    1024,
+    1024
+   ],
+   "px_per_m": 29257,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 1K (Codex), native 1024",
+   "vram_mb_png": 14.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/kraft_liner_detail/albedo.ktx2",
+    "normal": "assets/textures/craft2/kraft_liner_detail/normal.ktx2",
+    "orm": "assets/textures/craft2/kraft_liner_detail/orm.ktx2"
+   },
+   "vram_mb": 4.0,
+   "psnr": {
+    "albedo": 99.0,
+    "ao": 44.03,
+    "height": 42.33,
+    "normal": 41.18,
+    "orm_b": 56.65,
+    "rough": 42.88
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "paper_burnt": {
+   "class": "paper_decay",
+   "material": "burnt paper",
+   "alpha": "cutout",
+   "albedo": "assets_src/textures/craft2/paper_burnt/albedo.png",
+   "normal": "assets_src/textures/craft2/paper_burnt/normal.png",
+   "height": "assets_src/textures/craft2/paper_burnt/height.png",
+   "rough": "assets_src/textures/craft2/paper_burnt/rough.png",
+   "ao": "assets_src/textures/craft2/paper_burnt/ao.png",
+   "decay_of": "paper_cartridge",
+   "endpoint_maps": true,
+   "decay_mask": "paper_burnt_decay_mask",
+   "decay_contract": "Atelier V2 decay: endpoint maps are NOT pre-multiplied. M = clamp(P,0,1) * D (P = the painted location amount, D = the decay_mask row, graded); result = mix(clean, endpoint, M) applied once: albedo in linear, roughness and metal by their fields, normals renormalised; opacity = mix(clean opacity (1 if opaque), endpoint opacity, M); elevation in metres = mix((h_clean - 0.5) * decay_of height_m, (h - 0.5) * height_m, M)",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "height_m": 0.014,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 6400,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/paper_burnt/albedo.ktx2",
+    "normal": "assets/textures/craft2/paper_burnt/normal.ktx2",
+    "orm": "assets/textures/craft2/paper_burnt/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 56.81,
+    "alpha": 61.93,
+    "ao": 55.5,
+    "height": 56.17,
+    "normal": 48.54,
+    "orm_b": 59.66,
+    "rough": 52.94
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "quilt_mildew": {
+   "class": "cotton_decay",
+   "material": "mildewed quilt cotton",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/quilt_mildew/albedo.png",
+   "normal": "assets_src/textures/craft2/quilt_mildew/normal.png",
+   "height": "assets_src/textures/craft2/quilt_mildew/height.png",
+   "rough": "assets_src/textures/craft2/quilt_mildew/rough.png",
+   "ao": "assets_src/textures/craft2/quilt_mildew/ao.png",
+   "decay_of": "quilt_gingham",
+   "endpoint_maps": true,
+   "decay_mask": "quilt_mildew_decay_mask",
+   "decay_contract": "Atelier V2 decay: endpoint maps are NOT pre-multiplied. M = clamp(P,0,1) * D (P = the painted location amount, D = the decay_mask row, graded); result = mix(clean, endpoint, M) applied once: albedo in linear, roughness and metal by their fields, normals renormalised; opacity = mix(clean opacity (1 if opaque), endpoint opacity, M); elevation in metres = mix((h_clean - 0.5) * decay_of height_m, (h - 0.5) * height_m, M)",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "height_m": 0.00055,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/quilt_mildew/albedo.ktx2",
+    "normal": "assets/textures/craft2/quilt_mildew/normal.ktx2",
+    "orm": "assets/textures/craft2/quilt_mildew/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 53.63,
+    "ao": 36.79,
+    "height": 34.85,
+    "normal": 43.76,
+    "orm_b": 42.16,
+    "rough": 37.62
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "tin_rust_tarnish": {
+   "class": "metal_decay",
+   "material": "rusted, tarnished tinplate",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/tin_rust_tarnish/albedo.png",
+   "normal": "assets_src/textures/craft2/tin_rust_tarnish/normal.png",
+   "height": "assets_src/textures/craft2/tin_rust_tarnish/height.png",
+   "rough": "assets_src/textures/craft2/tin_rust_tarnish/rough.png",
+   "ao": "assets_src/textures/craft2/tin_rust_tarnish/ao.png",
+   "decay_of": "tin_sheet",
+   "endpoint_maps": true,
+   "decay_mask": "tin_rust_tarnish_decay_mask",
+   "decay_contract": "Atelier V2 decay: endpoint maps are NOT pre-multiplied. M = clamp(P,0,1) * D (P = the painted location amount, D = the decay_mask row, graded); result = mix(clean, endpoint, M) applied once: albedo in linear, roughness and metal by their fields, normals renormalised; opacity = mix(clean opacity (1 if opaque), endpoint opacity, M); elevation in metres = mix((h_clean - 0.5) * decay_of height_m, (h - 0.5) * height_m, M)",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "height_m": 0.0035,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 2560,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/tin_rust_tarnish/albedo.ktx2",
+    "normal": "assets/textures/craft2/tin_rust_tarnish/normal.ktx2",
+    "orm": "assets/textures/craft2/tin_rust_tarnish/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 54.99,
+    "ao": 45.0,
+    "height": 46.24,
+    "normal": 48.52,
+    "orm_b": 63.24,
+    "rough": 44.11
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "twine_string": {
+   "class": "yarn",
+   "material": "twisted twine string",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/twine_string/albedo.png",
+   "normal": "assets_src/textures/craft2/twine_string/normal.png",
+   "height": "assets_src/textures/craft2/twine_string/height.png",
+   "rough": "assets_src/textures/craft2/twine_string/rough.png",
+   "ao": "assets_src/textures/craft2/twine_string/ao.png",
+   "tile_m": 0.027,
+   "phys_mm": 3,
+   "height_m": 0.002,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 75852,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "tile_v_m": 0.3,
+   "px_per_m_v": 6827,
+   "uv": "cylindrical: U wraps the circumference once; V runs along the string axis. tile_m is circumference, tile_v_m is axial length. Diameter = tile_m / pi = 0.0086 m.",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/twine_string/albedo.ktx2",
+    "normal": "assets/textures/craft2/twine_string/normal.ktx2",
+    "orm": "assets/textures/craft2/twine_string/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 55.82,
+    "ao": 51.57,
+    "height": 51.14,
+    "normal": 43.13,
+    "orm_b": 62.47,
+    "rough": 51.28
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "wax_soot": {
+   "class": "wax_decay",
+   "material": "sooted candle wax",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/wax_soot/albedo.png",
+   "normal": "assets_src/textures/craft2/wax_soot/normal.png",
+   "height": "assets_src/textures/craft2/wax_soot/height.png",
+   "rough": "assets_src/textures/craft2/wax_soot/rough.png",
+   "ao": "assets_src/textures/craft2/wax_soot/ao.png",
+   "decay_of": "wax_candle",
+   "endpoint_maps": true,
+   "decay_mask": "wax_soot_decay_mask",
+   "decay_contract": "Atelier V2 decay: endpoint maps are NOT pre-multiplied. M = clamp(P,0,1) * D (P = the painted location amount, D = the decay_mask row, graded); result = mix(clean, endpoint, M) applied once: albedo in linear, roughness and metal by their fields, normals renormalised; opacity = mix(clean opacity (1 if opaque), endpoint opacity, M); elevation in metres = mix((h_clean - 0.5) * decay_of height_m, (h - 0.5) * height_m, M)",
+   "tile_m": 0.6,
+   "phys_mm": 60,
+   "height_m": 0.0025,
+   "res": [
+    2048,
+    2048
+   ],
+   "px_per_m": 3413,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 4K (Codex), 2x box to 2048",
+   "vram_mb_png": 58.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/wax_soot/albedo.ktx2",
+    "normal": "assets/textures/craft2/wax_soot/normal.ktx2",
+    "orm": "assets/textures/craft2/wax_soot/orm.ktx2"
+   },
+   "vram_mb": 16.0,
+   "psnr": {
+    "albedo": 56.55,
+    "ao": 50.35,
+    "height": 51.75,
+    "normal": 62.2,
+    "orm_b": 56.76,
+    "rough": 49.77
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  },
+  "yarn_knit_detail": {
+   "class": "yarn",
+   "material": "4-ply wool stockinette (micro detail)",
+   "alpha": "opaque",
+   "albedo": "assets_src/textures/craft2/yarn_knit_detail/albedo.png",
+   "normal": "assets_src/textures/craft2/yarn_knit_detail/normal.png",
+   "height": "assets_src/textures/craft2/yarn_knit_detail/height.png",
+   "rough": "assets_src/textures/craft2/yarn_knit_detail/rough.png",
+   "ao": "assets_src/textures/craft2/yarn_knit_detail/ao.png",
+   "detail_of": "yarn_knit",
+   "detail_contract": "Atelier V2 micro: colour is a neutral ratio field (divide the decoded linear colour by its per-channel mean, then a restrained modulation); height is zero-centred ((h - 0.5) * height_m added to the macro height, which stays); roughness is a small modulation; normal and height fade from full at fade_m[0] (0.3 m) to zero at fade_m[1] (1 m)",
+   "fade_m": [
+    0.3,
+    1.0
+   ],
+   "tile_m": 0.04,
+   "phys_mm": 4,
+   "height_m": 0.0003,
+   "res": [
+    1024,
+    1024
+   ],
+   "px_per_m": 25600,
+   "metal": 0,
+   "albedo_src": "Craft Atelier 1K (Codex), native 1024",
+   "vram_mb_png": 14.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/yarn_knit_detail/albedo.ktx2",
+    "normal": "assets/textures/craft2/yarn_knit_detail/normal.ktx2",
+    "orm": "assets/textures/craft2/yarn_knit_detail/orm.ktx2"
+   },
+   "vram_mb": 4.0,
+   "psnr": {
+    "albedo": 99.0,
+    "ao": 43.65,
+    "height": 42.32,
+    "normal": 39.67,
+    "orm_b": 55.82,
+    "rough": 43.45
+   },
+   "orm_layout": "R ao (+cavity), G rough (alpha^2 averaged per mip, not widened), B normal variance sqrt(s2)/0.5 (Toksvig: alpha^2 += 2 s2), A height (linear)"
+  }
+ },
+ "masks": {
+  "dust": {
+   "kind": "dust",
+   "tile_m": 2.0,
+   "phys_mm": 200,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/dust/mask.png",
+   "albedo": "assets_src/textures/craft2/_masks/dust/albedo.png",
+   "albedo_src": "procedural (no source)",
+   "height": "assets_src/textures/craft2/_masks/dust/height.png",
+   "height_m": 0.000193,
+   "vram_mb": 6.7,
+   "seconds": 5.1,
+   "vram_mb_png": 16.0,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/_masks/dust/albedo.ktx2",
+    "mh": "assets/textures/craft2/_masks/dust/mh.ktx2"
+   },
+   "psnr": {
+    "albedo": 52.33,
+    "height": 40.01,
+    "mask": 45.42
+   }
+  },
+  "fray": {
+   "kind": "fray",
+   "tile_m": 1.0,
+   "phys_mm": 100,
+   "res": [
+    512,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/fray/mask.png",
+   "albedo": "assets_src/textures/craft2/_masks/fray/albedo.png",
+   "albedo_src": "procedural (no source)",
+   "height": "assets_src/textures/craft2/_masks/fray/height.png",
+   "height_m": 0.013935,
+   "tile_v_m": 0.25,
+   "note": "edge strip: u along the cut edge, v from the cloth body (v=0) out through the loose threads",
+   "vram_mb": 1.7,
+   "seconds": 3.8,
+   "vram_mb_png": 4.0,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/_masks/fray/albedo.ktx2",
+    "mh": "assets/textures/craft2/_masks/fray/mh.ktx2"
+   },
+   "psnr": {
+    "albedo": 99.0,
+    "height": 44.98,
+    "mask": 44.45
+   }
+  },
+  "moth": {
+   "kind": "moth",
+   "tile_m": 1.0,
+   "phys_mm": 100,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/moth/mask.png",
+   "albedo": "assets_src/textures/craft2/_masks/moth/albedo.png",
+   "albedo_src": "procedural (no source)",
+   "height": "assets_src/textures/craft2/_masks/moth/height.png",
+   "height_m": 0.001645,
+   "note": "mask 1 = hole (cut, show the backing), ~0.3-0.6 = grazed/thinned rim and loose strands",
+   "vram_mb": 6.7,
+   "seconds": 39.0,
+   "vram_mb_png": 16.0,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/_masks/moth/albedo.ktx2",
+    "mh": "assets/textures/craft2/_masks/moth/mh.ktx2"
+   },
+   "psnr": {
+    "albedo": 99.0,
+    "height": 40.03,
+    "mask": 39.67
+   }
+  },
+  "mould": {
+   "kind": "mould",
+   "tile_m": 2.0,
+   "phys_mm": 200,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/mould/mask.png",
+   "albedo": "assets_src/textures/craft2/_masks/mould/albedo.png",
+   "albedo_src": "seedream_v5_pro (mould)",
+   "height": "assets_src/textures/craft2/_masks/mould/height.png",
+   "height_m": 0.005437,
+   "vram_mb": 6.7,
+   "seconds": 5.2,
+   "vram_mb_png": 16.0,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/_masks/mould/albedo.ktx2",
+    "mh": "assets/textures/craft2/_masks/mould/mh.ktx2"
+   },
+   "psnr": {
+    "albedo": 52.97,
+    "height": 42.52,
+    "mask": 34.75
+   }
+  },
+  "rust": {
+   "kind": "rust",
+   "tile_m": 2.0,
+   "phys_mm": 200,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/rust/mask.png",
+   "albedo": "assets_src/textures/craft2/_masks/rust/albedo.png",
+   "albedo_src": "seedream_v5_pro (rust)",
+   "height": "assets_src/textures/craft2/_masks/rust/height.png",
+   "height_m": 0.004417,
+   "vram_mb": 6.7,
+   "seconds": 6.3,
+   "vram_mb_png": 16.0,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/_masks/rust/albedo.ktx2",
+    "mh": "assets/textures/craft2/_masks/rust/mh.ktx2"
+   },
+   "psnr": {
+    "albedo": 53.89,
+    "height": 43.48,
+    "mask": 37.13
+   }
+  },
+  "soot": {
+   "kind": "soot",
+   "tile_m": 2.0,
+   "phys_mm": 200,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/soot/mask.png",
+   "albedo": "assets_src/textures/craft2/_masks/soot/albedo.png",
+   "albedo_src": "procedural (no source)",
+   "height": "assets_src/textures/craft2/_masks/soot/height.png",
+   "height_m": 0.000451,
+   "vram_mb": 6.7,
+   "seconds": 3.3,
+   "vram_mb_png": 16.0,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/_masks/soot/albedo.ktx2",
+    "mh": "assets/textures/craft2/_masks/soot/mh.ktx2"
+   },
+   "psnr": {
+    "albedo": 60.72,
+    "height": 45.54,
+    "mask": 43.35
+   }
+  },
+  "stain": {
+   "kind": "stain",
+   "tile_m": 2.0,
+   "phys_mm": 200,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/stain/mask.png",
+   "albedo": "assets_src/textures/craft2/_masks/stain/albedo.png",
+   "albedo_src": "procedural (no source)",
+   "vram_mb": 6.7,
+   "seconds": 6.7,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "albedo": "assets/textures/craft2/_masks/stain/albedo.ktx2",
+    "mh": "assets/textures/craft2/_masks/stain/mh.ktx2"
+   },
+   "psnr": {
+    "albedo": 56.96,
+    "height": 99.0,
+    "mask": 39.66
+   }
+  },
+  "kraft_liner_weathered_exposure": {
+   "kind": "exposure",
+   "set": "kraft_liner_weathered",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/kraft_liner_weathered_exposure/mask.png",
+   "height": "assets_src/textures/craft2/kraft_liner_weathered/height.png",
+   "height_m": 0.001,
+   "albedo_src": "Craft Atelier exposure map (Codex), 2x box to 2048",
+   "meaning": "1=remove outer liner with geometry to reveal separate flute core; 0=keep liner. Not opacity on its own.",
+   "mean": 0.224,
+   "cover_gt_0.5": 0.224,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/kraft_liner_weathered_exposure/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 52.42,
+    "mask": 55.05
+   }
+  },
+  "kraft_liner_weathered_wetness": {
+   "kind": "wetness",
+   "set": "kraft_liner_weathered",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/kraft_liner_weathered_wetness/mask.png",
+   "height": "assets_src/textures/craft2/kraft_liner_weathered/height.png",
+   "height_m": 0.001,
+   "albedo_src": "Craft Atelier wetness map (Codex), 2x box to 2048",
+   "meaning": "1=wettest pigment/roughness response, 0=dry; linear Non-Color data.",
+   "mean": 0.037,
+   "cover_gt_0.5": 0.015,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/kraft_liner_weathered_wetness/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 52.42,
+    "mask": 56.59
+   }
+  },
+  "burlap_wear_mask": {
+   "kind": "wear",
+   "set": "burlap",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/burlap_wear_mask/mask.png",
+   "height": "assets_src/textures/craft2/burlap/height.png",
+   "height_m": 0.0045,
+   "albedo_src": "Craft Atelier wear_mask map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.113,
+   "cover_gt_0.5": 0.11,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/burlap_wear_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 51.01,
+    "mask": 51.87
+   }
+  },
+  "cardboard_painted_paint_mask": {
+   "kind": "paint",
+   "set": "cardboard_painted",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/cardboard_painted_paint_mask/mask.png",
+   "height": "assets_src/textures/craft2/cardboard_painted/height.png",
+   "height_m": 0.0024,
+   "albedo_src": "Craft Atelier paint_mask map (Codex), 2x box to 2048",
+   "meaning": "1 poster-paint film,0 exposed kraft; recolor pigment without changing pulp height",
+   "mean": 0.876,
+   "cover_gt_0.5": 0.879,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/cardboard_painted_paint_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 59.36,
+    "mask": 41.61
+   }
+  },
+  "cardboard_water_rot_decay_mask": {
+   "kind": "decay",
+   "set": "cardboard_water_rot",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/cardboard_water_rot_decay_mask/mask.png",
+   "height": "assets_src/textures/craft2/cardboard_water_rot/height.png",
+   "height_m": 0.008,
+   "albedo_src": "Craft Atelier decay_mask map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.347,
+   "cover_gt_0.5": 0.338,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/cardboard_water_rot_decay_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 68.89,
+    "mask": 93.25
+   }
+  },
+  "cardboard_water_rot_delamination_mask": {
+   "kind": "delamination",
+   "set": "cardboard_water_rot",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/cardboard_water_rot_delamination_mask/mask.png",
+   "height": "assets_src/textures/craft2/cardboard_water_rot/height.png",
+   "height_m": 0.008,
+   "albedo_src": "Craft Atelier delamination_mask map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.224,
+   "cover_gt_0.5": 0.222,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/cardboard_water_rot_delamination_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 68.89,
+    "mask": 64.24
+   }
+  },
+  "cardboard_water_rot_wetness": {
+   "kind": "wetness",
+   "set": "cardboard_water_rot",
+   "tile_m": 0.4,
+   "phys_mm": 40,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/cardboard_water_rot_wetness/mask.png",
+   "height": "assets_src/textures/craft2/cardboard_water_rot/height.png",
+   "height_m": 0.008,
+   "albedo_src": "Craft Atelier wetness map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.729,
+   "cover_gt_0.5": 1.0,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/cardboard_water_rot_wetness/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 68.89,
+    "mask": 70.45
+   }
+  },
+  "denim_wear_mask": {
+   "kind": "wear",
+   "set": "denim",
+   "tile_m": 0.35,
+   "phys_mm": 35,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/denim_wear_mask/mask.png",
+   "height": "assets_src/textures/craft2/denim/height.png",
+   "height_m": 0.0018,
+   "albedo_src": "Craft Atelier wear_mask map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.138,
+   "cover_gt_0.5": 0.107,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/denim_wear_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 47.17,
+    "mask": 44.89
+   }
+  },
+  "embroidery_thread_fiber_density": {
+   "kind": "fiber_density",
+   "set": "embroidery_thread",
+   "tile_m": 0.014,
+   "phys_mm": 1,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/embroidery_thread_fiber_density/mask.png",
+   "height": "assets_src/textures/craft2/embroidery_thread/height.png",
+   "height_m": 0.0008,
+   "albedo_src": "Craft Atelier fiber_density map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.633,
+   "cover_gt_0.5": 0.875,
+   "tile_v_m": 0.3,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/embroidery_thread_fiber_density/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 59.92,
+    "mask": 49.76
+   }
+  },
+  "felt_acrylic_fiber_density": {
+   "kind": "fiber_density",
+   "set": "felt_acrylic",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/felt_acrylic_fiber_density/mask.png",
+   "height": "assets_src/textures/craft2/felt_acrylic/height.png",
+   "height_m": 0.0048,
+   "albedo_src": "Craft Atelier fiber_density map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.525,
+   "cover_gt_0.5": 0.566,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/felt_acrylic_fiber_density/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 66.65,
+    "mask": 49.27
+   }
+  },
+  "felt_acrylic_nap_direction": {
+   "kind": "direction",
+   "set": "felt_acrylic",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "albedo_src": "Craft Atelier nap_direction map (Codex), 2x box to 2048",
+   "meaning": "fibre nap direction in tangent space: dir = 2 * RG - 1 (linear data, not a 0-1 mask; B unused)",
+   "mean_rg": [
+    0.661,
+    0.458
+   ],
+   "len_mean": 1.0,
+   "src_b_mean": 0.377,
+   "src_b_std": 0.279,
+   "field": "assets_src/textures/craft2/_masks/felt_acrylic_nap_direction/field.png",
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "dir": "assets/textures/craft2/_masks/felt_acrylic_nap_direction/dir.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "dir_x": 58.35,
+    "dir_y": 58.59
+   }
+  },
+  "felt_moth_rot_decay_mask": {
+   "kind": "decay",
+   "set": "felt_moth_rot",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/felt_moth_rot_decay_mask/mask.png",
+   "height": "assets_src/textures/craft2/felt_moth_rot/height.png",
+   "height_m": 0.006,
+   "albedo_src": "Craft Atelier decay_mask map (Codex), 2x box to 2048",
+   "meaning": "0=intact;1=fully authored local decay. Engine paint amount multiplies this mask.",
+   "mean": 0.418,
+   "cover_gt_0.5": 0.478,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/felt_moth_rot_decay_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 62.61,
+    "mask": 60.16
+   }
+  },
+  "felt_moth_rot_fiber_density": {
+   "kind": "fiber_density",
+   "set": "felt_moth_rot",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/felt_moth_rot_fiber_density/mask.png",
+   "height": "assets_src/textures/craft2/felt_moth_rot/height.png",
+   "height_m": 0.006,
+   "albedo_src": "Craft Atelier fiber_density map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.792,
+   "cover_gt_0.5": 0.977,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/felt_moth_rot_fiber_density/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 62.61,
+    "mask": 51.81
+   }
+  },
+  "felt_wool_fiber_density": {
+   "kind": "fiber_density",
+   "set": "felt_wool",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/felt_wool_fiber_density/mask.png",
+   "height": "assets_src/textures/craft2/felt_wool/height.png",
+   "height_m": 0.006,
+   "albedo_src": "Craft Atelier fiber_density map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.528,
+   "cover_gt_0.5": 0.565,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/felt_wool_fiber_density/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 66.15,
+    "mask": 49.27
+   }
+  },
+  "felt_wool_nap_direction": {
+   "kind": "direction",
+   "set": "felt_wool",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "albedo_src": "Craft Atelier nap_direction map (Codex), 2x box to 2048",
+   "meaning": "fibre nap direction in tangent space: dir = 2 * RG - 1 (linear data, not a 0-1 mask; B unused)",
+   "mean_rg": [
+    0.65,
+    0.531
+   ],
+   "len_mean": 1.0,
+   "src_b_mean": 0.373,
+   "src_b_std": 0.279,
+   "field": "assets_src/textures/craft2/_masks/felt_wool_nap_direction/field.png",
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "dir": "assets/textures/craft2/_masks/felt_wool_nap_direction/dir.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "dir_x": 57.79,
+    "dir_y": 58.38
+   }
+  },
+  "jute_string_fiber_density": {
+   "kind": "fiber_density",
+   "set": "jute_string",
+   "tile_m": 0.038,
+   "phys_mm": 4,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/jute_string_fiber_density/mask.png",
+   "height": "assets_src/textures/craft2/jute_string/height.png",
+   "height_m": 0.0034,
+   "albedo_src": "Craft Atelier fiber_density map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.643,
+   "cover_gt_0.5": 0.892,
+   "tile_v_m": 0.3,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/jute_string_fiber_density/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 56.52,
+    "mask": 48.08
+   }
+  },
+  "knit_laddered_decay_mask": {
+   "kind": "decay",
+   "set": "knit_laddered",
+   "tile_m": 0.42,
+   "phys_mm": 42,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/knit_laddered_decay_mask/mask.png",
+   "height": "assets_src/textures/craft2/knit_laddered/height.png",
+   "height_m": 0.0085,
+   "albedo_src": "Craft Atelier decay_mask map (Codex), 2x box to 2048",
+   "meaning": "0=intact;1=fully authored local damage. Engine paint amount multiplies this mask.",
+   "mean": 0.118,
+   "cover_gt_0.5": 0.118,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/knit_laddered_decay_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 45.7,
+    "mask": 59.14
+   }
+  },
+  "paper_burnt_burn_edge": {
+   "kind": "burn_edge",
+   "set": "paper_burnt",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/paper_burnt_burn_edge/mask.png",
+   "height": "assets_src/textures/craft2/paper_burnt/height.png",
+   "height_m": 0.014,
+   "albedo_src": "Craft Atelier burn_edge map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.032,
+   "cover_gt_0.5": 0.03,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/paper_burnt_burn_edge/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 69.65,
+    "mask": 57.74
+   }
+  },
+  "paper_burnt_decay_mask": {
+   "kind": "decay",
+   "set": "paper_burnt",
+   "tile_m": 0.32,
+   "phys_mm": 32,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/paper_burnt_decay_mask/mask.png",
+   "height": "assets_src/textures/craft2/paper_burnt/height.png",
+   "height_m": 0.014,
+   "albedo_src": "Craft Atelier decay_mask map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.217,
+   "cover_gt_0.5": 0.188,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/paper_burnt_decay_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 69.65,
+    "mask": 65.81
+   }
+  },
+  "quilt_mildew_decay_mask": {
+   "kind": "decay",
+   "set": "quilt_mildew",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/quilt_mildew_decay_mask/mask.png",
+   "height": "assets_src/textures/craft2/quilt_mildew/height.png",
+   "height_m": 0.00055,
+   "albedo_src": "Craft Atelier decay_mask map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.093,
+   "cover_gt_0.5": 0.086,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/quilt_mildew_decay_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 39.26,
+    "mask": 59.43
+   }
+  },
+  "tin_rust_tarnish_decay_mask": {
+   "kind": "decay",
+   "set": "tin_rust_tarnish",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/tin_rust_tarnish_decay_mask/mask.png",
+   "height": "assets_src/textures/craft2/tin_rust_tarnish/height.png",
+   "height_m": 0.0035,
+   "albedo_src": "Craft Atelier decay_mask map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.09,
+   "cover_gt_0.5": 0.094,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/tin_rust_tarnish_decay_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 60.06,
+    "mask": 56.53
+   }
+  },
+  "tin_rust_tarnish_metallic": {
+   "kind": "metallic",
+   "set": "tin_rust_tarnish",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/tin_rust_tarnish_metallic/mask.png",
+   "height": "assets_src/textures/craft2/tin_rust_tarnish/height.png",
+   "height_m": 0.0035,
+   "albedo_src": "Craft Atelier metallic map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.0,
+   "cover_gt_0.5": 0.0,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/tin_rust_tarnish_metallic/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 60.06,
+    "mask": 99.0
+   }
+  },
+  "tin_sheet_metallic": {
+   "kind": "metallic",
+   "set": "tin_sheet",
+   "tile_m": 0.8,
+   "phys_mm": 80,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/tin_sheet_metallic/mask.png",
+   "height": "assets_src/textures/craft2/tin_sheet/height.png",
+   "height_m": 0.0035,
+   "albedo_src": "Craft Atelier metallic map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.983,
+   "cover_gt_0.5": 1.0,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/tin_sheet_metallic/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 72.13,
+    "mask": 97.83
+   }
+  },
+  "twine_string_fiber_density": {
+   "kind": "fiber_density",
+   "set": "twine_string",
+   "tile_m": 0.027,
+   "phys_mm": 3,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/twine_string_fiber_density/mask.png",
+   "height": "assets_src/textures/craft2/twine_string/height.png",
+   "height_m": 0.002,
+   "albedo_src": "Craft Atelier fiber_density map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.633,
+   "cover_gt_0.5": 0.875,
+   "tile_v_m": 0.3,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/twine_string_fiber_density/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 56.29,
+    "mask": 49.76
+   }
+  },
+  "wax_soot_decay_mask": {
+   "kind": "decay",
+   "set": "wax_soot",
+   "tile_m": 0.6,
+   "phys_mm": 60,
+   "res": [
+    2048,
+    2048
+   ],
+   "mask": "assets_src/textures/craft2/_masks/wax_soot_decay_mask/mask.png",
+   "height": "assets_src/textures/craft2/wax_soot/height.png",
+   "height_m": 0.0025,
+   "albedo_src": "Craft Atelier decay_mask map (Codex), 2x box to 2048",
+   "meaning": "",
+   "mean": 0.153,
+   "cover_gt_0.5": 0.118,
+   "vram_mb_png": 10.7,
+   "ktx2": {
+    "mh": "assets/textures/craft2/_masks/wax_soot_decay_mask/mh.ktx2"
+   },
+   "vram_mb": 5.3,
+   "psnr": {
+    "height": 74.58,
+    "mask": 62.98
+   }
+  }
+ },
+ "about": "C2 craft texture library (tools/craft_tex2): tileable PBR sets baked from real micro-geometry (fibres, threads, plies, flutes, strips, thumbprints) with Higgsfield nano_banana_2_1 albedo sources for colour. tile_m is game metres at the craft scale (1 real mm = 1 game cm); normal maps OpenGL +Y (glTF/Bevy); height 0..1 spans height_m; rough/ao linear L8; albedo sRGB (alpha: cutout/blend where noted); metal 1 = metallic. Masks: 0..1 coverage plus the decay albedo (and height where useful), tile_m in game metres. Shipped maps are KTX2 with full mips (tools/craft_tex2/ktxenc, ISPC BC7 slow quality profile / BC5): ktx2.albedo BC7 sRGB, ktx2.normal BC5 (rg; rebuild z), ktx2.orm BC7 linear (R ao, G rough, B metal for metal sets else the Toksvig normal variance, A height: see each set's orm_layout); masks: ktx2.albedo BC7 sRGB and ktx2.mh BC5 (R mask, G height); a set's own masks (<set>_<kind>: wetness, exposure, decay; key set) ship ktx2.mh only, G = the set's height; direction fields (kind direction, key field: RG linear data) ship ktx2.dir BC5 only. vram_mb is the KTX2 upload, vram_mb_png the RGBA8/R8 masters. The PNG keys point at the masters in assets_src/textures/craft2 (dev fallback): src/textures.rs craft_image loads KTX2 when present, the PNG otherwise.",
+ "craft_scale": 10.0
+}

@@ -1,0 +1,208 @@
+{
+  "about": "a friendly wave: notice the camera, shift the weight, the arm rises beside the head with an overshoot, the forearm swings from the elbow three times, then the arm lowers and settles",
+  "rig": "mannequin",
+  "fps": 30,
+  "feel": "natural",
+  "units": "leg",
+  "beats": [
+    {
+      "t": 0,
+      "name": "idle",
+      "pose": "idle"
+    },
+    {
+      "t": 8,
+      "name": "notice",
+      "ease": "inout",
+      "targets": {
+        "head": {
+          "look": "camera",
+          "weight": 0.9
+        },
+        "hand.R": "hold"
+      }
+    },
+    {
+      "t": 20,
+      "name": "raise",
+      "ease": "overshoot",
+      "targets": {
+        "hand.R": {
+          "dir": [
+            -0.55,
+            0.85,
+            0.2
+          ],
+          "reach": 0.72,
+          "space": "rig:upperarm.R",
+          "pole": [
+            -1,
+            -0.6,
+            -0.2
+          ]
+        },
+        "chest": {
+          "lean": 3,
+          "twist": -6
+        },
+        "pelvis": {
+          "offset": [
+            0.035,
+            0,
+            0
+          ],
+          "drop": 0.03,
+          "lean": -2
+        }
+      }
+    },
+    {
+      "t": 26,
+      "name": "out1",
+      "targets": {
+        "hand.R": {
+          "dir": [
+            -0.85,
+            0.55,
+            0.2
+          ],
+          "reach": 0.72,
+          "space": "rig:upperarm.R",
+          "pole": [
+            -1,
+            -0.6,
+            -0.2
+          ]
+        }
+      }
+    },
+    {
+      "t": 32,
+      "name": "in1",
+      "targets": {
+        "hand.R": {
+          "dir": [
+            -0.3,
+            0.95,
+            0.2
+          ],
+          "reach": 0.72,
+          "space": "rig:upperarm.R",
+          "pole": [
+            -1,
+            -0.6,
+            -0.2
+          ]
+        }
+      }
+    },
+    {
+      "t": 38,
+      "name": "out2",
+      "targets": {
+        "hand.R": {
+          "dir": [
+            -0.85,
+            0.55,
+            0.2
+          ],
+          "reach": 0.72,
+          "space": "rig:upperarm.R",
+          "pole": [
+            -1,
+            -0.6,
+            -0.2
+          ]
+        }
+      }
+    },
+    {
+      "t": 44,
+      "name": "in2",
+      "targets": {
+        "hand.R": {
+          "dir": [
+            -0.3,
+            0.95,
+            0.2
+          ],
+          "reach": 0.72,
+          "space": "rig:upperarm.R",
+          "pole": [
+            -1,
+            -0.6,
+            -0.2
+          ]
+        }
+      }
+    },
+    {
+      "t": 50,
+      "name": "out3",
+      "targets": {
+        "hand.R": {
+          "dir": [
+            -0.8,
+            0.6,
+            0.2
+          ],
+          "reach": 0.72,
+          "space": "rig:upperarm.R",
+          "pole": [
+            -1,
+            -0.6,
+            -0.2
+          ]
+        }
+      }
+    },
+    {
+      "t": 58,
+      "name": "lower",
+      "ease": "inout",
+      "targets": {
+        "hand.R": {
+          "dir": [
+            -0.12,
+            -1,
+            0.08
+          ],
+          "reach": 0.96,
+          "space": "rig:upperarm.R",
+          "pole": [
+            -0.2,
+            -0.3,
+            -1
+          ]
+        },
+        "head": "hold",
+        "chest": {
+          "lean": 0,
+          "twist": 0
+        },
+        "pelvis": {
+          "offset": [
+            0,
+            0,
+            0
+          ],
+          "drop": 0,
+          "lean": 0
+        }
+      }
+    },
+    {
+      "t": 74,
+      "name": "settle",
+      "pose": "idle",
+      "ease": "settle"
+    }
+  ],
+  "layers": [
+    {
+      "kind": "breathe",
+      "amount": 0.5
+    }
+  ],
+  "secondary": "auto"
+}

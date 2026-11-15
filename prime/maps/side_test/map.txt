@@ -1,0 +1,5 @@
+name Side test
+biome kit
+seed 1
+size 512
+height 128

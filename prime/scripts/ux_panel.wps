@@ -1,0 +1,54 @@
+# Tools panel / move-tool UX proof: a few pieces placed (the Recent strip), one E-selected with
+# the cursor free (its Selected section must show without scrolling), one held (G), and
+# Ctrl+D must not strafe the player.
+# Run: target/debug/worldplanner.exe --script scripts/ux_panel.wps   (WP_WIN=1920x1080 for the big window)
+pick Wall Torch
+cam ach+(5,2.5,9.5) ach+(1,2.5,9.5)
+tap lmb
+expect msg ~ Wall Torch placed
+pick RAILINGS/Iron Railing
+drag ach+(9,2.5,4) ach+(8,0.5,6) ach+(11,0.5,6)
+pick COLUMNS/Column
+cam ach+(10,2.5,4.5) ach+(10,0.5,6)
+tap lmb
+expect msg ~ Column placed
+cam ach+(10,2,4.5) @Column.p0+(0,1.5,0)
+tap KeyE
+expect sel == 1
+grab off
+wait 8
+shot ux_selected
+grab on
+tap KeyG
+expect moving == 1
+grab off
+wait 8
+shot ux_moving
+grab on
+tap rmb
+expect moving == 0
+expect sel == 1
+# control: plain D strafes the player (so the Ctrl+D check below can fail)
+player ach+(6,1.5,8) fly
+camoff
+wait 10
+let cx = x@player
+press KeyD
+wait 20
+release KeyD
+expect x@player != cx
+# Ctrl+D holds a copy; the D must not strafe the player (fly mode: no gravity drift)
+player ach+(6,1.5,8) fly
+wait 10
+let px = x@player
+let pz = z@player
+press ControlLeft
+press KeyD
+wait 20
+release KeyD
+release ControlLeft
+expect moving == 1
+expect x@player ~= px 0.02
+expect z@player ~= pz 0.02
+tap rmb
+expect moving == 0

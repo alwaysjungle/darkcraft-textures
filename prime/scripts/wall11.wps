@@ -1,0 +1,146 @@
+# wall11: curtain walls along a path (round 11, CASTLE_GAPS #3)
+# (1) a straight wall clicked through four corners, round corner towers, a gate (Shift+click)
+# (2) a curved ring: four points, then the first again closes it
+# (3) a wall up a slope: wall material right down at the ground under the run (nothing floats)
+# (4) a snapped start on a block's corner (Endpoint), a typed segment length, then undo
+# Run: target/debug/worldplanner.exe --script scripts/wall11.wps
+player ach+(-30,0,-50)^30 fly
+pick STRUCTURES/Curtain Wall
+expect curtainpts == 0
+# ---- (1) four corners and a gate between the first two
+cam ach+(-40,0,-46)^20 ach+(-40,0,-40)^0
+wait 5
+tap lmb
+wait 2
+expect curtainpts == 1
+cam ach+(-30,0,-46)^20 ach+(-30,0,-40)^0
+wait 4
+press ShiftLeft
+tap lmb
+release ShiftLeft
+wait 2
+expect msg ~ 1 gates
+cam ach+(-20,0,-46)^20 ach+(-20,0,-40)^0
+wait 4
+tap lmb
+wait 2
+cam ach+(-20,0,-31)^20 ach+(-20,0,-25)^0
+wait 4
+tap lmb
+wait 2
+cam ach+(-40,0,-31)^20 ach+(-40,0,-25)^0
+wait 4
+tap lmb
+wait 2
+expect curtainpts == 5
+expect msg ~ Curtain Wall 8.0 m tall
+let u0 = undo
+tap Enter
+wait 6
+expect msg ~ built Curtain Wall
+expect msg ~ 4 towers, 1 gates
+expect undo == u0+1
+expect lastvox > 3000
+expect curtainpts == 0
+# the gate is a passage, the wall stands 4 m along from it
+let g1 = ground@ach+(-30,0,-40)^0
+expect ground@ach+(-30,0,-40)^3 < g1+1.5
+let g2 = ground@ach+(-26,0,-40)^0
+expect ground@ach+(-26,0,-40)^3 > g2+2
+cam ach+(-30,0,-52)^1.7 ach+(-30,0,-40)^4
+wait 8
+shot wall11_gate
+cam ach+(-30,0,-70)^45 ach+(-30,0,-32)^0
+wait 8
+shot wall11_corners_above
+# ---- (2) a curved ring: style 3 (curved), four points round a middle, the first again closes it
+tap KeyB
+tap KeyB
+tap KeyB
+wait 2
+expect msg ~ curved
+cam ach+(-22,0,-76)^20 ach+(-22,0,-70)^0
+wait 4
+tap lmb
+wait 2
+cam ach+(-30,0,-68)^20 ach+(-30,0,-62)^0
+wait 4
+tap lmb
+wait 2
+cam ach+(-38,0,-76)^20 ach+(-38,0,-70)^0
+wait 4
+tap lmb
+wait 2
+cam ach+(-30,0,-84)^20 ach+(-30,0,-78)^0
+wait 4
+tap lmb
+wait 2
+cam ach+(-22,0,-76)^20 ach+(-22,0,-70)^0
+wait 4
+expect msg ~ close the ring
+tap lmb
+wait 6
+expect msg ~ a ring
+expect vox@ach+(-30,0,-62)^1.5 >= 10
+expect vox@ach+(-30,0,-70)^1.5 < 10
+cam ach+(-30,0,-95)^35 ach+(-30,0,-70)^0
+wait 8
+shot wall11_ring_above
+cam ach+(-30,0,-90)^1.7 ach+(-30,0,-70)^4
+wait 8
+shot wall11_ring_walk
+# ---- (3) up the slope east of the chapter house (3 m rise in 4 m): style 2, no towers
+tap KeyB
+tap KeyB
+tap KeyB
+tap KeyB
+wait 2
+expect msg ~ straight, no towers
+cam ach+(-36,0,-8)^20 ach+(-36,0,-2)^0
+wait 4
+tap lmb
+wait 2
+cam ach+(-36,0,4)^20 ach+(-36,0,10)^0
+wait 4
+tap lmb
+wait 2
+tap Enter
+wait 6
+expect msg ~ built Curtain Wall
+expect vox@ach+(-36,0,1)^0.3 >= 10
+expect vox@ach+(-36,0,4)^0.3 >= 10
+expect vox@ach+(-36,0,7)^0.3 >= 10
+cam ach+(-48,0,4)^1.7 ach+(-36,0,4)^3
+wait 8
+shot wall11_slope
+# ---- (4) a block, a wall started on its top corner (Endpoint), a typed 12 m segment, undo
+pick 1M/Single Wall Block
+cam ach+(-54,0,-6)^3 ach+(-56,0,-1)^0
+wait 5
+tap lmb
+wait 3
+type 4,4,3 Enter
+wait 3
+let bx0 = lastx0
+let by1 = lasty1
+let bz0 = lastz0
+pick STRUCTURES/Curtain Wall
+cam (bx0-3,by1+4,bz0-6) (bx0+0.03,by1-0.04,bz0)
+wait 6
+expect msg ~ Endpoint
+tap lmb
+wait 2
+expect curtainpts == 1
+cam (bx0-3,by1+4,bz0-6) (bx0-12,by1-3,bz0-4)
+wait 4
+type 12 Enter
+wait 2
+expect curtainpts == 2
+let u1 = undo
+tap Enter
+wait 6
+expect msg ~ 12 m long
+expect undo == u1+1
+undo 1
+wait 4
+expect undo == u1

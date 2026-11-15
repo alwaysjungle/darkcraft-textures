@@ -1,0 +1,5 @@
+name Test volcanic
+biome volcanic
+seed 7
+size 1024
+height 128

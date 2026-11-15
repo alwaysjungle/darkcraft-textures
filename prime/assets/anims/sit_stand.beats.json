@@ -1,0 +1,219 @@
+{
+  "about": "sit down on a chair and stand back up: lean forward over the feet, lower under control onto the seat, rest, then lean and push up",
+  "rig": "mannequin",
+  "fps": 30,
+  "feel": "heavy",
+  "units": "leg",
+  "set": [
+    {
+      "box": [
+        0,
+        0.25,
+        -0.36
+      ],
+      "size": [
+        0.5,
+        0.5,
+        0.46
+      ]
+    }
+  ],
+  "beats": [
+    {
+      "t": 0,
+      "name": "stand",
+      "pose": "idle",
+      "targets": {
+        "foot.L": {
+          "pos": [
+            0.14,
+            0,
+            0.06
+          ],
+          "plant": true
+        },
+        "foot.R": {
+          "pos": [
+            -0.14,
+            0,
+            0.06
+          ],
+          "plant": true
+        }
+      }
+    },
+    {
+      "t": 16,
+      "name": "lean",
+      "targets": {
+        "chest": {
+          "bend": 30
+        },
+        "head": {
+          "bend": -14
+        },
+        "pelvis": {
+          "drop": 0.08,
+          "offset": [
+            0,
+            0,
+            -0.06
+          ]
+        },
+        "hand.L": {
+          "dir": [
+            0.12,
+            -0.35,
+            0.93
+          ],
+          "reach": 0.9,
+          "space": "rig:upperarm.L"
+        },
+        "hand.R": {
+          "dir": [
+            -0.12,
+            -0.35,
+            0.93
+          ],
+          "reach": 0.9,
+          "space": "rig:upperarm.R"
+        }
+      }
+    },
+    {
+      "t": 34,
+      "name": "lower",
+      "off_balance": true,
+      "targets": {
+        "pelvis": {
+          "drop": 0.36,
+          "offset": [
+            0,
+            0,
+            -0.28
+          ]
+        },
+        "chest": {
+          "bend": 36
+        },
+        "head": {
+          "bend": -16
+        }
+      }
+    },
+    {
+      "t": 42,
+      "name": "seated",
+      "pose": "sit",
+      "ease": "settle",
+      "events": [
+        "sit"
+      ]
+    },
+    {
+      "t": 70,
+      "name": "rest",
+      "targets": {
+        "head": {
+          "look": "camera",
+          "weight": 0.6
+        },
+        "chest": "hold",
+        "pelvis": "hold"
+      }
+    },
+    {
+      "t": 86,
+      "name": "lean_up",
+      "off_balance": true,
+      "ease": "inout",
+      "targets": {
+        "chest": {
+          "bend": 40
+        },
+        "head": {
+          "bend": -12,
+          "look": "off"
+        },
+        "pelvis": "hold",
+        "hand.L": "hold",
+        "hand.R": "hold"
+      }
+    },
+    {
+      "t": 98,
+      "name": "rise",
+      "ease": "inout",
+      "targets": {
+        "pelvis": {
+          "drop": 0.2,
+          "offset": [
+            0,
+            0,
+            -0.04
+          ],
+          "plant": false
+        },
+        "chest": {
+          "bend": 22
+        },
+        "hand.L": {
+          "dir": [
+            0.12,
+            -0.75,
+            0.55
+          ],
+          "reach": 0.92,
+          "space": "rig:upperarm.L"
+        },
+        "hand.R": {
+          "dir": [
+            -0.12,
+            -0.75,
+            0.55
+          ],
+          "reach": 0.92,
+          "space": "rig:upperarm.R"
+        }
+      }
+    },
+    {
+      "t": 116,
+      "name": "stand_up",
+      "pose": "idle",
+      "ease": "settle",
+      "targets": {
+        "foot.L": {
+          "pos": [
+            0.14,
+            0,
+            0.06
+          ],
+          "plant": true
+        },
+        "foot.R": {
+          "pos": [
+            -0.14,
+            0,
+            0.06
+          ],
+          "plant": true
+        }
+      }
+    },
+    {
+      "t": 128,
+      "name": "end",
+      "targets": {
+        "pelvis": "hold"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "kind": "breathe",
+      "amount": 0.5
+    }
+  ],
+  "secondary": "auto"
+}

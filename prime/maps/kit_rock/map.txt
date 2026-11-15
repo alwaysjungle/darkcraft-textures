@@ -1,0 +1,5 @@
+name Kit rock test
+biome kit
+seed 9
+size 1024
+height 400

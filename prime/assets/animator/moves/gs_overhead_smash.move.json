@@ -1,0 +1,7 @@
+{ "name": "gs_overhead_smash", "body": "mannequin_h180",
+  "weapon": {"kind": "greatsword", "mass_kg": 30, "len_m": 1.6},
+  "beats": [ {"name": "windup", "frames": 22}, {"name": "hold", "frames": 6}, {"name": "strike", "frames": 5},
+             {"name": "follow", "frames": 10}, {"name": "recover", "frames": 32} ],
+  "targets": [ {"beat": "hold", "weapon_tip": [0.2, 2.4, -0.3]}, {"beat": "strike", "weapon_tip": [0.0, 0.1, 1.5]} ],
+  "stance": {"feet": "wide", "plant": ["windup", "hold", "strike", "follow", "recover"]},
+  "style": {"exaggeration": 1.2, "commitment": 0.9} }

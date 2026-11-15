@@ -1,0 +1,401 @@
+# World Planner smoke test: the interactive placement flows through the real systems.
+# Run: target/debug/worldplanner.exe --script scripts/smoke.wps   (log + shots in scripts/out/)
+# Chapter house (ach = blueprint origin, metres): hall inside x 1..14, z 3..11, floor 0.5,
+# ceiling 7, flat roof 8; front wall z 2..3 with the door x 6.5..8.5; tower x 15..21, z 0..6,
+# 15 m tall. Front is -z.
+let p0 = pieces
+let u0 = undo
+
+# ---- Floor: a Column on the hall floor reaches the ceiling
+pick COLUMNS/Column
+cam ach+(4,2.5,5) ach+(4,0.5,8)
+let c0 = pieces:Column
+tap lmb
+expect msg ~ Column placed
+expect pieces:Column == c0+1
+expect undo == u0+1
+let cf = ground@ach+(4,1,8)
+expect y@@Column.p0 ~= cf 0.05
+let cc = y@ach+(0,7,0)
+expect y@@Column.hi ~= cc 0.35
+
+# ---- Wall: a Wall Torch on the hall's west wall
+pick Wall Torch
+cam ach+(5,2.5,9.5) ach+(1,2.5,9.5)
+let t0 = pieces:Torch
+tap lmb
+expect msg ~ Wall Torch placed
+expect pieces:Torch == t0+1
+
+# ---- Opening: a Pointed Arch fitted to the front door, clicked beside it
+pick Pointed Arch
+cam ach+(5.75,2,-5) ach+(5.75,2,2.2)
+let a0 = pieces:Pointed
+tap lmb
+expect msg ~ Pointed Arch placed
+expect pieces:Pointed == a0+1
+let dx = x@ach+(7.5,0,0)
+expect x@@Pointed ~= dx 0.3
+
+# ---- Trim: a Baseboard round the hall, clicked on the east wall
+pick Baseboard
+cam ach+(11,1.5,9) ach+(14,1,9)
+let b0 = pieces:Base
+tap lmb
+expect msg ~ Baseboard placed
+expect pieces:Base == b0+1
+
+# ---- Top: Battlements round the hall roof
+pick Battlements
+cam ach+(7,14,-3) ach+(7,8,5)
+let w0 = pieces:Crenel
+tap lmb
+expect msg ~ Battlements placed
+expect pieces:Crenel == w0+1
+
+# ---- Room: a Rib Vault under the hall ceiling
+pick Rib Vault
+cam ach+(7,3,5) ach+(7,7,7)
+let v0 = pieces:Vault
+tap lmb
+expect msg ~ Rib Vault placed
+expect pieces:Vault == v0+1
+cam ach+(12.5,2.2,4) ach+(3,2,10)
+shot hall_pieces
+
+# ---- E selects the new Column, the panel's Apply rebuilds it ruined (one undo step)
+pick COLUMNS/Column
+cam ach+(3.2,2,8) @Column.p0+(0,1.5,0)
+tap KeyE
+expect msg ~ selected Column
+expect sel == 1
+let cn = pieces:Column
+let eu = undo
+ruin 0.7
+apply
+wait 2
+expect pieces:Column == cn
+expect ruin:Column ~= 0.7 0.01
+expect undo == eu+1
+ruin 0
+deselect
+
+# ---- RMB removes the Wall Torch under the cursor
+pick Wall Torch
+cam ach+(5,2.5,9.5) ach+(1,2.5,9.5)
+let t1 = pieces:Torch
+tap rmb
+expect msg ~ removed Wall Torch
+expect pieces:Torch == t1-1
+
+# ---- Ground drag: an Iron Spear Fence west of the chapter house
+pick Iron Spear Fence
+let f0 = pieces:Spear
+drag ach+(-36,0,5)^4 ach+(-30,0,0)^0 ach+(-30,0,10)^0
+expect msg ~ Iron Spear Fence placed
+expect pieces:Spear == f0+1
+
+# ---- PATHS drag: a Lamp-lit Lane grades a gravel bed (material 4)
+pick Lamp-lit Lane
+let lane_mat = vox@ach+(-14,0,-7)^0.6
+let l0 = pieces:LampLn
+drag ach+(-14,0,-7.5)^16 ach+(-14,0,-2)^0 ach+(-14,0,-12)^0
+expect msg ~ Lamp-lit Lane placed
+expect pieces:LampLn == l0+1
+probe ach+(-14,0,-7)^0.6
+probe @LampLn.p1^0.6
+expect vox@ach+(-14,0,-7)^0.6 == 4
+expect vox@@LampLn.p0^0.6 == 4
+expect vox@@LampLn.p1^0.6 == 4
+
+# ---- Scatter: a Graveyard patch
+pick Scatter: Graveyard
+let s0 = pieces
+cam ach+(-26,0,-24)^7 ach+(-26,0,-14)^0
+tap lmb
+expect msg ~ pieces placed
+expect pieces >= s0+3
+
+# ---- Dress: Gothic Castle on the hamlet's Round Tower
+pick Dress: Gothic Castle
+let d0 = pieces
+cam hamlet+25*side+2*down^3 hamlet+25*side-14*down^3
+tap lmb
+expect msg ~ details placed
+expect pieces >= d0+4
+
+# ---- Kit with auto-dress: a Castle Keep from the KITS row
+pick KITS/Castle Keep
+let k0 = pieces
+let ku = undo
+cam ach+(-60,0,-30)^14 ach+(-60,0,-10)^0
+tap lmb
+expect msg ~ placed Castle Keep
+expect undo == ku+1
+expect pieces >= k0+5
+shot keep
+
+# ---- a ladder taller than 7.5 m up the tower front: rest ledges are walkable floors
+pick Wooden Ladder
+let ld0 = pieces:Ladder
+cam ach+(16.5,0,-6)^2 ach+(16.5,0,0.25)^2
+tap lmb
+expect msg ~ Wooden Ladder placed
+expect pieces:Ladder == ld0+1
+let lb = y@@Ladder.p0
+expect y@@Ladder.p1 >= lb+7.5
+expect floors:Ladder >= 2
+expect ledges:Ladder >= 2
+player @Ladder.f0+(0,0.4,0) walk
+camoff
+wait 45
+let ly = y@@Ladder.f0
+expect feet ~= ly 0.1
+shot ladder_ledge
+
+# ---- decks: a Stone Bridge off the hall's west wall top, a Wooden Walkway off the back
+pick Stone Bridge
+let sb0 = pieces:SBridge
+drag ach+(-6,0,-4)^11 ach+(0.5,8,6) ach+(-12,0,6)^0
+expect msg ~ Stone Bridge placed
+expect pieces:SBridge == sb0+1
+pick Wooden Walkway
+let ww0 = pieces:Walk
+drag ach+(16,0,20)^12 ach+(7,8,11.5) ach+(7,0,22)^0
+expect msg ~ Wooden Walkway placed
+expect pieces:Walk == ww0+1
+
+# ---- walking: stand on the lane, the bridge and the walkway
+player @LampLn^1 walk
+camoff
+wait 45
+let lg = ground@@LampLn^1
+expect feet ~= lg 0.55   # the player box rests on the highest voxel under its footprint
+expect walk == 1
+player 0.5*@SBridge.p0+0.5*@SBridge.p1+(0,0.5,0) walk
+wait 45
+let by = y@0.5*@SBridge.p0+0.5*@SBridge.p1
+expect feet ~= by 0.35
+let bg = ground@0.5*@SBridge.p0+0.5*@SBridge.p1
+expect feet >= bg+1.5
+shot bridge_walk
+player 0.5*@Walk.p0+0.5*@Walk.p1+(0,0.5,0) walk
+wait 45
+let wy = y@0.5*@Walk.p0+0.5*@Walk.p1
+expect feet ~= wy 0.35
+let wg = ground@0.5*@Walk.p0+0.5*@Walk.p1
+expect feet >= wg+1.5
+player @Column.p0+(0,1,-3) fly
+
+# ---- undo everything back to the start, then redo it all
+let p_end = pieces
+let u_end = undo
+undo all
+expect undo == u0
+expect pieces == p0
+expect vox@ach+(-14,0,-7)^0.6 == lane_mat
+shot undone
+redo all
+expect redo == 0
+expect undo == u_end
+expect pieces == p_end
+expect vox@ach+(-14,0,-7)^0.6 == 4
+
+# ---- regressions found by this harness
+# a stale selection (its piece undone) must not duplicate on Apply
+pick COLUMNS/Column
+cam ach+(3.2,2,8) @Column.p0+(0,1.5,0)
+tap KeyE
+expect sel == 1
+let sc0 = pieces:Column
+ruin 0.3
+apply
+wait 2
+undo 1
+expect pieces:Column == sc0
+apply
+wait 2
+expect pieces:Column == sc0
+ruin 0
+deselect
+# a click with a free cursor (e.g. on a panel button) must not place or remove a piece
+grab off
+cam ach+(4,2.5,5) ach+(10,0.5,8)
+let gc = pieces
+tap lmb
+expect pieces == gc
+cam ach+(3.2,2,8) @Column.p0+(0,1.5,0)
+tap rmb
+expect pieces == gc
+grab on
+# typing in a panel text box (keyboard captured) must not E-select
+kb on
+cam ach+(3.2,2,8) @Column.p0+(0,1.5,0)
+tap KeyE
+expect sel == 0
+kb off
+# ---- move (G), turn (R / Shift+R), duplicate (Ctrl+D) and delete (Delete) a placed piece
+pick COLUMNS/Column
+cam ach+(10,2.5,4.5) ach+(10,0.5,6)
+tap lmb
+expect msg ~ Column placed
+let mv_x = x@@Column.p0
+let mv_z = z@@Column.p0
+let mv_yaw = yaw:Column
+let mv_n = pieces
+let mv_u = undo
+cam ach+(10,2,4.5) @Column.p0+(0,1.5,0)
+tap KeyE
+expect sel == 1
+# G holds it (the original hides); LMB 2 m further east puts it down as one undo step
+tap KeyG
+expect msg ~ moving Column
+expect moving == 1
+expect pieces == mv_n-1
+cam ach+(12,2.5,4.5) ach+(12,0.5,6)
+wait 2
+tap lmb
+expect msg ~ Column moved
+expect moving == 0
+expect sel == 1
+expect pieces == mv_n
+expect undo == mv_u+1
+expect x@@Column.p0 ~= mv_x+2 0.01
+expect z@@Column.p0 ~= mv_z 0.01
+let mv_c = y@ach+(0,7,0)
+expect y@@Column.hi ~= mv_c 0.35
+# RMB while holding puts it back (no history)
+tap KeyG
+expect moving == 1
+cam ach+(12,2.5,4.5) ach+(6,0.5,6)
+wait 2
+tap rmb
+expect msg ~ move cancelled
+expect moving == 0
+expect sel == 1
+expect pieces == mv_n
+expect undo == mv_u+1
+expect x@@Column.p0 ~= mv_x+2 0.01
+# R turns the selected piece 15 degrees (one undo step)
+tap KeyR
+expect msg ~ Column turned 15 deg
+expect yaw:Column ~= mv_yaw+15 0.1
+expect undo == mv_u+2
+expect pieces == mv_n
+# Ctrl+D holds a copy (the original stays), Shift+R turns the copy 90 more, LMB places it
+press ControlLeft
+tap KeyD
+release ControlLeft
+expect moving == 1
+expect pieces == mv_n
+press ShiftLeft
+tap KeyR
+release ShiftLeft
+cam ach+(10,2.5,4.5) ach+(8,0.5,6)
+wait 2
+tap lmb
+expect msg ~ Column duplicated
+expect pieces == mv_n+1
+expect undo == mv_u+3
+expect yaw:Column ~= mv_yaw+105 0.1
+expect x@@Column.p0 ~= mv_x-2 0.01
+# undo the three steps (one Column at its first spot), then redo them
+undo 3
+wait 3
+expect pieces == mv_n
+expect undo == mv_u
+expect x@@Column.p0 ~= mv_x 0.01
+expect yaw:Column ~= mv_yaw 0.1
+redo 3
+wait 3
+expect pieces == mv_n+1
+expect undo == mv_u+3
+expect x@@Column.p0 ~= mv_x-2 0.01
+expect yaw:Column ~= mv_yaw+105 0.1
+# Delete removes the selected copy (one undo step)
+cam ach+(10,2,4.5) @Column.p0+(0,1.5,0)
+tap KeyE
+expect sel == 1
+tap Delete
+expect msg ~ removed Column
+expect pieces == mv_n
+expect undo == mv_u+4
+expect sel == 0
+cam ach+(12.5,2.2,4) ach+(6,1.5,7)
+shot move_columns
+# ---- a Wall Torch moved from the west wall to the east wall; wall pieces don't turn
+pick Wall Torch
+cam ach+(5,2.5,9.5) ach+(1,2.5,9.5)
+tap lmb
+expect msg ~ Wall Torch placed
+let mt_n = pieces:Torch
+let mt_u = undo
+let mt_x = x@@Torch.p0
+cam ach+(4,2.5,9.5) @Torch
+tap KeyE
+expect sel == 1
+tap KeyR
+expect msg ~ it can't turn
+expect undo == mt_u
+tap KeyG
+cam ach+(10,1.5,9) ach+(14,1.5,9)
+wait 2
+tap lmb
+expect msg ~ Wall Torch moved
+expect pieces:Torch == mt_n
+expect undo == mt_u+1
+let mt_e = x@ach+(14,0,0)
+expect x@@Torch.p0 ~= mt_e 0.05
+expect x@@Torch.p0 >= mt_x+12
+# ---- the Iron Spear Fence (a Ground run) moved 4 m east: its posts re-ground on the terrain
+pick Iron Spear Fence
+let mf_n = pieces:Spear
+let mf_u = undo
+let mf_x = x@@Spear.p0
+let mf_z = z@@Spear.p0
+cam ach+(-30,0,4.5)^7 @Spear
+tap KeyE
+expect sel == 1
+cam ach+(-30,0,4.5)^7 ach+(-30,0,5)^0
+tap KeyG
+wait 2
+cam ach+(-26,0,4.5)^7 ach+(-26,0,5)^0
+wait 2
+tap lmb
+expect msg ~ Iron Spear Fence moved
+expect pieces:Spear == mf_n
+expect undo == mf_u+1
+expect x@@Spear.p0 ~= mf_x+4 0.01
+expect z@@Spear.p0 ~= mf_z 0.01
+let mf_g = ground@@Spear.p0^0.5
+expect y@@Spear.p0 ~= mf_g 0.3
+probe @Spear.p0
+# ---- an Iron Railing (a Line run) moved 4 m toward -z keeps its shape
+pick Iron Railing
+let mr_n = pieces:Rail
+drag ach+(-27,0,5)^4 ach+(-24,0,2)^0 ach+(-24,0,8)^0
+expect msg ~ Iron Railing placed
+expect pieces:Rail == mr_n+1
+let mr_u = undo
+let mr_x = x@@Rail.p0
+let mr_z0 = z@@Rail.p0
+let mr_z1 = z@@Rail.p1
+cam ach+(-24,0,4.5)^7 @Rail
+tap KeyE
+expect sel == 1
+cam ach+(-24,0,4.5)^7 ach+(-24,0,5)^0
+tap KeyG
+wait 2
+cam ach+(-24,0,0.5)^7 ach+(-24,0,1)^0
+wait 2
+tap lmb
+expect msg ~ Iron Railing moved
+expect pieces:Rail == mr_n+1
+expect undo == mr_u+1
+expect x@@Rail.p0 ~= mr_x 0.01
+expect z@@Rail.p0 ~= mr_z0-4 0.01
+expect z@@Rail.p1 ~= mr_z1-4 0.01
+cam ach+(-34,0,-6)^6 ach+(-27,0,3)^0
+shot move_runs
+deselect
+log done

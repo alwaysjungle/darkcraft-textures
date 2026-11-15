@@ -1,0 +1,13 @@
+{
+  "about": "fighting guard: staggered stance (left foot forward), knees bent, hands up by the chin, chest turned a little",
+  "units": "leg",
+  "targets": {
+    "foot.L": { "pos": [0.15, 0, 0.17], "plant": true },
+    "foot.R": { "pos": [-0.16, 0, -0.17], "plant": true },
+    "pelvis": { "drop": 0.07, "twist": -12 },
+    "chest": { "bend": 8, "twist": -8 },
+    "head": { "bend": 6 },
+    "hand.L": { "dir": [-0.45, 0.4, 0.8], "reach": 0.6, "space": "rig:upperarm.L" },
+    "hand.R": { "dir": [0.5, 0.35, 0.78], "reach": 0.5, "space": "rig:upperarm.R" }
+  }
+}

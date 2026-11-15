@@ -1,0 +1,79 @@
+{
+ "about": "craft kit v0 on the Craft proof corner (medium.rs kit_spawn): pom-pom trees on dry, gentle ground; cotton clouds on strings; three clusters around the proof lake (ab_craft view), clear of the camera corridor x 228..252",
+ "scatter": [
+  {
+   "kind": "pompom_tree",
+   "count": 140,
+   "area": [
+    8,
+    8,
+    376,
+    376
+   ],
+   "min_h": 0.5,
+   "max_h": 60,
+   "max_slope": 0.45,
+   "s": 1.25,
+   "seed": 11
+  },
+  {
+   "kind": "cloud",
+   "count": 10,
+   "area": [
+    -200,
+    -200,
+    584,
+    584
+   ],
+   "min_h": -1000,
+   "s": 2.2,
+   "seed": 5,
+   "max_slope": 100
+  },
+  {
+   "kind": "pompom_tree",
+   "min_h": 0.5,
+   "max_h": 60,
+   "max_slope": 0.45,
+   "s": 1.25,
+   "count": 16,
+   "area": [
+    175,
+    250,
+    228,
+    330
+   ],
+   "seed": 23
+  },
+  {
+   "kind": "pompom_tree",
+   "min_h": 0.5,
+   "max_h": 60,
+   "max_slope": 0.45,
+   "s": 1.25,
+   "count": 16,
+   "area": [
+    252,
+    250,
+    310,
+    330
+   ],
+   "seed": 29
+  },
+  {
+   "kind": "pompom_tree",
+   "min_h": 0.5,
+   "max_h": 60,
+   "max_slope": 0.45,
+   "s": 1.25,
+   "count": 20,
+   "area": [
+    190,
+    200,
+    300,
+    262
+   ],
+   "seed": 31
+  }
+ ]
+}

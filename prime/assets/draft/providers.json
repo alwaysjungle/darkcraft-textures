@@ -1,0 +1,110 @@
+{
+  "about": "Motion-draft providers for anim.draft (docs/DRAFT.md). A provider only DRAFTS; GOAL keeps the rig, the solve, the laws and the report. A provider is an outside program that leaves skeleton.json, root_positions.f32 and local_rotations_xyzw.f32 in its job folder.",
+  "default": "kimodo",
+  "default_rig": "kata3_m",
+  "archive": "E:/Animation Tests",
+  "server_idle_s": 600,
+  "providers": {
+    "kimodo": {
+      "kind": "kimodo-cli",
+      "about": "GPU build (Vulkan, RTX 4090): the text model stays in VRAM (chunk 32); a warm draft takes about 1.5 s",
+      "exe": "D:/AI_Anim/kimodo.cpp/build-vk/Release/kmd-generate.exe",
+      "dll_dir": "D:/AI_Anim/kimodo.cpp/build-vk/bin/Release",
+      "motion": "D:/AI_Anim/kimodo_models/kimodo-soma-rp-v1.1-f32.gguf",
+      "text": "D:/AI_Anim/kimodo_models/text_q8_0",
+      "model": "nvidia/Kimodo-SOMA-RP-v1.1@6c9233af + LLM2Vec Meta-Llama-3-8B-Instruct (mntp + supervised), q8_0",
+      "skeleton": "assets/draft/skeletons/soma30.json",
+      "fps": 30,
+      "steps": 50,
+      "max_frames": 300,
+      "timeout_s": 900,
+      "server": true,
+      "env": {
+        "KIMODO_TEXT_LAYER_CHUNK": "32"
+      },
+      "honours": [
+        "prompt",
+        "frames",
+        "seconds",
+        "seed",
+        "steps"
+      ],
+      "cannot": [
+        "key_poses",
+        "path",
+        "end_effectors"
+      ],
+      "joint_map": {
+        "hip.L": "LeftLeg",
+        "hip.R": "RightLeg",
+        "knee.L": "LeftShin",
+        "knee.R": "RightShin",
+        "ankle.L": "LeftFoot",
+        "ankle.R": "RightFoot",
+        "ball.L": "LeftToeBase",
+        "ball.R": "RightToeBase",
+        "shoulder.L": "LeftArm",
+        "shoulder.R": "RightArm",
+        "elbow.L": "LeftForeArm",
+        "elbow.R": "RightForeArm",
+        "wrist.L": "LeftHand",
+        "wrist.R": "RightHand",
+        "tip.L": "LeftHandMiddleEnd",
+        "tip.R": "RightHandMiddleEnd",
+        "neck": "Neck1",
+        "head": "Head",
+        "chest": "Chest"
+      },
+      "licence": "Kimodo SOMA weights: NVIDIA Open Model License (commercial use permitted by the model licence). Text encoder: Meta Llama 3 Community License, accepted by the user (Built with Meta Llama 3). kimodo.cpp: Apache-2.0."
+    },
+    "kimodo-cpu": {
+      "kind": "kimodo-cli",
+      "about": "CPU build (D:/AI_Anim/kimodo.cpp/build), about 46 s a draft; the fallback when the GPU is busy",
+      "exe": "D:/AI_Anim/kimodo.cpp/build/Release/kmd-generate.exe",
+      "dll_dir": "D:/AI_Anim/kimodo.cpp/build/bin/Release",
+      "motion": "D:/AI_Anim/kimodo_models/kimodo-soma-rp-v1.1-f32.gguf",
+      "text": "D:/AI_Anim/kimodo_models/text_q8_0",
+      "model": "nvidia/Kimodo-SOMA-RP-v1.1@6c9233af + LLM2Vec Meta-Llama-3-8B-Instruct (mntp + supervised), q8_0",
+      "skeleton": "assets/draft/skeletons/soma30.json",
+      "fps": 30,
+      "steps": 50,
+      "max_frames": 300,
+      "timeout_s": 900,
+      "server": true,
+      "honours": [
+        "prompt",
+        "frames",
+        "seconds",
+        "seed",
+        "steps"
+      ],
+      "cannot": [
+        "key_poses",
+        "path",
+        "end_effectors"
+      ],
+      "joint_map": {
+        "hip.L": "LeftLeg",
+        "hip.R": "RightLeg",
+        "knee.L": "LeftShin",
+        "knee.R": "RightShin",
+        "ankle.L": "LeftFoot",
+        "ankle.R": "RightFoot",
+        "ball.L": "LeftToeBase",
+        "ball.R": "RightToeBase",
+        "shoulder.L": "LeftArm",
+        "shoulder.R": "RightArm",
+        "elbow.L": "LeftForeArm",
+        "elbow.R": "RightForeArm",
+        "wrist.L": "LeftHand",
+        "wrist.R": "RightHand",
+        "tip.L": "LeftHandMiddleEnd",
+        "tip.R": "RightHandMiddleEnd",
+        "neck": "Neck1",
+        "head": "Head",
+        "chest": "Chest"
+      },
+      "licence": "Kimodo SOMA weights: NVIDIA Open Model License (commercial use permitted by the model licence). Text encoder: Meta Llama 3 Community License, accepted by the user (Built with Meta Llama 3). kimodo.cpp: Apache-2.0."
+    }
+  }
+}

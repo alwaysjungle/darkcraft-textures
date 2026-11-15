@@ -1,0 +1,12 @@
+{
+  "about": "idle: breathing and a slow weight shift from foot to foot, a loop",
+  "rig": "mannequin", "fps": 30, "loop": true, "length": 96, "feel": "natural", "units": "leg",
+  "beats": [
+    { "t": 0, "name": "over_left", "pose": "idle", "ease": "sine",
+      "targets": { "pelvis": { "offset": [0.03, 0, 0], "lean": -2.5, "twist": 2 }, "chest": { "lean": 2, "twist": -1.5 }, "head": { "lean": -1 } } },
+    { "t": 48, "name": "over_right", "ease": "sine",
+      "targets": { "pelvis": { "offset": [-0.03, 0, 0.005], "lean": 2.5, "twist": -2 }, "chest": { "lean": -2, "twist": 1.5 }, "head": { "lean": 1 } } }
+  ],
+  "layers": [ { "kind": "breathe", "amount": 0.6 }, { "kind": "look_at", "target": "camera", "weight": 0.35 } ],
+  "secondary": "auto"
+}

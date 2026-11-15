@@ -1,0 +1,7 @@
+{
+  "title":       { "file": "audio/music/title.ogg",       "loop_start": 0.0, "loop_end": 59.5,  "crossfade": 1.5, "volume": 0.8 },
+  "course":      { "file": "audio/music/course.ogg",      "loop_start": 0.0, "loop_end": 119.5, "crossfade": 1.5, "volume": 0.75 },
+  "boss":        { "file": "audio/music/boss.ogg",        "loop_start": 0.0, "loop_end": 86.5,  "crossfade": 1.0, "volume": 0.8 },
+  "cave":        { "file": "audio/music/cave.ogg",        "loop_start": 0.0, "loop_end": 54.5,  "crossfade": 2.0, "volume": 0.7 },
+  "sun_fanfare": { "file": "audio/music/sun_fanfare.ogg", "loop": false, "volume": 0.9, "duck_music": true }
+}

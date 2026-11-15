@@ -1,0 +1,11 @@
+{
+  "about": "relaxed stand: feet under the hips, soft knees, arms hanging with a little bend (units: leg = rest hip height)",
+  "units": "leg",
+  "targets": {
+    "foot.L": { "pos": [0.13, 0, 0.02], "plant": true },
+    "foot.R": { "pos": [-0.13, 0, -0.01], "plant": true },
+    "pelvis": { "drop": 0.012 },
+    "hand.L": { "dir": [0.12, -1, 0.1], "reach": 0.96, "space": "rig:upperarm.L" },
+    "hand.R": { "dir": [-0.12, -1, 0.08], "reach": 0.96, "space": "rig:upperarm.R" }
+  }
+}

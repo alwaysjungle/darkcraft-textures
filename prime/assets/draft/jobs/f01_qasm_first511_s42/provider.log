@@ -1,0 +1,3 @@
+text tokens 3210 (with BOS), cap 512
+text truncated to the first 512 tokens (with BOS)
+generated 96 frames with 30 joints

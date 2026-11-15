@@ -1,0 +1,44 @@
+# ── LAWS specific to the mace
+q.law(Physics.grip_torque_limit('hand_R', max_nm=95))        # past this, he can't stop it
+q.law(Physics.grip_torque_limit('hand_L', max_nm=55))
+q.law(Physics.centripetal_pull('mace.head', on='com'))       # spinning head drags his body outward
+q.law(Physics.head_drives_handle(lag=1))                     # once committed, head leads, hands follow
+q.law(Physics.no_head_clip('pelvis','thigh_*','foot_*', margin=0.06))
+
+# ═══════════════════════  MACE TRACK · key per frame range  ═══════════════════════
+q.mace_track([
+#  frame  phase          head_pos (x,y,z)       head_dist  handle (x,y,z)          pitch   yaw   roll   v      torque  pull   note
+  (  0, 'ready',        ( 0.42,-0.78, 0.38),   0.97,      ( 0.22,-0.18, 0.20),    -28,   +15,    0,   0.0,   44,     0,  'low, angled down, tip 0.18m off floor'),
+  (  4, 'A.anticip',    ( 0.55,-0.72, 0.10),   0.91,      ( 0.26,-0.16, 0.12),    -40,   -35,   10,   1.1,   50,     8,  'starts drifting back, head lags hands 1f'),
+  (  8, 'A.anticip',    ( 0.68,-0.60,-0.42),   1.00,      ( 0.30,-0.10,-0.08),    -48,   -95,   18,   2.4,   58,    22,  'behind him; head farthest from target'),
+  ( 10, 'A.hold',       ( 0.66,-0.62,-0.46),   1.03,      ( 0.30,-0.10,-0.10),    -50,  -100,   18,   0.3,   61,     3,  'cocked; hands brace against head weight'),
+  ( 13, 'A.commit',     ( 0.64,-0.60,-0.44),   0.99,      ( 0.28,-0.08,-0.08),    -49,   -98,   16,   0.8,   62,     5,  'COMMIT: no cancel after this'),
+  ( 15, 'A.strike',     ( 0.70,-0.30, 0.05),   0.76,      ( 0.22, 0.00, 0.18),    -22,   -40,    8,   8.6,   88,   210,  'handle leads, head 1f behind'),
+  ( 17, 'A.strike',     ( 0.25, 0.20, 0.78),   0.84,      ( 0.05, 0.12, 0.30),    +14,    +5,    0,  14.0,   94,   390,  'peak speed, crossing centerline'),
+  ( 19, 'A.contact',    (-0.30, 0.55, 0.80),   1.02,      (-0.08, 0.22, 0.32),    +34,   +38,   -6,  12.1,   92,   305,  'IMPACT at sweet spot 0.95; hitstop 4f'),
+  ( 23, 'A.overrun',    (-0.62, 0.68, 0.40),   1.00,      (-0.18, 0.28, 0.20),    +46,   +72,  -12,   9.4,   95,   240,  'grip at torque limit; hands lose the head'),
+  ( 26, 'A.overrun',    (-0.80, 0.45,-0.05),   0.92,      (-0.24, 0.18, 0.04),    +28,  +108,  -18,   6.0,   80,   150,  'drags torso +14°, COM leaves polygon'),
+  ( 29, 'A.overrun',    (-0.78, 0.10,-0.30),   0.84,      (-0.26, 0.06,-0.04),     +6,  +128,  -20,   3.2,   66,    55,  'forced step foot_R 0.22m'),
+  ( 32, 'A.recover',    (-0.70,-0.25,-0.20),   0.75,      (-0.22,-0.04, 0.02),    -18,  +118,  -14,   1.4,   52,    12,  'left hand regrips at 0.42'),
+  ( 40, 'A.recover',    (-0.45,-0.72, 0.30),   0.90,      (-0.18,-0.16, 0.18),    -30,   +40,   -6,   0.4,   46,     0,  'ends low LEFT: wrong side for him'),
+
+  ( 44, 'B.loop',       (-0.50,-0.20,-0.10),   0.55,      (-0.12, 0.05, 0.04),    +15,   +60,    0,   4.8,   70,   110,  'reuses 45% of overrun momentum'),
+  ( 48, 'B.loop',       (-0.10, 0.70,-0.40),   0.81,      ( 0.02, 0.38,-0.02),    +72,    +5,    0,   6.5,   82,   180,  'rising over left shoulder'),
+  ( 52, 'B.hold',       ( 0.05, 1.05,-0.30),   1.09,      ( 0.04, 0.52, 0.02),   +112,     0,    0,   0.6,   78,     4,  'apex, head BEHIND his head, bell tipped back'),
+  ( 58, 'B.commit',     ( 0.05, 1.06,-0.32),   1.11,      ( 0.04, 0.53, 0.02),   +114,     0,    0,   0.0,   79,     0,  'COMMIT: tremble in fore/hands'),
+  ( 60, 'B.strike',     ( 0.04, 0.95, 0.55),   1.10,      ( 0.04, 0.48, 0.30),    +62,     0,    0,  10.8,   90,   330,  'gravity assist, hands drive down'),
+  ( 62, 'B.strike',     ( 0.03, 0.10, 1.00),   1.00,      ( 0.03, 0.14, 0.44),     -8,     0,    0,  16.5,   95,   520,  'peak speed, head leads hands by 1f'),
+  ( 63, 'B.contact',    ( 0.02,-0.82, 0.95),   1.26,      ( 0.02,-0.12, 0.48),    -58,     0,    0,   0.0,   95,     0,  'IMPACT stone; recoil 0.08m, hands sting'),
+  ( 71, 'B.stuck',      ( 0.02,-0.86, 0.94),   1.27,      ( 0.02,-0.20, 0.46),    -62,     0,    4,   0.0,   40,     0,  'head pinned in the crack'),
+  ( 84, 'B.recover',    ( 0.02,-0.86, 0.94),   1.27,      ( 0.06,-0.05, 0.36),    -45,    +5,    4,   0.1,   88,     0,  'levers up: head is the pivot, handle rises'),
+  ( 90, 'B.recover',    ( 0.25,-0.80, 0.70),   1.09,      ( 0.16,-0.14, 0.26),    -34,   +10,    2,   0.9,   60,     0,  'drags it back toward his right'),
+  ( 96, 'ready',        ( 0.42,-0.78, 0.38),   0.97,      ( 0.22,-0.18, 0.20),    -28,   +15,    0,   0.0,   44,     0,  'back to ready'),
+], interpolate=Physics.integrate_between_keys)   # engine fills between keys by real dynamics, not splines
+
+# ── BODY REACTIONS driven by the mace, not hand-animated
+q.react('com',      to='mace.pull',     gain=1.0)          # centripetal pull shifts his COM
+q.react('spine_02', to='mace.torque',   counter=0.35)      # leans away to counter the head
+q.react('pelvis',   to='mace.inertia',  yaw_drag=True)     # hips get dragged by spin
+q.react('hand_*',   to='mace.recoil',   sting=Physics.from_sweet_spot())  # off sweet spot = jolt
+q.react('foot_*',   to='com_exit',      forced_step=True)  # loses the polygon → must step
+

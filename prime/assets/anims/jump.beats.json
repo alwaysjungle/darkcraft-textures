@@ -1,0 +1,37 @@
+{
+  "about": "standing jump: anticipation crouch with the arms swung back, explosive take-off with the arms thrown forward and up, tuck at the apex, heavy landing, absorb and recover",
+  "rig": "mannequin", "fps": 30, "units": "leg",
+  "feel": { "preset": "natural", "lift": 0.05 },
+  "beats": [
+    { "t": 0, "name": "stand", "pose": "idle" },
+    { "t": 12, "name": "crouch", "ease": "inout", "hold": 2, "targets": {
+        "pelvis": { "drop": 0.3, "offset": [0, 0, -0.05] }, "chest": { "bend": 32 }, "head": { "bend": -20 },
+        "hand.L": { "dir": [0.15, -0.8, -0.55], "reach": 0.97, "space": "rig:upperarm.L" },
+        "hand.R": { "dir": [-0.15, -0.8, -0.55], "reach": 0.97, "space": "rig:upperarm.R" } } },
+    { "t": 21, "name": "takeoff", "ease": "inout", "events": ["takeoff"], "targets": {
+        "root": { "pos": [0, 0, 0] }, "foot.L": "planted", "foot.R": "planted",
+        "pelvis": { "drop": -0.03, "offset": [0, 0, 0.03] }, "chest": { "bend": -4 }, "head": { "bend": -6 },
+        "hand.L": { "dir": [0.1, 0.55, 0.83], "reach": 0.95, "space": "rig:upperarm.L" },
+        "hand.R": { "dir": [-0.1, 0.55, 0.83], "reach": 0.95, "space": "rig:upperarm.R" } } },
+    { "t": 32, "name": "apex", "ease": "out", "targets": {
+        "root": { "pos": [0, 0.42, 0.06], "ease": "out" },
+        "pelvis": { "drop": 0.12, "offset": [0, 0, 0] }, "chest": { "bend": 12 }, "head": { "bend": 0 },
+        "foot.L": { "pos": [0.13, 0.24, 0.08] }, "foot.R": { "pos": [-0.13, 0.24, 0.04] },
+        "hand.L": { "dir": [0.3, 0.3, 0.9], "reach": 0.9, "space": "rig:upperarm.L" },
+        "hand.R": { "dir": [-0.3, 0.3, 0.9], "reach": 0.9, "space": "rig:upperarm.R" } } },
+    { "t": 43, "name": "land", "ease": "in", "events": ["land"], "targets": {
+        "root": { "pos": [0, 0, 0.12], "ease": "in" },
+        "foot.L": { "pos": [0.13, 0, 0.02], "plant": true }, "foot.R": { "pos": [-0.13, 0, -0.01], "plant": true },
+        "pelvis": { "drop": 0.08 }, "chest": { "bend": 14 },
+        "hand.L": { "dir": [0.35, -0.2, 0.9], "reach": 0.9, "space": "rig:upperarm.L" },
+        "hand.R": { "dir": [-0.35, -0.2, 0.9], "reach": 0.9, "space": "rig:upperarm.R" } } },
+    { "t": 49, "name": "absorb", "ease": "out", "targets": {
+        "pelvis": { "drop": 0.27, "offset": [0, 0, -0.04] }, "chest": { "bend": 30 }, "head": { "bend": -15 },
+        "hand.L": { "dir": [0.25, -0.65, 0.7], "reach": 0.9, "space": "rig:upperarm.L" },
+        "hand.R": { "dir": [-0.25, -0.65, 0.7], "reach": 0.9, "space": "rig:upperarm.R" } } },
+    { "t": 64, "name": "recover", "pose": "idle", "ease": "settle" },
+    { "t": 74, "name": "end", "pose": "idle" }
+  ],
+  "layers": [ { "kind": "breathe", "amount": 0.5 } ],
+  "secondary": "auto"
+}

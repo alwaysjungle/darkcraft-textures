@@ -1,0 +1,381 @@
+{
+  "about": "a person does the moonwalk dance: sliding backward across the floor, one foot flat and gliding back while the other foot stays on its toes, switching feet smoothly.",
+  "caught": [
+    {
+      "lesson": 13,
+      "name": "a-living-body-is-never-still",
+      "times": 1,
+      "what": [
+        "the raw pass broke it (stiff belly arch.L arch.R toes.big.0.L toes.big.0.R toes.index.0.L); with the lesson in force it does not"
+      ]
+    }
+  ],
+  "date": "2026-11-14",
+  "discipline": "draft",
+  "fps": 30.0,
+  "frames": 180,
+  "gaps": [
+    {
+      "frames": [
+        0,
+        49
+      ],
+      "max_deg": 13.1,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        70,
+        78
+      ],
+      "max_deg": 34.9,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        89,
+        92
+      ],
+      "max_deg": 18.6,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        94,
+        105
+      ],
+      "max_deg": 37.8,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        109,
+        128
+      ],
+      "max_deg": 35.7,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        132,
+        137
+      ],
+      "max_deg": 30.9,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        140,
+        144
+      ],
+      "max_deg": 21.5,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        156,
+        164
+      ],
+      "max_deg": 28.7,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        70,
+        129
+      ],
+      "max_deg": 39.1,
+      "segment": "foot.R",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        135,
+        173
+      ],
+      "max_deg": 45.4,
+      "segment": "foot.R",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        86,
+        90
+      ],
+      "segment": "foot.L",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    },
+    {
+      "frames": [
+        68,
+        73
+      ],
+      "segment": "foot.R",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    },
+    {
+      "frames": [
+        77,
+        81
+      ],
+      "segment": "foot.R",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    },
+    {
+      "frames": [
+        158,
+        164
+      ],
+      "segment": "foot.R",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    }
+  ],
+  "locked": {
+    "fails": [
+      "balance 47 frames"
+    ],
+    "follow": {
+      "hand_miss_cm": 3.0,
+      "hips_miss_cm": 0.4,
+      "mean_deg": 5.6,
+      "score": 83.2,
+      "segments": [
+        {
+          "frame": 111,
+          "max_deg": 1.8,
+          "mean_deg": 0.5,
+          "segment": "trunk"
+        },
+        {
+          "frame": 116,
+          "max_deg": 6.2,
+          "mean_deg": 2.5,
+          "segment": "head"
+        },
+        {
+          "frame": 144,
+          "max_deg": 4.9,
+          "mean_deg": 1.2,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 156,
+          "max_deg": 4.7,
+          "mean_deg": 1.4,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 154,
+          "max_deg": 7.8,
+          "mean_deg": 2.9,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 158,
+          "max_deg": 5.4,
+          "mean_deg": 2.1,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 179,
+          "max_deg": 11.6,
+          "mean_deg": 5.4,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 58,
+          "max_deg": 11.1,
+          "mean_deg": 5.1,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 0,
+          "max_deg": 11.4,
+          "mean_deg": 5.6,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 0,
+          "max_deg": 10.8,
+          "mean_deg": 5.3,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 96,
+          "max_deg": 37.8,
+          "mean_deg": 15.6,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 166,
+          "max_deg": 45.4,
+          "mean_deg": 19.6,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "hints": [
+      "foot.R slides 0.7 cm, frames 113-121 (beat 'f113'): the leg cannot hold the plant; bring the plant closer or lower pelvis.drop",
+      "lid.out.R pops 12 deg at frame 156 (beat 'f156'), far more than the frames around it: a flip or a cut; ease into it (inout) or check its pole",
+      "lid.mid.L pops 12 deg at frame 156 (beat 'f156'), far more than the frames around it: a flip or a cut; ease into it (inout) or check its pole",
+      "off balance frame 93 (beat 'f93'): the centre of mass is up to 27 cm outside the support; widen the stance, move pelvis.offset over the feet, or mark the beat off_balance",
+      "off balance frames 104-114 (beat 'f104'): the centre of mass is up to 27 cm outside the support; widen the stance, move pelvis.offset over the feet, or mark the beat off_balance",
+      "foot.L falls 7 cm short of its target at frame 93 (beat 'f93'): out of reach; bring it closer, use reach under 1, or bend the chest toward it"
+    ],
+    "lessons": {
+      "broken": [
+        {
+          "fail": "balance 47 frames",
+          "lesson": 12,
+          "name": "weight-stays-over-the-feet"
+        }
+      ],
+      "held": [
+        {
+          "bone": "foot.L",
+          "deg": 2.1,
+          "frames": [
+            67,
+            68
+          ],
+          "lesson": 20,
+          "name": "nothing-goes-under-the-floor"
+        },
+        {
+          "bone": "foot.R",
+          "deg": 1.6,
+          "frames": [
+            67,
+            69
+          ],
+          "lesson": 20,
+          "name": "nothing-goes-under-the-floor"
+        }
+      ],
+      "in_force": 20
+    },
+    "pass": false,
+    "score": 52.5
+  },
+  "notes": [
+    [
+      0,
+      "draft: planted foot slides 28 mm"
+    ]
+  ],
+  "raw": {
+    "fails": [
+      "floor foot.L 2.0 cm",
+      "floor foot.R 2.0 cm",
+      "balance 47 frames",
+      "still belly calf.L arch.L arch.R ribs.L ribs.R sternum hand.L hand.R wrist.L wrist.R thenar.L thenar.R hypothenar.L hypothenar.R web.L web.R"
+    ],
+    "follow": {
+      "hand_miss_cm": 1.8,
+      "hips_miss_cm": 0.7,
+      "mean_deg": 5.3,
+      "score": 84.0,
+      "segments": [
+        {
+          "frame": 112,
+          "max_deg": 1.3,
+          "mean_deg": 0.3,
+          "segment": "trunk"
+        },
+        {
+          "frame": 133,
+          "max_deg": 5.6,
+          "mean_deg": 2.2,
+          "segment": "head"
+        },
+        {
+          "frame": 79,
+          "max_deg": 4.0,
+          "mean_deg": 1.2,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 159,
+          "max_deg": 3.3,
+          "mean_deg": 1.1,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 125,
+          "max_deg": 4.6,
+          "mean_deg": 2.1,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 145,
+          "max_deg": 4.7,
+          "mean_deg": 1.8,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 174,
+          "max_deg": 12.0,
+          "mean_deg": 5.1,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 53,
+          "max_deg": 11.3,
+          "mean_deg": 4.9,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 17,
+          "max_deg": 11.5,
+          "mean_deg": 5.2,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 39,
+          "max_deg": 11.1,
+          "mean_deg": 5.0,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 72,
+          "max_deg": 35.5,
+          "mean_deg": 15.6,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 166,
+          "max_deg": 45.3,
+          "mean_deg": 19.7,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "pass": false,
+    "score": 46.3,
+    "would_break": [
+      {
+        "fail": "stiff belly arch.L arch.R toes.big.0.L toes.big.0.R toes.index.0.L",
+        "hint": "belly, arch.L, arch.R, toes.big.0.L, toes.big.0.R, toes.index.0.L and 109 more hold dead still (the longest: belly for 179 frames from frame 1): nothing to write: the engine adds it. If this fails, a bone is being held from outside the clip (a joint-mod set to a fixed value)",
+        "lesson": 13,
+        "name": "a-living-body-is-never-still"
+      }
+    ],
+    "would_hold": []
+  },
+  "rig": "kata3_m",
+  "scale": {
+    "arms": 1.0,
+    "body": 1.0
+  },
+  "source": "draft",
+  "track": "draft_moonwalk_a_s7",
+  "uncovered": []
+}

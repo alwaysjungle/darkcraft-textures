@@ -1,0 +1,4 @@
+# maps_look: the Maps window (start with --maps): the biome picker
+player ach+(-160,0,100)^2 fly
+wait 60
+shot maps_window

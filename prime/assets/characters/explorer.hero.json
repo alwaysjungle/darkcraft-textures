@@ -1,0 +1,11 @@
+{
+  "height": 1.1,
+  "copper": [0.74, 0.38, 0.21], "visor": [1.0, 0.45, 0.07], "visor_glow": 0.9,
+  "coat": [0.05, 0.37, 0.40], "coat_hem": [0.035, 0.27, 0.30], "scarf": [0.86, 0.38, 0.12],
+  "mitten": [0.63, 0.51, 0.39], "boot": [0.05, 0.37, 0.40], "toe": [0.40, 0.25, 0.14], "sole": [0.55, 0.42, 0.28],
+  "leg": [0.24, 0.14, 0.09], "satchel": [0.38, 0.21, 0.10], "button": [0.80, 0.66, 0.47], "sprout": [0.36, 0.62, 0.24],
+  "puff": [0.88, 0.82, 0.72],
+  "felt_roughness": 0.96, "copper_metallic": 0.9, "copper_roughness": 0.35,
+  "scarf_segments": 6, "scarf_seg_m": 0.062, "scarf_damping": 0.9, "scarf_gravity": 9.0,
+  "puff_count": 9, "puff_min_impact": 6.0
+}

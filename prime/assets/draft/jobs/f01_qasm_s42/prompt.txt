@@ -1,0 +1,155 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+
+// ═════════ F01 · RISING DIAGONAL → OVERRUN → LOOP → BELL-SLAM · 30fps · 96f ═════════
+// Encoding: angle θ on a qubit = normalized value; P(|1>) = sin²(θ/2)
+//   yaw/pitch  : θ = π·(deg/180)          weight : θ = 2·asin(√w)
+//   speed      : θ = π·(v/20 m/s)         time   : 7-qubit binary frame clock (0..127)
+
+const float[64] PI = π;
+const int FPS = 30;
+
+// ── REGISTERS ────────────────────────────────────────────────────────────
+qubit[7]  clock;      // frame counter, superposed over all 96 frames
+qubit[3]  phase;      // 000 ready·001 anticip·010 hold·011 strike·100 contact·101 overrun·110 loop·111 slam
+qubit[6]  spine;      // pelvis, spine_01..05
+qubit[3]  neck;       // neck_01..03
+qubit     head;
+qubit[7]  leg_L;      // thigh, thigh_tw, calf, calf_tw, foot, ball, toe
+qubit[7]  leg_R;
+qubit[8]  arm_L;      // clav, upper, up_tw1, up_tw2, fore, fo_tw1, fo_tw2, hand
+qubit[8]  arm_R;
+qubit[15] fingers_R;  // grip state, 5 digits × 3 joints
+qubit[2]  bell;       // [0]=helm tip, [1]=clapper swing
+qubit[3]  mace;       // [0]=arc angle, [1]=speed, [2]=momentum carry
+qubit[2]  com;        // [0]=weight L/R, [1]=inside support polygon
+qubit[4]  style;      // asymmetry, labored breath, tremble, rhythm contrast
+qubit     ancilla;    // law checker
+bit[96]   frames_out;
+bit[8]    score;
+
+// ── CUSTOM GATES: animation primitives ──────────────────────────────────
+gate yaw(θ) q            { rz(θ) q; }
+gate coil(θ) a, b        { rz(-θ) a; cx a, b; rz(-θ*1.44) b; cx a, b; }        // spine lags pelvis 1f
+gate chain(θ, loss) a, b { cry(θ*(1-loss)) a, b; }                              // force passes with loss
+gate weight(w) q         { ry(2*asin(sqrt(w))) q; }
+gate hitstop q           { id q; id q; }                                       // frozen time
+gate ring(amp) b         { rx(PI*amp) b; }
+gate pendulum(θ) h, c    { cry(θ) h, c; rz(PI/9) c; cry(-θ*0.35) h, c; }       // clapper lags 3f, damped
+gate overrun(m) m0, s4, f { cry(m) m0, s4; ccx m0, s4, f; }                     // mace drags torso → forced step
+gate breathe q           { ry(0.024) q; ry(-0.024) q; }                        // depth 0.012, 78f period
+gate tremble q           { rx(0.006) q; rz(-0.006) q; }
+
+// ── STYLE BIBLE: entangled into every bone before motion ──────────────────
+h style[0]; ry(0.35*PI) style[0];          // asymmetry 0.35 → no L/R mirroring
+ry(PI*0.6) style[1];                       // labored breathing
+ry(PI*0.1) style[2];                       // tremble on holds
+h style[3];                                // rhythm: slow → sudden → slow
+for int i in [0:5] { crz(0.012) style[1], spine[i]; }   // breath lives in the spine
+crz(0.35*PI/18) style[0], arm_L[0];        // left side never copies right
+cx style[3], phase[2];                     // rhythm contrast tied to phase clock
+
+// ── CLOCK: superpose all frames ─────────────────────────────────────────
+h clock;
+
+// ═══════════ READY f0–12 · mace low, angled −28°, tip at 0.18m ═══════════
+ry(PI*(-28.0/180)) mace[0];
+weight(0.58) com[0];                        // sag toward mace side
+rz(PI*(-4.0/180)) spine[4];                 // lean toward mace
+rz(PI*(6.0/180)) head;                      // bell weight tilts head right
+for int f in [0:14] { ry(0.92*PI) fingers_R[f]; }   // grip 0.92
+breathe spine[3]; breathe spine[4];
+
+// ═══════════ A.ANTICIP f0–10 · Ease.in_cubic ═══════════
+ctrl(3) @ yaw(PI*(-18.0/180)) clock[0], clock[1], clock[2], spine[0];  // pelvis −18°
+coil(PI*(-18.0/180)) spine[0], spine[4];                                // spine_04 −26°, +1f
+ry(PI*(0.06/0.5)) leg_L[2]; ry(PI*(0.06/0.5)) leg_R[2];                 // drop pelvis 6cm
+ry(PI*(-110.0/180)) mace[0];                                            // swing back low
+cry(-PI/12) mace[0], spine[2];                                          // counterweight
+cx head, ancilla; cx ancilla, head;                                     // head locked on player
+measure phase[0] -> score[0];                                           // read frame 6: diagonal from his right
+
+// ═══════════ A.HOLD f10–13 ═══════════
+breathe spine[3]; tremble arm_R[7];
+ring(0.2) bell[1];                                                      // soft ring = tell
+barrier spine, arm_R, mace;                                             // COMMIT f13
+
+// ═══════════ A.STRIKE f13–19 · Ease.out_expo ═══════════
+yaw(PI*(40.0/180)) spine[0];                                            // pelvis +40° CCW, 650°/s
+chain(PI*(55.0/180), 0.03) spine[0], spine[4];
+chain(PI, 0.03) leg_R[5], leg_R[2];                                     // ball_R → calf
+chain(PI, 0.04) leg_R[2], leg_R[0];                                     // calf → thigh
+chain(PI, 0.05) leg_R[0], spine[0];                                     // thigh → pelvis
+chain(PI, 0.03) spine[0], spine[2];
+chain(PI, 0.03) spine[2], spine[4];
+chain(PI, 0.02) spine[4], arm_R[0];
+chain(PI, 0.03) arm_R[0], arm_R[1];
+crz(PI*0.4) arm_R[1], arm_R[2]; crz(PI*0.8) arm_R[1], arm_R[3];         // upper twist 0.4/0.8
+chain(PI, 0.02) arm_R[1], arm_R[4];
+crz(PI*0.33) arm_R[4], arm_R[5]; crz(PI*0.66) arm_R[4], arm_R[6];       // fore twist 0.33/0.66
+chain(PI, 0.02) arm_R[4], arm_R[7];
+chain(PI*(14.0/20), 0.0) arm_R[7], mace[1];                             // 14 m/s diagonal up
+ry(PI*(165.0/180)) mace[0];                                             // low R → high L
+ry(PI*(0.20/0.5)) leg_L[4]; rz(PI*(15.0/180)) leg_L[4];                 // step L 20cm @ +15°
+pendulum(PI/4) head, bell[1];
+
+// ═══════════ A.CONTACT f19–23 ═══════════
+hitstop spine; hitstop arm_R; hitstop mace;
+ring(0.7) bell[1];
+measure mace[1] -> score[1];                                            // impulse vs ceiling
+
+// ═══════════ A.OVERRUN f23–32 · mace carries, he pays ═══════════
+ry(PI*0.75) mace[2];                                                    // momentum carry, damping 0.25
+overrun(PI*(14.0/180)) mace[2], spine[4], leg_R[4];                     // torso +14°, forced step ≤25cm
+cx mace[2], com[1];                                                     // stance breaks with momentum
+ry(PI*0.6) neck[1]; pendulum(PI/3) head, bell[1];                       // neck strain 0.6
+ry(PI*(0.42)) arm_L[7];                                                 // left hand regrips at 0.42
+measure com[1] -> score[2];                                             // PUNISH f24–36
+
+// ═══════════ B.LOOP f40–52 · reuses 45% of A's momentum ═══════════
+cry(PI*0.45) mace[2], mace[0];                                          // loop over head
+yaw(PI*(-20.0/180)) spine[0];
+ry(PI*(0.03/0.5)) leg_L[5]; ry(PI*(0.03/0.5)) leg_R[5];                 // up on toes
+ry(PI*(-12.0/180)) spine[2]; ry(PI*(-12.0/180)) spine[3];               // arch back 12°
+ry(PI*0.8) neck[0]; ry(PI*(-10.0/180)) bell[0];                         // neck compress, bell tips back
+measure phase[1] -> score[3];                                           // read frame 46: overhead, roll sideways
+
+// ═══════════ B.HOLD f52–58 · longest hold, biggest hit ═══════════
+breathe spine[3]; breathe spine[4];
+for int i in [0:7] { tremble arm_L[i]; tremble arm_R[i]; }
+ctrl @ ring(0.4) clock[1], bell[1];                                     // bell rings 2f AFTER he stops
+barrier spine, arm_L, arm_R, mace, bell;                                // COMMIT f58
+
+// ═══════════ B.STRIKE f58–63 · gravity-assisted ═══════════
+chain(PI*(16.5/20), 0.0) spine[4], mace[1];                             // 16.5 m/s vertical
+ry(PI*(38.0/180)) spine[2]; cry(PI*(38.0/180)) spine[2], spine[4];      // crunch fwd, +1f
+ry(PI*(0.14/0.5)) leg_L[2]; ry(PI*(48.0/180)) leg_L[2];                 // drop 14cm, knee L 48°
+ry(PI*(35.0/180)) leg_R[2];                                             // knee R 35°
+cry(PI*(22.0/180)) spine[4], bell[0];                                   // bell finishes the motion, 2f lag
+
+// ═══════════ B.CONTACT f63–71 ═══════════
+hitstop spine; hitstop mace; hitstop bell;
+ring(1.0) bell[1];
+crx(-PI*0.08) mace[1], arm_R[7]; crx(-PI*0.08) mace[1], arm_L[7];      // stone recoil stings hands
+measure mace[1] -> score[4];
+
+// ═══════════ B.STUCK f71–84 · mace pinned ═══════════
+reset mace[1];                                                          // speed 0, pinned
+weight(0.75) com[0];
+rz(PI*(10.0/180)) head; ry(PI*0.9) neck[1];                             // head dips, neck strain 0.9
+measure com[0] -> score[5];                                             // PUNISH f66–90
+
+// ═══════════ B.RECOVER f84–96 · Ease.in_sine ═══════════
+cry(PI/2) arm_R[7], mace[0];                                            // lever up off the ground
+ry(PI*(-0.18/0.5)) leg_R[4];                                            // step back 18cm
+weight(0.58) com[0];
+ry(PI*(-28.0/180)) mace[0];                                             // back to ready
+
+// ═══════════ LIFE CLIP · canon pain tell, 25% ═══════════
+ry(2*asin(sqrt(0.25))) ancilla;
+ctrl @ ry(PI*(10.0/180)) ancilla, head;                                 // kneel + tap bell on ground
+measure ancilla -> score[6];
+
+// ═══════════ MEASURE & COLLAPSE · 128 shots, keep the best ═══════════
+measure style[3] -> score[7];                                           // rhythm contrast
+frames_out[0:6] = measure clock;

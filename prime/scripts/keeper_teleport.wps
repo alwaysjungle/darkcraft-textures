@@ -1,0 +1,43 @@
+# keeper_teleport: tools/keeper_run.sh tport (Engine Keeper K3). Real clock (no shot ops): 13 editor-camera
+# jumps between spots of the K2 mountain soak, 900 frames each, for WP_HITCH / WP_BENCH teleport-hitch A/B runs
+wait 120
+log jump_1
+cam (568,14,3459) (568,6,3419)
+wait 900
+log jump_2
+cam (3116,73,1061) (3116,65,1021)
+wait 900
+log jump_3
+cam (2030,1041,1848) (2030,1033,1808)
+wait 900
+log jump_4
+cam (2662,57,3221) (2662,49,3181)
+wait 900
+log jump_5
+cam (404,77,143) (404,69,103)
+wait 900
+log jump_6
+cam (3408,64,1780) (3408,56,1740)
+wait 900
+log jump_7
+cam (3110,78,37) (3110,70,-3)
+wait 900
+log jump_8
+cam (1827,185,2949) (1827,177,2909)
+wait 900
+log jump_9
+cam (951,14,3855) (951,6,3815)
+wait 900
+log jump_10
+cam (3826,59,1572) (3826,51,1532)
+wait 900
+log jump_11
+cam (901,139,1737) (901,131,1697)
+wait 900
+log jump_12
+cam (142,54,926) (142,46,886)
+wait 900
+log jump_13
+cam (1797,930,2036) (1797,922,1996)
+wait 900
+log done

@@ -1,0 +1,18 @@
+# gate_shots: tools/gate.sh gate 4 on the mountain (WP_NO_DEMO=1): the bench_shots views, then one
+# play-camera view (F4) at the foot. Round 2: ab_foot stood 40 m up, inside the terrain under the
+# grass (SHOTCAM in solid, near-clip 100%); it is 8 m over the ground now (`^8`). `shot <name> [subject]`
+player (2048,0,3347)^3 fly
+tap F1
+cam (2048,0,3420)^8 (2048,300,2700)
+wait 500
+shot ab_foot
+cam (2048,2400,5600) (2048,500,2048)
+wait 300
+shot ab_overview
+cam (1700,700,2600) (2600,400,1500)
+wait 600
+shot ab_flank
+player (2048,0,3347)^3 walk
+tap F4
+wait 240
+shot ab_play

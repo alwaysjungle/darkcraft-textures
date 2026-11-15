@@ -1,0 +1,5 @@
+name Platform
+biome platform
+seed 1
+size 48
+height 128

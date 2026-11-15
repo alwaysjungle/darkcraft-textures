@@ -1,0 +1,172 @@
+# snap8: SketchUp-style inference and snapping, round 8
+# (1) inference points under the cursor (14 px), by priority: endpoint, midpoint, on edge,
+#     centre, on face - from the flat building face under the aim and from pieces; markers
+#     and a label ("Endpoint", ...) by the cursor, on the status line and in the messages
+# (2) axes while dragging from a start: On Red / Green / Blue Axis; Shift locks the current
+#     inference; arrow keys lock an axis (Right red, Left green, Up blue)
+# (3) used by voxel drags, the structure footprint drag, piece runs and floor pieces
+# (4) snapping together: a paste / kit / moved area / structure meets building corners
+# (5) X turns snapping off
+# Run: target/debug/worldplanner.exe --script scripts/snap8.wps
+# ---- X turns snapping off (and on again)
+tap KeyX
+wait 2
+expect snapon == 0
+tap KeyX
+wait 2
+expect snapon == 1
+# ---- wall A: a block clicked on open ground, typed 6 m along x, 4 m tall, 0.5 m deep
+pick 1M/Single Wall Block
+cam ach+(-31,0,1)^3 ach+(-33,0,6)^0
+wait 5
+tap lmb
+wait 3
+type 6,0.5,4 Enter
+wait 3
+expect msg ~ resized to 6.0 x 4.0 x 0.5 m
+let ax0 = lastx0
+let ax1 = lastx1
+let ay0 = lasty0
+let ay1 = lasty1
+let az0 = lastz0
+let az1 = lastz1
+expect lastx1 == ax0+6
+expect lastz1 == az0+0.5
+# platform P: an 8 x 8 m slab, 0.5 m thick, left of A (a flat building face to drag on)
+cam ach+(-41,0,-6)^3 ach+(-43,0,-1)^0
+wait 5
+tap lmb
+wait 3
+type 8,8,0.5 Enter
+wait 3
+expect msg ~ resized to 8.0 x 0.5 x 8.0 m
+let px0 = lastx0
+let py1 = lasty1
+let pz0 = lastz0
+# ---- (1) a block drag whose far end snaps to wall A's top corner (Endpoint): flush there
+cam (ax1+3,ay0+2,az0-5) (ax1+2.5,ay0,az0-2)
+wait 5
+press lmb
+wait 2
+cam (ax1+3,ay0+2,az0-5) (ax1-0.03,ay1-0.05,az0)
+wait 4
+expect msg ~ Endpoint
+release lmb
+wait 3
+expect msg ~ | Endpoint
+expect lastx0 == ax1
+expect lastz1 == az0
+expect lasty1 == ay1
+shot snap8_corner
+# ---- (2) axis inference: a drag on the slab aimed a few cm off the red axis stays on it
+cam (px0+3,py1+3,pz0-3) (px0+1,py1,pz0+2)
+wait 5
+press lmb
+wait 2
+cam (px0+3,py1+3,pz0-3) (px0+6,py1,pz0+2.04)
+wait 4
+expect msg ~ On Red Axis
+release lmb
+wait 3
+let bz0 = lastz0
+expect lastz1 == bz0+0.5
+expect lastx1 >= px0+5.5
+# the arrow key locks it: aimed 1.5 m off the axis, the box still runs along red
+cam (px0+3,py1+3,pz0-3) (px0+1,py1,pz0+4)
+wait 5
+press lmb
+wait 2
+tap ArrowRight
+wait 1
+cam (px0+3,py1+3,pz0-3) (px0+6,py1,pz0+5.5)
+wait 4
+expect msg ~ On Red Axis (locked)
+release lmb
+wait 3
+let cz0 = lastz0
+expect lastz1 == cz0+0.5
+# ---- (3) Shift locks what is inferred now: on the red axis, then aimed far off it
+cam (px0+3,py1+3,pz0-3) (px0+1,py1,pz0+1)
+wait 5
+press lmb
+wait 2
+cam (px0+3,py1+3,pz0-3) (px0+5,py1,pz0+1.03)
+wait 4
+expect msg ~ On Red Axis
+press ShiftLeft
+wait 2
+cam (px0+3,py1+3,pz0-3) (px0+6,py1,pz0+2.5)
+wait 4
+expect msg ~ On Red Axis (locked)
+release lmb
+wait 3
+release ShiftLeft
+wait 2
+let dz0 = lastz0
+expect lastz1 == dz0+0.5
+# ---- (6) a piece run snapping to a midpoint: Grand Stair from the middle of A's top edge
+pick Grand Stair
+cam (ax0+5,ay1+1.5,az0-5) (ax0+3.02,ay1-0.04,az0)
+wait 6
+expect msg ~ Midpoint
+let p0 = pieces
+press lmb
+wait 2
+cam (ax0+5,ay1+1.5,az0-5) (ax0+4,ay0,az0-4)
+wait 3
+type 4 Enter
+wait 3
+release lmb
+wait 2
+expect pieces == p0+1
+expect x@@GStair.p0 ~= ax0+3 0.05
+expect y@@GStair.p0 ~= ay1 0.05
+expect z@@GStair.p0 ~= az0 0.05
+shot snap8_stair
+# ---- (4) a pasted copy snaps flush to wall A's corner: block C copied with the hand
+pick 1M/Single Wall Block
+cam (px0+6,py1+3,pz0+2) (px0+6,py1,pz0+6)
+wait 5
+tap lmb
+wait 3
+type 1,1,1 Enter
+wait 3
+let cx0 = lastx0
+let cy0 = lasty0
+let cz0b = lastz0
+tap KeyV
+wait 3
+box (cx0+0.1,cy0+0.1,cz0b+0.1) (cx0+0.9,cy0+0.9,cz0b+0.9)
+wait 4
+expect boxsel >= 0
+press ControlLeft
+tap KeyD
+wait 2
+release ControlLeft
+wait 3
+cam (ax1+3,ay0+3,az1+5) (ax1+0.7,ay0,az1+0.7)
+wait 5
+expect msg ~ snaps to a building corner
+tap lmb
+wait 4
+expect lastx0 == ax1
+expect lastz0 == az1
+shot snap8_paste
+tap KeyV
+wait 2
+# ---- (5) a structure footprint starting on wall A's end (Endpoint), dragged 8 m out
+pick STRUCTURES/Square Tower
+cam (ax0-2,ay1+4,az0-8) (ax0+0.03,ay1-0.05,az0)
+wait 6
+expect msg ~ Endpoint
+press lmb
+wait 2
+cam (ax0-2,ay1+4,az0-8) (ax0+5,ay0,az0-5)
+wait 4
+release lmb
+wait 5
+expect msg ~ built Square Tower
+# (the tower's plinth stands one voxel proud of its walls)
+expect lastx0 ~= ax0 0.6
+expect lastz1 ~= az0 0.6
+shot snap8_tower

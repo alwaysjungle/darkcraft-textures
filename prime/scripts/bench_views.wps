@@ -1,0 +1,13 @@
+# bench_views: two settled views for render A/B runs (foot, then the whole mountain from far)
+player (2048,0,3347)^3 fly
+tap F1
+cam (2048,40,3420) (2048,300,2700)
+wait 600
+log foot
+wait 400
+cam (2048,2400,5600) (2048,500,2048)
+wait 300
+log overview
+wait 400
+log end
+wait 2

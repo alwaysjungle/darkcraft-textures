@@ -1,0 +1,14 @@
+{
+  "about": "The anim studio (docs/ANIMATION_KIT.md sheet): a neutral floor grid under a soft 3-point light. anim.sheet and anim.pose render clips here (src/anim/sheet.rs); edit these numbers to restyle every sheet.",
+  "bg": [[0.56, 0.58, 0.62], [0.36, 0.37, 0.39]],
+  "floor": [0.5, 0.5, 0.5],
+  "line": [0.4, 0.4, 0.41],
+  "grid": 0.5,
+  "lights": [
+    { "name": "key", "dir": [0.55, 0.85, 0.75], "color": [1.0, 0.95, 0.88], "intensity": 0.78 },
+    { "name": "fill", "dir": [-0.8, 0.35, 0.5], "color": [0.7, 0.8, 1.0], "intensity": 0.32 },
+    { "name": "rim", "dir": [-0.25, 0.6, -0.9], "color": [1.0, 1.0, 1.0], "intensity": 0.38 }
+  ],
+  "ambient": 0.22,
+  "rim": 0.18
+}

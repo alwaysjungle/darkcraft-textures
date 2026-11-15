@@ -1,0 +1,5 @@
+name Kit field
+biome kit
+seed 5
+size 4096
+height 1600

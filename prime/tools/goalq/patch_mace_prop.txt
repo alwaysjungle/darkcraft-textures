@@ -1,0 +1,20 @@
+mace = Prop('mace', length=1.05, total_mass=8.5,
+    segments=[   # weight distribution, butt → tip (head-heavy)
+        Seg('pommel',      start=0.00, end=0.06, mass=0.45, radius=0.030),  # counterweight knob
+        Seg('grip_low',    start=0.06, end=0.24, mass=0.55, radius=0.019, wrap='leather'),
+        Seg('grip_high',   start=0.24, end=0.48, mass=0.70, radius=0.019, wrap='leather'),
+        Seg('shaft',       start=0.48, end=0.82, mass=0.90, radius=0.022, material='iron'),
+        Seg('collar',      start=0.82, end=0.86, mass=0.40, radius=0.040),
+        Seg('head',        start=0.86, end=1.05, mass=5.50, radius=0.095,   # 65% of total mass
+            shape='flanged_ball', flanges=7, flange_depth=0.035),
+    ],
+    com_from_butt   = 0.81,          # derived: Σ(m·x)/M, checked at compile
+    inertia_at_grip = 3.10,          # about hand_R grip point, swing axis
+    inertia_twist   = 0.024,         # about the shaft axis (wrist roll resistance)
+    sweet_spot      = 0.95,          # center of percussion: no sting to hands when struck here
+    grips = [
+        Grip('hand_R', at=0.15, role='power',   strength=0.92, slip_mu=0.75),
+        Grip('hand_L', at=0.42, role='steer',   strength=0.70, slip_mu=0.65),
+    ],
+    lever_ratio = 0.81 / (0.42 - 0.15),   # 3.0: head moves 3× farther than the grip spread
+)

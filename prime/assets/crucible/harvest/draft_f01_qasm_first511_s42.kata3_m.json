@@ -1,0 +1,313 @@
+{
+  "about": "OPENQASM 3.0;\ninclude \"stdgates.inc\";\n\n// ═════════ F01 · RISING DIAGONAL → OVERRUN → LOOP → BELL-SLAM · 30fps · 96f ═════════\n// Encoding: angle θ on a qubit = normalized value; P(|1>) = sin²(θ/2)\n//   yaw/pitch  : θ = π·(deg/180)          weight : θ = 2·asin(√w)\n//   speed      : θ = π·(v/20 m/s)         time   : 7-qubit binary frame clock (0..127)\n\nconst float[64] PI = π;\nconst int FPS = 30;\n\n// ── REGISTERS ────────────────────────────────────────────────────────────\nqubit[7]  clock;      // frame counter, superposed over all 96 frames\nqubit[3]  phase;      // 000 ready·001 anticip·010 hold·011 strike·100 contact·101 overrun·110 loop·111 slam\nqubit[6]  spine;      // pelvis, spine_01..05\nqubit[3]  neck;       // neck_01..03\nqubit     head;\nqubit[7]  leg_L;      // thigh, thigh_tw, calf, calf_tw, foot, ball, toe\nqubit[7]  leg_R;\nqubit[8]  arm_L;      // clav, upper, up_tw1, up_tw2, fore, fo_tw1, fo_tw2, hand\nqubit[8]  arm_R;\nqubit[15] fingers_R;  // grip state, 5 digits × 3 joints\nqubit[2]  bell;       // [0]=helm tip, [1]=clapper swing\nqubit[3]  mace;       // [0]=arc angle, [1]=speed, [2]=momentum carry\nqubit[2]  com;        // [0]=weight L/R, [1]=inside support polygon\nqubit[4]  style;      // asymmetry, labored breath, tremble, rhythm contrast\nqubit     ancilla;    // law checker\nbit[96]   frames_out;\nbit[8]    score;\n\n// ── CUSTOM GATES: animation primitives ──────────────────────────────────\ngate yaw(θ) q            { rz(θ) q; }\ngate coil(θ) a, b        { rz(-θ) a; cx a, b; rz(-θ*1.44) b; cx a, b; }        // spine lags pelvis 1f\ngate chain(θ, loss) a, b { cry(θ*(1-loss)) a, b; }                              // force passes with loss\ngate weight(w) q         { ry(2*asin(sqrt(w))) q; }\ngate hitstop q           { id q; id q; }                                       // frozen time\ngate ring(amp) b         { rx(PI*amp) b; }\ngate pendulum(θ) h, c    { cry(θ) h, c; rz(PI/9) c; cry(-θ*0.35) h, c; }       // clapper lags 3f, damped\ngate overrun(m) m0, s4, f { cry(m) m0, s4; ccx m0, s4, f; }                     // mace drags torso → forced step\ngate breathe q           { ry(0.024) q; ry(-0.024) q; }                        // depth 0.012, 78f period\ngate tremble q           { rx(0.006) q; rz(-0.006) q; }\n\n// ── STYLE BIBLE: entangled into every bone before motion ──────────────────\nh style[0]; ry(0.35*PI) style[0];          // asymmetry 0.35 → no L/R mirroring\nry(PI*0.6) style[1];                       // labored breathing\nry(PI*0.1) style[2];                       // tremble on holds\nh style[3];                                // rhythm: slow → sudden → slow\nfor int i in [0:5] { crz(0.012) style[1], spine[i]; }   // breath lives in the spine\ncrz(0.35*PI/18) style[0], arm_L[0];        // left side never copies right\ncx style[3], phase[2];                     // rhythm contrast tied to phase clock\n\n// ── CLOCK: superpose all frames ─────────────────────────────────────────\nh clock;\n\n// ═══════════ READY f0–12 · mace low, angled −28°, tip at 0.18m ═══════════\nry(PI*(-28.0/180)) mace[0];\nweight(0.58) com[0];                        // sag toward mace side\nrz(PI*(-4.0/180)) spine[4];                 // lean toward mace\nrz(PI*(6.0/180)) head;                      // bell weight tilts head right\nfor int f in [0:14] { ry(0.92*PI) fingers_R[f]; }   // grip 0.92\nbreathe spine[3]; breathe spine[4];\n\n// ═══════════ A.ANTICIP f0–10 · Ease.in_cubic ═══════════\nctrl(3) @ yaw(PI*(-18.0/180)) clock[0], clock[1], clock[2], spine[0];  // pelvis −18°\ncoil(PI*(-18.0/180)) spine[0], spine[4];                                // spine_04 −26°, +1f\nry(PI*(0.06/0.5)) leg_L[2]; ry(PI*(0.06/0.5)) leg_R[2];                 // drop pelvis 6cm\nry(PI*(-110.0/180)) mace[0];                                            // swing back low\ncry(-PI/12) mace[0], spine[2];                                          // counterweight\ncx head, ancilla; cx ancilla, head;                                     // head locked on player\nmeasure phase[0] -> score[0];                                           // read frame 6: diagonal from his right\n\n// ═══════════ A.HOLD f10–13 ═══════════\nbreathe spine[3]; tremble arm_R[7];\nring(0.2) bell[1];                                                      // soft ring = tell\nbarrier spine, arm_R, mace;                                             // COMMIT f13\n\n// ═══════════ A.STRIKE f13–19 · Ease.out_expo ═══════════\nyaw(PI*(40.0/180)) spine[0];                                            // pelvis +40° CCW, 650°/s\nchain(PI*(55.0/180), 0.03) spine[0], spine[4];\nchain(PI, 0.03) leg_R[5], leg_R[2];                                     // ball_R → calf\nchain(PI, 0.04) leg_R[2], leg_R[0];                                     // calf → thigh\nchain(PI, 0.05) leg_R[0], spine[0];                                     // thigh → pelvis\nchain(PI, 0.03) spine[0], spine[2];\nchain(PI, 0.03) spine[2], spine[4];\nchain(PI, 0.02) spine[4], arm_R[0];\nchain(PI, 0.03) arm_R[0], arm_R[1];\ncrz(PI*0.4) arm_R[1], arm_R[2]; crz(PI*0.8) arm_R[1], arm_R[3];         // upper twist 0.4/0.8\nchain(PI, 0.02) arm_R[1], arm_R[4];\ncrz(PI*0.33) arm_R[4], arm_R[5]; crz(PI*0.66) arm_R[4], arm_R[6];       // fore twist 0.33/0.66\nchain(PI, 0.02) arm_R[4], arm_R[7];\nchain(PI*(14.0/20), 0.0) arm_R[7], mace[1];                             // 14 m/s diagonal up\nry(PI*(165.0/180)) mace[0];                                             // low R → high L\nry(PI*(0.20/0.5)) leg_L[4]; rz(PI*(15.0/180)) leg_L[4];                 // step L 20cm @ +15°\npendulum(PI/4) head, bell[1];\n\n// ═══════════ A.CONTACT f19–23 ═══════════\nhitstop spine; hitstop arm_R; hitstop mace;\nring(0.7) bell[1];\nmeasure mace[1] -> score[1];                                            // impulse vs ceiling\n\n// ═══════════ A.OVERRUN f23–32 · mace carries, he pays ═══════════\nry(PI*0.75) mace[2];                                                    // momentum carry, damping 0.25\noverrun(PI*(14.0/180)) mace[2], spine[4], leg_R[4];                     // torso +14°, forced step ≤25cm\ncx mace[2], com[1];                                                     // stance breaks with momentum\nry(PI*0.6) neck[1]; pendulum(PI/3) head, bell[1];                       // neck strain 0.6\nry(PI*(0.42)) arm_L[7];                                                 // left hand regrips at 0.42\nmeasure com[1] -> score[2];                                             // PUNISH f24–36\n\n// ═══════════ B.LOOP f40–52 · reuses 45% of A's momentum ═══════════\ncry(PI*0.45) mace[2], mace[0];                                          // loop over head\nyaw(PI*(-20.0/180)) spine[0];\nry(PI*(0.03/0.5)) leg_L[5]; ry(PI*(0.03/0.5)) leg_R[5];                 // up on toes\nry(PI*(-12.0/180)) spine[2]; ry(PI*(-12.0/180)) spine[3];               // arch back 12°\nry(PI*0.8) neck[0]; ry(PI*(-10.0/180)) bell[0];                         // neck compress, bell tips back\nmeasure phase[1] -> score[3];                                           // read frame 46: overhead, roll sideways\n\n// ═══════════ B.HOLD f52–58 · longest hold, biggest hit ═══════════\nbreathe spine[3]; breathe spine[4];\nfor int i in [0:7] { tremble arm_L[i]; tremble arm_R[i]; }\nctrl @ ring(0.4) clock[1], bell[1];                                     // bell rings 2f AFTER he stops\nbarrier spine, arm_L, arm_R, mace, bell;                                // COMMIT f58\n\n// ═══════════ B.STRIKE f58–63 · gravity-assisted ═══════════\nchain(PI*(16.5/20), 0.0) spine[4], mace[1];                             // 16.5 m/s vertical\nry(PI*(38.0/180)) spine[2]; cry(PI*(38.0/180)) spine[2], spine[4];      // crunch fwd, +1f\nry(PI*(0.14/0.5)) leg_L[2]; ry(PI*(48.0/180)) leg_L[2];                 // drop 14cm, knee L 48°\nry(PI*(35.0/180)) leg_R[2];                                             // knee R 35°\ncry(PI*(22.0/180)) spine[4], bell[0];                                   // bell finishes the motion, 2f lag\n\n// ═══════════ B.CONTACT f63–71 ═══════════\nhitstop spine; hitstop mace; hitstop bell;\nring(1.0) bell[1];\ncrx(-PI*0.08) mace[1], arm_R[7]; crx(-PI*0.08) mace[1], arm_L[7];      // stone recoil stings hands\nmeasure mace[1] -> score[4];\n\n// ═══════════ B.STUCK f71–84 · mace pinned ═══════════\nreset mace[1];                                                          // speed 0, pinned\nweight(0.75) com[0];\nrz(PI*(10.0/180)) head; ry(PI*0.9) neck[1];                             // head dips, neck strain 0.9\nmeasure com[0] -> score[5];                                             // PUNISH f66–90\n\n// ═══════════ B.RECOVER f84–96 · Ease.in_sine ═══════════\ncry(PI/2) arm_R[7], mace[0];                                            // lever up off the ground\nry(PI*(-0.18/0.5)) leg_R[4];                                            // step back 18cm\nweight(0.58) com[0];\nry(PI*(-28.0/180)) mace[0];                                             // back to ready\n\n// ═══════════ LIFE CLIP · canon pain tell, 25% ═══════════\nry(2*asin(sqrt(0.25))) ancilla;\nctrl @ ry(PI*(10.0/180)) ancilla, head;                                 // kneel + tap bell on ground\nmeasure ancilla -> score[6];\n\n// ═══════════ MEASURE & COLLAPSE · 128 shots, keep the best ═══════════\nmeasure style[3] -> score[7];                                           // rhythm contrast\nframes_out[0:6] = measure clock;",
+  "caught": [
+    {
+      "lesson": 13,
+      "name": "a-living-body-is-never-still",
+      "times": 1,
+      "what": [
+        "the raw pass broke it (stiff belly arch.L arch.R toes.big.0.L toes.big.0.R toes.index.0.L); with the lesson in force it does not"
+      ]
+    },
+    {
+      "lesson": 15,
+      "name": "no-dead-stops",
+      "times": 1,
+      "what": [
+        "the raw pass broke it (stop shin.R at frame 43); with the lesson in force it does not"
+      ]
+    }
+  ],
+  "date": "2026-11-14",
+  "discipline": "draft",
+  "fps": 30.0,
+  "frames": 96,
+  "gaps": [
+    {
+      "frames": [
+        0,
+        20
+      ],
+      "max_deg": 45.2,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        32,
+        95
+      ],
+      "max_deg": 44.3,
+      "segment": "foot.L",
+      "why": "lesson 20 (nothing-goes-under-the-floor) held foot.L back by 2.1 deg: either the reference goes past what the lesson allows (then the lesson's numbers want widening, with this run as the evidence), or the solver took a wrong way there"
+    },
+    {
+      "frames": [
+        0,
+        95
+      ],
+      "max_deg": 54.9,
+      "segment": "foot.R",
+      "why": "lesson 20 (nothing-goes-under-the-floor) held foot.R back by 0.8 deg: either the reference goes past what the lesson allows (then the lesson's numbers want widening, with this run as the evidence), or the solver took a wrong way there"
+    },
+    {
+      "frames": [
+        42,
+        50
+      ],
+      "segment": "foot.L",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    }
+  ],
+  "locked": {
+    "fails": [
+      "slide foot.L 3.0 cm",
+      "slide foot.R 2.3 cm"
+    ],
+    "follow": {
+      "hand_miss_cm": 4.3,
+      "hips_miss_cm": 1.9,
+      "mean_deg": 7.8,
+      "score": 76.6,
+      "segments": [
+        {
+          "frame": 17,
+          "max_deg": 3.6,
+          "mean_deg": 0.6,
+          "segment": "trunk"
+        },
+        {
+          "frame": 25,
+          "max_deg": 13.1,
+          "mean_deg": 8.1,
+          "segment": "head"
+        },
+        {
+          "frame": 64,
+          "max_deg": 4.9,
+          "mean_deg": 2.5,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 37,
+          "max_deg": 8.3,
+          "mean_deg": 3.1,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 63,
+          "max_deg": 8.4,
+          "mean_deg": 4.2,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 37,
+          "max_deg": 10.1,
+          "mean_deg": 3.0,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 38,
+          "max_deg": 4.6,
+          "mean_deg": 2.4,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 38,
+          "max_deg": 2.6,
+          "mean_deg": 1.4,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 34,
+          "max_deg": 4.0,
+          "mean_deg": 1.5,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 42,
+          "max_deg": 3.2,
+          "mean_deg": 1.1,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 12,
+          "max_deg": 45.2,
+          "mean_deg": 30.4,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 23,
+          "max_deg": 54.9,
+          "mean_deg": 35.2,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "hints": [
+      "foot.L slides 3.0 cm, frames 0-28 (beat 'f0'): the leg cannot hold the plant; bring the plant closer or lower pelvis.drop",
+      "foot.R slides 2.3 cm, frames 30-41 (beat 'f30'): the leg cannot hold the plant; bring the plant closer or lower pelvis.drop",
+      "foot.L is 20 deg past its limit about y, its twist (it is at -55 deg, allowed -35 to 35), frames 0-18 (beat 'f0'): the target asks too much of it; move the target or soften the beat",
+      "foot.R is 16 deg past its limit about x, its bend (it is at -61 deg, allowed -45 to 55), frames 24-36 (beat 'f24'): the target asks too much of it; move the target or soften the beat"
+    ],
+    "lessons": {
+      "broken": [
+        {
+          "fail": "slide foot.L 3.0 cm",
+          "lesson": 10,
+          "name": "a-planted-foot-stays"
+        },
+        {
+          "fail": "slide foot.R 2.3 cm",
+          "lesson": 10,
+          "name": "a-planted-foot-stays"
+        }
+      ],
+      "held": [
+        {
+          "bone": "foot.L",
+          "deg": 2.1,
+          "frames": [
+            48,
+            50
+          ],
+          "lesson": 20,
+          "name": "nothing-goes-under-the-floor"
+        },
+        {
+          "bone": "foot.R",
+          "deg": 0.8,
+          "frames": [
+            18,
+            18
+          ],
+          "lesson": 20,
+          "name": "nothing-goes-under-the-floor"
+        }
+      ],
+      "in_force": 20
+    },
+    "pass": false,
+    "score": 67.1
+  },
+  "notes": [
+    [
+      0,
+      "draft: planted foot slides 53 mm"
+    ]
+  ],
+  "raw": {
+    "fails": [
+      "slide foot.L 3.0 cm",
+      "slide foot.R 2.3 cm",
+      "floor foot.L 1.4 cm",
+      "limit forearm.R 35 deg",
+      "still belly calf.R arch.L arch.R ribs.L ribs.R sternum hand.L hand.R wrist.L wrist.R thenar.L thenar.R hypothenar.L hypothenar.R web.L web.R"
+    ],
+    "follow": {
+      "hand_miss_cm": 1.3,
+      "hips_miss_cm": 1.9,
+      "mean_deg": 7.3,
+      "score": 78.1,
+      "segments": [
+        {
+          "frame": 25,
+          "max_deg": 1.0,
+          "mean_deg": 0.5,
+          "segment": "trunk"
+        },
+        {
+          "frame": 26,
+          "max_deg": 15.1,
+          "mean_deg": 6.7,
+          "segment": "head"
+        },
+        {
+          "frame": 38,
+          "max_deg": 3.4,
+          "mean_deg": 1.7,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 37,
+          "max_deg": 8.9,
+          "mean_deg": 1.9,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 41,
+          "max_deg": 4.5,
+          "mean_deg": 2.8,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 37,
+          "max_deg": 10.3,
+          "mean_deg": 2.2,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 37,
+          "max_deg": 4.0,
+          "mean_deg": 2.3,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 42,
+          "max_deg": 4.3,
+          "mean_deg": 1.6,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 35,
+          "max_deg": 4.0,
+          "mean_deg": 1.4,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 42,
+          "max_deg": 4.3,
+          "mean_deg": 1.1,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 12,
+          "max_deg": 45.2,
+          "mean_deg": 30.4,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 23,
+          "max_deg": 55.4,
+          "mean_deg": 35.2,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "pass": false,
+    "score": 37.1,
+    "would_break": [
+      {
+        "fail": "stiff belly arch.L arch.R toes.big.0.L toes.big.0.R toes.index.0.L",
+        "hint": "belly, arch.L, arch.R, toes.big.0.L, toes.big.0.R, toes.index.0.L and 110 more hold dead still (the longest: belly for 95 frames from frame 1): nothing to write: the engine adds it. If this fails, a bone is being held from outside the clip (a joint-mod set to a fixed value)",
+        "lesson": 13,
+        "name": "a-living-body-is-never-still"
+      },
+      {
+        "fail": "stop shin.R at frame 43",
+        "hint": "shin.R stops dead at frame 43 (beat 'f43'): 6.2 deg a frame, then nothing (1 such stops in the clip): ease out of the move (ease \"out\" or \"settle\"), or give the stop a frame or two more",
+        "lesson": 15,
+        "name": "no-dead-stops"
+      }
+    ],
+    "would_hold": []
+  },
+  "rig": "kata3_m",
+  "scale": {
+    "arms": 1.0,
+    "body": 1.0
+  },
+  "source": "draft",
+  "track": "draft_f01_qasm_first511_s42",
+  "uncovered": []
+}

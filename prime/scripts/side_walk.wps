@@ -1,0 +1,12 @@
+# side_walk: a 2D map (empty world) with a floor of solid sprite cards: the player lands on it
+# and walks along it
+player (256,44,256) walk
+wait 120
+expect feet > 38
+expect feet < 41.5
+press KeyD
+wait 60
+release KeyD
+wait 30
+expect feet > 38
+shot sw_walk

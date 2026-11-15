@@ -1,0 +1,45 @@
+# Walkable new pieces: throne dais steps, minstrels' gallery deck, aqueduct deck.
+# Run: target/debug/worldplanner.exe --script scripts/walk_new.wps   (log + shots in scripts/out/)
+# Chapter house (ach = blueprint origin, metres): hall inside x 1..14, z 3..11, floor 0.5,
+# ceiling 7, flat roof 8. Front is -z.
+
+# ---- Throne Dais on the hall floor: walk up onto its top
+pick INTERIOR/Throne Dais
+cam ach+(7,2.5,5) ach+(7,0.5,8)
+let d0 = pieces:Dais
+tap lmb
+expect msg ~ Throne Dais placed
+expect pieces:Dais == d0+1
+player @Dais.p0+(0,1.2,0) walk
+camoff
+wait 45
+let dy = y@@Dais.p0
+expect feet ~= dy+0.54 0.12
+shot dais_walk
+
+# ---- Minstrels' Gallery on the hall's back wall at 3.5 m
+pick COLUMNS/Minstrels' Gallery
+cam ach+(7,3.5,6) ach+(7,3.5,11)
+let g0 = pieces:Gallery
+tap lmb
+expect msg ~ Minstrels' Gallery placed
+expect pieces:Gallery == g0+1
+player @Gallery.p0+(0,1,-0.8) walk
+camoff
+wait 45
+let gy = y@@Gallery.p0
+expect feet ~= gy 0.6
+shot gallery_walk
+
+# ---- Aqueduct off the hall's west wall top, like the bridge in smoke.wps
+pick Aqueduct
+let a0 = pieces:Aqueduct
+drag ach+(-6,0,-4)^11 ach+(0.5,8,6) ach+(-12,0,6)^0
+expect msg ~ Aqueduct placed
+expect pieces:Aqueduct == a0+1
+player 0.5*@Aqueduct.p0+0.5*@Aqueduct.p1+(0,0.5,0) walk
+camoff
+wait 45
+let ay = y@0.5*@Aqueduct.p0+0.5*@Aqueduct.p1
+expect feet ~= ay 0.35
+shot aqueduct_walk

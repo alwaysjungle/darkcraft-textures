@@ -1,0 +1,507 @@
+{
+  "about": "Grand jete: a run of two steps (right, left) and a split leap off the left foot on to the right, then a step through to finish on the left.",
+  "caught": [
+    {
+      "lesson": 2,
+      "name": "knee-is-a-hinge",
+      "times": 2,
+      "what": [
+        "held shin.L back by up to 1.5 deg in the raw pass",
+        "held shin.R back by up to 1.5 deg in the raw pass"
+      ]
+    },
+    {
+      "lesson": 3,
+      "name": "no-joint-leaves-its-range",
+      "times": 1,
+      "what": [
+        "held thigh.L back by up to 22.2 deg in the raw pass"
+      ]
+    },
+    {
+      "lesson": 13,
+      "name": "a-living-body-is-never-still",
+      "times": 1,
+      "what": [
+        "the raw pass broke it (stiff toes.big.1.L toes.big.1.R toes.index.1.L toes.index.1.R toes.middle.1.L toes.middle.1.R); with the lesson in force it does not"
+      ]
+    },
+    {
+      "lesson": 15,
+      "name": "no-dead-stops",
+      "times": 1,
+      "what": [
+        "the raw pass broke it (stop shin.L at frame 43); with the lesson in force it does not"
+      ]
+    }
+  ],
+  "date": "2026-11-12",
+  "discipline": "ballet",
+  "fps": 30.0,
+  "frames": 84,
+  "gaps": [
+    {
+      "frames": [
+        0,
+        83
+      ],
+      "max_deg": 19.2,
+      "segment": "head",
+      "why": "no lesson held it: the solver or the rig cannot make this shape (proportions, reach, or a turn it has no way to make)"
+    },
+    {
+      "frames": [
+        40,
+        42
+      ],
+      "max_deg": 18.8,
+      "segment": "thigh.L",
+      "why": "lesson 3 (no-joint-leaves-its-range) held thigh.L back by 7.5 deg: either the reference goes past what the lesson allows (then the lesson's numbers want widening, with this run as the evidence), or the solver took a wrong way there"
+    },
+    {
+      "frames": [
+        40,
+        42
+      ],
+      "max_deg": 15.0,
+      "segment": "shin.L",
+      "why": "no lesson held it: the solver or the rig cannot make this shape (proportions, reach, or a turn it has no way to make)"
+    },
+    {
+      "frames": [
+        37,
+        39
+      ],
+      "max_deg": 16.5,
+      "segment": "shin.R",
+      "why": "no lesson held it: the solver or the rig cannot make this shape (proportions, reach, or a turn it has no way to make)"
+    },
+    {
+      "frames": [
+        10,
+        20
+      ],
+      "max_deg": 54.8,
+      "segment": "foot.L",
+      "why": "lesson 20 (nothing-goes-under-the-floor) held foot.L back by 1.9 deg: either the reference goes past what the lesson allows (then the lesson's numbers want widening, with this run as the evidence), or the solver took a wrong way there"
+    },
+    {
+      "frames": [
+        30,
+        33
+      ],
+      "max_deg": 58.8,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        35,
+        58
+      ],
+      "max_deg": 46.6,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        20,
+        38
+      ],
+      "max_deg": 70.2,
+      "segment": "foot.R",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        58,
+        83
+      ],
+      "max_deg": 51.7,
+      "segment": "foot.R",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        10,
+        13
+      ],
+      "segment": "foot.L",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    },
+    {
+      "frames": [
+        29,
+        32
+      ],
+      "segment": "foot.L",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    },
+    {
+      "frames": [
+        19,
+        23
+      ],
+      "segment": "foot.R",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    },
+    {
+      "frames": [
+        45,
+        46
+      ],
+      "segment": "foot.R",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    },
+    {
+      "frames": [
+        56,
+        61
+      ],
+      "segment": "foot.R",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    },
+    {
+      "frames": [
+        74,
+        83
+      ],
+      "segment": "foot.R",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    }
+  ],
+  "locked": {
+    "fails": [
+      "pop shin.R 27 deg at frame 45",
+      "limit thigh.L 27 deg",
+      "balance 45 frames",
+      "stop shin.L at frame 40"
+    ],
+    "follow": {
+      "hand_miss_cm": 6.1,
+      "hips_miss_cm": 2.2,
+      "mean_deg": 8.2,
+      "score": 75.3,
+      "segments": [
+        {
+          "frame": 38,
+          "max_deg": 4.3,
+          "mean_deg": 0.9,
+          "segment": "trunk"
+        },
+        {
+          "frame": 53,
+          "max_deg": 19.2,
+          "mean_deg": 17.6,
+          "segment": "head"
+        },
+        {
+          "frame": 43,
+          "max_deg": 6.2,
+          "mean_deg": 2.4,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 38,
+          "max_deg": 8.1,
+          "mean_deg": 3.1,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 33,
+          "max_deg": 12.8,
+          "mean_deg": 3.2,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 43,
+          "max_deg": 9.5,
+          "mean_deg": 2.3,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 40,
+          "max_deg": 18.8,
+          "mean_deg": 6.3,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 3,
+          "max_deg": 12.9,
+          "mean_deg": 6.1,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 51,
+          "max_deg": 19.6,
+          "mean_deg": 6.9,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 38,
+          "max_deg": 16.5,
+          "mean_deg": 7.0,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 32,
+          "max_deg": 58.8,
+          "mean_deg": 16.4,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 31,
+          "max_deg": 70.2,
+          "mean_deg": 26.6,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "hints": [
+      "shin.L stops dead at frame 40 (beat 'f40'): 12.3 deg a frame, then nothing (1 such stops in the clip): ease out of the move (ease \"out\" or \"settle\"), or give the stop a frame or two more",
+      "shin.R pops 27 deg at frame 45 (beat 'f45'), far more than the frames around it: a flip or a cut; ease into it (inout) or check its pole",
+      "shin.R pops 13 deg at frame 57 (beat 'f57'), far more than the frames around it: a flip or a cut; ease into it (inout) or check its pole",
+      "thigh.L is 27 deg past its limit about x, its bend (it is at 58 deg, allowed -125 to 40), frames 38-49 (beat 'f38'): the target asks too much of it; move the target or soften the beat",
+      "foot.R is 4 deg past its limit about x, its bend (it is at 59 deg, allowed -45 to 55), frame 34 (beat 'f34'): the target asks too much of it; move the target or soften the beat",
+      "off balance frames 25-36 (beat 'f25'): the centre of mass is up to 58 cm outside the support; widen the stance, move pelvis.offset over the feet, or mark the beat off_balance",
+      "off balance frames 38-50 (beat 'f38'): the centre of mass is up to 58 cm outside the support; widen the stance, move pelvis.offset over the feet, or mark the beat off_balance",
+      "foot.R falls 5 cm short of its target at frame 6 (beat 'f6'): out of reach; bring it closer, use reach under 1, or bend the chest toward it"
+    ],
+    "lessons": {
+      "broken": [
+        {
+          "fail": "stop shin.L at frame 40",
+          "lesson": 15,
+          "name": "no-dead-stops"
+        },
+        {
+          "fail": "pop shin.R 27 deg at frame 45",
+          "lesson": 9,
+          "name": "no-flips"
+        },
+        {
+          "fail": "limit thigh.L 27 deg",
+          "lesson": 3,
+          "name": "no-joint-leaves-its-range"
+        },
+        {
+          "fail": "balance 45 frames",
+          "lesson": 12,
+          "name": "weight-stays-over-the-feet"
+        }
+      ],
+      "held": [
+        {
+          "bone": "thigh.L",
+          "deg": 7.5,
+          "frames": [
+            39,
+            43
+          ],
+          "lesson": 3,
+          "name": "no-joint-leaves-its-range"
+        },
+        {
+          "bone": "foot.L",
+          "deg": 1.9,
+          "frames": [
+            10,
+            10
+          ],
+          "lesson": 20,
+          "name": "nothing-goes-under-the-floor"
+        },
+        {
+          "bone": "foot.R",
+          "deg": 3.0,
+          "frames": [
+            3,
+            3
+          ],
+          "lesson": 20,
+          "name": "nothing-goes-under-the-floor"
+        }
+      ],
+      "in_force": 20
+    },
+    "pass": false,
+    "score": 52.8
+  },
+  "notes": [
+    [
+      12,
+      "first step: right foot down"
+    ],
+    [
+      22,
+      "second step: left foot down; this is the take-off leg, knee flexed 57 deg at its deepest"
+    ],
+    [
+      32,
+      "last frame on the floor (take-off at 1.08 s): pelvis 0.90 m high, rising at 1.96 m/s, travelling at 1.90 m/s; take-off knee flexed 29 deg"
+    ],
+    [
+      38,
+      "top of the leap: pelvis 1.12 m high (195 mm above take-off); front leg 81 deg and back leg 75 deg from straight down, a split of 156 deg"
+    ],
+    [
+      45,
+      "first frame back on the floor (landing at 1.48 s) on the ball of the right foot: 12 frames (0.40 s) with both feet off the floor (balls of the feet 49 mm up one frame after take-off, 8 mm one frame before landing); the pelvis kept to the parabola within 0.00 mm and flew 0.76 m"
+    ],
+    [
+      52,
+      "deepest point of the landing: right knee flexed 59 deg"
+    ],
+    [
+      60,
+      "left foot steps through and takes the weight"
+    ],
+    [
+      74,
+      "right foot closes behind on its ball; the run is over"
+    ]
+  ],
+  "raw": {
+    "fails": [
+      "limit thigh.L 42 deg",
+      "balance 45 frames",
+      "still hand.L hand.R"
+    ],
+    "follow": {
+      "hand_miss_cm": 1.2,
+      "hips_miss_cm": 8.2,
+      "mean_deg": 7.7,
+      "score": 76.8,
+      "segments": [
+        {
+          "frame": 54,
+          "max_deg": 0.3,
+          "mean_deg": 0.2,
+          "segment": "trunk"
+        },
+        {
+          "frame": 52,
+          "max_deg": 19.5,
+          "mean_deg": 17.8,
+          "segment": "head"
+        },
+        {
+          "frame": 66,
+          "max_deg": 3.2,
+          "mean_deg": 2.0,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 30,
+          "max_deg": 6.3,
+          "mean_deg": 2.4,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 65,
+          "max_deg": 3.7,
+          "mean_deg": 2.1,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 31,
+          "max_deg": 6.7,
+          "mean_deg": 2.6,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 33,
+          "max_deg": 10.3,
+          "mean_deg": 5.5,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 42,
+          "max_deg": 19.4,
+          "mean_deg": 5.8,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 33,
+          "max_deg": 12.0,
+          "mean_deg": 5.8,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 43,
+          "max_deg": 16.2,
+          "mean_deg": 6.0,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 32,
+          "max_deg": 59.6,
+          "mean_deg": 15.1,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 31,
+          "max_deg": 77.2,
+          "mean_deg": 27.5,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "pass": false,
+    "score": 52.2,
+    "would_break": [
+      {
+        "fail": "stiff toes.big.1.L toes.big.1.R toes.index.1.L toes.index.1.R toes.middle.1.L toes.middle.1.R",
+        "hint": "toes.big.1.L, toes.big.1.R, toes.index.1.L, toes.index.1.R, toes.middle.1.L, toes.middle.1.R and 85 more hold dead still (the longest: toes.big.1.L for 83 frames from frame 1): nothing to write: the engine adds it. If this fails, a bone is being held from outside the clip (a joint-mod set to a fixed value)",
+        "lesson": 13,
+        "name": "a-living-body-is-never-still"
+      },
+      {
+        "fail": "stop shin.L at frame 43",
+        "hint": "shin.L stops dead at frame 43 (beat 'f43'): 18.3 deg a frame, then nothing (2 such stops in the clip): ease out of the move (ease \"out\" or \"settle\"), or give the stop a frame or two more",
+        "lesson": 15,
+        "name": "no-dead-stops"
+      }
+    ],
+    "would_hold": [
+      {
+        "bone": "shin.L",
+        "deg": 1.5,
+        "frames": [
+          40,
+          41
+        ],
+        "lesson": 2,
+        "name": "knee-is-a-hinge"
+      },
+      {
+        "bone": "shin.R",
+        "deg": 1.5,
+        "frames": [
+          36,
+          37
+        ],
+        "lesson": 2,
+        "name": "knee-is-a-hinge"
+      },
+      {
+        "bone": "thigh.L",
+        "deg": 22.2,
+        "frames": [
+          39,
+          44
+        ],
+        "lesson": 3,
+        "name": "no-joint-leaves-its-range"
+      }
+    ]
+  },
+  "rig": "kata_m",
+  "scale": {
+    "arms": 0.97,
+    "body": 1.0
+  },
+  "source": "synthetic",
+  "track": "ballet_grand_jete",
+  "uncovered": []
+}

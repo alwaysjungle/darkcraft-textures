@@ -1,0 +1,5 @@
+# imported from C:/Users/Admin/Documents/Codex/2026-10-31/d-unreal-projects-myproject-5-8/outputs/Everafter Bloodborne Version/Architecture/level.json
+# level origin at 620 96 830 in this world
+size 1280
+height 288
+spawn 620 97 1130 0

@@ -1,0 +1,41 @@
+# First-party (not vendored): KATA, the physics, planning and learned-motion solvers of World Planner's
+# Animation Kit. No dependencies: it builds offline in seconds and can never disturb the engine's Cargo.lock.
+# Read KATA.md (what it is, the Lisp commands) and DESIGN.md (how it is built, for whoever works on it).
+[package]
+name = "ea_kata"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "KATA: a physics body with muscles, target inpainting, backward-running physics, hands, phase-steered gait and anatomical limits, steered live from the GOAL listener"
+
+[lib]
+name = "ea_kata"
+path = "src/lib.rs"
+
+# One feature per module, so a module can be built and tested alone while another is being written:
+#   cargo test --no-default-features --features sim
+[features]
+default = ["all"]
+all = ["math", "anat", "kin", "nn", "body", "sim", "grad", "hand", "gait", "plan", "phase", "track"]
+math = []
+anat = []
+kin = []
+nn = []
+body = ["math"]
+sim = ["body"]
+grad = ["sim"]
+hand = ["anat"]
+gait = ["kin", "anat"]
+plan = ["kin", "anat"]
+phase = ["nn", "gait"]
+track = ["sim", "kin", "anat"]
+# (DESIGN.md also plans `tune`, `figure` and a bin `kata`: they are not built. The tuner is the Lisp word
+# auto-tune and the figure is the engine's src/anim/kata.rs.)
+
+[profile.release]
+opt-level = 3
+debug = false
+
+# Tests run optimised: a physics test steps the body thousands of times.
+[profile.dev]
+opt-level = 2

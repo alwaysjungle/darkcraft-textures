@@ -1,0 +1,26 @@
+# First-party (not vendored): GOAL, a Lisp with a live listener for World Planner, in the spirit of
+# Naughty Dog's Game Oriented Assembly Lisp. No dependencies: it builds offline in seconds and can
+# never disturb the engine's Cargo.lock. Read README.md (people) or GOAL.md (an AI at the prompt).
+[package]
+name = "ea_goal"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "GOAL for World Planner: a Lisp, a live listener and an animation vocabulary that drive the engine over its agent port"
+
+[lib]
+name = "ea_goal"
+path = "src/lib.rs"
+
+[[bin]]
+name = "goal"
+path = "src/bin/goal.rs"
+
+[profile.release]
+opt-level = 3
+debug = false
+
+# Tests and the everyday build run optimised: the interpreter is about five times faster that way,
+# so the limit tests (an endless loop must stop in well under two seconds) stay quick.
+[profile.dev]
+opt-level = 2

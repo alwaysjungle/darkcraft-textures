@@ -1,0 +1,50 @@
+[package]
+name = "worldplanner"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy = "0.20.1"
+bevy_egui = { version = "0.43", default-features = false, features = ["render", "default_fonts"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+# map export (src/export.rs): glTF JSON; already in the lock via ea_ruin
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+# ruin lane: EverAfter ruin toolkit (vendored, bevy-free core)
+ea_voxel = { path = "engine/ea_voxel" }
+ea_ruin = { path = "engine/ea_ruin" }
+# round goal: GOAL, the Lisp behind goal.eval (src/serve.rs); first-party, no dependencies of its own
+ea_goal = { path = "engine/ea_goal" }
+# KATA: the physics body, planner, hands, gait and anatomy behind anim.phys and the other KATA methods
+# (src/anim/kata.rs); first-party, no dependencies of its own. Only the finished modules are switched on
+ea_kata = { path = "engine/ea_kata", default-features = false, features = ["track", "plan", "gait", "hand", "grad", "phase"] }
+
+# animator see/ (lead D1): mp4 decode through Windows Media Foundation; windows 0.62.2 is already in Cargo.lock
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Media_MediaFoundation", "Win32_System_Com"] }
+
+[dev-dependencies]
+# export test reads the glb back with the glTF loader Bevy uses (already in the lock)
+gltf = { version = "1.4", default-features = false, features = ["utils"] }
+
+[profile.dev]
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 3
+
+# The gated build (tools/gate.sh, `cargo build --release`): full optimisation, line tables kept
+# in a split .pdb so a panic's backtrace (logs/) has file:line, unwinding so panics can be logged.
+[profile.release]
+opt-level = 3
+debug = "line-tables-only"
+split-debuginfo = "packed"
+panic = "unwind"
+
+# The packaged build (G3 dist/): release plus thin LTO over one codegen unit, debug info stripped.
+[profile.dist]
+inherits = "release"
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+panic = "unwind"

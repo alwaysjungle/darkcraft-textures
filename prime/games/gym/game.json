@@ -1,0 +1,9 @@
+{
+  "title": "Platformer Gym",
+  "version": "0.1.0",
+  "title_map": "maps/gym_platformer",
+  "start_map": "maps/gym_platformer",
+  "title_cam": { "pos": [32.0, 9.0, 63.0], "target": [32.0, 3.0, 40.0], "yaw": 0.0, "pitch": -14.0, "orbit_deg_per_s": 2.0 },
+  "controller": "platformer",
+  "character": "explorer"
+}

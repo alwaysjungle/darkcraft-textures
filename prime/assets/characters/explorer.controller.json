@@ -1,0 +1,27 @@
+{
+  "radius": 0.28, "height": 1.1, "step_up": 0.55, "snap_down": 0.6,
+  "gravity": -32.0, "max_fall": -30.0,
+  "run_speed": 7.0, "accel": 20.0, "decel": 26.0, "air_accel": 11.0,
+  "turn_rate_slow_deg": 260.0, "turn_rate_fast_deg": 900.0, "air_turn_deg": 140.0,
+  "skid_dot": -0.45, "skid_min_speed": 4.5, "skid_decel": 30.0,
+  "jump_v": [9.0, 10.8, 13.2], "jump_cut": 0.45, "coyote_s": 0.1, "buffer_s": 0.12, "chain_window_s": 0.2, "triple_min_speed": 5.0,
+  "long_jump_vy": 7.5, "long_jump_mul": 1.4, "long_jump_min_speed": 4.0, "long_jump_max_speed": 12.0, "long_jump_gravity": 0.62,
+  "backflip_vy": 14.0, "backflip_back": 2.6, "side_flip_vy": 13.0, "side_flip_speed": 4.0,
+  "wall_kick_window_s": 0.15, "wall_kick_vy": 11.5, "wall_kick_speed": 6.0,
+  "pound_hang_s": 0.3, "pound_vy": -26.0, "pound_land_s": 0.3,
+  "dive_vy": 4.0, "dive_boost": 3.0, "dive_min_speed": 5.5, "belly_decel": 9.0,
+  "punch_s": 0.26, "punch_lunge": 2.5,
+  "ledge_lo": 0.55, "ledge_hi": 1.25, "ledge_climb_s": 0.42, "ledge_regrab_s": 0.35,
+  "slide_deg": 40.0, "slide_exit_deg": 30.0, "slide_accel": 22.0, "slide_max_speed": 12.0, "slide_jump_vy": 9.5, "slide_on_blocks": false,
+  "fall_damage_m": 7.0, "fall_damage_wedges": 3, "fall_damage_extra_m": 4.0,
+  "wade_speed_mul": 0.6, "wade_min_depth": 0.12,
+  "wedges": 8, "lives": 4, "iframes_s": 1.4, "knockback_h": 6.0, "knockback_v": 6.5, "hurt_s": 0.45, "respawn_s": 1.6,
+  "stride_m": 0.55,
+  "camera": {
+    "zooms": [6.0, 7.5, 9.0], "zoom": 0, "pitch_deg": -15.0, "pitch_min_deg": -60.0, "pitch_max_deg": 8.0,
+    "focus_height": 0.85, "follow_rate": 1.6, "follow_delay_s": 0.6,
+    "look_ahead_s": 0.28, "look_ahead_max": 1.6, "look_ahead_rate": 2.5,
+    "rise_band": 2.2, "vert_rate": 3.5, "collide_margin": 0.3, "min_dist": 1.2, "out_rate": 2.5,
+    "mouse_sens": 0.0025, "stick_rate": 2.6, "step_deg": 45.0, "step_rate": 9.0
+  }
+}

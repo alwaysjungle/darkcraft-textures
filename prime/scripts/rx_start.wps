@@ -1,0 +1,16 @@
+# G7 render gate (R1, tools/gate.sh --g7): the RX0 start views, each settled then held 1000 frames (GPU csv windows of 60)
+tap F1
+view vista
+wait 1200
+log v_vista
+wait 1000
+view village_close
+wait 300
+log v_village_close
+wait 1000
+view hamlet
+wait 300
+log v_hamlet
+wait 1000
+log end
+wait 2

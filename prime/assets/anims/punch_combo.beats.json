@@ -1,0 +1,269 @@
+{
+  "about": "3-hit combo from guard: jab, cross, lead hook; the hips lead every punch and the guard comes back between hits",
+  "rig": "mannequin",
+  "fps": 30,
+  "feel": {
+    "preset": "snap",
+    "spring": 0.5
+  },
+  "units": "leg",
+  "beats": [
+    {
+      "t": 0,
+      "name": "guard",
+      "pose": "guard"
+    },
+    {
+      "t": 6,
+      "name": "jab_load",
+      "ease": "inout",
+      "targets": {
+        "hand.L": "hold",
+        "pelvis": {
+          "drop": 0.08,
+          "twist": -9
+        },
+        "chest": {
+          "twist": -4,
+          "bend": 9
+        }
+      }
+    },
+    {
+      "t": 12,
+      "name": "jab",
+      "ease": "snap",
+      "events": [
+        "hit_on"
+      ],
+      "targets": {
+        "hand.L": {
+          "dir": [
+            -0.12,
+            0.12,
+            1
+          ],
+          "reach": 0.97,
+          "space": "rig:upperarm.L"
+        },
+        "chest": {
+          "twist": -16,
+          "bend": 10
+        },
+        "pelvis": {
+          "twist": -14
+        },
+        "head": {
+          "bend": 8
+        }
+      }
+    },
+    {
+      "t": 18,
+      "name": "jab_back",
+      "ease": "out",
+      "events": [
+        "hit_off"
+      ],
+      "targets": {
+        "hand.L": {
+          "dir": [
+            -0.45,
+            0.4,
+            0.8
+          ],
+          "reach": 0.6,
+          "space": "rig:upperarm.L"
+        },
+        "chest": {
+          "twist": -10
+        }
+      }
+    },
+    {
+      "t": 21,
+      "name": "cross_load",
+      "ease": "anticipate",
+      "targets": {
+        "hand.R": "hold",
+        "pelvis": {
+          "twist": -16,
+          "drop": 0.09
+        },
+        "chest": {
+          "twist": -18
+        }
+      }
+    },
+    {
+      "t": 27,
+      "name": "cross",
+      "ease": "snap",
+      "events": [
+        "hit_on"
+      ],
+      "targets": {
+        "hand.R": {
+          "dir": [
+            0.14,
+            0.1,
+            1
+          ],
+          "reach": 0.97,
+          "space": "rig:upperarm.R"
+        },
+        "pelvis": {
+          "twist": 16,
+          "drop": 0.07
+        },
+        "chest": {
+          "twist": 26,
+          "bend": 12
+        }
+      }
+    },
+    {
+      "t": 33,
+      "name": "cross_back",
+      "ease": "out",
+      "events": [
+        "hit_off"
+      ],
+      "targets": {
+        "hand.R": {
+          "dir": [
+            0.5,
+            0.35,
+            0.78
+          ],
+          "reach": 0.5,
+          "space": "rig:upperarm.R"
+        },
+        "chest": {
+          "twist": 10
+        },
+        "pelvis": {
+          "twist": 6
+        }
+      }
+    },
+    {
+      "t": 37,
+      "name": "hook_load",
+      "ease": "anticipate",
+      "targets": {
+        "hand.L": {
+          "dir": [
+            0.15,
+            0.3,
+            0.9
+          ],
+          "reach": 0.62,
+          "space": "rig:upperarm.L",
+          "pole": [
+            1,
+            0.15,
+            -0.3
+          ]
+        },
+        "pelvis": {
+          "twist": 14,
+          "drop": 0.1
+        },
+        "chest": {
+          "twist": 22
+        }
+      }
+    },
+    {
+      "t": 43,
+      "name": "hook",
+      "ease": "snap",
+      "events": [
+        "hit_on"
+      ],
+      "targets": {
+        "hand.L": {
+          "dir": [
+            -0.8,
+            0.15,
+            0.58
+          ],
+          "reach": 0.78,
+          "space": "rig:upperarm.L",
+          "pole": [
+            1,
+            0.15,
+            -0.3
+          ]
+        },
+        "pelvis": {
+          "twist": -16
+        },
+        "chest": {
+          "twist": -32,
+          "lean": -4
+        }
+      }
+    },
+    {
+      "t": 48,
+      "name": "follow",
+      "ease": "out",
+      "events": [
+        "hit_off"
+      ],
+      "targets": {
+        "hand.L": {
+          "dir": [
+            -0.85,
+            0.08,
+            0.5
+          ],
+          "reach": 0.74,
+          "space": "rig:upperarm.L",
+          "pole": [
+            1,
+            0.15,
+            -0.3
+          ]
+        },
+        "chest": {
+          "twist": -36,
+          "lean": -5
+        }
+      }
+    },
+    {
+      "t": 63,
+      "name": "recover",
+      "pose": "guard",
+      "ease": "settle",
+      "events": [
+        "cancel_ok"
+      ]
+    },
+    {
+      "t": 73,
+      "name": "end",
+      "pose": "guard"
+    }
+  ],
+  "layers": [
+    {
+      "kind": "breathe",
+      "amount": 0.4
+    },
+    {
+      "kind": "look_at",
+      "target": [
+        0,
+        1.65,
+        3.5
+      ],
+      "space": "body",
+      "weight": 0.85
+    }
+  ],
+  "secondary": "auto"
+}

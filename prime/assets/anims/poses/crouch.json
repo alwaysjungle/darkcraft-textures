@@ -1,0 +1,13 @@
+{
+  "about": "deep crouch: wide feet, hips low and back, chest over the knees, hands forward for balance",
+  "units": "leg",
+  "targets": {
+    "foot.L": { "pos": [0.17, 0, 0.04], "plant": true },
+    "foot.R": { "pos": [-0.17, 0, 0.0], "plant": true },
+    "pelvis": { "drop": 0.38, "offset": [0, 0, -0.06] },
+    "chest": { "bend": 28 },
+    "head": { "bend": -18 },
+    "hand.L": { "dir": [0.1, -0.6, 0.8], "reach": 0.8, "space": "rig:upperarm.L" },
+    "hand.R": { "dir": [-0.1, -0.6, 0.8], "reach": 0.8, "space": "rig:upperarm.R" }
+  }
+}

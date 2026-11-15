@@ -1,0 +1,506 @@
+# edit5: SketchUp-style editing, round 5
+# (1) several pieces: a click selects one, Shift+click adds / takes out; the hand's box shows the
+#     pieces it takes along; dragging one moves them all (snap judged on the dragged one),
+#     R / Shift+R turn them all about their centre, Ctrl+D duplicates all, Del removes all -
+#     each one undo step (archsig = every piece's type, points, turn, size, seed)
+# (2) Push/Pull (P with the hand): a block face's flat region drags out or in, a typed
+#     distance, Esc / RMB cancel, one undo step (vsig = the voxels round a point); P without
+#     the hand is still paint
+# (3) copy arrays: Ctrl held as a drag lets go copies; x5 / /5 + Enter after that copy or a
+#     Ctrl+D (pieces), and after a box copy (Ctrl+D on the box, Ctrl on a G move's click)
+# Run: target/debug/worldplanner.exe --script scripts/edit5.wps   (WP_WIN=1920x1080 for the big window)
+# ---- (1) on the chapter house floor (edit4's spot, flat at y 35.5): three Columns in a row
+# (x 9.5, 11, 12.5 at z 6) and one apart on the same line at x 8. The details already in the
+# box used below are counted first.
+tap KeyV
+wait 3
+box ach+(9,0.6,5) ach+(13,4,7)
+wait 4
+let bs0 = boxsel
+tap rmb
+wait 2
+pick COLUMNS/Column
+let n0 = pieces
+cam ach+(9.5,2.5,4.5) ach+(9.5,0.5,6)
+wait 5
+tap lmb
+wait 4
+cam ach+(11,2.5,4.5) ach+(11,0.5,6)
+wait 5
+tap lmb
+wait 4
+cam ach+(12.5,2.5,4.5) ach+(12.5,0.5,6)
+wait 5
+tap lmb
+wait 4
+cam ach+(8,2.5,4.5) ach+(8,0.5,6)
+wait 5
+tap lmb
+wait 4
+expect pieces == n0+4
+let s4 = archsig
+tap KeyV
+wait 3
+# a click selects one; Shift+click adds the second and the third
+cam ach+(9.5,2.2,3.6) ach+(9.5,1.2,6)
+wait 5
+expect hover:Column == 1
+tap lmb
+wait 3
+expect nsel == 1
+cam ach+(11,2.2,3.6) ach+(11,1.2,6)
+wait 5
+press ShiftLeft
+tap lmb
+wait 2
+release ShiftLeft
+wait 2
+expect nsel == 2
+expect msg ~ 2 pieces selected
+cam ach+(12.5,2.2,3.6) ach+(12.5,1.2,6)
+wait 5
+press ShiftLeft
+tap lmb
+wait 2
+release ShiftLeft
+wait 2
+expect nsel == 3
+expect selx ~= 3 0.01
+expect selz ~= 0 0.01
+cam ach+(8,4,3.7) ach+(11.5,1,6.5)
+wait 6
+expect ui ~ 3 pieces selected
+expect ui_overlap == 0
+expect ui_offscreen == 0
+shot e5_multi
+# Shift+click again takes one out; a plain click selects just one
+cam ach+(11,2.2,3.6) ach+(11,1.2,6)
+wait 5
+press ShiftLeft
+tap lmb
+wait 2
+release ShiftLeft
+wait 2
+expect nsel == 2
+expect msg ~ taken out
+tap lmb
+wait 3
+expect nsel == 1
+cam ach+(9.5,2.2,3.6) ach+(9.5,1.2,6)
+wait 5
+tap lmb
+wait 2
+press ShiftLeft
+cam ach+(11,2.2,3.6) ach+(11,1.2,6)
+wait 5
+tap lmb
+wait 2
+cam ach+(12.5,2.2,3.6) ach+(12.5,1.2,6)
+wait 5
+tap lmb
+wait 2
+release ShiftLeft
+wait 2
+expect nsel == 3
+let cx0 = selcx
+let cz0 = selcz
+# ---- drag one (x 9.5): all three move by its offset, and it snaps onto the lone Column's
+# anchor at x 8; one undo step
+cam ach+(9.5,2.2,3.6) ach+(9.5,1.2,6)
+wait 5
+press lmb
+wait 2
+cam ach+(8.2,4,3.6) ach+(8.2,0.5,6.1)
+wait 6
+expect moving == 1
+expect snap == 1
+expect ui ~ snap: anchor
+shot e5_group_snap
+release lmb
+wait 5
+expect moving == 0
+expect nsel == 3
+expect pieces == n0+4
+expect selcx ~= cx0-1.5 0.01
+expect selcz ~= cz0 0.01
+expect selx ~= 3 0.01
+undo 1
+wait 4
+expect archsig == s4
+expect nsel == 0
+# ---- Shift+R: all three turn 90 deg about their common centre (one undo step)
+cam ach+(9.5,2.2,3.6) ach+(9.5,1.2,6)
+wait 5
+tap lmb
+wait 2
+press ShiftLeft
+cam ach+(11,2.2,3.6) ach+(11,1.2,6)
+wait 5
+tap lmb
+wait 2
+cam ach+(12.5,2.2,3.6) ach+(12.5,1.2,6)
+wait 5
+tap lmb
+wait 2
+release ShiftLeft
+wait 2
+expect nsel == 3
+press ShiftLeft
+tap KeyR
+wait 4
+release ShiftLeft
+wait 2
+expect msg ~ 3 pieces turned 90 deg about their centre
+expect nsel == 3
+expect selx ~= 0 0.01
+expect selz ~= 3 0.01
+expect selcx ~= cx0 0.01
+expect selcz ~= cz0 0.01
+undo 1
+wait 4
+expect archsig == s4
+# ---- Ctrl+D duplicates all three, 1.5 m on (one undo step)
+cam ach+(9.5,2.2,3.6) ach+(9.5,1.2,6)
+wait 5
+tap lmb
+wait 2
+press ShiftLeft
+cam ach+(11,2.2,3.6) ach+(11,1.2,6)
+wait 5
+tap lmb
+wait 2
+cam ach+(12.5,2.2,3.6) ach+(12.5,1.2,6)
+wait 5
+tap lmb
+wait 2
+release ShiftLeft
+wait 2
+expect nsel == 3
+press ControlLeft
+tap KeyD
+release ControlLeft
+wait 3
+expect moving == 1
+cam ach+(12.5,3,4) ach+(12.5,0.5,7.5)
+wait 6
+tap lmb
+wait 5
+expect moving == 0
+expect pieces == n0+7
+expect nsel == 3
+expect selcz ~= cz0+1.5 0.01
+undo 1
+wait 4
+expect pieces == n0+4
+expect archsig == s4
+# ---- Del removes all three (one undo step)
+cam ach+(9.5,2.2,3.6) ach+(9.5,1.2,6)
+wait 5
+tap lmb
+wait 2
+press ShiftLeft
+cam ach+(11,2.2,3.6) ach+(11,1.2,6)
+wait 5
+tap lmb
+wait 2
+cam ach+(12.5,2.2,3.6) ach+(12.5,1.2,6)
+wait 5
+tap lmb
+wait 2
+release ShiftLeft
+wait 2
+expect nsel == 3
+tap Delete
+wait 4
+expect msg ~ removed 3 pieces
+expect pieces == n0+1
+expect nsel == 0
+undo 1
+wait 4
+expect pieces == n0+4
+expect archsig == s4
+# ---- the hand's box: the Columns inside show as selected (what G takes along)
+deselect
+box ach+(9,0.6,5) ach+(13,4,7)
+wait 4
+expect boxsel == bs0+3
+expect ui ~ pieces selected
+cam ach+(8,4,3.7) ach+(11.5,1,6.5)
+wait 5
+expect ui_overlap == 0
+shot e5_box_pieces
+tap rmb
+wait 3
+expect boxsel == 0
+# ---- (2) Push/Pull: a Wide Wall on edit4's build spot
+pick 4M/Wide Wall
+drag ach+(-31,0,1)^3 ach+(-35,0,8)^0 ach+(-27,0,8)^0
+wait 6
+let v0 = vsig@ach+(-31,0,8)^2
+let u0 = undo
+tap KeyV
+wait 2
+tap KeyP
+wait 2
+expect push == 1
+expect hand == 1
+cam ach+(-35,0,0)^4 ach+(-31,0,3.5)^2
+wait 5
+expect ui ~ PUSH/PULL: press on a block face
+expect ui_overlap == 0
+press lmb
+wait 2
+expect pushing == 1
+expect pushfaces != 0
+# dragged toward the camera: out, previewed green, the distance in metres
+cam ach+(-35,0,0)^4 ach+(-31,0,2)^2
+wait 6
+expect pushk != 0
+expect ui ~ PUSH/PULL +
+expect ui_overlap == 0
+expect ui_offscreen == 0
+shot e5_pull_ghost
+release lmb
+wait 4
+expect pushing == 0
+expect undo == u0+1
+expect msg ~ pulled out
+expect vsig@ach+(-31,0,8)^2 != v0
+shot e5_pulled
+undo 1
+wait 4
+expect vsig@ach+(-31,0,8)^2 == v0
+# a click, then 2 + Enter: 2 m out (4 blocks)
+cam ach+(-31,0,1)^3 ach+(-31,0,8)^2
+wait 5
+tap lmb
+wait 2
+expect pushing == 1
+tap Digit2
+wait 2
+expect pushk == 4
+expect ui ~ [2]
+tap Enter
+wait 4
+expect pushing == 0
+expect msg ~ pulled out 2.0 m
+expect undo == u0+1
+undo 1
+wait 4
+expect vsig@ach+(-31,0,8)^2 == v0
+# a click, then -1 + Enter: 1 m in (carved), red preview
+tap lmb
+wait 2
+tap Minus
+tap Digit1
+wait 2
+expect pushk == -2
+cam ach+(-35,0,0)^4 ach+(-31,0,3.5)^2
+wait 5
+shot e5_push_in_ghost
+tap Enter
+wait 4
+expect msg ~ pushed in 1.0 m
+expect vsig@ach+(-31,0,8)^2 != v0
+undo 1
+wait 4
+expect vsig@ach+(-31,0,8)^2 == v0
+# Esc and RMB cancel a drag: nothing changes, Push/Pull stays on
+press lmb
+wait 2
+cam ach+(-35,0,0)^4 ach+(-31,0,2)^2
+wait 5
+expect pushk != 0
+tap Escape
+wait 2
+expect pushing == 0
+expect push == 1
+release lmb
+wait 2
+cam ach+(-35,0,0)^4 ach+(-31,0,3.5)^2
+wait 4
+press lmb
+wait 2
+cam ach+(-35,0,0)^4 ach+(-31,0,2)^2
+wait 5
+tap rmb
+wait 2
+expect pushing == 0
+release lmb
+wait 2
+expect undo == u0
+expect vsig@ach+(-31,0,8)^2 == v0
+# P again: the plain hand; without the hand P is still paint
+tap KeyP
+wait 2
+expect push == 0
+expect hand == 1
+tap KeyV
+wait 2
+let pt = paint
+tap KeyP
+wait 2
+expect paint != pt
+tap KeyP
+wait 2
+expect paint == pt
+tap KeyV
+wait 2
+# ---- (3) Ctrl held as a drag lets go: a copy (the original stays); then x5 + Enter
+cam ach+(8,2.2,3.6) ach+(8,1.2,6)
+wait 5
+expect hover:Column == 1
+let ox = x@@Column.p0
+let oz = z@@Column.p0
+let p0 = pieces
+# (Shift: a free drag, so it lands exactly 1.5 m on)
+press ShiftLeft
+press lmb
+wait 2
+cam ach+(8,3,4) ach+(8,0.5,7.5)
+wait 6
+expect moving == 1
+press ControlLeft
+wait 2
+expect ui ~ a copy (Ctrl)
+release lmb
+wait 3
+release ControlLeft
+release ShiftLeft
+wait 3
+expect moving == 0
+expect pieces == p0+1
+expect arr == 1
+expect msg ~ Column copied
+expect z@@Column.p0 ~= oz+1.5 0.01
+tap KeyX
+wait 1
+tap Digit5
+wait 2
+expect ui ~ [x5]
+expect ui_overlap == 0
+tap Enter
+wait 5
+expect msg ~ 4 more copies at the same offset
+expect pieces == p0+5
+expect z@@Column.p0 ~= oz+7.5 0.01
+expect arr == 0
+cam ach+(8,4,2.5) ach+(8,0.5,9)
+wait 5
+shot e5_array_x5
+undo 1
+wait 3
+expect pieces == p0+1
+undo 1
+wait 3
+expect pieces == p0
+# ---- Ctrl+D, put down 2 m on, then /4 + Enter: 3 more evenly between
+cam ach+(8,2.2,3.6) ach+(8,1.2,6)
+wait 5
+tap lmb
+wait 3
+expect nsel == 1
+press ControlLeft
+tap KeyD
+release ControlLeft
+wait 3
+expect moving == 1
+cam ach+(8,3,2.5) ach+(8,0.5,4.5)
+wait 6
+tap lmb
+wait 4
+expect pieces == p0+1
+expect arr == 1
+tap Slash
+wait 1
+tap Digit4
+wait 1
+tap Enter
+wait 5
+expect msg ~ 3 more copies evenly up to the copy
+expect pieces == p0+4
+expect z@@Column.p0 ~= oz-1.125 0.01
+undo 2
+wait 4
+expect pieces == p0
+expect archsig == s4
+# ---- a box of the wall: Ctrl+D copies it (nothing cut), a click puts it down, x3 + Enter
+deselect
+box ach+(-31.5,0,3)^-0.2 ach+(-30.5,0,4.5)^6
+wait 3
+let w0 = vsig@ach+(-31,0,3.75)^2
+let u1 = undo
+press ControlLeft
+tap KeyD
+release ControlLeft
+wait 3
+expect areamove == 1
+expect hand == 0
+expect vsig@ach+(-31,0,3.75)^2 == w0
+cam ach+(-31,0,-3)^5 ach+(-31,0,0)^0
+wait 5
+tap lmb
+wait 4
+expect hand == 1
+expect arr == 1
+expect undo == u1+1
+expect msg ~ area copied
+tap KeyX
+wait 1
+tap Digit3
+wait 1
+tap Enter
+wait 4
+expect undo == u1+2
+expect msg ~ 2 more copies of the area at the same offset
+cam ach+(-24,0,-6)^8 ach+(-31,0,-1)^0
+wait 5
+shot e5_box_array
+undo 2
+wait 4
+expect vsig@ach+(-31,0,3.75)^2 == w0
+expect undo == u1
+# ---- G cuts the box for a move; Ctrl held at the click makes it a copy (the cut undone)
+box ach+(-31.5,0,3)^-0.2 ach+(-30.5,0,4.5)^6
+wait 3
+tap KeyG
+wait 3
+expect areamove == 1
+expect vsig@ach+(-31,0,3.75)^2 != w0
+cam ach+(-31,0,-3)^5 ach+(-31,0,0)^0
+wait 5
+press ControlLeft
+tap lmb
+release ControlLeft
+wait 4
+expect hand == 1
+expect undo == u1+1
+expect msg ~ area copied
+tap Slash
+wait 1
+tap Digit2
+wait 1
+tap Enter
+wait 4
+expect undo == u1+2
+expect msg ~ 1 more copies of the area evenly up to the copy
+undo 2
+wait 4
+expect vsig@ach+(-31,0,3.75)^2 == w0
+expect undo == u1
+# ---- (4) a clear look at the red ghost: a wall piece aimed at an open floor
+pick Wall Torch
+cam ach+(-31,0,-4)^3.5 ach+(-31,0,-0.5)^0
+wait 6
+expect ghostbad == 1
+shot e5_bad_ghost
+# ---- the F2 card names the new keys and fits
+tap F2
+wait 3
+expect intro == 1
+expect ui_offscreen == 0
+shot e5_card
+tap F2
+wait 3
+expect intro == 0
+log edit5 done

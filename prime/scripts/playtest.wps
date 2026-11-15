@@ -1,0 +1,45 @@
+# End-to-end character, play boundary, pause, and editor restoration.
+# Motion ids: Idle=0 Walk=1 Run=2 Jump=3 Fall=4 Land=5 Swim=6 Fly=7.
+expect character_ready == 1
+expect playing == 0
+player ach+(7,0.6,7) walk
+wait 30
+let h = undo
+tap F4
+wait 10
+expect playing == 1
+expect paused == 0
+expect character_state == 0
+# Editor hotkeys and clicks cannot author the level during Play.
+let p = pieces
+tap lmb
+tap KeyN
+tap KeyF
+expect walk == 1
+expect pieces == p
+expect undo == h
+press KeyW
+wait 8
+expect character_speed > 0.2
+expect character_state == 1
+release KeyW
+wait 16
+tap Space
+wait 2
+expect character_state == 3
+tap Escape
+expect paused == 1
+let frozen = feet
+wait 10
+expect feet == frozen
+tap Enter
+expect paused == 0
+wait 55
+expect character_state == 0
+shot character_play
+tap F4
+wait 3
+expect playing == 0
+expect undo == h
+expect feet ~= y@ach+(7,0.6,7) 0.6
+shot character_editor

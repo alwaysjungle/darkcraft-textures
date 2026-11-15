@@ -1,0 +1,43 @@
+# modebar: the mode tabs along the top. Alt+1..9 switch modes (a click does the same); each
+# mode comes back to the row last used in it - after the hand, BUILD is back on the blocks.
+# Run: target/debug/worldplanner.exe --script scripts/modebar.wps
+player ach+(-160,0,100)^2 fly
+wait 30
+pick 4M/Wide Wall
+wait 6
+# ---- SELECT: the hand
+press AltLeft
+tap Digit8
+release AltLeft
+wait 6
+expect toast ~ SELECT
+# ---- back to BUILD: the 4M row comes back
+press AltLeft
+tap Digit1
+release AltLeft
+wait 6
+expect toast ~ BUILD: 4M
+# ---- STRUCTURES, then PAINT, then BUILD again (paint off, still 4M)
+press AltLeft
+tap Digit3
+release AltLeft
+wait 6
+expect toast ~ STRUCTURES: STRUCTURES
+cam ach+(-150,0,118)^6 ach+(-160,0,100)^3
+wait 20
+shot mb_structures
+press AltLeft
+tap Digit9
+release AltLeft
+wait 6
+expect toast ~ PAINT
+press AltLeft
+tap Digit1
+release AltLeft
+wait 6
+expect toast ~ BUILD: 4M
+# ---- a digit without Alt still picks a hotbar slot (not a mode)
+tap Digit2
+wait 4
+expect toast ~ BUILD
+wait 10

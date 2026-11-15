@@ -1,0 +1,27 @@
+# b2 probe: overviews of maps/craft_corner (coastal, 384 m) plus walk-height candidates for the proof framing
+player (192,0,192)^3 fly
+tap F1
+cam (192,260,470) (192,0,170)
+wait 400
+shot b2_ov_s
+cam (192,330,192)^0 (192,0,191)
+wait 200
+shot b2_ov_top
+cam (-60,140,-60) (192,0,192)
+wait 200
+shot b2_ov_nw
+cam (192,0,200)^3.5 (192,0,172)^1
+wait 200
+shot b2_c_n
+cam (192,0,184)^3.5 (192,0,212)^1
+wait 200
+shot b2_c_s
+cam (184,0,192)^3.5 (212,0,192)^1
+wait 200
+shot b2_c_e
+cam (200,0,192)^3.5 (172,0,192)^1
+wait 200
+shot b2_c_w
+cam (450,120,450) (192,0,192)
+wait 200
+shot b2_ov_se

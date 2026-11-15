@@ -1,0 +1,5 @@
+name Test mountain
+biome mountain
+seed 7
+size 4096
+height 1400

@@ -1,0 +1,313 @@
+# edit4: SketchUp-style editing, round 4
+# (1) undo history: every undo / redo chain over add, remove, move, turn and duplicate ends with
+#     the world exactly as it was (archsig = every piece's type, points, turn, size, seed)
+# (2) Esc / RMB during a hand-move paste put the cut area back
+# (3) T scales the hand's box (x2 previewed, a typed factor, Enter / LMB applies, RMB cancels)
+# (4) R / Shift+R turn the box 90 deg, M mirrors it: one undo step, details go with the blocks
+# (5) a dragged piece snaps to another piece's anchor within 0.4 m (Shift: free)
+# (6) a placement that fails previews red
+# Run: target/debug/worldplanner.exe --script scripts/edit4.wps   (WP_WIN=1920x1080 for the big window)
+# ---- (1) add, RMB-remove, undo, undo: the world is as it was; redo 2 / undo 2 too
+pick COLUMNS/Column
+cam ach+(10,2.5,4.5) ach+(10,0.5,6)
+wait 6
+let n0 = pieces
+let s0 = archsig
+tap lmb
+wait 4
+expect pieces == n0+1
+cam ach+(13,2.2,3.6) @Column.p0+(0,1.2,0)
+wait 6
+expect hover:Column == 1
+tap rmb
+wait 3
+expect pieces == n0
+undo 1
+wait 3
+expect pieces == n0+1
+undo 1
+wait 3
+expect pieces == n0
+expect archsig == s0
+redo 2
+wait 4
+expect pieces == n0
+undo 2
+wait 4
+expect archsig == s0
+# ---- (1) move with the hand, then undo twice
+cam ach+(10,2.5,4.5) ach+(10,0.5,6)
+wait 4
+tap lmb
+wait 4
+let s1 = archsig
+tap KeyV
+wait 3
+cam ach+(13,2.2,3.6) @Column.p0+(0,1.2,0)
+wait 6
+press lmb
+wait 2
+cam ach+(13,2.2,3.6) ach+(11.6,0.5,6.4)
+wait 4
+expect moving == 1
+release lmb
+wait 4
+expect archsig != s1
+undo 1
+wait 3
+expect archsig == s1
+undo 1
+wait 3
+expect archsig == s0
+expect pieces == n0
+# ---- (1) the long chain: add, move, turn (R), duplicate (Ctrl+D), remove (Del); undo 5, redo 5, undo 5
+pick COLUMNS/Column
+cam ach+(10,2.5,4.5) ach+(10,0.5,6)
+wait 4
+tap lmb
+wait 4
+tap KeyV
+wait 3
+cam ach+(13,2.2,3.6) @Column.p0+(0,1.2,0)
+wait 6
+press lmb
+wait 2
+cam ach+(13,2.2,3.6) ach+(11.6,0.5,6.4)
+wait 4
+release lmb
+wait 4
+expect sel == 1
+tap KeyR
+wait 4
+expect msg ~ turned
+press ControlLeft
+tap KeyD
+release ControlLeft
+wait 3
+expect moving == 1
+cam ach+(13,2.2,3.6) ach+(12.6,0.5,7.4)
+wait 4
+tap lmb
+wait 4
+expect moving == 0
+tap Delete
+wait 3
+let s5 = archsig
+let p5 = pieces
+undo 5
+wait 6
+expect archsig == s0
+expect pieces == n0
+redo 5
+wait 6
+expect archsig == s5
+expect pieces == p5
+undo 5
+wait 6
+expect archsig == s0
+expect pieces == n0
+# ---- (6) a wall piece aimed at the floor: the reason, and a red preview where it would go
+pick Wall Torch
+cam ach+(10,2.5,4.5) ach+(8,0.5,7)
+wait 6
+expect why == 1
+expect ghostbad == 1
+shot e4_bad_ghost
+pick COLUMNS/Column
+wait 4
+expect ghostbad == 0
+# ---- (5) a Column dragged near another snaps onto its anchor; Shift drags freely
+cam ach+(10,2.5,4.5) ach+(10,0.5,6)
+wait 4
+tap lmb
+wait 4
+let ax = x@@Column.p0
+let az = z@@Column.p0
+cam ach+(10,2.5,4.5) ach+(12,0.5,6)
+wait 4
+tap lmb
+wait 4
+tap KeyV
+wait 3
+cam ach+(13,2.2,3.6) @Column.p0+(0,1.2,0)
+wait 6
+expect hover:Column == 1
+press lmb
+wait 2
+cam ach+(13,2.2,3.6) ach+(10.3,0.5,6.2)
+wait 4
+expect moving == 1
+expect snap == 1
+expect ui ~ snap: anchor
+shot e4_snap
+wait 2
+release lmb
+wait 4
+expect x@@Column.p0 ~= ax 0.001
+expect z@@Column.p0 ~= az 0.001
+undo 1
+wait 3
+cam ach+(13,2.2,3.6) @Column.p0+(0,1.2,0)
+wait 6
+press ShiftLeft
+press lmb
+wait 2
+cam ach+(13,2.2,3.6) ach+(10.3,0.5,6.2)
+wait 4
+expect moving == 1
+expect snap == 0
+release lmb
+release ShiftLeft
+wait 4
+expect x@@Column.p0 != ax
+undo 3
+wait 4
+expect archsig == s0
+# ---- (3) build a Window Frame and stand a Column in front of it; box both with the hand
+pick 4M/Window Frame
+drag ach+(-31,0,1)^3 ach+(-35,0,8)^0 ach+(-27,0,8)^0
+expect msg ~ m: build
+wait 3
+pick COLUMNS/Column
+cam ach+(-31,0,1)^3 ach+(-31,0,7.25)^0
+wait 4
+tap lmb
+wait 4
+expect msg ~ Column placed
+tap KeyV
+wait 3
+box @Column.p0+(-4.5,0.25,-1.5) @Column.p0+(3,4.5,1.4)
+let bx = boxdx
+expect boxdx == 16
+let bz = boxdz
+let v0 = vsig@ach+(-31,0,1)^3
+let a0 = archsig
+let u0 = undo
+cam ach+(-31,0,-4)^7 ach+(-34,0,4.4)^4
+wait 8
+expect ui ~ G: Move the box
+expect ui ~ T scale
+expect ui_overlap == 0
+shot e4_box
+wait 2
+# T: x2 previewed (ghost + new box), Enter applies: one undo step, the Column twice the size
+tap KeyT
+wait 4
+expect scaling == 1
+expect ui ~ Scale x2.00
+expect ui_overlap == 0
+expect ui_offscreen == 0
+shot e4_scale_preview
+wait 2
+tap Enter
+wait 6
+expect scaling == 0
+expect undo == u0+1
+expect msg ~ Scale area x2.00
+expect boxdx == 32
+expect scale:Column ~= 2 0.01
+expect vsig@ach+(-31,0,1)^3 != v0
+shot e4_scaled
+wait 2
+undo 1
+wait 4
+expect vsig@ach+(-31,0,1)^3 == v0
+expect archsig == a0
+expect scale:Column ~= 1 0.01
+redo 1
+wait 4
+expect scale:Column ~= 2 0.01
+undo 1
+wait 4
+expect archsig == a0
+# a typed factor: T, 1.5, Enter
+box @Column.p0+(-4.5,0.25,-1.5) @Column.p0+(3,4.5,1.4)
+tap KeyT
+wait 2
+tap Digit1
+tap Period
+tap Digit5
+wait 2
+expect ui ~ Scale x1.50
+tap Enter
+wait 6
+expect msg ~ Scale area x1.50
+expect scale:Column ~= 1.5 0.01
+undo 1
+wait 4
+expect vsig@ach+(-31,0,1)^3 == v0
+# x4: the Column's size clamps to 250% and the message says so
+box @Column.p0+(-4.5,0.25,-1.5) @Column.p0+(3,4.5,1.4)
+tap KeyT
+wait 2
+tap Digit4
+tap Enter
+wait 6
+expect msg ~ clamped
+expect scale:Column ~= 2.5 0.01
+undo 1
+wait 4
+expect vsig@ach+(-31,0,1)^3 == v0
+# RMB cancels a scale: nothing changes
+box @Column.p0+(-4.5,0.25,-1.5) @Column.p0+(3,4.5,1.4)
+tap KeyT
+wait 2
+tap rmb
+wait 3
+expect scaling == 0
+expect undo == u0
+expect vsig@ach+(-31,0,1)^3 == v0
+# ---- (4) R turns the box 90 deg (the Column turns with it), one undo step; M mirrors it
+box @Column.p0+(-4.5,0.25,-1.5) @Column.p0+(3,4.5,1.4)
+let y0 = yaw:Column
+tap KeyR
+wait 6
+expect msg ~ Turn area 90 deg
+expect undo == u0+1
+expect boxdx == bz
+expect boxdz == bx
+expect yaw:Column != y0
+expect vsig@ach+(-31,0,1)^3 != v0
+shot e4_turned
+wait 2
+undo 1
+wait 4
+expect vsig@ach+(-31,0,1)^3 == v0
+expect archsig == a0
+box @Column.p0+(-4.5,0.25,-1.5) @Column.p0+(3,4.5,1.4)
+tap KeyM
+wait 4
+expect msg ~ Mirror area
+undo 1
+wait 4
+expect vsig@ach+(-31,0,1)^3 == v0
+expect archsig == a0
+# ---- (2) G cuts the box for a move; Esc puts it back (no redo left), RMB too
+box @Column.p0+(-4.5,0.25,-1.5) @Column.p0+(3,4.5,1.4)
+tap KeyG
+wait 4
+expect areamove == 1
+expect hand == 0
+expect vsig@ach+(-31,0,1)^3 != v0
+shot e4_moving_area
+wait 2
+tap Escape
+wait 4
+expect areamove == 0
+expect hand == 1
+expect vsig@ach+(-31,0,1)^3 == v0
+expect archsig == a0
+expect undo == u0
+expect redo == 0
+shot e4_move_cancelled
+wait 2
+box @Column.p0+(-4.5,0.25,-1.5) @Column.p0+(3,4.5,1.4)
+tap KeyG
+wait 4
+expect areamove == 1
+tap rmb
+wait 4
+expect hand == 1
+expect vsig@ach+(-31,0,1)^3 == v0
+expect archsig == a0
+expect undo == u0

@@ -1,0 +1,13 @@
+# G7 render gate (R1, tools/gate.sh --g7): the RX0 b13 views, each settled then held 1000 frames (GPU csv windows of 60)
+player (2047,0,2052)^0 fly
+tap F1
+cam (2047.25,40.2,2049.68) (2048.01,40.93,2035.7)
+wait 600
+log v_b13
+wait 1000
+cam (2046.6,40.5,2046.8) (2047.6,40.0,2041.4)
+wait 300
+log v_b13_heap
+wait 1000
+log end
+wait 2

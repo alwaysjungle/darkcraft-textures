@@ -1,0 +1,100 @@
+# structures: the STRUCTURES row - every structure built to a dragged footprint, its front
+# turned to the camera (the drags look north, so fronts face south). Site: the rolling ground
+# west of the chapter house.
+# Run: target/debug/worldplanner.exe --script scripts/structures.wps
+player ach+(-170,0,30)^2 fly
+wait 30
+# ---- a round tower with a conical roof (B: battlements -> conical roof), 8 m across
+pick STRUCTURES/Tower
+tap KeyB
+wait 4
+expect msg ~ conical roof
+let cones = pieces:Cone
+drag ach+(-220,0,-6)^16 ach+(-224,0,-44)^0 ach+(-216,0,-36)^0
+wait 30
+expect msg ~ built Tower
+expect pieces:Cone == cones+1
+# ---- a square tower with a pyramid roof
+pick STRUCTURES/Square Tower
+tap KeyB
+wait 4
+drag ach+(-192,0,-8)^16 ach+(-196,0,-44)^0 ach+(-189,0,-37)^0
+wait 30
+expect msg ~ built Square Tower
+# ---- a keep with coned corner turrets
+pick STRUCTURES/Keep
+drag ach+(-168,0,-4)^22 ach+(-176,0,-52)^0 ach+(-160,0,-38)^0
+wait 40
+expect msg ~ built Keep
+# ---- two houses: half-timbered gable front, then stone with the eaves to the street
+pick STRUCTURES/House
+drag ach+(-146,0,-14)^12 ach+(-150,0,-42)^0 ach+(-143,0,-36)^0
+wait 30
+expect msg ~ built House
+tap KeyB
+wait 4
+drag ach+(-136,0,-14)^12 ach+(-140,0,-42)^0 ach+(-132,0,-36)^0
+wait 30
+expect msg ~ built House
+# ---- a chapel with a west tower and spire, 10 m wide, 24 m long (back from the front)
+pick STRUCTURES/Chapel
+drag ach+(-119,0,-6)^20 ach+(-124,0,-60)^0 ach+(-114,0,-36)^0
+wait 40
+expect msg ~ built Chapel
+# ---- a curtain wall run, a gate tower and a terrace on the next row south
+pick STRUCTURES/Wall Run
+drag ach+(-207,0,12)^14 ach+(-224,0,-20)^0 ach+(-190,0,-17)^0
+wait 30
+expect msg ~ built Wall Run
+pick STRUCTURES/Gate Tower
+drag ach+(-174,0,14)^16 ach+(-180,0,-22)^0 ach+(-168,0,-14)^0
+wait 30
+expect msg ~ built Gate Tower
+pick STRUCTURES/Terrace
+drag ach+(-150,0,20)^18 ach+(-160,0,-24)^0 ach+(-140,0,-8)^0
+wait 30
+expect msg ~ built Terrace
+# ---- a crag (flat top) and a tower standing on its top
+pick STRUCTURES/Crag
+drag ach+(-110,0,50)^30 ach+(-130,0,-20)^0 ach+(-90,0,16)^0
+wait 40
+expect msg ~ raised Crag
+pick STRUCTURES/Tower
+drag ach+(-110,0,26)^62 ach+(-114,0,-4)~0 ach+(-106,0,4)~0
+wait 30
+expect msg ~ built Tower
+# ---- the views (F1 hides the UI and the ghost)
+tap F1
+wait 4
+cam ach+(-198,0,-14)^10 ach+(-220,0,-40)^15
+wait 50
+shot st_tower
+cam ach+(-178,0,-20)^8 ach+(-192,0,-40)^10
+wait 30
+shot st_square
+cam ach+(-150,0,-14)^10 ach+(-168,0,-45)^12
+wait 30
+shot st_keep
+cam ach+(-130,0,-26)^4 ach+(-142,0,-39)^5
+wait 30
+shot st_houses
+cam ach+(-104,0,-22)^8 ach+(-119,0,-48)^12
+wait 30
+shot st_chapel
+cam ach+(-190,0,0)^5 ach+(-200,0,-18)^6
+wait 30
+shot st_wall_gate
+cam ach+(-136,0,6)^10 ach+(-150,0,-16)^4
+wait 30
+shot st_terrace
+cam ach+(-50,0,40)^34 ach+(-110,0,-2)^28
+wait 50
+shot st_crag
+cam ach+(-150,0,60)^45 ach+(-160,0,-25)^6
+wait 60
+shot st_overview
+# inside the round tower, looking up at the floors, hatches and ladders
+cam ach+(-221.5,0,-40)^1.6 ach+(-218,0,-40)^9
+wait 40
+shot st_tower_inside
+wait 10

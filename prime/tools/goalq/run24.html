@@ -1,0 +1,103 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>F01 run · 24 hand-keyed rigs</title>
+<style>
+body{background:#16181c;color:#d8dbe0;font:13px/1.35 Segoe UI,Arial,sans-serif;margin:14px}
+h1{font-size:16px;margin:0 0 8px}
+#bar{margin:6px 0 10px}button,select,input{font:inherit;margin-right:8px}
+#big{background:#1d2026;border:1px solid #333;display:block;max-width:100%}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:12px;max-width:1400px}
+.cell{background:#1d2026;border:1px solid #333;padding:3px;cursor:pointer}
+.cell.on{border-color:#f0a030}
+.cell canvas{display:block;width:100%}
+.cap{font-size:11px;color:#aab;min-height:44px}
+.cap b{color:#fff}.bad{color:#ff7a6a}
+</style></head><body>
+<h1>F01 CLAPPERMAN · run · 24 hand-keyed rig poses (side view, he runs to the right)</h1>
+<div id="bar"><button id="play">Pause</button>
+<select id="spd"><option value="1">full speed</option><option value="0.5">half</option><option value="0.25" selected>quarter</option><option value="0.1">tenth</option></select>
+<select id="mode"><option value="swap" selected>f12–23: legs swapped</option><option value="same">f12–23: same step again</option></select>
+<input id="scrub" type="range" min="0" max="23" value="0" style="width:420px"> <span id="lab"></span></div>
+<canvas id="big" width="1000" height="500"></canvas>
+<div id="grid"></div>
+<script>
+// One row per frame, typed by hand. R/L = [ball x, ball y, foot pitch (toe down +), planted?]
+// dy pelvis height change, yaw pelvis, lean spine, bell = bell tipped back, aL/eL left shoulder/elbow,
+// m = mace angle from straight down (+ forward), tip = mace tip height, hx = right hand x, ask = knee the script asked for
+const BASE=[
+{n:'R.contact', dy:0,     yaw:7, lean:14,  bell:2, R:[.32,.013,-4,1], L:[-.38,.03,55,0], aL:38, eL:75, m:-32,tip:.22,hx:.02, ask:['R',12]},
+{n:'R.contact', dy:-.006, yaw:6, lean:14.5,bell:1, R:[.19,0,0,1],     L:[-.34,.10,50,0], aL:28, eL:72, m:-18,tip:.21,hx:.06, ask:['R',13]},
+{n:'R.load',    dy:-.012, yaw:5, lean:15,  bell:0, R:[.06,0,0,1],     L:[-.16,.10,25,0], aL:14, eL:68, m:0,  tip:.20,hx:.10, ask:['R',15]},
+{n:'R.load',    dy:-.006, yaw:4, lean:14.5,bell:0, R:[-.07,0,8,1],    L:[.04,.09,10,0],  aL:0,  eL:62, m:12, tip:.24,hx:.14},
+{n:'R.push',    dy:0,     yaw:2, lean:14,  bell:1, R:[-.20,0,20,1],   L:[.22,.10,0,0],   aL:-20,eL:55, m:20, tip:.27,hx:.17, ask:['R',9]},
+{n:'R.push',    dy:.012,  yaw:0, lean:13,  bell:2, R:[-.33,0,40,1],   L:[.36,.10,-8,0],  aL:-30,eL:52, m:26, tip:.30,hx:.19},
+{n:'flight',    dy:.025,  yaw:-3,lean:13,  bell:5, R:[-.42,.05,50,0], L:[.38,.05,-6,0],  aL:-38,eL:50, m:24, tip:.32,hx:.18},
+{n:'L.contact', dy:.008,  yaw:-5,lean:14,  bell:3, R:[-.40,.12,50,0], L:[.26,.010,-3,1], aL:-12,eL:55, m:14, tip:.27,hx:.14, ask:['L',15]},
+{n:'L.contact', dy:-.010, yaw:-4,lean:14.5,bell:1, R:[-.22,.11,25,0], L:[.13,0,0,1],     aL:15, eL:64, m:-8, tip:.23,hx:.08, ask:['L',15]},
+{n:'L.load',    dy:-.012, yaw:-2,lean:15,  bell:0, R:[-.02,.09,10,0], L:[0,0,5,1],       aL:22, eL:68, m:-36,tip:.21,hx:.00},
+{n:'L.push',    dy:-.004, yaw:2, lean:14.5,bell:1, R:[.18,.10,0,0],   L:[-.13,0,20,1],   aL:30, eL:72, m:-35,tip:.21,hx:.00},
+{n:'L.push',    dy:0,     yaw:5, lean:14,  bell:1, R:[.34,.08,-8,0],  L:[-.26,0,40,1],   aL:38, eL:75, m:-33,tip:.22,hx:.01},
+];
+// frames 12-23: same twelve keys again, with the bell ring changes typed in
+const SECOND={6:{n:'flight+RING',bell:7,ring:.3},7:{ring:.2,bell:4},8:{ring:.1,bell:2},5:{lean:12.5}};
+// legs swapped: feet trade rows, pelvis turn and left arm flip; the mace stays in the right hand on its own swing
+const sw=s=>s.replace(/[RL]\./,x=>x==='R.'?'L.':'R.');
+const mirror=p=>Object.assign({},p,{n:sw(p.n),yaw:-p.yaw,R:p.L,L:p.R,aL:-p.aL,ask:p.ask&&[p.ask[0]==='R'?'L':'R',p.ask[1]]});
+let SWAP=true,P=[];
+function build(){P=BASE.map(p=>Object.assign({},p)).concat(BASE.map((p,i)=>Object.assign({},SWAP?mirror(p):p,SECOND[i]||{})));}
+build();
+const NOTE=['flat heel · L toe-off · mace back','knee absorbs · neck soaks','lowest pelvis · mace under shoulder','pelvis rising · mace past thigh','ball→calf→thigh→pelvis','toe-off · mace peak forward','1 frame in the air · bell rocks back','flat heel · mace starts back','knee absorbs · R foot lifting','mace lowest behind thigh','pelvis rising · mace swinging','toe-off, no flight · R reaching',
+'as f00','as f01','as f02','as f03','as f04','as f05 · building','air · BELL RINGS','ring fading','head level under ringing bell','as f09','as f10','blends into f00'];
+const D=Math.PI/180;
+function cw(x,y,p){const c=Math.cos(p*D),s=Math.sin(p*D);return[x*c+y*s,-x*s+y*c];}
+function ik(H,A,a,b,dir){const dx=A[0]-H[0],dy=A[1]-H[1],d=Math.min(Math.hypot(dx,dy),a+b-1e-4);
+  const al=Math.acos((a*a+d*d-b*b)/(2*a*d)),ph=Math.atan2(dy,dx)+dir*al;
+  return{k:[H[0]+a*Math.cos(ph),H[1]+a*Math.sin(ph)],bend:180-Math.acos((a*a+b*b-d*d)/(2*a*b))/D};}
+function leg(f,hip){const a=cw(-.14,.08,f[2]),an=[f[0]+a[0],f[1]+a[1]],h=cw(-.05,-.08,f[2]),t=cw(.07,0,f[3]?0:(f[2]>0?f[2]*.5:f[2]));
+  const s=ik(hip,an,.45,.45,1);return{hip,knee:s.k,an,heel:[an[0]+h[0],an[1]+h[1]],ball:[f[0],f[1]],toe:[f[0]+t[0],f[1]+t[1]],bend:s.bend,st:f[3]};}
+function solve(p){const py=.94+p.dy,L=p.lean*D,u=[Math.sin(L),Math.cos(L)],at=d=>[u[0]*d,py+u[1]*d];
+  const o={pel:[0,py],s1:at(.16),s2:at(.32),ch:at(.48),nk:at(.58),u,p};
+  const hx=.08*Math.sin(p.yaw*D);
+  o.R=leg(p.R,[hx,py]);o.L=leg(p.L,[-hx,py]);
+  const a=p.aL*D,e=(p.aL+p.eL)*D,el=[o.ch[0]+.30*Math.sin(a),o.ch[1]-.30*Math.cos(a)],wr=[el[0]+.27*Math.sin(e),el[1]-.27*Math.cos(e)];
+  o.aL=[o.ch,el,wr,[wr[0]+.08*Math.sin(e),wr[1]-.08*Math.cos(e)]];
+  const m=p.m*D,d=[Math.sin(m),-Math.cos(m)],hand=[p.hx,p.tip+.9*Math.cos(m)];
+  o.aR=[o.ch,ik(o.ch,hand,.30,.27,-1).k,hand];
+  o.mace={butt:[hand[0]-.15*d[0],hand[1]-.15*d[1]],tip:[hand[0]+.9*d[0],hand[1]+.9*d[1]],head:[hand[0]+.80*d[0],hand[1]+.80*d[1]]};
+  return o;}
+function draw(c,i,ox,gy,sc,big){const p=P[i],o=solve(p),X=v=>ox+v[0]*sc,Y=v=>gy-v[1]*sc;
+  const bone=(pts,col,w)=>{c.strokeStyle=col;c.lineWidth=w*sc;c.lineCap='round';c.lineJoin='round';c.beginPath();pts.forEach((v,j)=>j?c.lineTo(X(v),Y(v)):c.moveTo(X(v),Y(v)));c.stroke();
+    c.fillStyle='#fff';pts.forEach(v=>{c.beginPath();c.arc(X(v),Y(v),w*sc*.42,0,7);c.fill();});};
+  // ground, with marks that slide back at run speed
+  c.strokeStyle='#555';c.lineWidth=1;c.beginPath();c.moveTo(0,gy);c.lineTo(c.canvas.width,gy);c.stroke();
+  if(big){const off=((-i*.13)%.5+.5)%.5;for(let x=-3+off;x<3;x+=.5){c.beginPath();c.moveTo(ox+x*sc,gy);c.lineTo(ox+x*sc,gy+8);c.stroke();}}
+  const LC='#4f8fe0',RC='#f0913a',BC='#b9bec8';
+  const legDraw=(g,col)=>{bone([g.hip,g.knee,g.an],col,.035);bone([g.heel,g.an,g.ball,g.toe],col,.026);
+    if(g.st){c.fillStyle='#6fdc7a';c.beginPath();c.moveTo(X(g.ball)-6,gy+11);c.lineTo(X(g.ball)+6,gy+11);c.lineTo(X(g.ball),gy+2);c.fill();}};
+  legDraw(o.L,LC);bone(o.aL,LC,.028);
+  bone([o.pel,o.s1,o.s2,o.ch,o.nk],BC,.04);
+  // bell helm: rim low on the shoulders, tipped back by its lag
+  const T=(p.lean-p.bell)*D,bx=[Math.cos(T),-Math.sin(T)],by=[Math.sin(T),Math.cos(T)],B=(x,y)=>[o.nk[0]+bx[0]*x+by[0]*y,o.nk[1]+bx[1]*x+by[1]*y];
+  const poly=[B(-.19,-.07),B(.19,-.07),B(.13,.20),B(.10,.30),B(-.10,.30),B(-.13,.20)];
+  c.fillStyle='rgba(205,170,80,.35)';c.strokeStyle='#d9b85a';c.lineWidth=Math.max(1.5,.012*sc);c.beginPath();poly.forEach((v,j)=>j?c.lineTo(X(v),Y(v)):c.moveTo(X(v),Y(v)));c.closePath();c.fill();c.stroke();
+  const cl=B(-.02-p.bell*.012,-.03);c.strokeStyle='#d9b85a';c.beginPath();c.moveTo(X(B(0,.26)),Y(B(0,.26)));c.lineTo(X(cl),Y(cl));c.stroke();c.fillStyle='#d9b85a';c.beginPath();c.arc(X(cl),Y(cl),.022*sc,0,7);c.fill();
+  if(p.ring){c.strokeStyle='rgba(255,220,120,'+(.3+p.ring*2)+')';for(let r=1;r<=3;r++){c.beginPath();c.arc(X(B(0,.1)),Y(B(0,.1)),(.22+r*.07)*sc,-.6,.6);c.stroke();c.beginPath();c.arc(X(B(0,.1)),Y(B(0,.1)),(.22+r*.07)*sc,Math.PI-.6,Math.PI+.6);c.stroke();}}
+  legDraw(o.R,RC);
+  bone([o.mace.butt,o.mace.tip],'#8d8f96',.022);c.fillStyle='#7c7f88';c.strokeStyle='#cfd2d8';c.lineWidth=1;c.beginPath();c.arc(X(o.mace.head),Y(o.mace.head),.095*sc,0,7);c.fill();c.stroke();
+  bone(o.aR,RC,.028);
+  return o;}
+function cap(i,o){const p=P[i];let k='';if(p.ask){const got=o[p.ask[0]].bend;k=' · knee asked '+p.ask[1]+'°, drawn <span class="'+(Math.abs(got-p.ask[1])>8?'bad':'')+'">'+got.toFixed(0)+'°</span>';}
+  return '<b>f'+String(i).padStart(2,'0')+' '+p.n+'</b>'+k+'<br>'+(SWAP?NOTE[i].replace(/^as /,'mirror of '):NOTE[i]);}
+const grid=document.getElementById('grid'),cells=[];
+for(let i=0;i<24;i++){const d=document.createElement('div');d.className='cell';const cv=document.createElement('canvas');cv.width=220;cv.height=262;const t=document.createElement('div');t.className='cap';
+  d.appendChild(cv);d.appendChild(t);grid.appendChild(d);d.onclick=()=>{playing=false;btn.textContent='Play';setFrame(i);};cells.push(d);}
+const big=document.getElementById('big'),bc=big.getContext('2d'),btn=document.getElementById('play'),scrub=document.getElementById('scrub'),lab=document.getElementById('lab');
+let fr=0,playing=true,acc=0,last=0;
+function setFrame(n){fr=((n%24)+24)%24;bc.clearRect(0,0,1000,500);draw(bc,fr,500,470,235,true);scrub.value=fr;lab.textContent='f'+String(fr).padStart(2,'0')+'  '+P[fr].n+' — '+NOTE[fr];cells.forEach((d,j)=>d.classList.toggle('on',j===fr));}
+window.setFrame=setFrame;
+btn.onclick=()=>{playing=!playing;btn.textContent=playing?'Pause':'Play';};
+scrub.oninput=()=>{playing=false;btn.textContent='Play';setFrame(+scrub.value);};
+function tick(t){const dt=(t-last)/1000;last=t;if(playing){acc+=dt*30*+document.getElementById('spd').value;if(acc>=1){setFrame(fr+Math.floor(acc));acc%=1;}}requestAnimationFrame(tick);}
+function sheet(){cells.forEach((d,i)=>{const cv=d.firstChild,c=cv.getContext('2d');c.clearRect(0,0,220,262);d.lastChild.innerHTML=cap(i,draw(c,i,112,248,122,false));});}
+document.getElementById('mode').onchange=e=>{SWAP=e.target.value==='swap';build();sheet();setFrame(fr);};
+sheet();setFrame(0);requestAnimationFrame(tick);
+</script></body></html>

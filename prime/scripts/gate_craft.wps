@@ -1,0 +1,9 @@
+# gate_craft: tools/gate.sh gate 4, the Craft medium (round B2) on maps/craft_corner (WP_MEDIUM=craft,
+# WP_NO_DEMO=1). Third-person at walk height like docs/targets/course1/craft/ingame.png: the camera
+# 3.5 m up and 4 m behind the player on the felt slope south of the lake, looking north over the resin
+# water to the cardboard cliffs (60 deg FOV from craft.json, DOF focus on the player).
+player (240,0,313)^0 fly
+tap F1
+cam (240,0,317)^3.5 (240,0,295)^0
+wait 300
+shot ab_craft

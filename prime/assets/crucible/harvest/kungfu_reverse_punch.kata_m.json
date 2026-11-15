@@ -1,0 +1,344 @@
+{
+  "about": "From a horse stance the hips turn into a left bow stance and drive the right (rear) fist out; it stops dead at full reach and is then drawn back.",
+  "caught": [
+    {
+      "lesson": 13,
+      "name": "a-living-body-is-never-still",
+      "times": 1,
+      "what": [
+        "the raw pass broke it (stiff toe.L toe.R toes.big.1.L toes.big.1.R toes.index.1.L toes.index.1.R); with the lesson in force it does not"
+      ]
+    }
+  ],
+  "date": "2026-11-12",
+  "discipline": "kungfu",
+  "fps": 30.0,
+  "frames": 84,
+  "gaps": [
+    {
+      "frames": [
+        0,
+        83
+      ],
+      "max_deg": 17.0,
+      "segment": "head",
+      "why": "no lesson held it: the solver or the rig cannot make this shape (proportions, reach, or a turn it has no way to make)"
+    },
+    {
+      "frames": [
+        42,
+        44
+      ],
+      "max_deg": 15.9,
+      "segment": "forearm.L",
+      "why": "no lesson held it: the solver or the rig cannot make this shape (proportions, reach, or a turn it has no way to make)"
+    },
+    {
+      "frames": [
+        37,
+        83
+      ],
+      "max_deg": 19.5,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        34,
+        37
+      ],
+      "max_deg": 24.3,
+      "segment": "foot.R",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        31,
+        39
+      ],
+      "segment": "foot.L",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    },
+    {
+      "frames": [
+        31,
+        39
+      ],
+      "segment": "foot.R",
+      "why": "the reference stands on the ball of the foot here; the kit can only plant a flat foot, so this stretch was followed with a loose foot and no plant"
+    }
+  ],
+  "locked": {
+    "fails": [
+      "pop forearm.R 34 deg at frame 41",
+      "stop pelvis at frame 42"
+    ],
+    "follow": {
+      "hand_miss_cm": 18.4,
+      "hips_miss_cm": 0.5,
+      "mean_deg": 6.6,
+      "score": 80.1,
+      "segments": [
+        {
+          "frame": 35,
+          "max_deg": 0.9,
+          "mean_deg": 0.3,
+          "segment": "trunk"
+        },
+        {
+          "frame": 83,
+          "max_deg": 17.0,
+          "mean_deg": 15.9,
+          "segment": "head"
+        },
+        {
+          "frame": 41,
+          "max_deg": 11.3,
+          "mean_deg": 4.1,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 41,
+          "max_deg": 14.3,
+          "mean_deg": 4.5,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 42,
+          "max_deg": 15.9,
+          "mean_deg": 4.5,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 39,
+          "max_deg": 44.2,
+          "mean_deg": 5.2,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 34,
+          "max_deg": 7.0,
+          "mean_deg": 5.9,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 36,
+          "max_deg": 11.3,
+          "mean_deg": 5.8,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 31,
+          "max_deg": 5.7,
+          "mean_deg": 4.8,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 35,
+          "max_deg": 9.2,
+          "mean_deg": 5.2,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 40,
+          "max_deg": 19.5,
+          "mean_deg": 13.8,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 36,
+          "max_deg": 24.3,
+          "mean_deg": 9.6,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "hints": [
+      "pelvis stops dead at frame 42 (beat 'f42'): 2.9 deg a frame, then nothing (1 such stops in the clip): ease out of the move (ease \"out\" or \"settle\"), or give the stop a frame or two more",
+      "forearm.R pops 34 deg at frame 41 (beat 'f41'), far more than the frames around it: a flip or a cut; ease into it (inout) or check its pole",
+      "lid.mid.R pops 12 deg at frame 55 (beat 'f55'), far more than the frames around it: a flip or a cut; ease into it (inout) or check its pole",
+      "foot.R is 13 deg past its limit about x, its bend (it is at -65 deg, allowed -45 to 55), frames 32-83 (beat 'f32'): the target asks too much of it; move the target or soften the beat",
+      "foot.R falls 5 cm short of its target at frame 35 (beat 'f35'): out of reach; bring it closer, use reach under 1, or bend the chest toward it",
+      "foot.R falls 7 cm short of its target at frame 36 (beat 'f36'): out of reach; bring it closer, use reach under 1, or bend the chest toward it",
+      "hand.R falls 17 cm short of its target at frame 39 (beat 'f39'): out of reach; bring it closer, use reach under 1, or bend the chest toward it"
+    ],
+    "lessons": {
+      "broken": [
+        {
+          "fail": "stop pelvis at frame 42",
+          "lesson": 15,
+          "name": "no-dead-stops"
+        },
+        {
+          "fail": "pop forearm.R 34 deg at frame 41",
+          "lesson": 9,
+          "name": "no-flips"
+        }
+      ],
+      "held": [
+        {
+          "bone": "foot.L",
+          "deg": 1.2,
+          "frames": [
+            31,
+            33
+          ],
+          "lesson": 20,
+          "name": "nothing-goes-under-the-floor"
+        },
+        {
+          "bone": "foot.R",
+          "deg": 7.9,
+          "frames": [
+            31,
+            32
+          ],
+          "lesson": 20,
+          "name": "nothing-goes-under-the-floor"
+        }
+      ],
+      "in_force": 20
+    },
+    "pass": false,
+    "score": 61.4
+  },
+  "notes": [
+    [
+      0,
+      "horse stance, fists at the hips; knees flexed 83 deg"
+    ],
+    [
+      30,
+      "the hip starts to turn; both feet pivot on the ball"
+    ],
+    [
+      32,
+      "the chest starts to follow the hip"
+    ],
+    [
+      35,
+      "the right shoulder starts forward"
+    ],
+    [
+      37,
+      "the hip has turned 60 deg; the fist starts"
+    ],
+    [
+      38,
+      "fist at top speed, 9.7 m/s"
+    ],
+    [
+      42,
+      "full reach, the fist stops dead: pelvis turned 65 deg, shoulder line 87 deg (chest 78 deg plus the right shoulder 18 deg forward), elbow flexed 15 deg; front knee flexed 86 deg, rear knee 20 deg"
+    ],
+    [
+      56,
+      "the fist starts back to the hip; the left hand goes out as a guard"
+    ]
+  ],
+  "raw": {
+    "fails": [
+      "balance 5 frames",
+      "still pelvis head hand.L hand.R"
+    ],
+    "follow": {
+      "hand_miss_cm": 0.9,
+      "hips_miss_cm": 0.8,
+      "mean_deg": 6.5,
+      "score": 80.5,
+      "segments": [
+        {
+          "frame": 36,
+          "max_deg": 0.1,
+          "mean_deg": 0.1,
+          "segment": "trunk"
+        },
+        {
+          "frame": 0,
+          "max_deg": 16.3,
+          "mean_deg": 16.3,
+          "segment": "head"
+        },
+        {
+          "frame": 63,
+          "max_deg": 5.2,
+          "mean_deg": 3.7,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 41,
+          "max_deg": 5.3,
+          "mean_deg": 4.3,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 63,
+          "max_deg": 5.9,
+          "mean_deg": 4.4,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 38,
+          "max_deg": 5.8,
+          "mean_deg": 4.9,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 31,
+          "max_deg": 6.1,
+          "mean_deg": 5.8,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 31,
+          "max_deg": 6.1,
+          "mean_deg": 5.5,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 31,
+          "max_deg": 5.4,
+          "mean_deg": 4.8,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 35,
+          "max_deg": 6.3,
+          "mean_deg": 5.2,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 62,
+          "max_deg": 19.5,
+          "mean_deg": 13.8,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 35,
+          "max_deg": 13.3,
+          "mean_deg": 9.3,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "pass": false,
+    "score": 61.0,
+    "would_break": [
+      {
+        "fail": "stiff toe.L toe.R toes.big.1.L toes.big.1.R toes.index.1.L toes.index.1.R",
+        "hint": "toe.L, toe.R, toes.big.1.L, toes.big.1.R, toes.index.1.L, toes.index.1.R and 107 more hold dead still (the longest: toe.L for 83 frames from frame 1): nothing to write: the engine adds it. If this fails, a bone is being held from outside the clip (a joint-mod set to a fixed value)",
+        "lesson": 13,
+        "name": "a-living-body-is-never-still"
+      }
+    ],
+    "would_hold": []
+  },
+  "rig": "kata_m",
+  "scale": {
+    "arms": 0.97,
+    "body": 1.0
+  },
+  "source": "synthetic",
+  "track": "kungfu_reverse_punch",
+  "uncovered": []
+}

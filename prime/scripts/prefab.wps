@@ -1,0 +1,51 @@
+# prefab: saving your own structures (MY STRUCTURES). A house is built, double-clicked with
+# the hand (the whole building is picked), saved with Ctrl+S + Enter (the default name),
+# placed again from the MY STRUCTURES row, then taken off the row (Ctrl+Del twice).
+# Run: target/debug/worldplanner.exe --script scripts/prefab.wps
+player ach+(-160,0,100)^2 fly
+wait 30
+pick STRUCTURES/House
+drag ach+(-150,0,128)^12 ach+(-154,0,106)^0 ach+(-147,0,112)^0
+wait 30
+expect msg ~ built House
+# ---- the hand: double-click the house's front wall picks all of it
+tap KeyV
+wait 4
+cam ach+(-150.5,0,121)^3 ach+(-150.5,0,112.2)^2
+wait 10
+tap lmb
+wait 3
+tap lmb
+wait 6
+expect msg ~ picked the whole structure
+# ---- Ctrl+S opens the name prompt; Enter saves under the default name
+press ControlLeft
+tap KeyS
+release ControlLeft
+wait 6
+expect msg ~ name your structure
+tap Enter
+wait 8
+expect msg ~ saved "My Structure
+# ---- the row now holds it (and it is picked): put a copy down on open ground
+cam ach+(-128,0,124)^10 ach+(-128,0,108)^0
+wait 10
+tap lmb
+wait 30
+expect msg ~ placed My Structure
+tap F1
+wait 4
+cam ach+(-139,0,126)^5 ach+(-139,0,110)^4
+wait 40
+shot pf_original_and_copy
+tap F1
+wait 4
+# ---- Ctrl+Del twice takes it off the row (its files go to prefabs/.trash)
+press ControlLeft
+tap Delete
+wait 3
+tap Delete
+release ControlLeft
+wait 6
+expect msg ~ taken off the row
+wait 10

@@ -1,0 +1,89 @@
+# round: true circular foundations and facings. Round voxel work wears a smooth round skin
+# (the voxels keep collision and building on top); round tops traced by hand fit to circles.
+# Run: target/debug/worldplanner.exe --script scripts/round.wps
+player ach+(-160,0,100)^2 fly
+wait 30
+let f0 = pieces:RFacing
+let c0 = pieces:RCoping
+# ---- a plain round foundation, 10 m across, 1.5 m tall
+pick STRUCTURES/Round Foundation
+wait 4
+expect msg ~ plain drum
+drag ach+(-200,0,96)^12 ach+(-205,0,65)^0 ach+(-195,0,75)^0
+wait 30
+expect msg ~ built Round Foundation
+expect pieces:RFacing == f0+1
+expect pieces:RCoping == c0+1
+# ---- a bastion: 14 m across, raised to 6.5 m, battlements round the rim
+tap KeyB
+tap BracketRight
+tap BracketRight
+tap BracketRight
+tap BracketRight
+tap BracketRight
+wait 4
+expect msg ~ bastion with battlements
+drag ach+(-178,0,100)^14 ach+(-185,0,63)^0 ach+(-171,0,77)^0
+wait 30
+expect msg ~ built Round Foundation
+expect msg ~ 6.5 m tall
+# ---- three round steps rising to a dais, 16 m across
+tap KeyB
+tap BracketLeft
+tap BracketLeft
+tap BracketLeft
+wait 4
+expect msg ~ three round steps
+drag ach+(-157,0,100)^12 ach+(-165,0,62)^0 ach+(-149,0,78)^0
+wait 30
+expect msg ~ built Round Foundation
+expect pieces:RFacing == f0+5
+# ---- a coned round tower in its true round facing (foot and shaft)
+pick STRUCTURES/Tower
+wait 4
+drag ach+(-136,0,98)^14 ach+(-140,0,66)^0 ach+(-132,0,74)^0
+wait 30
+expect msg ~ built Tower
+expect pieces:RFacing == f0+7
+# ---- by hand: the old voxel kit tower, then a round facing and a cone on its traced top
+pick KITS/Round Tower
+wait 2
+cam ach+(-115,0,92)^10 ach+(-115,0,70)^0
+wait 10
+tap lmb
+wait 30
+expect msg ~ placed Round Tower
+pick Round Facing
+cam ach+(-124,0,80)^28 ach+(-118,0,70)~0
+wait 12
+tap lmb
+wait 20
+expect pieces:RFacing == f0+8
+pick Conical Roof
+cam ach+(-124,0,80)^28 ach+(-118,0,70)~0
+wait 12
+tap lmb
+wait 20
+expect msg ~ placed
+# ---- the views
+tap F1
+wait 4
+cam ach+(-196,0,82)^3 ach+(-200,0,70)^0.5
+wait 40
+shot rd_drum
+cam ach+(-170,0,90)^5 ach+(-178,0,70)^4
+wait 30
+shot rd_bastion
+cam ach+(-150,0,88)^5 ach+(-157,0,70)^1
+wait 30
+shot rd_steps
+cam ach+(-130,0,84)^6 ach+(-136,0,70)^8
+wait 30
+shot rd_tower
+cam ach+(-108,0,86)^6 ach+(-115,0,70)^9
+wait 30
+shot rd_kit_faced
+cam ach+(-150,0,125)^30 ach+(-158,0,70)^2
+wait 50
+shot rd_overview
+wait 10

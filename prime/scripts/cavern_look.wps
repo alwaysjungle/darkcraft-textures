@@ -1,0 +1,13 @@
+# cavern_look: inside the great mountain (run with --world maps/b_mountain)
+player (2048,0,3347)^3 fly
+wait 60
+tap F1
+cam (2140,138,1700) (2300,120,1600)
+wait 150
+shot cav_burrows
+cam (2048,64,1900) (2048,45,1780)
+wait 150
+shot cav_core
+cam (2048,0,3470)^6 (2048,0,2500)^260
+wait 90
+shot mtn_base2

@@ -1,0 +1,42 @@
+# site: mass earthworks, as on a building site. The hand boxes 30 x 30 m of rolling ground
+# from high above, Del shows a level pad (the ground's middle height), ] raises it 1 m, Del
+# levels it: dug and filled flat, gravel on top, graded slopes into the land round it.
+# Run: target/debug/worldplanner.exe --script scripts/site.wps
+player ach+(-165,0,-10)^4 fly
+wait 30
+tap KeyV
+wait 4
+drag ach+(-165,0,-20)^55 ach+(-180,0,-60)^0 ach+(-150,0,-30)^0
+wait 8
+expect msg ~ boxed
+tap Delete
+wait 6
+expect msg ~ site: a pad
+tap BracketRight
+wait 2
+tap BracketRight
+wait 4
+expect msg ~ SITE 30 x 30 m
+cam ach+(-140,0,-15)^28 ach+(-165,0,-45)^0
+wait 20
+shot site_preview
+tap Delete
+wait 30
+expect msg ~ site levelled
+let ga = ground@ach+(-176,40,-56)
+expect ground@ach+(-154,40,-34) ~= ga 0.3
+expect ground@ach+(-165,40,-45) ~= ga 0.3
+expect ground@ach+(-178,40,-32) ~= ga 0.3
+expect vox@ach+(-165,40,-45) == 4
+tap F1
+wait 4
+cam ach+(-138,0,-12)^24 ach+(-165,0,-45)^0
+wait 60
+shot site_after
+tap F1
+wait 4
+# ---- one undo puts the ground back
+tap KeyY
+wait 20
+expect toast ~ Clear site
+wait 10

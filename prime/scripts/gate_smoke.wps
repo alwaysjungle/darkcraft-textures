@@ -1,0 +1,3 @@
+# gate_smoke: tools/gate.sh gate 5 (and the start-time runs): boot, settle, log, exit 0
+wait 30
+log smoke_ok

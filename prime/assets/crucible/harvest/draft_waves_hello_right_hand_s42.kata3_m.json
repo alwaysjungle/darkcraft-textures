@@ -1,0 +1,266 @@
+{
+  "about": "a person waves hello with the right hand.",
+  "caught": [
+    {
+      "lesson": 13,
+      "name": "a-living-body-is-never-still",
+      "times": 1,
+      "what": [
+        "the raw pass broke it (stiff belly arch.L arch.R toe.L toe.R toes.big.0.L); with the lesson in force it does not"
+      ]
+    }
+  ],
+  "date": "2026-11-14",
+  "discipline": "draft",
+  "fps": 30.0,
+  "frames": 90,
+  "gaps": [
+    {
+      "frames": [
+        0,
+        18
+      ],
+      "max_deg": 21.9,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        27,
+        89
+      ],
+      "max_deg": 21.5,
+      "segment": "foot.L",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    },
+    {
+      "frames": [
+        0,
+        89
+      ],
+      "max_deg": 32.8,
+      "segment": "foot.R",
+      "why": "the foot does not point or roll as the reference's does: the kit stands on a flat foot or hangs the foot loose; it cannot stand on the ball or the toes"
+    }
+  ],
+  "locked": {
+    "fails": [
+      "slide foot.L 1.3 cm",
+      "slide foot.R 1.3 cm"
+    ],
+    "follow": {
+      "hand_miss_cm": 2.0,
+      "hips_miss_cm": 0.3,
+      "mean_deg": 7.4,
+      "score": 77.7,
+      "segments": [
+        {
+          "frame": 48,
+          "max_deg": 1.2,
+          "mean_deg": 0.4,
+          "segment": "trunk"
+        },
+        {
+          "frame": 23,
+          "max_deg": 6.9,
+          "mean_deg": 3.7,
+          "segment": "head"
+        },
+        {
+          "frame": 44,
+          "max_deg": 2.3,
+          "mean_deg": 1.1,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 29,
+          "max_deg": 3.9,
+          "mean_deg": 1.4,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 50,
+          "max_deg": 4.7,
+          "mean_deg": 2.1,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 29,
+          "max_deg": 5.4,
+          "mean_deg": 2.0,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 77,
+          "max_deg": 11.4,
+          "mean_deg": 10.5,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 77,
+          "max_deg": 11.7,
+          "mean_deg": 10.3,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 8,
+          "max_deg": 12.1,
+          "mean_deg": 10.6,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 89,
+          "max_deg": 11.1,
+          "mean_deg": 10.0,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 7,
+          "max_deg": 21.9,
+          "mean_deg": 18.1,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 23,
+          "max_deg": 32.8,
+          "mean_deg": 18.7,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "hints": [
+      "foot.L slides 1.3 cm, frames 0-23 (beat 'f0'): the leg cannot hold the plant; bring the plant closer or lower pelvis.drop",
+      "foot.R slides 1.3 cm, frames 0-23 (beat 'f0'): the leg cannot hold the plant; bring the plant closer or lower pelvis.drop"
+    ],
+    "lessons": {
+      "broken": [
+        {
+          "fail": "slide foot.L 1.3 cm",
+          "lesson": 10,
+          "name": "a-planted-foot-stays"
+        },
+        {
+          "fail": "slide foot.R 1.3 cm",
+          "lesson": 10,
+          "name": "a-planted-foot-stays"
+        }
+      ],
+      "held": [],
+      "in_force": 20
+    },
+    "pass": false,
+    "score": 89.4
+  },
+  "notes": [
+    [
+      0,
+      "draft: planted foot slides 42 mm"
+    ]
+  ],
+  "raw": {
+    "fails": [
+      "slide foot.L 1.3 cm",
+      "slide foot.R 1.3 cm",
+      "still belly calf.L calf.R arch.L arch.R ribs.L ribs.R sternum hand.L hand.R wrist.L wrist.R thenar.L thenar.R hypothenar.L hypothenar.R web.L web.R"
+    ],
+    "follow": {
+      "hand_miss_cm": 0.6,
+      "hips_miss_cm": 0.0,
+      "mean_deg": 7.3,
+      "score": 78.2,
+      "segments": [
+        {
+          "frame": 81,
+          "max_deg": 0.3,
+          "mean_deg": 0.2,
+          "segment": "trunk"
+        },
+        {
+          "frame": 23,
+          "max_deg": 6.5,
+          "mean_deg": 3.3,
+          "segment": "head"
+        },
+        {
+          "frame": 81,
+          "max_deg": 1.3,
+          "mean_deg": 0.9,
+          "segment": "upperarm.L"
+        },
+        {
+          "frame": 29,
+          "max_deg": 2.7,
+          "mean_deg": 1.2,
+          "segment": "upperarm.R"
+        },
+        {
+          "frame": 19,
+          "max_deg": 2.0,
+          "mean_deg": 1.3,
+          "segment": "forearm.L"
+        },
+        {
+          "frame": 11,
+          "max_deg": 3.4,
+          "mean_deg": 1.5,
+          "segment": "forearm.R"
+        },
+        {
+          "frame": 8,
+          "max_deg": 11.5,
+          "mean_deg": 10.6,
+          "segment": "thigh.L"
+        },
+        {
+          "frame": 77,
+          "max_deg": 11.3,
+          "mean_deg": 10.3,
+          "segment": "thigh.R"
+        },
+        {
+          "frame": 8,
+          "max_deg": 12.3,
+          "mean_deg": 10.7,
+          "segment": "shin.L"
+        },
+        {
+          "frame": 0,
+          "max_deg": 11.0,
+          "mean_deg": 10.2,
+          "segment": "shin.R"
+        },
+        {
+          "frame": 7,
+          "max_deg": 21.9,
+          "mean_deg": 18.1,
+          "segment": "foot.L"
+        },
+        {
+          "frame": 22,
+          "max_deg": 32.8,
+          "mean_deg": 18.7,
+          "segment": "foot.R"
+        }
+      ]
+    },
+    "pass": false,
+    "score": 69.4,
+    "would_break": [
+      {
+        "fail": "stiff belly arch.L arch.R toe.L toe.R toes.big.0.L",
+        "hint": "belly, arch.L, arch.R, toe.L, toe.R, toes.big.0.L and 109 more hold dead still (the longest: belly for 89 frames from frame 1): nothing to write: the engine adds it. If this fails, a bone is being held from outside the clip (a joint-mod set to a fixed value)",
+        "lesson": 13,
+        "name": "a-living-body-is-never-still"
+      }
+    ],
+    "would_hold": []
+  },
+  "rig": "kata3_m",
+  "scale": {
+    "arms": 1.0,
+    "body": 1.0
+  },
+  "source": "draft",
+  "track": "draft_waves_hello_right_hand_s42",
+  "uncovered": []
+}

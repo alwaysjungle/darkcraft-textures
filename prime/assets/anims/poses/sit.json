@@ -1,0 +1,12 @@
+{
+  "about": "seated on a seat of half a leg's height: the pelvis planted on it (a support), feet flat, hands resting on the thighs",
+  "units": "leg",
+  "targets": {
+    "foot.L": { "pos": [0.14, 0, 0.06], "plant": true },
+    "foot.R": { "pos": [-0.14, 0, 0.06], "plant": true },
+    "pelvis": { "drop": 0.43, "offset": [0, 0, -0.33], "plant": true },
+    "chest": { "bend": 12 },
+    "hand.L": { "pos": [0.0, 0.07, -0.15], "space": "rig:shin.L" },
+    "hand.R": { "pos": [0.0, 0.07, -0.15], "space": "rig:shin.R" }
+  }
+}

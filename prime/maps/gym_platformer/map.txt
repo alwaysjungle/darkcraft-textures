@@ -1,0 +1,5 @@
+name Platformer Gym
+biome platform
+seed 1
+size 64
+height 128

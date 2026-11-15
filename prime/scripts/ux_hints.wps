@@ -1,0 +1,300 @@
+# UX proof (ux2): the status line's primary action, a placement failure's reason by the
+# crosshair, the hover highlight, toasts, the contextual help box, the quick-start card (F2)
+# and the UI boxes at this window size (none may overlap or leave the screen).
+# ux3: precise picking under a Rib Vault, Ctrl+Z, drag to move, Select / Paste states, the Tab
+# picker's line, the browser tooltip and the Ruin Area panel.
+# Run: target/debug/worldplanner.exe --script scripts/ux_hints.wps   (WP_WIN=1920x1080 for the big window)
+# ---- a wall piece aimed at the floor: the reason shows by the crosshair (red)
+pick Wall Torch
+cam ach+(10,2.5,4.5) ach+(10,0.5,6)
+wait 6
+expect msg ~ aim at a wall face
+expect why == 1
+expect ui_overlap == 0
+shot ux2_why
+# ---- a Column placed: a toast says so
+pick COLUMNS/Column
+cam ach+(10,2.5,4.5) ach+(10,0.5,6)
+wait 4
+expect why == 0
+tap lmb
+expect msg ~ Column placed
+wait 4
+expect toasts >= 1
+shot ux2_toast
+# ---- aiming at the placed Column: it is outlined (what E selects / RMB removes)
+cam ach+(13,2.2,3.6) @Column.p0+(0,1.2,0)
+wait 6
+expect hover == 1
+expect msg ~ E edit
+shot ux2_hover
+# ---- E selects it: the help box shows the selection keys, the panel its inspector
+tap KeyE
+expect sel == 1
+wait 6
+expect ui_overlap == 0
+expect ui_offscreen == 0
+shot ux2_selected
+grab off
+wait 8
+expect ui_overlap == 0
+expect ui_offscreen == 0
+shot ux2_inspector
+grab on
+# ---- the edit keys with nothing selected say why
+deselect
+wait 2
+tap KeyG
+expect msg ~ nothing selected
+tap KeyQ
+expect msg ~ nothing selected
+# ---- R with the arch tool turns the next piece 15 deg (as it turns a selected one)
+let ty = tyaw
+tap KeyR
+expect tyaw ~= ty+15 0.1
+press ShiftLeft
+tap KeyR
+release ShiftLeft
+expect tyaw ~= ty+105 0.1
+# ---- a voxel stamp: its own keys, and a toast for the finished drag build
+pick 4M/Window Frame
+cam ach+(-31,0,1)^3 ach+(-35,0,8)^0
+wait 6
+expect ui_overlap == 0
+expect ui_offscreen == 0
+shot ux2_voxel
+let u0 = undo
+drag ach+(-31,0,1)^3 ach+(-35,0,8)^0 ach+(-27,0,8)^0
+expect undo == u0+1
+expect msg ~ m: build
+wait 3
+expect toast ~ Built Window Frame
+shot ux2_built
+undo 1
+wait 3
+expect toast ~ Undid: Window Frame
+shot ux2_undo
+# ---- F2 opens the quick-start card, F2 closes it
+tap F2
+wait 4
+expect intro == 1
+expect ui_offscreen == 0
+shot ux2_intro
+tap F2
+wait 2
+expect intro == 0
+# ---- ux3: precise picking. A Rib Vault's box holds the camera on the hall floor, but the
+# crosshair is on the floor: no outline, and RMB leaves the vault alone
+pick Rib Vault
+cam ach+(7,3,5) ach+(7,7,7)
+let v0 = pieces:Vault
+tap lmb
+expect msg ~ Rib Vault placed
+expect pieces:Vault == v0+1
+pick COLUMNS/Column
+cam ach+(7,2.2,5) ach+(8.5,0.5,7.5)
+wait 6
+expect hover:Vault == 0
+tap rmb
+wait 2
+expect pieces:Vault == v0+1
+shot ux3_floor
+# ---- aimed up at the vault it is outlined, RMB removes it, Y brings it back
+cam ach+(7,2.2,5) ach+(7.4,8,6.2)
+wait 6
+expect hover:Vault == 1
+shot ux3_vault
+tap rmb
+wait 2
+expect pieces:Vault == v0
+undo 1
+wait 3
+expect pieces:Vault == v0+1
+# ---- Ctrl+Z undoes like Y (and Ctrl+Shift+Z redoes): the vault goes, then comes back
+let u2 = undo
+press ControlLeft
+tap KeyZ
+release ControlLeft
+wait 3
+expect toast ~ Undid
+expect undo == u2-1
+press ControlLeft
+press ShiftLeft
+tap KeyZ
+release ShiftLeft
+release ControlLeft
+wait 3
+expect toast ~ Redid
+expect undo == u2
+# ---- ux3 drag to move (pointer mode): LMB down on the placed Column, turn the aim, let go:
+# it moves, in one undo step, and no piece is added or lost
+dragmove on
+pick COLUMNS/Column
+cam ach+(13,2.2,3.6) @Column.p0+(0,1.2,0)
+wait 6
+expect hover:Column == 1
+expect ui ~ Drag: Move Column
+let x0 = x@@Column.p0
+let n0 = pieces
+let u3 = undo
+press lmb
+wait 2
+expect moving == 0
+cam ach+(13,2.2,3.6) ach+(11.6,0.5,6.4)
+wait 4
+expect moving == 1
+expect ui ~ Release to put Column down
+shot ux3_drag
+wait 2
+release lmb
+wait 4
+expect moving == 0
+expect pieces == n0
+expect undo == u3+1
+expect x@@Column.p0 != x0
+shot ux3_dropped
+wait 2
+dragmove off
+# ---- ux4 HAND (V): LMB never builds; a click selects the outlined piece, a drag moves it
+tap KeyV
+wait 3
+expect hand == 1
+expect ui ~ HAND: click select
+cam ach+(13,2.2,3.6) @Column.p0+(0,1.2,0)
+wait 6
+expect hover:Column == 1
+let n4 = pieces
+let u4 = undo
+tap lmb
+wait 3
+expect sel == 1
+expect pieces == n4
+expect undo == u4
+expect ui_overlap == 0
+shot ux4_hand_select
+wait 2
+let x4 = x@@Column.p0
+press lmb
+wait 2
+cam ach+(13,2.2,3.6) ach+(10.6,0.5,5.4)
+wait 4
+expect moving == 1
+release lmb
+wait 4
+expect moving == 0
+expect pieces == n4
+expect undo == u4+1
+expect x@@Column.p0 != x4
+# ---- a click on bare floor clears the selection and builds nothing
+cam ach+(13,2.2,3.6) ach+(13,0.5,5)
+wait 4
+tap lmb
+wait 3
+expect sel == 0
+expect pieces == n4
+expect undo == u4+1
+# ---- the hand's box: a drag that starts on blocks boxes them; G moves the area (cut, then a click pastes it)
+cam ach+(-31,0,1)^3 ach+(-35,0,8)^0
+wait 4
+press lmb
+wait 2
+cam ach+(-31,0,1)^3 ach+(-29,0,8)^0
+wait 4
+expect ui ~ box so far
+release lmb
+wait 3
+expect ui ~ G: Move the box
+expect ui_overlap == 0
+shot ux4_hand_box
+wait 2
+let u5 = undo
+tap KeyG
+wait 3
+expect hand == 0
+expect undo == u5+1
+expect ui ~ LMB: Paste moved area
+shot ux4_hand_paste
+wait 2
+tap lmb
+wait 4
+expect undo == u5+2
+expect hand == 1
+# ---- V gives building back, Esc takes the hand again, picking a shape builds
+tap KeyV
+wait 2
+expect hand == 0
+tap Escape
+wait 2
+expect hand == 1
+grab on
+pick COLUMNS/Column
+wait 2
+expect hand == 0
+# ---- ux3: Select says which corner comes next and what the box and the clipboard hold
+pick SELECT/Select Box (Ctrl+C copy, Ctrl+X cut, Del clear, Ctrl+S save)
+cam ach+(-31,0,1)^3 ach+(-35,0,8)^0
+wait 4
+expect ui ~ Mark the first corner
+expect ui ~ two clicks mark a box
+press ControlLeft
+tap KeyC
+release ControlLeft
+wait 2
+expect msg ~ no box yet
+tap lmb
+wait 3
+expect ui ~ Mark the opposite corner
+cam ach+(-31,0,1)^3 ach+(-29,0,8)^0
+wait 4
+expect ui ~ box so far
+shot ux3_select_corner
+wait 2
+tap lmb
+wait 3
+expect ui ~ Ctrl+C: Copy
+expect ui_overlap == 0
+press ControlLeft
+tap KeyC
+release ControlLeft
+wait 3
+expect msg ~ copied to clipboard
+expect ui ~ clipboard: selection
+shot ux3_select_box
+wait 2
+# ---- Paste names the clipboard, its size and turn
+pick SELECT/Paste Blueprint (R rotate, M mirror, [ ] library)
+wait 4
+expect ui ~ LMB: Paste selection
+expect ui ~ clipboard: selection
+expect ui_overlap == 0
+expect ui_offscreen == 0
+shot ux3_paste
+wait 2
+# ---- the Tab picker fits the window and says what the shape and its row are
+tap Tab
+wait 6
+expect ui ~ SELECT - copy, cut
+expect ui_offscreen == 0
+shot ux3_picker
+wait 2
+tap Tab
+wait 2
+# ---- every architecture tile has a tooltip: name, row, what it is, how it places
+pick Rib Vault
+grab off
+tip on
+wait 8
+expect ui_offscreen == 0
+shot ux3_tooltip
+wait 2
+tip off
+grab on
+# ---- the Ruin Area panel explains its look, sliders and seed
+pick RUIN/Ruin Area: Abandoned (centuries, crumbling, moss)
+grab off
+tip on
+wait 8
+shot ux3_ruin_area
+wait 2
+tip off
+grab on

@@ -1,0 +1,45 @@
+# kit_field: views of every mountain kit piece (maps/kit_field, tools/kit_field.py)
+player (2048,0,300)^3 fly
+tap F1
+cam (1170,420,-460) (1170,60,300)
+wait 250
+shot kit_r0a
+cam (2968,420,-460) (2968,60,300)
+wait 250
+shot kit_r0b
+cam (1170,420,120) (1170,60,880)
+wait 250
+shot kit_r1a
+cam (2968,420,120) (2968,60,880)
+wait 250
+shot kit_r1b
+cam (1170,420,700) (1170,60,1460)
+wait 250
+shot kit_r2a
+cam (2968,420,700) (2968,60,1460)
+wait 250
+shot kit_r2b
+cam (1170,420,1280) (1170,60,2040)
+wait 250
+shot kit_r3a
+cam (2968,420,1280) (2968,60,2040)
+wait 250
+shot kit_r3b
+cam (1170,420,1860) (1170,60,2620)
+wait 250
+shot kit_r4a
+cam (2968,420,1860) (2968,60,2620)
+wait 250
+shot kit_r4b
+cam (1170,420,2440) (1170,60,3200)
+wait 250
+shot kit_r5a
+cam (2968,420,2440) (2968,60,3200)
+wait 250
+shot kit_r5b
+cam (1170,420,3020) (1170,60,3780)
+wait 250
+shot kit_r6a
+cam (2968,420,3020) (2968,60,3780)
+wait 250
+shot kit_r6b

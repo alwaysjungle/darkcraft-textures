@@ -1,0 +1,110 @@
+# far9: far detail for voxel buildings past the stream radius, and the adjustable haze
+# (1) structures typed far apart (a Keep, a Tower, a Square Tower, a House): far meshes build
+#     for their chunks (farmeshes > 0)
+# (2) 400 m away the castle's chunks are past the stream radius and their far meshes draw
+#     (farshown > 0): shots with far detail on, off (F7) and on again, the frame rate each time
+# (3) the haze set in the sky studio (K: H, Shift+G, C), saved with the level (F5), changed,
+#     the level reloaded (F9) and the saved haze back
+# Run: target/debug/worldplanner.exe --script scripts/far9.wps --world far9_world
+player ach+(-20,0,-14)^1 fly
+pick STRUCTURES/Keep
+cam ach+(-20,0,-44)^25 ach+(-20,0,-14)^0
+wait 8
+type 20,20,30 Enter
+wait 8
+expect msg ~ built Keep 20.0 x 20.0 m, 30.0 m tall
+pick STRUCTURES/Tower
+cam ach+(-55,0,-44)^25 ach+(-55,0,-20)^0
+wait 8
+type 8,8,24 Enter
+wait 8
+expect msg ~ built Tower 8.0 m across, 24.0 m tall
+pick STRUCTURES/Square Tower
+cam ach+(15,0,-50)^25 ach+(15,0,-30)^0
+wait 8
+type 8,8,20 Enter
+wait 8
+expect msg ~ built Square Tower
+pick STRUCTURES/House
+cam ach+(-20,0,-80)^25 ach+(-20,0,-60)^0
+wait 8
+type 12,10 Enter
+wait 8
+expect msg ~ built House
+pick STRUCTURES/Crag
+cam ach+(-60,0,-90)^30 ach+(-60,0,-60)^0
+wait 8
+type 30,30,30 Enter
+wait 8
+expect msg ~ raised Crag
+wait 30
+expect farmeshes > 0
+let fm = farmeshes
+let ft = fartris
+tap F5
+wait 4
+expect msg ~ level saved
+# ---- 400 m south, looking back: the castle keeps the full meshes it was built with
+player ach+(-20,0,-430)^40 fly
+cam ach+(-20,0,-430)^40 ach+(-20,0,-30)^15
+wait 200
+let ffull = fps
+shot far9_full
+# the level loaded out here: the castle's chunks are past the stream radius, never meshed -
+# far detail draws them
+tap F9
+wait 60
+player ach+(-20,0,-430)^40 fly
+cam ach+(-20,0,-430)^40 ach+(-20,0,-30)^15
+wait 200
+expect faron == 1
+expect farshown > 0
+let fs = farshown
+let fon = fps
+shot far9_on
+tap F7
+wait 60
+expect faron == 0
+expect farshown == 0
+let foff = fps
+shot far9_off
+tap F7
+wait 60
+expect farshown > 0
+let fon2 = fps
+# ---- the haze: sky studio (K), thinner (H), starts 25 m farther (Shift+G), next colour (C)
+tap KeyK
+wait 2
+tap KeyH
+wait 1
+press ShiftLeft
+tap KeyG
+release ShiftLeft
+wait 1
+tap KeyC
+wait 1
+expect msg ~ haze:
+expect hazestart == 145
+let hd = hazed
+let hs = hazestart
+tap KeyK
+wait 3
+shot far9_haze
+tap F5
+wait 4
+expect msg ~ level saved
+# changed again, then the level loaded: the saved haze comes back with it
+tap KeyK
+wait 2
+tap KeyH
+wait 1
+tap KeyH
+wait 1
+tap KeyK
+wait 2
+expect hazed < hd
+tap F9
+wait 40
+expect hazed ~= hd 0.0001
+expect hazestart == hs
+expect farmeshes > 0

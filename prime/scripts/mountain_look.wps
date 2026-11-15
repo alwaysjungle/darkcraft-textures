@@ -1,0 +1,19 @@
+# mountain_look: the Great Mountain (run with --world maps/b_mountain; 4 km map)
+player (2048,0,3347)^3 fly
+wait 60
+tap F1
+cam (3700,0,4050)^650 (2048,0,1843)^420
+wait 120
+shot mtn_whole
+cam (400,0,1200)^500 (2048,0,1843)^420
+wait 120
+shot mtn_west
+cam (2048,0,3470)^6 (2048,0,2500)^260
+wait 90
+shot mtn_base
+cam (1750,0,2350)^60 (1950,0,1900)^40
+wait 120
+shot mtn_flank
+cam (2250,0,1640)^60 (2048,0,1843)^0
+wait 120
+shot mtn_summit

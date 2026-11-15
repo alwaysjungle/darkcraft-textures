@@ -1,0 +1,586 @@
+{
+ "scene": "B13",
+ "center": [
+  2048.0,
+  2048.0
+ ],
+ "H": 39.6,
+ "calls": [
+  {
+   "method": "craft.step",
+   "params": {
+    "step": 0.2
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.region",
+   "params": {
+    "tear": 0.85,
+    "overhang": 0.03,
+    "stagger": 0.02,
+    "boards": 3,
+    "board": "chipboard",
+    "felt_inset": 0.05,
+    "sag": 0.12
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.sculpt",
+   "params": {
+    "mode": "flat",
+    "h": 39.6,
+    "rect": [
+     2008.0,
+     1998.0,
+     2088.0,
+     2068.0
+    ],
+    "soft": 4.0
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.sculpt",
+   "params": {
+    "mode": "raise",
+    "h": 0.5,
+    "points": [
+     [
+      2034.0,
+      2039.8
+     ],
+     [
+      2044.0,
+      2037.8
+     ],
+     [
+      2050.0,
+      2037.3
+     ],
+     [
+      2056.0,
+      2037.6
+     ],
+     [
+      2062.0,
+      2036.2
+     ]
+    ],
+    "w": 3.6,
+    "soft": 1.4
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.sculpt",
+   "params": {
+    "mode": "raise",
+    "h": 0.45,
+    "x": 2049.0,
+    "z": 2040.0,
+    "r": 2.0,
+    "soft": 1.2
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.sculpt",
+   "params": {
+    "mode": "raise",
+    "h": 0.3,
+    "x": 2045.4,
+    "z": 2040.6,
+    "r": 1.4,
+    "soft": 0.84
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.sculpt",
+   "params": {
+    "mode": "raise",
+    "h": 0.35,
+    "x": 2051.6,
+    "z": 2041.0,
+    "r": 1.6,
+    "soft": 0.96
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.sculpt",
+   "params": {
+    "mode": "raise",
+    "h": 0.2,
+    "x": 2042.0,
+    "z": 2042.0,
+    "r": 2.2,
+    "soft": 1.32
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.sculpt",
+   "params": {
+    "mode": "raise",
+    "h": 0.85,
+    "x": 2047.6,
+    "z": 2041.4,
+    "r": 2.6,
+    "soft": 1.56
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.sculpt",
+   "params": {
+    "mode": "raise",
+    "h": 0.55,
+    "x": 2045.1,
+    "z": 2040.1,
+    "r": 1.5,
+    "soft": 0.8999999999999999
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.sculpt",
+   "params": {
+    "mode": "raise",
+    "h": 0.5,
+    "x": 2052.4,
+    "z": 2040.0,
+    "r": 1.6,
+    "soft": 0.96
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.paint",
+   "params": {
+    "mat": "chipboard",
+    "rect": [
+     2008.0,
+     1998.0,
+     2088.0,
+     2068.0
+    ]
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.paint",
+   "params": {
+    "mat": "burlap",
+    "points": [
+     [
+      2045.0,
+      2052.0
+     ],
+     [
+      2046.5,
+      2047.0
+     ],
+     [
+      2048.5,
+      2042.0
+     ]
+    ],
+    "w": 1.6
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.paint",
+   "params": {
+    "mat": "felt_mildew",
+    "x": 2044.5,
+    "z": 2041.5,
+    "r": 2.2
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.paint",
+   "params": {
+    "mat": "burlap",
+    "x": 2042.0,
+    "z": 2044.0,
+    "r": 3.0
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.paint",
+   "params": {
+    "mat": "felt_mildew",
+    "x": 2052.0,
+    "z": 2045.0,
+    "r": 2.5
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.paint",
+   "params": {
+    "mat": "chipboard",
+    "x": 2047.6,
+    "z": 2041.4,
+    "r": 2.7
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.region",
+   "params": {
+    "rect": [
+     2044.6,
+     2038.6,
+     2050.6,
+     2044.2
+    ],
+    "tear": 1.0,
+    "overhang": 0.05,
+    "stagger": 0.03,
+    "boards": 2,
+    "board": "chipboard",
+    "felt_inset": 0.05,
+    "sag": 0.28
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.region",
+   "params": {
+    "rect": [
+     2050.6,
+     2038.2,
+     2054.2,
+     2041.8
+    ],
+    "tear": 1.0,
+    "overhang": 0.05,
+    "stagger": 0.03,
+    "boards": 2,
+    "board": "chipboard",
+    "felt_inset": 0.05,
+    "sag": 0.28
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.decay",
+   "params": {
+    "amount": 0.55,
+    "rect": [
+     2008.0,
+     1998.0,
+     2088.0,
+     2068.0
+    ],
+    "soft": 0
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.decay",
+   "params": {
+    "amount": 0.95,
+    "rect": [
+     2033.0,
+     2035.0,
+     2063.0,
+     2040.5
+    ],
+    "soft": 2.0
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.decay",
+   "params": {
+    "amount": 0.85,
+    "x": 2043.0,
+    "z": 2044.0,
+    "r": 4.0,
+    "soft": 2.0
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.place",
+   "params": {
+    "kind": "cardboard_wall",
+    "x": 2033.4,
+    "z": 2039.7,
+    "yaw": 15,
+    "s": 1.0,
+    "seed": 41,
+    "sink": 0.15
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.place",
+   "params": {
+    "kind": "cardboard_wall",
+    "x": 2038.2,
+    "z": 2038.4,
+    "yaw": 8,
+    "s": 1.3,
+    "seed": 42,
+    "sink": 0.15
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.place",
+   "params": {
+    "kind": "cardboard_wall",
+    "x": 2045.1,
+    "z": 2038.3,
+    "yaw": -3,
+    "s": 1.3,
+    "seed": 43,
+    "sink": 0.15
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.place",
+   "params": {
+    "kind": "cardboard_wall",
+    "x": 2052.6,
+    "z": 2038.3,
+    "yaw": -6,
+    "s": 1.3,
+    "seed": 44,
+    "sink": 0.15
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.place",
+   "params": {
+    "kind": "cardboard_tower",
+    "x": 2043.0,
+    "z": 2038.6,
+    "yaw": 0,
+    "s": 1.3,
+    "seed": 51,
+    "sink": 0.15
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.place",
+   "params": {
+    "kind": "cardboard_tower",
+    "x": 2050.4,
+    "z": 2038.7,
+    "yaw": 4,
+    "s": 1.4,
+    "seed": 52,
+    "sink": 0.15
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.scatter",
+   "params": {
+    "kind": "cardboard_shard",
+    "n": 70,
+    "area": [
+     2041.5,
+     2039.0,
+     2054.5,
+     2046.6
+    ],
+    "seed": 21,
+    "max_slope": 0.9,
+    "spacing": 0.4,
+    "sink": 0.06,
+    "lift": 0.0,
+    "yaw": [
+     -180,
+     180
+    ],
+    "tilt": [
+     35,
+     88
+    ],
+    "variants": 6,
+    "params": {
+     "size": 0.45
+    }
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.scatter",
+   "params": {
+    "kind": "cardboard_shard",
+    "n": 150,
+    "area": [
+     2044.8,
+     2038.8,
+     2050.4,
+     2043.8
+    ],
+    "seed": 24,
+    "max_slope": 1.2,
+    "spacing": 0.17,
+    "sink": 0.12,
+    "lift": 0.0,
+    "yaw": [
+     -180,
+     180
+    ],
+    "tilt": [
+     40,
+     89
+    ],
+    "variants": 6,
+    "params": {
+     "size": 0.75,
+     "align": true
+    }
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.scatter",
+   "params": {
+    "kind": "cardboard_slab",
+    "n": 8,
+    "area": [
+     2045.0,
+     2039.4,
+     2050.2,
+     2043.2
+    ],
+    "seed": 25,
+    "max_slope": 1.2,
+    "spacing": 0.9,
+    "sink": 0.15,
+    "yaw": [
+     -180,
+     180
+    ],
+    "tilt": [
+     30,
+     65
+    ],
+    "variants": 4,
+    "params": {
+     "width": 0.7,
+     "height": 1.4,
+     "board": 0.04,
+     "breaches": 0,
+     "tape": false,
+     "tear": 0.8
+    }
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.scatter",
+   "params": {
+    "kind": "cardboard_shard",
+    "n": 12,
+    "area": [
+     2041.0,
+     2038.6,
+     2055.0,
+     2041.5
+    ],
+    "seed": 22,
+    "max_slope": 0.9,
+    "spacing": 0.9,
+    "sink": 0.2,
+    "lift": 0.0,
+    "yaw": [
+     -180,
+     180
+    ],
+    "tilt": [
+     50,
+     85
+    ],
+    "variants": 6,
+    "params": {
+     "size": 1.1
+    }
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.scatter",
+   "params": {
+    "kind": "cardboard_slab",
+    "n": 6,
+    "area": [
+     2040.0,
+     2038.3,
+     2056.0,
+     2039.1
+    ],
+    "seed": 23,
+    "max_slope": 0.9,
+    "spacing": 1.6,
+    "yaw": [
+     -12,
+     12
+    ],
+    "tilt": [
+     12,
+     22
+    ],
+    "params": {
+     "width": 0.9,
+     "height": 2.2,
+     "board": 0.04,
+     "breaches": 1,
+     "tape": false,
+     "tear": 0.7
+    }
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.place",
+   "params": {
+    "kind": "cardboard_slab",
+    "x": 2047.9,
+    "z": 2048.5,
+    "yaw": 70,
+    "decay": 1.0,
+    "seed": 31,
+    "params": {
+     "width": 1.4,
+     "height": 0.9,
+     "board": 0.06,
+     "breaches": 0,
+     "tape": false,
+     "tear": 0.9
+    }
+   },
+   "ok": true
+  },
+  {
+   "method": "craft.place",
+   "params": {
+    "kind": "knight",
+    "x": 2046.5,
+    "z": 2047.6,
+    "yaw": 0,
+    "params": {
+     "h": 0.9
+    }
+   },
+   "ok": true
+  }
+ ]
+}

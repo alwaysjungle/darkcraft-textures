@@ -1,0 +1,5 @@
+name Test crags
+biome highland
+seed 7
+size 1024
+height 128

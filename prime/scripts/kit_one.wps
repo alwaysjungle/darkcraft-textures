@@ -1,0 +1,9 @@
+# kit_rock: place each mountain kit module and shoot it (tools/kit_rock_shots.py)
+player (512,0,470)^3 fly
+pick MOUNTAIN KIT/MT05 Buttress Prow
+cam (171,0,488)^24 (171,0,512)^0
+wait 10
+tap lmb
+wait 20
+pick MOUNTAIN KIT/MT07 Couloir Gully
+wait 30

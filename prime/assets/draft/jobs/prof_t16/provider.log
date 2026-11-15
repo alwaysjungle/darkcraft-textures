@@ -1,0 +1,198 @@
+text tokens 10 (with BOS), cap 512
+profile text.upload component=embedding.gguf mib=532.31 ms=345.412
+profile text.upload component=layer-00.gguf mib=226.02 ms=177.136
+profile text.upload component=layer-01.gguf mib=226.02 ms=212.719
+profile text.upload component=layer-02.gguf mib=226.02 ms=208.792
+profile text.upload component=layer-03.gguf mib=226.02 ms=184.721
+profile text.upload component=layer-04.gguf mib=226.02 ms=180.655
+profile text.upload component=layer-05.gguf mib=226.02 ms=185.072
+profile text.upload component=layer-06.gguf mib=226.02 ms=184.573
+profile text.upload component=layer-07.gguf mib=226.02 ms=181.254
+profile text.upload component=layer-08.gguf mib=226.02 ms=209.974
+profile text.upload component=layer-09.gguf mib=226.02 ms=180.136
+profile text.upload component=layer-10.gguf mib=226.02 ms=182.231
+profile text.upload component=layer-11.gguf mib=226.02 ms=180.393
+profile text.upload component=layer-12.gguf mib=226.02 ms=186.770
+profile text.upload component=layer-13.gguf mib=226.02 ms=180.284
+profile text.upload component=layer-14.gguf mib=226.02 ms=184.740
+profile text.upload component=layer-15.gguf mib=226.02 ms=185.047
+profile text.upload component=layer-16.gguf mib=226.02 ms=190.735
+profile text.upload component=layer-17.gguf mib=226.02 ms=183.976
+profile text.upload component=layer-18.gguf mib=226.02 ms=185.614
+profile text.upload component=layer-19.gguf mib=226.02 ms=185.353
+profile text.upload component=layer-20.gguf mib=226.02 ms=188.830
+profile text.upload component=layer-21.gguf mib=226.02 ms=188.283
+profile text.upload component=layer-22.gguf mib=226.02 ms=186.969
+profile text.upload component=layer-23.gguf mib=226.02 ms=187.545
+profile text.upload component=layer-24.gguf mib=226.02 ms=193.133
+profile text.upload component=layer-25.gguf mib=226.02 ms=185.380
+profile text.upload component=layer-26.gguf mib=226.02 ms=184.326
+profile text.upload component=layer-27.gguf mib=226.02 ms=184.640
+profile text.upload component=layer-28.gguf mib=226.02 ms=189.883
+profile text.upload component=layer-29.gguf mib=226.02 ms=190.383
+profile text.upload component=layer-30.gguf mib=226.02 ms=184.580
+profile text.upload component=layer-31.gguf mib=226.02 ms=181.623
+profile text.upload component=final-norm.gguf mib=0.01 ms=1.236
+profile text.encode tokens=10 embedding_ms=345.974 layers_ms=6842.944 final_ms=1.827 total_ms=7209.921 resident=0
+profile motion.weights allocation_ms=1.252 upload_ms=726.615 total_ms=727.867
+profile motion.weights_ready_ms=728.326
+profile motion.graph_cache nodes=21 metadata_kib=90.0 scratch_mib=5.33
+profile motion.graph_cache nodes=360 metadata_kib=210.4 scratch_mib=11.83
+profile motion.graph_cache nodes=360 metadata_kib=210.4 scratch_mib=11.83
+profile motion.graph_cache nodes=5 metadata_kib=82.8 scratch_mib=2.72
+profile motion.transformer stage=root_model calls=4 graph_ms=0.163 allocation_ms=0.301 upload_ms=1.394 compute_ms=372.200 download_ms=1.179 total_ms=378.270
+profile motion.graph_cache nodes=21 metadata_kib=90.0 scratch_mib=5.33
+profile motion.graph_cache nodes=360 metadata_kib=210.4 scratch_mib=11.83
+profile motion.graph_cache nodes=360 metadata_kib=210.4 scratch_mib=11.83
+profile motion.graph_cache nodes=5 metadata_kib=82.8 scratch_mib=2.72
+profile motion.transformer stage=body_model calls=4 graph_ms=0.150 allocation_ms=0.322 upload_ms=1.457 compute_ms=368.230 download_ms=1.172 total_ms=374.792
+profile motion.diffusion_step index=49 ms=754.109
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.877 compute_ms=370.238 download_ms=1.339 total_ms=372.728
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.579 compute_ms=372.383 download_ms=1.002 total_ms=374.217
+profile motion.diffusion_step index=48 ms=747.954
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.532 compute_ms=369.460 download_ms=1.064 total_ms=371.301
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.536 compute_ms=377.568 download_ms=1.081 total_ms=379.444
+profile motion.diffusion_step index=47 ms=751.843
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.685 compute_ms=374.564 download_ms=1.100 total_ms=376.637
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.559 compute_ms=402.368 download_ms=1.146 total_ms=404.325
+profile motion.diffusion_step index=46 ms=782.023
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.567 compute_ms=383.524 download_ms=1.146 total_ms=385.508
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.556 compute_ms=375.958 download_ms=1.159 total_ms=377.939
+profile motion.diffusion_step index=45 ms=764.508
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.562 compute_ms=375.533 download_ms=1.888 total_ms=378.263
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.571 compute_ms=371.072 download_ms=1.088 total_ms=373.022
+profile motion.diffusion_step index=44 ms=752.369
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.597 compute_ms=384.154 download_ms=1.278 total_ms=386.295
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.664 compute_ms=392.154 download_ms=1.167 total_ms=394.247
+profile motion.diffusion_step index=43 ms=781.615
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.549 compute_ms=377.729 download_ms=0.970 total_ms=379.520
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=1.000 compute_ms=384.518 download_ms=1.196 total_ms=386.978
+profile motion.diffusion_step index=42 ms=767.619
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.495 compute_ms=382.651 download_ms=0.963 total_ms=384.406
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.558 compute_ms=377.896 download_ms=1.561 total_ms=380.290
+profile motion.diffusion_step index=41 ms=765.762
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.636 compute_ms=373.100 download_ms=1.005 total_ms=375.035
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.527 compute_ms=372.102 download_ms=1.093 total_ms=373.990
+profile motion.diffusion_step index=40 ms=750.276
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.505 compute_ms=451.027 download_ms=1.044 total_ms=452.841
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.814 compute_ms=382.175 download_ms=1.096 total_ms=384.358
+profile motion.diffusion_step index=39 ms=838.249
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.595 compute_ms=384.215 download_ms=1.063 total_ms=386.145
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.623 compute_ms=367.920 download_ms=1.347 total_ms=370.165
+profile motion.diffusion_step index=38 ms=757.474
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.617 compute_ms=369.695 download_ms=0.998 total_ms=371.580
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.525 compute_ms=367.437 download_ms=1.075 total_ms=369.297
+profile motion.diffusion_step index=37 ms=742.002
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.659 compute_ms=407.860 download_ms=1.379 total_ms=410.216
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.570 compute_ms=374.615 download_ms=1.186 total_ms=376.650
+profile motion.diffusion_step index=36 ms=788.142
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.519 compute_ms=387.726 download_ms=1.054 total_ms=389.776
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.682 compute_ms=375.286 download_ms=1.298 total_ms=377.537
+profile motion.diffusion_step index=35 ms=768.449
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.667 compute_ms=381.962 download_ms=1.142 total_ms=384.032
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=1.034 compute_ms=367.814 download_ms=1.281 total_ms=370.401
+profile motion.diffusion_step index=34 ms=755.559
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.540 compute_ms=384.584 download_ms=1.163 total_ms=386.551
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.488 compute_ms=368.086 download_ms=1.215 total_ms=370.045
+profile motion.diffusion_step index=33 ms=757.709
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.577 compute_ms=370.302 download_ms=1.207 total_ms=372.408
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.661 compute_ms=365.910 download_ms=1.259 total_ms=368.108
+profile motion.diffusion_step index=32 ms=741.997
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.542 compute_ms=376.362 download_ms=1.203 total_ms=378.373
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.570 compute_ms=363.605 download_ms=1.336 total_ms=365.775
+profile motion.diffusion_step index=31 ms=745.253
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.512 compute_ms=363.603 download_ms=1.161 total_ms=365.541
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.521 compute_ms=370.775 download_ms=1.282 total_ms=372.843
+profile motion.diffusion_step index=30 ms=739.533
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.549 compute_ms=362.781 download_ms=1.235 total_ms=364.848
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.587 compute_ms=369.750 download_ms=1.281 total_ms=371.887
+profile motion.diffusion_step index=29 ms=738.040
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.545 compute_ms=364.582 download_ms=1.256 total_ms=366.657
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.667 compute_ms=420.755 download_ms=1.750 total_ms=423.416
+profile motion.diffusion_step index=28 ms=791.166
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.529 compute_ms=378.517 download_ms=1.229 total_ms=380.552
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.529 compute_ms=366.756 download_ms=1.331 total_ms=368.897
+profile motion.diffusion_step index=27 ms=750.571
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.495 compute_ms=363.500 download_ms=1.178 total_ms=365.444
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.520 compute_ms=413.772 download_ms=1.339 total_ms=415.897
+profile motion.diffusion_step index=26 ms=782.459
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.633 compute_ms=383.190 download_ms=1.298 total_ms=385.411
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.641 compute_ms=367.257 download_ms=1.340 total_ms=369.503
+profile motion.diffusion_step index=25 ms=756.113
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.509 compute_ms=360.978 download_ms=1.224 total_ms=362.974
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.764 compute_ms=366.404 download_ms=1.415 total_ms=368.915
+profile motion.diffusion_step index=24 ms=733.605
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.596 compute_ms=378.861 download_ms=1.343 total_ms=381.080
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.706 compute_ms=372.944 download_ms=1.347 total_ms=375.270
+profile motion.diffusion_step index=23 ms=757.595
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.686 compute_ms=379.800 download_ms=1.272 total_ms=382.030
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.536 compute_ms=376.283 download_ms=1.447 total_ms=378.522
+profile motion.diffusion_step index=22 ms=761.708
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.549 compute_ms=432.423 download_ms=1.228 total_ms=434.477
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.493 compute_ms=369.719 download_ms=1.334 total_ms=371.813
+profile motion.diffusion_step index=21 ms=807.395
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.586 compute_ms=369.572 download_ms=1.889 total_ms=372.367
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.579 compute_ms=367.071 download_ms=1.326 total_ms=369.244
+profile motion.diffusion_step index=20 ms=742.766
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.597 compute_ms=384.145 download_ms=1.826 total_ms=386.845
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.536 compute_ms=367.144 download_ms=1.385 total_ms=369.313
+profile motion.diffusion_step index=19 ms=757.250
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.630 compute_ms=382.112 download_ms=1.625 total_ms=384.637
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.563 compute_ms=376.374 download_ms=1.422 total_ms=378.635
+profile motion.diffusion_step index=18 ms=764.450
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.631 compute_ms=362.720 download_ms=1.302 total_ms=364.915
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.568 compute_ms=399.650 download_ms=1.701 total_ms=402.171
+profile motion.diffusion_step index=17 ms=768.185
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.533 compute_ms=369.961 download_ms=1.268 total_ms=372.027
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.662 compute_ms=362.914 download_ms=1.300 total_ms=365.137
+profile motion.diffusion_step index=16 ms=738.272
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.559 compute_ms=406.916 download_ms=2.080 total_ms=409.816
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.521 compute_ms=371.749 download_ms=1.357 total_ms=373.887
+profile motion.diffusion_step index=15 ms=785.182
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.600 compute_ms=374.269 download_ms=1.274 total_ms=376.450
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.528 compute_ms=362.196 download_ms=1.300 total_ms=364.286
+profile motion.diffusion_step index=14 ms=742.742
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.553 compute_ms=369.164 download_ms=1.293 total_ms=371.284
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.528 compute_ms=449.864 download_ms=1.298 total_ms=451.950
+profile motion.diffusion_step index=13 ms=824.454
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.620 compute_ms=367.206 download_ms=1.184 total_ms=369.296
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.523 compute_ms=375.044 download_ms=1.296 total_ms=377.125
+profile motion.diffusion_step index=12 ms=748.096
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.521 compute_ms=374.608 download_ms=1.166 total_ms=376.550
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.511 compute_ms=365.205 download_ms=1.288 total_ms=367.262
+profile motion.diffusion_step index=11 ms=744.886
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.542 compute_ms=368.067 download_ms=1.229 total_ms=370.093
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.650 compute_ms=370.975 download_ms=1.404 total_ms=373.323
+profile motion.diffusion_step index=10 ms=744.530
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.532 compute_ms=364.095 download_ms=1.401 total_ms=366.405
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.523 compute_ms=372.424 download_ms=1.286 total_ms=374.501
+profile motion.diffusion_step index=9 ms=742.092
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.516 compute_ms=361.933 download_ms=1.216 total_ms=363.927
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.548 compute_ms=366.738 download_ms=1.355 total_ms=368.903
+profile motion.diffusion_step index=8 ms=734.094
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.620 compute_ms=372.352 download_ms=1.321 total_ms=374.572
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.521 compute_ms=372.787 download_ms=1.529 total_ms=375.096
+profile motion.diffusion_step index=7 ms=750.832
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.643 compute_ms=368.516 download_ms=1.315 total_ms=370.756
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.718 compute_ms=366.224 download_ms=1.660 total_ms=368.894
+profile motion.diffusion_step index=6 ms=741.384
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.633 compute_ms=360.351 download_ms=1.228 total_ms=362.506
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.741 compute_ms=358.994 download_ms=1.329 total_ms=361.437
+profile motion.diffusion_step index=5 ms=725.233
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.504 compute_ms=359.151 download_ms=1.182 total_ms=361.099
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.522 compute_ms=361.534 download_ms=1.292 total_ms=363.606
+profile motion.diffusion_step index=4 ms=725.807
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.575 compute_ms=407.723 download_ms=1.359 total_ms=410.106
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.570 compute_ms=364.198 download_ms=1.360 total_ms=366.402
+profile motion.diffusion_step index=3 ms=777.633
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.515 compute_ms=363.389 download_ms=1.225 total_ms=365.398
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.589 compute_ms=369.694 download_ms=1.382 total_ms=371.933
+profile motion.diffusion_step index=2 ms=738.499
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.543 compute_ms=366.160 download_ms=1.234 total_ms=368.203
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.593 compute_ms=366.296 download_ms=1.295 total_ms=368.453
+profile motion.diffusion_step index=1 ms=737.581
+profile motion.transformer stage=root_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.522 compute_ms=370.442 download_ms=1.253 total_ms=372.469
+profile motion.transformer stage=body_model calls=4 graph_ms=0.000 allocation_ms=0.000 upload_ms=0.569 compute_ms=361.984 download_ms=1.206 total_ms=364.014
+profile motion.diffusion_step index=0 ms=737.129
+profile motion.generate sampling_ms=37903.176 decode_ms=0.135 total_ms=38632.061
+generated 90 frames with 30 joints

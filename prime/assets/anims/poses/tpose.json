@@ -1,0 +1,10 @@
+{
+  "about": "T-pose: arms straight out to the sides, feet at the hips",
+  "units": "leg",
+  "targets": {
+    "foot.L": { "pos": [0.133, 0, 0], "plant": true },
+    "foot.R": { "pos": [-0.133, 0, 0], "plant": true },
+    "hand.L": { "dir": [1, 0, 0], "reach": 1.0, "space": "rig:upperarm.L" },
+    "hand.R": { "dir": [-1, 0, 0], "reach": 1.0, "space": "rig:upperarm.R" }
+  }
+}

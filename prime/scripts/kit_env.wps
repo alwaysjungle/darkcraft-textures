@@ -1,0 +1,95 @@
+# kit_env: the cliff panel and the pinnacle in all five environments (B between placements)
+player (512,0,470)^3 fly
+pick MOUNTAIN KIT/MT01 Limestone Cliff Panel
+cam (340,0,576)^24 (340,0,600)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+cam (374,0,576)^24 (374,0,600)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+cam (408,0,576)^24 (408,0,600)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+cam (442,0,576)^24 (442,0,600)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+cam (476,0,576)^24 (476,0,600)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+pick MOUNTAIN KIT/MT12 Pinnacle Tower
+cam (340,0,626)^24 (340,0,650)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+cam (374,0,626)^24 (374,0,650)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+cam (408,0,626)^24 (408,0,650)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+cam (442,0,626)^24 (442,0,650)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+cam (476,0,626)^24 (476,0,650)^0
+wait 12
+tap lmb
+wait 20
+tap KeyB
+wait 6
+tap F1
+cam (326.9,0,567.5)^11.0 (340.0,0,594.0)^8.4
+wait 90
+shot ke_mt01_0
+cam (360.9,0,567.5)^11.0 (374.0,0,594.0)^8.4
+wait 90
+shot ke_mt01_1
+cam (394.9,0,567.5)^11.0 (408.0,0,594.0)^8.4
+wait 90
+shot ke_mt01_2
+cam (428.9,0,567.5)^11.0 (442.0,0,594.0)^8.4
+wait 90
+shot ke_mt01_3
+cam (462.9,0,567.5)^11.0 (476.0,0,594.0)^8.4
+wait 90
+shot ke_mt01_4
+cam (325.1,0,612.8)^12.8 (340.0,0,643.5)^10.1
+wait 90
+shot ke_mt12_0
+cam (359.1,0,612.8)^12.8 (374.0,0,643.5)^10.1
+wait 90
+shot ke_mt12_1
+cam (393.1,0,612.8)^12.8 (408.0,0,643.5)^10.1
+wait 90
+shot ke_mt12_2
+cam (427.1,0,612.8)^12.8 (442.0,0,643.5)^10.1
+wait 90
+shot ke_mt12_3
+cam (461.1,0,612.8)^12.8 (476.0,0,643.5)^10.1
+wait 90
+shot ke_mt12_4

@@ -1,0 +1,10 @@
+{
+  "frames": 90,
+  "key": "00adeb65f54fbacc",
+  "model": "nvidia/Kimodo-SOMA-RP-v1.1@6c9233af + LLM2Vec Meta-Llama-3-8B-Instruct (mntp + supervised), q8_0",
+  "prompt": "a person waves hello with the right hand.",
+  "provider": "kimodo",
+  "seconds_taken": 51.1,
+  "seed": 108,
+  "steps": 50
+}

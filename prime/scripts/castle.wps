@@ -1,0 +1,36 @@
+# Charming Castle test run: the imported level (--world levels/charming_castle) from its
+# start, its eight recorded sightlines and above; then a walk on the arrival court.
+wait 8
+shot castle_start
+cam (596.00,97.70,1122.00) (620.00,282.00,185.00)
+wait 3
+shot castle_sight1
+cam (510.00,145.70,700.00) (760.00,240.00,380.00)
+wait 3
+shot castle_sight2
+cam (510.00,145.70,700.00) (620.00,282.00,185.00)
+wait 3
+shot castle_sight3
+cam (585.00,163.70,580.00) (760.00,240.00,380.00)
+wait 3
+shot castle_sight4
+cam (585.00,163.70,580.00) (620.00,282.00,185.00)
+wait 3
+shot castle_sight5
+cam (754.00,199.70,492.00) (760.00,240.00,380.00)
+wait 3
+shot castle_sight6
+cam (754.00,199.70,492.00) (620.00,241.00,235.00)
+wait 3
+shot castle_sight7
+cam (650.00,247.70,122.00) (760.00,240.00,380.00)
+wait 3
+shot castle_sight8
+cam (770.00,256.00,1250.00) (620.00,136.00,680.00)
+wait 4
+shot castle_overview
+camoff
+player (620.00,97.00,1130.00) walk
+wait 30
+expect walk == 1
+shot castle_walk

@@ -1,0 +1,13 @@
+# Batch 34 showcase: a fan vault over the chapter-house hall, an oculus on its back wall.
+# Run: target/debug/worldplanner.exe --script scripts/show34.wps   (shots in scripts/out/)
+pick Fan Vault
+cam ach+(7,3,5) ach+(7,7,7)
+tap lmb
+expect msg ~ Fan Vault placed
+pick Oculus Window
+cam ach+(7.5,3,8) ach+(7.5,4.5,11)
+tap lmb
+expect msg ~ Oculus Window placed
+cam ach+(2.5,1.7,3.6) ach+(9,5.2,10.5)
+wait 4
+shot fan_vault_hall

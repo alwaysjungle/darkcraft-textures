@@ -1,0 +1,32 @@
+{
+  "about": "walk cycle: contact, down, passing per side; the hips bob, twist and sway over the stance foot, the arms swing against the legs; a loop with root motion",
+  "rig": "mannequin", "fps": 30, "loop": true, "length": 32, "units": "leg", "balance": "dynamic",
+  "feel": { "preset": "natural", "lift": 0.09 },
+  "root_motion": [0, 0, 1.22],
+  "beats": [
+    { "t": 0, "name": "contactL", "targets": {
+        "foot.L": { "pos": [0.12, 0, 0.36], "plant": true },
+        "pelvis": { "drop": 0.045, "twist": -6, "lean": 0, "offset": [0, 0, 0] }, "chest": { "twist": 5 }, "head": { "bend": 3 },
+        "hand.L": { "dir": [0.12, -1, -0.32], "reach": 0.97, "space": "rig:upperarm.L" },
+        "hand.R": { "dir": [-0.1, -1, 0.42], "reach": 0.9, "space": "rig:upperarm.R" } } },
+    { "t": 3, "name": "toeoffR", "targets": { "foot.R": "planted" } },
+    { "t": 5, "name": "downL", "targets": { "pelvis": { "drop": 0.075, "twist": -4, "lean": -2, "offset": [0.02, 0, 0] } } },
+    { "t": 10, "name": "passL", "targets": {
+        "pelvis": { "drop": 0.0, "twist": 0, "lean": -1, "offset": [0.035, 0, 0] }, "chest": { "twist": 0 },
+        "hand.L": { "dir": [0.1, -1, 0.04], "reach": 0.96, "space": "rig:upperarm.L" },
+        "hand.R": { "dir": [-0.1, -1, 0.04], "reach": 0.96, "space": "rig:upperarm.R" } } },
+    { "t": 16, "name": "contactR", "targets": {
+        "foot.R": { "pos": [-0.12, 0, 0.36], "plant": true },
+        "pelvis": { "drop": 0.045, "twist": 6, "lean": 0, "offset": [0, 0, 0] }, "chest": { "twist": -5 },
+        "hand.L": { "dir": [0.1, -1, 0.42], "reach": 0.9, "space": "rig:upperarm.L" },
+        "hand.R": { "dir": [-0.12, -1, -0.32], "reach": 0.97, "space": "rig:upperarm.R" } } },
+    { "t": 19, "name": "toeoffL", "targets": { "foot.L": "planted" } },
+    { "t": 21, "name": "downR", "targets": { "pelvis": { "drop": 0.075, "twist": 4, "lean": 2, "offset": [-0.02, 0, 0] } } },
+    { "t": 26, "name": "passR", "targets": {
+        "pelvis": { "drop": 0.0, "twist": 0, "lean": 1, "offset": [-0.035, 0, 0] }, "chest": { "twist": 0 },
+        "hand.L": { "dir": [0.1, -1, 0.04], "reach": 0.96, "space": "rig:upperarm.L" },
+        "hand.R": { "dir": [-0.1, -1, 0.04], "reach": 0.96, "space": "rig:upperarm.R" } } }
+  ],
+  "layers": [ { "kind": "breathe", "amount": 0.3 } ],
+  "secondary": "auto"
+}

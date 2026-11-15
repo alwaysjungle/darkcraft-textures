@@ -1,0 +1,10 @@
+/target
+/shots
+/exports
+/scripts/out
+/logs
+/dist
+*.cache
+/maps/*/terrain.cache
+__pycache__/
+/assets/sky_src

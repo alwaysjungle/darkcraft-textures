@@ -1,0 +1,75 @@
+# kit_rock: place each mountain kit module and shoot it (tools/kit_rock_shots.py)
+player (512,0,470)^3 fly
+pick MOUNTAIN KIT/ML01 Basalt Column Cliff
+cam (172,0,488)^24 (172,0,512)^0
+wait 10
+tap lmb
+wait 20
+pick MOUNTAIN KIT/ML02 Lava Tube Mouth
+cam (215,0,488)^24 (215,0,512)^0
+wait 10
+tap lmb
+wait 20
+pick MOUNTAIN KIT/ML03 Cooled Flow Lobe
+cam (260,0,488)^24 (260,0,512)^0
+wait 10
+tap lmb
+wait 20
+pick MOUNTAIN KIT/ML05 Obsidian Shard Field
+cam (304,0,488)^24 (304,0,512)^0
+wait 10
+tap lmb
+wait 20
+pick MOUNTAIN KIT/ML06 Fissure Vent
+cam (346,0,488)^24 (346,0,512)^0
+wait 10
+tap lmb
+wait 20
+pick MOUNTAIN KIT/MS01 Drowned Ledge
+cam (390,0,488)^24 (390,0,512)^0
+wait 10
+tap lmb
+wait 20
+pick MOUNTAIN KIT/MS02 Root-Bound Outcrop
+cam (432,0,488)^24 (432,0,512)^0
+wait 10
+tap lmb
+wait 20
+pick MOUNTAIN KIT/MS03 Sinking Slab Causeway
+cam (478,0,488)^24 (478,0,512)^0
+wait 10
+tap lmb
+wait 20
+pick MOUNTAIN KIT/MS05 Mossy Boulder Pool
+cam (524,0,488)^24 (524,0,512)^0
+wait 10
+tap lmb
+wait 20
+tap F1
+cam (159.9,0,481.1)^10.1 (172.0,0,505.5)^7.6
+wait 100
+shot rk_ml01
+cam (204.8,0,482.3)^6.0 (215.0,0,502.5)^3.8
+wait 100
+shot rk_ml02
+cam (246.9,0,475.0)^3.4 (260.0,0,501.5)^1.3
+wait 100
+shot rk_ml03
+cam (294.7,0,485.4)^3.4 (304.0,0,503.5)^1.3
+wait 100
+shot rk_ml05
+cam (334.8,0,482.2)^3.8 (346.0,0,504.5)^1.7
+wait 100
+shot rk_ml06
+cam (378.8,0,482.2)^3.8 (390.0,0,504.5)^1.7
+wait 100
+shot rk_ms01
+cam (423.7,0,488.5)^5.2 (432.0,0,504.5)^2.9
+wait 100
+shot rk_ms02
+cam (463.1,0,476.3)^2.9 (478.0,0,507.0)^0.8
+wait 100
+shot rk_ms03
+cam (514.7,0,485.4)^3.4 (524.0,0,503.5)^1.3
+wait 100
+shot rk_ms05

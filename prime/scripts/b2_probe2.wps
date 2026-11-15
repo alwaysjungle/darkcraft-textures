@@ -1,0 +1,35 @@
+# b2 probe 2: third-person candidates on the lake shores (cam 3.5 m up, player 4 m ahead, look 22 m ahead)
+player (192,0,192)^3 fly
+tap F1
+player (240,0,313)^0 fly
+cam (240,0,317)^3.5 (240,0,295)^0
+wait 220
+shot b2_t_l2s
+player (240,0,261)^0 fly
+cam (240,0,257)^3.5 (240,0,279)^0
+wait 220
+shot b2_t_l2n
+player (266,0,287)^0 fly
+cam (270,0,287)^3.5 (248,0,287)^0
+wait 220
+shot b2_t_l2e
+player (214,0,287)^0 fly
+cam (210,0,287)^3.5 (232,0,287)^0
+wait 220
+shot b2_t_l2w
+player (135,0,336)^0 fly
+cam (135,0,340)^3.5 (135,0,318)^0
+wait 220
+shot b2_t_l1s
+player (135,0,284)^0 fly
+cam (135,0,280)^3.5 (135,0,302)^0
+wait 220
+shot b2_t_l1n
+player (161,0,310)^0 fly
+cam (165,0,310)^3.5 (143,0,310)^0
+wait 220
+shot b2_t_l1e
+player (109,0,310)^0 fly
+cam (105,0,310)^3.5 (127,0,310)^0
+wait 220
+shot b2_t_l1w

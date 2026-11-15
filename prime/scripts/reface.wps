@@ -1,0 +1,43 @@
+# reface: round facings follow the voxel work behind them. A round tower breached by hand
+# opens its smooth skin over the hole; one undo puts both back, a redo brings both again.
+# Run: target/debug/worldplanner.exe --script scripts/reface.wps
+player ach+(-160,0,100)^2 fly
+wait 30
+pick STRUCTURES/Tower
+wait 4
+drag ach+(-136,0,98)^14 ach+(-140,0,66)^0 ach+(-132,0,74)^0
+wait 30
+expect msg ~ built Tower
+let f1 = pieces:RFacing
+let o1 = opens:RFacing
+let u1 = undo
+tap F1
+cam ach+(-116,0,74)^7 ach+(-136,0,70)^5
+wait 20
+shot reface_before
+tap F1
+wait 3
+# ---- breach the east wall by hand
+pick RUIN/Breach (stepped masonry notch)
+cam ach+(-121,0,70)^4 ach+(-136,0,70)^4
+wait 8
+tap lmb
+wait 20
+expect undo == u1+1
+expect pieces:RFacing == f1
+expect opens:RFacing > o1
+tap F1
+cam ach+(-116,0,74)^7 ach+(-136,0,70)^5
+wait 20
+shot reface_after
+tap F1
+wait 3
+# ---- one undo: wall and skin back together; redo: both broken again
+undo 1
+wait 10
+expect opens:RFacing == o1
+expect pieces:RFacing == f1
+redo 1
+wait 10
+expect opens:RFacing > o1
+expect pieces:RFacing == f1

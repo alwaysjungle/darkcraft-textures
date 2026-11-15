@@ -1,0 +1,5 @@
+name Craft corner
+biome coastal
+seed 3
+size 384
+height 128

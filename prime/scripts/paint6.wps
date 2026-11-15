@@ -1,0 +1,226 @@
+# paint6: texture paint mode, round 6 (P without the hand)
+# (1) the palette: every texture of the library with a swatch, the pick outlined, in place of
+#     the MATERIALS box; [ ] (or the wheel) walks it, a click on a swatch picks it, the pick's
+#     name is on the status line
+# (2) blocks: a click paints (the stamp's box; a tool that paints nothing itself paints one
+#     voxel), a drag paints a box, Shift+click fills the connected same-material region
+#     (capped at 200000 voxels, the message says so); the ground takes ground textures only
+# (3) pieces: a click paints one (the piece keeps a texture override, saved with the level);
+#     Shift+click paints the selection, or with none every piece of its type on the building
+# (4) Alt+click: the eyedropper (block or piece); each action is one undo step
+# Run: target/debug/worldplanner.exe --script scripts/paint6.wps
+# ---- setup: edit5's wall (a voxel stamp) and two Columns on the chapter house floor
+pick 4M/Wide Wall
+drag ach+(-31,0,1)^3 ach+(-35,0,8)^0 ach+(-27,0,8)^0
+wait 6
+pick COLUMNS/Column
+let n0 = pieces:Column
+cam ach+(9.5,2.5,4.5) ach+(9.5,0.5,6)
+wait 5
+tap lmb
+wait 4
+cam ach+(11,2.5,4.5) ach+(11,0.5,6)
+wait 5
+tap lmb
+wait 4
+expect pieces:Column == n0+2
+expect painted:Column == 0
+# ---- (1) P: paint mode and its palette (the Column tool is no voxel stamp: Castle Stone first)
+let u0 = undo
+tap KeyP
+wait 3
+expect paint == 1
+expect tex == 9
+expect toast ~ PAINT MODE - Castle Stone
+expect ui ~ PAINT Castle Stone
+tap BracketRight
+wait 2
+expect tex == 10
+expect toast ~ Paint texture Pale Limestone
+tap BracketLeft
+wait 2
+tap BracketLeft
+wait 2
+expect tex == 8
+expect toast ~ Paint texture Rubble Stone
+expect ui_overlap == 0
+expect ui_offscreen == 0
+# a click on a swatch picks it (and never paints or grabs)
+cursor tex 18
+tap lmb
+wait 3
+expect tex == 18
+expect toast ~ Paint texture Wrought Iron
+expect undo == u0
+cursor off
+shot paint6_palette
+# ---- (2) blocks: one click paints one voxel of the wall (the Column tool paints like a block)
+cam ach+(-31,0,3)^2 ach+(-31,0,8)^2
+wait 5
+let a0 = aimtex
+expect aimtex != 18
+tap lmb
+wait 3
+expect msg ~ painted 1 voxel Wrought Iron
+expect aimtex == 18
+expect undo == u0+1
+# a drag paints a box on the face (Bronze)
+tap BracketRight
+wait 2
+expect tex == 19
+drag ach+(-33,0,3)^2 ach+(-34,0,8)^1 ach+(-32.5,0,8)^3
+wait 3
+expect msg ~ voxels Bronze
+expect undo == u0+2
+cam ach+(-33.2,0,3)^2 ach+(-33.2,0,8)^2
+wait 4
+expect aimtex == 19
+# Shift+click fills the rest of the wall's stone (Marble); the iron and bronze stay
+cursor tex 20
+tap lmb
+wait 2
+cursor off
+expect tex == 20
+cam ach+(-32,0,3)^1 ach+(-32,0,8)^1
+wait 4
+press ShiftLeft
+tap lmb
+wait 3
+release ShiftLeft
+wait 2
+expect msg ~ filled
+expect msg ~ voxels Marble
+expect aimtex == 20
+expect undo == u0+3
+cam ach+(-31,0,3)^2 ach+(-31,0,8)^2
+wait 4
+expect aimtex == 18
+cam ach+(-33.2,0,3)^2 ach+(-33.2,0,8)^2
+wait 4
+expect aimtex == 19
+# ---- (4) Alt+click: the eyedropper takes Wrought Iron off the wall (nothing changes)
+cam ach+(-31,0,3)^2 ach+(-31,0,8)^2
+wait 4
+press AltLeft
+tap lmb
+wait 2
+release AltLeft
+wait 2
+expect tex == 18
+expect msg ~ picked Wrought Iron off a block
+expect undo == u0+3
+cam ach+(-31,0,1)^3 ach+(-31,0,8)^2
+wait 6
+shot paint6_wall
+# ---- (3) pieces: a click paints the first Column Bronze
+tap BracketRight
+wait 2
+cam ach+(9.5,2.2,3.6) ach+(9.5,1.2,6)
+wait 5
+expect ui ~ LMB paints this Column
+tap lmb
+wait 4
+expect msg ~ painted 1 piece Bronze
+expect painted:Column == 1
+expect ptex:Column == 19
+expect undo == u0+4
+# Alt+click on it picks Bronze back after a move away
+tap BracketRight
+wait 2
+expect tex == 20
+press AltLeft
+tap lmb
+wait 2
+release AltLeft
+wait 2
+expect tex == 19
+expect msg ~ picked Bronze off the Column
+expect undo == u0+4
+# Shift+click with nothing selected: every Column on the chapter house (Marble)
+deselect
+wait 2
+cursor tex 20
+tap lmb
+wait 2
+cursor off
+cam ach+(11,2.2,3.6) ach+(11,1.2,6)
+wait 5
+press ShiftLeft
+tap lmb
+wait 4
+release ShiftLeft
+wait 2
+expect msg ~ on the building
+expect painted:Column >= 2
+expect ptex:Column == 20
+expect undo == u0+5
+let pm = painted:Column
+# Shift+click with a selection (the hand's click): the selection and the clicked one
+tap KeyV
+wait 2
+cam ach+(9.5,2.2,3.6) ach+(9.5,1.2,6)
+wait 5
+tap lmb
+wait 3
+expect nsel == 1
+tap KeyV
+wait 2
+expect paint == 1
+cursor tex 21
+tap lmb
+wait 2
+cursor off
+cam ach+(11,2.2,3.6) ach+(11,1.2,6)
+wait 5
+press ShiftLeft
+tap lmb
+wait 4
+release ShiftLeft
+wait 2
+expect msg ~ painted 2 pieces Crimson Wool (the selection)
+expect ptex:Column == 21
+expect undo == u0+6
+expect nsel == 1
+cam ach+(10.2,3.5,2) ach+(10.2,1.2,6)
+wait 6
+shot paint6_columns
+# undo brings the Marble back (one step), redo the wool
+undo 1
+wait 4
+expect ptex:Column == 20
+expect painted:Column == pm
+redo 1
+wait 4
+expect ptex:Column == 21
+# ---- the ground takes ground textures only; a ground fill stops at the cap
+cam ach+(-31,0,0)^3 ach+(-31,0,4)^0
+wait 5
+press ShiftLeft
+tap lmb
+wait 3
+release ShiftLeft
+wait 2
+expect msg ~ is a building texture
+expect undo == u0+6
+cursor tex 4
+tap lmb
+wait 2
+cursor off
+expect tex == 4
+press ShiftLeft
+tap lmb
+wait 6
+release ShiftLeft
+wait 2
+expect msg ~ voxels Grave Mud
+expect msg ~ capped at 200000 voxels
+expect undo == u0+7
+undo 1
+wait 6
+expect undo == u0+6
+# ---- P again leaves paint mode: the MATERIALS box is back, the tools build again
+tap KeyP
+wait 3
+expect paint == 0
+expect toast ~ Paint mode off
+expect ui_overlap == 0

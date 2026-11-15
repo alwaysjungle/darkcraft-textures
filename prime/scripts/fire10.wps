@@ -1,0 +1,115 @@
+# fire10: live fire and smoke that move and play (round 10)
+# (1) the FIRE row places each kind: Candle Flame, Torch Fire, Campfire, Bonfire, Burning Ruin,
+#     Smoke Column (SMOKE row), Ember Bed; [ ] sizes them; flames, smoke, embers and the light pool run
+# (2) a brazier (LIGHTS row) carries a live flame now (fireall counts it, fires doesn't)
+# (3) the wind turns and strengthens (N, B); fires save with the level and load back
+# (4) the same view at two times differs (motion); 50 campfires for the frame time
+# Run: WP_NOVSYNC=1 target/debug/worldplanner.exe --script scripts/fire10.wps --world fire10_world
+let f0 = fires
+pick FIRE/Candle Flame
+cam ach+(-26,0,-4)^3 ach+(-26,0,1)^0
+wait 5
+tap lmb
+wait 2
+expect msg ~ Candle Flame placed
+pick FIRE/Torch Fire
+cam ach+(-29,0,-4)^3 ach+(-29,0,1)^0
+wait 3
+tap lmb
+wait 2
+pick FIRE/Campfire
+cam ach+(-32,0,-4)^3 ach+(-32,0,1)^0
+wait 3
+tap lmb
+wait 2
+expect msg ~ Campfire placed (size 1.00)
+pick FIRE/Bonfire
+cam ach+(-35,0,-4)^3 ach+(-35,0,1)^0
+wait 3
+tap BracketRight
+wait 1
+expect msg ~ size 1.25
+tap lmb
+wait 2
+expect msg ~ Bonfire placed (size 1.25)
+tap BracketLeft
+wait 1
+pick SMOKE/Smoke Column
+cam ach+(-39,0,-4)^3 ach+(-39,0,1)^0
+wait 3
+tap lmb
+wait 2
+pick FIRE/Ember Bed
+cam ach+(-42,0,-4)^3 ach+(-42,0,1)^0
+wait 3
+tap lmb
+wait 2
+pick FIRE/Blaze
+cam ach+(-46,0,-4)^3 ach+(-46,0,2)^0
+wait 3
+tap lmb
+wait 2
+expect msg ~ Blaze placed
+expect fires == f0+7
+# the wind: turned twice, one step stronger
+tap KeyN
+wait 1
+tap KeyN
+wait 1
+press ShiftLeft
+tap KeyB
+release ShiftLeft
+wait 2
+expect msg ~ wind 2.5 m/s
+# a brazier carries a live flame of its own (not a placed fire)
+pick LIGHTS/Brazier
+cam ach+(-29,0,-8)^3 ach+(-29,0,-4)^0
+wait 3
+let a0 = fireall
+tap lmb
+wait 3
+expect fireall == a0+1
+expect fires == f0+7
+# ---- the fires burn: flames drawn, smoke and embers up, lights given out
+cam ach+(-36,0,-14)^5 ach+(-36,0,1)^2
+wait 150
+expect flames >= 5
+expect particles > 100
+expect embers > 5
+expect firelights >= 3
+shot fire10_a
+wait 25
+shot fire10_b
+cam ach+(-35,0,-4.5)^1.5 ach+(-35,0,1)^1.5
+wait 20
+shot fire10_bonfire_a
+wait 12
+shot fire10_bonfire_b
+# ---- saved with the level, one removed, loaded back
+tap F5
+wait 4
+expect msg ~ level saved
+pick FIRE/Campfire
+cam ach+(-32,0,-4)^3 ach+(-32,0,1)^0
+wait 3
+tap rmb
+wait 2
+expect msg ~ Campfire removed
+expect fires == f0+6
+tap F9
+wait 30
+expect fires == f0+7
+expect msg ~ 7 fires
+# ---- 50 campfires for the frame time (run with WP_NOVSYNC=1 for uncapped numbers)
+cam ach+(-60,0,-75)^25 ach+(-60,0,-30)^0
+wait 90
+let fps0 = fps
+firegrid 50 ach+(-60,0,-30)^0
+wait 150
+expect fires == f0+57
+let fps50 = fps
+let p50 = particles
+let l50 = firelights
+expect firelights <= 6
+expect particles <= 6500
+shot fire10_grid

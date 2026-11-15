@@ -1,0 +1,226 @@
+SUPER QUANTUM COMBAT CIRCUIT · F01 · 30 fps · units: kg, m, deg, frames
+# ════════════════════════════════════════════════════════════════════
+from goalq import Skeleton, Prop, Circuit, Ease, Physics, Style, Taste, Report, Seg, Grip
+
+# ── RIG: ~70 bones. Twist + roll bones so skin never candy-wraps.
+sk = Skeleton('humanoid_heavy', handed='right')
+sk.chain('spine',  ['pelvis','spine_01','spine_02','spine_03','spine_04','spine_05'],
+                    mass=[14.0,6.5,6.5,7.0,7.5,8.0])
+sk.chain('neck',   ['neck_01','neck_02','neck_03'], mass=[0.9,0.9,0.8])
+sk.bone ('head',   mass=4.5)
+for s in 'LR':
+    sk.chain(f'leg_{s}', [f'thigh_{s}',f'thigh_twist_{s}',f'calf_{s}',f'calf_twist_{s}',
+                          f'foot_{s}',f'ball_{s}',f'toe_{s}'],
+                          mass=[10.5,0,4.0,0,1.1,0.25,0.1])
+    sk.chain(f'arm_{s}', [f'clav_{s}',f'upper_{s}',f'upper_twist_01_{s}',f'upper_twist_02_{s}',
+                          f'fore_{s}',f'fore_twist_01_{s}',f'fore_twist_02_{s}',f'hand_{s}'],
+                          mass=[1.3,2.6,0,0,1.6,0,0,0.6])
+    sk.fingers(f'hand_{s}', digits=5, joints=3, mass=0.06)    # 15 bones per hand
+    sk.helper(f'glute_{s}', f'knee_cap_{s}', f'elbow_cap_{s}', f'deltoid_{s}', mass=0)
+sk.helper('belly', 'chest_L', 'chest_R', mass=0)           # volume preservation
+
+# ── PROPS: the bell head and the mace are real masses, not decoration.
+bell = Prop('bell_helm', mass=16.0, attach='head', com_offset=(0, 0.11, 0.03),
+            swing=Physics.pendulum(clapper_mass=1.8, length=0.22, damping=0.35))
+mace = Prop('mace', length=1.05, total_mass=8.5,
+    segments=[   # weight distribution, butt → tip (head-heavy)
+        Seg('pommel',      start=0.00, end=0.06, mass=0.45, radius=0.030),  # counterweight knob
+        Seg('grip_low',    start=0.06, end=0.24, mass=0.55, radius=0.019, wrap='leather'),
+        Seg('grip_high',   start=0.24, end=0.48, mass=0.70, radius=0.019, wrap='leather'),
+        Seg('shaft',       start=0.48, end=0.82, mass=0.90, radius=0.022, material='iron'),
+        Seg('collar',      start=0.82, end=0.86, mass=0.40, radius=0.040),
+        Seg('head',        start=0.86, end=1.05, mass=5.50, radius=0.095,   # 65% of total mass
+            shape='flanged_ball', flanges=7, flange_depth=0.035),
+    ],
+    com_from_butt   = 0.81,          # derived: Σ(m·x)/M, checked at compile
+    inertia_at_grip = 3.10,          # about hand_R grip point, swing axis
+    inertia_twist   = 0.024,         # about the shaft axis (wrist roll resistance)
+    sweet_spot      = 0.95,          # center of percussion: no sting to hands when struck here
+    grips = [
+        Grip('hand_R', at=0.15, role='power',   strength=0.92, slip_mu=0.75),
+        Grip('hand_L', at=0.42, role='steer',   strength=0.70, slip_mu=0.65),
+    ],
+    lever_ratio = 0.81 / (0.42 - 0.15),   # 3.0: head moves 3× farther than the grip spread
+)
+
+q = Circuit(sk, bell, mace, fps=30)
+q.mass_total = q.sum_masses()          # FIX: no hand-typed total that drifts
+
+# ── LAWS: one sign convention, declared once (FIX: hip direction bug)
+q.axis(yaw='+ = counter-clockwise from above')
+q.law(Physics.conserve('momentum', include=[bell, mace], tolerance=0.03))
+q.law(Physics.conserve('angular_momentum', about='com', tolerance=0.05))
+q.law(Physics.friction('ball_*','foot_*', mu=0.9))
+q.law(Physics.com_inside('support_polygon', margin=0.03, else_='forced_step'))
+q.law(Physics.max_jerk(per_bone=True, auto_from_mass=True))   # FIX: scales with mass and speed
+q.law(Physics.chain_must_fit_phase())                          # FIX: delay can't exceed strike
+q.law(Physics.impulse_ceiling_from_losses())                   # FIX: no impossible force targets
+q.law(Physics.joint_limits('human_heavy', knee_torque_guard=True))  # FIX: no ACL-tearing combos
+q.strict(undefined_names='compile_error')                      # FIX: elbow_L / front bugs
+
+# ── LAWS specific to the mace
+q.law(Physics.grip_torque_limit('hand_R', max_nm=95))        # past this, he can't stop it
+q.law(Physics.grip_torque_limit('hand_L', max_nm=55))
+q.law(Physics.centripetal_pull('mace.head', on='com'))       # spinning head drags his body outward
+q.law(Physics.head_drives_handle(lag=1))                     # once committed, head leads, hands follow
+q.law(Physics.no_head_clip('pelvis','thigh_*','foot_*', margin=0.06))
+
+# ═══════════════════════  MACE TRACK · key per frame range  ═══════════════════════
+q.mace_track([
+#  frame  phase          head_pos (x,y,z)       head_dist  handle (x,y,z)          pitch   yaw   roll   v      torque  pull   note
+  (  0, 'ready',        ( 0.42,-0.78, 0.38),   0.97,      ( 0.22,-0.18, 0.20),    -28,   +15,    0,   0.0,   44,     0,  'low, angled down, tip 0.18m off floor'),
+  (  4, 'A.anticip',    ( 0.55,-0.72, 0.10),   0.91,      ( 0.26,-0.16, 0.12),    -40,   -35,   10,   1.1,   50,     8,  'starts drifting back, head lags hands 1f'),
+  (  8, 'A.anticip',    ( 0.68,-0.60,-0.42),   1.00,      ( 0.30,-0.10,-0.08),    -48,   -95,   18,   2.4,   58,    22,  'behind him; head farthest from target'),
+  ( 10, 'A.hold',       ( 0.66,-0.62,-0.46),   1.03,      ( 0.30,-0.10,-0.10),    -50,  -100,   18,   0.3,   61,     3,  'cocked; hands brace against head weight'),
+  ( 13, 'A.commit',     ( 0.64,-0.60,-0.44),   0.99,      ( 0.28,-0.08,-0.08),    -49,   -98,   16,   0.8,   62,     5,  'COMMIT: no cancel after this'),
+  ( 15, 'A.strike',     ( 0.70,-0.30, 0.05),   0.76,      ( 0.22, 0.00, 0.18),    -22,   -40,    8,   8.6,   88,   210,  'handle leads, head 1f behind'),
+  ( 17, 'A.strike',     ( 0.25, 0.20, 0.78),   0.84,      ( 0.05, 0.12, 0.30),    +14,    +5,    0,  14.0,   94,   390,  'peak speed, crossing centerline'),
+  ( 19, 'A.contact',    (-0.30, 0.55, 0.80),   1.02,      (-0.08, 0.22, 0.32),    +34,   +38,   -6,  12.1,   92,   305,  'IMPACT at sweet spot 0.95; hitstop 4f'),
+  ( 23, 'A.overrun',    (-0.62, 0.68, 0.40),   1.00,      (-0.18, 0.28, 0.20),    +46,   +72,  -12,   9.4,   95,   240,  'grip at torque limit; hands lose the head'),
+  ( 26, 'A.overrun',    (-0.80, 0.45,-0.05),   0.92,      (-0.24, 0.18, 0.04),    +28,  +108,  -18,   6.0,   80,   150,  'drags torso +14°, COM leaves polygon'),
+  ( 29, 'A.overrun',    (-0.78, 0.10,-0.30),   0.84,      (-0.26, 0.06,-0.04),     +6,  +128,  -20,   3.2,   66,    55,  'forced step foot_R 0.22m'),
+  ( 32, 'A.recover',    (-0.70,-0.25,-0.20),   0.75,      (-0.22,-0.04, 0.02),    -18,  +118,  -14,   1.4,   52,    12,  'left hand regrips at 0.42'),
+  ( 40, 'A.recover',    (-0.45,-0.72, 0.30),   0.90,      (-0.18,-0.16, 0.18),    -30,   +40,   -6,   0.4,   46,     0,  'ends low LEFT: wrong side for him'),
+
+  ( 44, 'B.loop',       (-0.50,-0.20,-0.10),   0.55,      (-0.12, 0.05, 0.04),    +15,   +60,    0,   4.8,   70,   110,  'reuses 45% of overrun momentum'),
+  ( 48, 'B.loop',       (-0.10, 0.70,-0.40),   0.81,      ( 0.02, 0.38,-0.02),    +72,    +5,    0,   6.5,   82,   180,  'rising over left shoulder'),
+  ( 52, 'B.hold',       ( 0.05, 1.05,-0.30),   1.09,      ( 0.04, 0.52, 0.02),   +112,     0,    0,   0.6,   78,     4,  'apex, head BEHIND his head, bell tipped back'),
+  ( 58, 'B.commit',     ( 0.05, 1.06,-0.32),   1.11,      ( 0.04, 0.53, 0.02),   +114,     0,    0,   0.0,   79,     0,  'COMMIT: tremble in fore/hands'),
+  ( 60, 'B.strike',     ( 0.04, 0.95, 0.55),   1.10,      ( 0.04, 0.48, 0.30),    +62,     0,    0,  10.8,   90,   330,  'gravity assist, hands drive down'),
+  ( 62, 'B.strike',     ( 0.03, 0.10, 1.00),   1.00,      ( 0.03, 0.14, 0.44),     -8,     0,    0,  16.5,   95,   520,  'peak speed, head leads hands by 1f'),
+  ( 63, 'B.contact',    ( 0.02,-0.82, 0.95),   1.26,      ( 0.02,-0.12, 0.48),    -58,     0,    0,   0.0,   95,     0,  'IMPACT stone; recoil 0.08m, hands sting'),
+  ( 71, 'B.stuck',      ( 0.02,-0.86, 0.94),   1.27,      ( 0.02,-0.20, 0.46),    -62,     0,    4,   0.0,   40,     0,  'head pinned in the crack'),
+  ( 84, 'B.recover',    ( 0.02,-0.86, 0.94),   1.27,      ( 0.06,-0.05, 0.36),    -45,    +5,    4,   0.1,   88,     0,  'levers up: head is the pivot, handle rises'),
+  ( 90, 'B.recover',    ( 0.25,-0.80, 0.70),   1.09,      ( 0.16,-0.14, 0.26),    -34,   +10,    2,   0.9,   60,     0,  'drags it back toward his right'),
+  ( 96, 'ready',        ( 0.42,-0.78, 0.38),   0.97,      ( 0.22,-0.18, 0.20),    -28,   +15,    0,   0.0,   44,     0,  'back to ready'),
+], interpolate=Physics.integrate_between_keys)   # engine fills between keys by real dynamics, not splines
+
+# ── BODY REACTIONS driven by the mace, not hand-animated
+q.react('com',      to='mace.pull',     gain=1.0)          # centripetal pull shifts his COM
+q.react('spine_02', to='mace.torque',   counter=0.35)      # leans away to counter the head
+q.react('pelvis',   to='mace.inertia',  yaw_drag=True)     # hips get dragged by spin
+q.react('hand_*',   to='mace.recoil',   sting=Physics.from_sweet_spot())  # off sweet spot = jolt
+q.react('foot_*',   to='com_exit',      forced_step=True)  # loses the polygon → must step
+# ── FORCE CHAIN: delays fit inside a 6f strike (max 5f ground to mace)
+q.chain('ball_R→calf_R→thigh_R→pelvis', delay=[0,1,1], loss=[.03,.04,.05])
+q.chain('pelvis→spine_02→spine_04→clav_R→upper_R→fore_R→hand_R→mace',
+        delay=[1,0,1,0,1,0,0], loss=[.03,.03,.03,.02,.03,.02,.02])
+q.twist_distribute('fore_R', into=['fore_twist_01_R','fore_twist_02_R'], ratio=[.33,.66])
+q.twist_distribute('upper_R', into=['upper_twist_01_R','upper_twist_02_R'], ratio=[.4,.8])
+
+# ── BELL: heavy head on a tired neck
+q.entangle('neck_01→neck_02→neck_03→head', delay=[1,1,1], stiffness=0.45)  # weak neck
+q.entangle(bell.clapper, 'head', lag=3, ring_on='accel > 18')  # big moves ring the bell
+
+# ════════════════════════════  STYLE & TASTE  ════════════════════════
+style = Style('F01',
+    silhouette   = 'hunched, bell-heavy, mace low; reads as a tired executioner',
+    rhythm       = 'slow → sudden → slow; long ugly holds, one violent burst',
+    weight_bias  = 'everything sags toward the bell and the mace head',
+    asymmetry    = 0.35,          # never mirror L/R poses
+    idle_noise   = Style.perlin(amp=0.006, freq=0.4, bones=['spine_*','neck_*']),
+    breathe      = Style.breath(period=78, depth=0.012, labored=True),
+    contrast     = 'stillness must exist so the burst means something',
+    forbidden    = ['symmetrical_pose','linear_ease','twinning_hands',
+                    'flat_arc','ease_in_out_on_impact','float_after_contact'],
+)
+taste = Taste(
+    key_poses_must  = ['read in silhouette at 30 m', 'clear line of action', 'mace head leads the eye'],
+    arcs            = Taste.arc_check(['mace.head','hand_R','head'], min_curvature=0.15),
+    spacing         = Taste.favor('slow_in_snap_out_on_strikes', 'heavy_drift_on_recovery'),
+    overlap         = Taste.require(['bell.clapper','fingers_*','neck_*'], min_delay=2),
+    breakdowns      = Taste.require_favor('away_from_linear', min=0.6),
+    appeal          = Taste.score(model='souls_heavy_v1', reference='author_keys'),
+)
+q.apply(style, taste)
+
+# ═══════════════════════  READY  (mace low, angled down)  ═══════════
+with q.phase('ready', frames=(0,12), loop=True):
+    q.pose('mace', angle_to_ground=-28, tip_height=0.18)       # canon: low, not dragging
+    q.weight(right=0.58)                                        # mace side sags
+    q.lean('spine_04', side=-4, toward='mace')
+    q.head('tilt', 6, side='R', reason='bell weight')
+    q.fingers('hand_R', grip=0.92, regrip_every=(40,70))        # restless hand
+
+# ═══════════════════════  MOVE A · rising diagonal  (f0–f40)  ═══════
+with q.phase('A.anticip', frames=(0,10), ease=Ease.in_cubic):
+    q.yaw('pelvis', -18); q.yaw('spine_04', -26, delay=1)      # coil clockwise
+    q.drop('pelvis', 0.06)
+    q.counterweight('spine_02', against='mace', auto=True)      # body leans away from the head
+    q.head('track', target='player', lock=True)                 # bell stays dead on you
+q.read_frame(6, as_='rising swing from his right · roll to his left')
+
+with q.phase('A.hold', frames=(10,13)):
+    q.hold(breathe=0.004); q.bell_ring(0.2)                     # soft ring = tell
+q.commit(at=13)
+
+with q.phase('A.strike', frames=(13,19), ease=Ease.out_expo):
+    q.yaw('pelvis', +40, peak_ang_vel=650)                      # same sign convention
+    q.yaw('spine_04', +55, delay=1)
+    q.step('foot_L', 0.20, angle=+15)
+    q.head('track', lock=False, follow=0.5)                     # bell whips with the swing
+with q.phase('A.contact', frames=(19,23)):
+    q.hitstop(4); q.impulse('mace', expect=('pelvis', q.ceiling()))
+    q.bell_ring(0.7)
+
+# ── MOMENTUM: the mace keeps going and HE pays for it
+with q.phase('A.overrun', frames=(23,32), ease=Ease.out_quad):
+    q.let('mace').carry(momentum=True, damping=0.25)           # not stopped by hand
+    q.drag('spine_04', by='mace', yaw=+14)                      # torso pulled past target
+    q.forced_step('foot_R', if_=Physics.com_outside(), max=0.25)
+    q.stance('break', severity=Physics.from_momentum('mace'))   # bigger swing = worse stance
+    q.neck('strain', 0.6); q.bell_swing(follow=True)
+with q.phase('A.recover', frames=(32,40), ease=Ease.in_out_quad):
+    q.regrip('hand_L', on='mace', at=0.42)
+    q.mace_reset('low_L')                                       # ends on the wrong side
+q.punish_window(frames=(24,36), reason='mace overrun + broken stance')
+
+# ═══════════════════════  MOVE B · overhead bell-slam  (f40–f96)  ═══
+#   uses A's leftover momentum: mace loops up OVER the head, not a new windup
+with q.phase('B.loop', frames=(40,52), ease=Ease.in_quart):
+    q.yaw('pelvis', -20); q.rise('ball_L','ball_R', 0.03)     # up on the toes
+    q.arch('spine_03','spine_04', back=12)
+    q.neck('compress', 0.8); q.bell_tip(back=10)                # bell drops behind him
+q.read_frame(46, as_='overhead · roll sideways, never back')
+
+with q.phase('B.hold', frames=(52,58)):                         # longest hold = biggest hit
+    q.hold(breathe=0.006, tremble=Style.tremble(amp=0.003, bones=['hand_*','fore_*']))
+    q.bell_ring(0.4, delay=2)                                   # the bell rings AFTER he stops
+q.commit(at=58)
+
+with q.phase('B.strike', frames=(58,63), ease=Ease.out_expo):
+    q.crunch('spine_02','spine_04', fwd=38, delay=[0,1])
+    q.drop('pelvis', 0.14); q.knee('L', 48); q.knee('R', 35)
+    q.bell_tip(fwd=22, lag=2)                                   # the bell finishes the motion
+with q.phase('B.contact', frames=(63,71)):
+    q.hitstop(6); q.camera_shake(0.45); q.ground_crack(radius=1.2)
+    q.recoil('mace', 0.08, Physics.from_surface('stone'))       # bounces, stings his hands
+    q.bell_ring(1.0)
+
+with q.phase('B.stuck', frames=(71,84)):
+    q.pin('mace', to='ground', release_force=Physics.from_mass(mace))
+    q.weight(front=0.75, hold=True)
+    q.head('dip', 10, reason='bell weight'); q.neck('strain', 0.9)
+with q.phase('B.recover', frames=(84,96), ease=Ease.in_sine):
+    q.lever('mace', pivot='head_on_ground', up=True)            # levers it up, ugly and slow
+    q.step('foot_R', -0.18); q.weight(right=0.58)
+    q.return_to('ready', blend=8)
+q.punish_window(frames=(66,90), reason='mace pinned + bell fatigue')
+
+# ═══════════════════════  LIFE: the canon pain tell  ═════════════════
+q.after(phase='B.recover', chance=0.25,
+        clip='bell_pain', note='kneels a beat, taps bell on ground, neck relief')
+
+# ═══════════════════════  MEASURE & COLLAPSE  ═══════════════════════
+shots = q.run(shots=128, vary={'timing':(-1,+1), 'peak_speed':0.06, 'loss':0.10,
+                                'mace_damping':0.15, 'stance_break':0.2})
+best = shots.collapse(score={
+    'force_traces_to_ground': .15, 'momentum_believable': .15,
+    'no_foot_slide':          .10, 'telegraph_read_frame': .15,
+    'arc_quality':            .10, 'silhouette_appeal':    .15,
+    'rhythm_contrast':        .10, 'style_bible_match':    .10,
+}, reject_if=['forbidden_style','law_violation'])
+
+best.report(Report.lang, include=['phases','force_chain','holds','spacing',
+            'planted_foot','unexplained_slide','momentum_debt','taste_scores'],
+            exclude=['joint_angles','per_bone_keys','fingers'])

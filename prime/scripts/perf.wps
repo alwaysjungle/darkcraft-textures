@@ -1,0 +1,14 @@
+# Frame-rate survey: the camera holds on heavy views ~6 s each; the log's "perf:" lines give
+# fps per 2 s window. Run: target/debug/worldplanner.exe --script scripts/perf.wps
+# view 1: inside the dressed chapter-house hall
+cam ach+(7,1.7,4) ach+(7,4,10)
+wait 360
+# view 2: the forecourt and chapter-house front
+cam ach+(7.5,0,-14)^2 ach+(7.5,0,4)^5
+wait 360
+# view 3: high over the hamlet, looking across it
+cam ach+(-20,0,-30)^25 ach+(30,0,30)^0
+wait 360
+# view 4: the royal round tower from the ground
+cam ach+(30,0,-16)^2 ach+(18,0,8)^8
+wait 360

@@ -1,0 +1,29 @@
+# Bird's-eye builder: O opens the map over what you look at, the tools build from above, and O
+# drops you back to the ground. (Scripts aim with the view, so the map builds at its centre.)
+# Run: target/debug/worldplanner.exe --script scripts/birdseye.wps   (shots in scripts/out/)
+player ach+(-20,0,-14)^1 fly
+camoff
+wait 2
+tap KeyO
+wait 3
+expect msg ~ Bird's-eye
+shot birdseye_map
+pick Column
+let c0 = pieces:Column
+tap lmb
+expect msg ~ Column placed
+expect pieces:Column == c0+1
+wait 2
+shot birdseye_built
+# the hand selects pieces from up here too
+tap KeyV
+wait 1
+tap lmb
+wait 1
+expect sel == 1
+tap KeyV
+tap KeyO
+wait 3
+let cy = y@@Column.p0
+expect feet ~= cy 1.5   # dropped onto the ground at the map's centre, by the new Column
+shot birdseye_back

@@ -1,0 +1,5 @@
+player (2048,0,3347)^3 fly
+log start
+wait 30
+log end
+wait 2

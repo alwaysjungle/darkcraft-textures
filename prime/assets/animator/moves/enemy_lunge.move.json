@@ -1,0 +1,8 @@
+{ "name": "enemy_lunge", "body": "mannequin_h180", "body_params": {"mass_kg": 75},
+  "weapon": {"kind": "sword", "mass_kg": 4, "len_m": 1.0, "hands": 1},
+  "beats": [ {"name": "windup", "frames": 16}, {"name": "hold", "frames": 5}, {"name": "strike", "frames": 5},
+             {"name": "follow", "frames": 8}, {"name": "recover", "frames": 24} ],
+  "targets": [ {"beat": "hold", "weapon_tip": [-0.15, 1.15, 0.75], "weapon_dir": [0.05, 0.1, 1.0]},
+               {"beat": "strike", "weapon_tip": [-0.05, 1.25, 1.75], "weapon_dir": [0.03, -0.03, 1.0], "foot_r": [-0.12, 0.0, 0.62]} ],
+  "stance": {"feet": "normal", "plant": ["windup", "hold", "follow", "recover"]},
+  "style": {"exaggeration": 1.1, "commitment": 1.0} }
