@@ -1,0 +1,290 @@
+//! Playback (docs/ANIMATION_KIT.md "play"): a baked clip on a spawned rig with inertialized transitions (the old
+//! pose's offset decays over N frames, so a switch never pops), root motion, frame-exact events, and hot reload
+//! (the beats file is re-baked when it changes on disk, then blended in). Inert: nothing runs until anim.play
+//! spawns a rig.
+use super::beats::{self, Baked};
+use super::rig::{Pose, Rig};
+use bevy::prelude::*;
+use serde_json::{json, Value};
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::time::SystemTime;
+
+pub struct AnimPlugin;
+
+impl Plugin for AnimPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_systems(Update, (attach, bind, tick).chain());
+    }
+}
+
+/// Events fired by playing clips, oldest first (`anim.play {"events": true}` drains them). A static, not a
+/// resource: a resource is an entity here, and an extra startup entity moves K1's near-camera shading
+pub static EVENTS: std::sync::Mutex<Vec<Value>> = std::sync::Mutex::new(Vec::new());
+
+#[derive(Component)]
+pub struct AnimRig {
+    pub rig: Arc<Rig>,
+    pub gltf: Handle<Gltf>,
+    pub attached: bool,
+    pub bones: Vec<Option<Entity>>,
+}
+
+pub struct Inertial {
+    pub off: Vec<Quat>,
+    pub hips: Vec3,
+    pub t: f32,
+    pub dur: f32,
+}
+
+#[derive(Component)]
+pub struct AnimPlayer {
+    pub clip: Arc<Baked>,
+    pub src: Option<(PathBuf, Option<SystemTime>)>,
+    pub t: f32,
+    pub speed: f32,
+    pub blend: Option<Inertial>,
+    pub last: i64,
+    pub origin: Vec3,
+    pub poll: f32,
+    pub pose: Option<Pose>,
+    pub blend_frames: f32,
+}
+
+fn mtime(p: &Path) -> Option<SystemTime> {
+    std::fs::metadata(p).and_then(|x| x.modified()).ok()
+}
+
+impl AnimPlayer {
+    pub fn new(clip: Arc<Baked>, src: Option<PathBuf>, origin: Vec3, blend_frames: f32) -> AnimPlayer {
+        let src = src.map(|p| {
+            let m = mtime(&p);
+            (p, m)
+        });
+        AnimPlayer { clip, src, t: 0.0, speed: 1.0, blend: None, last: -1, origin, poll: 0.5, pose: None, blend_frames }
+    }
+
+    /// Switch clips: the current pose's offset from the new clip's first frame decays (inertialization), and the
+    /// root carries on from where it is
+    pub fn switch(&mut self, clip: Arc<Baked>) {
+        if let (Some(cur), Some(f0)) = (self.pose.clone(), clip.frames.first()) {
+            self.blend = Some(Inertial { off: cur.rot.iter().zip(&f0.pose.rot).map(|(c, n)| *c * n.inverse()).collect(), hips: cur.hips - f0.pose.hips, t: 0.0, dur: self.blend_frames.max(1.0) });
+            self.origin += cur.root - f0.pose.root;
+        }
+        self.clip = clip;
+        self.t = 0.0;
+        self.last = -1;
+    }
+}
+
+fn attach(mut commands: Commands, gltfs: Res<Assets<Gltf>>, mut q: Query<(Entity, &mut AnimRig)>) {
+    for (e, mut r) in &mut q {
+        if r.attached {
+            continue;
+        }
+        let Some(scene) = gltfs.get(&r.gltf).and_then(|g| g.scenes.first().cloned()) else { continue };
+        commands.entity(e).insert(WorldAssetRoot(scene));
+        r.attached = true;
+    }
+}
+
+fn bind(mut q: Query<(Entity, &mut AnimRig)>, children: Query<&Children>, names: Query<&Name>) {
+    for (e, mut r) in &mut q {
+        // round goal: bound means every bone found then is still there. The scene under a rig can be rebuilt
+        // after it was bound (the first rig to ask for a model has it loaded once more, and its scene is
+        // spawned again): the bones are new entities then, so the rig looks for them again instead of driving
+        // ones that are gone, which left that first character standing still for ever
+        let bound = !r.bones.is_empty() && r.bones.iter().all(|b| b.is_some_and(|b| names.contains(b)));
+        if !r.attached || bound {
+            continue;
+        }
+        let mut found: Vec<Option<Entity>> = vec![None; r.rig.bones.len()];
+        for d in children.iter_descendants(e) {
+            if let Ok(n) = names.get(d) {
+                if let Some(i) = r.rig.bones.iter().position(|b| b.name == n.as_str()) {
+                    found[i] = Some(d);
+                }
+            }
+        }
+        if found.iter().all(Option::is_some) {
+            r.bones = found;
+        }
+    }
+}
+
+fn smooth(x: f32) -> f32 {
+    x * x * x * (x * (x * 6.0 - 15.0) + 10.0)
+}
+
+fn tick(time: Res<Time>, mut q: Query<(&AnimRig, &mut AnimPlayer, &mut Transform)>, mut tf: Query<&mut Transform, Without<AnimRig>>) {
+    let dt = time.delta_secs();
+    for (r, mut p, mut root_tf) in &mut q {
+        if r.bones.is_empty() {
+            continue;
+        }
+        // hot reload: the beats file changed on disk -> re-bake and blend into it
+        p.poll -= dt;
+        if p.poll <= 0.0 {
+            p.poll = 0.5;
+            if let Some((path, m)) = p.src.clone() {
+                let now = mtime(&path);
+                if now != m {
+                    match beats::bake_file(&r.rig, &path) {
+                        Ok(b) => p.switch(Arc::new(b)),
+                        Err(e) => warn!("anim hot reload {}: {e}", path.display()),
+                    }
+                    p.src = Some((path, now));
+                }
+            }
+        }
+        let n = p.clip.frames.len();
+        if n == 0 {
+            continue;
+        }
+        let fps = p.clip.fps;
+        let spd = p.speed;
+        p.t += dt * fps * spd;
+        let len = n as f32;
+        let looped = p.clip.looped;
+        let (ft, cycle) = if looped { (p.t.rem_euclid(len), (p.t / len).floor()) } else { (p.t.clamp(0.0, len - 1.0), 0.0) };
+        let i0 = (ft.floor() as usize).min(n - 1);
+        let i1 = if looped { (i0 + 1) % n } else { (i0 + 1).min(n - 1) };
+        let a = ft - ft.floor();
+        let mut pose = p.clip.frames[i0].pose.lerp(&p.clip.frames[i1].pose, a);
+        if looped && i1 == 0 && i0 != 0 {
+            pose.root = p.clip.frames[i0].pose.root.lerp(p.clip.frames[0].pose.root + p.clip.root_motion, a);
+        }
+        pose.root += p.clip.root_motion * cycle;
+        let now = if looped { p.t.floor() as i64 } else { (p.t.floor() as i64).min(n as i64 - 1) };
+        while p.last < now {
+            p.last += 1;
+            let lf = if looped { p.last.rem_euclid(n as i64) as usize } else { p.last as usize };
+            for (f, ev) in &p.clip.events {
+                if *f == lf {
+                    if let Ok(mut e) = EVENTS.lock() {
+                        e.push(json!({"clip": p.clip.name, "frame": lf, "event": ev}));
+                    }
+                }
+            }
+        }
+        if let Ok(mut e) = EVENTS.lock() {
+            let excess = e.len().saturating_sub(256);
+            e.drain(0..excess);
+        }
+        if let Some(b) = p.blend.as_mut() {
+            b.t += dt * fps;
+            let w = 1.0 - smooth((b.t / b.dur).clamp(0.0, 1.0));
+            for (q, o) in pose.rot.iter_mut().zip(&b.off) {
+                *q = Quat::IDENTITY.slerp(*o, w) * *q;
+            }
+            pose.hips += b.hips * w;
+        }
+        if p.blend.as_ref().is_some_and(|b| b.t >= b.dur) {
+            p.blend = None;
+        }
+        root_tf.translation = p.origin + pose.root;
+        root_tf.rotation = Quat::from_rotation_y(pose.yaw);
+        for (i, b) in r.rig.bones.iter().enumerate() {
+            let Some(e) = r.bones.get(i).copied().flatten() else { continue };
+            let Ok(mut t) = tf.get_mut(e) else { continue };
+            let ps = b.parent.map(|k| r.rig.bones[k].size).unwrap_or(1.0);
+            let tr = if b.parent.is_none() { b.rest_t + pose.hips } else { b.rest_t };
+            t.translation = tr / ps;
+            t.rotation = b.rest_r * (b.w_rest.inverse() * pose.rot[i] * b.w_rest);
+            t.scale = Vec3::splat(b.size / ps);
+        }
+        p.pose = Some(pose);
+    }
+}
+
+/// `anim.play {clip, rig?, name?, pos?, blend?}` spawns (or switches, with an inertialized blend) a playing rig;
+/// `{name, stop: true}` removes it; `{events: true}` drains the fired events
+pub fn start(world: &mut World, p: &Value) -> Result<Value, String> {
+    if p.get("events").and_then(|v| v.as_bool()) == Some(true) {
+        let ev = EVENTS.lock().map(|mut e| std::mem::take(&mut *e)).unwrap_or_default();
+        return Ok(json!({"events": ev}));
+    }
+    let name = p.get("name").and_then(|v| v.as_str()).unwrap_or("anim").to_string();
+    let mut q = world.query_filtered::<(Entity, &Name), With<AnimPlayer>>();
+    let existing = q.iter(world).find(|(_, n)| n.as_str() == name).map(|(e, _)| e);
+    if p.get("stop").and_then(|v| v.as_bool()) == Some(true) {
+        if let Some(e) = existing {
+            let _ = world.despawn(e);
+        }
+        return Ok(json!({"stopped": existing.is_some()}));
+    }
+    let clip_name = p.get("clip").and_then(|v| v.as_str()).ok_or("clip: a beats name (assets/anims/<name>.beats.json) or a path")?;
+    let path = super::api::clip_path(clip_name);
+    let clip = beats::Clip::load(&path)?;
+    let rig_name = p.get("rig").and_then(|v| v.as_str()).unwrap_or(&clip.rig).to_string();
+    if let Some(e) = existing {
+        let rig = world.get::<AnimRig>(e).map(|r| r.rig.clone()).ok_or("the player has no rig")?;
+        let baked = Arc::new(beats::bake(&rig, &clip)?);
+        let frames = baked.frames.len();
+        let mut pl = world.get_mut::<AnimPlayer>(e).ok_or("no player")?;
+        if let Some(b) = p.get("blend").and_then(|v| v.as_f64()) {
+            pl.blend_frames = b as f32;
+        }
+        pl.switch(baked);
+        let m = mtime(&path);
+        pl.src = Some((path, m));
+        return Ok(json!({"entity": e.to_bits(), "name": name, "switched": clip_name, "frames": frames}));
+    }
+    let rig = Arc::new(super::api::load_rig(&rig_name)?);
+    let baked = Arc::new(beats::bake(&rig, &clip)?);
+    let pos = p.get("pos").and_then(|v| v.as_array()).and_then(|a| Some(Vec3::new(a.first()?.as_f64()? as f32, a.get(1)?.as_f64()? as f32, a.get(2)?.as_f64()? as f32))).unwrap_or(Vec3::ZERO);
+    let asset = rig.file.source.strip_prefix("assets/").unwrap_or(&rig.file.source).to_string();
+    let gltf: Handle<Gltf> = world.resource::<AssetServer>().load(asset);
+    let (frames, looped, fps) = (baked.frames.len(), baked.looped, baked.fps);
+    let player = AnimPlayer::new(baked, Some(path), pos, p.get("blend").and_then(|v| v.as_f64()).unwrap_or(6.0) as f32);
+    let e = world.spawn((Name::new(name.clone()), Transform::from_translation(pos), Visibility::default(), AnimRig { rig, gltf, attached: false, bones: vec![] }, player)).id();
+    // round goal: "rebind" tells a client that this player finds its bones again when its scene is rebuilt
+    // (see bind), so it need not work round a first character that never moved (GOAL's play did)
+    Ok(json!({"entity": e.to_bits(), "name": name, "rig": rig_name, "frames": frames, "loop": looped, "fps": fps, "rebind": true}))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use bevy::ecs::system::RunSystemOnce;
+
+    /// round goal: a rig whose scene is rebuilt after it was bound (its bones become new entities) finds its
+    /// bones again, instead of driving the ones that are gone. This is what "rebind" in the reply promises
+    #[test]
+    fn a_rig_finds_its_bones_again_when_its_scene_is_rebuilt() {
+        let rig = Arc::new(super::super::api::load_rig("mannequin").expect("the mannequin rig loads"));
+        let mut world = World::new();
+        let root = world.spawn(AnimRig { rig: rig.clone(), gltf: Handle::default(), attached: true, bones: vec![] }).id();
+        let scene = |world: &mut World| -> Entity {
+            let top = world.spawn(ChildOf(root)).id();
+            for b in &rig.bones {
+                world.spawn((Name::new(b.name.clone()), ChildOf(top)));
+            }
+            top
+        };
+        let bones = |world: &World| world.get::<AnimRig>(root).map(|r| r.bones.clone()).unwrap_or_default();
+        let living = |world: &World, bones: &[Option<Entity>]| bones.len() == rig.bones.len() && bones.iter().all(|b| b.is_some_and(|b| world.get::<Name>(b).is_some()));
+
+        let first = scene(&mut world);
+        world.run_system_once(bind).expect("bind runs");
+        let bound = bones(&world);
+        assert!(living(&world, &bound), "bound to the first scene");
+
+        // the scene goes: until the new one is there the rig keeps what it had, and tries again every frame
+        world.entity_mut(first).despawn();
+        assert!(!living(&world, &bound), "the old bones are gone with their scene");
+        world.run_system_once(bind).expect("bind runs");
+        assert_eq!(bones(&world), bound);
+
+        // the new scene: every bone is found again, and none is one of the old ones
+        scene(&mut world);
+        world.run_system_once(bind).expect("bind runs");
+        let again = bones(&world);
+        assert!(living(&world, &again), "bound to the new scene");
+        assert!(again.iter().zip(&bound).all(|(a, b)| a != b));
+
+        // and a rig that is bound is left alone
+        world.run_system_once(bind).expect("bind runs");
+        assert_eq!(bones(&world), again);
+    }
+}

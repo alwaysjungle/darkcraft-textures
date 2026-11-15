@@ -1,0 +1,420 @@
+{
+  "name": "mannequin",
+  "source": "assets/characters/mannequin.glb",
+  "units": "m",
+  "up": "+Y",
+  "forward": "+Z",
+  "bones": [
+    {
+      "name": "Hips",
+      "parent": null,
+      "role": "pelvis",
+      "mass": 0.1571,
+      "limits": {
+        "x": [
+          -35.0,
+          35.0
+        ],
+        "y": [
+          -50.0,
+          50.0
+        ],
+        "z": [
+          -25.0,
+          25.0
+        ]
+      }
+    },
+    {
+      "name": "Spine",
+      "parent": "Hips",
+      "role": "spine",
+      "mass": 0.0774,
+      "limits": {
+        "x": [
+          -30.0,
+          45.0
+        ],
+        "y": [
+          -35.0,
+          35.0
+        ],
+        "z": [
+          -30.0,
+          30.0
+        ]
+      }
+    },
+    {
+      "name": "LeftThigh",
+      "parent": "Hips",
+      "role": "thigh.L",
+      "mass": 0.1106,
+      "limits": {
+        "x": [
+          -125.0,
+          40.0
+        ],
+        "y": [
+          -50.0,
+          50.0
+        ],
+        "z": [
+          -35.0,
+          65.0
+        ]
+      }
+    },
+    {
+      "name": "RightThigh",
+      "parent": "Hips",
+      "role": "thigh.R",
+      "mass": 0.1106,
+      "limits": {
+        "x": [
+          -125.0,
+          40.0
+        ],
+        "y": [
+          -50.0,
+          50.0
+        ],
+        "z": [
+          -65.0,
+          35.0
+        ]
+      }
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine",
+      "role": "chest",
+      "mass": 0.2212,
+      "limits": {
+        "x": [
+          -30.0,
+          45.0
+        ],
+        "y": [
+          -40.0,
+          40.0
+        ],
+        "z": [
+          -30.0,
+          30.0
+        ]
+      }
+    },
+    {
+      "name": "LeftShin",
+      "parent": "LeftThigh",
+      "role": "shin.L",
+      "mass": 0.0514,
+      "limits": {
+        "x": [
+          -3.0,
+          155.0
+        ],
+        "y": [
+          -25.0,
+          25.0
+        ],
+        "z": [
+          -12.0,
+          12.0
+        ]
+      }
+    },
+    {
+      "name": "RightShin",
+      "parent": "RightThigh",
+      "role": "shin.R",
+      "mass": 0.0514,
+      "limits": {
+        "x": [
+          -3.0,
+          155.0
+        ],
+        "y": [
+          -25.0,
+          25.0
+        ],
+        "z": [
+          -12.0,
+          12.0
+        ]
+      }
+    },
+    {
+      "name": "Head",
+      "parent": "Chest",
+      "role": "head",
+      "mass": 0.0774,
+      "limits": {
+        "x": [
+          -50.0,
+          60.0
+        ],
+        "y": [
+          -80.0,
+          80.0
+        ],
+        "z": [
+          -40.0,
+          40.0
+        ]
+      }
+    },
+    {
+      "name": "LeftUpperArm",
+      "parent": "Chest",
+      "role": "upperarm.L",
+      "mass": 0.031,
+      "limits": {
+        "x": [
+          -180.0,
+          80.0
+        ],
+        "y": [
+          -100.0,
+          100.0
+        ],
+        "z": [
+          -60.0,
+          180.0
+        ]
+      }
+    },
+    {
+      "name": "RightUpperArm",
+      "parent": "Chest",
+      "role": "upperarm.R",
+      "mass": 0.031,
+      "limits": {
+        "x": [
+          -180.0,
+          80.0
+        ],
+        "y": [
+          -100.0,
+          100.0
+        ],
+        "z": [
+          -180.0,
+          60.0
+        ]
+      }
+    },
+    {
+      "name": "LeftFoot",
+      "parent": "LeftShin",
+      "role": "foot.L",
+      "mass": 0.016,
+      "limits": {
+        "x": [
+          -45.0,
+          55.0
+        ],
+        "y": [
+          -35.0,
+          35.0
+        ],
+        "z": [
+          -30.0,
+          30.0
+        ]
+      }
+    },
+    {
+      "name": "RightFoot",
+      "parent": "RightShin",
+      "role": "foot.R",
+      "mass": 0.016,
+      "limits": {
+        "x": [
+          -45.0,
+          55.0
+        ],
+        "y": [
+          -35.0,
+          35.0
+        ],
+        "z": [
+          -30.0,
+          30.0
+        ]
+      }
+    },
+    {
+      "name": "LeftForearm",
+      "parent": "LeftUpperArm",
+      "role": "forearm.L",
+      "mass": 0.0177,
+      "limits": {
+        "x": [
+          -155.0,
+          8.0
+        ],
+        "y": [
+          -100.0,
+          100.0
+        ],
+        "z": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "name": "RightForearm",
+      "parent": "RightUpperArm",
+      "role": "forearm.R",
+      "mass": 0.0177,
+      "limits": {
+        "x": [
+          -155.0,
+          8.0
+        ],
+        "y": [
+          -100.0,
+          100.0
+        ],
+        "z": [
+          -20.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "name": "LeftHand",
+      "parent": "LeftForearm",
+      "role": "hand.L",
+      "mass": 0.0066,
+      "limits": {
+        "x": [
+          -80.0,
+          80.0
+        ],
+        "y": [
+          -35.0,
+          35.0
+        ],
+        "z": [
+          -50.0,
+          50.0
+        ]
+      }
+    },
+    {
+      "name": "RightHand",
+      "parent": "RightForearm",
+      "role": "hand.R",
+      "mass": 0.0066,
+      "limits": {
+        "x": [
+          -80.0,
+          80.0
+        ],
+        "y": [
+          -35.0,
+          35.0
+        ],
+        "z": [
+          -50.0,
+          50.0
+        ]
+      }
+    }
+  ],
+  "chains": {
+    "arm.L": [
+      "LeftUpperArm",
+      "LeftForearm",
+      "LeftHand"
+    ],
+    "arm.R": [
+      "RightUpperArm",
+      "RightForearm",
+      "RightHand"
+    ],
+    "leg.L": [
+      "LeftThigh",
+      "LeftShin",
+      "LeftFoot"
+    ],
+    "leg.R": [
+      "RightThigh",
+      "RightShin",
+      "RightFoot"
+    ],
+    "neck": [
+      "Head"
+    ],
+    "spine": [
+      "Spine",
+      "Chest"
+    ]
+  },
+  "contacts": {
+    "foot.L": {
+      "bone": "LeftFoot",
+      "sole": [
+        [
+          -0.09,
+          -0.07,
+          -0.215
+        ],
+        [
+          0.09,
+          -0.07,
+          0.105
+        ]
+      ]
+    },
+    "foot.R": {
+      "bone": "RightFoot",
+      "sole": [
+        [
+          -0.09,
+          -0.07,
+          -0.215
+        ],
+        [
+          0.09,
+          -0.07,
+          0.105
+        ]
+      ]
+    }
+  },
+  "sockets": {
+    "grip.L": {
+      "bone": "LeftHand",
+      "offset": [
+        0.0,
+        -0.035,
+        -0.02
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "grip.R": {
+      "bone": "RightHand",
+      "offset": [
+        0.0,
+        -0.035,
+        -0.02
+      ],
+      "rot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "springs": {},
+  "rest": "bind"
+}
