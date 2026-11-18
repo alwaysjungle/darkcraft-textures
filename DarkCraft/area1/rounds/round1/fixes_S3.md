@@ -7,3 +7,4 @@
 - **F1.16, S3 part (judge 13 Q1, upheld; rule WT).** Give the S3.ET04 Watcher's hook its own physical wind-up per rule WT. The flare is the alarm only.
 - **Housekeeping (sheets disagree):** the points-of-interest line in 15.S3 says 12 but lists 13 names, so fix the count or the list. The doll's eye height is 1.0.
 - **Word cap:** S3 is at 2959 of 3000 words. Make room by tightening prose elsewhere; never hide text in fenced blocks.
+- **F1.06, S3 part (judge 6 Q2, upheld; sent mid-run). The empty centre.** Nothing is designed in the band E7-H7 north of the reveal. Put one designed beat around F7/G7 on the line from the road at D7 to the S4 crossroads at I7: a waystone, a patrol, an item or a secret. The aim is that no stretch of that line runs more than about 150 units without one. Keep the B36 border row 7 values fixed.
