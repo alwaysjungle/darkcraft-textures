@@ -1,0 +1,22 @@
+{
+  "lane": "S6",
+  "picks": [
+    {
+      "rank": 1,
+      "id": "terrain_02-mid",
+      "why": "Black sand-flocked ground dusted with gold pigment, combed into wind ripples and crossed by silver-grey dead branches, root tufts and charcoal chips. At colossal scale it reads as vast, wind-shaped highland and ridge, with low light raking gold across the ripples, so it is grand and beautiful but never cute. It is exactly the windswept climb to the gate, and the cast's bone-white skulls and grey-silver feathers stand out clearly against it."
+    },
+    {
+      "rank": 2,
+      "id": "rock_formations_03-mid",
+      "why": "Plainly craft: black-painted hex dowels standing as basalt organ-columns, with pale lichen, sand drift and brass plate ledges. Stacked to hundreds of units, it gives a heavy, oppressive underground of pillared halls, and on the surface the same columns can raise the north mountain wall and the plinth of the gate fortress up to +400. It is FromSoft-grim and makes every pale enemy and candle glow read at a distance."
+    },
+    {
+      "rank": 3,
+      "id": "rock_formations_04-mid",
+      "why": "A charcoal-sculpted cliff eaten into wind-cut honeycomb, dry-brushed ochre, with tufts of moss and lichen. It suits colossal exposed ridge faces and lookouts, and the hollows give natural roosts and nooks for Peck-Swarms and secrets. It is a strong backup, but it reads closer to real rock than my top two, so it should not lead."
+    }
+  ],
+  "best_pair": ["rock_formations_03-mid", "terrain_02-mid"],
+  "pair_why": "The black basalt columns sell the cramped underground and the mountain wall, and the gold-raked wind dunes sell the vast, breathtaking surface. Both sit on the same black base, so the area reads as one material and colour bar with the cast's bone, ash and grey popping against it."
+}

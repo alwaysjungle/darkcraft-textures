@@ -1,0 +1,22 @@
+{
+  "lane": "S2",
+  "picks": [
+    {
+      "rank": 1,
+      "id": "terrain_08-mid",
+      "why": "Torn bark slabs, charred black flock, twisted roots and a stepped amber resin fall: plainly craft, and it scales straight up into bark cliffs and gorges hundreds of units tall, with golden resin falls catching low sun, Erdtree warmth without any sweetness. It serves the ride's arc, since the upper shaft can cut through root-and-bark strata where seeping amber glows with the first daylight, and its bark, wax and moss sit naturally with the Sap-Mite, the Tallow-Torch Watcher and the Carrion Lord's twig limbs."
+    },
+    {
+      "rank": 2,
+      "id": "terrain_15-left",
+      "why": "A dark shaft of scored charcoal card panels, with slate chips cantilevered on pins over black ash gravel and dried moss: this is literally the lift shaft, and the cramped, oppressive underground, in visibly real craft. Its cold near-black ground makes the cast read from far off, with bone-white skulls, burlap and the Watcher's candle all popping against it. Its pins should be planned as steel needles, since copper belongs to the cast only."
+    },
+    {
+      "rank": 3,
+      "id": "terrain_02-mid",
+      "why": "Black rolling ripples dusted with gold mica, crossed by fallen grey branches: it can carry the wind-combed rolling highland outside the lift-house door at Limgrave scale, glinting gold in the sun. It is heavy and melancholy rather than cheerful, a good backup surface lead if the area wants rolling ground more than cliffs."
+    }
+  ],
+  "best_pair": ["terrain_15-left", "terrain_08-mid"],
+  "pair_why": "Cold charcoal card-and-slate sells the cramped dark below, and lit bark cliffs with amber resin falls sell the warm, breathtaking land above. Both share charred black ground and dried moss, so the ride can blend from one into the other stratum by stratum, and that change is the ascent's whole story."
+}

@@ -1,0 +1,22 @@
+{
+  "lane": "S4",
+  "picks": [
+    {
+      "rank": 1,
+      "id": "walls_12-right",
+      "why": "Stacked, singed ivory paper and card contour sheets with cork patches, moss and tar-black seams. It is plainly craft, and at colossal scale every layer becomes a terrace or a shoreline, so the surface can fall step by step into the lake like a bathymetric map, with drowned ruins on contour islands catching low, raking light. The palette of ivory, tan, char and moss sits under the cast's bone clay, burlap and ash and lets their terracotta and verdigris stand out; its copper spirals should be dropped from the land (copper is for the cast only) and its pins kept."
+    },
+    {
+      "rank": 2,
+      "id": "terrain_16-right",
+      "why": "Black slate-card slabs, layered over kraft card, scored with silver lines and laid over cold, glowing cyan resin water with lichen. It sells the underground: oppressive dark with one eerie light, as in FromSoft's Siofra, and real construction shows at every broken edge. For my quarter it gives the area its water language, and the glow can survive under the sea cliffs and in drowned vaults as a secret that rewards exploration."
+    },
+    {
+      "rank": 3,
+      "id": "terrain_02-mid",
+      "why": "A black flocked dune dusted with gold glitter, with grey clay deadwood and root tufts. It carries rolling land at any scale and would make a heavy, melancholy black-sand coast that shimmers under the sun. It is the fallback surface style if the contour piece loses."
+    }
+  ],
+  "best_pair": ["walls_12-right", "terrain_16-right"],
+  "pair_why": "Both are built from layered sheets with exposed edges and moss, so the lift ride reads as rising from black slate and cold cyan light into warm ivory contour land. The underground is dark, tight and cold, and the surface is open, golden and layered, while the same resin water ties the two together."
+}
