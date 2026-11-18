@@ -129,6 +129,7 @@ All six slices are underground, each on its own local grid labelled by local squ
 | P5 | S5 north edge D1 | S6 south edge D8 | -360 |
 
 Each lane knows only its own two ports, the elevation at each, and what the slices either side are called and for. It does not know their contents.
+
 ## The slice file: exact format
 
 Each lane writes one file, `slices/Sx.md`, with exactly these headings in this order. A slice without something writes "None in this slice." under its heading.
