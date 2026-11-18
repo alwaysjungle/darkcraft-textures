@@ -116,10 +116,10 @@ def sq(square):
 
 
 def check_slice(s, d, out):
-    if d['words'] > 5500:
-        out.append(f'FAIL {s} H12: {d["words"]} words outside fenced blocks (cap 5500)')
+    if d["words"] > 2500:
+        out.append(f'FAIL {s} H12: {d["words"]} words outside fenced blocks (cap 2500)')
     else:
-        out.append(f'ok   {s} H12: {d["words"]} words outside fenced blocks (cap 5500)')
+        out.append(f'ok   {s} H12: {d["words"]} words outside fenced blocks (cap 2500)')
     mp, ev = d['map'], d['elev']
     c0, r0 = ORIGIN[s]
     if mp:
@@ -176,6 +176,122 @@ def check_slice(s, d, out):
         out.append(f'{"ok  " if v <= 3 else "FAIL"} {s} H4/H1 main_route_max_drop = {v:g} (a forced drop over 3.0 hurts the doll on the main route)')
 
 
+HOME = {'R': 3, 'V': 4, 'C': 2, 'M': 5, 'A': 6, 'H': 7, 'E': 8, 'ET': 8, 'I': 11, 'Q': 12, 'D': 13, 'K': 14}
+MAPSHEET = {'E': 8, 'T': 7, '$': 11, '?': 12}
+
+
+def split_sections(text):
+    out, cur, fence = {}, None, False
+    for line in text.split('\n'):
+        if line.startswith('```'):
+            fence = not fence
+        m = None if fence else re.match(r'^## (\d+)\. ', line)
+        if m:
+            cur = int(m.group(1)); out[cur] = []
+        elif cur is not None:
+            out[cur].append(line)
+    return out
+
+
+def in_slice(s, tok):
+    c0, r0 = ORIGIN[s]
+    m = re.fullmatch(r'([A-X])(\d{1,2})', tok)
+    if not m:
+        return False
+    c, r = COLS.index(m.group(1)), int(m.group(2))
+    return c0 <= c < c0 + 8 and r0 <= r < r0 + 8
+
+
+def tables(lines):
+    """Yield (header_cells, [row_cells]) for each markdown table outside fences."""
+    t, fence = [], False
+    for line in lines + ['']:
+        if line.startswith('```'):
+            fence = not fence
+        if not fence and line.strip().startswith('|'):
+            t.append([c.strip() for c in line.strip().strip('|').split('|')])
+        else:
+            if len(t) >= 2:
+                yield t[0], [r for r in t[1:] if not all(re.fullmatch(r':?-+:?', c or '-') for c in r)]
+            t = []
+
+
+def consistency(s, text, d, out):
+    secs = split_sections(text)
+    idre = re.compile(r'\b' + s + r'\.(ET|[RVCMAHEIQDK])(\d{1,3})\b')
+    found = {}
+    for n, lines in secs.items():
+        for m in idre.finditer('\n'.join(lines)):
+            found.setdefault(m.group(0), set()).add(n)
+    undefined = sorted(i for i, ns in found.items() if HOME[idre.match(i).group(1)] not in ns)
+    if undefined:
+        out.append(f'FAIL {s} H10 IDs used but never defined in their home sheet: {undefined[:12]}')
+    else:
+        out.append(f'ok   {s} H10 all {len(found)} IDs are defined in their home sheets')
+    # squares per ID across tables (only the column whose header says "square")
+    where = {}
+    for n, lines in secs.items():
+        for head, rows in tables(lines):
+            cols = [i for i, h in enumerate(head) if 'square' in h.lower()]
+            if not cols:
+                continue
+            for r in rows:
+                ids = idre.findall(r[0] if r else '')
+                if len(ids) != 1:
+                    continue
+                iid = f'{s}.{ids[0][0]}{ids[0][1]}'
+                sqs = {t for ci in cols if ci < len(r) for t in re.findall(r'[A-X]\d{1,2}', r[ci]) if in_slice(s, t)}
+                if sqs:
+                    where.setdefault(iid, []).append((n, sqs))
+    bad = [f'{i}: ' + ' vs '.join(f'sheet {n} {sorted(q)}' for n, q in v) for i, v in where.items()
+           if len(v) > 1 and not set.intersection(*[q for _, q in v])]
+    for b in bad[:10]:
+        out.append(f'FAIL {s} H10 square disagrees between sheets: {b}')
+    if not bad:
+        out.append(f'ok   {s} H10 squares agree for {len(where)} IDs listed in square columns')
+    # map characters must have an entry in their sheet's square column
+    mp = d.get('map')
+    if mp:
+        c0, r0 = ORIGIN[s]
+        listed = {n: set() for n in MAPSHEET.values()}
+        for n in listed:
+            for head, rows in tables(secs.get(n, [])):
+                cols = [i for i, h in enumerate(head) if 'square' in h.lower()]
+                for r in rows:
+                    for ci in cols:
+                        if ci < len(r):
+                            listed[n] |= {t for t in re.findall(r'[A-X]\d{1,2}', r[ci]) if in_slice(s, t)}
+        for ch, n in MAPSHEET.items():
+            missing = sorted({f'{COLS[c0 + j // 2]}{r0 + i // 2}' for i, line in enumerate(mp) for j, x in enumerate(line) if x == ch} - listed[n])
+            if missing:
+                out.append(f'FAIL {s} H10 map "{ch}" in {missing} has no entry with that square in sheet {n}')
+    # route table: cumulative distance adds up and matches route_length
+    for head, rows in tables(secs.get(3, [])):
+        hl = [h.lower() for h in head]
+        li = next((i for i, h in enumerate(hl) if 'leg' in h), None)
+        ci = next((i for i, h in enumerate(hl) if 'cumul' in h), None)
+        if li is None or ci is None:
+            continue
+        run, errs, last = 0.0, [], None
+        for r in rows:
+            try:
+                leg = float(re.findall(r'-?[0-9.]+', r[li])[0]); cum = float(re.findall(r'-?[0-9.]+', r[ci])[0])
+            except (IndexError, ValueError):
+                continue
+            run += leg; last = cum
+            if abs(run - cum) > 1.5:
+                errs.append(f'{r[0]} cumulative {cum:g} but legs sum to {run:g}')
+                run = cum
+        for e in errs[:5]:
+            out.append(f'FAIL {s} H10 route table: {e}')
+        rl = d['metrics'].get('route_length')
+        if last is not None and rl is not None and abs(last - rl) > 2:
+            out.append(f'FAIL {s} H10 route table ends at {last:g} but metrics route_length = {rl:g}')
+        elif last is not None:
+            out.append(f'ok   {s} H10 route table cumulative distances add up (end {last:g})')
+        break
+
+
 def area(ds, out):
     m = lambda s, k: ds.get(s, {}).get('metrics', {}).get(k)
     parts = [m('S2', 'PC1_to_P2'), m('S3', 'P2_to_P3'), m('S6', 'P3_to_veil'), m('S6', 'veil_to_P4'), m('S5', 'P4_to_PC2')]
@@ -211,6 +327,7 @@ def main():
             continue
         ds[s] = parse(s, t, out)
         check_slice(s, ds[s], out)
+        consistency(s, t, ds[s], out)
     if not only and len(ds) == 6:
         area(ds, out)
     fails = [l for l in out if l.startswith('FAIL')]

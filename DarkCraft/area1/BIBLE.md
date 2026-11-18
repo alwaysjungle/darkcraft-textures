@@ -44,7 +44,7 @@ DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. Y
 - **H9 Power cap.** Starting-area tier only: weapons are +0 (Steel Pins in the area allow +1 at most); no item is stronger than the main boss's drop; healing stays at the Thimble's 3 charges plus at most one Thimble Ring (+1 charge) in the whole area.
 - **H10 Sheets agree.** Every entity (station, enemy, item, structure, hazard) has the same ID, square and elevation in every sheet that lists it.
 - **H11 Boundaries.** Nothing in a slice sits outside its squares. The outer edge of the area is a natural barrier (cliff, drop, water, briar), never an invisible wall.
-- **H12 Length.** Each slice file is at most 5,500 words, not counting fenced map, elevation and sketch blocks.
+- **H12 Length.** Each slice file is at most 2,500 words, not counting fenced map, elevation and sketch blocks.
 
 ## Material vocabulary (the DarkCraft texture library, 82 materials)
 
