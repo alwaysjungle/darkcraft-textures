@@ -1,0 +1,12 @@
+- **USER RULING, new hard rule H14 (read it in the bible): explorable architecture, never literal objects.** In the user's words: *"we cannot have basic architecture lying about like a cage, or a can, or a pin. It may be cool for one second, but it serves no gameplay purpose. You can't climb on ledges, you can't find hidden secrets. We don't take things literally... the castle applies arts and crafts in a unique way... it thinks about the player experience in every architecture and object."*
+  - Audit EVERY row of your sheet 6 and every landmark. Any giant literal craft object standing in the land becomes real architecture built from craft materials, like the user's castle 187: a needle, pin, scissors, cage, can, spool, reel, thimble, button or candle as a structure. A recognisable object may stay only where the player uses it as part of the architecture.
+  - Give each structure taller than 6, and each one seen from more than 50, at least three of H14 (a)-(f), and list them with IDs in its sheet-6 row.
+  - Design them for the player: ledges to climb, interiors, secrets, rewards, vantages, shortcuts.
+  - Update every sheet each change touches, including the sightlines, the dressing and the render prompt (which must show the new architecture, with no giant objects). Keep ports, border profiles, metrics and hard rules intact.
+  - Story lines that relied on withdrawn objects (the "Maker's tools" chain of Needle, Shears, Pin and Cage) are rewritten through the architecture.
+- **Your slice:** the Maker's Needle (S5.A01, N3) is withdrawn, because it is a literal needle driven into a hill. Per the roster (LR), **the Castle of the Needle Keep (J2) is now the quarter's landmark**, so move the map `L` to the castle's squares.
+  - N3 may hold smaller explorable architecture of a different family from the castle, or open land. The scaffold climb, its hazards and the Thimble Seed at +232 must be re-homed somewhere earned or redesigned.
+  - Rewrite Sister Hessian's "came to climb the Needle" and the lead line.
+  - Check the Tin Weir and every other structure against H14.
+  - Fix the vista sheet: it must use the roster names and bearings, with no Needle.
+  - Word cap: you are at 2997 of 3000, so replace text rather than adding it.

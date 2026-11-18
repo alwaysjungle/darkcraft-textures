@@ -1,0 +1,11 @@
+- **USER RULING, new hard rule H14 (read it in the bible): explorable architecture, never literal objects.** In the user's words: *"we cannot have basic architecture lying about like a cage, or a can, or a pin. It may be cool for one second, but it serves no gameplay purpose. You can't climb on ledges, you can't find hidden secrets. We don't take things literally... the castle applies arts and crafts in a unique way... it thinks about the player experience in every architecture and object."*
+  - Audit EVERY row of your sheet 6 and every landmark. Any giant literal craft object standing in the land becomes real architecture built from craft materials, like the user's castle 187: a needle, pin, scissors, cage, can, spool, reel, thimble, button or candle as a structure. A recognisable object may stay only where the player uses it as part of the architecture.
+  - Give each structure taller than 6, and each one seen from more than 50, at least three of H14 (a)-(f), and list them with IDs in its sheet-6 row.
+  - Design them for the player: ledges to climb, interiors, secrets, rewards, vantages, shortcuts.
+  - Update every sheet each change touches, including the sightlines, the dressing and the render prompt (which must show the new architecture, with no giant objects). Keep ports, border profiles, metrics and hard rules intact.
+  - Story lines that relied on withdrawn objects (the "Maker's tools" chain of Needle, Shears, Pin and Cage) are rewritten through the architecture.
+- **Your slice:** the Lake Pin (S4.A05, L9) is withdrawn. Per the roster (LR), L9 becomes the quarter's landmark: **a drowned abbey on stilts**, with a cloister, chapter house and broken tower on felt-clay piles in the resin lake, joined by boardwalks. Design how it is explored: boardwalks, roofs and walkways, a flooded crypt in shallow resin, a secret and a vantage. Tie it to the drowned steeple and the boss plaza at L10.
+  - The Spool Light (the cotton-reel lighthouse at O11) is a literal reel, so rebuild it as lighthouse architecture you climb (a stair, a lamp room, a vantage), with no reel.
+  - The Thimble Seed on the Pin Shoal needs a new, earned home.
+  - Rewrite S4.D05 and the tools-chain lines.
+  - Word cap: you are at 2991 of 3000, so replace text rather than adding it.

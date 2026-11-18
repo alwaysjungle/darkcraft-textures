@@ -49,6 +49,16 @@ DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. Y
 - **H12 Length.** S1 and S2 are at most 2,500 words each; S3-S6 at most 3,000 each, not counting fenced blocks.
 - **H13 The hook.** The reveal (the moment the lift doors open onto the surface) shows the player at least 5 distinct features of the land at once, including the gate on the north ridge, and the surface keeps pulling them outward: every place they stand shows them somewhere new to go.
 
+- **H14 Explorable architecture, never literal objects (user ruling).** Craft is a building material, not a monument. Craft materials build real architecture, the way the user's castle 187 (CAST.md) turns cork-and-plaster slate, balsa timber, copper caps and a gear turret into a castle you climb. They are never a literal giant object set into the land. A giant needle, pin, pair of scissors, cage, tin can, spool, thimble, button or candle standing in the landscape is banned as a structure or landmark, however big or "cool" it looks: you can only walk past it.
+  - **Explorable.** Every structure taller than 6 units, every sheet-6 structure the player can see from more than 50 away, and every landmark must offer at least three of the following. Its sheet-6 row lists which, with IDs.
+    - (a) an interior or a route through it;
+    - (b) a climb on it at doll scale: stairs, ledges you can jump up (0.6 or less), ladders, catwalks;
+    - (c) a hidden secret in or on it;
+    - (d) a reward that pays for the climb;
+    - (e) a vantage with a vista entry;
+    - (f) a shortcut or a link to the route.
+  - **Used, not displayed.** A recognisable craft object may appear only where the player uses it as part of the architecture, for example a spool as a winch drum, a pin as a bridge's rail or a button as a hatch. It is never a monument.
+
 ## Area-wide rules (added by the coordinator after round 1, from upheld fixes; every lane follows them)
 
 - **RW. Resin water.** All water in the area is poured resin, and it follows one rule everywhere: lake, river, sea, pools and falls.
@@ -57,17 +67,17 @@ DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. Y
   - **Falls:** resin never cushions. A fall into resin takes normal fall damage (Scale table), and landing in deep resin also starts the 3 s rule. A pool meant as a safe landing must be shallow over a felt bed, with the fall kept at 3.0 or less.
   - **Motion:** uncured resin creeps, it does not flow like water. A river or weir drags at most 1 u/s toward the lip, readable from drifting debris. Surf and swell are only the crinkled cellophane surface moving in the wind, a visual and never a force. There is no tide, no swimming, no soaking and no drowning in the water sense.
 - **WT. Tallow-Torch Watcher tell.** The candle flare always means the alarm and nothing else. It lasts 1.0 s, wakes allies within 15, and a hit during the flare staggers the Watcher. Hook and sweep attacks never use the flare. They have their own physical wind-up: the staff drawn back over the shoulder for 0.8 s before a sweep, or levelled forward for 0.6 s before a pull. Elite and field-boss Watchers keep the same grammar.
-- **LR. The landmark roster (one silhouette family per quarter; no family repeats, L53).** These four forms are the far skyline of the surface, and every vista sheet uses these names and bearings. There is exactly ONE giant needle in the area, in S5. The other quarters keep their squares but change their forms.
+- **LR. The landmark roster (one explorable architecture family per quarter, no family repeating (L53), all under H14).** The four landmarks are the surface's far skyline, and every vista sheet uses these names. Each is real architecture built from craft materials, explorable inside, on and around it. The squares are fixed; the forms are the lanes' to design.
 
-| Quarter | Square | Landmark | Silhouette family (far read) | Bearing / distance from D10 (lift door) | from I7 (crossroads) |
-|---|---|---|---|---|---|
-| S6 | C1-E1 | the gate fortress, crowned by the **Cage Keep**: an empty colossal bell cage of rusted iron bars on the keep (top >= 400), with the Broken Belfry at E1 | a wide wall with an open square cage crown | 354 deg / 906 | 315 deg / 849 |
-| S5 | N3 | the **Maker's Needle**: the area's one giant needle, leaning, with thread from its eye and a scaffold | a thin leaning spike | 55 deg / 1221 | 51 deg / 640 |
-| S3 | G8 | the **Shears**: a colossal pair of rusted dressmaker's shears driven point-down, blades splayed into a tall open V | a wide inverted V or arch | 56 deg / 361 (in front of the Needle: near V, far spike) | 243 deg / 224 |
-| S4 | L9 | the **Lake Pin**: a colossal rusted safety pin standing open out of the lake, spring coil sunk in the lakebed, clasp raised | a tall open hoop with a coil | 83 deg / 806 | 124 deg / 361 |
+| Quarter | Square | Landmark family | Far read | Must offer |
+|---|---|---|---|---|
+| S6 | C1-E2 | **the gate fortress**: curtain wall, ramparts, gatehouse, keep and a tall belfry tower (top 400 or higher), all climbable architecture; no cage crown, no needle | a long crenellated wall with one tall broken belfry | rampart walks, the belfry climb, a secret, the gate-boss approach |
+| S5 | J2 | **the Castle of the Needle Keep** (user structure 187, CAST.md): a vertical cluster of crumbling slate spires | jagged spires, copper caps | the parapet climb, the beam-walk, the relic, interiors |
+| S3 | G8 | **a ruined viaduct or aqueduct** striding across the highland: arcades of corrugated-card arches on plaster-and-cork piers, a timber deck and broken spans | a long, horizontal line of arches | walk the deck, climb through the piers, gaps to jump on optional routes, a secret in a pier, a vantage at the high end |
+| S4 | L9 | **a drowned abbey on stilts**: a cloister, chapter house and broken tower on felt-clay piles in the resin lake, joined by boardwalks | a low clustered roofline on the water with one broken tower | boardwalks, roofs and walkways, a flooded crypt (shallow resin), a secret, a vantage |
 
-  - **One story for the four (the Maker's tools).** Each lane writes one dressing line that names the next tool in the chain. The Shears "cut what the Needle drew" and point east to the Pin. The Pin "held what the Shears cut" and points north to the Needle. The Needle "waits for the hand that dropped Shears and Pin" and points to the gate, where the Maker's bells were caged.
-  - **The user's structure 187, the Castle of the Needle Keep** (CAST.md, S5 J2), is where the Needle's keepers lived. The gate keep in S6 is the Cage Keep and must not be called the Needle Keep.
+  - Every other tall structure (lift house, watchtowers, mills, lighthouses) follows H14 too, and no two neighbours share a family (L53).
+  - The old single giant needle, the shears, the lake pin and the bell cage are withdrawn by user ruling. Story threads that relied on them are rewritten through the architecture, such as the bells taken from belfries across the land by the carrion of the north ridge.
 
 ## Design lessons (from the A1S lessons)
 
