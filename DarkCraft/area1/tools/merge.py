@@ -86,10 +86,11 @@ def main():
          'Legend: `.` ground, `#` solid, `_` drop, `~` water, `=` bridge, `^` stairs or ramp, `H` ladder or lift, `D` door, `o` interior, `E` enemy, `T` hazard, `$` item, `?` secret, `>` port, `x` lift house, `+` pin cushion, `N` NPC, `b` field boss, `B` gate boss, `L` landmark, `O` optional dungeon. Each slice defines its own lowercase extras in its Map sheet.', '',
          '```', cmap, '```', '', '### Surface elevation (units, per 100-unit square)', '', '```', celev, '```', '',
          '### Renders of the plan as it stands (Nano Banana 2.1, from each slice\'s prompt block)', '',
-         'Each slice\'s key view, rendered before judging with the two style photos as material references. The sheets are the authority; a render only shows how the plan reads. View them with the Read tool:', ''] + \
-        [f'- {s}: `{os.path.join(rdir, s + ".jpg")}`' for s in ORDER if os.path.exists(os.path.join(rdir, s + '.jpg'))] +
+         'Each slice\'s key view, rendered before judging, with material references: style A for the underground and the lift, the user\'s rock guides 169-171 for the surface, and for S5 also the user\'s castle 187. The sheets are the authority; a render only shows how the plan reads. View them with the Read tool:', ''] + \
+        [f'- {s}: `{os.path.join(rdir, s + ".jpg")}`' for s in ORDER if os.path.exists(os.path.join(rdir, s + '.jpg'))] + \
         ([f'- space plan (top-down, all six slices, drawn from the slice files): `{os.path.join(rdir, "space_plan.png")}`'] if os.path.exists(os.path.join(rdir, 'space_plan.png')) else []) + ['',
          '### Hard rules (from the bible)', '', re.search(r'## Hard rules.*?\n\n(.+?)\n\n## ', bible, re.S).group(1), '',
+         '### Area-wide rules (from the bible, added after round 1)', '', (re.search(r'## Area-wide rules[^\n]*\n\n(.+?)\n\n## ', bible, re.S) or [None, '(none)'])[1], '',
          '### Hard-rule check (tools/check.py, real numbers)', '', '```', rep.strip(), '```', '']
     for i, h in enumerate(check.HEADINGS, start=1):
         o += [f'## {i}. {h}', '']
