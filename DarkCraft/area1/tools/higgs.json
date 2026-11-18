@@ -3,18 +3,33 @@
  "aspect_ratio": "16:9",
  "resolution": "2k",
  "style_refs": {
-  "A_terrain_08-mid": "48386168-81f3-41db-8df7-397b57e0227a"
+  "user_yes_scale_resin_fall": "dc526641-b063-479a-85b9-e6c6a82b8756"
  },
  "slice_refs": {
+  "S1": {
+   "S1_terrain_07-mid_vents": "93d549e3-a116-472e-bc4d-a135942c6d0e",
+   "S1_terrain_05-mid_ashspikes": "83736582-6899-4cfa-aa3d-1ff08c62d847"
+  },
+  "S2": {
+   "S2_terrain_04-mid_webcave": "c50ad3e7-fea5-47cd-a8a4-76cd57c87e49",
+   "S2_terrain_07-right_glowfungus": "25985e5d-d08f-408b-8822-32e2d048fe1b"
+  },
   "S3": {
-   "user_rocks_169-171": "0048858b-3830-4529-9a54-9897510c555e"
+   "S3_terrain_05-left_bluefall": "6f776bf0-53c6-4bdd-a320-7340a998a6ae",
+   "S3_terrain_16-right_cyanslabs": "2600d756-2ea2-4eac-b021-9fb09e68dc10"
   },
   "S4": {
-   "user_187_needle_keep": "e91c398a-aaee-4754-a535-71b93bfa06a0",
-   "user_rocks_169-171": "0048858b-3830-4529-9a54-9897510c555e"
+   "S4_terrain_15-left_shaftsteps": "ade6efa1-d13d-4e2f-9db6-1a6c8008b003",
+   "S4_terrain_03-mid_crystalmine": "f41dc281-cf9d-4e5b-a7c3-04f6b99fcc93",
+   "user_187_needle_keep": "e91c398a-aaee-4754-a535-71b93bfa06a0"
   },
   "S5": {
-   "user_rocks_169-171": "0048858b-3830-4529-9a54-9897510c555e"
+   "S5_terrain_06-mid_swamppool": "f261c8cc-361a-4191-b11f-0ab224a48425",
+   "S5_terrain_02-right_sludge": "5f272fdd-537a-48b3-8c29-bd8b06386b49"
+  },
+  "S6": {
+   "S6_terrain_17-left_logtunnel": "89da2538-a655-4057-897e-042cc002c1d3",
+   "S6_terrain_08-left_iceshards": "04963bde-8303-4bf6-a25a-1764ed174d22"
   }
  },
  "reveal_note": "The final reveal frame adds: lush vibrant green land, bright static-grass meadows, deep moss, ferns, warm sunlight and golden haze, small sparse yellow and red wildflowers."
