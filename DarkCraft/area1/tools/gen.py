@@ -203,7 +203,7 @@ You are a brand-new judge, used once and never again. You have no context at all
 
 **Read the whole plan.** PLAN.md is long, so read it in chunks of at most 300 lines (Read with offset and limit) until you have read every line. It is organised by sheet: 0 is the overview, 1 is the Map and so on up to 16 (the change logs are withheld from you on purpose). Each sheet has a subsection per slice, in route order, S1 to S6.
 
-Section 0 lists one render per slice and a top-down space plan, all made from the plan just before judging. View every one with the Read tool. They show how the plan reads, but the sheets are the authority.
+Section 0 lists three storyboard renders per slice (arrival, signature set piece, exit or climax) and a top-down space plan, all made from the plan just before judging. View every one with the Read tool. They show how the plan reads, but the sheets are the authority.
 
 **The grids.** All six slices are underground, each on its own local grid. S1 is 12 x 12 squares of 10 units. S2-S5 are 8 x 8 squares of 40 units (320 x 320). S6, the lift, is 8 x 8 squares of 10 units; its ride rises 400 to the lift house and the reveal, where the demo ends. The doll is 1.2 units tall and runs 6 units a second. This area is the playable demo that must sell the game to investors, so judge every slice against a top-tier bar.
 
