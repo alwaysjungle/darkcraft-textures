@@ -2,8 +2,8 @@
 
 The user built these figures as craft maquettes for Area 1. They override any lane's own enemy or boss design. Every lane reads this file. Sizes are suggestions against the 1.2-unit doll; lanes may change them if the sheets agree. Variants (a different weapon, a flock size, a hiding place) are allowed only if they keep the figure's materials and silhouette.
 
-**Rules (v3, matching BIBLE H6):**
-- **The area boss (S5) is the Guano-Belfry Carrion Lord.** It roosts in the Sunken Belfry and guards the lift. No other slice uses it.
+**Rules (v4, matching BIBLE H6):**
+- **The area boss (S5) is the Guano-Belfry Carrion Lord.** It roosts in the Sunken Belfry, sunk in a swamp sump (S5), and guards the lift. No other slice uses it.
 - **Ordinary enemies** anywhere in the area are drawn only from the six figures below.
 - **The tutorial elite (S1), the two mini-bosses (S3 and S4) and S2's optional elite** may be the lane's own design or an elite variant of a cast figure. Either way they must look like they belong to this cast. None may copy the Carrion Lord, and none may copy another (no two elite Sentries, no two giant Watchers).
 
@@ -58,11 +58,11 @@ The user built these figures as craft maquettes for Area 1. They override any la
 ## User-made structures (authoritative; starting points for art direction, never tiles)
 
 ### 187. Castle of the Needle Keep (photo `refs/user/structure_187_needle_keep.jpg`)
-- **Placement (user ruling, v3):** it is S4's landmark, rising in the Needle Keep Shaft, the colossal vertical cavern the player climbs. The user's label: *"Scale crumbling parapets and a rusted iron beam-walk to reach the isolated tower relic, risking a fatal plunge."*
+- **Placement (user ruling; v4 squeeze):** it is S4's landmark, wedged into the Needle Keep Shaft, a narrow vertical shaft (at most 40 across) that the castle fills nearly wall to wall. The player climbs it inside and out, squeezed between the towers and the shaft wall, and never sees it whole: only in pieces, by the glow of crystal veins and its own windows. The user's label: *"Scale crumbling parapets and a rusted iron beam-walk to reach the isolated tower relic, risking a fatal plunge."*
 - **Form:** a tall, vertical, crumbling gothic castle of clustered towers on a round rubble base. It reads as one narrow, jagged silhouette with several needle-sharp conical spires at different heights; the tallest is dark slate, the lesser ones are copper-capped. It is a castle, not a giant sewing needle.
 - **Walls:** near-black and slate-blue stone blocks, chipped and broken at the parapets, with gaps where courses have fallen (`cork_rubble` and `plaster_rock_cliff` carved and painted slate, `tar_enamel_black` glaze, `ash_soot_charcoal` grime).
 - **Climb:** external stairs spiral up and around the towers. Pale timber catwalks, rails, ladders and scaffolds cling to the outside (`balsa_wood_pale`, `rope_jute_twine`, `matchstick_charred`). A rusted iron beam-walk with a few loose rivets crosses open air to an isolated tower top (`iron_rusted`, `wire_baling_singed`).
 - **Details:** one round turret has small brass and copper gear wheels set into its wall like a clock (`patina_copper_verdigris`). Some windows glow amber. On the isolated tower top, a lit candle drips wax down the stones (`beeswax_dripped`) beside the relic.
 - **Gameplay intent:** a vertical climbing challenge. You go up crumbling parapets and stairs, then cross the beam-walk over a fatal drop to take the relic. Its tells must be readable, per the hazard rules.
 - **Palette exception:** copper is allowed on this structure's caps, gears and fittings, because the user built it that way. It is still never land.
-- **Scale:** lanes decide the exact size. It should be grand at the doll's 1.2 units and rise well above the tin-can tower's old 42.
+- **Scale:** lanes decide the exact size. It is grand at the doll's 1.2 units and fills the height of the shaft climb.

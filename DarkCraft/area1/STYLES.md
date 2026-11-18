@@ -1,24 +1,35 @@
-# The shared styles (chosen in round 0; v3: the whole area is underground)
+# The shared styles (v4: a tight, glowing tunnel system)
 
-> **How to use every reference here (a user ruling):** the style pieces, the green set and the rock guides are **starting points for artistic direction, not tiles**. Take their materials, palette, craft logic and mood, then invent your own varied landforms, formations and growth from them. Vary scale (a ledge can be a cliff 200 units tall), silhouette, density, weathering and combination, and mix them with other vocabulary materials. Never copy one piece, or repeat the same few pieces, across the map. Neighbouring features must differ (L53).
+> **How to use every reference here (a user ruling):** each reference is a **starting point for artistic direction, not a tile**. Take its materials, colours, glow and forms, and grow the tunnels from them. Never copy a block, and never build its tabletop: the terrain photos show craft blocks on a cutting mat, but the game shows the *land* those materials make.
 
-The six lanes voted blind, ranking three picks each (Borda: 3, 2 and 1 points). terrain_08-mid was first on four of six ballots and stays as style A. The voted second style, terrain_02-mid (5 points), was replaced by the user's green surface set after the user ruled that the surface must be green and vibrant. The full ballots and tally are in `rounds/round0/`.
+## The rule above all (user rulings v4)
 
-| | Style | Library id | Mark | Points |
-|---|---|---|---|---|
-| **A** | Bark cliff with an amber resin fall | terrain_08-mid | (S) | 12 |
-| **B** | The green surface (user-made: 167 Sun-Dappled Glade, 166 Moss-Rot Overgrow, 168 Bramble-Weft Thicket) | user set | user | user ruling |
+- **The materials are the world.** Craft materials are to DarkCraft what rock, soil and water are to ours. Name the landform first and the material second: "a low tunnel of charred black strata seamed with embers", "a roof of web hanging like grey cloud", "a pool of cyan glowing resin". Never "a cardboard wall", "cotton fluff" or "felt ceiling" on their own.
+- **Scale exemplar (the user circled these as right):** `refs/user/yes_scale_resin_fall.jpg` (a resin fall down a bark cliff reads as a waterfall) and `refs/user/yes_scale_felt_roof.jpg` (a felt roof reads as storm cloud). That is the scale: you see the landform, and the material is its grain.
+- **Tight, dark, glowing.** Tunnels press in on the doll. Light comes from the land itself, in pools, with darkness, blind corners and recesses between. There is no ambient fill and no lit open cave. The only open, bright view in the demo is the S6 reveal.
 
-Photo of style A: `refs/styles/style_A_terrain_08-mid.jpg`. Style B is described in text below.
+## The six tunnel worlds (new references from the user's terrain photos, `refs/terrain/`)
 
-## Style A: bark cliff with an amber resin fall (terrain_08-mid)
+Each slice has its own pair of crops from the user's terrain sheets (repo `alwaysjungle/hf-images-nov-2026`, `dark-craft/terrain/`). The file names say which block of which sheet.
 
-- **What it is:** a sheer wall of torn, dried bark slabs stacked edge-up over a crumbly charcoal-black base of foam, flock and sawdust. Poured amber resin runs down it in steps, a slow glossy sap fall that pools and drips at each ledge. Jute-twine roots twist over the face, rust-orange broom-bristle needles are strewn across it, and dried tan moss clings in the cracks.
-- **Its job:** the base of the whole underground and the strata the lift rises through. Cliffs, gorge walls, the faces of the underground, the layers the lift rises through, falls and cascades, and a warm amber glow that can be sick in the dark or golden in daylight.
-- **Vocabulary materials:** `papier_mache_bark`, `bark_twig_dried`, `ash_soot_charcoal`, `foam_degraded_yellow` (under the flock), `rope_jute_twine`, `straw_dry`, `moss_lichen_dried`, `beeswax_dripped` and `wax_paraffin_clear` (tinted amber, for the resin), `kraft_paper_singed`.
-- **How it behaves:** the bark peels away in vertical sheets and leaves fibrous scars. The charcoal base crumbles and stains. The resin is slow and sticky: it gleams, sets in drips and traps needles and bodies. The twine roots hold the face together.
+| Slice | Tunnel world | Main materials (vocabulary) | Glow | How it behaves and hurts | References |
+|---|---|---|---|---|---|
+| S1 | **Ember burrows** | `ash_soot_charcoal`, `cardboard_charred_black` (as charred strata, never sheets), `embers_glowing`, `matchstick_charred` (spikes and props), `kraft_paper_singed` | red-orange seams in the walls; lava trickles in cracks | ash is soft and hides live embers; vents breathe heat and smoke on a rhythm; charred spikes stand in ash beds; charcoal floors crumble at their edges | `S1_terrain_07-mid_vents.jpg`, `S1_terrain_05-mid_ashspikes.jpg` |
+| S2 | **The web warren** | `clay_skull_unglazed` and `plaster_rock_cliff` (bone-white rock, vertebra ribs), `cobweb_filament`, `cheesecloth_rotted_grey`, `thread_cotton_fine` (glowing filaments), shelf fungus in `wax_paraffin_clear` | violet shelf fungus threaded with green and blue glowing filaments | web curtains blind and stick; web floors hide pits; disturbed fungus puffs spores that dim the glow around it | `S2_terrain_04-mid_webcave.jpg`, `S2_terrain_07-right_glowfungus.jpg` |
+| S3 | **The glow-water caves** | `tar_enamel_black` and `masonry_split_face` (black slate slabs), `water_dark_reflective` and resin (RW), `cobweb_filament` (glowing veils), `moss_lichen_dried` | cyan glow from the resin below, thrown up the walls; glowing blue falls | deep resin pools (RW); slabs that tip under weight; slick falls; a drag toward a lip | `S3_terrain_05-left_bluefall.jpg`, `S3_terrain_16-right_cyanslabs.jpg` |
+| S4 | **The Needle Keep shaft** | the user's castle 187 (CAST.md): cork-and-plaster slate, balsa timber, copper caps, the gear turret; `plaster_rock_cliff` and slate for the shaft; an old mine of `steel_galvanized_corrugated`, `patina_copper_verdigris` rails and `iron_rusted` | violet crystal veins (`cellophane_ice_crinkled` tinted, `foil_aluminum_crinkled` glints) and the castle's own candles | rockfall of `cork_rubble` with a trickle tell; slate steps that crumble; mine scaffold that gives way; the updraft at the drop | `S4_terrain_15-left_shaftsteps.jpg`, `S4_terrain_03-mid_crystalmine.jpg`, `refs/user/structure_187_needle_keep.jpg` |
+| S5 | **The sunken sump** | `mud_wet` and `water_swamp_murky` (as tinted gloss medium), orange sludge of `foam_degraded_yellow` and `clay_earthenware_cracked` slurry, `rope_jute_twine` roots, `bark_twig_dried`, the belfry's `felt_shingle_terracotta` and `patina_copper_verdigris` | the first thin blades of daylight through cracks, with the first green moss where they land; a sickly glow on the sludge | orange sludge sinks the doll; roots snare; guano slicks; crow swarms burst from the roost | `S5_terrain_06-mid_swamppool.jpg`, `S5_terrain_02-right_sludge.jpg` |
+| S6 | **The bore** | a hollow petrified log of `papier_mache_bark` with amber shelf fungus; the bore's strata of every slice below; near the top, an ice-crystal gallery of `cellophane_ice_crinkled` | daylight split through crystal, brighter as you rise; then the green reveal | debris falls on the ride; crystal shards | `S6_terrain_17-left_logtunnel.jpg`, `S6_terrain_08-left_iceshards.jpg` |
 
-## Style B: the green surface (made by the user, authoritative)
+## Writing the three render prompts (each 90-130 words)
+
+1. **Camera:** close behind or beside the doll, inside the tunnel. Say how close the walls and roof are ("the roof two doll-heights up").
+2. **Landform first, material second:** "a low ember-seamed tunnel of charred black strata", not "a charcoal wall".
+3. **Light:** name the glow source and where it pools, and say what is lost in dark.
+4. **Threat or hazard:** one natural hazard and, where the slice has it, one half-seen enemy.
+5. **Never:** towns, villages, rows of houses, open or city-sized caverns, distant buildings, tabletop or miniature words. The checker fails a prompt that uses them (S6's reveal frame excepted).
+
+## The reveal: the green world (made by the user, authoritative; S6 only)
 
 The user ruled that the surface must be green and vibrant: the last lush, living land before the pain. The user then supplied their own three-piece set as the starting point for its artistic direction, which replaces the voted second style (terrain_02-mid, the black-gold dune, no longer used). Their pieces are described here, since the photo was shared in chat; if the file is added later, it goes in `refs/styles/`.
 
@@ -28,22 +39,10 @@ The user ruled that the surface must be green and vibrant: the last lush, living
 - **Vocabulary materials:** `wool_roving_needlefelt` and `felt_pressed_green` (grass flock, planned as needle-felted dyed wool), `moss_lichen_dried`, `origami_paper_green` (fern fronds and leaves), `knit_rib_chunky_sage` and `wool_herringbone_green` (deep turf and hedges), `plaster_rock_cliff` and `masonry_split_face` (grey outcrops), `bark_twig_dried` and `papier_mache_bark` (logs and stumps), `wire_baling_singed` and `thread_cotton_fine` (bramble wire wrapped in green thread), `rope_jute_twine` (vines), `soil_loam_dry` and `cork_rubble` (trails), `pompom_yarn` only as tiny, sparse wildflower heads, `origami_paper_yellow` (fallen leaves).
 - **How it behaves:** the flock grass is springy and bends flat in wind waves, so wind shows as rolling sheens across the hills. The moss holds water and darkens and gleams when wet. The fern fronds crease and curl. The logs crumble into soft brown fibre. The bramble wire springs back and snags; it is the only part of the green that fights you.
 
-## Rock formation guides (made by the user, authoritative; photo `refs/user/rocks_169-171.jpg`)
+## Rock formation guides (made by the user; optional in v4, for S4 and S5; photo `refs/user/rocks_169-171.jpg`)
 
 These are starting points for rock and outcrops: in v3 they guide underground formations (169 the resin sea's monoliths, 171 root-choked tors, 170 ledges under the daylight shafts) and the far rock of the reveal. Grow many varied formations from them (different sizes, shapes, mixes and states of ruin and overgrowth), never copies of these three.
 
 - **169. Mire-Slag Monoliths:** damp, moss-choked slate spires that weep stagnant water and hide sunken hazards. They are tall, jagged, near-black slate blades, wet and glossy, wrapped in thick green moss, fern fronds and hanging vines, rising from shallow dark pools. Use them for wet ground, marsh, lake edges, the forest's sunken hollows and danger spots; the pools at their feet can hide drops and lurking enemies. Materials: dark slate carved from `cork_rubble` or `plaster_rock_cliff`, painted slate and glossed with `tar_enamel_black`; `moss_lichen_dried`, `origami_paper_green` ferns, `rope_jute_twine` vines; pools of `water_swamp_murky`.
 - **170. Sun-Crown Crag:** weathered limestone ledges warmed by dappled light, giving high vantage points. They are stacked, flat, tan-grey slab ledges like a broken stair, each topped with bright grass, with wildflowers and moss in the cracks. Use them for lookouts, climbable vantage points, the highland's rises and anywhere the player should stop, climb and stare. Materials: `masonry_split_face` and `plaster_rock_cliff` (pale, weathered slabs), `wool_roving_needlefelt` and `felt_pressed_green` grass caps, `moss_lichen_dried`, sparse `pompom_yarn` flower heads.
 - **171. Bramble-Snare Tors:** fractured basalt pillars bound in razor-wire ivy that snags anyone passing. They are heaped black, faceted basalt blocks caged in looping thorn-wire strung with small ivy leaves. Use them for natural walls and chokepoints, lairs, the edges of dangerous ground and ambush spots; the wire ivy is a hazard you can read, and it hurts to brush against. Materials: black basalt from `cork_rubble` and `plaster_rock_cliff` painted with `ash_soot_charcoal`; `wire_baling_singed` thorn-wire; `origami_paper_green` ivy leaves; `thread_cotton_fine` binding.
-
-## Shared palette and rules (v3: all six slices are underground)
-
-- **The underground (S1-S6):** style A is the base: torn bark, a charcoal floor and amber resin. Each slice then takes its own direction, so no two slices look alike:
-  - **S1:** close bark-and-charcoal dark, with the amber of the resin fall.
-  - **S2:** a vast cavern lit by a ceiling of glow-felt, with the buried village's lamps.
-  - **S3:** a black resin sea, monoliths grown from guide 169, and the stilt town's lamps.
-  - **S4:** a colossal shaft of slate, cork and plaster, climbed by way of the user's castle 187, with tors from guide 171 where roots choke the walls.
-  - **S5:** the terracotta, ash and verdigris of the Carrion Lord's buried belfry, with the first real daylight leaking down onto ledges grown from guide 170.
-- **Green is rationed by daylight.** The rock guides 169-171 serve underground formations here. The green set (166-168, style B) grows only where daylight leaks in, more of it the higher you climb: a fern in S1, moss in a light shaft in S2, thicker growth in S5 and the lift's upper strata.
-- **The reveal (end of S6) is the full green set:** vibrant greens, warm sunlight and golden haze, grey stone, bark brown and sparse yellow and red wildflowers. It is beautiful and alive, grounded and grand, and it is the payoff for everything dark before it.
-- **Cast colours:** copper, terracotta and verdigris appear only on the cast, their gear and roosts (CAST.md) and the user's castle 187, never as land.

@@ -24,7 +24,7 @@
    "row0": 1,
    "cols": 8,
    "rows": 8,
-   "sq": 40,
+   "sq": 20,
    "cps": 4,
    "words": 3000
   },
@@ -34,7 +34,7 @@
    "row0": 1,
    "cols": 8,
    "rows": 8,
-   "sq": 40,
+   "sq": 20,
    "cps": 4,
    "words": 3000
   },
@@ -44,7 +44,7 @@
    "row0": 1,
    "cols": 8,
    "rows": 8,
-   "sq": 40,
+   "sq": 20,
    "cps": 4,
    "words": 3000
   },
@@ -54,7 +54,7 @@
    "row0": 1,
    "cols": 8,
    "rows": 8,
-   "sq": 40,
+   "sq": 20,
    "cps": 4,
    "words": 3000
   },
@@ -280,24 +280,48 @@
     1,
     4
    ],
-   "enemy_placements": null
+   "enemy_placements": null,
+   "max_chamber_span": [
+    5,
+    30
+   ],
+   "longest_sightline": [
+    5,
+    30
+   ],
+   "glimpse_length": [
+    10,
+    60
+   ],
+   "blind_corners": [
+    6,
+    99
+   ],
+   "dark_threats": [
+    3,
+    99
+   ],
+   "max_dark_gap": [
+    0,
+    15
+   ],
+   "natural_hazards": [
+    3,
+    99
+   ],
+   "pitfalls": [
+    1,
+    99
+   ]
   },
   "S2": {
    "route_length": [
-    300,
-    1200
+    250,
+    900
    ],
    "main_route_max_drop": [
     0,
     3
-   ],
-   "vista_features": [
-    3,
-    99
-   ],
-   "max_height_or_drop": [
-    100,
-    9999
    ],
    "pin_cushions": [
     1,
@@ -311,24 +335,48 @@
     2,
     5
    ],
-   "enemy_placements": null
+   "enemy_placements": null,
+   "max_chamber_span": [
+    5,
+    30
+   ],
+   "longest_sightline": [
+    5,
+    30
+   ],
+   "glimpse_length": [
+    10,
+    60
+   ],
+   "blind_corners": [
+    6,
+    99
+   ],
+   "dark_threats": [
+    3,
+    99
+   ],
+   "max_dark_gap": [
+    0,
+    15
+   ],
+   "natural_hazards": [
+    3,
+    99
+   ],
+   "pitfalls": [
+    1,
+    99
+   ]
   },
   "S3": {
    "route_length": [
-    300,
-    1200
+    250,
+    900
    ],
    "main_route_max_drop": [
     0,
     3
-   ],
-   "vista_features": [
-    3,
-    99
-   ],
-   "max_height_or_drop": [
-    100,
-    9999
    ],
    "pin_cushions": [
     1,
@@ -346,24 +394,48 @@
     2,
     5
    ],
-   "enemy_placements": null
+   "enemy_placements": null,
+   "max_chamber_span": [
+    5,
+    30
+   ],
+   "longest_sightline": [
+    5,
+    30
+   ],
+   "glimpse_length": [
+    10,
+    60
+   ],
+   "blind_corners": [
+    6,
+    99
+   ],
+   "dark_threats": [
+    3,
+    99
+   ],
+   "max_dark_gap": [
+    0,
+    15
+   ],
+   "natural_hazards": [
+    3,
+    99
+   ],
+   "pitfalls": [
+    1,
+    99
+   ]
   },
   "S4": {
    "route_length": [
-    300,
-    1200
+    250,
+    900
    ],
    "main_route_max_drop": [
     0,
     3
-   ],
-   "vista_features": [
-    3,
-    99
-   ],
-   "max_height_or_drop": [
-    100,
-    9999
    ],
    "pin_cushions": [
     1,
@@ -381,24 +453,48 @@
     2,
     5
    ],
-   "enemy_placements": null
+   "enemy_placements": null,
+   "max_chamber_span": [
+    5,
+    40
+   ],
+   "longest_sightline": [
+    5,
+    30
+   ],
+   "glimpse_length": [
+    10,
+    60
+   ],
+   "blind_corners": [
+    6,
+    99
+   ],
+   "dark_threats": [
+    3,
+    99
+   ],
+   "max_dark_gap": [
+    0,
+    15
+   ],
+   "natural_hazards": [
+    3,
+    99
+   ],
+   "pitfalls": [
+    1,
+    99
+   ]
   },
   "S5": {
    "route_length": [
-    300,
-    1200
+    250,
+    900
    ],
    "main_route_max_drop": [
     0,
     3
-   ],
-   "vista_features": [
-    3,
-    99
-   ],
-   "max_height_or_drop": [
-    100,
-    9999
    ],
    "pin_cushions": [
     1,
@@ -436,7 +532,39 @@
     2,
     5
    ],
-   "enemy_placements": null
+   "enemy_placements": null,
+   "max_chamber_span": [
+    5,
+    30
+   ],
+   "longest_sightline": [
+    5,
+    30
+   ],
+   "glimpse_length": [
+    10,
+    60
+   ],
+   "blind_corners": [
+    6,
+    99
+   ],
+   "dark_threats": [
+    3,
+    99
+   ],
+   "max_dark_gap": [
+    0,
+    15
+   ],
+   "natural_hazards": [
+    3,
+    99
+   ],
+   "pitfalls": [
+    1,
+    99
+   ]
   },
   "S6": {
    "ride_seconds": [
@@ -471,7 +599,15 @@
     0,
     3
    ],
-   "enemy_placements": null
+   "enemy_placements": null,
+   "max_chamber_span": [
+    5,
+    30
+   ],
+   "natural_hazards": [
+    1,
+    99
+   ]
   }
  },
  "area": {

@@ -1,17 +1,31 @@
-# Process log (v3: the all-underground demo)
+# Process log (v4: the tunnel system)
 
-- **USER RULING (restart).** In the user's words: "all of area one should be underground, and you should take the elevator up and open up to a grand vast world... the player will never actually enter that world because we are just working on the demo... a cliffhanger... this demo is meant to sell the game to potential investors so it has to be a top-tier experience. Each slice should offer top-tier experience."
-- **v2 archived** to archive/area1_v2_surface/: slices, briefs, rounds, renders, plans, and the v2 bible, styles, cast and layout. v2 history does not carry over, so no category is retired.
-- **v3 layout** (BIBLE, tools/layout.json): six underground slices, all on local grids, climbing from about -600 to +40.
-  - S1 The Wake.
-  - S2 The Felt Hollows.
-  - S3 The Resin Sea.
-  - S4 The Needle Keep Shaft (the user's castle 187).
-  - S5 The Sunken Belfry (the Carrion Lord, area boss).
-  - S6 The Lift and the Reveal (the demo-ending view).
-  The lineup went in as recommended after the user dismissed the lineup question.
-- **Rules carried over:** H14 (explorable architecture, never literal objects), RW (resin water), WT (Watcher tell), the doll's eye height of 1.0, and the thread drop.
-- **New rule H13b:** every slice is top tier, with a SIGNATURE set piece, a grand underground vista (100+ units) and a unique mechanic.
-- **Renders:** each slice now carries three storyboard prompt blocks (arrival, signature, exit), giving 18 renders per round, so the user can see each slice play out.
-- **Judging** stays one blind judge plus one fairness judge (user ruling). The judge copy of PLAN.md carries no verdict content.
-- **Starting points:** S1 may reuse its v2 file (lowered 400) and S6 the v2 lift (S2). The other lanes start fresh.
+## v4 restart (user rulings, before any v3 judging)
+
+The v3 storyboard (18 frames, `archive/area1_v3_caverns/renders/round1/contact_sheet.jpg`) was shown to the user before judging. The user rejected it and ordered a restart:
+
+1. **"The materials are the world."** Material is geology, the way dirt and rock are ours, at Elden Ring scale. The user circled two parts of S2's arrival frame as right: the resin fall down a bark cliff and the felt roof. Those are saved as `refs/user/yes_scale_*.jpg`. Everything else read as a diorama: card sheets as walls, cotton-fluff floors, model houses.
+2. **"Are we able to go to those houses? No? Then why put them?"** S2 had a village of 34 houses, of which the player could enter 2. No backdrop architecture underground (H14, "nothing you cannot use").
+3. **"A well lit cave as big as an open city?"** Tunnels are enclosed: blind spots, dark corners, hard to see, glowing rocks, pitfalls.
+4. **"Start over again: claustrophobic tight spacing, natural hazards, glowing ambiance. Find new inspiration in the repo."** The repo is `alwaysjungle/hf-images-nov-2026`, `dark-craft/terrain/` (17 sheets of three blocks each). Twelve blocks were cropped as per-slice references in `refs/terrain/`.
+
+**Coordinator's own error, recorded:** the v3 bible itself caused (2) and (3). H1 required a space 100+ high in every slice from S2 on, H13b required a "grand vista", and LR assigned S2 "a buried makers' village". The v3 render prefix asked for an "epic cinematic wide shot". All four are gone in v4.
+
+**v4 changes:**
+- **Bible:**
+  - H1 is now the squeeze: tunnels 2.5-6 wide, chambers at most 30, sightlines at most 30 plus one glimpse at most 60, at least 6 blind corners.
+  - H2: the materials are the world.
+  - H3: glowing ambience, with no carried light and dark gaps of at most 15.
+  - H13b: a GLIMPSE replaces the grand vista. H13c is new: natural hazards.
+  - H14 adds "nothing you cannot use".
+  - LR is now a tunnel roster of six worlds, each with its own glow and hazards.
+  - Grids: S2-S5 are 160 x 160 with 20-unit squares, and every map character is 5 units.
+- **Checker:**
+  - Exactly 3 prompt blocks.
+  - Banned words in prompts: towns, villages, houses, open caverns, tabletop.
+  - New metrics: `max_chamber_span`, `longest_sightline`, `glimpse_length`, `blind_corners`, `dark_threats`, `max_dark_gap`, `natural_hazards`, `pitfalls`.
+- **Render prefix:** a close third-person camera in a tight tunnel lit by the land. The S6 reveal frame keeps its own open-view prefix.
+- **Judging:** category 11 is now "Glimpses and terrain".
+- **Kept:** ports, elevations, the cast, castle 187 in S4 (now wedged in a narrow shaft), RW, WT, the reveal, one blind judge plus one fairness judge.
+
+v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting point.

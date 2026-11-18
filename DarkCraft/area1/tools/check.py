@@ -97,6 +97,17 @@ def parse(s, text, out):
         d['ports'] = [l.strip() for l in b.strip().split('\n') if l.strip()]
     if not blocks(text, 'prompt'):
         out.append(f'FAIL {s} render: no ```prompt block under Sketches')
+    elif len(blocks(text, 'prompt')) != 3:
+        out.append(f'FAIL {s} render: {len(blocks(text, "prompt"))} ```prompt blocks (need exactly 3: arrival, signature, exit or climax)')
+    # v4 user rulings (H1, H2, H14): no towns, no backdrop houses, no open city-sized caverns, no tabletop words.
+    # S6's last block is the reveal, the one open view, so it is exempt from the cavern and town words.
+    BAN = r'\b(villages?|hamlets?|towns?|city|cities|cottages?|houses|tabletop|miniatures?|toys?|dollhouses?|(?:vast|colossal|huge|enormous|giant|immense) (?:underground )?(?:caverns?|caves?))\b'
+    for i, b in enumerate(blocks(text, 'prompt'), start=1):
+        if s == 'S6' and i == 3:
+            continue
+        hits = sorted({m.group(0).lower() for m in re.finditer(BAN, b, re.I)})
+        if hits:
+            out.append(f'FAIL {s} render: prompt {i} uses banned words {hits} (H1, H2, H14: tight tunnels, nothing unreachable, no tabletop)')
     prose = re.sub(r'^```.*?^```', '', text, flags=re.S | re.M)
     d['words'] = len([w for w in prose.replace('|', ' ').split() if re.search(r'[A-Za-z0-9]', w)])  # table cells count, pipes and --- rows do not
     return d

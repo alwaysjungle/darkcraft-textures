@@ -28,7 +28,7 @@ def criteria():
     return '\n'.join(f'{c["n"]}. **{c["name"]}.** {c["q1"]} {c["q2"]}' for c in CATS)
 
 
-BLIND = (f'**Blindness (the point of the exercise).** You may read only: `{A}/BIBLE.md`, `{A}/STYLES.md`, `{A}/CAST.md`, the images in `{A}/refs/styles/` and `{A}/refs/user/`, '
+BLIND = (f'**Blindness (the point of the exercise).** You may read only: `{A}/BIBLE.md`, `{A}/STYLES.md`, `{A}/CAST.md`, the images in `{A}/refs/terrain/`, `{A}/refs/styles/` and `{A}/refs/user/`, '
          f'your own brief `{A}/briefs/{{s}}.md`, your own slice file `{A}/slices/{{s}}.md`, and the files this instruction or your brief names (such as your own slice\'s earlier version). '
          'Do not open, list or search any other file under DarkCraft/ (no other briefs, no other slices, no PLAN.md, no rounds/ files '
          'except the ones named here). You know nothing about the other five slices beyond what your brief says, and you must not guess at them.')
@@ -46,7 +46,7 @@ You are the lane designer for slice {s} of the first area of DarkCraft. Six lane
 
 {BLIND.format(s=s)}
 
-**Read first:** the bible (world, core rules, scale table, hard rules H1-H14, design lessons, material vocabulary, layout and contracts, file format), CAST.md (the user's enemy and boss figures, authoritative), STYLES.md (the shared styles and how each underground slice uses them; the material and colour bar for every surface you plan), the style A photo in `{A}/refs/styles/` and the user's photos in `{A}/refs/user/` (look at them with the Read tool), and your brief `{A}/briefs/{s}.md` (your squares, purpose, edges, ports, elevation band and required metrics).
+**Read first:** the bible (world, core rules, scale table, hard rules H1-H14, design lessons, material vocabulary, layout and contracts, file format), CAST.md (the user's enemy and boss figures, authoritative), STYLES.md (the shared styles and how each underground slice uses them; the material and colour bar for every surface you plan), your slice's terrain references in `{A}/refs/terrain/` (named in your brief) and the user's photos in `{A}/refs/user/` (the two scale exemplars, the rock guides and castle 187; look at them with the Read tool), and your brief `{A}/briefs/{s}.md` (your squares, purpose, edges, ports, elevation band and required metrics).
 
 **Your job:** write `{A}/slices/{s}.md`, a complete plan for your slice that someone could build in 3D from these sheets alone. Plan real numbers: widths, heights, distances, elevations, timings and health in hits. Every hard rule in the bible must hold. Every port must match its contract exactly.
 
@@ -205,7 +205,7 @@ You are a brand-new judge, used once and never again. You have no context at all
 
 Section 0 lists three storyboard renders per slice (arrival, signature set piece, exit or climax) and a top-down space plan, all made from the plan just before judging. View every one with the Read tool. They show how the plan reads, but the sheets are the authority.
 
-**The grids.** All six slices are underground, each on its own local grid. S1 is 12 x 12 squares of 10 units. S2-S5 are 8 x 8 squares of 40 units (320 x 320). S6, the lift, is 8 x 8 squares of 10 units; its ride rises 400 to the lift house and the reveal, where the demo ends. The doll is 1.2 units tall and runs 6 units a second. This area is the playable demo that must sell the game to investors, so judge every slice against a top-tier bar.
+**The grids.** All six slices are underground, each on its own local grid. S1 is 12 x 12 squares of 10 units. S2-S5 are 8 x 8 squares of 20 units (160 x 160). Every map character is 5 units. The underground is a tight tunnel system (H1): judge the squeeze, the glow, the blind corners and the natural hazards against the sheets. S6, the lift, is 8 x 8 squares of 10 units; its ride rises 400 to the lift house and the reveal, where the demo ends. The doll is 1.2 units tall and runs 6 units a second. This area is the playable demo that must sell the game to investors, so judge every slice against a top-tier bar.
 
 **You judge every open category below, two questions each ({len(open_c)} categories, {2 * len(open_c)} verdicts).** Keep each category strictly to its own two questions. Judge each one as if it were the only thing you were hired to check: do not let a strong or weak category colour the next.
 {qs}

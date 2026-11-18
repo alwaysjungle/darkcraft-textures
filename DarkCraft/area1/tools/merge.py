@@ -5,10 +5,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import check  # noqa: E402
 ORDER = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6']  # route order (v3: all underground)
-PURPOSE = {'S1': 'The Wake: wake, tutorial, tutorial elite', 'S2': 'The Felt Hollows: the first vast cavern, the buried village, the first NPC',
-           'S3': 'The Resin Sea: the underground lake, the stilt town, the first mini-boss', 'S4': 'The Needle Keep Shaft: the great climb (castle 187), the second mini-boss',
-           'S5': 'The Sunken Belfry: the gauntlet and the area boss', 'S6': 'The Lift and the Reveal: the ride up and the demo-ending view'}
-WHERE = {'S1': 'local A-L 1-12 (10 u)', 'S2': 'local A-H 1-8 (40 u)', 'S3': 'local A-H 1-8 (40 u)', 'S4': 'local A-H 1-8 (40 u)', 'S5': 'local A-H 1-8 (40 u)', 'S6': 'local A-H 1-8 (10 u)'}
+PURPOSE = {'S1': 'The Wake (ember burrows): wake, tutorial, tutorial elite', 'S2': 'The Web Warren: bone-white web tunnels, glow fungus, the first NPC',
+           'S3': 'The Glow-Water Caves: flooded tunnels over cyan resin, the first mini-boss', 'S4': 'The Needle Keep Shaft: the climb through castle 187, the second mini-boss',
+           'S5': 'The Sunken Belfry: the swamp sump, the gauntlet and the area boss', 'S6': 'The Lift and the Reveal: the ride up the bore and the demo-ending view'}
+WHERE = {'S1': 'local A-L 1-12 (10 u)', 'S2': 'local A-H 1-8 (20 u)', 'S3': 'local A-H 1-8 (20 u)', 'S4': 'local A-H 1-8 (20 u)', 'S5': 'local A-H 1-8 (20 u)', 'S6': 'local A-H 1-8 (10 u)'}
 
 
 def sections(text):
