@@ -30,3 +30,13 @@ The v3 storyboard (18 frames, `archive/area1_v3_caverns/renders/round1/contact_s
 - **Kept:** ports, elevations, the cast, castle 187 in S4 (now wedged in a narrow shaft), RW, WT, the reveal, one blind judge plus one fairness judge.
 
 v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting point.
+
+## Round 0 (v4 design) and round 1 setup
+
+- **Six blind design lanes**, one per slice, each given only its own brief, the bible, STYLES, CAST, its terrain references and the user's photos. All ran on the session model (S1 finished on it by the user's choice; see ruling 5).
+- **Lanes' own repairs, before hand-in:** S2 fixed 2 checker FAILs (word count 3098, 18 `b` characters). S5 fixed 2 FAILs (word count 4304, 14 `B` characters). S1, S3, S4 and S6 handed in clean. The coordinator edited no slice file.
+- **Hard-rule check:** 0 FAIL, 151 ok (`rounds/round1/check_report.txt`).
+- **Renders:** 18 frames, Nano Banana 2.1, rendered as is from each slice's three prompt blocks with the v4 prefix and the per-slice terrain references. No prompt was reworded. Coordinator note: the S5 boss frame uses the slice's terrain references, not the cast photo of #39.
+- **Coordinator tool fixes this round (no design content):** `render.py` gained a `--slice` filter. A missing blank line before "## The slice file" in BIBLE.md broke `merge.py`'s layout extract and was restored. The fairness prompt in `gen.py` now names the single `fairness.json` and the v4 one-judge rule from round 1.
+- **The user saw the plan early:** at the user's request ("send me the plan"), PLAN.md was sent to the user with S1 not yet designed. The user gave no design feedback on it ("much better" was said of the renders).
+- **Round 1 judging:** one brand-new blind judge for all 16 categories, then one fairness judge.

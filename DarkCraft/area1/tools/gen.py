@@ -239,7 +239,7 @@ Include every open category. Reply with one line per category, `<n>: Q1 <G/R>, Q
 def honesty(rnd):
     txt = f"""# The fairness judge (round {rnd})
 
-You are a brand-new agent with no context, used once. You get the world paragraph below, the full plan at `{A}/PLAN_full.md` (the judges got `PLAN.md`, the same plan with the change logs withheld and no process log; the full copy adds both for your audit) and every verdict file `{A}/rounds/round{rnd}/judge_*.json` (from round 2 on this is the single file `judge_all.json`: one blind judge covering every open category, by user ruling). Read nothing else.
+You are a brand-new agent with no context, used once. You get the world paragraph below, the full plan at `{A}/PLAN_full.md` (the judges got `PLAN.md`, the same plan with the change logs withheld and no process log; the full copy adds both for your audit) and the verdict file `{A}/rounds/round{rnd}/judge_all.json` (one blind judge covering every open category, by user ruling; in v4 this holds from round 1). Read nothing else.
 
 Your job is to keep the judging honest and fair, not to judge the level yourself.
 
@@ -258,9 +258,9 @@ Your job is to keep the judging honest and fair, not to judge the level yourself
 **Also:**
 - Flag judges that contradict each other, say which one has the better argument and why, and send any conflict you cannot settle to the priority order: route safety, then fun, then tension, then views, then looks. Name the winner.
 - Name anything important that every judge missed.
-- Audit the process using the process log (in PLAN_full.md). Check too that PLAN.md, the judges' copy, carried no verdict content: was the judging fresh and blind (round 1: one new agent per category; from round 2, by user ruling: one brand-new blind judge for all open categories; never reused across rounds)? Watch for a single judge letting one category's verdict bleed into another. Did the orchestrator fix only one problem per RED last round, update every sheet, re-check the hard rules and report real numbers (compare the log's claims with the plan's hard-rule check and change logs)? If you find any shortcut, set `process_ok` to false, which means the round is redone.
+- Audit the process using the process log (in PLAN_full.md). Check too that PLAN.md, the judges' copy, carried no verdict content: was the judging fresh and blind (by user ruling, one brand-new blind judge for all open categories every round, from v4 round 1; never reused across rounds)? Builders (design lanes and fix agents) run on a different model from the judges by user ruling 5 in the process log; that is not a shortcut. Watch for a single judge letting one category's verdict bleed into another. Did the orchestrator fix only one problem per RED last round, update every sheet, re-check the hard rules and report real numbers (compare the log's claims with the plan's hard-rule check and change logs)? If you find any shortcut, set `process_ok` to false, which means the round is redone.
 
-**Write JSON** to `{A}/rounds/round{rnd}/{"fairness" if int(rnd) >= 2 else "honesty"}.json`:
+**Write JSON** to `{A}/rounds/round{rnd}/fairness.json`:
 ```json
 {{"round": {rnd},
  "rulings": [{{"judge": 1, "q": 1, "original": "GREEN or RED", "ruling": "UPHELD or DOWNGRADED or STRUCK", "reason": "one line", "fix_problem": "UPHELD RED or DOWNGRADED: the single worst problem to fix; otherwise null", "fix_spot": "exact spot or null"}}],
@@ -268,9 +268,9 @@ Your job is to keep the judging honest and fair, not to judge the level yourself
  "missed_by_all": ["..."],
  "process_audit": {{"process_ok": true, "findings": ["..."]}}}}
 ```
-Include a ruling for every verdict in every judge file. Reply with one line: `{'fairness' if int(rnd) >= 2 else 'honesty'}: <U> upheld, <D> downgraded, <S> struck, process_ok <true/false>`.
+Include a ruling for every verdict in every judge file. Reply with one line: `fairness: <U> upheld, <D> downgraded, <S> struck, process_ok <true/false>`.
 """
-    w(rnd, 'fairness.md' if int(rnd) >= 2 else 'honesty.md', txt)
+    w(rnd, 'fairness.md', txt)
 
 
 BUDGET = {'blindjudge': 40, 'fairness': 35, 'vote': 15, 'design': 45, 'fix': 35, 'repair': 20, 'audit': 15, 'judge': 25, 'honesty': 30}

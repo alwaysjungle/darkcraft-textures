@@ -130,7 +130,7 @@ The user built these figures as craft maquettes for Area 1. They override any la
 
 | slice | grid | name | purpose |
 |---|---|---|---|
-| S1 | local A-L 1-12 (10 u) | (unnamed) | The Wake (ember burrows): wake, tutorial, tutorial elite |
+| S1 | local A-L 1-12 (10 u) | The Wake | The Wake (ember burrows): wake, tutorial, tutorial elite |
 | S2 | local A-H 1-8 (20 u) | The Web Warren | The Web Warren: bone-white web tunnels, glow fungus, the first NPC |
 | S3 | local A-H 1-8 (20 u) | The Glow-Water Caves | The Glow-Water Caves: flooded tunnels over cyan resin, the first mini-boss |
 | S4 | local A-H 1-8 (20 u) | The Needle Keep Shaft | The Needle Keep Shaft: the climb through castle 187, the second mini-boss |
@@ -168,6 +168,9 @@ Each lane knows only its own two ports, the elevation at each, and what the slic
 
 Each slice's storyboard (arrival, signature set piece, exit or climax), rendered before judging with the shared style references. The sheets are the authority; a render only shows how the plan reads. View them with the Read tool:
 
+- S1 frame 1: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S1_1.jpg`
+- S1 frame 2: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S1_2.jpg`
+- S1 frame 3: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S1_3.jpg`
 - S2 frame 1: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S2_1.jpg`
 - S2 frame 2: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S2_2.jpg`
 - S2 frame 3: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S2_3.jpg`
@@ -236,7 +239,29 @@ Each slice's storyboard (arrival, signature set piece, exit or climax), rendered
 ### Hard-rule check (tools/check.py, real numbers)
 
 ```
-FAIL S1: slices/S1.md is missing
+ok   S1 H12: 2734 words outside fenced blocks (cap 3000)
+ok   S1 cast/rest: map has 1 x "@" (allowed 1-1)
+ok   S1 cast/rest: map has 2 x "+" (allowed 1-2)
+ok   S1 cast/rest: map has 1 x "b" (allowed 1-1)
+ok   S1 H4 port P1 at F1 north: map chars >> (need ">")
+ok   S1 H4 port P1 elevation at F1: -580 (contract -580 +-3)
+ok   S1 metric wake_to_P1 = 350 (allowed 150-400)
+ok   S1 metric main_route_max_drop = 1 (allowed 0-3)
+ok   S1 metric pin_cushions = 2 (allowed 1-2)
+ok   S1 metric elite_runback = 20 (allowed 0-60)
+ok   S1 metric items = 5 (allowed 3-7)
+ok   S1 metric enemy_types = 4 (allowed 1-4)
+ok   S1 metric max_chamber_span = 20 (allowed 5-30)
+ok   S1 metric longest_sightline = 25 (allowed 5-30)
+ok   S1 metric glimpse_length = 48 (allowed 10-60)
+ok   S1 metric blind_corners = 9 (allowed 6-99)
+ok   S1 metric dark_threats = 4 (allowed 3-99)
+ok   S1 metric max_dark_gap = 12 (allowed 0-15)
+ok   S1 metric natural_hazards = 7 (allowed 3-99)
+ok   S1 metric pitfalls = 2 (allowed 1-99)
+ok   S1 H10 all 98 IDs are defined in their home sheets
+ok   S1 H10 squares agree for 86 IDs listed in square columns
+ok   S1 H10 route table cumulative distances add up (end 350)
 ok   S2 H12: 2985 words outside fenced blocks (cap 3000)
 ok   S2 cast/rest: map has 2 x "+" (allowed 1-3)
 ok   S2 cast/rest: map has 1 x "N" (allowed 1-1)
@@ -363,14 +388,65 @@ ok   S6 metric natural_hazards = 4 (allowed 1-99)
 ok   S6 H10 all 70 IDs are defined in their home sheets
 ok   S6 H10 squares agree for 47 IDs listed in square columns
 ok   S6 H10 route table cumulative distances add up (end 456)
-== 1 FAIL, 126 ok
+ok   AREA H5 pin cushions = 10 (allowed 6-12)
+ok   AREA H6 friendly NPCs = 1 (allowed 1-3)
+info AREA pois:  (total 0)
+info AREA items: S1=5, S2=9, S3=8, S4=8, S5=6, S6=3 (total 39)
+info AREA enemy_types: S1=4, S2=4, S3=5, S4=5, S5=5, S6=3 (total 26)
+info AREA enemy_placements: S1=10, S2=14, S3=11, S4=11, S5=16, S6=6 (total 68)
+info AREA route_length: S1=350, S2=530, S3=463, S4=538, S5=490 (total 2371)
+== 0 FAIL, 151 ok
 ```
 
 ## 1. Map
 
-### 1.S1 S1: (unnamed)
+### 1.S1 S1: The Wake
 
-(missing)
+Extras: `f` glimpse fissure (seen through, never walked), `n` burners' niche, `k` kiln wall (S1.A01). `b` marks the elite arena, the kiln floor (E2-F3). One character is 5 units.
+
+```map
+##########>>############
+#######kkk^^k###########
+#######k....k.....E.####
+#######k....$.####..n###
+#######k..b.kT####n.####
+#######k....?.#####.n###
+#######kkkDkk.#####.####
+#########.....####n.####
+#########f.H######T.####
+#########f+..ETE.E.E####
+#########f#.############
+#########f#^############
+##########f.EO.$########
+##########...___########
+############T___########
+############...E..######
+#############.?##.######
+############$.###.######
+#######.E...###.D+######
+##...##T#$#.###H########
+##.@....##......########
+##...#####TETE##########
+########################
+########################
+```
+
+```elev
+-592 -592 -592 -590 -590 -580 -590 -594 -594 -594 -595 -595
+-592 -592 -592 -590 -590 -590 -594 -594 -594 -594 -595 -596
+-594 -594 -594 -590 -590 -590 -593 -594 -594 -595 -596 -597
+-596 -596 -596 -592 -592 -592 -592 -595 -596 -597 -597 -598
+-600 -600 -600 -600 -600 -600 -600 -600 -599 -599 -599 -599
+-603 -603 -603 -603 -603 -603 -603 -603 -602 -600 -600 -600
+-605 -605 -605 -605 -605 -605 -606 -606 -606 -606 -606 -606
+-608 -608 -608 -608 -608 -607 -607 -608 -608 -608 -608 -608
+-612 -612 -612 -612 -612 -610 -609 -609 -609 -610 -610 -610
+-620 -620 -619 -618 -617 -615 -614 -610 -610 -610 -610 -610
+-620 -620 -620 -619 -618 -616 -615 -614 -612 -612 -612 -612
+-620 -620 -620 -620 -619 -617 -616 -615 -614 -614 -614 -614
+```
+
+A rising loop: east along the tutorial, north to pin cushion 1, west past the Ember Gulf to pin cushion 2, the long way up the Breathing Flue, back west along the kiln's flank to its yard, where a kicked ladder drops to pin cushion 2. Edges are charcoal bedrock except P1.
 
 ### 1.S2 S2: The Web Warren
 
@@ -616,9 +692,28 @@ Solid squares carry their row's level.
 
 ## 2. Cross-sections
 
-### 2.S1 S1: (unnamed)
+### 2.S1 S1: The Wake
 
-(missing)
+```text
+S1.C01  Low Seam (D11, looking east)        S1.C02  Breathing Flue (J4, looking north)
+   roof strata, 2.4 up, ember seam             roof 3.0, seam ribs every 3
+  ########################                    ##########################
+  #~~~ember seam~~~~~~~~#  2.4               #  niche  |            #  3.0
+  #        doll 1.2      #                   #[1.5 deep|  exhale -> #
+  #____ash drift 0.3_____#                   #_1.6 high|____________#
+     3.0 wide, floor -619                       3.5 wide, ramp 1:7, -597
+S1.C03  Gulf ledge (G8, looking north)
+  wall | solid ledge 2.4 | crumble strip 0.8 | drop 12.0 to live coal (Ember Gulf, 10 x 10)
+  -607  roof 4.5          cracks glow orange   lethal (> 8)
+S1.C04  Kiln, north-south through the door (F4 -> F1)
+  cavity roof -575 ......................................................
+  chimney 4 wide  |  dome crown 10.5 inside, 12 outside (-578)        :
+  stair -590->-580|  arena floor -590, 20 across, wall 5 thick, hoops   :
+  P1 -580 <-------+  door 2.6 x 3.2, 10 steps of 0.2 up from yard -592   :
+                     yard -592 | ladder 8.0 down | pin cushion 2 -600
+S1.C05  Yard to pin cushion 2 (F4 -> F5): lip -592, iron guide straps,
+  ladder 8.0 (32 rungs at 0.25), shaft 2.5 x 2.5, floor -600.
+```
 
 ### 2.S2 S2: The Web Warren
 
@@ -872,9 +967,41 @@ natural chimney rising NE 49 to the ice gallery's flank at -32 (S6.V01).
 
 ## 3. Route table
 
-### 3.S1 S1: (unnamed)
+### 3.S1 S1: The Wake
 
-(missing)
+Width 3.0-5.0 unless noted; no jump needed; the only drop is a 1.0 step down at S1.R05.
+
+| ID | square | elev | what happens | beat | leg distance | cumulative distance |
+|---|---|---|---|---|---|---|
+| S1.R01 | B11 | -620 | Wake in the Burn Heap (15 x 15, roof 3.5): the doll claws out of warm ash among burnt husks. | teach | 0 | 0 |
+| S1.R02 | C11 | -620 | Kick down the charred board (S1.A05). Low Seam, 3.0 wide, 2.4 high: run. | teach | 10 | 10 |
+| S1.R03 | D10 | -618 | Blind bend; harmless vent S1.H01 teaches the breath and the roll. | teach | 15 | 25 |
+| S1.R04 | E10 | -617 | S1.E01 asleep: backstab. A ledge 0.5 up holds S1.I01: jump. | teach | 10 | 35 |
+| S1.R05 | F11 | -616 | Blind 1.0 step down into the Husk Pit (12 x 8): S1.E02; spike bed S1.H03. | teach | 20 | 55 |
+| S1.R06 | G11 | -615 | Shallow ash sink S1.H02; S1.E03 in the dark beside it. | test | 15 | 70 |
+| S1.R07 | H10 | -610 | Ladder 4.0 up a hot chimney; blind top. | teach | 15 | 85 |
+| S1.R08 | I10 | -610 | Lever lifts the grate (S1.A03): pin cushion 1. | rest | 10 | 95 |
+| S1.R09 | I9 | -609 | Blind rise north. | danger | 10 | 105 |
+| S1.R10 | H8 | -608 | Spike Gallery, 4 wide, 25 long, 6 x 10 at the fight: Gabbion S1.E04; S1.Q01. | test | 15 | 120 |
+| S1.R11 | G8 | -607 | Gulf ledge: 2.4 solid beside a 0.8 crumble strip (S1.H04) over a 12.0 drop. | danger | 10 | 130 |
+| S1.R12 | G7 | -606 | Blind corner: S1.E05 lunges from a dark recess; spur S1.Q02. | twist | 10 | 140 |
+| S1.R13 | F7 | -605 | GLIMPSE S1.V01. | reveal | 10 | 150 |
+| S1.R14 | F6 | -603 | Stair, 15 risers of 0.2, treads 0.5; blind. | rest | 10 | 160 |
+| S1.R15 | F5 | -600 | Pin cushion 2; a ladder hangs pulled up in the shaft above. | rest | 10 | 170 |
+| S1.R16 | G5 | -600 | Smoulder Run, 5 wide: S1.E06 bursts from an ash mound. | test | 15 | 185 |
+| S1.R17 | H5 | -600 | Deep ash sink S1.H05; S1.E07 rises behind. | twist | 10 | 195 |
+| S1.R18 | I5 | -599 | Watcher S1.E08; its flare wakes S1.E09. | danger | 10 | 205 |
+| S1.R19 | J5 | -599 | Flue foot (10 x 10): S1.E09 by the bellows vent S1.H06; blind turn north. | test | 10 | 215 |
+| S1.R20 | J4 | -597 | SIGNATURE: the Breathing Flue, niches 1-2. | danger | 15 | 230 |
+| S1.R21 | J3 | -595 | 20-degree bend, roof dips to 2.4; niches 3-4. | twist | 15 | 245 |
+| S1.R22 | J2 | -594 | Draught Mouth (8 x 8): S1.E10, seen only on exhales; blind turn west. | danger | 10 | 255 |
+| S1.R23 | H2 | -594 | Soot Gallery, 3 wide, cooling, empty. | rest | 25 | 280 |
+| S1.R24 | G3 | -593 | Hot Flank, 2.5 wide against the kiln wall; ports S1.H07; S1.Q03; blind turn south. | danger | 15 | 295 |
+| S1.R25 | F4 | -592 | The yard, empty; tar drips lead in. Kick the ladder down (S1.Q04). | reveal | 15 | 310 |
+| S1.R26 | F3 | -590 | Thread Veil; the Coal-Cage Warden S1.E11. | danger | 15 | 325 |
+| S1.R27 | F1 | -580 | Damper opens; chimney stair spirals up; P1. | rest | 25 | 350 |
+
+Blind corners: S1.R03, S1.R05, S1.R07, S1.R09, S1.R12, S1.R14, S1.R19, S1.R22, S1.R24 (9). Dark threats: S1.E03, S1.E05, S1.E06, S1.E10. Glow pools 3-8 across every 8-12; longest dark gap 12 (S1.R23).
 
 ### 3.S2 S2: The Web Warren
 
@@ -1016,9 +1143,19 @@ The main route never drops and needs no jump.
 
 ## 4. Sightlines and vistas
 
-### 4.S1 S1: (unnamed)
+### 4.S1 S1: The Wake
 
-(missing)
+Eye height 1.0.
+
+| ID | square | from / to | length | shows |
+|---|---|---|---|---|
+| S1.V01 | F7 | GLIMPSE: alcove at S1.R13, north up a fissure 0.5 wide, 6 high | 48 | The yard's glow at 25; the Warden pacing at the kiln door at 32, coal chest pulsing; the dome crown and its ring of glowing ports at 48. Four steps long; reached 160 later. |
+| S1.V02 | H8 | Spike Gallery, east to west | 25 | Longest main-route line. |
+| S1.V03 | J4 | Flue foot to the bend, on an exhale | 22 | The lower leg lit red for 2 s. |
+| S1.V04 | F4 | Yard through the door | 20 | The Warden's back at the grate. |
+| S1.V05 | F4 | Down the shaft | 8 | Pin cushion 2: where you rested. |
+| S1.V06 | G3 | Hoop ledge over the Hot Flank | 20 | The kiln flank glowing through cracks. |
+| S1.V07 | F1 | Chimney top, down | 10 | The kiln's glow dying. |
 
 ### 4.S2 S2: The Web Warren
 
@@ -1095,9 +1232,22 @@ Other main-route sightlines are at most 25 (bends every 9-11, veils every 26 or 
 
 ## 5. Materials
 
-### 5.S1 S1: (unnamed)
+### 5.S1 S1: The Wake
 
-(missing)
+| ID | square | landform, then material, then behaviour |
+|---|---|---|
+| S1.M01 | B11 | Low tunnels of charred black strata in beds 0.3-1.2 thick (`cardboard_charred_black` as bedrock); split faces show fluting behind (L40); edges flake. |
+| S1.M02 | C11 | Floors of soft grey ash drifting over charcoal benches (`ash_soot_charcoal`), feathered into the wall foot (L63); holds footprints. |
+| S1.M03 | D10 | Ember seams and lava trickles in cracks 0.1-0.4 wide (`embers_glowing`): glow pools 3-8 across that brighten on each exhale. |
+| S1.M04 | F11 | Stake fields of charred wood (`matchstick_charred`: 0.15 thick, 0.8-1.6 tall, pale cores at the splits). |
+| S1.M05 | G8 | Brittle charcoal crust over voids (`ash_soot_charcoal` plates), cracked, orange beneath; sheds flakes under weight. |
+| S1.M06 | D10 | Vent throats: porous fused-ash chimneys 0.6-1.5 tall (`ash_soot_charcoal` over `clay_earthenware_cracked` grit); smoke hangs like carded black wool (`wool_roving_needlefelt`). |
+| S1.M07 | G7 | Ember Gulf: a pit floored with live coal under a skin of ash (`embers_glowing`). |
+| S1.M08 | H2 | Cooler strata near the exit: scorched tan beds (`kraft_paper_singed`) between the black. |
+| S1.M09 | F3 | Kiln: courses of charred logs (`matchstick_charred`) daubed in ash clay; rusted hoops and door (`iron_rusted`); hinges of `wire_baling_singed`. |
+| S1.M10 | F4 | Ladder and grate frame: charred beams (`matchstick_charred`) lashed with `rope_jute_twine`. |
+| S1.M11 | B11 | Husks: scorched burlap (`burlap_coarse_tan`, `hessian_heavy_rough`), stuffing (`fiberfill_polyester`) showing through burns. |
+| S1.M12 | I10 | Pin cushions: grey felt mounds (`felt_pressed_grey`) bristling with nickel pins (`pin_safety_nickel`). |
 
 ### 5.S2 S2: The Web Warren
 
@@ -1186,9 +1336,16 @@ Geology: C5 a roof collapse; C7 an eroded old pour channel, walls undercut 0.6; 
 
 ## 6. Structures and support
 
-### 6.S1 S1: (unnamed)
+### 6.S1 S1: The Wake
 
-(missing)
+| ID | square | elev | what it is | support | H14 |
+|---|---|---|---|---|---|
+| S1.A01 | F3 | -590 | LANDMARK, the Charcoal Kiln: corbelled dome 30 across, 12 high outside (10.5 inside), walls 5 thick, filling its cavity (roof -575); chimney 4 wide, 10 high, stair spiralling inside; door 2.6 x 3.2; eight ports 1.0 square. | Base ring of squared charcoal blocks on a bedrock bench; courses oversail 0.3; three iron hoops take the spread; chimney on an iron ring beam; door on strap hinges pinned through the hoops. | (a) arena and chimney, S1.R26-S1.R27; (b) log-end tiers, S1.Q03; (c) S1.Q03; (d) S1.I03; (f) the link to P1. |
+| S1.A02 | F4 | -592 | Yard ladder: charred timber, 8.0 long, 0.6 wide, rungs 0.25, hooked up at the lip. | Two iron staples; kicked, it slides down iron guide straps. | Shortcut S1.Q04. |
+| S1.A03 | I10 | -610 | Grate 1.2 x 2.0 in charred beams; lever in a bracket. | Coal-basket counterweight on a chain over a roof pulley. | Used. |
+| S1.A04 | G9 | -609 | Burners' Shrine: niche 6 x 5, carved ledge. | Cut from bedrock. | Reward S1.I02. |
+| S1.A05 | C11 | -620 | Board 2.2 x 1.4 propped across the mouth. | On a wedge; kicked, it falls across a 0.8 trench as a step. | Used. |
+| S1.A06 | J4 | -597 | Four niches 1.5 deep, 1.4 wide, 1.6 high, 8-9 apart. | Cut under a harder bed that serves as lintel. | Used. |
 
 ### 6.S2 S2: The Web Warren
 
@@ -1258,9 +1415,28 @@ L53: a squat square tower, hipped roof, no spires; S4's castle is needle-spired.
 
 ## 7. Hazards and traps
 
-### 7.S1 S1: (unnamed)
+### 7.S1 S1: The Wake
 
-(missing)
+The Breath (this slice's own mechanic): one slice-wide 8.0 s cycle with a 2.0 s exhale drives every vent, port and seam, so the player sees most when it is most dangerous. Doll health is 10; damage is out of 10.
+
+```text
+Breathing Flue timing (S1.H06), one 8.0 s cycle
+t 0.0-2.0  tell: foot seams dull red -> orange, bellows groan, ash lifts
+t 2.0      front leaves the foot vent at 7 u/s (doll runs 6)
+t 2.0-7.0  front climbs 35 units; any point is inside it for 2.0 s
+t 7.0-8.0  calm, dark, seams only; then the next tell
+niches every 8-9 units = 1.5 s at a run; about 6.0 s of calm at each niche
+```
+
+| ID | square | elev | what | tell (H8) | effect | paired threat |
+|---|---|---|---|---|---|---|
+| S1.H01 | D10 | -618 | Vents: fused-ash chimneys on the cycle. | 1.5 s: throat brightens, groan, ash lifts; read at 10. | First (S1.R03) pushes 1.5, no damage; later 2, push 2. | Teach only. |
+| S1.H02 | G11 | -615 | Shallow ash sink, 0.8 deep, 3 across. | Smoke wisps, red under-glow; read at 8. | Wade at 2 u/s; 1 per 2 s. | S1.E03. |
+| S1.H03 | F11 | -616 | Spike bed 3 x 5. | Pale stake cores in seam light; read at 12. | 2 on contact. | S1.E02's swipe pushes 1.0 toward it. |
+| S1.H04 | G8 | -607 | PITFALL: crumble strip 0.8 on the Gulf ledge, 12.0 drop. | Glowing cracks, falling flakes; read at 10; gives way 1.0 s after weight. | Death; thread on the ledge. | S1.E05 ahead. |
+| S1.H05 | H5 | -600 | PITFALL: deep ash sink, 2.0 deep, 3 x 4. | Wisps, a flat patch, rim glow; read at 8; taught by S1.H02. | 1 per s; climb out in 1.5 s. | S1.E06, S1.E07. |
+| S1.H06 | J5 | -599 | Breathing Flue: each exhale runs up the Flue as a front of heat (timing above). | 2.0 s tell; the front lights the way ahead. | 3, knockback 3; niches safe. | S1.E10 at the top. |
+| S1.H07 | G3 | -593 | Kiln ports, 2, into the Hot Flank. | Mouths brighten 1.5 s; read at 10. | 2, push 2. | None: too tight to fight. |
 
 ### 7.S2 S2: The Web Warren
 
@@ -1328,9 +1504,30 @@ Threats wait by hazards: E02 slabs (C3), E05 deep ford (C6), E04 skins (D7), E09
 
 ## 8. Enemy sheet
 
-### 8.S1 S1: (unnamed)
+### 8.S1 S1: The Wake
 
-(missing)
+Health in +0 light hits (a heavy counts 2). All from CAST.md.
+
+| ID | figure | health | moves and tells | S1 behaviour |
+|---|---|---|---|---|
+| S1.ET01 | Shambling Scraps-Grunt (CAST 34) | 4 | Overhead: raised 1.0 s, 2, parryable, 1.2 s recovery. Swipe: 0.7 s, 1.5. | Warms at seams; some lie as ash mounds, button eyes glinting at 6. |
+| S1.ET02 | Tar-Bucket Gabbion Grunt (CAST 23) | 9 | Thrust: drawn back 0.9 s, reach 3.5, 3. Overhead: raised 1.4 s, 4, 1.8 s recovery. Walks 2 u/s. | Heat-proof: walks through vents; its coal flares for 2 s on every exhale. |
+| S1.ET03 | Tallow-Torch Watcher (CAST 36) | 5 | WT: 1.0 s flare is the alarm, wakes allies within 15, a hit staggers. Sweep: over the shoulder 0.8 s, 2. Pull: levelled 0.6 s, drags 2. | Its candle is a moving glow pool. |
+| S1.ET04 | Coal-Cage Warden, elite Gabbion variant | 26 | Sheet 9. | Tutorial elite. |
+
+| ID | type | square | elev | purpose | combat space |
+|---|---|---|---|---|---|
+| S1.E01 | S1.ET01 | E10 | -617 | Teach backstab: asleep at a seam. | 6 x 6 |
+| S1.E02 | S1.ET01 | F11 | -616 | Teach attack, block, parry: its first 3 swings are overheads. | 12 x 8 |
+| S1.E03 | S1.ET01 | G11 | -615 | Dark threat: recess by S1.H02; eyes glint at 6. | 6 x 8 |
+| S1.E04 | S1.ET02 | H8 | -608 | Test: the first heavy, between stake fields. | 6 x 10 |
+| S1.E05 | S1.ET01 | G7 | -606 | Twist, dark threat: lunges as the ledge ends; club scrapes 1.0 s before. | 6 x 8 |
+| S1.E06 | S1.ET01 | G5 | -600 | Dark threat: its mound bursts 1.5 s after the player comes within 4. | 5 x 10 |
+| S1.E07 | S1.ET01 | H5 | -600 | Twist: a second mound rises behind, by S1.H05. | 5 x 10 |
+| S1.E08 | S1.ET03 | I5 | -599 | Danger: kill it in the flare or S1.E09 wakes. | 5 x 10 |
+| S1.E09 | S1.ET02 | J5 | -599 | Test: fights inside the bellows vent's breath, unharmed. | 10 x 10 |
+| S1.E10 | S1.ET02 | J2 | -594 | Twist, dark threat: seen only on exhales; walks down through the next one. | 8 x 8 |
+| S1.E11 | S1.ET04 | F3 | -590 | The elite, at the kiln grate. | 20 round |
 
 ### 8.S2 S2: The Web Warren
 
@@ -1461,9 +1658,21 @@ No offscreen hits: every roost catches glow, and every Burrower shows beads or a
 
 ## 9. Boss sheet
 
-### 9.S1 S1: (unnamed)
+### 9.S1 S1: The Wake
 
-(missing)
+**S1.E11, the Coal-Cage Warden (S1.ET04), tutorial elite, F3, -590.** An elite Gabbion Grunt (CAST 23), same materials and boxy silhouette, 3.2 tall: a cage of rusted welded mesh packed with live coal that glows through the wire, an upturned copper thimble head brimming with burning tar, thick bundled wire limbs hung with scorched burlap, a rusted iron kiln-door slab strapped to its left arm as a shield, and a forked match-head pole 4.5 long. Health 26. Frontal light hits on the shield are blocked.
+
+| move | wind-up (tell) | damage | answer | punish window |
+|---|---|---|---|---|
+| Fork thrust | pole drawn back 0.9 s | 3, reach 4.5 | roll sideways | 1.2 s |
+| Shield bash | shield drawn in 0.6 s | 1.5 + stagger, reach 2 | block or roll back | 0.8 s |
+| Overhead slam | raised 1.3 s, coal brightens | 4, crack radius 2 | roll forward past it | 1.8 s, its back |
+| Stoke | fork plunged into its chest 1.2 s | none; fork burns 10 s, +1 fire, 2 s burning line | hit it during the plunge: stagger | 1.2 s |
+| Chest exhale (phase 2, at 13 health) | cage glows white 2.0 s | 4, cone 6 long, 60 degrees | get behind or beside | slumps 3.0 s, back cage open: critical worth 6 |
+
+Phase 2: the kiln breathes with it. Four floor grates 1.5 across, 5 from the centre on the diagonals, glow 2.0 s before each 2.0 s exhale on the 8 s cycle (2 damage).
+Arena: the kiln floor, round, 20 across, dome 10.5 high, packed ash over charcoal, centre 10 clear, no pillars; eight wall ports cast glow pools 3 across. Entrance: the empty yard, the tar trail, its back framed in the door (S1.V04), ten steps up, the Thread Veil. Exit: the iron damper in the north wall grinds open on its death.
+Difficulty: 1-3 tries; every move uses a lesson from S1.R03-S1.R07 (roll, block, parry-free punish, backstab). Runback: 20 from pin cushion 2 (S1.Q04), no enemies, no drop over 3.0, no trap. Drop: S1.I05 and 800 thread.
 
 ### 9.S2 S2: The Web Warren
 
@@ -1558,9 +1767,14 @@ None in this slice.
 
 ## 10. NPC and pin cushion sheet
 
-### 10.S1 S1: (unnamed)
+### 10.S1 S1: The Wake
 
-(missing)
+NPC: None in this slice (the area's first NPC is in S2).
+
+| pin cushion | square | elev | cumulative | why it is relief |
+|---|---|---|---|---|
+| 1, the Ash Niche (S1.R08) | I10 | -610 | 95 | After the whole tutorial gauntlet; the lever grate lifts on the first cool, quiet room, seams dimmed to a glow. |
+| 2, the Stokers' Niche (S1.R15) | F5 | -600 | 170 | After the Gulf ledge and the glimpse; the pulled-up ladder overhead promises the way back. 75 walking from cushion 1, no shorter path. |
 
 ### 10.S2 S2: The Web Warren
 
@@ -1616,9 +1830,15 @@ None in this slice. The boss is dead and no forced fight follows S6.E03, so S5's
 
 ## 11. Item sheet
 
-### 11.S1 S1: (unnamed)
+### 11.S1 S1: The Wake
 
-(missing)
+| ID | square | elev | item | moveset or effect | description (story) | found by |
+|---|---|---|---|---|---|---|
+| S1.I01 | E10 | -617 | Singed Skein | 150 thread. | "Pulled from a doll that burned. The fire spared the thread; it does not care whose it was." | Jump-teach ledge |
+| S1.I02 | G9 | -609 | Stoker's Poker | Weapon, bent iron kiln poker, jute grip. Light: short hooked thrusts. Heavy: hook and wrench (1.2 s) that drags a shield aside. To +3. | "The burners raked dolls into the fire with these. One kept his when the fire took him too." | Secret S1.Q01 |
+| S1.I03 | G2 | -585 | Ash-Wrapped Hood | Armour: heat damage -1 per hit; physical defence -5%; weight 1.5. | "Burners packed their hoods with ash to stand the kiln. They stood it a long time." | Climb S1.Q03 |
+| S1.I04 | H7 | -606 | Steel Pin | Upgrade material, one weapon to +1. | "The makers' pins. They held the world together, once." | Risky spur S1.Q02 |
+| S1.I05 | F3 | -590 | Warden's Fork | Weapon, forked match-head spear, reach 2.6. Light: twin-tine thrusts. Heavy: strikes it alight on the ground (1.0 s); next 3 swings +1 fire. To +3; below the area boss's drop. | "It fed the kiln with this. Every doll went in on its tines, but one." | Elite drop |
 
 ### 11.S2 S2: The Web Warren
 
@@ -1683,9 +1903,14 @@ All are starting-class side-grades.
 
 ## 12. Secrets and side routes
 
-### 12.S1 S1: (unnamed)
+### 12.S1 S1: The Wake
 
-(missing)
+| ID | square | elev | what | tell | reward |
+|---|---|---|---|---|---|
+| S1.Q01 | H9 | -609 | Soft ash wall in the Spike Gallery; one hit opens a crawl 2.0 high, 10 long, to the Burners' Shrine (S1.A04, G9). | Smoke drifts into it, seen at 6. | S1.I02 |
+| S1.Q02 | G7 | -606 | Spur (`O`) 1.2 wide, 15 long, along the Gulf's north lip; its outer half is crumble strip. | The H04 cracks, seen at 10. | S1.I04 |
+| S1.Q03 | G3 | -593 | Behind a soot drape in the Hot Flank, the kiln's log-end tiers step up 0.5 at a time, 8 high, to the top hoop ledge (1.2 wide). | Drape sways in each exhale. | S1.I03; vantage S1.V06 |
+| S1.Q04 | F4 | -592 | SHORTCUT: kick the yard ladder down to pin cushion 2, 8 below. | Hooked ladder seen from S1.R15. | Runback about 150 to 20 |
 
 ### 12.S2 S2: The Web Warren
 
@@ -1736,9 +1961,21 @@ All are starting-class side-grades.
 
 ## 13. Dressing and story
 
-### 13.S1 S1: (unnamed)
+### 13.S1 S1: The Wake
 
-(missing)
+The makers burned the dolls they did not want here; their coal-dolls still tend the fire. You are the one that did not catch.
+
+| ID | square | beat |
+|---|---|---|
+| S1.D01 | J4 | SIGNATURE: the Breathing Flue. Every 8 s the land exhales a glowing front of heat up a low rising tunnel, faster than a run, lighting it red for 2 s; the doll dashes niche to niche between breaths, and each breath shows the Gabbion waiting at the top. |
+| S1.D02 | B11 | Burn Heap: 40 burnt doll husks in the ash; you wake among them. |
+| S1.D03 | H8 | A path worn in the ash by Gabbions hauling coal toward the kiln; broken iron rakes and sieves. |
+| S1.D04 | F4 | Yard: hundreds of tally scratches on the door jambs; husks queued facing the door. |
+| S1.D05 | F3 | Kiln: a floor grate choked with half-burnt husks; the Warden is feeding one in when you enter. |
+| S1.D06 | G9 | The burner husk on the shrine holds a poker across its knees. |
+| S1.D07 | F1 | Chimney: soot handprints of climbing dolls stop at the damper; past it, one pale strand of web drifts down. |
+
+Rhythm: teach (S1.R01-S1.R07), rest (S1.R08), danger and twist (S1.R09-S1.R12), reveal (S1.R13), rest (S1.R15), test (S1.R16-S1.R19), signature (S1.R20-S1.R22), rest (S1.R23), dread (S1.R24-S1.R25), elite, quiet climb (S1.R27).
 
 ### 13.S2 S2: The Web Warren
 
@@ -1822,9 +2059,21 @@ The tallow sextons, the makers' bell-ringers, held their sinking belfry out of t
 
 ## 14. Sketches
 
-### 14.S1 S1: (unnamed)
+### 14.S1 S1: The Wake
 
-(missing)
+S1.K01 the arrival (S1.R01), S1.K02 the signature (S1.R20), S1.K03 the climax (S1.R26).
+
+```prompt
+Close behind a small burlap knight doll with button eyes as it rises from a drift of warm grey ash in a low burrow, the roof three doll-heights above. Around it lie heaps of burnt dolls, scorched sackcloth and blackened stuffing half sunk in the ash. The burrow walls are charred black strata in thick layered beds, split and flaking, seamed with thin cracks of glowing red-orange embers that cast small pools of light; everything beyond the pools is lost in darkness. Ahead, the only way out is a tunnel mouth six doll-widths wide, blocked by a charred plank propped on a wedge. A thin ribbon of black smoke curls from a porous ash vent in the floor. Heavy, grounded, dangerous, melancholy, cinematic, vast against the doll.
+```
+
+```prompt
+Low behind the burlap knight doll pressed into a narrow recess cut in the wall of a steep rising tunnel, the roof barely two and a half doll-heights above. A front of glowing heat and smoke rolls up the tunnel past it, lighting the whole passage red-orange for one moment: charred black strata in layered beds, ribs of ember seams, grey ash lifting off the floor, more recesses spaced up the slope. At the far bend, lit by the blast, a hulking brute stands unharmed in the heat, its body a cage of rusted wire packed with glowing coal, its head an upturned copper thimble brimming with black tar, a long pole in its hand. Beyond the light, darkness. Oppressive, dangerous, cinematic, immense scale.
+```
+
+```prompt
+Inside a low domed kiln of stacked charred logs bedded in grey ash, seventeen doll-heights across, the black dome close overhead and a ring of square draught holes glowing orange around its base. The burlap knight doll stands small at the top of the doorway steps, a hanging curtain of grey tangled thread behind it. Across the ash floor a towering warden nearly three times its height turns from an iron floor grate choked with half-burnt dolls: a body of rusted wire cage packed with live glowing coal, a burning tar head in an upturned copper thimble, a slab of rusted iron door strapped to one arm as a shield, a long pole tipped with a forked charred match head. Heat shimmer, smoke under the dome, deep shadow, dread.
+```
 
 ### 14.S2 S2: The Web Warren
 
@@ -1928,9 +2177,30 @@ From just behind a small burlap doll knight in a dim stone winding room, rough t
 
 ## 15. Ports and metrics
 
-### 15.S1 S1: (unnamed)
+### 15.S1 S1: The Wake
 
-(missing)
+```ports
+P1 | F1 | north | -580 | 4
+```
+
+```metrics
+wake_to_P1: 350
+route_length: 350
+main_route_max_drop: 1
+pin_cushions: 2
+elite_runback: 20
+items: 5
+enemy_types: 4
+enemy_placements: 10
+max_chamber_span: 20
+longest_sightline: 25
+glimpse_length: 48
+blind_corners: 9
+dark_threats: 4
+max_dark_gap: 12
+natural_hazards: 7
+pitfalls: 2
+```
 
 ### 15.S2 S2: The Web Warren
 
@@ -2058,7 +2328,7 @@ natural_hazards: 4
 
 ## 16. Change log
 
-### 16.S1 S1: (unnamed)
+### 16.S1 S1: The Wake
 
 (withheld from judges so that no earlier verdict reaches them; the fairness judge audits it)
 
