@@ -1,0 +1,249 @@
+{"round": 2, "categories": [
+  {"judge": 1, "category": "Routing and shortcuts",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The critical path bends and loops in every slice. Nowhere is it one straight corridor.",
+     "spot": "S1 spiral round the Amber Fall (F7); S3 road D10-E9-E8-D8-C8-D7; S6 R01-R17",
+     "evidence": "S1 map note: 'east along the bottom, north, west over the fall, north to the lift'; S1.Q03 ladder to PC1; S3 loops Q01 (360), Q02 (310), east (720); S6 'Turns west, north, east, north-east, west, north', loop S6.Q01.",
+     "would_change_my_mind": "A playtest showing that the S3 road or the S6 lane reads as a single corridor and players miss the loops."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "S6.Q05, the folded ladder off the Belfry Steps terrace, gives no 'this is where I started' moment. Its only stated reward is 'Link west', and it lands on optional west downs, not on ground the route already covered.",
+     "reason": "Every other shortcut returns to a rest or road the player knows (S1.Q03, S3.Q01, S3.Q02, S6.Q01 via V04, S4.Q06, S5.Q04). This one states no landing and no look-back.",
+     "spot": "S6 C3/D3, S6.Q05 and S6.A13",
+     "evidence": "S6.Q05: 'Folded ladder seen from below; kick it from the terrace | Link west'; route table: 'S6.Q05 (R14 to the west)'. Compare the S3 'I started here' column.",
+     "would_change_my_mind": "The ladder landing beside the Lookout cushion (B4) or a road the player walked, with a stated look-back view to it."}
+   ],
+   "unverified_for_3d": ["whether players notice the loops", "how the ropeway look-back reads in real light"]},
+
+  {"judge": 2, "category": "Tone and scale",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The dressing and threats are grim and grounded: rejected dolls, corpses set in resin and a carrion lord guarding skulls. No item or line of text is a joke.",
+     "spot": "S1.D01 B11; S3.D05 C12; S4.I10 J9; S6.E18 D2",
+     "evidence": "S1.D01: 'about 60 limp dolls, eyes cut away'; S3.D05: 'bargemen set mid-stride in the deep resin'; S4.I10: 'A fisher waded one step too far, and stood still'; the Lord hits for 22-40%.",
+     "would_change_my_mind": "The doll, cotton sheep (S6.D02) or pompom flowers reading as toy-cute in the 3D models."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Route stairs, rails, rungs and doors are all given in doll units and fit a 1.2-unit doll.",
+     "spot": "S6.C01; S1 sheet 6 note; S3.A01-A02; S5.C06",
+     "evidence": "S6.C01: 'Every stair on the route: risers 0.2, treads 0.35 or more'; rails 0.7 (S1.A04, S3.A04, S5.A02); rungs 0.25 (S1.A03, S6.A13); doors 2.0 x 2.4 (S1), cottages 1.2 x 2.0, castle door 2.0 x 3.0.",
+     "would_change_my_mind": "A door, step or ledge on the route with less than 1.2 of clearance or a step over 0.25."}
+   ],
+   "unverified_for_3d": ["how the scale feels through the camera", "whether the doll and flower models read as cute"]},
+
+  {"judge": 3, "category": "Interesting paths and secrets",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every slice offers side routes, secrets and real risky detours alongside the main path, and two whole quarters are optional.",
+     "spot": "S1.Q04 F5; S3.Q05 H12; S5.Q09 J2; S4 and S5 optional",
+     "evidence": "S1.Q04: 'an 8-unit twine root, 1.0 wide, no rail... over H03' for I05; S3.Q05: a spur with 'H07 over a 60 drop'; S5.Q09: the beam-walk (S5.H09, S5.H10) for S5.I04.",
+     "would_change_my_mind": "The detours turning out unreachable or invisible from the route in 3D."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every hidden path in sheet 12 pays out a named item, view, shortcut or dungeon. None of them is empty.",
+     "spot": "S1.Q02 E8; S3.Q04 B11; S5.Q06 K5; the weakest is S4.Q02 I11",
+     "evidence": "S1.Q02 gives I04 (a buckler) and V08; S3.Q04 gives I03 (Hemmer's Shears); S5.Q06 gives the S5.I11 mask and the maker's face; the weakest, S4.Q02, still gives S4.I09 (darts x6), V08 and the D06 brood nest.",
+     "would_change_my_mind": "If S4.I09 turns out to be the darts Purl sells, S4.Q02 pays only shop stock."}
+   ],
+   "unverified_for_3d": ["whether the secret tells read in real light"]},
+
+  {"judge": 4, "category": "Landmarks and navigation",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The Cage Keep (top 455) has a fixed bearing from D10 and from I7, and views in every quarter show it.",
+     "spot": "S6.A02 C1; the LR roster",
+     "evidence": "LR: 354 deg / 906 from D10, 315 deg / 849 from I7; seen from S3.V01 (#1), S4.V01, S4.V06, S5.V01, S5.V04, S6.V01 and S6.V10-V11; landmark_top_elev 455.",
+     "would_change_my_mind": "The escarpment or mountain wall hiding the Cage Keep from the S4 and S5 lowlands in 3D."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each quarter has its own silhouette family, and leading lines and arrows on the makers' tools point the player onward.",
+     "spot": "LR roster; S3.V01; S3.D10 G8; S4.D05 L9; S5.D10 N3",
+     "evidence": "LR families: a wide wall with a cage crown, an inverted V, a leaning spike and an open hoop. S3.V01: 'road points at the smoke, the smoke at the gate'; S3.D10 arrow aimed at 101 deg toward the Pin; S5.D10 arrow aimed at the cage crown.",
+     "would_change_my_mind": "Fog (S5.M08, sight 25) or the canopy hiding the Needle at points where the plan says it shows."}
+   ],
+   "unverified_for_3d": ["true far visibility through haze and canopy"]},
+
+  {"judge": 5, "category": "Natural dangers and traps",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The hazards come from how the land's craft materials behave: resin water, wind over felt slopes, fraying card cliff edges and crumbling bark.",
+     "spot": "rule RW; S6.H01 D4; S3.H01 D12; S1.H04 K7",
+     "evidence": "RW: shallow resin is tacky, and deep resin sets after 3 s; S6.H01: a gust sheen 'rolls up 2.0 s ahead'; S3.H01: 'flock frays to torn card at the edge (40)'; S1.H04: 'scarred pale, a snapped root'.",
+     "would_change_my_mind": "A hazard in the build with no material source."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every lethal hazard has a tell readable from 6 units or more, or a safe first encounter, and several cleverly teach first.",
+     "spot": "S5.H09 and S5.H10 J2; S5.H03 N3; S2.H04 F3; S4.H01",
+     "evidence": "S5.H09: 'safe first: same plate on the practice beam, 2.5 over a deck'; S5.H10: 'the hurting one first'; S5.H03: 'first fall safe'; S2.H04 has a corpse tell at 10; S4.H01 has a pale rim 2+ wide, read from 30.",
+     "would_change_my_mind": "Tells that cannot be read at their stated range in real light, e.g. the S5.H07 crumbs at 8."}
+   ],
+   "unverified_for_3d": ["exact tell timings and light", "how hard the gusts push in play"]},
+
+  {"judge": 6, "category": "Fun and pacing",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Movement is smooth and varied: gentle road grades, small drops everywhere, and many traversal set pieces.",
+     "spot": "S3 road; S2 ride; S6.Q01 and S6.Q03; S3.Q02; S5.A04",
+     "evidence": "S3: 'Road: 6 wide, grade 1:8 or less, no step over 0.25, no drop'; main_route_max_drop is 0-2 in every slice; S2 has an event 'at least every 10 s'; plus the ropeway, sail ride, hoist and the Fallen Giant crossing.",
+     "would_change_my_mind": "A playtest where the S6 225-riser Pilgrim Stair or the 3 u/s resin wading feels sluggish."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "S6's climb to the gate runs seven stations of combat and hazard in a row with no rest or reveal: R07 to R13 (danger, teach, teach, test, test, twist, twist). It covers 465 units, from the R06 view to the Belfry Steps cushion.",
+     "reason": "The rhythm breaks at the area's climax. The Fold cushion (R04) is 580 route units before the next cushion on the route, whereas S5 keeps every danger within two stations of a rest or reveal.",
+     "spot": "S6 route table R07-R13 (D4, E3, D3)",
+     "evidence": "R06 reveal at 310; R07 danger 360; R08 teach 410; R09 teach 475; R10 test 505; R11 test 575; R12 twist 645; R13 twist 720; R14 rest 775.",
+     "would_change_my_mind": "A labelled rest or reveal partway along, e.g. S6.V04 at the chapel as a safe pause, or a cushion at E3."}
+   ],
+   "unverified_for_3d": ["how movement really feels", "fight timing along the S6 climb"]},
+
+  {"judge": 7, "category": "Pressure and the boss arena",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Blind bends, exposed crossings and ambushes recur on the main path in every slice.",
+     "spot": "S1.R02 C11; S2.R02 D7; S3.R04 E8; S6.R05 C4; S6.R13 D3; S4.R06 K10",
+     "evidence": "S1: 'Crawl 2.0 high, three blind turns'; S2: 'Blind bend; alarm thread'; S3: 'Crow Hedge blind bend'; S6: 'Bone Hedge Lane, 6 wide, blind bends'; S6.E12 crows burst from the bridge deck; S4.E03 grunts rise behind you.",
+     "would_change_my_mind": "Sightlines in 3D that give the ambushes away early."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The Carrion Lord arena has a flat 40 x 40 clear floor with three distinct edges, and the approach builds dread.",
+     "spot": "S6.C04 and S6.K02, D2",
+     "evidence": "'clear floor 40 x 40, flat; tile-heap roost NE 4 high | belfry stump NW 18 high | parapet 3 high on the gorge side'; dread: '40 units of stair between dead slate blades... the wind falling silent; the Lord sits back-turned'.",
+     "would_change_my_mind": "The 18-high stump or the roost blocking the camera during the swoop in 3D."}
+   ],
+   "unverified_for_3d": ["how tense it really feels", "the camera in the arena"]},
+
+  {"judge": 8, "category": "Dressing and storytelling",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each slice opens with a one-line history, and every dressing entry says what it tells.",
+     "spot": "13.S1, 13.S3 and 13.S6 intros; S2.D07 D10; LR story line",
+     "evidence": "S1: 'The makers stitched knights here and threw failures down a chute'; S3: 'The Hemmers sent north each doll the lift brought up'; S6: 'the makers' bell road'; S2.D07: the bar set from inside, talon gouges outside.",
+     "would_change_my_mind": "Dressing too small to read from the doll's eye height in 3D."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Detail sits at route beats and points onward instead of being scattered.",
+     "spot": "S3.D02 E9; S3.D10 G8; S4.D05 L9; S5.D10 N3; S1.D05 H8",
+     "evidence": "S3.D02: the capstan thread runs to the Shears' pivot; S3.D10: an arrow aimed at 101 deg toward the Pin; S4.D05: a panel's tail streams toward the Needle; S5.D10: the clapper arrow points at the cage crown; S4 gives a 'reason to go' for each point of interest.",
+     "would_change_my_mind": "Clutter added in the build beyond the listed D entries."}
+   ],
+   "unverified_for_3d": ["whether the dressing reads at the doll's eye height"]},
+
+  {"judge": 9, "category": "Architecture and support",
+   "verdicts": [
+    {"q": 1, "verdict": "RED",
+     "worst_problem": "Four structures repeat the spool form. Two of them stand 274 apart on the S3 highland at almost the same height: the lift house's spool crown (+90, D10) and the Bobbin Watch spool (+94, B8). That muddles the far read of the respawn landmark.",
+     "reason": "The bible says never repeat the same pieces across the map, and neighbours must differ (L53). The other far reads, the LR families, are distinct.",
+     "spot": "S2.A07 and S2.V08 D10; S3.A04 B8; S4.A08 O11; S6.A04 F4",
+     "evidence": "S2.V08: 'square tower crowned by a 14-wide spool, top +90'; S3.A04: 'colossal spool, barrel 14, flanges 22, top +94'; S4.A08: 'reel 96 tall'; S6.A04: 'three spools 40 high'; S3.V03 puts D10 at 274 from B8.",
+     "would_change_my_mind": "The Bobbin Watch (or the lift-house crown) recast in a different silhouette family."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "The 290-long ropeway that carries the player has no stated end anchorage or drive. It is two jute cables over three trestles, and nothing holds the cable tension at the fold or the chapel.",
+     "reason": "The plan states deadmen for the shorter bridge, so the ropeway's omission is not just brevity. The S3.A10 hoist gantry also lists no footing.",
+     "spot": "S6.A06, C5-D4-E3",
+     "evidence": "S6.A06: 'Two jute cables, three braced balsa trestles; ride 47 s'. Compare S6.A07: 'Four jute cables to buried plaster deadmen'.",
+     "would_change_my_mind": "Stated end stations with deadmen or anchor blocks, a bullwheel or haul rope, and footings for the trestles."}
+   ],
+   "unverified_for_3d": ["the true silhouette read at distance", "how solid the structures look"]},
+
+  {"judge": 10, "category": "Readability and boss runback",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Hazards and enemies read the same way everywhere, by rule: resin depth tells, the Watcher flare grammar and minimum tell ranges.",
+     "spot": "rules RW and WT; S6 and S3 sheet 8 notes",
+     "evidence": "RW deep resin: 'darker, mirror-still... pale shallow rim at least 2 wide'; WT: the flare is the alarm only; S6: 'Every group is in view or has a tell readable from 6+'; S3: 'unseen attacks give a 1.5 s sound tell'.",
+     "would_change_my_mind": "Underground darkness hiding the S1 path or its enemies in real light."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "The Cordwood Sow runback is understated and breaks H7. A 43-unit stair drop at riser 0.2 and tread 0.35 needs about 75 units of run, not 45, so the walk from PC2 to the clearing is about 135 or more, over the 120 cap.",
+     "reason": "The checker passed 105 only because the stair leg is shorter than its own geometry allows.",
+     "spot": "S5.C03, PC2 at M3 to the clearing at M4",
+     "evidence": "S5.C03: '+138 PC2 ledge --25-- stair head -- 2 flights, riser 0.2, tread 0.35... (45) -- +95 stair foot --35-- clearing edge' = 105. 43 / 0.2 = 215 risers; 215 x 0.35 = 75.",
+     "would_change_my_mind": "Restated geometry that adds up to 120 or less: a higher stair head, a legal steeper stair, or the hoist as the runback."}
+   ],
+   "unverified_for_3d": ["exact light underground", "real runback time"]},
+
+  {"judge": 11, "category": "Vistas and terrain",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The big views are staged at the lift doors, the fall, the arch look-back and the high points, and each one looks back or ahead.",
+     "spot": "S2.V07 D10; S1.V03 H8; S3.V02 D7; S6.V05 D3; S5.V04 N3",
+     "evidence": "S2.V07: nine features at once as the doors open; S1.V03: the fall reveal; S3.V02: a look back to D10; S6.V05: 'Back over the whole route to the S3 lift-house rise (900)'; S5.V04: the scaffold top sees the gate and the lift rise.",
+     "would_change_my_mind": "Haze or terrain blocking the far views at 900-1200 units in 3D."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The surface has real relief, layered from near to far: a summit knoll, a ridge rising to 300, a resin gorge, escarpments and sea cliffs.",
+     "spot": "surface elevation grid; S3 D10; S6.C02 D4; S5.C01 K3; S3.H01 D12-H12",
+     "evidence": "D10: '+40 true summit, every neighbour lower'; the ridge runs from A1 at 300 to the basin at H6, 26; S6.C02: 'escarpment 80 high: tilted pale slab bands'; S5.C01: bark cliffs 42 tall; sea cliffs 24-60.",
+     "would_change_my_mind": "The built terrain smoothing these into flat steps."}
+   ],
+   "unverified_for_3d": ["exact light and haze at the vistas"]},
+
+  {"judge": 12, "category": "Arts and crafts",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every material comes from the vocabulary, and its craft behaviour is stated.",
+     "spot": "S1.M04; S4.M15; S5.M11; S4.M12; rule RW",
+     "evidence": "S1.M04: the resin 'sets in drips, traps needles, feathers into the floor'; S4.M15: the card wreck 'delaminates wet'; S5.M11: the card wall 'sags in tiers'; S4.M12: the paper flags 'lift wet'; RW: resin is tacky, creeps and sets.",
+     "would_change_my_mind": "The water_dark_reflective material rendering as real water, as the S3 and S4 renders suggest."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The ground is planned as craft all the way down, not as soil with a skin: felt flock over papier-mache shells, plaster bedrock, a felt-clay lakebed and card strata.",
+     "spot": "S3.M01; S6.M01; S5.C02; S4.M14; S2.C01",
+     "evidence": "S3.M01: 'flock on felt_pressed_green over papier-mache shells'; S6.M01: 'on papier-mache hills'; S5.C02: 'plaster bedrock'; S4.M14: 'felt-clay bed'; the S2 strata are card, paste, plaster and bark.",
+     "would_change_my_mind": "A spot in the build where the flock sits on a realistic terrain texture, or where the water_* materials read as water."}
+   ],
+   "unverified_for_3d": ["material shaders and how the resin looks"]},
+
+  {"judge": 13, "category": "Enemy design and enemy placement",
+   "verdicts": [
+    {"q": 1, "verdict": "RED",
+     "worst_problem": "The same cast figure changes its tells from quarter to quarter, so a read the player has learned betrays them. The Pot-Armor Sentry's bash takes 0.9 s in S3 and S4 but 0.6 s on the gate ridge, with no visible difference.",
+     "reason": "The Watcher was unified area-wide by rule WT, but the other cast figures were not. Each quarter's lane retimed them blind.",
+     "spot": "S3.ET03, S4.ET05 and S6.ET04; also S1.ET01 and S5.ET01",
+     "evidence": "S3.ET03: 'bash 0.9 (15%)'; S4.ET05: 'bash 0.9 s, push 2'; S6.ET04: 'bash 0.6, 10%'. The Scraps-Grunt's club takes 0.9 s in S1 but 0.7 s in S5, which adds a '3-swing flurry' with no tell.",
+     "would_change_my_mind": "An area-wide moveset rule per cast figure, like WT, or a visible marker on each variant."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every placement is tagged teach, test or twist by type, and hidden enemies have tells.",
+     "spot": "8.S5 placements; 8.S6 enemy-type table; S4.E03 K10",
+     "evidence": "S5: grunts E01/E02/E03, mites E07/E08/E09, crows E10/E11/E12 and Gabbions E13/E14/E15 each run teach, test, twist; S6 lists teach, test and twist per type; S4.E03: 'bubbles 2.0 s'; S5.E03: 'eyes glint at 8'.",
+     "would_change_my_mind": "3D sightlines letting the S3.E15 ledge shove at B12 land before its woodpile disguise can be read."}
+   ],
+   "unverified_for_3d": ["combat timing", "how the telegraphs really read"]},
+
+  {"judge": 14, "category": "Friendly NPC and pin cushions",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Selvage is useful (shop and counsel), quiet in tone, and changes over three return visits.",
+     "spot": "10.S3, Selvage at D8",
+     "evidence": "'one button eye, one socket darned shut, legs burned off, knitting a green leg'; return 1: she sews S3.I05 for I09; return 2: 'on a crutch-pin'; return 3: 'empty bowl, footprints north'.",
+     "would_change_my_mind": "Her dialogue turning whimsical in the build."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Cushions come after hard stretches, stand 80 or more apart, and each one brings a sensory relief.",
+     "spot": "S1 PC2 C3; S2.R13 D10; S6 Belfry Steps D3; 10.S4 spacing table",
+     "evidence": "S1 PC2: '162 after PC1, past bridge, Watcher and spool... a green leaf and a smell of growth'; S2.R13: 'first rest after the Watcher, two crow fights and the ride'; H5 holds at 16 cushions; S6: 'Spacing 141+'.",
+     "would_change_my_mind": "A cushion that turns up before any threat in play."}
+   ],
+   "unverified_for_3d": ["NPC voice and animation", "how much relief each rest gives"]},
+
+  {"judge": 15, "category": "Mini-boss and main boss",
+   "verdicts": [
+    {"q": 1, "verdict": "RED",
+     "worst_problem": "The Amber-Sealed Sentry's phase 2 adds 'faster thrusts' with no wind-up time, and none of its moves has a punish window, so the plan cannot show that it is readable and punishable.",
+     "reason": "The main bosses list every tell and punish, but three dungeon mini-bosses list no punish windows.",
+     "spot": "S5.ET07, the Sap Cellar at K1 (9.S5)",
+     "evidence": "'Thrust 0.7 s (blade glints), bash 0.9 s...; at 50% the amber cracks off (1.5 s stagger), then faster thrusts and a radius-3 shard burst'. The Kiln-Sentry (12.S6) and the Carding Matriarch (12.S3) also lack punish windows.",
+     "would_change_my_mind": "A stated phase-2 thrust wind-up of 0.5 s or more, and a punish window for every move."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Both targets are set and the numbers are tuned to them: the elite's hits stay below the gate boss's band, and the Lord has posture breaks, a safe heal window and a victory that feels earned.",
+     "spot": "9.S1 S1.E10 at F2; 9.S6 S6.E18 at D2",
+     "evidence": "Kiln Warden: 'Target 1-4 tries', top hit 21%; the Lord: 'Aim: 3-8 tries', 30 hits, 'At 55%... screams 3 s: a safe heal'; victory: 'the gate's black lacing unpicks over 12 s'.",
+     "would_change_my_mind": "Playtests landing outside 1-4 tries for the elite or 3-8 for the Lord."}
+   ],
+   "unverified_for_3d": ["true boss difficulty", "combat timing"]},
+
+  {"judge": 16, "category": "Item design and item placement",
+   "verdicts": [
+    {"q": 1, "verdict": "RED",
+     "worst_problem": "Two different items share one name. The Pot-Shard Buckler blocks 80% with a 0.2 s parry in S6, but in S4 it blocks 60% with a 0.25 s parry and different text, which breaks item identity.",
+     "reason": "Blind lanes reused item names with conflicting stats. The Tallow Stub has the same problem.",
+     "spot": "S6.I04 H3; S4.I11 O11",
+     "evidence": "S6.I04: '80% block, parry 0.2 s | A sentry's shard in twine. Thin, and quick.' S4.I11: 'parry window 0.25 s; blocks 60%; low stability | A parish planter shard...'. Tallow Stub: 15% in S3.I10 vs 40 fire in S6.I07.",
+     "would_change_my_mind": "One stat line and one description per item name across slices, or distinct names."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Items sit at points of risk, behind bosses or in secrets, and the H9 power caps hold.",
+     "spot": "S1.I05 F5; S5.I04 J2; S3.I01 B12; S4.I01 L9; S6.I10 D2",
+     "evidence": "S1.I05 waits at the end of the railless root over a lethal drop; S5.I04 across the beam-walk; S3.I01 behind the Sapfall. Four Thimble Seeds make exactly the 3+4 cap; weapons cap at +3; 'The Belfry Trident is strongest'.",
+     "would_change_my_mind": "Balance putting S4.I04 (140%) or S2.I01 (1.4x) above the Trident, or the 23 Steel Pins making late pin finds hollow."}
+   ],
+   "unverified_for_3d": ["real item balance", "how each moveset feels"]}
+ ]}
