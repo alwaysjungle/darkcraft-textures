@@ -5,5 +5,8 @@
  "style_refs": {
   "A_terrain_08-mid": "48386168-81f3-41db-8df7-397b57e0227a"
  },
- "surface_note": "Surface slices (S3-S6) add: lush vibrant green land, bright static-grass meadows, deep moss, ferns, bramble thickets, warm sunlight, small sparse yellow and red wildflowers."
+ "surface_note": "Surface slices (S3-S6) add: lush vibrant green land, bright static-grass meadows, deep moss, ferns, bramble thickets, warm sunlight, small sparse yellow and red wildflowers.",
+ "surface_refs": {
+  "user_rocks_169-171": "0048858b-3830-4529-9a54-9897510c555e"
+ }
 }

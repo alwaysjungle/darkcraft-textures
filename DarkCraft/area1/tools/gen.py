@@ -159,7 +159,7 @@ You are a brand-new judge with no context at all: no chat history, no notes, no 
 
 **The world:** {WORLD}
 
-**Read the whole plan.** PLAN.md is long. Read it in chunks with the Read tool (offset and limit) until you have read every line. It is organised by sheet (0 overview, 1 Map ... 16 Change log, then a process log), and each sheet has a subsection per slice (S1, S2, S3, S6, S5, S4 in route order). Section 0 lists one render per slice (made from the plan just before judging). View all six with the Read tool: they show how the plan reads as an image, but the sheets are the authority. Grid squares are like K12 (columns A-X west to east, rows 1-16 north to south, 10 x 10 units each). The doll is 1.2 units tall.
+**Read the whole plan.** PLAN.md is long. Read it in chunks with the Read tool (offset and limit) until you have read every line. It is organised by sheet (0 overview, 1 Map ... 16 Change log, then a process log), and each sheet has a subsection per slice (S1, S2, S3, S6, S4, S5: underground, lift, then the surface quarters). Section 0 lists one render per slice (made from the plan just before judging). View all six with the Read tool: they show how the plan reads as an image, but the sheets are the authority. Grids: S1 and S2 use their own local grids (S1 12 x 12 squares, S2 8 x 8, 10 x 10 units each). The surface (S3-S6) is one shared grid of 100 x 100-unit squares, columns A-P west to east and rows 1-12 north to south (1600 x 1200 units, Limgrave scale); S6 is NW (A-H, 1-6), S5 NE (I-P, 1-6), S3 SW (A-H, 7-12), S4 SE (I-P, 7-12). Section 0 has a stitched surface composite. The doll is 1.2 units tall and runs 6 units a second.
 
 **You check exactly two things, and nothing else:**
 - **Q1.** {c['q1']}
