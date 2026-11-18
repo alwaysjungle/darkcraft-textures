@@ -26,7 +26,7 @@ def criteria():
     return '\n'.join(f'{c["n"]}. **{c["name"]}.** {c["q1"]} {c["q2"]}' for c in CATS)
 
 
-BLIND = (f'**Blindness (the point of the exercise).** You may read only: `{A}/BIBLE.md`, `{A}/STYLES.md`, the images in `{A}/refs/styles/`, '
+BLIND = (f'**Blindness (the point of the exercise).** You may read only: `{A}/BIBLE.md`, `{A}/STYLES.md`, `{A}/CAST.md`, the images in `{A}/refs/styles/`, '
          f'your own brief `{A}/briefs/{{s}}.md`, your own slice file `{A}/slices/{{s}}.md`, and the files this instruction names. '
          'Do not open, list or search any other file under DarkCraft/ (no other briefs, no other slices, no PLAN.md, no rounds/ files '
          'except the ones named here). You know nothing about the other five slices beyond what your brief says, and you must not guess at them.')
@@ -64,11 +64,11 @@ def fix(rnd, s):
     fx = open(os.path.join(ROOT, 'rounds', f'round{rnd}', f'fixes_{s}.md'), encoding='utf-8').read()
     txt = f"""# Lane {s}: apply the round {rnd} fixes
 
-You are the lane designer for slice {s} of the first area of DarkCraft. Blind judges reviewed the merged plan. The problems below were upheld by an honesty judge and routed to your slice. Each one is phrased for your slice only.
+You are the lane designer for slice {s} of the first area of DarkCraft. The changes below were routed to your slice, either from judge verdicts upheld by an honesty judge or directly from the user (each fix says which). Each one is phrased for your slice only.
 
 {BLIND.format(s=s)}
 
-**Read first:** the bible, STYLES.md, your brief and your current slice file `{A}/slices/{s}.md`.
+**Read first:** the bible, STYLES.md, CAST.md (the user's enemy and boss figures), your brief and your current slice file `{A}/slices/{s}.md`.
 
 **Your fixes** (apply every one, and nothing else beyond what each fix needs):
 
