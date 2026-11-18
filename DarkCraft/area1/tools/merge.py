@@ -109,6 +109,11 @@ def main():
          '```', cmap, '```', '', '### Area elevation (ground of the main walkable surface per grid square, units)', '',
          '```', celev, '```', '', '### Hard rules (from the bible)', '',
          re.search(r'## Hard rules.*?\n\n(.+?)\n\n## ', bible, re.S).group(1), '',
+         '### Renders of the plan as it stands (Nano Banana 2.1, from each slice\'s prompt block)', '',
+         'Each slice\'s key view, rendered before judging from the `prompt` block in its Sketches sheet, with the two style photos as material references. '
+         'The sheets are the authority; a render only shows how the plan reads as an image. View them with the Read tool:', '',
+         *[f'- {s}: `{os.path.join(ROOT, "renders", f"round{rnd}", s + ".jpg")}`' for s in ORDER
+           if os.path.exists(os.path.join(ROOT, 'renders', f'round{rnd}', s + '.jpg'))], '',
          '### Hard-rule check (tools/check.py, real numbers)', '', '```', rep.strip(), '```', '']
     for i, h in enumerate(check.HEADINGS, start=1):
         o += [f'## {i}. {h}', '']
