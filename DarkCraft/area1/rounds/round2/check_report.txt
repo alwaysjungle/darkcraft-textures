@@ -1,0 +1,167 @@
+ok   S1 H12: 2443 words outside fenced blocks (cap 2500)
+ok   S1 cast/rest: map has 1 x "@" (allowed 1-1)
+ok   S1 cast/rest: map has 2 x "+" (allowed 1-2)
+ok   S1 cast/rest: map has 1 x "b" (allowed 1-1)
+ok   S1 H4 port P1 at F1 north: map chars >> (need ">")
+ok   S1 H4 port P1 elevation at F1: -180 (contract -180 +-3)
+ok   S1 metric wake_to_P1 = 306 (allowed 150-320)
+ok   S1 metric main_route_max_drop = 2 (allowed 0-3)
+ok   S1 metric pin_cushions = 2 (allowed 1-2)
+ok   S1 metric elite_runback = 12 (allowed 0-60)
+ok   S1 metric items = 6 (allowed 3-6)
+ok   S1 metric enemy_types = 4 (allowed 1-4)
+ok   S1 H10 all 92 IDs are defined in their home sheets
+ok   S1 H10 squares agree for 45 IDs listed in square columns
+ok   S1 H10 route table cumulative distances add up (end 306)
+ok   S2 H12: 2104 words outside fenced blocks (cap 2500)
+ok   S2 cast/rest: map has 1 x "+" (allowed 1-1)
+ok   S2 cast/rest: map has 4 x "x" (allowed 1-99)
+ok   S2 H4 port P1 at D8 south: map chars >> (need ">")
+ok   S2 H4 port P1 elevation at D8: -180 (contract -180 +-3)
+ok   S2 metric ride_seconds = 80 (allowed 60-100)
+ok   S2 metric ride_rise = 220 (allowed 218-222)
+ok   S2 metric P1_to_lift = 33 (allowed 0-40)
+ok   S2 metric lift_top_to_PC = 14 (allowed 0-15)
+ok   S2 metric PC_to_P2 = 9 (allowed 0-10)
+ok   S2 metric main_route_max_drop = 0 (allowed 0-3)
+ok   S2 metric items = 3 (allowed 0-3)
+ok   S2 metric enemy_types = 2 (allowed 0-3)
+ok   S2 H10 all 80 IDs are defined in their home sheets
+ok   S2 H10 squares agree for 49 IDs listed in square columns
+ok   S2 H10 route table cumulative distances add up (end 61)
+ok   S3 H12: 2994 words outside fenced blocks (cap 3000)
+ok   S3 cast/rest: map has 3 x "+" (allowed 2-4)
+ok   S3 cast/rest: map has 1 x "N" (allowed 1-1)
+ok   S3 cast/rest: map has 1 x "b" (allowed 1-1)
+ok   S3 cast/rest: map has 2 x "L" (allowed 1-99)
+ok   S3 cast/rest: map has 1 x "O" (allowed 1-1)
+ok   S3 cast/rest: map has 4 x "x" (allowed 1-99)
+ok   S3 H4 port P2 at D10 inside: map chars ...r.xx..xx..... (need "x")
+ok   S3 H4 port P2 elevation at D10: 40 (contract 40 +-3)
+ok   S3 border B36 A7 cliff
+ok   S3 border B36 B7 open
+ok   S3 border B36 C7 open
+ok   S3 border B36 D7 open
+ok   S3 border B36 E7 open
+ok   S3 border B36 F7 open
+ok   S3 border B36 G7 open
+ok   S3 border B36 H7 open
+ok   S3 border B34 H7 open
+ok   S3 border B34 H8 open
+ok   S3 border B34 H9 open
+ok   S3 border B34 H10 cliff
+ok   S3 border B34 H11 cliff
+ok   S3 border B34 H12 cliff
+ok   S3 metric P2_to_north_road = 465 (allowed 150-500)
+ok   S3 metric reveal_view_features = 10 (allowed 5-99)
+ok   S3 metric pois = 12 (allowed 6-14)
+ok   S3 metric pin_cushions = 3 (allowed 2-4)
+ok   S3 metric fieldboss_runback = 60 (allowed 0-120)
+ok   S3 metric main_route_max_drop = 2 (allowed 0-3)
+ok   S3 metric items = 11 (allowed 6-12)
+ok   S3 metric enemy_types = 5 (allowed 2-5)
+ok   S3 H10 all 117 IDs are defined in their home sheets
+ok   S3 H10 squares agree for 111 IDs listed in square columns
+ok   S3 H10 route table cumulative distances add up (end 465)
+ok   S4 H12: 2991 words outside fenced blocks (cap 3000)
+ok   S4 cast/rest: map has 3 x "+" (allowed 2-4)
+ok   S4 cast/rest: map has 1 x "N" (allowed 0-1)
+ok   S4 cast/rest: map has 1 x "b" (allowed 1-1)
+ok   S4 cast/rest: map has 3 x "L" (allowed 1-99)
+ok   S4 cast/rest: map has 1 x "O" (allowed 1-1)
+ok   S4 border B34 I7 open
+ok   S4 border B34 I8 open
+ok   S4 border B34 I9 open
+ok   S4 border B34 I10 cliff
+ok   S4 border B34 I11 cliff
+ok   S4 border B34 I12 cliff
+ok   S4 border B45 I7 open
+ok   S4 border B45 J7 open
+ok   S4 border B45 K7 water
+ok   S4 border B45 L7 open
+ok   S4 border B45 M7 cliff
+ok   S4 border B45 N7 open
+ok   S4 border B45 O7 open
+ok   S4 border B45 P7 open
+ok   S4 metric pois = 12 (allowed 6-14)
+ok   S4 metric pin_cushions = 3 (allowed 2-4)
+ok   S4 metric fieldboss_runback = 63 (allowed 0-120)
+ok   S4 metric items = 12 (allowed 6-12)
+ok   S4 metric enemy_types = 5 (allowed 2-5)
+ok   S4 H10 all 123 IDs are defined in their home sheets
+ok   S4 H10 squares agree for 112 IDs listed in square columns
+ok   S4 H10 route table cumulative distances add up (end 2006)
+ok   S5 H12: 2997 words outside fenced blocks (cap 3000)
+ok   S5 cast/rest: map has 3 x "+" (allowed 2-4)
+ok   S5 cast/rest: map has 1 x "N" (allowed 0-1)
+ok   S5 cast/rest: map has 1 x "b" (allowed 1-1)
+ok   S5 cast/rest: map has 4 x "L" (allowed 1-99)
+ok   S5 cast/rest: map has 1 x "O" (allowed 1-1)
+ok   S5 border B45 I6 open
+ok   S5 border B45 J6 open
+ok   S5 border B45 K6 water
+ok   S5 border B45 L6 open
+ok   S5 border B45 M6 cliff
+ok   S5 border B45 N6 open
+ok   S5 border B45 O6 open
+ok   S5 border B45 P6 open
+ok   S5 border B56 I1 cliff
+ok   S5 border B56 I2 cliff
+ok   S5 border B56 I3 open
+ok   S5 border B56 I4 open
+ok   S5 border B56 I5 open
+ok   S5 border B56 I6 open
+ok   S5 metric pois = 10 (allowed 6-14)
+ok   S5 metric pin_cushions = 3 (allowed 2-4)
+ok   S5 metric fieldboss_runback = 105 (allowed 0-120)
+ok   S5 metric items = 11 (allowed 6-12)
+ok   S5 metric enemy_types = 5 (allowed 2-5)
+ok   S5 H10 all 126 IDs are defined in their home sheets
+ok   S5 H10 squares agree for 107 IDs listed in square columns
+ok   S5 H10 route table cumulative distances add up (end 1570)
+ok   S6 H12: 2946 words outside fenced blocks (cap 3000)
+ok   S6 cast/rest: map has 4 x "+" (allowed 2-4)
+ok   S6 cast/rest: map has 1 x "b" (allowed 1-1)
+ok   S6 cast/rest: map has 1 x "B" (allowed 1-1)
+ok   S6 cast/rest: map has 44 x "L" (allowed 1-99)
+ok   S6 cast/rest: map has 1 x "O" (allowed 1-1)
+ok   S6 landmark: footprint covers one of ['C1', 'D1', 'E1', 'C2', 'D2', 'E2']
+ok   S6 H4 port O1 at D1 north: map chars L>>L (need ">")
+ok   S6 border B36 A6 cliff
+ok   S6 border B36 B6 open
+ok   S6 border B36 C6 open
+ok   S6 border B36 D6 open
+ok   S6 border B36 E6 open
+ok   S6 border B36 F6 open
+ok   S6 border B36 G6 open
+ok   S6 border B36 H6 open
+ok   S6 border B56 H1 cliff
+ok   S6 border B56 H2 cliff
+ok   S6 border B56 H3 open
+ok   S6 border B56 H4 open
+ok   S6 border B56 H5 open
+ok   S6 border B56 H6 open
+ok   S6 metric pois = 11 (allowed 6-14)
+ok   S6 metric pin_cushions = 4 (allowed 2-4)
+ok   S6 metric fieldboss_runback = 85 (allowed 0-120)
+ok   S6 metric gate_runback = 40 (allowed 0-45)
+ok   S6 metric gate_forced_enemies = 0 (allowed 0-0)
+ok   S6 metric gate_max_drop = 0 (allowed 0-3)
+ok   S6 metric gate_traps = 0 (allowed 0-0)
+ok   S6 metric landmark_top_elev = 455 (allowed 400-up)
+ok   S6 metric arena_clear_width = 40 (allowed 20-999)
+ok   S6 metric arena_clear_depth = 40 (allowed 20-999)
+ok   S6 metric main_route_max_drop = 0.25 (allowed 0-3)
+ok   S6 metric items = 11 (allowed 6-12)
+ok   S6 metric enemy_types = 4 (allowed 2-5)
+ok   S6 H10 all 120 IDs are defined in their home sheets
+ok   S6 H10 squares agree for 110 IDs listed in square columns
+ok   S6 H10 route table cumulative distances add up (end 1005)
+ok   AREA H5 pin cushions = 16 (allowed 10-16)
+ok   AREA H6 friendly NPCs = 3 (allowed 1-3)
+info AREA pois: S3=12, S4=12, S5=10, S6=11 (total 45)
+info AREA items: S1=6, S2=3, S3=11, S4=12, S5=11, S6=11 (total 54)
+info AREA enemy_types: S1=4, S2=2, S3=5, S4=5, S5=5, S6=4 (total 25)
+info AREA enemy_placements: S1=10, S2=3, S3=16, S4=16, S5=15, S6=20 (total 80)
+info AREA route_length: S1=306, S3=465, S4=2006, S5=1570, S6=1005 (total 5352)
+== 0 FAIL, 161 ok
