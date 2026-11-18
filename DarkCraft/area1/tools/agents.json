@@ -6,7 +6,13 @@
    "design lanes",
    "fix agents"
   ],
-  "from": "end of round 0 (S1 round-0 lane excepted)"
+  "from": "end of round 0 (S1 round-0 lane excepted)",
+  "tool_budgets": {
+   "design": 90,
+   "fix": 70,
+   "repair": 40
+  },
+  "final_full_reread": "required"
  },
  "judges": {
   "model": "session default",
