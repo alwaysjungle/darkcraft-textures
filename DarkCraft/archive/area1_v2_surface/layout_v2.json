@@ -1,0 +1,51 @@
+{
+ "order": ["S1", "S2", "S3", "S4", "S5", "S6"],
+ "slices": {
+  "S1": {"grid": "local",   "col0": "A", "row0": 1, "cols": 12, "rows": 12, "sq": 10,  "cps": 2, "words": 2500},
+  "S2": {"grid": "local",   "col0": "A", "row0": 1, "cols": 8,  "rows": 8,  "sq": 10,  "cps": 2, "words": 2500},
+  "S3": {"grid": "surface", "col0": "A", "row0": 7, "cols": 8,  "rows": 6,  "sq": 100, "cps": 4, "words": 3000},
+  "S4": {"grid": "surface", "col0": "I", "row0": 7, "cols": 8,  "rows": 6,  "sq": 100, "cps": 4, "words": 3000},
+  "S5": {"grid": "surface", "col0": "I", "row0": 1, "cols": 8,  "rows": 6,  "sq": 100, "cps": 4, "words": 3000},
+  "S6": {"grid": "surface", "col0": "A", "row0": 1, "cols": 8,  "rows": 6,  "sq": 100, "cps": 4, "words": 3000}
+ },
+ "ports": [
+  {"id": "P1", "slice": "S1", "square": "F1",  "edge": "north",  "elev": -180, "char": ">"},
+  {"id": "P1", "slice": "S2", "square": "D8",  "edge": "south",  "elev": -180, "char": ">"},
+  {"id": "P2", "slice": "S3", "square": "D10", "edge": "inside", "elev": 40,   "char": "x"},
+  {"id": "O1", "slice": "S6", "square": "D1",  "edge": "north",  "elev": null, "char": ">"}
+ ],
+ "borders": [
+  {"id": "B36", "a": "S3", "a_edge": "north", "b": "S6", "b_edge": "south", "squares": [
+    ["A", "cliff", 90, 90], ["B", "open", 70, 70], ["C", "open", 55, 55], ["D", "open", 50, 50],
+    ["E", "open", 42, 42], ["F", "open", 35, 35], ["G", "open", 28, 28], ["H", "open", 24, 24]]},
+  {"id": "B34", "a": "S3", "a_edge": "east", "b": "S4", "b_edge": "west", "squares": [
+    ["7", "open", 22, 22], ["8", "open", 18, 18], ["9", "open", 14, 14],
+    ["10", "cliff", 45, 4], ["11", "cliff", 55, 0], ["12", "cliff", 60, 0]]},
+  {"id": "B45", "a": "S4", "a_edge": "north", "b": "S5", "b_edge": "south", "squares": [
+    ["I", "open", 22, 22], ["J", "open", 18, 18], ["K", "water", 0, 0], ["L", "open", 20, 20],
+    ["M", "cliff", 25, 60], ["N", "open", 30, 30], ["O", "open", 26, 26], ["P", "open", 12, 12]]},
+  {"id": "B56", "a": "S6", "a_edge": "east", "b": "S5", "b_edge": "west", "squares": [
+    ["1", "cliff", 180, 180], ["2", "cliff", 150, 120], ["3", "open", 100, 100],
+    ["4", "open", 70, 70], ["5", "open", 45, 45], ["6", "open", 28, 28]]}
+ ],
+ "special": {
+  "@": {"S1": [1, 1]},
+  "+": {"S1": [1, 2], "S2": [1, 1], "S3": [2, 4], "S4": [2, 4], "S5": [2, 4], "S6": [2, 4]},
+  "N": {"S3": [1, 1], "S4": [0, 1], "S5": [0, 1]},
+  "b": {"S1": [1, 1], "S3": [1, 1], "S4": [1, 1], "S5": [1, 1], "S6": [1, 1]},
+  "B": {"S6": [1, 1]},
+  "L": {"S3": [1, 99], "S4": [1, 99], "S5": [1, 99], "S6": [1, 99]},
+  "O": {"S3": [1, 1], "S4": [1, 1], "S5": [1, 1], "S6": [1, 1]},
+  "x": {"S2": [1, 99], "S3": [1, 99]}
+ },
+ "landmark_squares": {"S6": ["C1", "D1", "E1", "C2", "D2", "E2"]},
+ "metrics": {
+  "S1": {"wake_to_P1": [150, 320], "route_length": null, "main_route_max_drop": [0, 3], "pin_cushions": [1, 2], "elite_runback": [0, 60], "items": [3, 6], "enemy_types": [1, 4], "enemy_placements": null},
+  "S2": {"ride_seconds": [60, 100], "ride_rise": [218, 222], "P1_to_lift": [0, 40], "lift_top_to_PC": [0, 15], "PC_to_P2": [0, 10], "main_route_max_drop": [0, 3], "items": [0, 3], "enemy_types": [0, 3], "enemy_placements": null},
+  "S3": {"P2_to_north_road": [150, 500], "reveal_view_features": [5, 99], "pois": [6, 14], "pin_cushions": [2, 4], "fieldboss_runback": [0, 120], "main_route_max_drop": [0, 3], "route_length": null, "items": [6, 12], "enemy_types": [2, 5], "enemy_placements": null},
+  "S4": {"pois": [6, 14], "pin_cushions": [2, 4], "fieldboss_runback": [0, 120], "route_length": null, "items": [6, 12], "enemy_types": [2, 5], "enemy_placements": null},
+  "S5": {"pois": [6, 14], "pin_cushions": [2, 4], "fieldboss_runback": [0, 120], "route_length": null, "items": [6, 12], "enemy_types": [2, 5], "enemy_placements": null},
+  "S6": {"pois": [6, 14], "pin_cushions": [2, 4], "fieldboss_runback": [0, 120], "gate_runback": [0, 45], "gate_forced_enemies": [0, 0], "gate_max_drop": [0, 3], "gate_traps": [0, 0], "landmark_top_elev": [400, 99999], "arena_clear_width": [20, 999], "arena_clear_depth": [20, 999], "main_route_max_drop": [0, 3], "route_length": null, "items": [6, 12], "enemy_types": [2, 5], "enemy_placements": null}
+ },
+ "area": {"pin_cushions": [10, 16], "npc": [1, 3]}
+}

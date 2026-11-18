@@ -4,16 +4,16 @@ Every lane, auditor and judge reads this file. It holds no slice content.
 
 ## The world
 
-DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. You play a cloth doll knight 1.2 units tall, stitched from burlap and with button eyes, in a vast handmade world its makers abandoned. Everything is made from real arts-and-crafts materials at colossal scale: the ground, cliffs, rivers, buildings, creatures and weapons, from corrugated-cardboard cliffs and papier-mache hills to felt and burlap fields, resin and cellophane water, wax, tin, wire, thread, pins and bone-white clay. The craft material is the land itself, never a costume over realistic rock or soil, and it is grand and imposing, like Elden Ring, never a tabletop miniature. The makers are long gone and what they made has gone feral. The game is grounded, heavy and dangerous, never cute, but it can be achingly beautiful. The doll rests, levels up and respawns at pin cushions; dying drops its carried thread where it fell, and resting brings ordinary enemies back. This first area is the game's hook. You wake deep underground in cramped, oppressive dark and fight your way out. A long lift ride carries you up through the earth, and its doors open onto a vast, green, vibrant land the size of Limgrave: the last lush, living place in the game. It must pull the player in with wonder, freedom and secrets before the next area, which is pain.
+DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. You play a cloth doll knight 1.2 units tall, stitched from burlap and with button eyes, in a vast handmade world its makers abandoned. Everything is made from real arts-and-crafts materials at colossal scale: the ground, cliffs, caverns, rivers, buildings, creatures and weapons, from corrugated-cardboard cliffs and papier-mache vaults to felt and burlap floors, resin and cellophane water, wax, tin, wire, thread, pins and bone-white clay. The craft material is the land itself, never a costume over realistic rock or soil, and it is grand and imposing, like Elden Ring, never a tabletop miniature. The makers are long gone and what they made has gone feral. The game is grounded, heavy and dangerous, never cute, but it can be achingly beautiful. The doll rests, levels up and respawns at pin cushions; dying drops its carried thread where it fell, and resting brings ordinary enemies back. **This first area is the playable demo, and it sells the game to investors.** It lies entirely underground. You wake deep in cramped, oppressive dark and fight your way up through six slices, each a different, top-tier underground experience with its own signature moment: vast caverns, a resin sea, a colossal vertical climb, a buried belfry and its lord. Then a long lift ride carries you up through the earth, and its doors open onto a vast, green, vibrant world the size of Limgrave. The demo ends there, on that view: a cliffhanger that shows what the full game could open up to. The player never walks out into that world, so the reveal must be breathtaking, and everything before it must be equally impressive.
 
 ## Core rules of play (shared defaults)
 
-- **Pin cushion:** rest, refill healing, level up, set respawn, and fast travel between surface pin cushions once both have been touched. Ordinary enemies respawn on rest; bosses do not.
+- **Pin cushion:** rest, refill healing, level up and set respawn. There is no fast travel in the demo. Ordinary enemies respawn on rest; bosses do not.
 - **Thread:** both currency and experience. On death it drops as a tangle where you fell, and is lost if you die again before reaching it. After a lethal fall or sinking, the tangle lies on the last solid ground the doll stood on.
-- **Mending Thimble:** the healing flask. It starts with 3 charges. **Thimble Seeds** add +1 charge each; there are at most 4 in the area, one in each surface quarter.
+- **Mending Thimble:** the healing flask. It starts with 3 charges. **Thimble Seeds** add +1 charge each; there are at most 3 in the area, one each in S2, S3 and S4.
 - **Steel Pins:** the weapon upgrade material. The cap in this area is +3.
-- **Thread Veil:** a curtain of grey tangled thread across a boss doorway that closes behind you. Field bosses in the open have no veil.
-- **No mount in this area.** A full run across the surface takes about 5 minutes, so plan travel with that in mind.
+- **Thread Veil:** a curtain of grey tangled thread across a boss doorway that closes behind you. Mini-bosses in the open have no veil.
+- **No mount in this area.** A straight run of the critical path takes about 12 minutes; exploring the demo fully takes 60-90 minutes.
 - **Doll moves:** walk, run (6 units/s), roll, jump, block, parry, light and heavy attack, backstab, ladder climb, kick (kicks down ladders and planks to open shortcuts), and lever pull.
 
 ## Scale (1 unit = 1 engine unit; the doll is 1.2 tall, 0.5 wide)
@@ -35,20 +35,21 @@ DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. Y
 
 ## Hard rules (a break means the plan fails, whatever the judges say)
 
-- **H1 Scale.** Everything follows the scale table. The world is grand: surface cliffs, trees and ruins are tens to hundreds of units tall against the 1.2-unit doll.
-- **H2 Craft land.** Every surface in the Materials sheet is a material from the vocabulary below or from one of the two shared styles. The land itself is craft. Realistic rock, soil, grass, timber or water with a craft skin is banned.
-- **H3 Tone.** The surface is green and vibrant (a user ruling), and the underground is dark. Never cute: no cheerful toy-shop palette, no smiling or cartoon faces, no jokes in item text. Beauty is allowed and wanted (awe, melancholy, scale, light), but never sweetness.
-- **H4 Route integrity.** The critical path runs unbroken from the wake point through the underground, up the lift and across the surface to the gate boss, with no jump required. Every port and border profile matches its contract.
-- **H5 Pin cushions.** Underground 1-2, the lift's top landing exactly 1, and each surface quarter 2-4, for an area total of 10-16. No two surface pin cushions are closer than 80 units.
-- **H6 Cast.** Ordinary enemies and the gate boss come from CAST.md. There are 1-3 friendly NPCs in the area, one of them in S3. There is exactly one tutorial elite underground (S1), exactly one field boss in each surface quarter, and exactly one gate boss (S6): the Guano-Belfry Carrion Lord, guarding the way to the next area.
-- **H7 Gate-boss runback.** From the nearest pin cushion to the gate boss's Thread Veil is a walk of at most 45 units, with no forced combat, no drop over 3.0 and no trap. Each field boss's runback is at most 120 units.
+- **H1 Scale.** Everything follows the scale table. The world is grand: caverns, cliffs, shafts and ruins are tens to hundreds of units tall against the 1.2-unit doll. Every slice from S2 on has at least one space whose height or drop is 100 units or more.
+- **H2 Craft land.** Every surface in the Materials sheet is a material from the vocabulary below or from the shared styles. The land itself is craft. Realistic rock, soil, grass, timber or water with a craft skin is banned.
+- **H3 Tone.** The underground is dark but never monotonous: each slice has its own light (amber resin glow, candle and tallow, glow-felt, a daylight shaft) and its own palette within the shared one. Green grows only where daylight leaks in, more of it the closer you are to the top. The reveal is green and vibrant (a user ruling). Never cute: no cheerful toy-shop palette, no smiling or cartoon faces, no jokes in item text. Beauty is allowed and wanted (awe, melancholy, scale, light), but never sweetness.
+- **H4 Route integrity.** The critical path runs unbroken from the wake point (S1) through S2-S5 to the lift (S6) and up to the lift-house doors, with no jump required. Every port matches its contract.
+- **H5 Pin cushions.** S1 1-2, S2-S4 1-3 each, S5 1-2, S6 0-1, for an area total of 6-12. No two pin cushions are closer than 60 units of walking.
+- **H6 Cast.** Ordinary enemies and the area boss come from CAST.md. There are 1-3 friendly NPCs in the area, one of them in S2. There is exactly one tutorial elite (S1), exactly one mini-boss in each of S3 and S4 (the lane's own design or an elite variant of a cast figure; the two must not resemble each other or the elite), and exactly one area boss in S5: the Guano-Belfry Carrion Lord, guarding the lift. S2 may hold one optional elite.
+- **H7 Runbacks.** From the nearest pin cushion to the area boss's Thread Veil is a walk of at most 45 units, with no forced combat, no drop over 3.0 and no trap. Each mini-boss's runback is at most 90 units.
 - **H8 Fair hazards.** Every lethal hazard or trap shows a tell that can be read from at least 6 units away, or has a safe first encounter, before it can kill.
-- **H9 Power cap.** Starting-region tier: weapons at most +3, healing at most 3 + 4 Thimble charges, and no item stronger than the gate boss's drop.
+- **H9 Power cap.** Demo tier: weapons at most +3, healing at most 3 + 3 Thimble charges, and no item stronger than the area boss's drop.
 - **H10 Sheets agree.** Every entity has the same ID, square and elevation in every sheet that lists it.
-- **H11 Boundaries.** Nothing in a slice sits outside its squares. The outer edge of the surface is a natural barrier (sea, sea cliffs, mountains, briar), never an invisible wall.
-- **H12 Length.** S1 and S2 are at most 2,500 words each; S3-S6 at most 3,000 each, not counting fenced blocks.
-- **H13 The hook.** The reveal (the moment the lift doors open onto the surface) shows the player at least 5 distinct features of the land at once, including the gate on the north ridge, and the surface keeps pulling them outward: every place they stand shows them somewhere new to go.
-
+- **H11 Boundaries.** Nothing in a slice sits outside its squares. Cavern edges are natural barriers (rock, roots, chasms, resin), never invisible walls.
+- **H12 Length.** S1-S5 are at most 3,000 words each and S6 at most 2,500, not counting fenced blocks.
+- **H13 Top tier, every slice.**
+  - **(a) The reveal.** At the top of the lift, the doors open on a vast green world showing at least 5 distinct features at once, and the demo ends there on a cliffhanger.
+  - **(b) Every slice must sell the game.** It names one signature set piece the player would describe to a friend (the first row of sheet 13, marked SIGNATURE). It has one grand underground vista (sheet 4). It adds one mechanic, enemy behaviour or traversal twist that no other slice uses.
 - **H14 Explorable architecture, never literal objects (user ruling).** Craft is a building material, not a monument. Craft materials build real architecture, the way the user's castle 187 (CAST.md) turns cork-and-plaster slate, balsa timber, copper caps and a gear turret into a castle you climb. They are never a literal giant object set into the land. A giant needle, pin, pair of scissors, cage, tin can, spool, thimble, button or candle standing in the landscape is banned as a structure or landmark, however big or "cool" it looks: you can only walk past it.
   - **Explorable.** Every structure taller than 6 units, every sheet-6 structure the player can see from more than 50 away, and every landmark must offer at least three of the following. Its sheet-6 row lists which, with IDs.
     - (a) an interior or a route through it;
@@ -67,17 +68,16 @@ DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. Y
   - **Falls:** resin never cushions. A fall into resin takes normal fall damage (Scale table), and landing in deep resin also starts the 3 s rule. A pool meant as a safe landing must be shallow over a felt bed, with the fall kept at 3.0 or less.
   - **Motion:** uncured resin creeps, it does not flow like water. A river or weir drags at most 1 u/s toward the lip, readable from drifting debris. Surf and swell are only the crinkled cellophane surface moving in the wind, a visual and never a force. There is no tide, no swimming, no soaking and no drowning in the water sense.
 - **WT. Tallow-Torch Watcher tell.** The candle flare always means the alarm and nothing else. It lasts 1.0 s, wakes allies within 15, and a hit during the flare staggers the Watcher. Hook and sweep attacks never use the flare. They have their own physical wind-up: the staff drawn back over the shoulder for 0.8 s before a sweep, or levelled forward for 0.6 s before a pull. Elite and field-boss Watchers keep the same grammar.
-- **LR. The landmark roster (one explorable architecture family per quarter, no family repeating (L53), all under H14).** The four landmarks are the surface's far skyline, and every vista sheet uses these names. Each is real architecture built from craft materials, explorable inside, on and around it. The squares are fixed; the forms are the lanes' to design.
+- **LR. The landmark roster (one explorable architecture family per slice, no family repeating (L53), all under H14).** Each slice's landmark is real architecture built from craft materials and explored inside, on and around it. The forms are the lanes' to design.
 
-| Quarter | Square | Landmark family | Far read | Must offer |
-|---|---|---|---|---|
-| S6 | C1-E2 | **the gate fortress**: curtain wall, ramparts, gatehouse, keep and a tall belfry tower (top 400 or higher), all climbable architecture; no cage crown, no needle | a long crenellated wall with one tall broken belfry | rampart walks, the belfry climb, a secret, the gate-boss approach |
-| S5 | J2 | **the Castle of the Needle Keep** (user structure 187, CAST.md): a vertical cluster of crumbling slate spires | jagged spires, copper caps | the parapet climb, the beam-walk, the relic, interiors |
-| S3 | G8 | **a ruined viaduct or aqueduct** striding across the highland: arcades of corrugated-card arches on plaster-and-cork piers, a timber deck and broken spans | a long, horizontal line of arches | walk the deck, climb through the piers, gaps to jump on optional routes, a secret in a pier, a vantage at the high end |
-| S4 | L9 | **a drowned abbey on stilts**: a cloister, chapter house and broken tower on felt-clay piles in the resin lake, joined by boardwalks | a low clustered roofline on the water with one broken tower | boardwalks, roofs and walkways, a flooded crypt (shallow resin), a secret, a vantage |
-
-  - Every other tall structure (lift house, watchtowers, mills, lighthouses) follows H14 too, and no two neighbours share a family (L53).
-  - The old single giant needle, the shears, the lake pin and the bell cage are withdrawn by user ruling. Story threads that relied on them are rewritten through the architecture, such as the bells taken from belfries across the land by the carrion of the north ridge.
+| Slice | Landmark family | Far read |
+|---|---|---|
+| S1 | the Amber Fall: a natural resin fall the route spirals around (a natural landmark) | a tall glowing amber column in the dark |
+| S2 | a buried makers' village carved into a cavern wall: terraced houses, stairs, bridges, under a ceiling of glow-felt | a lit cliff of windows and terraces |
+| S3 | a stilt town over the resin sea: houses, boathouses and walkways on felt-clay piles | a low cluster of roofs and lamps on the dark water |
+| S4 | the Castle of the Needle Keep (user structure 187, CAST.md), rising in a colossal vertical shaft-cavern | jagged slate spires climbing into the dark |
+| S5 | the Sunken Belfry: a buried cathedral district of terracotta roofs and broken bell towers, the Carrion Lord's roost | bell towers and fallen roofs under a cavern vault |
+| S6 | the lift house at the top; the reveal shows, far off, a gate fortress with a broken belfry, a ruined viaduct, a drowned abbey on stilts in a lake, forests and mountains of torn card, all architecture and land, no giant objects | the vast green world |
 
 ## Design lessons (from the A1S lessons)
 
@@ -95,40 +95,30 @@ Note: names like `soil_loam_dry`, `mud_wet` and `water_dark_reflective` are craf
 
 ## The layout
 
-**S1, the Underground** (local grid). 120 x 120 units: columns A-L, rows 1-12, with 10-unit squares, labelled by local square ("S1 C7"). Ground lies about -230 to -170. It sits deep beneath the surface's south-west.
+All six slices are underground, each on its own local grid labelled by local square ("S3 C5"). North is up. Every slice climbs, so the area rises from the wake point at about -600 to the lift house at +40.
 
-**S2, the Lift** (local grid). The bottom landing and shaft footprint are 80 x 80 units: columns A-H, rows 1-8, with 10-unit squares. The ride rises 220 units, from -180 to +40, and comes out at the surface inside a lift house that S2 designs, standing in surface square D10.
+| Slice | Name and purpose | Grid | Ground (about) |
+|---|---|---|---|
+| S1 | **The Wake.** You wake in cramped dark; the tutorial and the tutorial elite. | 120 x 120: A-L, rows 1-12, 10-unit squares | -620 to -570 |
+| S2 | **The Felt Hollows.** The first vast cavern and the first breath of wonder: a buried makers' village, the first NPC, the first Thimble Seed. | 320 x 320: A-H, rows 1-8, 40-unit squares | -600 to -520 |
+| S3 | **The Resin Sea.** A dark underground lake of uncured resin, a stilt town and the first mini-boss. | 320 x 320: A-H, rows 1-8, 40-unit squares | -570 to -490 |
+| S4 | **The Needle Keep Shaft.** A colossal vertical cavern climbed by way of the user's castle 187, and the second mini-boss. | 320 x 320: A-H, rows 1-8, 40-unit squares | -500 to -370 (the climb) |
+| S5 | **The Sunken Belfry.** The Carrion Lord's buried cathedral district, its gauntlet and the area-boss fight that guards the lift. | 320 x 320: A-H, rows 1-8, 40-unit squares | -390 to -350 |
+| S6 | **The Lift and the Reveal.** The base hall, the long ride up (an experience in itself), the lift house, and the doors opening on the vast green world. The demo ends there. | 80 x 80: A-H, rows 1-8, 10-unit squares | -360 base; the ride rises 400 to +40 |
 
-**The surface** (S3-S6, a shared grid). 1,600 x 1,200 units: columns A-P (west to east), rows 1-12 (north to south), with 100-unit squares ("D10"). North is up.
+**The critical path:** S1 (wake) -> P1 -> S2 -> P2 -> S3 -> P3 -> S4 -> P4 -> S5 -> the area boss -> P5 (opened when the boss dies) -> S6 -> the ride -> the lift-house doors -> the reveal (the end of the demo).
 
-| | A-H | I-P |
-|---|---|---|
-| **rows 1-6** | S6 | S5 |
-| **rows 7-12** | S3 | S4 |
+**Contracts between slices** (also in `tools/layout.json`, which the checker reads; every port is at least 3 wide):
 
-**The shape of the land (all lanes know this much).**
-- **South-west (S3):** a high, rolling highland where the lift house stands on a rise at D10 (+40), with a wide view north and east.
-- **South-east (S4):** low ground falling to a great lake and sea coast. The lake meets the river at K6/K7.
-- **North-east (S5):** forested hills and gorges climbing to the eastern mountains.
-- **North-west (S6):** a windswept ridge rising north to the gate, a colossal fortress or wall-gate on the north edge around C1-E2, the area's great landmark (top at +400 or higher). Beyond it lies the next area, and the pain.
-- **The middle:** the four quarters meet in a low crossroads basin at H6/I7 (about +22 to +28).
-- **The edges:** the south edge is sea cliffs and shore; the west edge is mountains and sea; the east edge is coast; the north edge is a mountain wall, broken only by the gate.
+| Port | From | To | Elevation |
+|---|---|---|---|
+| P1 | S1 north edge F1 | S2 south edge D8 | -580 |
+| P2 | S2 east edge H4 | S3 west edge A4 | -540 |
+| P3 | S3 north edge E1 | S4 south edge D8 | -500 |
+| P4 | S4 north edge E1 | S5 south edge D8 | -380 |
+| P5 | S5 north edge D1 | S6 south edge D8 | -360 |
 
-**The critical path:** S1 (wake) -> P1 -> S2 (lift) -> P2 (lift-house door, D10) -> S3 -> north across border B36 at C7/D7 -> S6 -> the gate boss -> O1 (D1, the onward exit, sealed until the gate boss dies). S4 and S5 are optional, but they must be worth going to.
-
-**Contracts between slices** (also in `tools/layout.json`, which the checker reads):
-- **P1:** S1 north edge F1 at -180, to S2 south edge D8 at -180, width >= 3.
-- **P2:** the S2 lift-house door opens into surface square D10 at +40. S3 marks the lift house's footprint (at most 50 x 50 units, at the centre of D10) with `x` and builds nothing there. S2 designs the house and its door, facing north-east.
-- **O1:** S6 north edge D1, the gate passage.
-- **Border profiles** (elevation of the border squares on each side, within 3 units, and whether the border is open, a cliff or water):
-
-| border | squares | profile |
-|---|---|---|
-| B36: S3 north / S6 south | A..H on rows 7 / 6 | A cliff 90; B open 70; C open 55; D open 50; E open 42; F open 35; G open 28; H open 24 |
-| B34: S3 east / S4 west | rows 7..12 on cols H / I | 7 open 22; 8 open 18; 9 open 14; 10 cliff 45 / 4; 11 cliff 55 / 0; 12 cliff 60 / 0 |
-| B45: S4 north / S5 south | I..P on rows 7 / 6 | I open 22; J open 18; K water 0 (the river mouth); L open 20; M cliff 25 / 60; N open 30; O open 26; P open 12 |
-| B56: S6 east / S5 west | rows 1..6 on cols H / I | 1 cliff 180; 2 cliff 150 / 120; 3 open 100 (high pass); 4 open 70; 5 open 45; 6 open 28 |
-
+Each lane knows only its own two ports, the elevation at each, and what the slices either side are called and for. It does not know their contents.
 ## The slice file: exact format
 
 Each lane writes one file, `slices/Sx.md`, with exactly these headings in this order. A slice without something writes "None in this slice." under its heading.
@@ -155,10 +145,10 @@ Each lane writes one file, `slices/Sx.md`, with exactly these headings in this o
 
 ### Fenced blocks the checker reads (tags exact)
 
-- ```` ```map ````: northmost line first, **S1 24 x 24** characters (1 char = 5 units), **S2 16 x 16** (5 units), **S3-S6 32 x 24** (1 char = 25 units, 4 x 4 per square). Reserved characters:
-  `.` walkable ground · `#` impassable solid · `_` drop or chasm · `~` water · `=` bridge or boardwalk · `^` stairs or ramp · `H` ladder or lift shaft · `D` door or gate · `o` roofed building or interior · `E` enemy · `T` trap or hazard · `$` item · `?` secret or hidden path · `>` port on the slice edge · `x` lift landing or lift house · `@` wake point (S1) · `+` pin cushion · `N` friendly NPC · `b` field boss or tutorial elite arena · `B` gate boss arena (S6) · `L` landmark footprint · `O` optional dungeon entrance (one per surface quarter).
+- ```` ```map ````: northmost line first, **S1 24 x 24** characters (1 char = 5 units, 2 x 2 per square), **S2-S5 32 x 32** (1 char = 10 units, 4 x 4 per square), **S6 16 x 16** (1 char = 5 units, 2 x 2 per square). Reserved characters:
+  `.` walkable ground · `#` impassable solid · `_` drop or chasm · `~` water · `=` bridge or boardwalk · `^` stairs or ramp · `H` ladder or lift shaft · `D` door or gate · `o` roofed building or interior · `E` enemy · `T` trap or hazard · `$` item · `?` secret or hidden path · `>` port on the slice edge · `x` lift landing or lift house · `@` wake point (S1) · `+` pin cushion · `N` friendly NPC · `b` tutorial elite or mini-boss arena · `B` area boss arena (S5) · `L` landmark footprint · `O` optional side area entrance.
   You may add up to 6 more lowercase characters (not b, o or x), defined in a legend.
-- ```` ```elev ````: one integer per grid square (S1 12 x 12, S2 8 x 8, S3-S6 8 wide x 6 high), northmost row first: the ground elevation of the main walkable surface.
+- ```` ```elev ````: one integer per grid square (S1 12 x 12, S2-S5 8 x 8, S6 8 x 8), northmost row first: the ground elevation of the main walkable surface.
 - ```` ```ports ````: one line per contract your slice touches: `ID | square | edge | elev | width`.
 - ```` ```metrics ````: `key: number` lines. Your brief names the required keys. Distances are walking distances in units.
 - ```` ```prompt ````: under Sketches, 90-130 words in plain visual words (no IDs): the slice's key view exactly as planned, rendered with an image model before every judging round.

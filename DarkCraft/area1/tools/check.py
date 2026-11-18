@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hard-rule, contract and sheet-agreement checker for DarkCraft Area 1 (v2: underground, lift, surface).
+"""Hard-rule, contract and sheet-agreement checker for DarkCraft Area 1 (v3: six underground slices, the lift and the reveal).
 All contracts come from tools/layout.json.
 
   python3 tools/check.py                 # whole area

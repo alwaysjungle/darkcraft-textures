@@ -5,13 +5,17 @@
  "style_refs": {
   "A_terrain_08-mid": "48386168-81f3-41db-8df7-397b57e0227a"
  },
- "surface_note": "Surface slices (S3-S6) add: lush vibrant green land, bright static-grass meadows, deep moss, ferns, bramble thickets, warm sunlight, small sparse yellow and red wildflowers.",
- "surface_refs": {
-  "user_rocks_169-171": "0048858b-3830-4529-9a54-9897510c555e"
- },
  "slice_refs": {
+  "S3": {
+   "user_rocks_169-171": "0048858b-3830-4529-9a54-9897510c555e"
+  },
+  "S4": {
+   "user_187_needle_keep": "e91c398a-aaee-4754-a535-71b93bfa06a0",
+   "user_rocks_169-171": "0048858b-3830-4529-9a54-9897510c555e"
+  },
   "S5": {
-   "user_187_needle_keep": "e91c398a-aaee-4754-a535-71b93bfa06a0"
+   "user_rocks_169-171": "0048858b-3830-4529-9a54-9897510c555e"
   }
- }
+ },
+ "reveal_note": "The final reveal frame adds: lush vibrant green land, bright static-grass meadows, deep moss, ferns, warm sunlight and golden haze, small sparse yellow and red wildflowers."
 }

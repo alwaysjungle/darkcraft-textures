@@ -28,12 +28,12 @@ def criteria():
     return '\n'.join(f'{c["n"]}. **{c["name"]}.** {c["q1"]} {c["q2"]}' for c in CATS)
 
 
-BLIND = (f'**Blindness (the point of the exercise).** You may read only: `{A}/BIBLE.md`, `{A}/STYLES.md`, `{A}/CAST.md`, the images in `{A}/refs/styles/`, '
-         f'CAST.md, your own brief `{A}/briefs/{{s}}.md`, your own slice file `{A}/slices/{{s}}.md`, and the files this instruction names. '
+BLIND = (f'**Blindness (the point of the exercise).** You may read only: `{A}/BIBLE.md`, `{A}/STYLES.md`, `{A}/CAST.md`, the images in `{A}/refs/styles/` and `{A}/refs/user/`, '
+         f'your own brief `{A}/briefs/{{s}}.md`, your own slice file `{A}/slices/{{s}}.md`, and the files this instruction or your brief names (such as your own slice\'s earlier version). '
          'Do not open, list or search any other file under DarkCraft/ (no other briefs, no other slices, no PLAN.md, no rounds/ files '
          'except the ones named here). You know nothing about the other five slices beyond what your brief says, and you must not guess at them.')
 
-FORMAT_NOTES = """**Format.** Follow "The slice file: exact format" in the bible to the letter: the 16 headings in order, one `map` block of the exact size the bible gives for your slice (reserved characters only, plus at most 6 lowercase extras defined in a legend), one `elev` block (one integer per grid square, the bible's size), one `ports` block and one `metrics` block with every key your brief requires. Use slice-prefixed IDs everywhere (`{s}.R01`, `{s}.E03`, `{s}.I02`, ...) and use each ID the same way in every sheet. Keep the file at or under your H12 word cap outside fenced blocks: tables and short entries, numbers over adjectives, no repeated explanations. Under Sketches keep one ```prompt block (90-130 words, plain visual words, no IDs) describing your key view exactly as planned: it is rendered with an image model before every judging round, so update it whenever a fix changes what that view shows. Cross-sections and sketches go in fenced blocks (any tag other than map, elev, ports or metrics, for example ```text).
+FORMAT_NOTES = """**Format.** Follow "The slice file: exact format" in the bible to the letter: the 16 headings in order, one `map` block of the exact size the bible gives for your slice (reserved characters only, plus at most 6 lowercase extras defined in a legend), one `elev` block (one integer per grid square, the bible's size), one `ports` block and one `metrics` block with every key your brief requires. Use slice-prefixed IDs everywhere (`{s}.R01`, `{s}.E03`, `{s}.I02`, ...) and use each ID the same way in every sheet. Keep the file at or under your H12 word cap outside fenced blocks: tables and short entries, numbers over adjectives, no repeated explanations. Under Sketches keep THREE ```prompt blocks (90-130 words each, plain visual words, no IDs), the storyboard of your slice: (1) the arrival, (2) the signature set piece, (3) the exit or climax, each exactly as planned. They are rendered with an image model before every judging round so the user can see the slice play out, so update them whenever a fix changes what they show. Cross-sections and sketches go in fenced blocks (any tag other than map, elev, ports or metrics, for example ```text).
 
 **Check your own work.** When the file is written, run `cd {A} && python3 tools/check.py --slice {s}` and fix every FAIL in your file, then run it again, until it shows 0 FAIL. The checker also tests sheet agreement (IDs defined in their home sheet, squares that match across sheets, map characters with entries, route distances that add up). Then reread your file once to check that every sheet agrees with every other sheet: the map, elevation, cross-sections, route table, sightlines, materials, structures, hazards, enemies, bosses, NPC and pin cushion, items, secrets, dressing and sketches. Same IDs, squares, elevations and numbers everywhere."""
 
@@ -42,15 +42,15 @@ def design(rnd):
     for s in ['S1', 'S2', 'S3', 'S4', 'S5', 'S6']:
         txt = f"""# Lane {s}: design your slice (round {rnd})
 
-You are the lane designer for slice {s} of the first area of DarkCraft. Six lanes each design one slice of the area, blind to one another. Later, sixteen blind judges will review the merged plan and send you fixes.
+You are the lane designer for slice {s} of the first area of DarkCraft. Six lanes each design one slice of the area, blind to one another. Later, a blind judge will review the merged plan (sixteen categories) and send you fixes. This area is the game's playable demo for investors, so every slice must be top tier (H13b).
 
 {BLIND.format(s=s)}
 
-**Read first:** the bible (world, core rules, scale table, hard rules H1-H13, design lessons, material vocabulary, layout and contracts, file format), CAST.md (the user's enemy and boss figures, authoritative), STYLES.md (the two styles the six lanes chose together; they are the material and colour bar for every surface you plan), the two style photos in `{A}/refs/styles/` (look at them with the Read tool), and your brief `{A}/briefs/{s}.md` (your squares, purpose, edges, ports, elevation band and required metrics).
+**Read first:** the bible (world, core rules, scale table, hard rules H1-H14, design lessons, material vocabulary, layout and contracts, file format), CAST.md (the user's enemy and boss figures, authoritative), STYLES.md (the shared styles and how each underground slice uses them; the material and colour bar for every surface you plan), the style A photo in `{A}/refs/styles/` and the user's photos in `{A}/refs/user/` (look at them with the Read tool), and your brief `{A}/briefs/{s}.md` (your squares, purpose, edges, ports, elevation band and required metrics).
 
 **Your job:** write `{A}/slices/{s}.md`, a complete plan for your slice that someone could build in 3D from these sheets alone. Plan real numbers: widths, heights, distances, elevations, timings and health in hits. Every hard rule in the bible must hold. Every port must match its contract exactly.
 
-**What the judges will check** (sixteen categories, two questions each). Plan so that each question can be answered GREEN by pointing at a specific entry in your sheets:
+**What the judge will check** (sixteen categories, two questions each). Plan so that each question can be answered GREEN by pointing at a specific entry in your sheets:
 {criteria()}
 
 Judges never pass "looks good". They need an entry they can point to. Anything that can only be judged in 3D (exact light, real feel, combat timing) will be marked unverified, so plan what you can plan: telegraph wind-ups in seconds, sightline distances, sizes and materials.
@@ -201,11 +201,11 @@ You are a brand-new judge, used once and never again. You have no context at all
 
 **The world:** {WORLD}
 
-**Read the whole plan.** PLAN.md is long, so read it in chunks of at most 300 lines (Read with offset and limit) until you have read every line. It is organised by sheet: 0 is the overview, 1 is the Map and so on up to 16 (the change logs are withheld from you on purpose). Each sheet has a subsection per slice, in the order S1, S2, S3, S6, S4, S5: the underground, then the lift, then the surface quarters.
+**Read the whole plan.** PLAN.md is long, so read it in chunks of at most 300 lines (Read with offset and limit) until you have read every line. It is organised by sheet: 0 is the overview, 1 is the Map and so on up to 16 (the change logs are withheld from you on purpose). Each sheet has a subsection per slice, in route order, S1 to S6.
 
 Section 0 lists one render per slice and a top-down space plan, all made from the plan just before judging. View every one with the Read tool. They show how the plan reads, but the sheets are the authority.
 
-**The grids.** S1 and S2 use their own local grids: S1 is 12 x 12 squares and S2 is 8 x 8, each square 10 x 10 units. The surface (S3-S6) is one shared grid of 100 x 100-unit squares, columns A-P from west to east and rows 1-12 from north to south. That makes it 1600 x 1200 units. The quarters are S6 NW (A-H, 1-6), S5 NE (I-P, 1-6), S3 SW (A-H, 7-12) and S4 SE (I-P, 7-12). The doll is 1.2 units tall and runs 6 units a second.
+**The grids.** All six slices are underground, each on its own local grid. S1 is 12 x 12 squares of 10 units. S2-S5 are 8 x 8 squares of 40 units (320 x 320). S6, the lift, is 8 x 8 squares of 10 units; its ride rises 400 to the lift house and the reveal, where the demo ends. The doll is 1.2 units tall and runs 6 units a second. This area is the playable demo that must sell the game to investors, so judge every slice against a top-tier bar.
 
 **You judge every open category below, two questions each ({len(open_c)} categories, {2 * len(open_c)} verdicts).** Keep each category strictly to its own two questions. Judge each one as if it were the only thing you were hired to check: do not let a strong or weak category colour the next.
 {qs}
