@@ -1,0 +1,191 @@
+[
+ {
+  "judge": 2,
+  "q": 2,
+  "category": "Tone and scale",
+  "ruling": "UPHELD",
+  "problem": "The critical-path gate stair from the Carrion Lord's arena to the Sewn Gate passage is 5 steps for a 5-unit rise. Each riser is about 1.0, which is 83% of the 1.2 doll, against H4 'no jump required' and the area's 0.2-0.25 risers. Rebuild it as 20-25 risers of 0.2-0.25 with treads of 0.35 or more, or as a ramp.",
+  "spot": "S6 D2 -> D1: cross-section S6.C04 ('gate stair 5 steps'), sketch S6.K02 [gate stair], route S6.R16 -> S6.R17, port O1",
+  "judge_problem": "The exit stair from the Carrion Lord's arena to the Sewn Gate passage is 5 steps for a 5-unit rise (arena +210 to passage +215). That makes each riser about 1.0, which is 83% of the 1.2-unit doll's height, like a 1.5 m step for a person. This stair is on the critical path to the onward exit O1. Everywhere else in the area, risers are 0.2-0.25, so this stair is sized for the 24-high gate, not for the doll. The doll would have to climb or vault every step, which goes against H4's 'no jump required'."
+ },
+ {
+  "judge": 3,
+  "q": 2,
+  "category": "Interesting paths and secrets",
+  "ruling": "UPHELD",
+  "problem": "The S5.Q06 culvert under the Tin Weir is a true hidden path whose only reward is S5.I11 Amber Tears x3, a consumable Sister Hessian sells. Give it a reward found nowhere else: a unique item, a lore payoff tied to the faceless maker S5.D08 at the same weir, or a real route under the weir.",
+  "spot": "S5 K5: map `?`, 12.S5 S5.Q06, 11.S5 S5.I11, cross-section S5.C04",
+  "judge_problem": "The S5.Q06 culvert is a hidden path, marked `?` at K5 with its own tell, but its only reward is S5.I11 Amber Tears x3. That is a consumable that Sister Hessian sells in the same quarter, so the secret is worth about 240 thread of shop stock. It has no unique item, no lore, no view and no onward link. Other side paths follow the same pattern (shop-stock consumables or a duplicate item as the reward): S3.Q05 Tallow Stubs, S4.Q02 darts, and S5.Q08, whose Tin-Lid Buckler is identical to the S1.Q02 secret's reward."
+ },
+ {
+  "judge": 4,
+  "q": 2,
+  "category": "Landmarks and navigation",
+  "ruling": "UPHELD",
+  "problem": "The main landmarks of four quarters share one silhouette: a giant leaning needle trailing thread (S3 G8, S4 L9, S5 N3 and the gate spire at C1). In the reveal, the S5 needle stands almost directly behind the S3 one. Keep the gate spire and one needle, give the S4 and S5 landmarks their own silhouette families, and add an area landmark roster with bearings from D10 and I7.",
+  "spot": "Sheet 6: S3.A05 (G8), S4.A05 (L9), S5.A01 (N3), S6.A02/S6.M11 (C1); views S3.V01 and S2.C04 (D10), S4.V01 (I7)",
+  "judge_problem": "Four quarters each use the same signature shape as their main landmark: a giant steel sewing needle, leaning, with thread trailing from its eye. They are S3's Needle (G8), S4's Drowned Needle (L9), S5's Maker's Needle (N3) and the gate's Needle Keep spire (C1). Each slice calls its own one 'the Needle' and steers by it. They are all visible together from the two places that matter most for finding the way, so shape alone cannot tell the player which needle is which, or which way to go. In the reveal at D10, the S3 Needle (G8, ~56-60 deg, 303 away, top +174) and the S5 Needle (N3, ~55 deg, ~1,220 away, top +350) sit on almost the same bearing, one behind the other. The S4 Drowned Needle (L9, ~83 deg, ~806 away, 210 tall) is in the same frame, and the gate's needle spire is at 0 deg. Neither S3.V01 nor S2.V07 accounts for the extra needles. At the crossroads hub (I7, S4.V01) there is a needle in every quarter of the compass: G8 ~224 to the SW, L9 ~360 to the SE, N3 ~640 to the NE and the gate spire to the NW."
+ },
+ {
+  "judge": 5,
+  "q": 1,
+  "category": "Natural dangers and traps",
+  "ruling": "UPHELD",
+  "problem": "Deep resin water has no single world rule. It is 4 deep and safe at the S5 Tin Weir plunge pool, it kills over 1.0 deep in 2 s in S4 (including the same river at K7/K8), and the S3 sea kills in 3 s. Write one area-wide deep-resin rule with one tell and one timer, and make the S5 and S3 plunge pools shallow or a visibly different set-resin basin.",
+  "spot": "S5 K5 (S5.C04, S5.H06) and S3 B11 (S3.C03) against every S4 `~` (S4.H01, including K7/K8) and S3 C12 (S3.H04); materials S5.M07, S4.M07, S3.M13",
+  "judge_problem": "The river and open water follow no single world rule. The same poured-resin water (water_dark_reflective) is a harmless 4-deep landing pool at the S5 Tin Weir (K5). Anywhere over 1.0 deep in S4 it kills in 2 s, and that includes the same river where it reaches S4 at K7 (border B45, K = 'water 0, the river mouth'). At the S3 sea shelf it kills in 3 s. Because the river's danger changes at the slice seams, it is a per-quarter game rule, not a property of the land. A player who learns at K5 that deep river water is safe is then killed by the same river 200 units downstream."
+ },
+ {
+  "judge": 5,
+  "q": 2,
+  "category": "Natural dangers and traps",
+  "ruling": "UPHELD",
+  "problem": "The top of the Needle scaffold (+232, 6 x 6) is missing its whole downwind east rail. Gusts push 1.5 east every 9 s and three crows dive on the gust beat, herding the doll toward an unlisted, lethal 82-unit fall, and S5.H04's counter 'rails 0.7' is false there. Either restore the east rail, or list the gap in sheet 7 with a tell readable from 6 or more, a safe first encounter (a net below) and crows that are not timed to the gusts. Correct S5.H04 either way.",
+  "spot": "S5 N3 scaffold top +232: S5.C02, S5.A02, S5.H04, S5.E12, side route S5.Q02",
+  "judge_problem": "The top of the Needle scaffold (S5 N3, +232) is a lethal trap that sheet 7 never lists. The top is 6 x 6 and its whole 6-unit east rail is broken. The wind blows east (the thread banner streams east), gusts push 1.5 every 9 s, and three crows are set to dive on the gust beat. That herds the player toward the one open edge, where the fall is 82 units to the hilltop (+150) and there is no net. Sheet 7 gives 'rails 0.7' as S5.H04's counter, which is false at exactly this spot. The plan gives the gap no tell, no read distance and no safe first encounter, at the place where the area's Thimble Seed (S5.I01) is kept."
+ },
+ {
+  "judge": 6,
+  "q": 2,
+  "category": "Fun and pacing",
+  "ruling": "UPHELD",
+  "problem": "Nothing is designed in the crossroads basin H6/I7 or the belt around it (G4-H4, F5-H5, E6-H6, E7-H7). From the S6 entry at D6 to S4.R01 at I7 is about 510 units (85 s) with no beat, while S6.V02 and S3.V01 point the player there. Put a designed beat in the basin (a waystone or ruin with a view station, a roaming patrol, an item or a secret), so that no line from D6/D7 to I7 or to I4-I6 runs more than about 150 units without one.",
+  "spot": "Surface H6/I7 crossroads basin and squares G4-H4, F5-H5, E6-H6, E7-H7 (S6 and S3 sheets); the crossing S6.R01 (D6) -> S4.R01 (I7)",
+  "judge_problem": "Nobody designed the middle of the surface. It is a blank of about 13 squares of open, walkable felt between the critical path and both optional quarters: S6 G4-H4, F5-H5 and E6-H6, plus S3 E7-H7, including the H6/I7 crossroads basin. No sheet in any slice puts anything there: no encounter, rest, item, secret, structure, landmark or view station. The reveal points the player straight at the basin, but the far side is the first place anything happens. The run from the S6 entry (S6.R01, D6) to the first beat beyond it (S4.R01, I7) is about 510 units. At 6 u/s that is about 85 s of running with no danger, no rest and no reveal. The routed pacing elsewhere is strong, so this seam is the one stretch that drags."
+ },
+ {
+  "judge": 8,
+  "q": 2,
+  "category": "Dressing and storytelling",
+  "ruling": "UPHELD",
+  "problem": "The area's biggest story prop is copied four times, each with a competing myth: S3.D02 'drew thread from the Needle', S4.D05 'a maker's needle never fetched', the S5 lead line 'left the Needle in the hill mid-stitch', and Hessian 'came to climb the Needle'. None of them names another needle. After the silhouette fix (judge 4), tie the needles that remain into one written set whose lore points from each to the next, or cut the copies.",
+  "spot": "S3.A05/S3.D02 (G8), S4.A05/S4.D05 (L9), S5.A01 and the 13.S5 lead line (N3), S6.A02/S6.M11 (C1), Sister Hessian (10.S5, M3)",
+  "judge_problem": "The area's biggest story prop is copied into every surface quarter. Four lanes, working blind, each placed a colossal steel sewing needle as their quarter's landmark. Each is called 'the Needle', each has its own myth that ignores the others, and three of them have almost the same silhouette: a lean of 12-14 degrees with a thread running from the eye. These copies are unrelated and placed only for local reasons, not given an area-level purpose, and they break the shared rule 'Never copy one piece, or repeat the same few pieces, across the map'. From the crossroads, S3's Needle (G8, about 224 units away) and S4's Drowned Needle (L9, about 400 away) stand in one view, and the S6 gate's needle spire is on the skyline behind them. The S3 reveal (S3.V01) also frames two needles at once: the G8 Needle and the gate spire."
+ },
+ {
+  "judge": 9,
+  "q": 1,
+  "category": "Architecture and support",
+  "ruling": "UPHELD",
+  "problem": "The area's main far structures read as one shape at 500+ units. S3.A05, S4.A05 and S5.A01 are leaning needles with thread, and the gate's only skyline break is a fourth needle (S6.A02). Give each one a far silhouette that differs (one snapped, one lying flat, or a different maker's tool), and give the gate a skyline element that is not a needle. This is the same fix as judge 4 q2.",
+  "spot": "Sheet 6: S3.A05 (G8), S4.A05 (L9), S5.A01 (N3), S6.A02 (C1)",
+  "judge_problem": "The area's landmark structures share one silhouette. Each surface quarter has a colossal leaning steel sewing needle with a thread from its eye (S3.A05 at G8, S4.A05 at L9, S5.A01 at N3), and the gate's only skyline break is a fourth needle (S6.A02 needle spire at C1). Far off they are the same thin, bright diagonal with a thread, so the player cannot tell which Needle is which. The reveal frame holds at least three of them."
+ },
+ {
+  "judge": 9,
+  "q": 2,
+  "category": "Architecture and support",
+  "ruling": "UPHELD",
+  "problem": "The S4.A02 drawbridge leaf is 40 long, but it pivots in an L8 abutment and drops onto a J8 sill across K8, where the river is 50 wide on the map (40 per S5.M07). It has zero or negative bearing, so the S4.Q06 shortcut (S4.R20) cannot physically land. Lengthen the leaf to clear the river with at least 5 of bearing at each end, and put the abutment and sill on the K8 banks. Next in line is the S4.A06 safety-pin anchor, pushed only 12 deep into moss.",
+  "spot": "S4 K8: S4.A02 (6.S4), S4.Q06, route S4.R20, map row 8 line 2 at K8 ('.==.')",
+  "judge_problem": "S4.A05 Drowned Needle (L9) has no credible anchorage. A 9-across steel shaft standing 210 above the lake and leaning 12 deg is set only about 60 into a soft felt-clay bed. The plan says it is 'held by S4.A06': one 1.6-thick thread knotted to a 20-tall safety pin pushed just 12 deep into the J9 moss-rot bank. The whole lean rests on a pin in moss, with no deadman, footing, collar or bedrock socket."
+ },
+ {
+  "judge": 10,
+  "q": 1,
+  "category": "Readability and boss runback",
+  "ruling": "UPHELD",
+  "problem": "At the Fold gate on the critical path (S6.R03, C5), the two S6.E03 grunts rise from fully behind the 1.6-high fold wall with no tell, which breaks the sheet's own 'in view 20+' rule. Give them a tell readable from 6 or more, such as club heads showing over the wall, or rags rustling and the wall creaking 1.5 s before they rise. Do the same for the S6.E13 scarecrows at F4.",
+  "spot": "S6 C5: 8.S6 S6.E03, route S6.R03, structure S6.A10 (fold wall 1.6); also S6.E13 (F4)",
+  "judge_problem": "S6 has ambushes with no tell, and they break the sheet's own rule that every group is in view 20+ before it engages. S6.E13 (F4, Weft Mill) is three grunts posing as scarecrows that drop at 6, with nothing to tell them apart from the real scarecrow. S6.E03 (C5, fold gate, critical-path station S6.R03 'Fold gate ambush') is two 1.3-tall grunts that rise from behind a 1.6-high wall (S6.A10), with no tell at all. The player cannot read either group before it attacks."
+ },
+ {
+  "judge": 10,
+  "q": 2,
+  "category": "Readability and boss runback",
+  "ruling": "UPHELD",
+  "problem": "The S5 Sap Cellar boss (S5.ET07, K1) has no runback figure and no nearby pin cushion. From Pass Cairn (J3) the run passes S5.E04, the S5.E02 yard grunts, the 20-down ledge stair, the Tapping Gallery fight and the Watcher on the Vat Stair: well over 200 units of forced fights. The Lint Mine and the Bellfounders' Pit both have a cushion at the mouth and a runback of 70. Add a cushion inside the cellar after the Tapping Gallery, or a shortcut from the veil side to a cushion within 120 with no forced fights.",
+  "spot": "S5 K1 Sap Cellar (the 12.S5 Sap Cellar entry, S5.Q01 J2-K1), 9.S5 S5.ET07, 10.S5 Pass Cairn J3, route S5.R03-R05",
+  "judge_problem": "The Sap Cellar boss (S5.ET07, the Amber-Sealed Sentry, K1) sits behind a Thread Veil and expects 2-4 tries, but the plan gives it no runback figure and no nearby pin cushion. The nearest cushion, PC1 Pass Cairn (J3, +108), is 165 route units from the J2 yard alone (S5.R03 to S5.R05). The run passes the lone Watcher S5.E04 and the yard's three grunts S5.E02, then the 20-down ledge stair S5.Q01 ('sticky pool' risk), the 40-long Tapping Gallery (two Scraps-Grunts and a Burrower on sticky patches) and the 30-down Vat Stair with its Watcher, all before the veil. That is well over 200 units with forced fights, and resting at the cushion brings every one of those enemies back."
+ },
+ {
+  "judge": 11,
+  "q": 1,
+  "category": "Vistas and terrain",
+  "ruling": "UPHELD",
+  "problem": "The reveal's main look-ahead (S3.V01 item 7 and its capstan-thread leading line) points at the S3 Needle. The S5 Maker's Needle stands about 1-5 degrees behind it and the S4 Drowned Needle sits in the lake band, so the far destinations read as the same place. Re-plan the reveal frame so that each feature in S3.V01 and S2.C04 is a distinct form, listed with its bearing. This follows the judge 4 silhouette fix.",
+  "spot": "S3.V01 (from S3.R02, D10) items 6-7 and the leading line; the S2.C04/S2.V07 reveal frame; S4.V01, S5.V01, S6.V01",
+  "judge_problem": "The reveal frame and every quarter's main look-ahead are built on the same landmark form, a giant leaning sewing needle with a thread from its eye, repeated four times. The two nearest needles sit almost on the same bearing from the reveal point. So the views do not show the player somewhere new to go: the S4 and S5 destinations read as the S3 Needle again, and the far S5 Needle stands directly behind the near S3 one. Neither reveal sheet (S3.V01, S2.C04/S2.V07) accounts for the other needles at all."
+ },
+ {
+  "judge": 11,
+  "q": 2,
+  "category": "Vistas and terrain",
+  "ruling": "UPHELD",
+  "problem": "The lift-house square D10 (+40, fixed by P2) is lower than its neighbours to the north, west and south. The hook's foreground is therefore a plane tilting east with no rise, and E9 cuts the sightline to the crossroads basin. Lower D9, C9, C10, D11 and E9 below 40, or raise the Lip Crag terrace, so that D10 is a real knoll with the ground falling away to the north-east and east. Also state swell heights across B7-F11.",
+  "spot": "Surface elevation sheet rows 7-11, columns B-F around D10; the S3 Shape note; S3.C01 (E9), S3.C02 (column D); the S3.V01 sightline from S3.R02",
+  "judge_problem": "The hook's terrain, the S3 highland in the reveal's foreground (B7-F11), is a single tilted plane. The lift-house 'knoll' at D10 is actually a notch on that plane, not the rise the layout requires. So the reveal looks out across level ground at eye height, and the near-to-mid layering it needs is lost."
+ },
+ {
+  "judge": 12,
+  "q": 1,
+  "category": "Arts and crafts",
+  "ruling": "UPHELD",
+  "problem": "The great lake, the S5 river and the S3 sea are poured resin that behaves like free water: the doll wades, its stuffing soaks, it drowns, and there are a tidal swell, a current and cushioned falls. That goes against the plan's own sticky, setting resin. Rewrite S4.H01, S3.H04, S5.C04/S5.H06 and S4.H02 in resin terms, with shallows that drag and glue and deep uncured resin that grips, sinks and sets around the doll. Make it one area-wide rule, shared with the judge 5 fix.",
+  "spot": "S4 surface water I8-P12 (S4.M07 K9, S4.H01 J9, S4.H02 M11, S4.Q05 N12); S5 K5 (S5.M07, S5.C04, S5.H06); S3 C12 (S3.M13, S3.H04)",
+  "judge_problem": "The area's largest body of 'land', the great lake (and the S5 river and S3 sea that share its material), is given a resin look but planned to behave like real water, not like resin. Poured resin is either a hard glassy solid once set or, uncured, a slow sticky syrup that grips and sets. The plan's own resin elsewhere behaves exactly that way, but this resin is waded through, soaks stuffing, ripples, bubbles, swells, floods, has current and cushions falls."
+ },
+ {
+  "judge": 12,
+  "q": 2,
+  "category": "Arts and crafts",
+  "ruling": "UPHELD",
+  "problem": "The north-east mountain wall on the S5 map (`#` at I1-J1 and L1-P2, elevation 175-260) has no row in sheet 5.S5, and the reveal prompt S2.K01 names distant mountains and a gleaming lake with no craft material. As a result, the S2 render shows realistic rock and water in the hook frame. Add a Materials row that makes the wall craft (matching S6.M10's corrugated card, or a distinct craft), and give S2.K01 its craft materials.",
+  "spot": "S5 map rows 1-2, I1-J1 and L1-P2 (no row in 5.S5); the S2.K01 reveal prompt; compare S6.M10 (A1-H1)",
+  "judge_problem": "The S4 lake and lowland water (and the S5 river at the Tin Weir) is planned as realistic liquid water with a resin skin, which H2 bans by name. The plan's own words make water the substance: 'deep water', 'under 0.1 water', 'a 5 drop into water', a flood and a swell. Resin is only the look: the tell colour and the mirror shine."
+ },
+ {
+  "judge": 13,
+  "q": 1,
+  "category": "Enemy design and enemy placement",
+  "ruling": "UPHELD",
+  "problem": "The Tallow-Torch Watcher's candle flare means an alarm with a free punish in S1 (S1.ET03, S1.E08), the wind-up of a 25% hook sweep in S2 (S2.ET01), and other things again in S3-S6. Write one area-wide tell rule for the Watcher: the flare always means the alarm and keeps the stagger window. Give the hook and sweep attacks their own physical wind-up in S2.ET01, S3.ET04 and the Beacon-Keeper's crook sweep.",
+  "spot": "Sheet 8: S1.ET03/S1.E08 (S1 E6) and S2.ET01/S2.E01 (S2 E6); also S3.ET04, S4.ET04, S5.ET02, S6.ET03, and the Beacon-Keeper in 9.S6",
+  "judge_problem": "The Tallow-Torch Watcher's main tell, the candle flare, means opposite things from one encounter to the next on the critical path. S1 teaches that a flare is an alarm and a free punish window. The very next Watcher, in S2, flares as the wind-up of a 25% melee sweep. A player who acts on what S1 taught walks into the hit. CAST 36 makes the candle this figure's tell, so the area has no single read for it."
+ },
+ {
+  "judge": 13,
+  "q": 2,
+  "category": "Enemy design and enemy placement",
+  "ruling": "UPHELD",
+  "problem": "At the Tallow yard (S6.R10, E3), the two S6.E08 Watchers exist to 'hook you toward vat fire', a hazard with no row, map mark, tell, damage or counter. Add the vat fire to sheet 7.S6 and the E3 map, with a tell readable from 6 or more, its damage and a counter, or re-aim S6.E08 at a hazard that is defined.",
+  "spot": "S6 E3: 8.S6 S6.E08, route S6.R10, sheet 7.S6 (no fire row), dressing S6.D03",
+  "judge_problem": "On the critical path to the gate boss, the two-Watcher 'test' in the S6 Tallow yard exists to hook the doll into a 'vat fire' the plan never defines. No hazard entry, map mark, square, tell, read distance, damage or counter exists for it. The placement's purpose rests on nothing, and the hit it sets up is an unlisted damage source the player cannot read in advance."
+ },
+ {
+  "judge": 14,
+  "q": 2,
+  "category": "Friendly NPC and pin cushions",
+  "ruling": "UPHELD",
+  "problem": "S3 PC4 Mine Mouth (B10) is a free fourth rest, 190 from the Winder's Cushion with no fight between them, and the map contradicts its stated 'earned by'. Move it inside the Lint Mine after Gallery 1, which keeps a short Matriarch runback, or route the approach past S3.E14 and the tors.",
+  "spot": "Surface B10, +56: the PC4 row in 10.S3, map row 10 line 3 ('+' at B10); the path D10 -> C10 (S3.A11, S3.H10); S3.Q06 Lint Mine",
+  "judge_problem": "S3 PC4 Mine Mouth (B10) is not earned and brings no relief. It sits 190 units straight-line from the Winder's Cushion (S2.R13, D10), the first full surface rest. The ground between is open highland shelf with no enemy at all; you only cross the non-lethal Sap Run on a plank bridge. That makes it a second, free rest about 30 seconds of running from the first. The plan says the cushion is 'earned by the west walk past Sap Run and tors', but that does not hold. The tors and their burrowed mites (S3.E14, H05) are at B11, south of the headframe, not between it and the lift house. This one is the clearest case. Next is S6 Lookout (B4): it is 141 from the Fold Cushion, and its only stated reason is the boss runback. Every other cushion in the area does pass: S1 PC1/PC2, S2.R13, S3 PC1/PC2, S6 Fold/Belfry/Gantry, all three in S4 and all three in S5. Each comes after named fights, spacing is 141+ on the surface, and the gate runback is 40."
+ },
+ {
+  "judge": 15,
+  "q": 2,
+  "category": "Mini-boss and main boss",
+  "ruling": "UPHELD",
+  "problem": "The Kiln Warden, the first boss, targets 2-5 tries and hits harder than the gate boss (Thrust 35%, Low sweep 40%, Leap thrust 45%, Triple thrust 3 x 25%, against the Lord's 22-40%), so the difficulty curve runs backwards. Retarget 9.S1 to 1-4 tries, bring its top hits under the Lord's range, and soften the 0.5 s middle beat of the Triple thrust.",
+  "spot": "9.S1, S1.E10 Kiln Warden (S1 F2, -182): its move list and 'Target 2-5 tries'; compare 9.S6, S6.E18",
+  "judge_problem": "The mini-boss is tuned above the starting-area band. The plan's own target for the Kiln Warden (S1.E10) is 'Target 2-5 tries', not the required 1-4, and its numbers support the harder target. It is the game's first boss, fought at level 1 with a +0 Bodkin, 3 starting Thimble charges and no Thimble Seed underground, yet it hits for 35% (Thrust), 40% (240-degree Low sweep), 45% (Leap thrust) and 3 x 25% (Triple thrust, from 70%, with a 0.5 s middle beat). That is harder per hit and tighter in timing than the gate boss: the Carrion Lord deals 22-40% of level-1 health, its shortest wind-up is 0.9 s on top of a 0.3 s master tell, and it gives a scripted 3 s safe heal at 55%. The difficulty curve between the mini-boss and the main boss runs backwards."
+ },
+ {
+  "judge": 16,
+  "q": 1,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "Two field bosses' signature weapons share one name and one trick: S6.I02 (Beacon-Keeper) and S4.I02 (Drowned Lamplighter) are both 'Lamplighter's Crook' hook staffs that pull shields aside. Make S4.I02 a different weapon with its own name, class and moveset, built on its candle or wax, and give its full timings.",
+  "spot": "Sheet 11: S4.I02 (L10, S4.E17 drop) and S6.I02 (B3, S6.E17 drop)",
+  "judge_problem": "Two field bosses drop a weapon with the same name, the Lamplighter's Crook. Both are hook staffs with the same shield-stripping trick, but their stats and lore differ. A field boss's weapon should be the area's one-of-a-kind signature item. Here the item list has two of the same weapon, and the two entries contradict each other."
+ },
+ {
+  "judge": 16,
+  "q": 2,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "The Sea Stair cove is the riskiest detour in S5 (lethal crumbling steps S5.H07, a Gabbion Grunt S5.E15), and it pays S5.I08 Tin-Lid Buckler, identical to the S1.I04 buckler from the underground secret. Replace S5.I08 with a unique coastal item that nothing else in the area duplicates.",
+  "spot": "S5 P5 cove: 11.S5 S5.I08, 12.S5 S5.Q08 (P4, P5); duplicate of 11.S1 S1.I04 (S1 E7)",
+  "judge_problem": "The riskiest detour in S5 pays out a duplicate. The Sea Stair has crumbling steps with a lethal 25-unit fall and a Gabbion Grunt, the heaviest ordinary enemy. Its prize is the Tin-Lid Buckler, with exactly the same stats as the S1 secret buckler that a player who explores may have carried since the underground. That player takes the risk for nothing. S4 and S5 'must be worth going to', and this optional quarter breaks the risk-and-reward deal."
+ }
+]

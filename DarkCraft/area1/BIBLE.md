@@ -9,7 +9,7 @@ DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. Y
 ## Core rules of play (shared defaults)
 
 - **Pin cushion:** rest, refill healing, level up, set respawn, and fast travel between surface pin cushions once both have been touched. Ordinary enemies respawn on rest; bosses do not.
-- **Thread:** both currency and experience. On death it drops as a tangle where you fell, and is lost if you die again before reaching it.
+- **Thread:** both currency and experience. On death it drops as a tangle where you fell, and is lost if you die again before reaching it. After a lethal fall or sinking, the tangle lies on the last solid ground the doll stood on.
 - **Mending Thimble:** the healing flask. It starts with 3 charges. **Thimble Seeds** add +1 charge each; there are at most 4 in the area, one in each surface quarter.
 - **Steel Pins:** the weapon upgrade material. The cap in this area is +3.
 - **Thread Veil:** a curtain of grey tangled thread across a boss doorway that closes behind you. Field bosses in the open have no veil.
@@ -31,6 +31,7 @@ DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. Y
 | Falls | <= 3.0 safe; 3.0-8.0 hurts; > 8.0 kills |
 | Combat space on the main route | >= 5 x 5 clear wherever enemies fight you |
 | Lift platform | >= 2.0 x 2.0 |
+| Doll eye height | 1.0 above the ground (use it for every sightline and reveal) |
 
 ## Hard rules (a break means the plan fails, whatever the judges say)
 
@@ -47,6 +48,26 @@ DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. Y
 - **H11 Boundaries.** Nothing in a slice sits outside its squares. The outer edge of the surface is a natural barrier (sea, sea cliffs, mountains, briar), never an invisible wall.
 - **H12 Length.** S1 and S2 are at most 2,500 words each; S3-S6 at most 3,000 each, not counting fenced blocks.
 - **H13 The hook.** The reveal (the moment the lift doors open onto the surface) shows the player at least 5 distinct features of the land at once, including the gate on the north ridge, and the surface keeps pulling them outward: every place they stand shows them somewhere new to go.
+
+## Area-wide rules (added by the coordinator after round 1, from upheld fixes; every lane follows them)
+
+- **RW. Resin water.** All water in the area is poured resin, and it follows one rule everywhere: lake, river, sea, pools and falls.
+  - **Shallow resin (1.0 deep or less):** uncured and tacky. The doll wades at 3 u/s and cannot roll or sprint. Standing still for 3 s glues the feet, and one tug frees them. Tell: a glossy skin with slow drifting bubbles.
+  - **Deep resin (over 1.0 deep):** the doll sinks and is gripped. It has 3 s to reach shallow resin or solid ground; after that, the resin sets around it, which is death. Tell: a darker, mirror-still surface where no bottom shows, always edged by a pale shallow rim at least 2 wide where the player approaches.
+  - **Falls:** resin never cushions. A fall into resin takes normal fall damage (Scale table), and landing in deep resin also starts the 3 s rule. A pool meant as a safe landing must be shallow over a felt bed, with the fall kept at 3.0 or less.
+  - **Motion:** uncured resin creeps, it does not flow like water. A river or weir drags at most 1 u/s toward the lip, readable from drifting debris. Surf and swell are only the crinkled cellophane surface moving in the wind, a visual and never a force. There is no tide, no swimming, no soaking and no drowning in the water sense.
+- **WT. Tallow-Torch Watcher tell.** The candle flare always means the alarm and nothing else. It lasts 1.0 s, wakes allies within 15, and a hit during the flare staggers the Watcher. Hook and sweep attacks never use the flare. They have their own physical wind-up: the staff drawn back over the shoulder for 0.8 s before a sweep, or levelled forward for 0.6 s before a pull. Elite and field-boss Watchers keep the same grammar.
+- **LR. The landmark roster (one silhouette family per quarter; no family repeats, L53).** These four forms are the far skyline of the surface, and every vista sheet uses these names and bearings. There is exactly ONE giant needle in the area, in S5. The other quarters keep their squares but change their forms.
+
+| Quarter | Square | Landmark | Silhouette family (far read) | Bearing / distance from D10 (lift door) | from I7 (crossroads) |
+|---|---|---|---|---|---|
+| S6 | C1-E1 | the gate fortress, crowned by the **Cage Keep**: an empty colossal bell cage of rusted iron bars on the keep (top >= 400), with the Broken Belfry at E1 | a wide wall with an open square cage crown | 354 deg / 906 | 315 deg / 849 |
+| S5 | N3 | the **Maker's Needle**: the area's one giant needle, leaning, with thread from its eye and a scaffold | a thin leaning spike | 55 deg / 1221 | 51 deg / 640 |
+| S3 | G8 | the **Shears**: a colossal pair of rusted dressmaker's shears driven point-down, blades splayed into a tall open V | a wide inverted V or arch | 56 deg / 361 (in front of the Needle: near V, far spike) | 243 deg / 224 |
+| S4 | L9 | the **Lake Pin**: a colossal rusted safety pin standing open out of the lake, spring coil sunk in the lakebed, clasp raised | a tall open hoop with a coil | 83 deg / 806 | 124 deg / 361 |
+
+  - **One story for the four (the Maker's tools).** Each lane writes one dressing line that names the next tool in the chain. The Shears "cut what the Needle drew" and point east to the Pin. The Pin "held what the Shears cut" and points north to the Needle. The Needle "waits for the hand that dropped Shears and Pin" and points to the gate, where the Maker's bells were caged.
+  - **The user's structure 187, the Castle of the Needle Keep** (CAST.md, S5 J2), is where the Needle's keepers lived. The gate keep in S6 is the Cage Keep and must not be called the Needle Keep.
 
 ## Design lessons (from the A1S lessons)
 
