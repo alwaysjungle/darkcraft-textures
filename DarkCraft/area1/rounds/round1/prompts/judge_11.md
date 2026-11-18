@@ -28,3 +28,11 @@ You are a brand-new judge with no context at all: no chat history, no notes, no 
  "unverified_for_3d": ["..."]}
 ```
 Reply with one line: `J11: Q1 <GREEN/RED>, Q2 <GREEN/RED>`.
+
+
+## Run rules (from the A1S lessons; these override anything above that conflicts)
+- **Call budget (L01, L84):** at most 25 tool calls. If you get near it, save what you have, then stop and report what is unfinished.
+- **Bounded output (L09, L29, L84):** no single tool output over about 8k tokens. Read long files in ranges of at most 300 lines (Read with offset and limit), use `grep -n` to find things, and pipe command output through `| head -40` or `| tail -40`.
+- **No exploring (L11, L83):** read only the files named here, once each. Do not search the repo or reread a file you already have; edit in place.
+- **Never ship a regression (L66):** if a change makes your slice worse or breaks a hard rule, revert it and record why. Leave the file no worse than you found it.
+- **Model first (L85):** when fixing, change layout, geometry, scale and silhouette before any colour, material value or lighting note. A colour change never counts as a fix for a shape problem.

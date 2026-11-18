@@ -1,0 +1,84 @@
+# A1S lessons: problem, lesson, fix
+
+One doc per problem. Area tags: Builders, Proofs, Look, Cost, Orchestration, Git, Planning, Review, Pipeline, Tooling, Safety.
+
+- [L01](L01_builder-call-overshoot.md) Builders: Builder call overshoot
+- [L02](L02_target-hidden-in-pilot.md) Proofs: Target hidden in pilot
+- [L03](L03_cool-grey-kits-black-mortar.md) Look: Cool grey kits black mortar
+- [L04](L04_material-caps-brightness.md) Look: Material caps brightness
+- [L05](L05_proof-camera-placement.md) Proofs: Proof camera placement
+- [L06](L06_procedural-detail-artifacts.md) Look: Procedural detail artifacts
+- [L07](L07_pgrep-matches-itself.md) Tooling: Pgrep matches itself
+- [L08](L08_container-restart-kills-builder.md) Orchestration: Container restart kills builder
+- [L09](L09_expensive-doc-reads.md) Cost: Expensive doc reads
+- [L10](L10_fixed-context-overhead.md) Cost: Fixed context overhead
+- [L11](L11_builders-re-explore-code.md) Cost: Builders re explore code
+- [L12](L12_ledger-noise-clutter-rerolls.md) Pipeline: Ledger noise clutter rerolls
+- [L13](L13_human-middleman.md) Orchestration: Human middleman
+- [L14](L14_wrong-working-directory.md) Orchestration: Wrong working directory
+- [L15](L15_pull-blocked-by-live-work.md) Git: Pull blocked by live work
+- [L16](L16_two-builders-one-checkout.md) Orchestration: Two builders one checkout
+- [L17](L17_stale-local-tools.md) Orchestration: Stale local tools
+- [L18](L18_planner-reservation-collisions.md) Planning: Planner reservation collisions
+- [L19](L19_unverified-pack-ids.md) Planning: Unverified pack ids
+- [L20](L20_planner-cannot-render.md) Planning: Planner cannot render
+- [L21](L21_polish-runs-poor-value.md) Review: Polish runs poor value
+- [L22](L22_wrong-cost-metric.md) Cost: Wrong cost metric
+- [L23](L23_cache-expiry-between-checkins.md) Cost: Cache expiry between checkins
+- [L24](L24_parse-rabbit-holes.md) Cost: Parse rabbit holes
+- [L25](L25_stale-index-and-templates.md) Tooling: Stale index and templates
+- [L26](L26_agent-permission-blocks.md) Safety: Agent permission blocks
+- [L27](L27_secrets-in-uploads.md) Safety: Secrets in uploads
+- [L28](L28_kit-rebuild-overwrites-notes.md) Pipeline: Kit rebuild overwrites notes
+- [L29](L29_uncapped-command-output.md) Cost: Uncapped command output
+- [L30](L30_incorrect-token-accounting.md) Cost: Incorrect token accounting
+- [L31](L31_glb-axis-mismatch.md) Pipeline: GLB axis mismatch
+- [L32](L32_missing-exported-vertex-colour.md) Pipeline: Missing exported vertex colour
+- [L33](L33_export-attributes-break-size-cap.md) Pipeline: Export attributes break size cap
+- [L34](L34_catalog-drops-new-variants.md) Pipeline: Catalog drops new variants
+- [L35](L35_anchor-is-not-wall-foot.md) Pipeline: Anchor is not wall foot
+- [L36](L36_blockout-local-axis-normalisation.md) Pipeline: Blockout local-axis normalisation
+- [L37](L37_replacement-face-handedness.md) Pipeline: Replacement face handedness
+- [L38](L38_blind-portals-block-routes.md) Pipeline: Blind portals block routes
+- [L39](L39_oversized-bevels-soften-stone.md) Look: Oversized bevels soften stone
+- [L40](L40_damage-exposes-fake-backing.md) Look: Damage exposes fake backing
+- [L41](L41_wrong-finish-material-class.md) Look: Wrong finish material class
+- [L42](L42_vertex-colour-clipping-loses-hue.md) Look: Vertex colour clipping loses hue
+- [L43](L43_missing-generated-trim-textures.md) Pipeline: Missing generated trim textures
+- [L44](L44_view-transform-fallback.md) Proofs: View transform fallback
+- [L45](L45_proofs-omit-scene-occluders.md) Proofs: Proofs omit scene occluders
+- [L46](L46_masked-inner-gate-results.md) Pipeline: Masked inner gate results
+- [L47](L47_proof-transform-masks-engine-drift.md) Proofs: Proof transform masks engine drift
+- [L48](L48_finish-added-geometry-changes-bounds.md) Pipeline: Finish-added geometry changes bounds
+- [L49](L49_fixing-the-wrong-asset.md) Review: Fixing the wrong asset
+- [L50](L50_too-few-vertices-for-wear.md) Look: Too few vertices for wear
+- [L51](L51_background-launch-after-failed-chain.md) Tooling: Background launch after failed chain
+- [L52](L52_real-meshes-change-clearance-baseline.md) Pipeline: Real meshes change clearance baseline
+- [L53](L53_neighbour-archetype-repetition.md) Look: Neighbour archetype repetition
+- [L54](L54_assets-built-on-uncommitted-shared-code.md) Pipeline: Assets built on uncommitted shared code
+- [L55](L55_scatter-without-ground-support.md) Pipeline: Scatter without ground support
+- [L56](L56_wetness-needs-a-shader-channel.md) Look: Wetness needs a shader channel
+- [L57](L57_emissive-preview-clips-white.md) Proofs: Emissive preview clips white
+- [L58](L58_warm-and-cool-fill-cancel.md) Look: Warm and cool fill cancel
+- [L59](L59_linear-versus-display-colour-ratios.md) Proofs: Linear versus display colour ratios
+- [L60](L60_unsupported-bay-scale.md) Planning: Unsupported bay scale
+- [L61](L61_partial-replacement-removes-wall.md) Pipeline: Partial replacement removes wall
+- [L62](L62_damage-erases-defining-form.md) Look: Damage erases defining form
+- [L63](L63_ground-patches-read-as-mats.md) Look: Ground patches read as mats
+- [L64](L64_duplicate-helper-shadows-old-api.md) Tooling: Duplicate helper shadows old API
+- [L65](L65_lock-wait-fallthrough.md) Orchestration: Lock wait fallthrough
+- [L66](L66_never-ship-a-regression.md) Review: Never ship a regression
+- [L67](L67_proxy-only-judgment.md) Look: Proxy-only judgment
+- [L68](L68_leverage-before-volume.md) Orchestration: Leverage before volume
+- [L69](L69_warm-clamp-turns-olive.md) Look: Warm clamp turns tan to olive
+- [L70](L70_lock-released-mid-merge.md) Orchestration: Lock released mid-merge
+- [L71](L71_pgrep-matches-itself.md) Tooling: pgrep matches its own shell
+- [L72](L72_lock-expired-mid-span.md) Orchestration: Lock expired mid-span
+- [L73](L73_plumbing-commit-blocks-pull.md) Orchestration: Plumbing commit blocks the builders' pull
+- [L74](L74_cross-lane-commit-denied.md) Orchestration: Cross-lane commit denied
+- [L75](L75_interrupt-stops-builders.md) Orchestration: An interrupt stops the background builders silently
+- [L76](L76_push-retry-needs-pull.md) Orchestration: Push retries without a pull lose the race to GPT commits
+- [L77](L77_rollout-packs-never-admitted.md) Planning: Rollout packs were planned, never admitted
+- [L78](L78_target-first.md) Planning: Target first: the user's image comes before any work on an area
+- [L79](L79_lock-needs-a-queue.md) Orchestration: The lock had no queue, so the busiest lanes starved the rest
+- [L80](L80_interrupt-stops-all-builders.md) Orchestration: Interrupting the orchestrator stopped every builder
