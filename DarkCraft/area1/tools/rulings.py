@@ -16,11 +16,14 @@ apply = '--apply' in sys.argv
 d = os.path.join(ROOT, 'rounds', f'round{rnd}')
 sp = os.path.join(ROOT, 'rounds', 'status.json')
 st = json.load(open(sp)) if os.path.exists(sp) else {'retired': [], 'history': {}}
-hon = json.load(open(os.path.join(d, 'honesty.json')))
+hon = json.load(open(os.path.join(d, 'fairness.json' if os.path.exists(os.path.join(d, 'fairness.json')) else 'honesty.json')))
 rul = {(r['judge'], r['q']): r for r in hon['rulings']}
 rows, fixes = [], []
+JUDGED = []
 for f in sorted(glob.glob(os.path.join(d, 'judge_*.json'))):
     j = json.load(open(f))
+    JUDGED += j['categories'] if 'categories' in j else [j]   # judge_all.json (one blind judge) or one file per category
+for j in sorted(JUDGED, key=lambda x: x['judge']):
     n = j['judge']
     res = []
     for v in j['verdicts']:

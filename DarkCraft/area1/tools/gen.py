@@ -7,6 +7,8 @@
   python3 tools/gen.py repair  --round N --slice S3      # lane repair after an audit
   python3 tools/gen.py judges  --round N                 # one judge per open category
   python3 tools/gen.py honesty --round N
+  python3 tools/gen.py judge    --round N                # ONE blind judge for all open categories (user ruling, round 2 on)
+  python3 tools/gen.py fairness --round N                # the fairness judge (= honesty judge), round 2 on
 Files land in rounds/roundN/prompts/.
 """
 import json, os, re, sys
@@ -188,12 +190,58 @@ Reply with one line: `J{c['n']}: Q1 <GREEN/RED>, Q2 <GREEN/RED>`.
     print('open categories:', [c['n'] for c in open_c])
 
 
+def blind_judge(rnd):
+    """User ruling (round 1): one blind judge does the work of all the category judges, to save cost."""
+    st = json.load(open(os.path.join(ROOT, 'rounds', 'status.json'))) if os.path.exists(os.path.join(ROOT, 'rounds', 'status.json')) else {'retired': []}
+    open_c = [c for c in CATS if c['n'] not in st['retired']]
+    qs = '\n'.join(f"- **{c['n']}. {c['name']}**\n  - Q1. {c['q1']}\n  - Q2. {c['q2']}" for c in open_c)
+    txt = f"""# The blind judge (round {rnd})
+
+You are a brand-new judge, used once and never again. You have no context at all: no chat history, no notes, no previous verdicts and no access to anyone's reasoning. You have exactly two inputs: the world paragraph below and the full plan at `{A}/PLAN.md`. Do not read any other file. That means no slices, briefs, rounds, tools, renders from other rounds or old verdicts.
+
+**The world:** {WORLD}
+
+**Read the whole plan.** PLAN.md is long, so read it in chunks of at most 300 lines (Read with offset and limit) until you have read every line. It is organised by sheet: 0 is the overview, 1 is the Map and so on up to 16, the Change log, followed by a process log. Each sheet has a subsection per slice, in the order S1, S2, S3, S6, S4, S5: the underground, then the lift, then the surface quarters.
+
+Section 0 lists one render per slice and a top-down space plan, all made from the plan just before judging. View every one with the Read tool. They show how the plan reads, but the sheets are the authority.
+
+**The grids.** S1 and S2 use their own local grids: S1 is 12 x 12 squares and S2 is 8 x 8, each square 10 x 10 units. The surface (S3-S6) is one shared grid of 100 x 100-unit squares, columns A-P from west to east and rows 1-12 from north to south. That makes it 1600 x 1200 units. The quarters are S6 NW (A-H, 1-6), S5 NE (I-P, 1-6), S3 SW (A-H, 7-12) and S4 SE (I-P, 7-12). The doll is 1.2 units tall and runs 6 units a second.
+
+**You judge every open category below, two questions each ({len(open_c)} categories, {2 * len(open_c)} verdicts).** Keep each category strictly to its own two questions. Judge each one as if it were the only thing you were hired to check: do not let a strong or weak category colour the next.
+{qs}
+
+**How to judge each question:**
+- Give GREEN or RED.
+- For a RED, name the single worst problem and point to its exact spot: a map grid square, a sheet and entry ID, a station or a sketch.
+- For a GREEN, give a reason you can point to in the plan: exact spots and what they do. "Looks good" is never GREEN, and a GREEN needs a specific reason that holds up.
+- Never soften to pass. If you are unsure, it is not GREEN.
+- Anything that can only be judged in 3D or by playing goes in that category's `unverified_for_3d`. That covers exact light, real feel, combat timing, true boss difficulty and real item balance. Those things are never passed and never failed.
+- Judge the area as a whole. A problem anywhere in the area counts, but only for a category whose two questions it falls under.
+- Keep every text field to about 50 words or fewer, so the file stays small.
+
+**Write JSON** to `{A}/rounds/round{rnd}/judge_all.json`. Write it once, at the end, in a single Write:
+```json
+{{"round": {rnd}, "categories": [
+  {{"judge": <category number>, "category": "<name>",
+   "verdicts": [
+    {{"q": 1, "verdict": "GREEN or RED", "worst_problem": "RED: the single worst problem; GREEN: null", "reason": "...", "spot": "...", "evidence": "what the plan says there (quote or cite IDs)", "would_change_my_mind": "..."}},
+    {{"q": 2, "verdict": "...", "worst_problem": "...", "reason": "...", "spot": "...", "evidence": "...", "would_change_my_mind": "..."}}
+   ],
+   "unverified_for_3d": ["..."]}}
+ ]}}
+```
+Include every open category. Reply with one line per category, `<n>: Q1 <G/R>, Q2 <G/R>`, and nothing else.
+"""
+    w(rnd, 'blindjudge.md', txt)
+    print('open categories:', [c['n'] for c in open_c])
+
+
 def honesty(rnd):
-    txt = f"""# The honesty judge (round {rnd})
+    txt = f"""# The fairness judge (round {rnd})
 
-You are a brand-new agent with no context, used once. You get the world paragraph below, the plan at `{A}/PLAN.md` (including its process log appendix) and every verdict file `{A}/rounds/round{rnd}/judge_*.json`. Read nothing else.
+You are a brand-new agent with no context, used once. You get the world paragraph below, the plan at `{A}/PLAN.md` (including its process log appendix) and every verdict file `{A}/rounds/round{rnd}/judge_*.json` (from round 2 on this is the single file `judge_all.json`: one blind judge covering every open category, by user ruling). Read nothing else.
 
-Your job is to keep the other judges honest, not to judge the level yourself.
+Your job is to keep the judging honest and fair, not to judge the level yourself.
 
 **The world:** {WORLD}
 
@@ -210,9 +258,9 @@ Your job is to keep the other judges honest, not to judge the level yourself.
 **Also:**
 - Flag judges that contradict each other, say which one has the better argument and why, and send any conflict you cannot settle to the priority order: route safety, then fun, then tension, then views, then looks. Name the winner.
 - Name anything important that every judge missed.
-- Audit the process using the process log: were the judges fresh and blind (one new agent per category, never reused)? Did the orchestrator fix only one problem per RED last round, update every sheet, re-check the hard rules and report real numbers (compare the log's claims with the plan's hard-rule check and change logs)? If you find any shortcut, set `process_ok` to false, which means the round is redone.
+- Audit the process using the process log: was the judging fresh and blind (round 1: one new agent per category; from round 2, by user ruling: one brand-new blind judge for all open categories; never reused across rounds)? Watch for a single judge letting one category's verdict bleed into another. Did the orchestrator fix only one problem per RED last round, update every sheet, re-check the hard rules and report real numbers (compare the log's claims with the plan's hard-rule check and change logs)? If you find any shortcut, set `process_ok` to false, which means the round is redone.
 
-**Write JSON** to `{A}/rounds/round{rnd}/honesty.json`:
+**Write JSON** to `{A}/rounds/round{rnd}/{"fairness" if int(rnd) >= 2 else "honesty"}.json`:
 ```json
 {{"round": {rnd},
  "rulings": [{{"judge": 1, "q": 1, "original": "GREEN or RED", "ruling": "UPHELD or DOWNGRADED or STRUCK", "reason": "one line", "fix_problem": "UPHELD RED or DOWNGRADED: the single worst problem to fix; otherwise null", "fix_spot": "exact spot or null"}}],
@@ -222,10 +270,10 @@ Your job is to keep the other judges honest, not to judge the level yourself.
 ```
 Include a ruling for every verdict in every judge file. Reply with one line: `honesty: <U> upheld, <D> downgraded, <S> struck, process_ok <true/false>`.
 """
-    w(rnd, 'honesty.md', txt)
+    w(rnd, 'fairness.md' if int(rnd) >= 2 else 'honesty.md', txt)
 
 
-BUDGET = {'vote': 15, 'design': 45, 'fix': 35, 'repair': 20, 'audit': 15, 'judge': 25, 'honesty': 30}
+BUDGET = {'blindjudge': 40, 'fairness': 35, 'vote': 15, 'design': 45, 'fix': 35, 'repair': 20, 'audit': 15, 'judge': 25, 'honesty': 30}
 RULES = """
 
 ## Run rules (from the A1S lessons; these override anything above that conflicts)
@@ -248,5 +296,5 @@ def w(rnd, name, txt):
 if __name__ == '__main__':
     role, rnd, s = sys.argv[1], arg('--round', '0'), arg('--slice')
     {'vote': lambda: vote(rnd), 'design': lambda: design(rnd), 'fix': lambda: fix(rnd, s), 'audit': lambda: audit(rnd),
-     'repair': lambda: repair(rnd, s), 'judges': lambda: judges(rnd), 'honesty': lambda: honesty(rnd)}[role]()
+     'repair': lambda: repair(rnd, s), 'judges': lambda: judges(rnd), 'judge': lambda: blind_judge(rnd), 'honesty': lambda: honesty(rnd), 'fairness': lambda: honesty(rnd)}[role]()
     print('written to', os.path.join(ROOT, 'rounds', f'round{rnd}', 'prompts'))
