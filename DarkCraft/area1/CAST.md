@@ -54,3 +54,16 @@ The user built these figures as craft maquettes for Area 1. They override any la
 - **Weapon:** a long staff ending in a copper shepherd's hook (`bark_twig_dried`, `patina_copper_verdigris`).
 - **Its glow:** the candle is its light and its tell. It sees and is seen from far off.
 - **Suggested size:** 1.7-1.9 units tall, thin.
+
+## User-made structures (authoritative; starting points for art direction, never tiles)
+
+### 187. Castle of the Needle Keep (photo `refs/user/structure_187_needle_keep.jpg`)
+- **What the user said:** "we can do better here". It replaces the plain six-tin-can Candle Watch tower in S5 (J2) that the round-1 render showed. The user's label: *"Scale crumbling parapets and a rusted iron beam-walk to reach the isolated tower relic, risking a fatal plunge."*
+- **Form:** a tall, vertical, crumbling gothic castle of clustered towers on a round rubble base. It reads as one narrow, jagged silhouette with several needle-sharp conical spires at different heights; the tallest is dark slate, the lesser ones are copper-capped. It is a castle, not a giant sewing needle.
+- **Walls:** near-black and slate-blue stone blocks, chipped and broken at the parapets, with gaps where courses have fallen (`cork_rubble` and `plaster_rock_cliff` carved and painted slate, `tar_enamel_black` glaze, `ash_soot_charcoal` grime).
+- **Climb:** external stairs spiral up and around the towers. Pale timber catwalks, rails, ladders and scaffolds cling to the outside (`balsa_wood_pale`, `rope_jute_twine`, `matchstick_charred`). A rusted iron beam-walk with a few loose rivets crosses open air to an isolated tower top (`iron_rusted`, `wire_baling_singed`).
+- **Details:** one round turret has small brass and copper gear wheels set into its wall like a clock (`patina_copper_verdigris`). Some windows glow amber. On the isolated tower top, a lit candle drips wax down the stones (`beeswax_dripped`) beside the relic.
+- **Gameplay intent:** a vertical climbing challenge. You go up crumbling parapets and stairs, then cross the beam-walk over a fatal drop to take the relic. Its tells must be readable, per the hazard rules.
+- **Palette exception:** copper is allowed on this structure's caps, gears and fittings, because the user built it that way. It is still never land.
+- **Scale:** lanes decide the exact size. It should be grand at the doll's 1.2 units and rise well above the tin-can tower's old 42.
+- **Name note:** the S6 gate's square keep was also called "Needle Keep" (S6.A02). That name now belongs to this castle, so the gate keep must be renamed.

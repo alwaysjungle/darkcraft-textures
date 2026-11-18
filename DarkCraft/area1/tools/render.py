@@ -22,7 +22,7 @@ if sys.argv[1] == 'requests':
         p = (m.group(1).strip() if m else 'MISSING PROMPT').replace('\n', ' ')
         pre = PRE + (H.get('surface_note', '') + ' ' if s in ('S3', 'S4', 'S5', 'S6') else '')
         reqs.append({'index': i, 'params': {'model': H['model'], 'aspect_ratio': H['aspect_ratio'], 'resolution': H['resolution'],
-                     'prompt': pre + p, 'medias': [{'value': v, 'role': 'image_references'} for v in (H['surface_refs'] if s in ('S3', 'S4', 'S5', 'S6') else H['style_refs']).values()]}})
+                     'prompt': pre + p, 'medias': [{'value': v, 'role': 'image_references'} for v in list((H['surface_refs'] if s in ('S3', 'S4', 'S5', 'S6') else H['style_refs']).values()) + list(H.get('slice_refs', {}).get(s, {}).values())]}})
     print(json.dumps(reqs))
 elif sys.argv[1] == 'fetch':
     rnd, jobs = sys.argv[2], json.load(open(sys.argv[3]))
