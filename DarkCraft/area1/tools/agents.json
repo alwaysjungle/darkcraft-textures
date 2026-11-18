@@ -1,0 +1,20 @@
+{
+ "builders": {
+  "model": "haiku",
+  "effort": "max",
+  "roles": [
+   "design lanes",
+   "fix agents"
+  ],
+  "from": "end of round 0 (S1 round-0 lane excepted)"
+ },
+ "judges": {
+  "model": "session default",
+  "effort": "session default",
+  "roles": [
+   "blind judge",
+   "fairness judge"
+  ]
+ },
+ "source": "user ruling 5, rounds/PROCESS_LOG.md"
+}
