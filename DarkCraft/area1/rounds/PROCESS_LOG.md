@@ -56,3 +56,11 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **Not fixed this round:** the fairness judge's four "missed by all" notes (the shared kick-ladder device, boss tells in the dark chamber, the boss sheet's 30% claim, the S4 beam knockback). They are not upheld REDs, so the one-fix-per-RED rule leaves them for the next blind judge to find or clear.
 - **Checker gap (fairness note):** the checker reads lane-reported numbers, and S6 has no H1/H3 metrics. It is unchanged this round so that no slice gets a requirement nobody judged.
 - **Fix agents:** five fresh agents, one per slice with fixes, on Haiku 5.5 at max effort (user ruling 5).
+- **S5 fix agent (F1.06-F1.08) trimmed unflagged text to stay under the H12 cap of 3000, and its change log does not list the trims.** The coordinator records them from the diff:
+  - sheet 4 lost its "Wayfinding: S5.D10" pointer (the S5.D10 dressing row stays, reworded);
+  - the "No offscreen hits" note is gone;
+  - the two-loops note lost "the east climb doubles back above the causeway";
+  - the glimpse S5.V01 lost "1.5 s at a walk" (it keeps "reached 193 later");
+  - S5.D10 and S5.D07 were reworded;
+  - one item sentence was cut.
+  No entity was removed. The coordinator did not edit the slice.
