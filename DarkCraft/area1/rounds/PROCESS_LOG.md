@@ -16,3 +16,4 @@ The user asked: "start from scratch again ... start underground, and when you es
 - **Surface design:** four fresh lanes (S3-S6) launched on the green STYLES.md.
 - **User rock formation guides** (169 Mire-Slag Monoliths, 170 Sun-Crown Crag, 171 Bramble-Snare Tors) arrived while S3-S6 were designing. They were saved as `refs/user/rocks_169-171.jpg`, added to STYLES.md as authoritative surface rock forms, and sent to the four running surface lanes by message.
 - **User clarification:** every reference (styles, the green set, the rock guides) is a starting point for artistic direction, never a tile to repeat across the map. STYLES.md was reworded, and all six lanes were told by message.
+- 19:28 CAST.md rules corrected to v2 (gate boss S6; S1 elite + 4 field bosses own design or cast variants). Stale v1 'main boss S4 / mini-boss S6' text was flagged by lane S2. Running lanes S3-S6 messaged.

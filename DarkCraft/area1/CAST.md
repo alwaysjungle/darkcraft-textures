@@ -2,16 +2,16 @@
 
 The user built these figures as craft maquettes for Area 1. They override any lane's own enemy or boss design. Every lane reads this file. Sizes are suggestions against the 1.2-unit doll; lanes may change them if the sheets agree. Variants (a different weapon, a flock size, a hiding place) are allowed only if they keep the figure's materials and silhouette.
 
-**Rules:**
-- **The main boss (S4) is the Guano-Belfry Carrion Lord.**
+**Rules (v2, matching BIBLE H6):**
+- **The gate boss (S6) is the Guano-Belfry Carrion Lord.** It guards the way to the next area. No other slice uses it.
 - **Ordinary enemies** anywhere in the area are drawn only from the six figures below.
-- **The mini-boss (S6)** may be the lane's own design or an elite variant of a cast figure. Either way it must look like it belongs to this cast.
+- **The tutorial elite (S1) and the four field bosses (one per surface quarter: S3, S4, S5, S6)** may be the lane's own design or an elite variant of a cast figure. Either way they must look like they belong to this cast, and none may copy the Carrion Lord.
 
 **Palette note:** the cast adds copper, terracotta and verdigris to the shared palette. These are allowed on the cast, their gear and their nests or roosts, and nowhere as land.
 
-## The main boss
+## The gate boss
 
-### 39. Guano-Belfry Carrion Lord (Area 1 boss)
+### 39. Guano-Belfry Carrion Lord (Area 1 gate boss, S6)
 - **Body:** a tall, hunched carrion bird lord. The head is an unglazed bone-white clay bird skull with a long cracked beak (`clay_skull_unglazed`). On it sits a crown of rusted wire, a little open cage of upright bars (`wire_baling_singed`, `iron_rusted`).
 - **Cloak and limbs:** a cloak of layered, torn, grey-silver cardstock feathers (`cardstock_white_folded` dry-brushed in ash, `ash_soot_charcoal`) over grey cloth and burlap rags (`burlap_coarse_tan`, `cheesecloth_rotted_grey`). Its legs and taloned feet are bundled twig and wire (`bark_twig_dried`, `wire_baling_singed`).
 - **Weapon:** a long trident of rusted barbed wire with thorny tines, lashed with twine to a pale stick haft (`iron_rusted`, `rope_jute_twine`, `balsa_wood_pale`).
