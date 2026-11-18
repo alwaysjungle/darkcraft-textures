@@ -90,16 +90,22 @@ def main():
         [f'- {s}: `{os.path.join(rdir, s + ".jpg")}`' for s in ORDER if os.path.exists(os.path.join(rdir, s + '.jpg'))] + \
         ([f'- space plan (top-down, all six slices, drawn from the slice files): `{os.path.join(rdir, "space_plan.png")}`'] if os.path.exists(os.path.join(rdir, 'space_plan.png')) else []) + ['',
          '### Hard rules (from the bible)', '', re.search(r'## Hard rules.*?\n\n(.+?)\n\n## ', bible, re.S).group(1), '',
-         '### Area-wide rules (from the bible, added after round 1)', '', (re.search(r'## Area-wide rules[^\n]*\n\n(.+?)\n\n## ', bible, re.S) or [None, '(none)'])[1], '',
+         '### Area-wide rules (from the bible)', '', (re.search(r'## Area-wide rules[^\n]*\n\n(.+?)\n\n## ', bible, re.S) or [None, '(none)'])[1], '',
          '### Hard-rule check (tools/check.py, real numbers)', '', '```', rep.strip(), '```', '']
+    # Two copies (fairness ruling, round 2): PLAN.md is the JUDGE copy and holds no verdict content (no process log,
+    # change logs withheld). PLAN_full.md adds both, for the fairness judge's process audit.
+    full, judge = list(o), list(o)
     for i, h in enumerate(check.HEADINGS, start=1):
-        o += [f'## {i}. {h}', '']
+        for dst in (full, judge):
+            dst += [f'## {i}. {h}', '']
         for s in ORDER:
-            o += [f'### {i}.{s} {s}: {names[s]}', '', demote(secs.get(s, {}).get(i, '(missing)'), 2), '']
-    o += ['## Appendix: process log', '', demote(plog, 1)]
-    open(os.path.join(ROOT, 'PLAN.md'), 'w', encoding='utf-8').write('\n'.join(o) + '\n')
-    print(f'PLAN.md written: {len(re.findall(chr(92) + "S+", chr(10).join(o)))} words')
-
+            body = demote(secs.get(s, {}).get(i, '(missing)'), 2)
+            full += [f'### {i}.{s} {s}: {names[s]}', '', body, '']
+            judge += [f'### {i}.{s} {s}: {names[s]}', '', body if i != 16 else '(withheld from judges so that no earlier verdict reaches them; the fairness judge audits it)', '']
+    full += ['## Appendix: process log', '', demote(plog, 1)]
+    open(os.path.join(ROOT, 'PLAN.md'), 'w', encoding='utf-8').write('\n'.join(judge) + '\n')
+    open(os.path.join(ROOT, 'PLAN_full.md'), 'w', encoding='utf-8').write('\n'.join(full) + '\n')
+    print(f'PLAN.md (judge copy) {len(chr(10).join(judge).split())} words; PLAN_full.md {len(chr(10).join(full).split())} words')
 
 if __name__ == '__main__':
     main()

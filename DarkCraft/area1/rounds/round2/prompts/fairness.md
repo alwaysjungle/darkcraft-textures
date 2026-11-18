@@ -1,6 +1,6 @@
 # The fairness judge (round 2)
 
-You are a brand-new agent with no context, used once. You get the world paragraph below, the plan at `/home/user/darkcraft-textures/DarkCraft/area1/PLAN.md` (including its process log appendix) and every verdict file `/home/user/darkcraft-textures/DarkCraft/area1/rounds/round2/judge_*.json` (from round 2 on this is the single file `judge_all.json`: one blind judge covering every open category, by user ruling). Read nothing else.
+You are a brand-new agent with no context, used once. You get the world paragraph below, the full plan at `/home/user/darkcraft-textures/DarkCraft/area1/PLAN_full.md` (the judges got `PLAN.md`, the same plan with the change logs withheld and no process log; the full copy adds both for your audit) and every verdict file `/home/user/darkcraft-textures/DarkCraft/area1/rounds/round2/judge_*.json` (from round 2 on this is the single file `judge_all.json`: one blind judge covering every open category, by user ruling). Read nothing else.
 
 Your job is to keep the judging honest and fair, not to judge the level yourself.
 
@@ -34,7 +34,7 @@ Your job is to keep the judging honest and fair, not to judge the level yourself
 **Also:**
 - Flag judges that contradict each other, say which one has the better argument and why, and send any conflict you cannot settle to the priority order: route safety, then fun, then tension, then views, then looks. Name the winner.
 - Name anything important that every judge missed.
-- Audit the process using the process log: was the judging fresh and blind (round 1: one new agent per category; from round 2, by user ruling: one brand-new blind judge for all open categories; never reused across rounds)? Watch for a single judge letting one category's verdict bleed into another. Did the orchestrator fix only one problem per RED last round, update every sheet, re-check the hard rules and report real numbers (compare the log's claims with the plan's hard-rule check and change logs)? If you find any shortcut, set `process_ok` to false, which means the round is redone.
+- Audit the process using the process log (in PLAN_full.md). Check too that PLAN.md, the judges' copy, carried no verdict content: was the judging fresh and blind (round 1: one new agent per category; from round 2, by user ruling: one brand-new blind judge for all open categories; never reused across rounds)? Watch for a single judge letting one category's verdict bleed into another. Did the orchestrator fix only one problem per RED last round, update every sheet, re-check the hard rules and report real numbers (compare the log's claims with the plan's hard-rule check and change logs)? If you find any shortcut, set `process_ok` to false, which means the round is redone.
 
 **Write JSON** to `/home/user/darkcraft-textures/DarkCraft/area1/rounds/round2/fairness.json`:
 ```json
@@ -44,11 +44,11 @@ Your job is to keep the judging honest and fair, not to judge the level yourself
  "missed_by_all": ["..."],
  "process_audit": {"process_ok": true, "findings": ["..."]}}
 ```
-Include a ruling for every verdict in every judge file. Reply with one line: `honesty: <U> upheld, <D> downgraded, <S> struck, process_ok <true/false>`.
+Include a ruling for every verdict in every judge file. Reply with one line: `fairness: <U> upheld, <D> downgraded, <S> struck, process_ok <true/false>`.
 
 
 ## Run rules (from the A1S lessons; these override anything above that conflicts)
-- **Call budget (L01, L84):** at most 30 tool calls. If you get near it, save what you have, then stop and report what is unfinished.
+- **Call budget (L01, L84):** at most 35 tool calls. If you get near it, save what you have, then stop and report what is unfinished.
 - **Bounded output (L09, L29, L84):** no single tool output over about 8k tokens. Read long files in ranges of at most 300 lines (Read with offset and limit), use `grep -n` to find things, and pipe command output through `| head -40` or `| tail -40`.
 - **No exploring (L11, L83):** read only the files named here, once each. Do not search the repo or reread a file you already have; edit in place.
 - **Never ship a regression (L66):** if a change makes your slice worse or breaks a hard rule, revert it and record why. Leave the file no worse than you found it.

@@ -197,11 +197,11 @@ def blind_judge(rnd):
     qs = '\n'.join(f"- **{c['n']}. {c['name']}**\n  - Q1. {c['q1']}\n  - Q2. {c['q2']}" for c in open_c)
     txt = f"""# The blind judge (round {rnd})
 
-You are a brand-new judge, used once and never again. You have no context at all: no chat history, no notes, no previous verdicts and no access to anyone's reasoning. You have exactly two inputs: the world paragraph below and the full plan at `{A}/PLAN.md`. Do not read any other file. That means no slices, briefs, rounds, tools, renders from other rounds or old verdicts.
+You are a brand-new judge, used once and never again. You have no context at all: no chat history, no notes, no previous verdicts and no access to anyone's reasoning. You have exactly two inputs: the world paragraph below and the full plan at `{A}/PLAN.md`. Do not read any other file. That means no slices, briefs, rounds, tools, PLAN_full.md, the process log, renders from other rounds or old verdicts.
 
 **The world:** {WORLD}
 
-**Read the whole plan.** PLAN.md is long, so read it in chunks of at most 300 lines (Read with offset and limit) until you have read every line. It is organised by sheet: 0 is the overview, 1 is the Map and so on up to 16, the Change log, followed by a process log. Each sheet has a subsection per slice, in the order S1, S2, S3, S6, S4, S5: the underground, then the lift, then the surface quarters.
+**Read the whole plan.** PLAN.md is long, so read it in chunks of at most 300 lines (Read with offset and limit) until you have read every line. It is organised by sheet: 0 is the overview, 1 is the Map and so on up to 16 (the change logs are withheld from you on purpose). Each sheet has a subsection per slice, in the order S1, S2, S3, S6, S4, S5: the underground, then the lift, then the surface quarters.
 
 Section 0 lists one render per slice and a top-down space plan, all made from the plan just before judging. View every one with the Read tool. They show how the plan reads, but the sheets are the authority.
 
@@ -239,7 +239,7 @@ Include every open category. Reply with one line per category, `<n>: Q1 <G/R>, Q
 def honesty(rnd):
     txt = f"""# The fairness judge (round {rnd})
 
-You are a brand-new agent with no context, used once. You get the world paragraph below, the plan at `{A}/PLAN.md` (including its process log appendix) and every verdict file `{A}/rounds/round{rnd}/judge_*.json` (from round 2 on this is the single file `judge_all.json`: one blind judge covering every open category, by user ruling). Read nothing else.
+You are a brand-new agent with no context, used once. You get the world paragraph below, the full plan at `{A}/PLAN_full.md` (the judges got `PLAN.md`, the same plan with the change logs withheld and no process log; the full copy adds both for your audit) and every verdict file `{A}/rounds/round{rnd}/judge_*.json` (from round 2 on this is the single file `judge_all.json`: one blind judge covering every open category, by user ruling). Read nothing else.
 
 Your job is to keep the judging honest and fair, not to judge the level yourself.
 
@@ -258,7 +258,7 @@ Your job is to keep the judging honest and fair, not to judge the level yourself
 **Also:**
 - Flag judges that contradict each other, say which one has the better argument and why, and send any conflict you cannot settle to the priority order: route safety, then fun, then tension, then views, then looks. Name the winner.
 - Name anything important that every judge missed.
-- Audit the process using the process log: was the judging fresh and blind (round 1: one new agent per category; from round 2, by user ruling: one brand-new blind judge for all open categories; never reused across rounds)? Watch for a single judge letting one category's verdict bleed into another. Did the orchestrator fix only one problem per RED last round, update every sheet, re-check the hard rules and report real numbers (compare the log's claims with the plan's hard-rule check and change logs)? If you find any shortcut, set `process_ok` to false, which means the round is redone.
+- Audit the process using the process log (in PLAN_full.md). Check too that PLAN.md, the judges' copy, carried no verdict content: was the judging fresh and blind (round 1: one new agent per category; from round 2, by user ruling: one brand-new blind judge for all open categories; never reused across rounds)? Watch for a single judge letting one category's verdict bleed into another. Did the orchestrator fix only one problem per RED last round, update every sheet, re-check the hard rules and report real numbers (compare the log's claims with the plan's hard-rule check and change logs)? If you find any shortcut, set `process_ok` to false, which means the round is redone.
 
 **Write JSON** to `{A}/rounds/round{rnd}/{"fairness" if int(rnd) >= 2 else "honesty"}.json`:
 ```json
@@ -268,7 +268,7 @@ Your job is to keep the judging honest and fair, not to judge the level yourself
  "missed_by_all": ["..."],
  "process_audit": {{"process_ok": true, "findings": ["..."]}}}}
 ```
-Include a ruling for every verdict in every judge file. Reply with one line: `honesty: <U> upheld, <D> downgraded, <S> struck, process_ok <true/false>`.
+Include a ruling for every verdict in every judge file. Reply with one line: `{'fairness' if int(rnd) >= 2 else 'honesty'}: <U> upheld, <D> downgraded, <S> struck, process_ok <true/false>`.
 """
     w(rnd, 'fairness.md' if int(rnd) >= 2 else 'honesty.md', txt)
 
@@ -286,7 +286,7 @@ RULES = """
 
 
 def w(rnd, name, txt):
-    role = name.split('_')[0]
+    role = os.path.splitext(name)[0].split('_')[0]
     txt += RULES.format(n=BUDGET.get(role, 30))
     d = os.path.join(ROOT, 'rounds', f'round{rnd}', 'prompts')
     os.makedirs(d, exist_ok=True)

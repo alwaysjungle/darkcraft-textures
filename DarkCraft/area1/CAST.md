@@ -58,7 +58,7 @@ The user built these figures as craft maquettes for Area 1. They override any la
 ## User-made structures (authoritative; starting points for art direction, never tiles)
 
 ### 187. Castle of the Needle Keep (photo `refs/user/structure_187_needle_keep.jpg`)
-- **What the user said:** "we can do better here". It replaces the plain six-tin-can Candle Watch tower in S5 (J2) that the round-1 render showed. The user's label: *"Scale crumbling parapets and a rusted iron beam-walk to reach the isolated tower relic, risking a fatal plunge."*
+- **Placement (user ruling):** it is the S5 castle at J2. The user's label: *"Scale crumbling parapets and a rusted iron beam-walk to reach the isolated tower relic, risking a fatal plunge."*
 - **Form:** a tall, vertical, crumbling gothic castle of clustered towers on a round rubble base. It reads as one narrow, jagged silhouette with several needle-sharp conical spires at different heights; the tallest is dark slate, the lesser ones are copper-capped. It is a castle, not a giant sewing needle.
 - **Walls:** near-black and slate-blue stone blocks, chipped and broken at the parapets, with gaps where courses have fallen (`cork_rubble` and `plaster_rock_cliff` carved and painted slate, `tar_enamel_black` glaze, `ash_soot_charcoal` grime).
 - **Climb:** external stairs spiral up and around the towers. Pale timber catwalks, rails, ladders and scaffolds cling to the outside (`balsa_wood_pale`, `rope_jute_twine`, `matchstick_charred`). A rusted iron beam-walk with a few loose rivets crosses open air to an isolated tower top (`iron_rusted`, `wire_baling_singed`).

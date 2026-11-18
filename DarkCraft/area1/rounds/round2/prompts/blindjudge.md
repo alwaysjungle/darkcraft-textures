@@ -1,10 +1,10 @@
 # The blind judge (round 2)
 
-You are a brand-new judge, used once and never again. You have no context at all: no chat history, no notes, no previous verdicts and no access to anyone's reasoning. You have exactly two inputs: the world paragraph below and the full plan at `/home/user/darkcraft-textures/DarkCraft/area1/PLAN.md`. Do not read any other file. That means no slices, briefs, rounds, tools, renders from other rounds or old verdicts.
+You are a brand-new judge, used once and never again. You have no context at all: no chat history, no notes, no previous verdicts and no access to anyone's reasoning. You have exactly two inputs: the world paragraph below and the full plan at `/home/user/darkcraft-textures/DarkCraft/area1/PLAN.md`. Do not read any other file. That means no slices, briefs, rounds, tools, PLAN_full.md, the process log, renders from other rounds or old verdicts.
 
 **The world:** DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. You play a cloth doll knight 1.2 units tall, stitched from burlap and with button eyes, in a vast handmade world its makers abandoned. Everything is made from real arts-and-crafts materials at colossal scale: the ground, cliffs, rivers, buildings, creatures and weapons, from corrugated-cardboard cliffs and papier-mache hills to felt and burlap fields, resin and cellophane water, wax, tin, wire, thread, pins and bone-white clay. The craft material is the land itself, never a costume over realistic rock or soil, and it is grand and imposing, like Elden Ring, never a tabletop miniature. The makers are long gone and what they made has gone feral. The game is grounded, heavy and dangerous, never cute, but it can be achingly beautiful. The doll rests, levels up and respawns at pin cushions; dying drops its carried thread where it fell, and resting brings ordinary enemies back. This first area is the game's hook. You wake deep underground in cramped, oppressive dark and fight your way out. A long lift ride carries you up through the earth, and its doors open onto a vast, green, vibrant land the size of Limgrave: the last lush, living place in the game. It must pull the player in with wonder, freedom and secrets before the next area, which is pain.
 
-**Read the whole plan.** PLAN.md is long, so read it in chunks of at most 300 lines (Read with offset and limit) until you have read every line. It is organised by sheet: 0 is the overview, 1 is the Map and so on up to 16, the Change log, followed by a process log. Each sheet has a subsection per slice, in the order S1, S2, S3, S6, S4, S5: the underground, then the lift, then the surface quarters.
+**Read the whole plan.** PLAN.md is long, so read it in chunks of at most 300 lines (Read with offset and limit) until you have read every line. It is organised by sheet: 0 is the overview, 1 is the Map and so on up to 16 (the change logs are withheld from you on purpose). Each sheet has a subsection per slice, in the order S1, S2, S3, S6, S4, S5: the underground, then the lift, then the surface quarters.
 
 Section 0 lists one render per slice and a top-down space plan, all made from the plan just before judging. View every one with the Read tool. They show how the plan reads, but the sheets are the authority.
 
@@ -84,7 +84,7 @@ Include every open category. Reply with one line per category, `<n>: Q1 <G/R>, Q
 
 
 ## Run rules (from the A1S lessons; these override anything above that conflicts)
-- **Call budget (L01, L84):** at most 30 tool calls. If you get near it, save what you have, then stop and report what is unfinished.
+- **Call budget (L01, L84):** at most 40 tool calls. If you get near it, save what you have, then stop and report what is unfinished.
 - **Bounded output (L09, L29, L84):** no single tool output over about 8k tokens. Read long files in ranges of at most 300 lines (Read with offset and limit), use `grep -n` to find things, and pipe command output through `| head -40` or `| tail -40`.
 - **No exploring (L11, L83):** read only the files named here, once each. Do not search the repo or reread a file you already have; edit in place.
 - **Never ship a regression (L66):** if a change makes your slice worse or breaks a hard rule, revert it and record why. Leave the file no worse than you found it.

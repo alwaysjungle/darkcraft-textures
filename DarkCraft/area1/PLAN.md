@@ -113,7 +113,7 @@ The user built these figures as craft maquettes for Area 1. They override any la
 #### User-made structures (authoritative; starting points for art direction, never tiles)
 
 ##### 187. Castle of the Needle Keep (photo `refs/user/structure_187_needle_keep.jpg`)
-- **What the user said:** "we can do better here". It replaces the plain six-tin-can Candle Watch tower in S5 (J2) that the round-1 render showed. The user's label: *"Scale crumbling parapets and a rusted iron beam-walk to reach the isolated tower relic, risking a fatal plunge."*
+- **Placement (user ruling):** it is the S5 castle at J2. The user's label: *"Scale crumbling parapets and a rusted iron beam-walk to reach the isolated tower relic, risking a fatal plunge."*
 - **Form:** a tall, vertical, crumbling gothic castle of clustered towers on a round rubble base. It reads as one narrow, jagged silhouette with several needle-sharp conical spires at different heights; the tallest is dark slate, the lesser ones are copper-capped. It is a castle, not a giant sewing needle.
 - **Walls:** near-black and slate-blue stone blocks, chipped and broken at the parapets, with gaps where courses have fallen (`cork_rubble` and `plaster_rock_cliff` carved and painted slate, `tar_enamel_black` glaze, `ash_soot_charcoal` grime).
 - **Climb:** external stairs spiral up and around the towers. Pale timber catwalks, rails, ladders and scaffolds cling to the outside (`balsa_wood_pale`, `rope_jute_twine`, `matchstick_charred`). A rusted iron beam-walk with a few loose rivets crosses open air to an isolated tower top (`iron_rusted`, `wire_baling_singed`).
@@ -272,7 +272,7 @@ Each slice's key view, rendered before judging, with material references: style 
 - **H12 Length.** S1 and S2 are at most 2,500 words each; S3-S6 at most 3,000 each, not counting fenced blocks.
 - **H13 The hook.** The reveal (the moment the lift doors open onto the surface) shows the player at least 5 distinct features of the land at once, including the gate on the north ridge, and the surface keeps pulling them outward: every place they stand shows them somewhere new to go.
 
-### Area-wide rules (from the bible, added after round 1)
+### Area-wide rules (from the bible)
 
 - **RW. Resin water.** All water in the area is poured resin, and it follows one rule everywhere: lake, river, sea, pools and falls.
   - **Shallow resin (1.0 deep or less):** uncured and tacky. The doll wades at 3 u/s and cannot roll or sprint. Standing still for 3 s glues the feet, and one tug frees them. Tell: a glossy skin with slow drifting bubbles.
@@ -2481,114 +2481,25 @@ POIs: High Pass, Needle Keep, Sap Cellar, Fallen Giant, Needle, Clamp, Mill, Dov
 
 ### 16.S1 S1: The Underground
 
-- Round 0: first plan; style A only below ground, green only as a tease from above.
-- Round 1, F1.19 (Warden above the gate boss): target 2-5 tries to 1-4. Hits now thrust 18%, bash 10%, sweep 20%, triple 3 x 15%, leap 21%: all below the gate boss's 22-40% band, none over 30%. Triple-thrust middle beat 0.5 s to 0.8 s. Five moves, tells and 50% shield shatter kept. Sheets: 9.
-- Round 1, F1.16 (rule WT): flare 1.5 s to 1.0 s, the alarm only, wakes allies within 15, a hit staggers. No attack used the flare, but the hook (a pull) had a 1.0 s over-shoulder wind-up, WT's sweep pose; it is now levelled forward 0.6 s, and the jab gets its own hip tell so the two differ. E08: no ally within 15. Sheets: 8.
-- Round 1, housekeeping (eye height 1.0): no view stated another eye height. Views restated from the 1.0 eye: V03 bridge 21 to 20 and fall top 74 to 70 above the eye (fall still 74 tall), V05 over the 0.7 rail, V06 stair head 8 above the eye, V01 chute as a 25 length, V08 daylight about 200 above the eye; crack windows (V02, V07) set 0.6-1.6 above the floor. Sheets: 1 (legend), 4. Sketch prompt unchanged: no fix alters the key view.
+(withheld from judges so that no earlier verdict reaches them; the fairness judge audits it)
 
 ### 16.S2 S2: The Lift
 
-- Round 0: first plan.
-- Round 0 update (style B is now the green set): no dune band; green enters only at the top (leaf t56, moss and ferns from t62, sun gap t72-75, grass at the sill); reveal framed as sunlit green land with the dark gate far north; strata varied in thickness, tilt and faulting; map `L` became `k` and the top pin cushion `+` is plotted.
-- Round 1, F1.16 (rule WT): the Watcher's candle flare is now the alarm only (1.0 s, wakes allies within 15, none at the landing; a hit during it staggers). The hook sweep's wind-up is the staff drawn back over the shoulder 0.8 s (was the flare 1.2); the hook pull's is the hook levelled forward 0.6 s (was 0.9), per WT. Sheets: 8 (S2.ET01, S2.E01).
-- Round 1, F1.15: the reveal's far land has craft materials: the north-east wall is torn corrugated card under felt, the lake poured resin, the woods papier-mache trees with folded paper leaves. Far skyline now uses the landmark roster: Cage Keep 354/906, the Shears 56/361 in front of the Maker's Needle 55/1221, Lake Pin 83/806; the Needle is the only needle in the frame. Prompt rewritten at 127 words. Sheets: 2 (S2.C04), 4 (S2.V07, now 9 features), 14 (S2.K01).
-- Round 1, housekeeping (eye height 1.0): reveal rechecked from eye +41, 3 inside the door: bearings -14 to 104 unchanged; sill cuts 18 deg down, arch crown 75 up; Cage Keep top >= 21.6 up, basin 1.6 down, lake 2.6-3.9 down, all inside the frame. Sheets: 2 (S2.C04).
+(withheld from judges so that no earlier verdict reaches them; the fairness judge audits it)
 
 ### 16.S3 S3: The Threshold Highland
 
-|round|change|
-|---|---|
-|0|First plan.|
-|0 repair|Removed the Thimble Shrine pin cushion (G11) to meet the area cap (H5); S3 keeps 3.|
-|1 F1.03/08/12|Needle to Shears (A05, LR); V01 re-planned. Sheets 1-2, 4-6, 8, 10, 13-15.|
-|1 F1.07|D02 "the Shears cut what the Needle drew"; D10 points to the Pin. Sheets 4, 6, 13.|
-|1 F1.13|D10 a knoll (C9, D9, E9, C10, C11, D11 below 40; B11 35). Sheets 1-3, 6-9, 11-12, 14.|
-|1 F1.18|PC4 inside the Lint Mine past Gallery 1. Sheets 1, 3, 10, 12.|
-|1 F1.04/14|Rule RW for sea, Sapfall pool, Sap Run, mire. Sheets 2, 5, 7-8, 11, 13.|
-|1 F1.16|Rule WT: Watcher staff wind-ups; flare alarm only. Sheet 8.|
-|1 F1.06|Patrol S3.E17 on F7-H7. Sheets 1, 4, 8, 15.|
-|1 housekeeping|POIs 12 (Lip Crag dropped); eye +41. Sheets 4, 15.|
+(withheld from judges so that no earlier verdict reaches them; the fairness judge audits it)
 
 ### 16.S6 S6: The Gate Ridge
 
-- Round 0: first plan; rock grown from guides 169-171.
-- Round 1, F1.01: gate stair is 25 risers of 0.2, treads 0.4 (map `^^` D1); every route stair now states risers 0.2, treads 0.35+; veil to arena is a 1:10 ramp. Sheets 1, 2, 3, 6, 14.
-- Round 1, F1.08: S6.A02 is the Cage Keep: needle gone, crown an empty rusted-iron bell cage, 400-455. Sheets 1, 2, 4, 5, 6, 13, 14.
-- Round 1, F1.07: S6.D07, the Maker's bells were caged here. Sheet 13.
-- Round 1, F1.10: tells for S6.E03 (club heads, creak 1.5 s) and S6.E13 (fakes hang stiff in the wind); line reworded; S6.E12, S6.E14, S6.E15 given tells. Sheet 8.
-- Round 1, F1.17: vat fire S6.H08 (E3), map `T`. Sheets 1, 3, 5, 7, 8, 13.
-- Round 1, F1.16: rule WT for S6.ET03 and the Beacon-Keeper; S6.E12 no longer woken from 45. Sheets 3, 8, 9.
-- Round 1, housekeeping: doll eye height 1.0, sheet 4.
-- Round 1, F1.06: S6.A14 Toll-Stone (F6), S6.A15 lych-gate (H6), patrol S6.E20, S6.V10-V11, S6.I11, S6.D08, S6.M14; D6 to I4-I7 gaps about 155 or less, main route and B56 unchanged. Sheets 1, 4, 5, 6, 8, 11, 13, 15.
+(withheld from judges so that no earlier verdict reaches them; the fairness judge audits it)
 
 ### 16.S4 S4: The Lake Lowlands
 
-- Round 0: first plan; rock from guides 169-171; boss is a Watcher variant, not the Carrion Lord; cut for H12.
-- R1 F1.03/F1.08: S4.A05 is the Lake Pin; shore pin removed. §1-6, 11-14.
-- R1 F1.07: S4.D05 Pin line, north to the Needle. §13.
-- R1 F1.09: leaf 60 on K8-bank abutment and sill. §1-4, 6, 12.
-- R1 F1.04/F1.14: RW on every `~`; plaza set resin. §1, 5, 7, 9, 11-14.
-- R1 F1.16: WT, S4.ET04 and S4.E17. §8-9.
-- R1 F1.20: S4.I02 Tallow Cage Flail. §11.
-- R1 housekeeping: eye 1.0, §4; H12 cuts.
+(withheld from judges so that no earlier verdict reaches them; the fairness judge audits it)
 
 ### 16.S5 S5: The Forest Hills
 
-- Round 0: first plan. Surface rock grown from the user's guides 169-171, a different form per site. Field boss is my own elite Burrower (the Carrion Lord stays the S6 gate boss, per H6).
-- R1 USER 187: S5.A03 is now the castle; relic S5.I04, climb S5.Q09, S5.H09, S5.H10, S5.M12, S5.C06, S5.K04; J2 elev stays 150 (yard). Sheets 1-8, 11-15.
-- R1 F1.03 / F1.07: lead line, Hessian, S5.D10. Sheets 10, 13.
-- R1 F1.05: east rail restored; S5.E12 off the gusts; S5.H04. Sheets 2, 6-8.
-- R1 F1.11: drain sluice S5.Q10, runback 45; still 3 cushions. Sheets 1, 2, 9, 10, 12.
-- R1 F1.02: culvert pays S5.I11, the face of S5.D08. Sheets 2, 11-13.
-- R1 F1.21: S5.I08 now Cork-Float Flail. Sheet 11.
-- R1 F1.15: S5.M11 card mountain wall. Sheet 5.
-- R1 F1.04 / F1.14: RW on S5.M07, S5.C04, S5.H06, S5.M08; Drowned Shrine renamed Sunken. Sheets 2, 3, 5-7, 10, 12.
-- R1 F1.16: S5.ET02 on rule WT; S5.E02 set-up. Sheet 8.
-- R1 housekeeping: eye height 1.0. Sheet 4.
-
-## Appendix: process log
-
-## Process log (v2)
-
-The orchestrator writes this log, and the honesty judge audits it against the plan. Every number here comes from a script (`tools/tally.py`, `tools/check.py`, `tools/rulings.py`, `tools/cost.py`). The v1 plan ("the ashen crag", a 240 x 160 slice-of-a-crag area) is archived in `DarkCraft/archive/area1_v1_ashen_crag/`, with its own log.
-
-### Restart (user request)
-The user asked: "start from scratch again ... start underground, and when you escape the under ground you open up to a vast beutiful area the size of limgrave ... this area needs to suck the player in ... the elevator leading to the limgrave experience needs to be an experience too."
-- **Kept from v1:** the 16 judge categories, the honesty judge and the loop; the user's cast (`CAST.md`), with the Carrion Lord now the gate boss; the render step (Nano Banana 2.1, Elden Ring grand scale); the A1S lessons (`DarkCraft/lessons/APPLIED.md`); and the tools, generalised to read `tools/layout.json`.
-- **New:** the bible v2 (H1-H13, including H13 "the hook"); the layout, made of S1 the underground (local grid), S2 the lift (local grid) and S3-S6 the four quarters of a 1,600 x 1,200-unit surface; and the contracts (ports P1, P2 and O1, plus four border elevation profiles, B36, B34, B45 and B56, so that blind surface lanes meet at matching terrain).
-- **Styles:** re-voted from scratch for the new purpose.
-
-### Round 0: style vote and first design
-- **Vote:** six fresh agents, one per lane, each given only the bible, its own brief, CAST.md, the style library and the six contact sheets (call budget 15).
-- **Tally (Borda 3/2/1):** terrain_08-mid 12 points (4 firsts), terrain_02-mid 5, terrain_04-mid 4, walls_12-right 3, terrain_06-left 3, then terrain_08-left, terrain_15-left, terrain_16-right and rock_formations_03-mid at 2 each, and rock_formations_04-mid 1. Winners: terrain_08-mid and terrain_02-mid (`rounds/round0/tally.txt`).
-- **Design:** six fresh lane agents, one per slice, each limited to the bible, STYLES.md, CAST.md, the style photos, its own brief and its own slice file, and each running `tools/check.py --slice` until it shows 0 FAIL (call budget 45).
-- **User ruling: the surface is green and vibrant.** The four surface lanes (S3-S6), which had started from the dark dune style, were stopped. Their partial files went to `archive/v2_dark_surface_partials/` and are not used. A green re-vote among 16 library candidates (`refs/contact/green_candidates.jpg`) was started, then stopped when the user supplied their own green surface set (166 Moss-Rot Overgrow, 167 Sun-Dappled Glade, 168 Bramble-Weft Thicket) and said "use these". Style B is now the user's set (STYLES.md). Style A (terrain_08-mid) stays. S1 and S2 kept running and were told by message.
-- **Surface design:** four fresh lanes (S3-S6) launched on the green STYLES.md.
-- **User rock formation guides** (169 Mire-Slag Monoliths, 170 Sun-Crown Crag, 171 Bramble-Snare Tors) arrived while S3-S6 were designing. They were saved as `refs/user/rocks_169-171.jpg`, added to STYLES.md as authoritative surface rock forms, and sent to the four running surface lanes by message.
-- **User clarification:** every reference (styles, the green set, the rock guides) is a starting point for artistic direction, never a tile to repeat across the map. STYLES.md was reworded, and all six lanes were told by message.
-- 19:28 CAST.md rules corrected to v2 (gate boss S6; S1 elite + 4 field bosses own design or cast variants). Stale v1 'main boss S4 / mini-boss S6' text was flagged by lane S2. Running lanes S3-S6 messaged.
-- 19:30 S6 landed (0 FAIL). Retired style_B_terrain_02-mid.jpg moved out of refs/styles to archive (lane S6 noticed it was still there; STYLES.md text governed). Process note: lane S6 read parts of tools/check.py and grepped tools/layout.json beyond its file list; both hold only shared contracts and checker rules, no other slice's content, so blindness held.
-- 19:35 S3 landed (0 FAIL). Checker fix: H12 word count now ignores table pipes and --- rows and counts cell words (lane S3 found that pipe-packed tables undercounted). Recount: S1 2116, S2 1858, S3 2959, S4 3273 (over the 3000 cap, so S4 was sent a repair), S6 2283.
-- 19:38 S5 landed (0 FAIL, 2702 words). Lane S5 also read tools/layout.json S5 entries and check.py source (contracts only, no other slice content).
-- 19:38 Area check: 1 FAIL, H5 pin cushions 17 > 16 (S1 2, S2 1, S3 4, S4 3, S5 3, S6 4). Coordinator routed the repair to S3, the densest (4 on a 465-unit route plus the S2 lift-house cushion in D10). The S4 word-cap repair is in progress.
-- 19:42 Round 1: area check 0 FAIL / 161 ok after the S3 (H5) and S4 (H12) repairs. Six Nano Banana 2.1 renders saved to renders/round1 (12 credits; surface renders use the user's rock guide as a reference). PLAN.md merged: 2433 lines, 27220 words. 16 fresh judges launched (one per category, never reused); honesty prompt ready.
-- 19:51 USER INPUT: the user flagged the S5 render's tin-can Candle Watch tower ('we can do better here') and supplied a user-made structure, 187 Castle of the Needle Keep. It was added to CAST.md as an authoritative structure reference that replaces the S5 J2 tower; the S6 gate keep is renamed to free the name. Photo saved and uploaded as an extra S5 render reference. It will be applied in the round-1 fix pass as a user ruling, separate from the judge fixes. All 16 judges are in, and the honesty judge was launched on the plan as judged.
-- USER RULING ("i dont see a space plan for area 1 slice 1-6"): every loop's render step now also draws a top-down space plan with tools/space_plan.py, stitched from the six slice maps, elevation grids and route tables, plus the critical-path height profile. It is listed in PLAN.md section 0 for the judges. Round 1's plan is at renders/round1/space_plan.png (made after the judges had read the plan, so it was not a round-1 judge input).
-- USER RULING ("one blind judge to save points that does the work of all judges now and one fairness judge"): from round 2, the 16 category judges are replaced by ONE brand-new blind judge that covers every open category (gen.py judge, writing judge_all.json, 40-call budget), and the honesty judge becomes the fairness judge (gen.py fairness, writing fairness.json). Retirement is unchanged: a category retires after UPHELD GREENs in two separate rounds. Round 1 keeps its 16 judges; its honesty judge, already running, acts as round 1's fairness judge.
-
-#### Round 1 record (filling the gap the honesty judge found: the merged PLAN.md had been built before the last log lines were written)
-- **Landings.** All six lanes landed with 0 FAIL in their own checks: S1 2116 words, S2 1858, S3 2959, S4 2951 after its H12 repair from 3273, S5 2702, S6 2283 (honest counts). The area check went from 1 FAIL (H5, 17 cushions) to 0 FAIL / 161 ok after the S3 repair.
-- **Renders.** Six Nano Banana 2.1 renders were made from each slice's prompt block, as it stood, after the final check and before judging (12 credits).
-- **Judging.** PLAN.md (2433 lines) was merged, then 16 brand-new judge agents were launched in parallel, one per category. Each got only its own prompt file (rounds/round1/prompts/judge_NN.md), with a 25-call budget, and was never reused. Every judge reported reading all 2433 lines and viewing all six renders, using 17-22 calls.
-- **Honesty judge.** A brand-new agent with a 30-call budget ruled 31 upheld, 0 downgraded and 1 struck, with process_ok true. Rulings were applied with rulings.py --apply. Category 7 scored GREEN (first of the two GREEN rounds it needs to retire); no category retired.
-- **Fix routing (one fix per upheld RED, 21 in all, each the honesty judge's restated single worst problem).**
-  - Cross-slice fixes became bible area-wide rules so that blind lanes cannot diverge again:
-    - RW, resin water: F1.04 and F1.14 merged, per the honesty judge's "both, merged" contradiction ruling.
-    - WT, the Watcher tell: F1.16.
-    - LR, the landmark roster: F1.03, F1.07, F1.08 and F1.12. It gives one giant needle (S5), the Shears (S3), the Lake Pin (S4) and the Cage Keep (S6), with computed bearings from D10 and I7.
-  - Two bible housekeeping rules (from honesty's "missed by all"): the doll's eye height is 1.0, and the thread tangle lands on the last solid ground after a lethal fall.
-  - Per-lane lists are in rounds/round1/fixes_S*.md. The user ruling (castle 187 at S5 J2) is listed separately in fixes_S5.md.
-  - Not routed, because they were not the single worst problem of their RED: the S4.A06 anchor (now moot), the S3.A10 hoist, the spool repetition, the Steel Pin oversupply and the S6.Q05 ladder (struck).
-- 20:27 Round 1 fixes landed. All six lanes applied every routed fix, with none refused: S1 F1.19/F1.16; S2 F1.16/F1.15; S3 F1.03/08/12, F1.07, F1.13, F1.18, F1.04/14, F1.16, F1.06; S4 F1.03/08, F1.07, F1.09, F1.04/14, F1.16, F1.20; S5 USER-187, F1.03/07, F1.05, F1.11, F1.02, F1.21, F1.15, F1.04/14, F1.16; S6 F1.01, F1.08, F1.07, F1.10, F1.17, F1.16, F1.06. Words: S1 2443, S3 2994, S4 2991, S5 2997, S6 2946. Area re-check of the hard rules: 0 FAIL / 161 ok (16 cushions, 3 NPCs). Round 2 renders were submitted (12 credits) and the space plan was redrawn from the fixed slices.
-- Round 2 judging (logged before the merge so the judges can see it): six renders were fetched to renders/round2 and the space plan drawn. PLAN.md now also carries the bible's area-wide rules RW/WT/LR. ONE brand-new blind judge agent is launched, with prompt rounds/round2/prompts/blindjudge.md, a 40-call budget, all 16 open categories and output judge_all.json. Then ONE brand-new fairness judge, with prompt fairness.md, a 35-call budget and output fairness.json. Neither is reused afterwards.
+(withheld from judges so that no earlier verdict reaches them; the fairness judge audits it)
 
