@@ -1,5 +1,7 @@
 # The two shared styles (v2, chosen by the six lanes, round 0)
 
+> **How to use every reference here (a user ruling):** the style pieces, the green set and the rock guides are **starting points for artistic direction, not tiles**. Take their materials, palette, craft logic and mood, then invent your own varied landforms, formations and growth from them. Vary scale (a ledge can be a cliff 200 units tall), silhouette, density, weathering and combination, and mix them with other vocabulary materials. Never copy one piece, or repeat the same few pieces, across the map. Neighbouring features must differ (L53).
+
 The six lanes voted blind, ranking three picks each (Borda: 3, 2 and 1 points). terrain_08-mid was first on four of six ballots and stays as style A. The voted second style, terrain_02-mid (5 points), was replaced by the user's green surface set after the user ruled that the surface must be green and vibrant. The full ballots and tally are in `rounds/round0/`.
 
 | | Style | Library id | Mark | Points |
@@ -18,7 +20,7 @@ Photo of style A: `refs/styles/style_A_terrain_08-mid.jpg`. Style B is described
 
 ## Style B: the green surface (made by the user, authoritative)
 
-The user ruled that the surface must be green and vibrant: the last lush, living land before the pain. The user then supplied their own three-piece set for it, which replaces the voted second style (terrain_02-mid, the black-gold dune, no longer used). Their pieces are described here, since the photo was shared in chat; if the file is added later, it goes in `refs/styles/`.
+The user ruled that the surface must be green and vibrant: the last lush, living land before the pain. The user then supplied their own three-piece set as the starting point for its artistic direction, which replaces the voted second style (terrain_02-mid, the black-gold dune, no longer used). Their pieces are described here, since the photo was shared in chat; if the file is added later, it goes in `refs/styles/`.
 
 - **167. Sun-Dappled Glade (the lead, for open land):** a vibrant, hilly woodland clearing covered in bright grass, with stone outcrops and scattered wildflower shrubs. Thick, bright green static-grass flock rolls over soft hills. Grey stone outcrops break through it, and a cut tree stump stands among scattered leaves and twigs. Small clumps of yellow and red wildflowers grow in the grass. Use it for plains, meadows, rolling hills, clearings and roadsides: the ground of the reveal.
 - **166. Moss-Rot Overgrow (for woods and wet ground):** a dense, overgrown wilderness patch rich with mosses, decaying logs and tangled, wet undergrowth. Deep layered cushion and sheet moss, curling fern fronds, rotting bark logs half sunk in it, and thin vines looping over everything, glossy with damp. Use it for forest floors, gorges, river banks, ruins taken back by green, and the lake's edges.
@@ -28,7 +30,7 @@ The user ruled that the surface must be green and vibrant: the last lush, living
 
 ## Rock formation guides (made by the user, authoritative; photo `refs/user/rocks_169-171.jpg`)
 
-These are the surface's rock and outcrop forms. They belong to style B's green land and replace any lane's own idea of generic surface rock. Each is planned as craft material, true to how it looks and behaves.
+These are starting points for the surface's rock and outcrops: the artistic direction for how rock looks and behaves in style B's green land. Grow many varied formations from them (different sizes, shapes, mixes and states of ruin and overgrowth), never copies of these three.
 
 - **169. Mire-Slag Monoliths:** damp, moss-choked slate spires that weep stagnant water and hide sunken hazards. They are tall, jagged, near-black slate blades, wet and glossy, wrapped in thick green moss, fern fronds and hanging vines, rising from shallow dark pools. Use them for wet ground, marsh, lake edges, the forest's sunken hollows and danger spots; the pools at their feet can hide drops and lurking enemies. Materials: dark slate carved from `cork_rubble` or `plaster_rock_cliff`, painted slate and glossed with `tar_enamel_black`; `moss_lichen_dried`, `origami_paper_green` ferns, `rope_jute_twine` vines; pools of `water_swamp_murky`.
 - **170. Sun-Crown Crag:** weathered limestone ledges warmed by dappled light, giving high vantage points. They are stacked, flat, tan-grey slab ledges like a broken stair, each topped with bright grass, with wildflowers and moss in the cracks. Use them for lookouts, climbable vantage points, the highland's rises and anywhere the player should stop, climb and stare. Materials: `masonry_split_face` and `plaster_rock_cliff` (pale, weathered slabs), `wool_roving_needlefelt` and `felt_pressed_green` grass caps, `moss_lichen_dried`, sparse `pompom_yarn` flower heads.
