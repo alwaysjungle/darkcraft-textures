@@ -1,0 +1,22 @@
+{
+  "lane": "S3",
+  "picks": [
+    {
+      "rank": 1,
+      "id": "terrain_08-mid",
+      "why": "Slabs of real pine bark over charred bark, dried moss, pine needles and a glossy amber resin fall: at colossal scale it becomes bark-plate cliffs and escarpments with resin cascades catching low sun, the golden, Erdtree-like light the Threshold Highland reveal needs to pull the player out of the lift house. It is plainly craft (papier_mache_bark, bark_twig_dried, beeswax_dripped/amber-tinted wax, moss_lichen_dried, ash_soot_charcoal), heavy and grounded, beautiful without being sweet. It also sits with the cast: the Cordwood Sap-Mite's twig shell and amber beads belong in it, and bone-white crows, grey Watchers and terracotta Sentries read clearly against the brown and black."
+    },
+    {
+      "rank": 2,
+      "id": "terrain_04-mid",
+      "why": "A bone-white plaster cave mouth under a clay vertebrae arch, choked in cobweb, pale lichen and dead moths: it sells the cramped, oppressive underground in the Tomb of Giants register, and carries whole caverns and shafts at scale. Every part is a real craft material (plaster_rock_cliff, clay_skull_unglazed, cobweb_filament, moss_lichen_dried), and it echoes the Carrion Lord's bone-white skull and brood, so the area's story starts underground. Tallow-Torch candlelight on the pale walls and the tan burlap of the Scraps-Grunts read strongly against it."
+    },
+    {
+      "rank": 3,
+      "id": "terrain_06-left",
+      "why": "Burnt bark stumps, ash-grey ground and a glossy black stream: grounded, heavy and FromSoft to the core, and it scales to charred forests, ash flats and black-water gullies, above ground or below. Its materials (cardboard_charred_black, bark_twig_dried, ash_soot_charcoal, tar_enamel_black or water_dark_reflective as poured gloss resin) match the Gabbion Grunt's coal and tar and the Carrion Lord's ash roost. It is the fallback underground lead if the bone cave loses, though it sits close to terrain_08-mid in material, so it is a weaker pair."
+    }
+  ],
+  "best_pair": ["terrain_08-mid", "terrain_04-mid"],
+  "pair_why": "Cold, pale, webbed bone below and warm living bark lit by amber resin above make the lift ride a climb from death into light. Together they give the whole area a wide but coherent bar (bone-white, ash-grey, bark-brown, charred black and amber) that leaves copper, terracotta and verdigris to the cast."
+}

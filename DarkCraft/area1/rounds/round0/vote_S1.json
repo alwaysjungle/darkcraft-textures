@@ -1,0 +1,22 @@
+{
+  "lane": "S1",
+  "picks": [
+    {
+      "rank": 1,
+      "id": "terrain_08-mid",
+      "why": "Real bark slabs stacked over charred earth, with twine roots hanging and slow amber resin seeping down the face. At colossal scale that is the weight of earth overhead: bark-strata walls pressing in, roots through the ceiling, and resin as the only warm, sickly light. It is plainly craft (bark, papier-mache, poured resin, dripped wax) and sits naturally with the Sap-Mite's cordwood and amber shell and the Torch Watcher's dripping tallow."
+    },
+    {
+      "rank": 2,
+      "id": "terrain_08-left",
+      "why": "Frosted cellophane blades rise out of plaster snow, with a deep blue resin melt-run through the middle. The library marks it as the vista seed. Scaled to cliffs and crags tens to hundreds of units tall, it gives the reveal cold, pale, open light and a real river line, and it is beautiful and melancholy rather than sweet (the glitter should stay a sparse frost, never a sparkle). It is the strongest opposite to a cramped amber dark below."
+    },
+    {
+      "rank": 3,
+      "id": "terrain_06-left",
+      "why": "Ash-plaster ground, charred driftwood stumps, bark shards and a glossy black tar stream: grounded, heavy and burnt, pure FromSoft. It carries land at any scale (ash fields, tar rivers, dead stumps the size of towers) and matches the Tar-Bucket Grunt, the charred matchsticks and the ash under the Carrion Lord's roost. It is the fallback underground seed if bark-and-resin loses."
+    }
+  ],
+  "best_pair": ["terrain_08-mid", "terrain_08-left"],
+  "pair_why": "Below is warm, dark, close bark and amber earth; above is cold, pale, open ice and blue water, so the lift ride becomes the passage from one to the other and the reveal lands by contrast alone. Both are (S) pieces from the same maker's hand, made of real craft materials, and neither uses the cast-only copper or terracotta as land."
+}

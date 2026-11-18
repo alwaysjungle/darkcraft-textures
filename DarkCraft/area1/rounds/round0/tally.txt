@@ -1,0 +1,19 @@
+S1 terrain_08-mid > terrain_08-left > terrain_06-left | pair: terrain_08-mid + terrain_08-left
+S2 terrain_08-mid > terrain_15-left > terrain_02-mid | pair: terrain_15-left + terrain_08-mid
+S3 terrain_08-mid > terrain_04-mid > terrain_06-left | pair: terrain_08-mid + terrain_04-mid
+S4 walls_12-right > terrain_16-right > terrain_02-mid | pair: walls_12-right + terrain_16-right
+S5 terrain_08-mid > terrain_04-mid > terrain_06-left | pair: terrain_04-mid + terrain_08-mid
+S6 terrain_02-mid > rock_formations_03-mid > rock_formations_04-mid | pair: rock_formations_03-mid + terrain_02-mid
+
+terrain_08-mid               points 12  firsts 4  in best_pair 4
+terrain_02-mid               points  5  firsts 1  in best_pair 1
+terrain_04-mid               points  4  firsts 0  in best_pair 2
+walls_12-right               points  3  firsts 1  in best_pair 1
+terrain_06-left              points  3  firsts 0  in best_pair 0
+terrain_08-left              points  2  firsts 0  in best_pair 1
+terrain_15-left              points  2  firsts 0  in best_pair 1
+terrain_16-right             points  2  firsts 0  in best_pair 1
+rock_formations_03-mid       points  2  firsts 0  in best_pair 1
+rock_formations_04-mid       points  1  firsts 0  in best_pair 0
+
+WINNERS: ['terrain_08-mid', 'terrain_02-mid']

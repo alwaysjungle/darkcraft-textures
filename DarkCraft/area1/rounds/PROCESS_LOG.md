@@ -10,3 +10,5 @@ The user asked: "start from scratch again ... start underground, and when you es
 
 ## Round 0: style vote and first design
 - **Vote:** six fresh agents, one per lane, each given only the bible, its own brief, CAST.md, the style library and the six contact sheets (call budget 15).
+- **Tally (Borda 3/2/1):** terrain_08-mid 12 points (4 firsts), terrain_02-mid 5, terrain_04-mid 4, walls_12-right 3, terrain_06-left 3, then terrain_08-left, terrain_15-left, terrain_16-right and rock_formations_03-mid at 2 each, and rock_formations_04-mid 1. Winners: terrain_08-mid and terrain_02-mid (`rounds/round0/tally.txt`).
+- **Design:** six fresh lane agents, one per slice, each limited to the bible, STYLES.md, CAST.md, the style photos, its own brief and its own slice file, and each running `tools/check.py --slice` until it shows 0 FAIL (call budget 45).
