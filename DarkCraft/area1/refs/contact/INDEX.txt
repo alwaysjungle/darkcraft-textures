@@ -1,0 +1,6 @@
+sheet_01: terrain_01, terrain_02, terrain_03, terrain_04, terrain_05, terrain_06, terrain_07, terrain_08, terrain_09, terrain_10, terrain_11, terrain_12
+sheet_02: terrain_13, terrain_14, terrain_15, terrain_16, terrain_17, paths_01, paths_02, paths_03, paths_04, walls_01, walls_02, walls_03
+sheet_03: walls_04, walls_05, walls_06, walls_07, walls_08, walls_09, walls_10, walls_11, walls_12, walls_13, walls_14, walls_15
+sheet_04: walls_16, walls_17, walls_18, walls_19, walls_20, walls_21, walls_22, walls_23, walls_24, walls_25, walls_26, walls_27
+sheet_05: walls_28, foliage_01, foliage_02, foliage_03, foliage_04, foliage_05, foliage_06, foliage_07, foliage_08, foliage_09, foliage_10, rock_formations_01
+sheet_06: rock_formations_02, rock_formations_03, rock_formations_04, rock_formations_05

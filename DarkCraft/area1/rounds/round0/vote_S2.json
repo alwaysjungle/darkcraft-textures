@@ -1,0 +1,22 @@
+{
+  "lane": "S2",
+  "picks": [
+    {
+      "rank": 1,
+      "id": "walls_15-mid",
+      "why": "Grey-painted cardboard slabs scored with carved marks, bands of exposed corrugated fluting, and roots of twisted kraft paper bound with jute twine, beaded with amber resin and dusted with moss flock. It is the bible's own corrugated-cardboard cliff, so stacked into strata it makes gorge walls and the face of the high ground, and cut into blocks it makes settlement rooms, upper floors and a gatehouse. The paper roots prying the blocks apart give the abandoned, gone-feral look the whole area needs."
+    },
+    {
+      "rank": 2,
+      "id": "terrain_06-left",
+      "why": "Grey ash-and-plaster ground set with charred driftwood stumps, slabs of torn bark, half-burnt matchsticks and dried lichen, split by a stream of glossy black tar enamel. It is ground you walk on from the wake point to the boss arena: paths, ash yards, a gorge floor with a black stream, a scorched arena. It reads cold, burnt-out and dangerous, and it never looks cute."
+    },
+    {
+      "rank": 3,
+      "id": "walls_12-right",
+      "why": "Stacks of singed, layered paper and card in contour lines, patches of cork, brass pins and copper wire coils, with black tar and moss filling the cracks. The contour layers read as land built up in terraces, so they suit stepped high ground and cliff ledges, and the pins tie the land to the pin cushions and Steel Pins. Its bone-and-char palette is grim and plainly made by hand."
+    }
+  ],
+  "best_pair": ["walls_15-mid", "terrain_06-left"],
+  "pair_why": "Cardboard masonry and cliffs for everything vertical, charred ash ground and a tar stream for everything walked on, both in a grey, charcoal and kraft-tan palette with amber resin and black gloss as the only accents. Together they cover rooms, gatehouse, gorge, high ground and arena without a clash, and neither one has a bright colour."
+}
