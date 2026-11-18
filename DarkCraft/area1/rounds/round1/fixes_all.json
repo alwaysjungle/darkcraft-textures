@@ -1,0 +1,128 @@
+[
+ {
+  "judge": 1,
+  "q": 2,
+  "category": "Routing and shortcuts",
+  "ruling": "UPHELD",
+  "problem": "S3's only shortcut, kick ladder A03, drops 13 to PC1 just 58 route units after it, inside the slot PC1 looks straight at (S3.V02), saving 23 of 138; there is no 'this is where I started' moment and it is useless once PC2 is lit.",
+  "spot": "S3.A03 / S3.R12, F4-F5 (6.S3 row; 3.S3 shortcut note)",
+  "judge_problem": "S3's only shortcut, ladder A03, drops 13 straight down the cliff the player has just climbed beside PC1. PC1 was in view the whole time and the ladder saves 23 units, so there is no 'I came all the way round' moment."
+ },
+ {
+  "judge": 3,
+  "q": 2,
+  "category": "Interesting paths and secrets",
+  "ruling": "UPHELD",
+  "problem": "The hidden brake-catch landing S6.Q02 pays out S6.I02, a +10% thread talisman, after the last pin cushion, where thread can no longer be spent; the secret's reward is empty on arrival.",
+  "spot": "S6.Q02 (E3/D3, -93); S6.I02 row in 11.S6",
+  "judge_problem": "The hidden brake catch S6.Q02 pays out S6.I02, a +10% thread talisman, after the last pin cushion and shortly before the demo ends. There is nothing left to spend thread on, and its 'first green' was already S5.D02."
+ },
+ {
+  "judge": 4,
+  "q": 1,
+  "category": "Landmarks and navigation",
+  "ruling": "UPHELD",
+  "problem": "S2 states no wayfinding toward its landmark: the Buried Spine is placeable only inside the Spine Hall (R13-R16) or through a 1.5 s crack; the knuckles over the Choir and rib stairs give no direction across R01-R09 and R17-R25.",
+  "spot": "S2.A01 (C4); S2.V01 (C6, S2.R10); sheet 4.S2",
+  "judge_problem": "S2's landmark, the Buried Spine, can be placed only from inside the Spine Hall and through a crack visible for 1.5 s. Across R01-R09 and R17-R25, most of the warren, nothing points to it."
+ },
+ {
+  "judge": 5,
+  "q": 2,
+  "category": "Natural dangers and traps",
+  "ruling": "UPHELD",
+  "problem": "At the Skinned Floor grunt S3.E04 waits unlit between four skins over 9-deep death shafts and barges the doll toward one; its 1.0 s crouch plays out in the dark, so a lethal shove cannot be read before it kills (H8).",
+  "spot": "S3.E04 (D7, S3.R08) in 8.S3; S3.ET01 barge; S3.H03 at D7",
+  "judge_problem": "At the Skinned Floor, grunt S3.E04 waits in the dark between four skins over 9-deep death shafts and barges the doll toward one. Its 1.0 s crouch tell happens unlit, so the player cannot read a push that kills."
+ },
+ {
+  "judge": 7,
+  "q": 2,
+  "category": "Pressure and the boss arena",
+  "ruling": "UPHELD",
+  "problem": "Slabback (7.0 long) fights on a 14 x 10 dry island; the 2-wide no-roll rim and the deep moat on the north and west leave about 3.5 of rollable floor beyond each end against a 4-reach tail flick, a 3-radius claw slam and an 8-long gill-spray fan.",
+  "spot": "9.S3 arena line (S3.E11, E2; cross-section S3.C03)",
+  "judge_problem": "Slabback is 7.0 long but fights on a 14 x 10 dry island ringed by a shallow rim where the doll cannot roll and a deep moat. Its body fills half the island, leaving about 3.5 at each end against a 4-reach tail and an 8-long spray fan."
+ },
+ {
+  "judge": 8,
+  "q": 1,
+  "category": "Dressing and storytelling",
+  "ruling": "UPHELD",
+  "problem": "Two items claim the Carrion Lord's fifth skull in different places: S5.I05 on the girdle ledge and S6.I02 carried up the bore by crows (S6.D07); the brood's story contradicts itself at the climax.",
+  "spot": "S5.I05 (E2, S5.Q04) against S6.I02 (D3, -93) and S6.D07 (E3, D3)",
+  "judge_problem": "Two items and a dressing beat each claim to be the Carrion Lord's 'fifth skull', in different places: one on the girdle ledge in S5, one carried up the bore by crows in S6. The brood's story contradicts itself at the area's climax."
+ },
+ {
+  "judge": 9,
+  "q": 2,
+  "category": "Architecture and support",
+  "ruling": "UPHELD",
+  "problem": "The Sunken Belfry (25 x 25, walls 1.5, 59 tall) is planned to hang 6 above bedrock from one 0.5 cable on a 7 x 6 windlass deck held by three brackets 0.8 into rock; buoyancy and the jammed corner are named but given no share of the load, so nothing credible holds the tower.",
+  "spot": "6.S5 rows S5.A01 (D2) and S5.A02 (E2); S5.D07",
+  "judge_problem": "The Sunken Belfry, a 25 x 25 masonry tower 59 tall with 1.5-thick walls, hangs by an iron girdle on one 0.5 cable from a 7 x 6 deck held by three brackets set 0.8 into rock. No load path is given, unlike S3's 0.4 t gate."
+ },
+ {
+  "judge": 10,
+  "q": 1,
+  "category": "Readability and boss runback",
+  "ruling": "UPHELD",
+  "problem": "On the critical-path crossing S5.R11 four diving crows (S5.E07) work a dark roost where the daylight blades run '10 apart, then a 20 gap'; the dark under the dives can reach about 17, breaking H3's 15 cap and the slice's stated longest gap of 14.",
+  "spot": "S5.E07 (E5) in 8.S5; S5.R11; 4.S5 glow line",
+  "judge_problem": "On the exposed crossing, four diving crows work a 20-unit gap between daylight blades, and no glow source is listed in E5. That breaks H3's 15-unit cap and the slice's own claim that its longest dark gap is 14."
+ },
+ {
+  "judge": 11,
+  "q": 2,
+  "category": "Glimpses and terrain",
+  "ruling": "UPHELD",
+  "problem": "S1's bedrock is charred-card strata in beds 0.3-1.2 thick whose split faces 'show fluting behind'; with no grain size stated, flutes at bed scale are doll-sized corrugation on every S1 tunnel wall, the tabletop read H2 bans.",
+  "spot": "S1.M01 (B11, all S1 tunnels) in 5.S1",
+  "judge_problem": "S1's bedrock is charred cardboard in beds 0.3-1.2 thick whose split faces show fluting. Flutes on a bed that thick are doll-sized: the stacked-card look that H2 bans."
+ },
+ {
+  "judge": 12,
+  "q": 1,
+  "category": "Arts and crafts",
+  "ruling": "UPHELD",
+  "problem": "7.S3's rule that 'still resin sets' is not how resin behaves and contradicts RW's lethal-hazard tell: pools kept stirred cannot be mirror-still, and mirror-still pools would already have set.",
+  "spot": "7.S3 rule line; S3.H01 tell; S3.D01",
+  "judge_problem": "S3 sets the rule that resin 'stays liquid only while it moves; still resin sets'. That is not how resin cures, and it contradicts RW's tell for deep resin, a 'mirror-still' surface: under this rule a still deep pool would already have set."
+ },
+ {
+  "judge": 13,
+  "q": 1,
+  "category": "Enemy design and enemy placement",
+  "ruling": "UPHELD",
+  "problem": "The Burrower's charge has two tells: 'scrapes 1.0 s' in S4, S5 and the Gnawer, but 'rears 1.0 s, beads flash' in S6.ET01, where 'rears' had meant the Gnawer's tusk sweep; a tell the player has learned lies in the last slice.",
+  "spot": "S6.ET01 in 8.S6, against S4.ET02, S5.ET02 and the 9.S4 Gnawer table",
+  "judge_problem": "The same cast Burrower changes its tells from slice to slice. Its tusk attack is 'tusks lowered' in S3 but 'tusks lift' in S5, and its charge is 'scrapes' in S4 and S5 but 'rears, beads flash' in S6, so a tell the player has learned later lies."
+ },
+ {
+  "judge": 13,
+  "q": 2,
+  "category": "Enemy design and enemy placement",
+  "ruling": "UPHELD",
+  "problem": "After the area boss, S6 spends its Burrower placements re-running old lessons: S6.E04's 'one of three piles, only it has beads' repeats S5.E12 one slice earlier, and S6.E01 re-teaches the bead tell.",
+  "spot": "S6.E04 (C7) and S6.E01 (D7) in 8.S6; compare S5.E12 (D4)",
+  "judge_problem": "After the area boss, S6 spends its Burrower placements re-running old lessons. S6.E01 is a 'Teach' of the bead tell taught since S2, and S6.E04's 'one of three piles, only it has beads' repeats S5.E12 one slice earlier."
+ },
+ {
+  "judge": 16,
+  "q": 1,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "The Shingle Maul and the Cordwood Maul share the same heavy attack, a 1.4 s slam that throws a cone of shards; the two great clubs are near-copies.",
+  "spot": "S6.I01 (B7) against S5.I03 (D5) in 11.S5 and 11.S6",
+  "judge_problem": "Weapon movesets repeat across slices. The Shingle Maul and the Cordwood Maul share a 1.4 s heavy slam that throws a cone of shards, and the Stoker's Poker and the Gnawer's Mandible share a heavy hook that drags a shield aside."
+ },
+ {
+  "judge": 16,
+  "q": 2,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "The Spine-Knuckle Maul in S2 kills a 4-hit Grunt in 2 hits, about twice the starting weapon, which outclasses the Carrion Lord's trident ('equals a +3 standard weapon', about 1.5x by the plan's own numbers) and breaks H9.",
+  "spot": "S2.I03 (D4, S2.Q02) in 11.S2",
+  "judge_problem": "The Spine-Knuckle Maul in S2 kills a 4-hit Grunt in 2 hits, about twice the starting weapon. That already outclasses the Carrion Lord's trident, which 'equals a +3 standard weapon', breaking H9 and the starting-area power curve."
+ }
+]

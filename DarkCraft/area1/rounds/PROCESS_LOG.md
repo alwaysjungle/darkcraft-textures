@@ -40,3 +40,19 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **Coordinator tool fixes this round (no design content):** `render.py` gained a `--slice` filter. A missing blank line before "## The slice file" in BIBLE.md broke `merge.py`'s layout extract and was restored. The fairness prompt in `gen.py` now names the single `fairness.json` and the v4 one-judge rule from round 1.
 - **The user saw the plan early:** at the user's request ("send me the plan"), PLAN.md was sent to the user with S1 not yet designed. The user gave no design feedback on it ("much better" was said of the renders).
 - **Round 1 judging:** one brand-new blind judge for all 16 categories, then one fairness judge.
+
+## Round 1 results and fix routing
+
+- **Blind judge:** 18 GREEN, 14 RED across 16 categories. **Fairness judge:** 32 upheld, 0 downgraded, 0 struck, process_ok true. Categories 2, 6, 14 and 15 had their first double GREEN (one of the two rounds each needs to retire). Nothing is retired yet.
+- **Fixes:** exactly one per upheld RED, the judge's single worst problem, 14 in all, routed in `rounds/round1/fixes_S*.md`:
+  - S1: F1.09
+  - S2: F1.03, F1.14
+  - S3: F1.01, F1.04, F1.05, F1.10
+  - S4: none
+  - S5: F1.06, F1.07, F1.08
+  - S6: F1.02, F1.11, F1.12, F1.13
+- **Coordinated pair (fairness note):** F1.06 and F1.02 both touch the fifth skull. F1.06 goes to S5 (S5.I05 stops being the fifth skull); F1.02 goes to S6 (S6.I02 keeps the fifth-skull identity and gets a new effect).
+- **F1.13** (two near-identical great clubs) goes to S6.I01; S5.I03 keeps its slam.
+- **Not fixed this round:** the fairness judge's four "missed by all" notes (the shared kick-ladder device, boss tells in the dark chamber, the boss sheet's 30% claim, the S4 beam knockback). They are not upheld REDs, so the one-fix-per-RED rule leaves them for the next blind judge to find or clear.
+- **Checker gap (fairness note):** the checker reads lane-reported numbers, and S6 has no H1/H3 metrics. It is unchanged this round so that no slice gets a requirement nobody judged.
+- **Fix agents:** five fresh agents, one per slice with fixes, on Haiku 5.5 at max effort (user ruling 5).
