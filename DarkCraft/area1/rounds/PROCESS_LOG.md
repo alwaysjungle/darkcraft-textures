@@ -64,3 +64,4 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - S5.D10 and S5.D07 were reworded;
   - one item sentence was cut.
   No entity was removed. The coordinator did not edit the slice.
+- **S2 fix agent (F1.03, F1.14)** reported trims of unflagged wording to hold the H12 cap (facts unchanged), a tool-call overrun (36 against a cap of 35) and no full sequential reread (it checked the edited spots and the checker's H10 tests instead). F1.03 also changed S2's arrival and exit prompt blocks (K01, K03) to show the new guide strand.
