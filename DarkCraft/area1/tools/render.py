@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render step (runs every loop before judging): a three-frame storyboard per slice.
 
-  python3 tools/render.py requests [--part 1|2]   # print generate_image_batch requests (max 12 per call)
+  python3 tools/render.py requests [--part 1|2] [--slice S2,S3]   # print generate_image_batch requests (max 12 per call)
   python3 tools/render.py fetch N JOBS.json       # download finished renders to renders/roundN/Sx_k.jpg
 Each slice's Sketches sheet holds up to three ```prompt blocks: (1) arrival, (2) signature set piece, (3) exit or climax.
 Request index = slice_index * 3 + (k - 1).
@@ -38,6 +38,9 @@ def reqs():
 if sys.argv[1] == 'requests':
     r = reqs()
     part = sys.argv[sys.argv.index('--part') + 1] if '--part' in sys.argv else None
+    if '--slice' in sys.argv:
+        keep = sys.argv[sys.argv.index('--slice') + 1].split(',')
+        r = [x for x in r if ORDER[x['index'] // 3] in keep]
     print(json.dumps(r[:12] if part == '1' else r[12:] if part == '2' else r))
 elif sys.argv[1] == 'fetch':
     rnd, jobs = sys.argv[2], json.load(open(sys.argv[3]))
