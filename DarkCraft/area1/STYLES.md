@@ -1,30 +1,34 @@
 # The two shared styles (v2, chosen by the six lanes, round 0)
 
-The six lanes voted blind, ranking three picks each (Borda: 3, 2 and 1 points). terrain_08-mid was first on four of six ballots. The full ballots and tally are in `rounds/round0/`.
+The six lanes voted blind, ranking three picks each (Borda: 3, 2 and 1 points). terrain_08-mid was first on four of six ballots and stays as style A. The voted second style, terrain_02-mid (5 points), was replaced by the user's green surface set after the user ruled that the surface must be green and vibrant. The full ballots and tally are in `rounds/round0/`.
 
 | | Style | Library id | Mark | Points |
 |---|---|---|---|---|
 | **A** | Bark cliff with an amber resin fall | terrain_08-mid | (S) | 12 |
-| **B** | Dark rippled dune with fallen grey branches | terrain_02-mid | (S) | 5 |
+| **B** | The green surface (user-made: 167 Sun-Dappled Glade, 166 Moss-Rot Overgrow, 168 Bramble-Weft Thicket) | user set | user | user ruling |
 
-Photos: `refs/styles/style_A_terrain_08-mid.jpg` and `refs/styles/style_B_terrain_02-mid.jpg`.
+Photo of style A: `refs/styles/style_A_terrain_08-mid.jpg`. Style B is described in text below.
 
 ## Style A: bark cliff with an amber resin fall (terrain_08-mid)
 
 - **What it is:** a sheer wall of torn, dried bark slabs stacked edge-up over a crumbly charcoal-black base of foam, flock and sawdust. Poured amber resin runs down it in steps, a slow glossy sap fall that pools and drips at each ledge. Jute-twine roots twist over the face, rust-orange broom-bristle needles are strewn across it, and dried tan moss clings in the cracks.
-- **Its job:** vertical land and depth. Cliffs, gorge walls, the faces of the underground, the layers the lift rises through, falls and cascades, and a warm amber glow that can be sick in the dark or golden in daylight.
+- **Its job:** the underground, the strata the lift rises through, and vertical land on the surface (cliffs and gorge walls standing out of the green). Cliffs, gorge walls, the faces of the underground, the layers the lift rises through, falls and cascades, and a warm amber glow that can be sick in the dark or golden in daylight.
 - **Vocabulary materials:** `papier_mache_bark`, `bark_twig_dried`, `ash_soot_charcoal`, `foam_degraded_yellow` (under the flock), `rope_jute_twine`, `straw_dry`, `moss_lichen_dried`, `beeswax_dripped` and `wax_paraffin_clear` (tinted amber, for the resin), `kraft_paper_singed`.
 - **How it behaves:** the bark peels away in vertical sheets and leaves fibrous scars. The charcoal base crumbles and stains. The resin is slow and sticky: it gleams, sets in drips and traps needles and bodies. The twine roots hold the face together.
 
-## Style B: dark rippled dune with fallen grey branches (terrain_02-mid)
+## Style B: the green surface (made by the user, authoritative)
 
-- **What it is:** a broad, smooth, rolling dune of black flock and fine sand, swept by the wind into long soft ripples. A dust of gold mica catches every crest, so the ground glows dull gold where light grazes it and falls to soft black in the troughs. Silver-grey bleached driftwood branches lie across it like fallen giants' bones. Tufts of dried brown moss gather in the hollows, and cork and pale pebble grit scatter in drifts.
-- **Its job:** open land at colossal scale. Rolling plains, hills, ridges and dunes, the long views and the gold-lit surface that pulls the player in, with dark sand at the underground's floor.
-- **Vocabulary materials:** `ash_soot_charcoal` and `soil_loam_dry` (black flock and sand), `gold_leaf_flaking` (the mica dust), `bark_twig_dried` (the bleached branches, dry-brushed silver-grey), `moss_lichen_dried`, `cork_rubble`.
-- **How it behaves:** the flock is soft and holds footprints and drag marks. Wind lifts the gold dust off the crests in faint plumes. The branches are dry and brittle: they snap and splinter but do not rot. The sand slides and slumps on steep faces.
+The user ruled that the surface must be green and vibrant: the last lush, living land before the pain. The user then supplied their own three-piece set for it, which replaces the voted second style (terrain_02-mid, the black-gold dune, no longer used). Their pieces are described here, since the photo was shared in chat; if the file is added later, it goes in `refs/styles/`.
+
+- **167. Sun-Dappled Glade (the lead, for open land):** a vibrant, hilly woodland clearing covered in bright grass, with stone outcrops and scattered wildflower shrubs. Thick, bright green static-grass flock rolls over soft hills. Grey stone outcrops break through it, and a cut tree stump stands among scattered leaves and twigs. Small clumps of yellow and red wildflowers grow in the grass. Use it for plains, meadows, rolling hills, clearings and roadsides: the ground of the reveal.
+- **166. Moss-Rot Overgrow (for woods and wet ground):** a dense, overgrown wilderness patch rich with mosses, decaying logs and tangled, wet undergrowth. Deep layered cushion and sheet moss, curling fern fronds, rotting bark logs half sunk in it, and thin vines looping over everything, glossy with damp. Use it for forest floors, gorges, river banks, ruins taken back by green, and the lake's edges.
+- **168. Bramble-Weft Thicket (for barriers and hidden trails):** an impenetrable, thorny bramble patch dense with twisted wires, thick mosses and overgrown game trails. It is a ring of woven thorn-wire wrapped in moss and small leaves around a beaten dirt trail. Use it for natural walls, the area's edges, hedges, hidden paths and lairs.
+- **Vocabulary materials:** `wool_roving_needlefelt` and `felt_pressed_green` (grass flock, planned as needle-felted dyed wool), `moss_lichen_dried`, `origami_paper_green` (fern fronds and leaves), `knit_rib_chunky_sage` and `wool_herringbone_green` (deep turf and hedges), `plaster_rock_cliff` and `masonry_split_face` (grey outcrops), `bark_twig_dried` and `papier_mache_bark` (logs and stumps), `wire_baling_singed` and `thread_cotton_fine` (bramble wire wrapped in green thread), `rope_jute_twine` (vines), `soil_loam_dry` and `cork_rubble` (trails), `pompom_yarn` only as tiny, sparse wildflower heads, `origami_paper_yellow` (fallen leaves).
+- **How it behaves:** the flock grass is springy and bends flat in wind waves, so wind shows as rolling sheens across the hills. The moss holds water and darkens and gleams when wet. The fern fronds crease and curl. The logs crumble into soft brown fibre. The bramble wire springs back and snags; it is the only part of the green that fights you.
 
 ## Shared palette and rules
 
-- **Colours:** charcoal and soft black, bark brown, bleached silver-grey wood, tan moss, with two warm lights: amber (resin) and dull gold (mica). Cold accents come only from light and sky, never from added bright colours.
-- **Pairing:** style B is the land you walk on and see rolling away to the horizon. Style A is the land that stands up and the depths you climb out of. Below ground, the dark is bark, charcoal and amber in the cracks. On the surface, the same bark rises as cliffs and gorges above gold-dusted dunes and plains.
-- **Cast colours:** copper, terracotta and verdigris appear only on the cast and their gear or roosts (CAST.md), never as land. Every other surface comes from the bible's material vocabulary, kept in this palette and planned true to how the material behaves.
+- **Surface:** vibrant greens (spring, emerald and moss), warm sunlight and golden haze, grey stone, bark brown, with small, sparse accents of yellow and red wildflowers. It is beautiful and alive, but grounded and grand, never sweet. Flowers are a scatter in a vast field, never a carpet of candy colour.
+- **Underground and depth:** style A's charcoal, bark brown, tan moss and amber resin. Green appears underground only as a tease, as roots or a leaf from above.
+- **The ride between them:** the lift's climb carries the player from style A's dark into style B's green and light.
+- **Cast colours:** copper, terracotta and verdigris appear only on the cast and their gear or roosts (CAST.md), never as land.

@@ -1,2 +1,9 @@
-{"model": "nano_banana_2_1", "aspect_ratio": "16:9", "resolution": "2k",
- "style_refs": {"A_terrain_08-mid": "48386168-81f3-41db-8df7-397b57e0227a", "B_terrain_02-mid": "9611ace3-12cb-4df1-9c00-19a2aff2ee09"}}
+{
+ "model": "nano_banana_2_1",
+ "aspect_ratio": "16:9",
+ "resolution": "2k",
+ "style_refs": {
+  "A_terrain_08-mid": "48386168-81f3-41db-8df7-397b57e0227a"
+ },
+ "surface_note": "Surface slices (S3-S6) add: lush vibrant green land, bright static-grass meadows, deep moss, ferns, bramble thickets, warm sunlight, small sparse yellow and red wildflowers."
+}

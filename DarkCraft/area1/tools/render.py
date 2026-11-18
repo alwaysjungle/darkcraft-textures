@@ -7,7 +7,7 @@ JOBS.json = [{"index": i, "url": "..."}]; index i maps to ORDER[i].
 """
 import json, os, re, sys, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ORDER = ['S1', 'S2', 'S3', 'S6', 'S5', 'S4']
+ORDER = ['S1', 'S2', 'S3', 'S6', 'S4', 'S5']
 H = json.load(open(os.path.join(ROOT, 'tools', 'higgs.json')))
 PRE = ('Elden Ring style in-game screenshot, AAA next-gen graphics, grand and imposing, epic cinematic third-person wide shot. '
        'The world itself is made of real craft materials at colossal scale: the craft IS the land, not a miniature, every material showing its true texture at enormous size. '
@@ -20,8 +20,9 @@ if sys.argv[1] == 'requests':
         t = open(os.path.join(ROOT, 'slices', s + '.md'), encoding='utf-8').read()
         m = re.search(r'^```prompt[ \t]*\n(.*?)^```', t, re.S | re.M)
         p = (m.group(1).strip() if m else 'MISSING PROMPT').replace('\n', ' ')
+        pre = PRE + (H.get('surface_note', '') + ' ' if s in ('S3', 'S4', 'S5', 'S6') else '')
         reqs.append({'index': i, 'params': {'model': H['model'], 'aspect_ratio': H['aspect_ratio'], 'resolution': H['resolution'],
-                     'prompt': PRE + p, 'medias': [{'value': v, 'role': 'image_references'} for v in H['style_refs'].values()]}})
+                     'prompt': pre + p, 'medias': [{'value': v, 'role': 'image_references'} for v in H['style_refs'].values()]}})
     print(json.dumps(reqs))
 elif sys.argv[1] == 'fetch':
     rnd, jobs = sys.argv[2], json.load(open(sys.argv[3]))
