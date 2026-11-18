@@ -27,7 +27,7 @@ def criteria():
 
 
 BLIND = (f'**Blindness (the point of the exercise).** You may read only: `{A}/BIBLE.md`, `{A}/STYLES.md`, `{A}/CAST.md`, the images in `{A}/refs/styles/`, '
-         f'your own brief `{A}/briefs/{{s}}.md`, your own slice file `{A}/slices/{{s}}.md`, and the files this instruction names. '
+         f'CAST.md, your own brief `{A}/briefs/{{s}}.md`, your own slice file `{A}/slices/{{s}}.md`, and the files this instruction names. '
          'Do not open, list or search any other file under DarkCraft/ (no other briefs, no other slices, no PLAN.md, no rounds/ files '
          'except the ones named here). You know nothing about the other five slices beyond what your brief says, and you must not guess at them.')
 
@@ -44,7 +44,7 @@ You are the lane designer for slice {s} of the first area of DarkCraft. Six lane
 
 {BLIND.format(s=s)}
 
-**Read first:** the bible (world, core rules, scale table, hard rules H1-H12, material vocabulary, grid, file format), STYLES.md (the two styles the six lanes chose together; they are the material and colour bar for every surface you plan), the two style photos in `{A}/refs/styles/` (look at them with the Read tool), and your brief `{A}/briefs/{s}.md` (your squares, purpose, edges, ports, elevation band and required metrics).
+**Read first:** the bible (world, core rules, scale table, hard rules H1-H13, design lessons, material vocabulary, layout and contracts, file format), CAST.md (the user's enemy and boss figures, authoritative), STYLES.md (the two styles the six lanes chose together; they are the material and colour bar for every surface you plan), the two style photos in `{A}/refs/styles/` (look at them with the Read tool), and your brief `{A}/briefs/{s}.md` (your squares, purpose, edges, ports, elevation band and required metrics).
 
 **Your job:** write `{A}/slices/{s}.md`, a complete plan for your slice that someone could build in 3D from these sheets alone. Plan real numbers: widths, heights, distances, elevations, timings and health in hits. Every hard rule in the bible must hold. Every port must match its contract exactly.
 
@@ -58,6 +58,23 @@ Judges never pass "looks good". They need an entry they can point to. Anything t
 When you are done, reply with one line: `{s} done: <words> words, check <N> FAIL`.
 """
         w(rnd, f'design_{s}.md', txt)
+
+
+def vote(rnd):
+    for s in ['S1', 'S2', 'S3', 'S4', 'S5', 'S6']:
+        txt = f"""# Lane {s}: vote for the two shared styles (round {rnd})
+
+You are the lane designer for slice {s} of DarkCraft Area 1. Six lanes each design one slice, blind to one another. Before any design, each lane votes on its own for the TWO styles the whole area will share. Right now your only job is your vote.
+
+Read only: `{A}/BIBLE.md` (world, rules, layout), your brief `{A}/briefs/{s}.md`, `{A}/CAST.md` (the user's enemy figures, which your styles must sit well with) and `{A}/refs/STYLE_LIBRARY.md` (every piece with its strength mark: (S) strong, (U) usable, (W) weak). View the six contact sheets `{A}/refs/contact/sheet_01.jpg` to `sheet_06.jpg` (index in `refs/contact/INDEX.txt`; each tile is one photo of three separate pieces, labelled L, M and R, for ids ending -left, -mid and -right). Then look closely at at most 4 candidates at `/tmp/claude-0/-home-user-darkcraft-textures/8232184d-4148-5bed-b014-1f22b620416c/scratchpad/pieces/<id>.jpg`. Do not open other lanes' briefs or any file under rounds/.
+
+A style is ONE piece. The two winners become the material and colour bar for the whole area. This area goes from a cramped, oppressive underground, through a long lift ride, to a vast, beautiful, Limgrave-sized surface that must pull the player in. Vote for pieces that (a) can carry land at colossal scale; (b) read FromSoft: grounded, heavy, beautiful but never cute; (c) are plainly real craft materials; (d) serve your slice's purpose; and (e) pair well, ideally one that sells the underground and one that sells the breathtaking surface. Prefer (S) pieces and never lead with a (W).
+
+Write `{A}/rounds/round{rnd}/vote_{s}.json`:
+{{"lane": "{s}", "picks": [{{"rank": 1, "id": "<piece id>", "why": "<2-3 sentences>"}}, {{"rank": 2, ...}}, {{"rank": 3, ...}}], "best_pair": ["<id>", "<id>"], "pair_why": "<1-2 sentences>"}}
+Reply with one line: your three ids in rank order.
+"""
+        w(rnd, f'vote_{s}.md', txt)
 
 
 def fix(rnd, s):
@@ -208,7 +225,7 @@ Include a ruling for every verdict in every judge file. Reply with one line: `ho
     w(rnd, 'honesty.md', txt)
 
 
-BUDGET = {'design': 45, 'fix': 35, 'repair': 20, 'audit': 15, 'judge': 25, 'honesty': 30}
+BUDGET = {'vote': 15, 'design': 45, 'fix': 35, 'repair': 20, 'audit': 15, 'judge': 25, 'honesty': 30}
 RULES = """
 
 ## Run rules (from the A1S lessons; these override anything above that conflicts)
@@ -230,6 +247,6 @@ def w(rnd, name, txt):
 
 if __name__ == '__main__':
     role, rnd, s = sys.argv[1], arg('--round', '0'), arg('--slice')
-    {'design': lambda: design(rnd), 'fix': lambda: fix(rnd, s), 'audit': lambda: audit(rnd),
+    {'vote': lambda: vote(rnd), 'design': lambda: design(rnd), 'fix': lambda: fix(rnd, s), 'audit': lambda: audit(rnd),
      'repair': lambda: repair(rnd, s), 'judges': lambda: judges(rnd), 'honesty': lambda: honesty(rnd)}[role]()
     print('written to', os.path.join(ROOT, 'rounds', f'round{rnd}', 'prompts'))

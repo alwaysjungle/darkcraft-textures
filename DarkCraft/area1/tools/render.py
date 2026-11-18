@@ -10,10 +10,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORDER = ['S1', 'S2', 'S3', 'S6', 'S5', 'S4']
 H = json.load(open(os.path.join(ROOT, 'tools', 'higgs.json')))
 PRE = ('Elden Ring style in-game screenshot, AAA next-gen graphics, grand and imposing, epic cinematic third-person wide shot. '
-       'The world itself is made of craft materials at colossal scale: the craft IS the land, not a miniature. Cliffs of torn bark slabs as tall as cathedrals, '
-       'plains of ash-dusted grey plaster cloth, rivers of glossy black tar, falls of amber resin, twine roots as thick as towers, every material showing its real texture at enormous size. '
-       'A lone burlap doll knight with button eyes, the player, stands tiny against it all for scale. Volumetric fog, low cold light, layered depth from near to far. '
-       'Match the materials and colours of the two reference photos. Not a diorama, no tabletop, no tilt-shift, no cutting mat, no text, no UI. ')
+       'The world itself is made of real craft materials at colossal scale: the craft IS the land, not a miniature, every material showing its true texture at enormous size. '
+       'A lone small burlap doll knight with button eyes, the player, stands tiny against it all for scale. Volumetric fog, layered depth from near to far. '
+       'Match the materials and colours of the reference photos. Not a diorama, no tabletop, no tilt-shift, no cutting mat, no text, no UI. ')
 
 if sys.argv[1] == 'requests':
     reqs = []

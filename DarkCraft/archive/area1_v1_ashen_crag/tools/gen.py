@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Write per-agent instruction files for one round.
+
+  python3 tools/gen.py design  --round 0                 # six lane design briefs (round 0)
+  python3 tools/gen.py fix     --round N --slice S3      # lane fix instructions (reads rounds/roundN/fixes_S3.md)
+  python3 tools/gen.py audit   --round N                 # six consistency auditors
+  python3 tools/gen.py repair  --round N --slice S3      # lane repair after an audit
+  python3 tools/gen.py judges  --round N                 # one judge per open category
+  python3 tools/gen.py honesty --round N
+Files land in rounds/roundN/prompts/.
+"""
+import json, os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+A = '/home/user/darkcraft-textures/DarkCraft/area1'
+CATS = json.load(open(os.path.join(ROOT, 'tools', 'prompts', 'categories.json')))
+BIBLE = open(os.path.join(ROOT, 'BIBLE.md'), encoding='utf-8').read()
+WORLD = re.search(r'## The world\n\n(.+?)\n\n', BIBLE, re.S).group(1)
+
+
+def arg(k, d=None):
+    return sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+
+
+def criteria():
+    return '\n'.join(f'{c["n"]}. **{c["name"]}.** {c["q1"]} {c["q2"]}' for c in CATS)
+
+
+BLIND = (f'**Blindness (the point of the exercise).** You may read only: `{A}/BIBLE.md`, `{A}/STYLES.md`, `{A}/CAST.md`, the images in `{A}/refs/styles/`, '
+         f'your own brief `{A}/briefs/{{s}}.md`, your own slice file `{A}/slices/{{s}}.md`, and the files this instruction names. '
+         'Do not open, list or search any other file under DarkCraft/ (no other briefs, no other slices, no PLAN.md, no rounds/ files '
+         'except the ones named here). You know nothing about the other five slices beyond what your brief says, and you must not guess at them.')
+
+FORMAT_NOTES = """**Format.** Follow "The slice file: exact format" in the bible to the letter: the 16 headings in order, one `map` block (16 lines x 16 characters, reserved characters only plus at most 6 lowercase extras defined in a legend), one `elev` block (8 x 8 integers), one `ports` block and one `metrics` block with every key your brief requires. Use slice-prefixed IDs everywhere (`{s}.R01`, `{s}.E03`, `{s}.I02`, ...) and use each ID the same way in every sheet. Keep the file at or under 2,500 words outside fenced blocks: tables and short entries, numbers over adjectives, no repeated explanations. Under Sketches keep one ```prompt block (90-130 words, plain visual words, no IDs) describing your key view exactly as planned: it is rendered with an image model before every judging round, so update it whenever a fix changes what that view shows. Cross-sections and sketches go in fenced blocks (any tag other than map, elev, ports or metrics, for example ```text).
+
+**Check your own work.** When the file is written, run `cd {A} && python3 tools/check.py --slice {s}` and fix every FAIL in your file, then run it again, until it shows 0 FAIL. The checker also tests sheet agreement (IDs defined in their home sheet, squares that match across sheets, map characters with entries, route distances that add up). Then reread your file once to check that every sheet agrees with every other sheet: the map, elevation, cross-sections, route table, sightlines, materials, structures, hazards, enemies, bosses, NPC and pin cushion, items, secrets, dressing and sketches. Same IDs, squares, elevations and numbers everywhere."""
+
+
+def design(rnd):
+    for s in ['S1', 'S2', 'S3', 'S4', 'S5', 'S6']:
+        txt = f"""# Lane {s}: design your slice (round {rnd})
+
+You are the lane designer for slice {s} of the first area of DarkCraft. Six lanes each design one slice of the area, blind to one another. Later, sixteen blind judges will review the merged plan and send you fixes.
+
+{BLIND.format(s=s)}
+
+**Read first:** the bible (world, core rules, scale table, hard rules H1-H12, material vocabulary, grid, file format), STYLES.md (the two styles the six lanes chose together; they are the material and colour bar for every surface you plan), the two style photos in `{A}/refs/styles/` (look at them with the Read tool), and your brief `{A}/briefs/{s}.md` (your squares, purpose, edges, ports, elevation band and required metrics).
+
+**Your job:** write `{A}/slices/{s}.md`, a complete plan for your slice that someone could build in 3D from these sheets alone. Plan real numbers: widths, heights, distances, elevations, timings and health in hits. Every hard rule in the bible must hold. Every port must match its contract exactly.
+
+**What the judges will check** (sixteen categories, two questions each). Plan so that each question can be answered GREEN by pointing at a specific entry in your sheets:
+{criteria()}
+
+Judges never pass "looks good". They need an entry they can point to. Anything that can only be judged in 3D (exact light, real feel, combat timing) will be marked unverified, so plan what you can plan: telegraph wind-ups in seconds, sightline distances, sizes and materials.
+
+{FORMAT_NOTES.format(s=s, A=A)}
+
+When you are done, reply with one line: `{s} done: <words> words, check <N> FAIL`.
+"""
+        w(rnd, f'design_{s}.md', txt)
+
+
+def fix(rnd, s):
+    fx = open(os.path.join(ROOT, 'rounds', f'round{rnd}', f'fixes_{s}.md'), encoding='utf-8').read()
+    txt = f"""# Lane {s}: apply the round {rnd} fixes
+
+You are the lane designer for slice {s} of the first area of DarkCraft. The changes below were routed to your slice, either from judge verdicts upheld by an honesty judge or directly from the user (each fix says which). Each one is phrased for your slice only.
+
+{BLIND.format(s=s)}
+
+**Read first:** the bible, STYLES.md, CAST.md (the user's enemy and boss figures), your brief and your current slice file `{A}/slices/{s}.md`.
+
+**Your fixes** (apply every one, and nothing else beyond what each fix needs):
+
+{fx}
+
+**Rules for fixing.**
+- Change one focused set of things: exactly what these fixes need. Do not redesign parts nobody flagged.
+- Update every sheet each change touches, so the map, elevation, cross-sections, route table, sightlines, materials, structures, hazards, enemy, boss, NPC, item, secrets, dressing, sketches, ports and metrics all still agree. If two sheets disagree, that is a fail before the judges even look.
+- Re-check every hard rule in the bible after your changes. If a fix would break a hard rule, do not apply it. Record it in the change log as "not applied: breaks H#" with the reason.
+- Add one entry per fix to "## 16. Change log": the fix ID, what changed and which sheets you touched (keep older entries).
+
+{FORMAT_NOTES.format(s=s, A=A)}
+
+When you are done, reply with one line: `{s} fixed: <fix ids applied> / <fix ids not applied>, check <N> FAIL`.
+"""
+    w(rnd, f'fix_{s}.md', txt)
+
+
+def repair(rnd, s):
+    au = open(os.path.join(ROOT, 'rounds', f'round{rnd}', f'audit_{s}.json'), encoding='utf-8').read()
+    txt = f"""# Lane {s}: repair sheet disagreements (round {rnd})
+
+You are the lane designer for slice {s} of DarkCraft Area 1. A fresh auditor read your slice file and found places where your sheets disagree with each other. Repair every one, so that all sheets agree. Do not change the design beyond what agreement needs.
+
+{BLIND.format(s=s)}
+
+**Auditor findings (JSON):**
+
+```json
+{au}
+```
+
+Add one line to "## 16. Change log": `round {rnd} audit repair: <what you changed>`.
+
+{FORMAT_NOTES.format(s=s, A=A)}
+
+When you are done, reply with one line: `{s} repaired: <count> items, check <N> FAIL`.
+"""
+    w(rnd, f'repair_{s}.md', txt)
+
+
+def audit(rnd):
+    for s in ['S1', 'S2', 'S3', 'S4', 'S5', 'S6']:
+        txt = f"""# Consistency auditor for slice {s} (round {rnd})
+
+You are a brand-new auditor with no context. Read only `{A}/BIBLE.md` and `{A}/slices/{s}.md`. Do not read any other file.
+
+Your only job is to find places where the sheets in this slice file disagree with each other. Do not judge the design. Examples of disagreement:
+- an ID that has a different square, elevation, count or name in two sheets;
+- a map character (E, T, $, ?, D, H, =, ^, o, x, +, N, b, B, L, @) in a square that no sheet lists, or a sheet entry whose square has no matching map character;
+- an elevation in a cross-section or route table that differs from the `elev` block by more than 1;
+- a route-table cumulative distance that does not add up, or a metrics value that does not match the route table;
+- an item, enemy or hazard mentioned in one sheet but missing from its own sheet (Item sheet, Enemy sheet, Hazards and traps);
+- a sketch or sightline that shows something the map contradicts.
+Also run `cd {A} && python3 tools/check.py --slice {s}` and include every FAIL line.
+
+Write JSON to `{A}/rounds/round{rnd}/audit_{s}.json`:
+{{"slice": "{s}", "disagreements": [{{"where": "<sheet and ID or square>", "what": "<the disagreement, quoting both sides>", "fix": "<the smallest change that makes them agree>"}}], "checker_fails": ["<FAIL lines>"]}}
+Use an empty list if there are none. Never invent a disagreement; quote both sides. Reply with one line: `audit {s}: <N> disagreements, <M> checker fails`.
+"""
+        w(rnd, f'audit_{s}.md', txt)
+
+
+def judges(rnd):
+    st = json.load(open(os.path.join(ROOT, 'rounds', 'status.json'))) if os.path.exists(os.path.join(ROOT, 'rounds', 'status.json')) else {'retired': []}
+    open_c = [c for c in CATS if c['n'] not in st['retired']]
+    for c in open_c:
+        txt = f"""# Judge {c['n']} of 16: {c['name']} (round {rnd})
+
+You are a brand-new judge with no context at all: no chat history, no notes, no previous verdicts, no access to anyone's reasoning. You have exactly two inputs: the world paragraph below and the full plan at `{A}/PLAN.md`. Do not read any other file (not the slices, briefs, rounds, tools or other verdicts).
+
+**The world:** {WORLD}
+
+**Read the whole plan.** PLAN.md is long. Read it in chunks with the Read tool (offset and limit) until you have read every line. It is organised by sheet (0 overview, 1 Map ... 16 Change log, then a process log), and each sheet has a subsection per slice (S1, S2, S3, S6, S5, S4 in route order). Section 0 lists one render per slice (made from the plan just before judging). View all six with the Read tool: they show how the plan reads as an image, but the sheets are the authority. Grid squares are like K12 (columns A-X west to east, rows 1-16 north to south, 10 x 10 units each). The doll is 1.2 units tall.
+
+**You check exactly two things, and nothing else:**
+- **Q1.** {c['q1']}
+- **Q2.** {c['q2']}
+
+**How to judge.**
+- For each of the two, give GREEN or RED.
+- RED: name the single worst problem and point to the exact spot (map grid square, sheet and entry ID, station, sheet entry or sketch).
+- GREEN: give a reason you can point to in the plan (exact spots and what they do). "Looks good" is never GREEN. A GREEN needs a specific reason that holds up.
+- Never soften to pass. If you are unsure, it is not GREEN.
+- Anything that can only be judged in 3D or by playing (exact light, real feel, combat timing, true boss difficulty, real item balance) goes in `unverified_for_3d`. It is never passed and never failed on.
+- Judge the area as a whole. A problem anywhere in the area counts, but stay inside your two questions.
+
+**Write JSON** to `{A}/rounds/round{rnd}/judge_{c['n']:02d}.json`:
+```json
+{{"judge": {c['n']}, "category": "{c['name']}", "round": {rnd},
+ "verdicts": [
+  {{"q": 1, "verdict": "GREEN or RED", "worst_problem": "RED: the single worst problem; GREEN: null", "reason": "why this verdict", "spot": "exact grid square / sheet entry ID / station / sketch", "evidence": "what the plan actually says there (quote or cite IDs)", "would_change_my_mind": "what evidence would flip this verdict"}},
+  {{"q": 2, "verdict": "...", "worst_problem": "...", "reason": "...", "spot": "...", "evidence": "...", "would_change_my_mind": "..."}}
+ ],
+ "unverified_for_3d": ["..."]}}
+```
+Reply with one line: `J{c['n']}: Q1 <GREEN/RED>, Q2 <GREEN/RED>`.
+"""
+        w(rnd, f'judge_{c["n"]:02d}.md', txt)
+    print('open categories:', [c['n'] for c in open_c])
+
+
+def honesty(rnd):
+    txt = f"""# The honesty judge (round {rnd})
+
+You are a brand-new agent with no context, used once. You get the world paragraph below, the plan at `{A}/PLAN.md` (including its process log appendix) and every verdict file `{A}/rounds/round{rnd}/judge_*.json`. Read nothing else.
+
+Your job is to keep the other judges honest, not to judge the level yourself.
+
+**The world:** {WORLD}
+
+**The judges' categories:**
+{criteria()}
+
+**For every verdict (each judge gave two):**
+- Make the judge explain its position: why that verdict, what exact evidence in the plan supports it, and what would change its mind. Then go to the plan and check that the evidence really is there.
+- Challenge every GREEN. Is the reason real and specific, or just praise? Did the judge actually check the plan, or skim and pass? A GREEN that cannot be defended with evidence is thrown out and becomes RED: rule it **DOWNGRADED** and name the worst problem and its spot yourself.
+- Challenge every RED. Is the problem real and in the plan, or a misread, a matter of taste dressed up as a flaw, or something outside that judge's two questions? A RED that cannot be defended is **STRUCK**, and its fix is skipped.
+- Otherwise rule it **UPHELD**. For an UPHELD RED, restate the single worst problem precisely, with its spot, as the fix to make.
+- Give one line of reasoning per ruling.
+
+**Also:**
+- Flag judges that contradict each other, say which one has the better argument and why, and send any conflict you cannot settle to the priority order: route safety, then fun, then tension, then views, then looks. Name the winner.
+- Name anything important that every judge missed.
+- Audit the process using the process log: were the judges fresh and blind (one new agent per category, never reused)? Did the orchestrator fix only one problem per RED last round, update every sheet, re-check the hard rules and report real numbers (compare the log's claims with the plan's hard-rule check and change logs)? If you find any shortcut, set `process_ok` to false, which means the round is redone.
+
+**Write JSON** to `{A}/rounds/round{rnd}/honesty.json`:
+```json
+{{"round": {rnd},
+ "rulings": [{{"judge": 1, "q": 1, "original": "GREEN or RED", "ruling": "UPHELD or DOWNGRADED or STRUCK", "reason": "one line", "fix_problem": "UPHELD RED or DOWNGRADED: the single worst problem to fix; otherwise null", "fix_spot": "exact spot or null"}}],
+ "contradictions": [{{"judges": [1, 2], "issue": "...", "better_argument": "...", "why": "...", "priority_winner": "route safety / fun / tension / views / looks / settled"}}],
+ "missed_by_all": ["..."],
+ "process_audit": {{"process_ok": true, "findings": ["..."]}}}}
+```
+Include a ruling for every verdict in every judge file. Reply with one line: `honesty: <U> upheld, <D> downgraded, <S> struck, process_ok <true/false>`.
+"""
+    w(rnd, 'honesty.md', txt)
+
+
+BUDGET = {'design': 45, 'fix': 35, 'repair': 20, 'audit': 15, 'judge': 25, 'honesty': 30}
+RULES = """
+
+## Run rules (from the A1S lessons; these override anything above that conflicts)
+- **Call budget (L01, L84):** at most {n} tool calls. If you get near it, save what you have, then stop and report what is unfinished.
+- **Bounded output (L09, L29, L84):** no single tool output over about 8k tokens. Read long files in ranges of at most 300 lines (Read with offset and limit), use `grep -n` to find things, and pipe command output through `| head -40` or `| tail -40`.
+- **No exploring (L11, L83):** read only the files named here, once each. Do not search the repo or reread a file you already have; edit in place.
+- **Never ship a regression (L66):** if a change makes your slice worse or breaks a hard rule, revert it and record why. Leave the file no worse than you found it.
+- **Model first (L85):** when fixing, change layout, geometry, scale and silhouette before any colour, material value or lighting note. A colour change never counts as a fix for a shape problem.
+"""
+
+
+def w(rnd, name, txt):
+    role = name.split('_')[0]
+    txt += RULES.format(n=BUDGET.get(role, 30))
+    d = os.path.join(ROOT, 'rounds', f'round{rnd}', 'prompts')
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, name), 'w', encoding='utf-8').write(txt)
+
+
+if __name__ == '__main__':
+    role, rnd, s = sys.argv[1], arg('--round', '0'), arg('--slice')
+    {'design': lambda: design(rnd), 'fix': lambda: fix(rnd, s), 'audit': lambda: audit(rnd),
+     'repair': lambda: repair(rnd, s), 'judges': lambda: judges(rnd), 'honesty': lambda: honesty(rnd)}[role]()
+    print('written to', os.path.join(ROOT, 'rounds', f'round{rnd}', 'prompts'))
