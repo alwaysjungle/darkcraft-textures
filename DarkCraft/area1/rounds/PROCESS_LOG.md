@@ -66,3 +66,18 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - one item sentence was cut.
   No entity was removed. The coordinator did not edit the slice.
 - **S2 fix agent (F1.03, F1.14)** reported trims of unflagged wording to hold the H12 cap (facts unchanged), a tool-call overrun (36 against a cap of 35) and no full sequential reread (it checked the edited spots and the checker's H10 tests instead). F1.03 also changed S2's arrival and exit prompt blocks (K01, K03) to show the new guide strand.
+- **S3 fix agent (F1.01, F1.04, F1.05, F1.10)** ran on the old 35-call budget (launched before ruling 6) and used 17 calls; it did the full sequential reread and fixed two leftovers it found ("ladder foot on the rim" in C01, a doubled blank line). To hold the H12 cap (3365 words after the fixes, 2985 at hand-in) it trimmed unflagged text, and its change log does not list the trims. The coordinator records them from the diff:
+  - sheet 4 lost "Threats wait by hazards: E02 slabs (C3), E05 deep ford (C6), E04 skins (D7), E09 and E10 drag (G3), Slabback moat (E2)" (each placement row still names its spot);
+  - the glow-pool list lost its descriptors (the squares stay);
+  - the view line "The winch frame reads as a black gallows against the pour from 26" is gone;
+  - the item sheet lost "All are starting-class side-grades.";
+  - the lore, geology, NPC and PC1 wording was shortened, and the walking line lost the Blue Cut distance (the shortcut line keeps "50 long");
+  - its own four change-log entries were shortened.
+  No entity was removed. The coordinator did not edit the slice.
+
+## Round 2 setup
+
+- **All 14 round-1 fixes are applied** (S1 F1.09; S2 F1.03, F1.14; S3 F1.01, F1.04, F1.05, F1.10; S5 F1.06-F1.08; S6 F1.02, F1.11-F1.13), each by a fresh fix agent on Haiku 5.5 at max effort. The checker reads 0 FAIL, 151 ok (`rounds/round2/check_report.txt`).
+- **Renders (policy for this round):** the coordinator compared every prompt block with its round-1 text. Five changed (S2 frames 1 and 3, S3 frame 3, S5 frame 2, S6 frame 1), and those were re-rendered as is with Nano Banana 2.1, using the same prefix and references. The other 13 prompts are word-for-word unchanged, so their round-1 frames were copied into `renders/round2/` rather than re-rolled, to save credits. A re-roll of an unchanged prompt would show the same plan with different random detail. No prompt was reworded.
+- **No #39 cast photo exists in the repo.** The cast is text only (`CAST.md`), so the boss frame (S5 frame 3) still uses the slice's terrain references. This is unchanged from round 1.
+- **Judges:** a brand-new blind judge (one judge for every open category) and a brand-new fairness judge. Both run on the session model.
