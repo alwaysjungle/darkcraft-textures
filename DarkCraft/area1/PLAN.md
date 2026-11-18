@@ -177,6 +177,9 @@ Each slice's storyboard (arrival, signature set piece, exit or climax), rendered
 - S4 frame 1: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S4_1.jpg`
 - S4 frame 2: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S4_2.jpg`
 - S4 frame 3: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S4_3.jpg`
+- S5 frame 1: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S5_1.jpg`
+- S5 frame 2: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S5_2.jpg`
+- S5 frame 3: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S5_3.jpg`
 - S6 frame 1: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S6_1.jpg`
 - S6 frame 2: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S6_2.jpg`
 - S6 frame 3: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round1/S6_3.jpg`
