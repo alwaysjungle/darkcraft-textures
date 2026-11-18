@@ -1,0 +1,241 @@
+{"round": 1, "categories": [
+  {"judge": 1, "category": "Routing and shortcuts",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every slice's route turns and comes back on itself: S1's rising loop to pin cushion 2, S2's ring R06-R23, S3's clockwise spiral round a slate core, S5's two loops. Each slice has 8-10 blind corners, so none is a straight hallway.",
+     "spot": "1.S1 note; S2.R06-S2.R23; S3 core D4-E5; S5.A06, S5.A07",
+     "evidence": "'A rising loop... a kicked ladder drops to pin cushion 2' (1.S1); 'Loop: R06-R23 rings the warren's middle' (3.S2); 'spirals clockwise round a solid slate core (D4-E5)' (1.S3); 'Two loops' (3.S5).",
+     "would_change_my_mind": "A slice whose route reads as one corridor in 3D, or a loop the player cannot see close."},
+    {"q": 2, "verdict": "RED", "worst_problem": "S3's only shortcut, ladder A03, drops 13 straight down the cliff the player has just climbed beside PC1. PC1 was in view the whole time and the ladder saves 23 units, so there is no 'I came all the way round' moment.",
+     "reason": "A shortcut has to land you somewhere you lost track of. This one lands 58 route units after the cushion, below a ledge you could already see from it.",
+     "spot": "S3.A03, F4-F5; S3.V02, S3.V03",
+     "evidence": "'ladder A03 drops beside PC1, seen straight below from the top; PC1 to PC2 becomes 115 instead of 138' (3.S3); S3.V02 from PC1 already shows the top of the fall.",
+     "would_change_my_mind": "A shortcut opening from beyond the Weir or from PC2 back to PC1, after the route has turned away from it."}
+   ],
+   "unverified_for_3d": ["whether each loop visibly closes in 3D", "how far the shortcuts actually save on a real runback"]},
+
+  {"judge": 2, "category": "Tone and scale",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The story beats are grim and grounded: dolls raked into a kiln, pour-hands set alive in resin, and the doll drowning the tower the sextons died saving. There are no cute faces or jokes, and the item texts are mournful.",
+     "spot": "S1.D02, S1.D05, S3.D03, 13.S5 intro, S6.D08",
+     "evidence": "'Burn Heap: 40 burnt doll husks' (S1.D02); '9 glaziers set mid-step' (S3.D03); 'the doll must drown the tower they spent themselves saving' (13.S5); the keeper 'hands still on it' (S6.D08).",
+     "would_change_my_mind": "Item or NPC text that turns whimsical, or a 3D build that reads as a toy shop."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The doll-scale numbers are consistent: stair risers 0.2 with treads of 0.32-0.5, rails 0.7, doors 2.6 x 3.2, jump ledges 0.5, crawls 1.9-2.0 high and ladder rungs 0.25.",
+     "spot": "S1.C04, S1.R04, S2.A03, S3.C01, S4.A10, S5.A03, S1.Q01, S5.Q02",
+     "evidence": "Kiln door 2.6 x 3.2 with 10 steps of 0.2 (S1.C04); knot stair riser 0.2, tread 0.35 (S2.A03); glass steps 0.2/0.35 (S3.C01); gangway rails 0.7 (S5.A03); crawl 2.0 high (S1.Q01).",
+     "would_change_my_mind": "A route step, rail or door that measures off-scale in 3D, or an unrailed edge the doll is forced along."}
+   ],
+   "unverified_for_3d": ["whether the kiln, keep and belfry read as huge against the doll (renders S1_2 and S4_2 show miniature-looking houses and turrets)", "camera height and how the doll's size feels"]},
+
+  {"judge": 3, "category": "Interesting paths and secrets",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each slice offers branches with real choice and risk: over or under the fallen roof, a baited slab 4 from a lethal lip, a 1.8 running gap over a 30-deep shaft, and an unrailed crest 52 over the pit.",
+     "spot": "S5.Q03 (D5), S3.Q05 (H3), S4.Q02 (H4), S2.Q02 (C4), S1.Q02 (G7)",
+     "evidence": "S5.R10 'over it (lit) or under (S5.Q03)'; S3.H06 baited slab; S4.Q02 'a 1.8 running gap, then S4.H06'; S2.Q02 '18 along it, 2.0 wide, no rail, 52 over the pit'.",
+     "would_change_my_mind": "Side routes that turn out too obvious or too well hidden in 3D lighting."},
+    {"q": 2, "verdict": "RED", "worst_problem": "The hidden brake catch S6.Q02 pays out S6.I02, a +10% thread talisman, after the last pin cushion and shortly before the demo ends. There is nothing left to spend thread on, and its 'first green' was already S5.D02.",
+     "reason": "A hidden path has to pay out in something the player can use or feel. This one is empty on arrival.",
+     "spot": "S6.Q02, D3 at -93; S6.I02",
+     "evidence": "S6.I02 '+10% thread; -5% maximum health'; 10.S6 'None in this slice'; S6.R11 'the end'; S5.D02 'First daylight, first moss'.",
+     "would_change_my_mind": "A reward that pays off before the doors (one that changes the ride or the final view), or thread that is stated to carry into the full game."}
+   ],
+   "unverified_for_3d": ["whether the secret tells (drapes, false curtains, inhaling shoring) can be seen in the real light"]},
+
+  {"judge": 4, "category": "Landmarks and navigation",
+   "verdicts": [
+    {"q": 1, "verdict": "RED", "worst_problem": "S2's landmark, the Buried Spine, can be placed only from inside the Spine Hall and through a crack visible for 1.5 s. Across R01-R09 and R17-R25, most of the warren, nothing points to it.",
+     "reason": "The other slices give a cue that lasts along the route (S3's dipping beds, S5.D10). S2 lists no wayfinding at all.",
+     "spot": "S2.A01, C4; S2.V01, C6",
+     "evidence": "S2.V01 'Visible only from 2 units of tunnel (1.5 s at a run)'; sheet 4.S2 has no wayfinding line, unlike S5.D10 or S3.M01 'beds dip 8 degrees toward the Bluefall'.",
+     "would_change_my_mind": "A lasting cue toward the hall along the route (spine ribs, a thrum echo, a glow gradient), listed station by station."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Readable cues steer the routes: S3's strata dip toward the Bluefall, S5's guano and roots thicken toward the chimney, S6's lichen sways toward the hall, S4's gate opens under the same amber window, and S2's exit shows cyan light.",
+     "spot": "S3.M01, S5.D10, 4.S6, S4.Q03, S2.V07",
+     "evidence": "'beds dip 8 degrees toward the Bluefall, a direction cue' (S3.M01); S5.D10 'Wayfinding without a map'; 4.S6 'lichen sways toward the hall, ember glow marks the bore mouth'; S4.Q03 'under the same amber window'.",
+     "would_change_my_mind": "Playtests where players get lost at S2's spurs or in S4's stacked E4/F4 levels."}
+   ],
+   "unverified_for_3d": ["whether players notice the glimpses at running speed", "real sightline lengths in the built tunnels"]},
+
+  {"judge": 5, "category": "Natural dangers and traps",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each world's hazards come from its own material and logic: S1's Breath drives every vent and seam, S3's resin creeps and grips, S4's shaft breath is updraft, lift and clock at once, S5 has sludge, snares and guano, and S6 has punkwood and falling shards.",
+     "spot": "7.S1 Breath; S3.H01-H05; S4.H04; S5.H01-H03; S6.H01, S6.H04",
+     "evidence": "'one slice-wide 8.0 s cycle... drives every vent, port and seam' (7.S1); the S4 twist 'the breath... is at once hazard, lift, secret tell, the keep's clock'; 'Threats wait by hazards' (7.S3).",
+     "would_change_my_mind": "Hazards that look pasted on in 3D."},
+    {"q": 2, "verdict": "RED", "worst_problem": "At the Skinned Floor, grunt S3.E04 waits in the dark between four skins over 9-deep death shafts and barges the doll toward one. Its 1.0 s crouch tell happens unlit, so the player cannot read a push that kills.",
+     "reason": "H8 needs a lethal hazard to be readable before it kills. The skin can be read, but the unlit shove that puts you on it cannot.",
+     "spot": "S3.R08, D7; S3.E04, S3.H03",
+     "evidence": "S3.E04 'In the dark between the skins (dark threat); barges you toward one'; S3.ET01 'barge (E04 only), crouch 1.0 s, 4-unit charge'; S3.H03 'D7: 9.0 shaft, death'.",
+     "would_change_my_mind": "E04 lit by a skin before it charges, a barge too short to reach a skin, or skins that hold the doll for 1 s."}
+   ],
+   "unverified_for_3d": ["whether tells read at the stated distances in the real light", "how vent and breath timing feel"]},
+
+  {"judge": 6, "category": "Fun and pacing",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each slice has its own traversal set piece that gives the body something to do: dashing niche to niche between breaths, cutting a knot to drop a bridge, climbing a waterfall you froze, riding the flue's breath up 9, and a 110 s lift tearing through veils.",
+     "spot": "S1.D01, S2.D01, S3.D01, S4.R18, S6.D01",
+     "evidence": "'the doll dashes niche to niche between breaths' (S1.D01); 'you climb the waterfall you just froze' (S3.D01); 'a breath lifts the doll 9' (S4.R18); '17 veils' (S6.D01).",
+     "would_change_my_mind": "S3's wading (3 u/s, no roll) or its 20 s wait for prints to fade feeling sluggish in play."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every route table tags its beats, and rests and reveals keep coming back. S1 states its rhythm outright, S3 alternates teach, danger, rest and twist, S4's longest stretch without a rest (216) has the R12 glimpse midway, and the ride changes band about every 25 s.",
+     "spot": "13.S1 rhythm; 3.S3; 3.S4 R08-R19; S6.C02",
+     "evidence": "'teach..., rest (S1.R08), danger and twist..., reveal (S1.R13), rest (S1.R15)' (13.S1); rests at S3.R07, R10, R13, R15; S4.R12 'reveal'; band timings in S6.C02.",
+     "would_change_my_mind": "Playtests showing the ride's first minute or S3's wading stretches dragging."}
+   ],
+   "unverified_for_3d": ["real movement feel", "ride pacing over 110 s", "how wading and gluing feel"]},
+
+  {"judge": 7, "category": "Pressure and the boss arena",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every slice meets the squeeze rule with 8-10 blind corners and 4-5 dark threats. It also has exposed crossings: an unrailed beam in gusts, a bridge over a 40-deep pit, and a gap with diving crows.",
+     "spot": "blind-corner lists in 4.S1-4.S5; S4.R23, S2.R15, S5.R11",
+     "evidence": "Blind corners: S1 9, S2 9, S3 8, S4 10, S5 8. S1.E05 'lunges from a dark recess'; S4.A05 'no rail'; S5.R11 'Exposed crossing'.",
+     "would_change_my_mind": "Blind corners that open up once built in 3D."},
+    {"q": 2, "verdict": "RED", "worst_problem": "Slabback is 7.0 long but fights on a 14 x 10 dry island ringed by a shallow rim where the doll cannot roll and a deep moat. Its body fills half the island, leaving about 3.5 at each end against a 4-reach tail and an 8-long spray fan.",
+     "reason": "A great fight needs room to dodge. The S5 Lord, which is smaller, gets 22 x 22 of clear floor; this arena is cramped for its boss.",
+     "spot": "S3.E11, E2; 9.S3 arena; S3.C03",
+     "evidence": "'7.0 long' (9.S3); 'island 14 x 10; shallow rim 2; deep moat 3' (9.S3); 'Tail flick... 4 behind'; 'Gill spray... 8 long'.",
+     "would_change_my_mind": "An island of at least 18 x 14, a smaller Slabback, or dry slate shoals that widen the dodge space."}
+   ],
+   "unverified_for_3d": ["combat timing and the camera in each arena", "how much dread each entrance builds"]},
+
+  {"judge": 8, "category": "Dressing and storytelling",
+   "verdicts": [
+    {"q": 1, "verdict": "RED", "worst_problem": "Two items and a dressing beat each claim to be the Carrion Lord's 'fifth skull', in different places: one on the girdle ledge in S5, one carried up the bore by crows in S6. The brood's story contradicts itself at the area's climax.",
+     "reason": "Dressing has to tell one coherent story of what happened. Here the slices disagree about the boss's brood.",
+     "spot": "S5.I05 (E2, S5.Q04); S6.I02 (D3); S6.D07",
+     "evidence": "S5.I05 'The fifth skull. The Lord carries four.'; S6.I02 'The fifth of the Carrion Lord's brood... its crows carried it up the bore'; S6.D07 'flees to the light with the fifth skull'.",
+     "would_change_my_mind": "A single fifth skull, told once, with the other item rewritten."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Dressing is placed to point the way or foreshadow: set hands in the ford point at a secret, bores and eaten husks come before the Gnawer, shed slabs and gouges line Slabback's corridor, a crow skull marks the trip line, and guano thickens toward the chimney.",
+     "spot": "S3.D02, S4.D07, S3.D04, S5.H07, S5.D10",
+     "evidence": "'all reaching west... they point to Q03' (S3.D02); 'The Gnawer's sign, before you meet it' (S4.D07); 'gouges 2.5 up' (S3.D04); 'A crow skull on the line at eye height' (S5.H07).",
+     "would_change_my_mind": "Dense props that bury these cues in 3D."}
+   ],
+   "unverified_for_3d": ["whether the dressing reads at the doll's eye height in the dark"]},
+
+  {"judge": 9, "category": "Architecture and support",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The built pieces have clear, purposeful silhouettes: the kiln's dome with its ring of glowing ports, the sluice winch as a black gallows against the pour, the belfry seen whole in one blade of light, the keep's amber gate arch and the winding room's door-seam stripes.",
+     "spot": "S1.A01/S1.V01, S3.A02, S5.V01, S4.V02, S6.A02",
+     "evidence": "'the dome crown and its ring of glowing ports at 48' (S1.V01); 'The winch frame reads as a black gallows against the pour from 26' (6.S3); 'The whole tower in one blade' (S5.V01).",
+     "would_change_my_mind": "Silhouettes that get lost in the dark in 3D."},
+    {"q": 2, "verdict": "RED", "worst_problem": "The Sunken Belfry, a 25 x 25 masonry tower 59 tall with 1.5-thick walls, hangs by an iron girdle on one 0.5 cable from a 7 x 6 deck held by three brackets set 0.8 into rock. No load path is given, unlike S3's 0.4 t gate.",
+     "reason": "The signature set piece depends on a support that could not hold that load.",
+     "spot": "S5.A01 (D2), S5.A02 (E2), S5.D07",
+     "evidence": "S5.A01 'hung 6 above bedrock by an iron girdle cabled to S5.A02, part-buoyed by sludge'; S5.A02 '3 iron brackets 0.8 into rock, 2 struts... cable 0.5'; S5.D07 'One cable left'.",
+     "would_change_my_mind": "A stated load path in which the jammed corner and the sludge carry most of the tower and the cable anchors deep in rock, or several cables."}
+   ],
+   "unverified_for_3d": ["real silhouettes at distance", "whether the supports read as load-bearing in the built model"]},
+
+  {"judge": 10, "category": "Readability and boss runback",
+   "verdicts": [
+    {"q": 1, "verdict": "RED", "worst_problem": "On the exposed crossing, four diving crows work a 20-unit gap between daylight blades, and no glow source is listed in E5. That breaks H3's 15-unit cap and the slice's own claim that its longest dark gap is 14.",
+     "reason": "The critical path has to stay readable. Crows diving in an unlit 20-unit stretch cannot be read.",
+     "spot": "S5.R11, E5; S5.E07; 4.S5 glow list",
+     "evidence": "S5.E07 'Dark roost; blades 10 apart, then a 20 gap'; the 4.S5 seep list is C8, C7, B7, B6, B5, F5, E4, D4 (no E5); 'Longest dark gap 14, mid-B6'.",
+     "would_change_my_mind": "A glow source mid-gap, or the 20 shown to be centre to centre between blades wide enough to keep the dark under 15."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every runback is short and clean: 29 railed units from S5's pin cushion 2 to the Lord's Veil with no enemies, drops or traps; 30 to Slabback; 68 railed units to the Gnawer; 20 to the Warden by the kicked ladder.",
+     "spot": "9.S5 runback; 9.S3; 9.S4; 9.S1",
+     "evidence": "'pin cushion 2 (S5.R19) to the Veil, railed: 29 units, 0 enemies, 0 drops, 0 traps'; S5.E13-E15 'on a dead end (aggro 8)'; the checker's boss_runback = 29.",
+     "would_change_my_mind": "The windlass crows (S5.E15) or the Watcher's flare reaching the runback in 3D."}
+   ],
+   "unverified_for_3d": ["exact light levels and the real dark gaps", "whether enemies can be read in the glow pools"]},
+
+  {"judge": 11, "category": "Glimpses and terrain",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each slice has one framed, lit and timed glimpse of something big the route reaches later (kiln 48, Shroud 42, Bluefall 56, lone tower 48, belfry 48, ice gallery 49). Main-route sightlines stay at 30 or under, capped by bends, the chockstone and the veils.",
+     "spot": "S1.V01, S2.V01, S3.V01, S4.V01, S5.V01, S6.V01",
+     "evidence": "S3.V01 'reached 165 later'; S5.V01 'reached 193 later'; S4 'Gap views close every 12-20... the chockstone (-432)'; S6 'the view up the bore is at most 25'.",
+     "would_change_my_mind": "Playtests where players miss the 1.5 s glimpses in S2 and S5 at speed."},
+    {"q": 2, "verdict": "RED", "worst_problem": "S1's bedrock is charred cardboard in beds 0.3-1.2 thick whose split faces show fluting. Flutes on a bed that thick are doll-sized: the stacked-card look that H2 bans.",
+     "reason": "The geological shape is strong everywhere, but S1's planned fluting reveal makes the walls read as cardboard on a tabletop.",
+     "spot": "S1.M01, from B11 through all S1 tunnels",
+     "evidence": "S1.M01 'charred black strata in beds 0.3-1.2 thick (cardboard_charred_black as bedrock); split faces show fluting behind'; H2 bans 'flat card walls with doll-sized corrugation'; styles 'as charred strata, never sheets'.",
+     "would_change_my_mind": "A stated grain size for the fluting (fine, visible only within a couple of units), or dropping the fluting reveal."}
+   ],
+   "unverified_for_3d": ["how long each glimpse is actually on screen", "whether the land reads at full scale (renders S3_3, S5_2 and S5_3 show cut card edges)"]},
+
+  {"judge": 12, "category": "Arts and crafts",
+   "verdicts": [
+    {"q": 1, "verdict": "RED", "worst_problem": "S3 sets the rule that resin 'stays liquid only while it moves; still resin sets'. That is not how resin cures, and it contradicts RW's tell for deep resin, a 'mirror-still' surface: under this rule a still deep pool would already have set.",
+     "reason": "Materials must behave as the real material does. This rule both breaks real resin and breaks the area's resin law.",
+     "spot": "7.S3 rule line; S3.H01; S3.D01",
+     "evidence": "7.S3 'resin stays liquid only while it moves; still resin sets'; the S3.H01 tell 'Darker, mirror-still, no bottom'; the RW deep tell 'a darker, mirror-still surface'.",
+     "would_change_my_mind": "Setting tied to time or a hardener (the sluice could add one), with the deep pools kept uncured and still."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every material row names the landform and makes the craft material its body, never a skin: charred-card strata as bedrock, plaster and clay-skull bone strata, carved cork slate, papier-mache bark, matchstick kiln logs and poured resin water.",
+     "spot": "S1.M01, S2.M01, S3.M01, S6.M01, S1.M09, S3.M02",
+     "evidence": "'cardboard_charred_black as bedrock' (S1.M01); 'masonry_split_face (carved cork board) glazed tar_enamel_black, seams cork_rubble' (S3.M01); 'papier_mache_bark, pulp moulded into deep plates' (S6.M01).",
+     "would_change_my_mind": "S5's painted-plaster shale (S5.M01) reading as photoreal rock in 3D, as render S5_1 hints."}
+   ],
+   "unverified_for_3d": ["how the materials look in the engine", "resin and wax shading"]},
+
+  {"judge": 13, "category": "Enemy design and enemy placement",
+   "verdicts": [
+    {"q": 1, "verdict": "RED", "worst_problem": "The same cast Burrower changes its tells from slice to slice. Its tusk attack is 'tusks lowered' in S3 but 'tusks lift' in S5, and its charge is 'scrapes' in S4 and S5 but 'rears, beads flash' in S6, so a tell the player has learned later lies.",
+     "reason": "A fair telegraph must mean the same thing every time. Watchers get one grammar (WT); Burrowers get five.",
+     "spot": "S3.ET03, S4.ET02, S5.ET02, S6.ET01",
+     "evidence": "S3.ET03 'tusks lowered 0.9 s'; S5.ET02 'Gore: tusks lift 0.7 s'; S4.ET02 'Scrapes 1.0 s, charges 10'; S6.ET01 'Charge: rears 1.0 s, beads flash... 35%' against S5's 25%.",
+     "would_change_my_mind": "One shared Burrower grammar, like WT for the Watchers, used in every slice."},
+    {"q": 2, "verdict": "RED", "worst_problem": "After the area boss, S6 spends its Burrower placements re-running old lessons. S6.E01 is a 'Teach' of the bead tell taught since S2, and S6.E04's 'one of three piles, only it has beads' repeats S5.E12 one slice earlier.",
+     "reason": "Placements should teach, then test, then twist. These repeat earlier ones, which makes them filler.",
+     "spot": "S6.E01 (D7), S6.E04 (C7); S5.E12 (D4)",
+     "evidence": "S6.E01 'Teach: read the beads'; S6.E04 'One of three den woodpiles; only it has beads'; S5.E12 'One of three lath piles, the only one with beads'.",
+     "would_change_my_mind": "S6 placements that test or twist something new, such as a fight on the moving car."}
+   ],
+   "unverified_for_3d": ["combat timing", "whether telegraphs read in the dark"]},
+
+  {"judge": 14, "category": "Friendly NPC and pin cushions",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Teasel is memorable, useful and changes over time. She teaches the thrum, hints at the knot, sells Spore Bulbs and reacts to the loop. She trades Hem's gauntlet for the Knotwork Buckler, and after that only her bobbin remains.",
+     "spot": "10.S2 Teasel, G6; S2.I07, S2.I08",
+     "evidence": "'she stitched the knight Hem... looking for him'; 'Walk soft. The web carries every step'; 'gives S2.I08; on next rest only her bobbin remains'.",
+     "would_change_my_mind": "Voice or animation that undercuts her in 3D."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each cushion comes after a gauntlet and is set as a refuge: after the tutorial, in a blazing slot after the darkest stretch, under the keep's amber window after four fights, round a blind corner after S5's 208-unit gauntlet. All ten are at least 60 walking units apart.",
+     "spot": "10.S1-10.S5; S3.R10; S4.R08; S5.R19",
+     "evidence": "S3 PC1 'the slot blazes; no enemy within 25'; S4 'the first walls and candlelight after 158 units and four fights'; S5 PC2 '208 units, 7 enemy placements'; checker 'AREA H5 pin cushions = 10'.",
+     "would_change_my_mind": "A cushion that feels exposed or cramped once built."}
+   ],
+   "unverified_for_3d": ["how much relief each cushion actually gives", "Teasel's voice and presence"]},
+
+  {"judge": 15, "category": "Mini-boss and main boss",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each boss is distinct, built from craft materials and tied to its place's story, and every damaging move has a named tell and punish window: the Warden feeding husks, Slabback in prised stair slabs, the Gnawer in the colliers' chain, the Lord with its bell of skulls.",
+     "spot": "9.S1, 9.S3, 9.S4, 9.S5",
+     "evidence": "Slabback 'black slate slabs prised from the makers' stair'; Gnawer 'the left in the colliers' rusted chain collar'; Lord 'tells 0.6 s or more; only the Dive passes 30%; no grabs; punish windows 1.2 s or more'.",
+     "would_change_my_mind": "Tells that cannot be read in the Lord's dim chamber, which only three 3-wide blades light."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The targets fit a starting area and each is argued: the Warden 1-3 tries on S1's lessons, Slabback 2-3, the Gnawer 1-4 after being taught by E02, E07 and H01, and the Lord 3-8 with capped damage. The Lord comes after the gauntlet and the Sinking and dies in a staged fall.",
+     "spot": "9.S1, 9.S3, 9.S4, 9.S5",
+     "evidence": "Gnawer 'Taught by S4.E02, S4.E07 and S4.H01. Target: 1-4 tries'; Lord 'Tuning (3-8 tries)'; on death 'the bell rings once and rolls mouth-up into the SW blade'.",
+     "would_change_my_mind": "Playtest try counts outside these ranges."}
+   ],
+   "unverified_for_3d": ["true boss difficulty and try counts", "combat timing and punish windows in play", "light in the Lord's arena"]},
+
+  {"judge": 16, "category": "Item design and item placement",
+   "verdicts": [
+    {"q": 1, "verdict": "RED", "worst_problem": "Weapon movesets repeat across slices. The Shingle Maul and the Cordwood Maul share a 1.4 s heavy slam that throws a cone of shards, and the Stoker's Poker and the Gnawer's Mandible share a heavy hook that drags a shield aside.",
+     "reason": "The question asks for distinct movesets. Two pairs of weapons are near-copies.",
+     "spot": "S5.I03 (D5), S6.I01 (B7); S1.I02 (G9), S4.I02 (D3)",
+     "evidence": "S5.I03 'Heavy: slam 1.4 s, tile shards in a 2.5 cone'; S6.I01 'Heavy: 1.4 s slam throwing a 2-unit splinter cone'; S1.I02 'hook and wrench... drags a shield aside'; S4.I02 'hook that drags a shield aside'.",
+     "would_change_my_mind": "Each weapon given a heavy attack or skill no other weapon has."},
+    {"q": 2, "verdict": "RED", "worst_problem": "The Spine-Knuckle Maul in S2 kills a 4-hit Grunt in 2 hits, about twice the starting weapon. That already outclasses the Carrion Lord's trident, which 'equals a +3 standard weapon', breaking H9 and the starting-area power curve.",
+     "reason": "No item may beat the area boss's drop, and certainly not one found in slice 2.",
+     "spot": "S2.I03 (D4, S2.Q02)",
+     "evidence": "S2.I03 '2 hits kill a Grunt'; S2.ET01 health '4 hits'; S5.I06 'Base equals a +3 standard weapon... strongest in the area (H9)'.",
+     "would_change_my_mind": "Maul damage stated at or below a +2 standard weapon, or +3 defined as at least double +0."}
+   ],
+   "unverified_for_3d": ["real item balance", "how each moveset feels"]}
+ ]}
