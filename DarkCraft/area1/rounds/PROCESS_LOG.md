@@ -208,3 +208,14 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - F3.06: the Trident's light is a low tine rake (knockdown), its heavy a plant-and-brace counter; skill, reach, bleed and the +3 base are kept.
   - Its one listed trim was in prompt K02 ("A few strides away across" became "Beyond").
   - **Reread caveat:** its final sequential reread covered lines 1-300. Lines 301-336 are the end of the ports block, the `metrics` block (checker-verified, 0 FAIL) and the change log it wrote itself; it had read them in its first pass (lines 299-339) but not in the final pass. No sheet content outside those blocks was left unread. The coordinator records this rather than judging it.
+- **S2 fix agent (F3.03, F3.04, F3.05):** applied, 31 calls, full reread (lines 0-120, 120-240, 239-end), 0 FAIL, 3292 of 3300 words, no trims.
+  - F3.03 and F3.04: S2.E07 and S2.E12 stay unlit (4 dark threats, H1), and each gets a thrum glint on its button eyes at 6 and a club knock on the wind-up, audible at 10.
+  - The agent also reconciled sheet 4 with the map's B6 guide pool beside E07.
+  - F3.05: the Shroud is now a balsa frame (new S2.M12) under its cloth skin; the frame carries the load. Prompt K02 shows the battens.
+  - **Agent's note, not acted on:** S2.A02 (12 tall) and S2.A04 (10 tall) each list one explorable option, where H14 asks for three on structures over 6. This is pre-existing and the checker does not test it. It is left for the judges, as the coordinator does not design.
+
+## Round 4 setup
+
+- **All 7 round-3 fixes are applied.** The checker reads 0 FAIL, 151 ok (`rounds/round4/check_report.txt`).
+- **Renders:** only two prompt blocks changed since the round-3 renders (S2 frame 2, the Shroud frame; S5 frame 2, the four drums), so those two were re-rendered as is. The other 16 were copied.
+- **Judges:** a brand-new blind judge for the 8 open categories (3, 4, 9, 10, 12, 13, 15 and 16, with 15 re-opened), then a brand-new fairness judge.
