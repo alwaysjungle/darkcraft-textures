@@ -432,3 +432,9 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
     - S5.Q04's cable is now a sexton's ladder (still the route to S5.I05), and S5.D07's cables are spare lines. "(was -354)" is removed (R6.02).
     - Trimmed (no tell or number lost): one rubble sentence in S5.A01 (the S5.C01 diagram keeps it) and a few words.
 - **Round 7 setup:** the only prompt changed since the round-6 renders (4463823) is S2 #1 (F6.03).
+- **Round 7 setup:**
+  - S2 #1 re-rendered (Nano Banana 2.1, the same references); the other 17 frames copied from round 6. Contact sheet and `space_plan.py --round 7` rebuilt.
+  - `check.py`: 0 FAIL, 151 ok (`rounds/round7/check_report.txt`).
+  - Merged; the pre-judge gate confirmed 18 frames in PLAN.md.
+  - `gen.py judge` and `gen.py fairness` for the open categories 3, 9, 12, 15 and 16.
+  - **Judges:** a brand-new blind judge, then a brand-new fairness judge, each on the session model with no model override.
