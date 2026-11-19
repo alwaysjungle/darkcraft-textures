@@ -350,3 +350,10 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
     - R04/R05 say there is a ledge 0.5 up and a 1.0 step down into the Husk Pit, but the grid rises from -617 to -616, so `main_route_max_drop 1` has no support;
     - R07 climbs 5.0 on a 4.0 ladder (H4).
   - **Routed now as repair R5.08** (per the round-5 fairness finding: builder flags are routed, not left for the judges). It goes to a fresh Haiku 5.5 repair agent at max effort, cap 40, with the trim and reread rules added to its brief. Findings: `rounds/round5/audit_S1.json`; prompt: `rounds/round5/prompts/repair_S1.md`.
+- **S5 fix agent (F5.01, F5.02, F5.03, F5.05):** applied, 38 calls, `reread_check` PASS (last edit at call 35 of 39, then a full reread), 0 FAIL, 3236 words.
+  - F5.01: each cradle loop's west horn moved from 2 below the course underside to 2 above it, so the west leg lifts. S5.D01 now pays out about 12 of cable per drum (sheets 2, 6, 13).
+  - F5.02: the sludge glow is now amber glow-wax (`wax_paraffin_clear` with luminous pigment); the foam crumbs are unlit (sheets 4, 5, 7).
+  - F5.03: the arena has three glow-wax seep pools and a glow-wax-dipped bell frame, so the Lord reads outside the blades. The Carrion Dive telegraph is a radius-3 glow ring and the Roof Rake dust is lit (sheets 4, 9, 13, 14).
+  - F5.05: S5.I03's base equals a +1 standard weapon, capped at +2 (H9).
+  - Trimmed (all in render prompts, none a tell or number): S5.K02 "A few strides away across" became "Beyond"; S5.K03 lost "legs of bundled twig and wire", "on a rusted chain", "straw and", "bird", "with its", "Dust,".
+  - Process notes (self-reported): its first command listed `tools/`, outside the named files; one checker run left an empty stray file in /tmp, which it removed. No other file was opened. Recorded as minor; no effect on the slice.
