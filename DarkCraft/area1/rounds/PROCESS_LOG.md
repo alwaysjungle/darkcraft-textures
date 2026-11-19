@@ -473,3 +473,18 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - Merged; the pre-judge gate found 18 round-8 frames in PLAN.md.
   - `gen.py judge` and `gen.py fairness` for the open categories 3, 9, 12 and 16 (8 verdicts).
   - **Judges:** a brand-new blind judge, then a brand-new fairness judge, each on the session model.
+
+## Round 8 result
+- **Blind judge:** 3 G/R, 9 G/R, 12 R/R, 16 G/G. **Fairness:** 8 upheld, 0 downgraded, 0 struck, `process_ok` true.
+- **Category 16:** first double GREEN after its round-7 RED, so it needs round 9 to retire.
+- **Upheld REDs:**
+  - **3 Q2 (S6.Q02 reward):** fifth RED on this secret, so it goes to the user (round-7 escalation rule). Fairness notes S6 holds its 3-item maximum and has no pin cushion after S5; the workable fix is a log that tells the player something the reveal does not.
+  - **9 Q2 (S5.A03 south gangway):** 4.5 long across a 4.5 slot, so its free end has no bearing. Before the sink it rises only 3.45 at 50 deg, short of the door 6 up. Fairness found the belfry unsound too, under missed-by-all:
+    - the level-topped slab on a 10 deg bed cannot be a uniform 6;
+    - nothing holds the tower while the slab slides out;
+    - after the sink the tower sits on the same greased bed, so it would slide.
+    - Fairness advises taking the sink and the gangway to the user together.
+  - **12 Q1 (S5 arena):** the cold paraffin drips with no heat in D2; the luminous pigment must stay, or category 15 reopens.
+  - **12 Q2 (S6 bore band B4):** bare "slate" as host rock; its violet veins have no luminous material either (missed-by-all).
+- **Correction to the fairness audit:** it reported no round-8 setup entry, but one exists ("Round 8 setup", committed in 99fca0b). Its other gap stands: the round-7 change logs for S5 and S6 lack a hard-rule re-check line.
+- **Routing:** the user is asked about 3 Q2, the S5 sink and gangway, and S5's word cap (4 words of headroom). The 12 Q1 and 12 Q2 fixes wait for those answers so that each slice gets one builder pass.

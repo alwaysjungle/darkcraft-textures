@@ -1,0 +1,38 @@
+[
+ {
+  "judge": 3,
+  "q": 2,
+  "category": "Interesting paths and secrets",
+  "ruling": "UPHELD",
+  "problem": "The S6.Q02 brake-stop secret makes the player fight three crows above the bore, but it pays only S6.I02, a key whose one use is a hatch at S6.R10. Behind the hatch, the S6.D11 log mostly restates the flare-means-alarm rule that WT and the S6.D10 reveal already deliver, so the only hidden path on the signature ride gives nothing new or usable. Per the round-7 escalation rule (F7.01 back RED), take this to the user instead of a sixth builder pass. Constraints for any fix: S6 items are at 3 of 3 (metric 0-3), and there is no pin cushion after S5, so thread or pins found here are spent on nothing. The realistic pay is what the hatch shows or does before the doors: a log or sight that tells the player something the reveal does not.",
+  "spot": "S6 D3 (-93): S6.Q02 and S6.I02 in the landing nest (S6.C04); the hatch at S6.R10 (E1, S6.A02 weight casing) and S6.D11",
+  "judge_problem": "The S6 brake stop is a hidden detour you fight for, and its only reward is a key with no combat effect. The key opens a hatch to a note that mostly repeats the flare-means-alarm rule the player has known since S1."
+ },
+ {
+  "judge": 9,
+  "q": 2,
+  "category": "Architecture and support",
+  "ruling": "UPHELD",
+  "problem": "The south gangway, the only way to the boss, spans exactly the 4.5 slot over a lethal 26-32 drop. After the sink, its free end therefore has no bearing in the rock notch. Before the sink, nothing holds it at its stated 50 deg (a hinge cannot carry a cantilever), and a 4.5 deck at 50 deg cannot close the 6-unit rise that S5.R18 gives. Model first: give it a length that clears the slot with stated bearing at each end (about 0.5 or more in the notch), and a hanger or prop for the pre-sink pose whose geometry matches the 6 drop. Apply the same to S5.A08 (D1), which copies the span. This must be word-neutral (S5 is at 3296 of 3300).",
+  "spot": "S5 D3, S5.A03 (sheet 6), S5.R18 and S5.R21 (sheet 3), S5.C01; also S5.A08 at D1",
+  "judge_problem": "The south gangway, the only way to the boss, is 4.5 long across a 4.5-wide slot, so its free end has no bearing in its rock notch. Before the sink, nothing is listed to hold it at 50 degrees; only the north bridge has chains."
+ },
+ {
+  "judge": 12,
+  "q": 1,
+  "category": "Arts and crafts",
+  "ruling": "UPHELD",
+  "problem": "S5's arena wax is planned as a cold liquid. The bell frame (S5.D08) drips and runs paraffin across the planks into three pools, and the Carrion Dive flicks it, but nothing in D2 heats it, and set paraffin does not drip, run or splash. Make it behave as wax: either set drip-stalactites on the frame and hardened glowing pools in the three hollows, or a stated heat source on the frame that keeps it running. Keep the luminous pigment, the three lit pools 3-6 across and the Dive and Rake lighting, so the arena light that 15 Q1 depends on is unchanged. This must be word-neutral (S5 is at 3296 of 3300).",
+  "spot": "S5 D2: S5.D08 (sheet 13), the arena line and the Carrion Dive and Roof Rake rows (sheet 9), S5.M12 (sheet 5); S5.M02 sludge as a follow-on",
+  "judge_problem": "S5 plans paraffin glow-wax as a cold liquid. The arena's bell frame is 'dipped in glow-wax and dripping', and the wax runs across the planks into pools, but there is no flame or heat anywhere in the sump. Cold paraffin sets solid."
+ },
+ {
+  "judge": 12,
+  "q": 2,
+  "category": "Arts and crafts",
+  "ruling": "UPHELD",
+  "problem": "In the bore's crystal band B4 (-180 to -130), the host rock is plain 'slate', with craft cellophane veins and foil set into it. That is real rock with a craft skin, banned by H2. Name B4's rock as a craft material, consistent with S4's shaft: `plaster_rock_cliff` washed black, as in S4.M01 and S5.M01.",
+  "spot": "S6 E4/E3, S6.M08 band B4 (sheet 5), as drawn in S6.C02 at t 53-60 s",
+  "judge_problem": "In the bore's crystal band, the host rock is plain 'slate' with craft crystal and foil set into it. That is real rock with craft inlays, not a vocabulary material as the land."
+ }
+]

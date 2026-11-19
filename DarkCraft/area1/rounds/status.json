@@ -162,6 +162,18 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 8,
+    "raw": [
+     "GREEN",
+     "RED"
+    ],
+    "final": [
+     "GREEN",
+     "RED"
+    ],
+    "green": false
    }
   ],
   "4": [
@@ -462,6 +474,18 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 8,
+    "raw": [
+     "GREEN",
+     "RED"
+    ],
+    "final": [
+     "GREEN",
+     "RED"
+    ],
+    "green": false
    }
   ],
   "10": [
@@ -658,6 +682,18 @@
     "final": [
      "RED",
      "GREEN"
+    ],
+    "green": false
+   },
+   {
+    "round": 8,
+    "raw": [
+     "RED",
+     "RED"
+    ],
+    "final": [
+     "RED",
+     "RED"
     ],
     "green": false
    }
@@ -908,6 +944,18 @@
      "GREEN"
     ],
     "green": false
+   },
+   {
+    "round": 8,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ]
  },
