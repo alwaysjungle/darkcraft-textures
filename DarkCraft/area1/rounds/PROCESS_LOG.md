@@ -372,3 +372,7 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - The kick-down ladder is now a web-rope drop. A knotted rope of `thread_cotton_fine` and `cobweb_filament` (new material S2.M13) is held bundled at ledge height by one thread tie. A light attack from the ledge cuts the tie, the rope unrolls 10 to the Moth Nook, and it is climbable both ways.
   - The sheets touched are the legend, C04, R06, R23, V05, A04, Q05 and pin cushion 1's runback line, plus sketch 3 (a render prompt). Squares, elevations, ports and route distances are unchanged.
   - Note: commit 652129e (the S6 log) also picked up S2's edits while this agent was still running. The diff was reviewed against 8211397.
+- **S5 fix agent pass 2 (U5.04):** applied, 20 calls, `reread_check` PASS (last edit at call 17 of 21, then a full reread), 0 FAIL, 3256 of 3300 words.
+  - S5.A06 is now the sexton's bell rope on a Lath Walk catch. A lever pull at C4 drops it 12 beside pin cushion 1, and it climbs both ways. S5.A07 (the kick-beam) is unchanged.
+  - The sheets touched are 2, 3, 4, 5 and 6 (cross-section, R16, V08, M04, M10, A06). No render prompt touched.
+  - Coordinator note: S2 (a web-rope cut by an attack) and S5 (a bell rope dropped by a lever) both end in a knotted climbing rope. The coordinator's own example list suggested both. Action, material and look differ, and both are visible to the round-6 judges in the plan itself. Not routed.
