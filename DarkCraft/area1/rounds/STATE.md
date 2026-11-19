@@ -12,3 +12,8 @@
 - **Commands:**
   - `merge.py`, `gen.py`, `check.py`, `rulings.py`, `reread_check.py`, `render.py`, `space_plan.py`, `spend_audit.py`, all in `tools/`.
   - Renders use the Higgsfield `nano_banana_2_1` model (16:9, 2k), with the reference media IDs from `render.py requests`.
+- **Update (user ruling 13, round 6):** finish the map, no restart. Five Haiku fix agents are running: S2 F6.03, S3 R6.01, S4 F6.03, S5 F6.02 (with R6.02), and S6 F6.01 plus F6.03. When they land:
+  - verify each with `reread_check` and `check`, then commit its slice by explicit path;
+  - re-render the changed prompts against commit 4463823;
+  - merge, then gate on 18 frames;
+  - run the round-7 blind judge, then the fairness judge.
