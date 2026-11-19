@@ -416,3 +416,19 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **Not routed (design calls in categories that passed this round):** the boss damage ladder and the S2/S5 knotted ropes.
 - **Fix brief (lean, L11/L83):** builders read the bible, their brief and their slice. They read STYLES.md and CAST.md only when a fix needs them, and every spot comes with line numbers.
 - **Agents:** five fresh agents (S2-S6), each on Haiku 5.5 at max effort (ruling 5; the user has not yet answered on high effort), cap 70.
+- **Round-6 fix agents.** All five passed `reread_check` (a full reread after the last edit) and show 0 FAIL. They were verified one call per wake and their slices were committed by explicit path. The stop hook twice forced work-in-progress commits; each diff was then reviewed against c22cc63.
+  - **S3, R6.01** (11 calls, 2946 words): a heavy hit now counts 2 (the area-wide scale). Slabback has 28 light hits at +0 (21 at +2), so its fight length in heavies stays about 14.
+  - **S4, F6.03** (16 calls, 3069 words): S4.M02's veins are painted with a violet phosphor gloss, the material that glows. The legend and the glow line follow.
+  - **S2, F6.03** (22 calls, 3232 words):
+    - S2.M04's thread is coated in luminous pigment, and S2.M05's wax is loaded with violet luminous pigment.
+    - S2.H02, S2.H06 and the arrival sketch (K01) follow.
+    - S2.Q04's tell is now "one blue sheet, no green threads", which no longer clashes with S2.M04.
+  - **S6, F6.01 and F6.03** (23 calls, 2615 words):
+    - F6.01: S6.I02 becomes the crow's catch. While it is worn, a parry inside the 1.4 s shadow sends a falling lump (S6.H03) or flap (S6.H04) off the car with no damage. That is a concept change, usable for the rest of the ride. Sheets 3, 7, 11, 12 and 13 follow.
+    - F6.03: S6.M03's wax carries luminous pigment.
+    - Self-reported: its first call listed `tools/` and ran `wc -l` on CAST.md; neither was opened or used.
+  - **S5, F6.02 with R6.02** (30 calls, 3291 of 3300 words):
+    - New load path, a concept change: the foundation course stands on a two-course stone crib (2.5 x 2.5 x 3.0 blocks, bonded over 25 x 25, on bedrock at -400) that carries 100% in compression. The drums carry 0%. The lever winds in 7 of cable per drum, which draws four iron dowels, and the tower drops 6 in two lurches onto bedrock.
+    - S5.Q04's cable is now a sexton's ladder (still the route to S5.I05), and S5.D07's cables are spare lines. "(was -354)" is removed (R6.02).
+    - Trimmed (no tell or number lost): one rubble sentence in S5.A01 (the S5.C01 diagram keeps it) and a few words.
+- **Round 7 setup:** the only prompt changed since the round-6 renders (4463823) is S2 #1 (F6.03).
