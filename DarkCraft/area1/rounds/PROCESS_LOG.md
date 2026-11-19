@@ -268,3 +268,7 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - R4.02: S2.A02 lists (a) R15, (c) new S2.Q06 and (e) new S2.V08; S2.A04 lists (b), (e) V05 and (f) Q05.
   - Trims were listed (flavour in items, dressing, sightlines, materials, Teasel, Moth Nook).
   - **Reread:** it did the full sequential reread (lines 1-180, 181-end) after its main edits. That reread found that its own trim had dropped the S2.D04 row (Ossuary: 9 twig swords) and "two guy-lines" from S2.A05. Its last command restored both and reworded its change-log lines, then re-ran the checker and grepped the changed lines. Those restorations were the only edits after the reread. The coordinator accepts this as the reread working, and notes it.
+- **S5 fix agent (F4.03, R4.03):** applied, 21 calls, full reread after its last edit (lines 1-150, 151-end), 0 FAIL, 3299 of 3300 words, no trims.
+  - F4.03: each of the four cradle loops runs under the whole course to a natural west horn at C2 and back to its east drum, so the west half is held.
+  - R4.03: S5.A06 lists (b) climb at R16, (e) new vista S5.V08, and (f) shortcut to R09.
+  - **Agent's note, not acted on:** S5.D01 says 6 of cable pays out per drum, but a loop pays out two legs, so a 6 drop needs about 12 per drum. Left for the judges.
