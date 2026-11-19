@@ -287,7 +287,7 @@ ok   S2 metric pitfalls = 2 (allowed 1-99)
 ok   S2 H10 all 106 IDs are defined in their home sheets
 ok   S2 H10 squares agree for 81 IDs listed in square columns
 ok   S2 H10 route table cumulative distances add up (end 530)
-ok   S3 H12: 2985 words outside fenced blocks (cap 3000)
+ok   S3 H12: 2998 words outside fenced blocks (cap 3000)
 ok   S3 cast/rest: map has 2 x "+" (allowed 1-3)
 ok   S3 cast/rest: map has 0 x "N" (allowed 0-1)
 ok   S3 cast/rest: map has 1 x "b" (allowed 1-1)
@@ -313,7 +313,7 @@ ok   S3 metric pitfalls = 1 (allowed 1-99)
 ok   S3 H10 all 87 IDs are defined in their home sheets
 ok   S3 H10 squares agree for 73 IDs listed in square columns
 ok   S3 H10 route table cumulative distances add up (end 463)
-ok   S4 H12: 2678 words outside fenced blocks (cap 3000)
+ok   S4 H12: 2769 words outside fenced blocks (cap 3000)
 ok   S4 cast/rest: map has 2 x "+" (allowed 1-3)
 ok   S4 cast/rest: map has 0 x "N" (allowed 0-1)
 ok   S4 cast/rest: map has 1 x "b" (allowed 1-1)
@@ -339,7 +339,7 @@ ok   S4 metric pitfalls = 3 (allowed 1-99)
 ok   S4 H10 all 106 IDs are defined in their home sheets
 ok   S4 H10 squares agree for 95 IDs listed in square columns
 ok   S4 H10 route table cumulative distances add up (end 538)
-ok   S5 H12: 2989 words outside fenced blocks (cap 3000)
+ok   S5 H12: 2998 words outside fenced blocks (cap 3000)
 ok   S5 cast/rest: map has 2 x "+" (allowed 1-2)
 ok   S5 cast/rest: map has 0 x "N" (allowed 0-1)
 ok   S5 cast/rest: map has 1 x "B" (allowed 1-1)
@@ -370,7 +370,7 @@ ok   S5 metric pitfalls = 2 (allowed 1-99)
 ok   S5 H10 all 104 IDs are defined in their home sheets
 ok   S5 H10 squares agree for 93 IDs listed in square columns
 ok   S5 H10 route table cumulative distances add up (end 490)
-ok   S6 H12: 2473 words outside fenced blocks (cap 2500)
+ok   S6 H12: 2497 words outside fenced blocks (cap 2500)
 ok   S6 cast/rest: map has 0 x "+" (allowed 0-1)
 ok   S6 cast/rest: map has 4 x "x" (allowed 1-99)
 ok   S6 H4 port P5 at D8 south: map chars >> (need ">")
@@ -932,8 +932,8 @@ elev    t(s)   band and glow                              veil the crosshead bre
 -118     67    B5 (-130 to -40)                           root curtain                   7 crows burst up (S6.D07); 2 lumps
 -142     60    B4 crystal mine: violet veins, glints      old mine deck (S6.A03)         clang
 -168     53    B4 (-180 to -130)                          old mine deck (S6.A03)         clang
--194     46    B3 black slate over cyan resin seeps       resin skin                     stretches, cracks
--220     39    B3 (-235 to -180)                          resin skin                     -
+-194     46    B3 black slate over cyan resin seeps       cured resin crust              cracks, splits
+-220     39    B3 (-235 to -180)                          cured resin crust              -
 -246     31    B2 bone-white ribs, violet fungus          web sheet                      grey veil drapes 1 s
 -272     24    B2                                         web sheet                      -
 -298     17    B2 (-310 to -235)                          web sheet                      -
@@ -1333,7 +1333,7 @@ Geology: C5 roof collapse; C7 old channel, walls undercut 0.6; D7 shafts; F5 ste
 | S6.M06 | Sap seep (S6.H02) | amber-tinted poured resin (`water_dark_reflective`), RW shallow | Tacky skin, slow bubbles |
 | S6.M07 | Hall: root-loam strata ribbed by petrified branches | `soil_loam_dry` (dyed sawdust flock), `bark_twig_dried`, `cork_rubble` scree | Trickles at the rail sockets |
 | S6.M08 | Bore bands (S6.C02) | B1 `ash_soot_charcoal`, `cardboard_charred_black`, `embers_glowing`; B2 `plaster_rock_cliff`, `clay_skull_unglazed`, violet wax fungus; B3 `tar_enamel_black`, `masonry_split_face`, cyan resin; B4 slate, `cellophane_ice_crinkled` veins, `foil_aluminum_crinkled`; B5 `rope_jute_twine` roots in `mud_wet` loam, `moss_lichen_dried`; B6 `cellophane_ice_crinkled` blades, frost-white `plaster_rock_cliff`, `cork_rubble` clefts, blue resin | Each band is the land of a world below |
-| S6.M09 | Veils across the bore | `cobweb_filament`, uncured resin skins, `rope_jute_twine`, `cellophane_ice_crinkled` | Stretch and sag shut; crusts shatter |
+| S6.M09 | Veils across the bore | `cobweb_filament`, cured resin crust (`water_dark_reflective`), `rope_jute_twine`, `cellophane_ice_crinkled` | Stretch and sag shut (web, jute); resin cracks; ice shatters |
 | S6.M10 | Car, rails, decks, landing, window, ladder | `balsa_wood_pale`, `iron_rusted`, `rope_jute_twine` cable, `steel_galvanized_corrugated` mine decks | Grey timber, flaking iron |
 | S6.M11 | Winding room | `masonry_split_face`, `flagstone_paper_scored`, `balsa_wood_pale`, `felt_shingle_navy` | Dust in the daylight |
 | S6.M12 | Den hearth and woodpiles; niche nest and first green | `bark_twig_dried`, `matchstick_charred`; `straw_dry`, `moss_lichen_dried`, `felt_pressed_green` | Green only in the daylight blade |
@@ -1564,7 +1564,7 @@ UNIQUE twist, the thrum: web carries footsteps. Walking is silent; running, roll
 
 | ID | figure (CAST) | health in hits | moves and tells |
 |---|---|---|---|
-| S3.ET01 | Shambling Scraps-Grunt (34), the old pour-hands | 4 | Club overhead, raised 0.7 s; jab 0.4 s; barge (E04 only): crouch 1.0 s in skin light, readable from 6; 4-unit charge |
+| S3.ET01 | Shambling Scraps-Grunt (34), the old pour-hands | 4 | Club overhead, raised 1.0 s; jab 0.4 s; barge (E04 only): crouch 1.0 s in skin light, readable from 6; 4-unit charge |
 | S3.ET02 | Tallow-Torch Watcher (36), keeper of the sluices | 5 | WT flare 1.0 s (wakes allies within 15; hit = stagger); sweep, staff back 0.8 s; pull, staff levelled 0.6 s, range 5, drags 3. Sees 12; candle seen from 30 |
 | S3.ET03 | Cordwood Sap-Mite Burrower (24) | 7 (rear x1.5) | Blind, hunts prints; sinks into shallows 1.5 s, surfaces at the freshest print after a 1.0 s bubble ring; tusk lunge, tusks lowered 0.9 s, reach 3 |
 | S3.ET04 | Tar-Bucket Gabbion Grunt (23) | 10 | 1.8 u/s; sweep 1.2 s; fork 1.4 s; heavy enough to tip any slab at once |
@@ -1589,7 +1589,7 @@ Combat floors: B4 and C3 15 x 15, C6 bank, D7 and F4 6 x 5, G3 bank 24 x 5.5, E2
 
 | ID | type (CAST) | here | size, health | telegraphs |
 |---|---|---|---|---|
-| S4.ET01 | Shambling Scraps-Grunt (34) | Feral colliers, gear club | 1.3; 5 hits | Club raised 0.7 s |
+| S4.ET01 | Shambling Scraps-Grunt (34) | Feral colliers, gear club | 1.3; 5 hits | Club raised 1.0 s |
 | S4.ET02 | Cordwood Sap-Mite Burrower (24) | Hides as pit-prop woodpiles or in bores | 1.8 long; 7 hits | Scrapes 1.0 s, charges 10; stuck 2.0 s on rock |
 | S4.ET03 | Tallow-Torch Watcher (36) | Keepers of the keep's candles | 1.8; 6 hits | WT: flare 1.0 s; sweep 0.8 s; pull 0.6 s |
 | S4.ET04 | Dovecote Peck-Swarm (22) | Breath riders, roost in the gaps | 0.8, flocks of 3; 1 hit | Attack only in gusts; wings fold 0.6 s |
@@ -1873,7 +1873,7 @@ None in this slice. The boss is dead and no forced fight follows S6.E03, so S5's
 | ID | square | item | where | effect | description |
 |---|---|---|---|---|---|
 | S4.I01 | F3 | Thimble Seed | S4.Q01 shrine | +1 thimble charge | "Hammered copper, cupped like the thimble it will become. The collier who hid it prayed each shift, then stopped coming." |
-| S4.I02 | D3 | Gnawer's Mandible (tusk blade) | S4.E11 drop | Light: two hooking draw-cuts; heavy: hook that drags a shield aside; charged: wrench-up stagger; +0 to +3 | "The colliers chained it once. The chain is still on the tusk. The colliers are not." |
+| S4.I02 | D3 | Gnawer's Mandible (tusk blade) | S4.E11 drop | Light: two hooking draw-cuts; heavy: a long tusk thrust, reach 2.2, 0.9 s wind-up; charged: wrench-up stagger; +0 to +3 | "The colliers chained it once. The chain is still on the tusk. The colliers are not." |
 | S4.I03 | E3 | Keeper's Wick-Seal (tower relic, talisman) | By the lone candle | Knockback on ground under 2.0 wide -50% | "The keep was raised to stopper the shaft. Each night a candle on the lone tower said it held. The wax is fresh." |
 | S4.I04 | H4 | Steel Pin | Ore bin, S4.Q02 | Upgrade | "Shed by the keep as it settled." |
 | S4.I05 | H4 | Collier's Tar-Felt Coat | Ore bin, S4.Q02 | +12% physical, -30% rockfall; heavier roll, -10% stamina regen | "It turns falling rock. It does not turn teeth." |
@@ -2039,7 +2039,7 @@ The tallow sextons, the makers' bell-ringers, held their sinking belfry out of t
 | S5.D06 | D4 | Lath stores, a skull-marked trip line, slits facing the chimney | The walk was held against crows |
 | S5.D07 | D3 | Snapped cradle cables hang frayed in the slot | Four cables still hold |
 | S5.D08 | D2 | Empty bell frame, cut rope, a pale ring where the bell hung, the tile heap | The Lord took the bell |
-| S5.D09 | D1 | The bell mouth-up in daylight with four skulls; a fern in the fissure | Quiet; green ahead |
+| S5.D09 | D2 | Bell mouth-up in the SW blade, four skulls | Quiet; green ahead |
 | S5.D10 | B5 | Guano streaks and roots thicken toward the chimney; crow cries and creaks come from the north | Wayfinding without a map |
 
 ### 13.S6 S6: The Lift and the Reveal
