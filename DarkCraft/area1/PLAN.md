@@ -262,7 +262,7 @@ ok   S1 metric pitfalls = 2 (allowed 1-99)
 ok   S1 H10 all 101 IDs are defined in their home sheets
 ok   S1 H10 squares agree for 89 IDs listed in square columns
 ok   S1 H10 route table cumulative distances add up (end 350)
-ok   S2 H12: 3295 words outside fenced blocks (cap 3300)
+ok   S2 H12: 3298 words outside fenced blocks (cap 3300)
 ok   S2 cast/rest: map has 2 x "+" (allowed 1-3)
 ok   S2 cast/rest: map has 1 x "N" (allowed 1-1)
 ok   S2 cast/rest: map has 1 x "b" (allowed 0-1)
@@ -491,7 +491,7 @@ Legend: 1 char = 5 units. `c` = the glimpse crack (0.4 wide, impassable, sight o
 -548 -548 -550 -550 -548 -548 -548 -548
 -550 -550 -550 -550 -548 -548 -548 -548
 -555 -555 -555 -555 -554 -552 -550 -548
--560 -560 -560 -560 -558 -555 -553 -540
+-560 -560 -559 -560 -558 -555 -553 -540
 -562 -562 -563 -565 -565 -560 -556 -548
 -565 -565 -566 -568 -567 -566 -566 -556
 -572 -572 -575 -578 -579 -577 -572 -570
@@ -1039,7 +1039,7 @@ Widths: tunnels 3.0-6.0, ports 4.0, heights 2.6-8. Fight spots (R04, R05, R08, R
 | S2.R20 | F2 | -548 | stair up to a haze corner (blind): S2.E12 (glint 6, knock 10); web-floor drop S2.Q03 | danger | 15 | 405 |
 | S2.R21 | G2 | -548 | high bend; fungus shelves, roots overhead; chevron cue to C4 (S2.A01) | rest | 15 | 420 |
 | S2.R22 | G3 | -550 | blind bend south: lethal shaft S2.H03, Sap-Mite S2.E13 3 past it, stair down via G4 | test | 20 | 440 |
-| S2.R23 | G5 | -556 | ledge over the Moth Nook: kick the ladder down; "this is where I started" | reveal | 40 | 480 |
+| S2.R23 | G5 | -556 | ledge over the Moth Nook: kick the ladder down | reveal | 40 | 480 |
 | S2.R24 | H5 | -548 | the Last Rib Stair, 80 steps, cyan light from above; chevron cue to C4 (S2.A01) | rest | 25 | 505 |
 | S2.R25 | H4 | -540 | P2, 4 wide x 3.5 high | reveal | 25 | 530 |
 
@@ -1176,7 +1176,7 @@ Eye height 1.0.
 | S2.V05 | G5 | ledge down to the nook | 10 | the cushion and Teasel, from above |
 | S2.V06 | E6 | along the Choir | 25 | cocoons glowing |
 | S2.V07 | H5 | up the Last Rib Stair | 20 | cyan light at the top |
-| S2.V08 | C4 | bridge midspan, looking down | 10 across, 40 down | pit cocoons glowing below |
+| S2.V08 | C4 | bridge midspan, looking down | 10 across, 30 down | pit cocoons glowing below |
 
 Blind corners (9): R02, R03, R05, R07, R09, R11, R18, R20, R22. Dark threats (4): S2.E01, S2.E07, S2.E12, S2.E13.
 
@@ -1366,7 +1366,7 @@ Geology: C5 roof collapse; C7 old channel, walls undercut 0.6; D7 shafts; F5 ste
 | S2.A03 | C4 | knot shelf stair | 10 steps in the south-west rib, riser 0.2, tread 0.35, 1.8 wide; shelf 3 x 3, 0.7 bone lip | route |
 | S2.A04 | G5 | kick-down ladder | 10 tall; `bark_twig_dried` rungs 0.25 apart lashed with `rope_jute_twine` to `balsa_wood_pale` rails; hangs on two twine hinges; kicked, it swings down into a floor groove | (b) rungs; (e) S2.V05; (f) S2.Q05 |
 | S2.A05 | G6 | Teasel's lean-to | 2.0 x 1.6 x 1.4 high; muslin on 4 poles, two guy-lines | dressing |
-| S2.A06 | C1 | the Loft floor | web drum on 6 bone ribs over solid floor 1.0 below (no fall) | elite arena |
+| S2.A06 | C2 | the Loft floor | web drum on 6 bone ribs over solid floor 1.0 below (no fall) | elite arena |
 
 ### 6.S3 S3: The Glow-Water Caves
 
@@ -1783,14 +1783,14 @@ NPC: None in this slice (the area's first NPC is in S2).
 
 ### 10.S2 S2: The Web Warren
 
-**Teasel, the Unpicker (G6, -566).** A gaunt seamstress doll, 1.1 tall, bleached muslin, one button eye and one socket stitched shut. Reason: she stitched Hem, and he came down here.
+**Teasel, the Unpicker (G6, -566).** A seamstress doll, 1.1 tall, one button eye and one socket stitched shut. Reason: she stitched Hem, and he came down here.
 
 | when | she says | use |
 |---|---|---|
 | first | "Soft, now. Walk soft. The web carries every step to something that listens." | teaches the thrum |
 | again | - | sells Spore Bulbs (60 thread) |
 | before the hall | "A sheet hangs across the hall by a knot. Everything here hangs by a knot." | hint for S2.D01 |
-| after R23 | "You came round. It always comes round." | shortcut beat |
+| after R23 | - | shortcut beat |
 | with S2.I07 | "...His. I stitched this wrist myself. Then I can stop." | gives S2.I08; on next rest only her bobbin remains |
 
 | cushion | square | elev | cumulative | why it is relief |
@@ -1856,7 +1856,7 @@ Pin cost: level n costs n Steel Pins (+1 takes 1, +2 takes 2 more, +3 takes 3 mo
 | S2.I03 | D4 | Spine-Knuckle Maul | hollow end vertebra, spine crest | light: overhead 1.1 s, 1.0x the blade's damage at the same level (a Grunt takes 4 hits); upgrades capped at +2 (best: a +2 blade, below the +3 boss drop); heavy: slam bursts web within 2 (shows pits safely); heavy stamina | - |
 | S2.I04 | F2 | Cocoon Shroud (armor) | shelf under web, S2.Q03 | weight 2 (tabard 5); 60% of the tabard's defence; cocoons wake only within 2; slashes +15% | - |
 | S2.I05 | G7 | Steel Pins x2 | recess behind S2.E02 | with S1.I04's pin, weapon +2 (3 pins in all) | - |
-| S2.I06 | B6 | Spore Bulbs x3 | beside S2.E07 | thrown: 4-wide cloud, enemies lose you 5 s | "Squeeze, and the light goes out." |
+| S2.I06 | B6 | Spore Bulbs x3 | beside S2.E07 | thrown: 4-wide cloud, enemies lose you 5 s | - |
 | S2.I07 | D2 | Hem's Unpicked Gauntlet | elite drop | key item for Teasel | - |
 | S2.I08 | G6 | Knotwork Buckler | Teasel's gift | parry window 0.25 s (starting shield 0.20); blocks 60% physical | - |
 | S2.I09 | B4 | Skein of a Lost Knight | behind a false curtain, S2.Q04 | 400 thread | - |
@@ -1989,16 +1989,16 @@ Rhythm: teach (S1.R01-S1.R07), rest (S1.R08), danger and twist (S1.R09-S1.R12), 
 |---|---|---|
 | S2.D01 | C4 | SIGNATURE, the Shroud Fall: a 12-tall framed web wall stands across the hall over the Marrow Pit. Climb to the knot, cut it in 3 hits, the cables whip loose off the spine (1.0 s) and the frame topples like a drawbridge (2.5 s), its skin tearing at the top as it slams across the pit. Web dust dims the hall 3 s; a green pulse rings across the bridge and pit walls; 4 s later the cocoons below split |
 | S2.D02 | all web | UNIQUE: the thrum (sheet 8) |
-| S2.D03 | E6 | the Choir's 40 cocoons are dead knights; one torn open shows a burlap face |
+| S2.D03 | E6 | the Choir's 40 cocoons are dead knights |
 | S2.D04 | B5 | Ossuary: 9 twig swords |
-| S2.D05 | E4 | "HEM" scratched in bone above a cold fungus pool, half webbed over |
+| S2.D05 | E4 | "HEM" scratched in bone above a cold fungus pool |
 | S2.D06 | G6 | 30 emptied cocoons in rows round Teasel; thread on a bone bobbin |
 | S2.D07 | F3 | wax drips where the Watcher walks its loop |
 | S2.D08 | D2 | the Loft larder: cocoons stacked by size |
 | S2.D09 | H4 | web thins on the last stair; fungus gives way to wet black rock, cyan light |
 | S2.D10 | D8 | GUIDE STRAND (map `g`, C06): lit thread, never web |
 
-Story: the web is thread dropped by dead dolls, spun up by the Warp-Mother.
+Story: the web is thread dropped by dead dolls.
 
 ### 13.S3 S3: The Glow-Water Caves
 
