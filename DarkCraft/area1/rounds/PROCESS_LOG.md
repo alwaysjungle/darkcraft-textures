@@ -157,3 +157,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - **S2:** it had read its inputs and made no edits. A fresh S2 agent runs from the start.
   Both fresh agents are on Haiku 5.5 at max effort with the same prompts.
 - **S5 repair R2.03 (fresh agent):** S5.D09 moved from D1 to D2, so the mouth-up bell now lies in the SW blade where the death line rolls it. The death line is unchanged. To hold the cap (2998 words), the row lost "in daylight" (the SW blade is a daylight blade) and "a fern in the fissure"; the change log lists the fern. 14 calls, with the full reread (lines 1-170, 171-340 of 333), and 0 FAIL.
+- **S2 fix agent (fresh, after the restart):** applied F2.02, F2.03, F2.06, R2.01 and R2.02. It left **F2.01 (landmark cue) and F2.08 (+3 reachable in S2) "not applied: breaks H12"**, because S2 cannot hold them under the 3000-word cap without cutting protected text. It used 46 calls (cap 70), did the full reread (lines 1-170, 171-end) and reads 0 FAIL at 2998 words. Under the new rule it listed its trims ("flavour and repeats" across about 40 rows). Spot check by the coordinator:
+  - S2.E06 left the dark-threat list because it moved to the lit C6 rim;
+  - the sheet-4 glow line lost "S2.E02 and S2.E11 add candles" (both rows keep their candles);
+  - the other trims seen are single words.
+- **Open question for the user:** S2 sits at the H12 cap, so two upheld fixes cannot land. Round 3 judging waits on the user's ruling.
