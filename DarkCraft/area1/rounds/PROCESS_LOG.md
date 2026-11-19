@@ -102,3 +102,12 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - prompt K03's "Pale lichen clings to the steps" was replaced by the green strand (part of F1.03).
   No entity was removed. The coordinator did not edit the slice.
 - **Redo:** a brand-new consistency auditor (`gen.py audit`, session model) reads the bible and S2 only and lists sheet disagreements, including any the trims caused. A fresh Haiku 5.5 repair builder at max effort (cap 40) then repairs them. After that the coordinator re-checks, re-merges and re-renders any changed prompt, and a brand-new blind judge and a brand-new fairness judge judge round 2 again.
+- **S2 audit (redo):** 11 sheet disagreements, 0 checker FAILs (`rounds/round2/audit_S2.json`). They cover:
+  - elevations off by 2 (R14 and C01 against the `elev` block);
+  - the spine's thickness arithmetic (A01, C01);
+  - C03's distances and its sightline against C01;
+  - the V01 glimpse time against the bible's run speed;
+  - four route rows whose stair squares disagree with the map (R05, R07, R09, R22) and a map stair in F3 with no route row;
+  - the fight-spot line against C01's ledge widths;
+  - the max dark gap against the route legs.
+  The V01 timing was also a RED in the voided attempt. The auditor found it on its own as an arithmetic disagreement, and it is repaired as one. No fix is routed from the voided verdicts.
