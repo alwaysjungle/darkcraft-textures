@@ -167,3 +167,13 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 
 - The user chose to raise the H12 cap so that S2 has room for its two unapplied fixes. **S1-S5 go from 3,000 to 3,300 words; S6 from 2,500 to 2,750** (the same 10%; the coordinator's reading of "raise the cap for every slice", since S6's cap was never 3,000). The change is in `BIBLE.md` H12 and `tools/layout.json`. The checker still reads 0 FAIL, 151 ok.
 - A fresh S2 fix agent (Haiku 5.5, max effort, cap 70) applies F2.01 and F2.08 only (`rounds/round2/fixes_S2.md`). Its first-pass brief and prompt are kept as `fixes_S2_pass1.md` and `prompts/fix_S2_pass1.md`.
+- **S2 second pass (F2.01, F2.08):** applied, 29 calls, 0 FAIL, 3118 of 3300 words, trimmed: none.
+  - F2.01: the roof ribs and knuckle chevrons point toward C4, with a cue at R02, R08, R17, R21 and R24.
+  - F2.08: S2.I05 plus S1.I04 now take the weapon to +2. S2's sheet 11 states a cost rule: level n costs n Steel Pins.
+  - The agent flagged that the cost rule is stated in S2 only and that it did not read S1. Coordinator check: S1.I04 reads "one weapon to +1", which agrees. The rule's effect on later slices' pin counts is left for the judges; the coordinator does not design.
+
+## Round 3 setup
+
+- **All round-2 fixes and repairs are applied.** F2.01-F2.08 and R2.01-R2.03 are in; S1 had none. The checker reads 0 FAIL, 151 ok under the ruling-7 caps (`rounds/round3/check_report.txt`).
+- **Renders:** the coordinator compared each prompt block with its text at the round-2 renders. Only S2's three changed (the F2.01 chevrons in K01 and K03, and pass-1 edits in K02), so those three were re-rendered as is with Nano Banana 2.1. The other 15 are word-for-word unchanged and were copied from round 2 (same policy as round 2).
+- **Judges:** a brand-new blind judge for the 12 open categories (2, 6, 14 and 15 are retired), then a brand-new fairness judge, both on the session model.
