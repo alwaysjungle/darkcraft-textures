@@ -177,3 +177,26 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **All round-2 fixes and repairs are applied.** F2.01-F2.08 and R2.01-R2.03 are in; S1 had none. The checker reads 0 FAIL, 151 ok under the ruling-7 caps (`rounds/round3/check_report.txt`).
 - **Renders:** the coordinator compared each prompt block with its text at the round-2 renders. Only S2's three changed (the F2.01 chevrons in K01 and K03, and pass-1 edits in K02), so those three were re-rendered as is with Nano Banana 2.1. The other 15 are word-for-word unchanged and were copied from round 2 (same policy as round 2).
 - **Judges:** a brand-new blind judge for the 12 open categories (2, 6, 14 and 15 are retired), then a brand-new fairness judge, both on the session model.
+
+## Round 3 results and fix routing
+
+- **Blind judge:** 12 open categories, 16 GREEN and 8 RED. **Fairness judge:** 23 upheld, 0 downgraded, 1 struck (judge 12 Q2, the S6 B4 "slate" band, a misread), process_ok true.
+- **Retired:**
+  - categories 1, 5, 7, 8 and 11, which had UPHELD double GREENs in rounds 2 and 3;
+  - categories 2, 6 and 14 stay retired.
+- **Category 15 re-opened.** Its round-2 retirement was conditional on F2.08 keeping the bosses' +1/+2 tuning true. The fairness judge found 6 Steel Pins before Slabback (S1 1, S2 2, S3 3), enough for +3 under S2's cost rule, so the condition fails and the round-4 blind judge judges 15 again. This answers the fairness gap that the coordinator had left the pin rule's effect in the process log, which judges never see.
+- **Fixes:** one per upheld RED, 7 in all:
+  - S2: F3.03 (S2.E12 tell) and F3.04 (S2.E07 tell), one agent, adding tells rather than light so the dark-threat count stays at 3 or more (H1); F3.05 (the Shroud's material cannot topple and bear load);
+  - S5: F3.02 (the belfry walls below the girdle would hang in tension) and F3.06 (the Trident repeats the Gaff's moveset);
+  - S6: F3.01 (the brake-catch talisman is useless) and F3.07 (the Maul at +3 beats the boss drop, breaking H9).
+- **Not fixed (missed by all):**
+  - the shared S1/S4 breath twist;
+  - the kick-down ladder in five slices (both still await the user's answer);
+  - S2.I03 has no upgrade cap, and S6's "starting club" is undefined;
+  - S5.V01 and S5.D07 still show cables after the sink;
+  - the Lord's tells outside the blades.
+- **Records the fairness judge asked for:**
+  - the round-2 S3 fix agent used 14 calls and the S4 fix agent 15, and both did the full sequential reread (S3: lines 0-300 and 300-end, twice; S4: lines 1-170 and 171-end, twice), per their transcripts;
+  - from round 3 the coordinator logs every builder's call count and reread.
+- **Coordinator rule added to the fix brief:** "Solve the underlying problem, not only its wording". F1.02 and F1.07 met the letter of the problem and came back RED.
+- **Fix agents:** three fresh agents (S2, S5, S6), each on Haiku 5.5 at max effort, cap 70.

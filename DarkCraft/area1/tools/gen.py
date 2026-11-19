@@ -95,6 +95,7 @@ You are the lane designer for slice {s} of the first area of DarkCraft. The chan
 
 **Rules for fixing.**
 - Change one focused set of things: exactly what these fixes need. Do not redesign parts nobody flagged.
+- **Solve the underlying problem, not only its wording** (coordinator rule from round 3: two round-1 fixes met the letter of the problem and were judged RED again). The next judge checks whether the problem itself is gone.
 - Update every sheet each change touches, so the map, elevation, cross-sections, route table, sightlines, materials, structures, hazards, enemy, boss, NPC, item, secrets, dressing, sketches, ports and metrics all still agree. If two sheets disagree, that is a fail before the judges even look.
 - Re-check every hard rule in the bible after your changes. If a fix would break a hard rule, do not apply it. Record it in the change log as "not applied: breaks H#" with the reason.
 - Add one entry per fix to "## 16. Change log": the fix ID, what changed and which sheets you touched (keep older entries).

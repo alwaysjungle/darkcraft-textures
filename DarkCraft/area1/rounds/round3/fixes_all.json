@@ -1,0 +1,65 @@
+[
+ {
+  "judge": 3,
+  "q": 2,
+  "category": "Interesting paths and secrets",
+  "ruling": "UPHELD",
+  "problem": "The S6.Q02 brake-catch secret pays S6.I02, a talisman with no use (it cuts nonlethal shard damage in the demo's last 20 s and costs 5% maximum health), and its 'first green' was already given in S5, so the cleverest hidden path in S6 has no real reward.",
+  "spot": "S6.Q02 / S6.I02, D3, -93 (sheets 11 and 12)",
+  "judge_problem": "The brake-catch secret pays a talisman that only trims shard damage that cannot kill, for the demo's last 20 s, at a 5% health cost; its 'first green' was already given in S5."
+ },
+ {
+  "judge": 9,
+  "q": 2,
+  "category": "Architecture and support",
+  "ruling": "UPHELD",
+  "problem": "Before the Sinking, the 59-tall, 25 x 25 masonry belfry hangs from girdle cables about 34 above its base (S5.C01 girdle -366, bedrock -400), so its 1.5-thick walls below the girdle hang in tension, which masonry cannot carry, and 80% of the tower rides one windlass platform. Fix the load path (cables slung as a cradle under the foundation course, or the tower bearing on a rock shelf with the cables only steadying it). Keep the 'taut cables' silhouette in S5.V01 and agree S5.A01, S5.A02, S5.C01, S5.Q04 and S5.D07.",
+  "spot": "S5.A01 / S5.A02, D2-E2; S5.C01",
+  "judge_problem": "Before the Sinking, the 59-tall, 25 x 25 masonry belfry hangs from girdle cables about 34 above its base, so the 1.5-thick walls below the girdle hang in tension, which masonry cannot do; 80% of the tower rides one timber windlass."
+ },
+ {
+  "judge": 10,
+  "q": 1,
+  "category": "Readability and boss runback",
+  "ruling": "UPHELD",
+  "problem": "S2.E12 waits awake at a blind stair-top corner in spore haze, where S2.H04 caps cut the glow within 8 to 30%, and it has no glint, sound or light tell, so its 0.9 s overhead (30%) cannot be read.",
+  "spot": "S2.R20 / S2.E12, F2, -548 (beside S2.H04, F3)",
+  "judge_problem": "S2.E12 waits awake at a blind stair-top corner in spore haze, where caps cut glow within 8 to 30%; unlike other dark threats it has no glint, sound or light tell, so its 0.9 s overhead cannot be read."
+ },
+ {
+  "judge": 12,
+  "q": 1,
+  "category": "Arts and crafts",
+  "ruling": "UPHELD",
+  "problem": "The S2 signature Shroud is rotted cheesecloth wound in cobweb with no stiffening frame, yet it must stand 12 tall, topple like a drawbridge and slam, then carry grunts as a railed bridge with only 0.8 sag across 10; cloth and web would slump, crumple or tear.",
+  "spot": "S2.A02 / S2.D01 / S2.M03, C4",
+  "judge_problem": "The S2 signature needs rotted cheesecloth wound in cobweb to stand 12 tall, topple like a drawbridge, slam, then bear grunts as a railed bridge with only 0.8 sag; cloth and web slump and crumple, and no stiffening frame is planned."
+ },
+ {
+  "judge": 13,
+  "q": 2,
+  "category": "Enemy design and enemy placement",
+  "ruling": "UPHELD",
+  "problem": "S2.E07 stands awake in an unlit corner recess at a blind corner, beside the Spore Bulbs bait, with no glint, sound or light tell, so its 30% overhead lands from offscreen.",
+  "spot": "S2.R11 / S2.E07, B6, -565",
+  "judge_problem": "S2.E07 stands awake in an unlit corner recess at a blind corner, beside bait, with no glint, sound or light tell, so its 30% overhead lands from offscreen; dark threats elsewhere all get a tell."
+ },
+ {
+  "judge": 16,
+  "q": 1,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "The area boss's prize repeats a side-route weapon: the Carrion Lord's Trident has two light thrusts and a hook-pull heavy, the same light and heavy as S3's Gaff (and close to S1's Fork and Poker); only its skill is its own.",
+  "spot": "S5.I06, D2 (against S3.I05, H6, and S1.I05, F3)",
+  "judge_problem": "The area boss's prize repeats a side-route weapon: the Carrion Lord's Trident has two light thrusts and a hook-pull heavy, the same moveset as S3's Gaff and close to S1's Warden's Fork."
+ },
+ {
+  "judge": 16,
+  "q": 2,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "The Cordwood Maul, found after the boss, upgrades to +3 from 1.3 times starting damage, while the boss's Trident is fixed at a +3 standard base, so a +3 Maul outdamages the 'strongest in the area' drop, against H9.",
+  "spot": "S6.I01, B7, -362",
+  "judge_problem": "The Cordwood Maul, found after the boss, upgrades to +3 at 1.3 times starting damage, while the boss's trident is capped at a +3 standard base, so a +3 Maul outdamages the 'strongest in the area' drop (H9)."
+ }
+]
