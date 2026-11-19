@@ -300,3 +300,14 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 
 - S2 had lost most of its item descriptions and several story beats to the 3,300 cap, and any further fix would cut more. The user chose to give **S2 alone** 300 more words (3,600); the other caps are unchanged. The change is in `BIBLE.md` H12 and `tools/layout.json`.
 - It was made while the round-5 redo blind judge was already reading. That judge's PLAN.md was merged before the change and shows the 3,300 cap, and S2 at 3298 passes under either cap. The new room is for round-5 fixes onward.
+
+## Round 5 results (redo)
+
+- **Blind judge:** 15 GREEN, 1 RED. **Fairness judge:** 12 upheld, 4 downgraded (9 Q2 belfry statics, 12 Q1 sludge glow, 15 Q1 the Lord's tells outside the blades, 16 Q2 maul caps), 0 struck, process_ok true.
+- **Retired:** category 13 (double GREEN in rounds 4 and 5). Categories 3, 4 and 10 are double GREEN for the first time since a RED.
+- **Restart rule:** round 4 retired nothing and round 5 retired one category. Upheld GREENs rose from 7 of 16 to 11 of 16. Whether that counts as two rounds of tiny gains is the user's call, so the coordinator asked before routing fixes.
+- **Fairness process findings, recorded:**
+  - the coordinator left F4.03's known cable-payout mismatch "for the judges" in a log they never see;
+  - the S2 reread changed S2.V08's number to fit H1, leaving S2.C01 at 40, and cut designed text to make room for its own change-log line.
+  - The judge routed these as repairs rather than voiding the round.
+  - It also noted that H12 counts the change logs, which judges never see.

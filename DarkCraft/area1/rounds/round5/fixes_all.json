@@ -1,0 +1,47 @@
+[
+ {
+  "judge": 9,
+  "q": 2,
+  "category": "Architecture and support",
+  "ruling": "DOWNGRADED",
+  "problem": "Before the Sinking, the belfry's west half has no upward support. Each cradle loop runs from its east drum (E2) under the foundation course (underside -394 before the sink, per 2.S5) to a west horn at C2, -396, 2 below the course, so that leg pulls the west side down and all the lift is at the east edge (plus the NE wedge). S5.D01 also still pays out 6 of cable for a 6 drop, but a loop pays out two legs (about 12 per drum).",
+  "spot": "6.S5 S5.A01 and S5.A02 (west horn C2, -396); 2.S5 S5.C01; 13.S5 S5.D01 payout",
+  "judge_problem": null
+ },
+ {
+  "judge": 12,
+  "q": 1,
+  "category": "Arts and crafts",
+  "ruling": "DOWNGRADED",
+  "problem": "S5.M02's orange sludge glows because crumbled `foam_degraded_yellow` bubbles 'glow amber as they burst', but foam in clay slip cannot glow and no glowing material (pigment, resin or wax) is named. These seeps are eight of S5's route glow pools (4.S5: C8, C7, B7, B6, B5, F5, E4, D4) and the tell for S5.H01.",
+  "spot": "5.S5 S5.M02 (B7, C7, D5); 4.S5 Glow line; 7.S5 S5.H01 tell",
+  "judge_problem": null
+ },
+ {
+  "judge": 15,
+  "q": 1,
+  "category": "Mini-boss and main boss",
+  "ruling": "DOWNGRADED",
+  "problem": "The Carrion Lord's tells are body motions in a 22 x 22 bell chamber lit only by three 3-wide roof blades (SW, SE, W). Its Wire Sweep pushes the doll out of the blades, and its 45% Carrion Dive is telegraphed by a shadow circle that cannot show on an unlit plank floor. Nothing in 9.S5 or 4.S5 lights the Lord or the floor outside the blades.",
+  "spot": "9.S5 Arena (D2) and the Carrion Dive row; 4.S5 Glow line (D2 blades)",
+  "judge_problem": null
+ },
+ {
+  "judge": 16,
+  "q": 1,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "None of S2's nine items has a description, so the slice's loot (Thimble Seed, Teasel Comb, Spine-Knuckle Maul, Cocoon Shroud, Hem's Unpicked Gauntlet, Knotwork Buckler and the rest) gives no hint of the warren's story.",
+  "spot": "11.S2, S2.I01-S2.I09, description column",
+  "judge_problem": "None of S2's nine items has any description text, so a whole slice of loot gives no hint of the story."
+ },
+ {
+  "judge": 16,
+  "q": 2,
+  "category": "Item design and item placement",
+  "ruling": "DOWNGRADED",
+  "problem": "S5.I03 Shingle Maul, a two-handed great weapon found at D5 before the boss, has no damage scale and no upgrade cap. With 9 Steel Pins available before the Lord (6 buy +3), nothing shows it stays below the Trident ('base equals a +3 standard weapon'). S3.I05 and S4.I06 have the same gap, and S1.I05's 'To +3; below the area boss's drop' contradicts the Trident's base.",
+  "spot": "11.S5 S5.I03, numbers column (same gap at 11.S3 S3.I05 and 11.S4 S4.I06)",
+  "judge_problem": null
+ }
+]
