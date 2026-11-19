@@ -253,3 +253,9 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - F4.06: S4.M01 is plaster rock with grain at every range.
   - F4.07: the Gnawer's biggest hit goes from 55% to 35%, under the Lord's 45% Dive.
   - F4.08: S4.I01 is a brass seed.
+- **S1 fix agent (F4.02, R4.04):** applied, 0 FAIL, 3154 of 3300 words.
+  - F4.02: each exhale rolls the kiln's smoke down the route, a cue at R01 (new S1.V08, S1.D08) and at R09 (new S1.V09); prompt K01 now shows the smoke.
+  - R4.04: S1.A02 lists (b) climb, (e) vantage with V04 and V05, and (f) shortcut Q04.
+  - Listed trim: "scorched sackcloth" was cut from prompt K01.
+  - **Process issue the agent reported:** it ran `ls` on `refs/` folders, so other slices' image file names entered its context. It opened none of them.
+- **S1 reread shortcut caught by the coordinator before judging:** per its transcript, the S1 fix agent's last reads covered lines 76-312 and were followed by four more edits, so its final full sequential reread was never done (lines 1-75 unread after the edits). This is the shortcut that voided round 2. **Remedy before judging:** a fresh Haiku 5.5 builder at max effort (cap 40) does the full sequential reread and repairs any disagreement (`rounds/round4/prompts/reread_S1.md`). The coordinator then records its diff.

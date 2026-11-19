@@ -1,0 +1,29 @@
+# Lane S1: full sheet-agreement reread (round 4)
+
+You are the lane designer for slice S1 of DarkCraft Area 1. This round's fix agent changed your slice (F4.02, a smoke cue toward the kiln; R4.04, the S1.A02 ladder's H14 options; see the last two entries of "## 16. Change log") but did not finish its required final reread: after its last edits it reread only lines 76 onward. Your only job is that reread, done properly.
+
+**Blindness (the point of the exercise).** You may read only: `/home/user/darkcraft-textures/DarkCraft/area1/BIBLE.md`, `/home/user/darkcraft-textures/DarkCraft/area1/STYLES.md`, `/home/user/darkcraft-textures/DarkCraft/area1/CAST.md`, the images in `/home/user/darkcraft-textures/DarkCraft/area1/refs/terrain/`, `/home/user/darkcraft-textures/DarkCraft/area1/refs/styles/` and `/home/user/darkcraft-textures/DarkCraft/area1/refs/user/`, your own brief `/home/user/darkcraft-textures/DarkCraft/area1/briefs/S1.md`, your own slice file `/home/user/darkcraft-textures/DarkCraft/area1/slices/S1.md`, and the files this instruction or your brief names (such as your own slice's earlier version). Do not open, list or search any other file under DarkCraft/ (no other briefs, no other slices, no PLAN.md, no rounds/ files except the ones named here). You know nothing about the other five slices beyond what your brief says, and you must not guess at them.
+
+**Do this:**
+1. Read `/home/user/darkcraft-textures/DarkCraft/area1/BIBLE.md` and your brief, then read `/home/user/darkcraft-textures/DarkCraft/area1/slices/S1.md` from line 1 to the end, in order, in chunks of at most 160 lines.
+2. Find every place where two sheets disagree: an ID with a different square, elevation, count or name in two sheets; a map character with no sheet entry or an entry with no map character; an elevation more than 1 off the `elev` block; route distances that do not add up; metrics that do not match the route table; an item, enemy, hazard, sightline or dressing named in one sheet but missing from its own sheet; a sketch prompt that shows something the sheets contradict. Pay most attention to what F4.02 and R4.04 touched (S1.R01, S1.R09, S1.V08, S1.V09, S1.D08, S1.A02, the Breath paragraph, prompt 1).
+3. Repair each one with the smallest change that makes the sheets agree. Do not change the design beyond agreement.
+4. Run `cd /home/user/darkcraft-textures/DarkCraft/area1 && python3 tools/check.py --slice S1` and fix every FAIL.
+5. Finish with one more full sequential reread of the whole file (line 1 to the end), and fix anything it turns up.
+6. Add one line to "## 16. Change log": `round 4 reread: <each repair, or "no disagreements">`, and if the word cap forces any cut, list it as `trimmed: <what>`; never cut a tell, a number or a line's meaning.
+
+**Format.** Follow "The slice file: exact format" in the bible to the letter: the 16 headings in order, one `map` block of the exact size the bible gives for your slice (reserved characters only, plus at most 6 lowercase extras defined in a legend), one `elev` block (one integer per grid square, the bible's size), one `ports` block and one `metrics` block with every key your brief requires. Use slice-prefixed IDs everywhere (`S1.R01`, `S1.E03`, `S1.I02`, ...) and use each ID the same way in every sheet. Keep the file at or under your H12 word cap outside fenced blocks: tables and short entries, numbers over adjectives, no repeated explanations. Under Sketches keep THREE ```prompt blocks (90-130 words each, plain visual words, no IDs), the storyboard of your slice: (1) the arrival, (2) the signature set piece, (3) the exit or climax, each exactly as planned. They are rendered with an image model before every judging round so the user can see the slice play out, so update them whenever a fix changes what they show. Cross-sections and sketches go in fenced blocks (any tag other than map, elev, ports or metrics, for example ```text).
+
+**Check your own work.** When the file is written, run `cd /home/user/darkcraft-textures/DarkCraft/area1 && python3 tools/check.py --slice S1` and fix every FAIL in your file, then run it again, until it shows 0 FAIL. The checker also tests sheet agreement (IDs defined in their home sheet, squares that match across sheets, map characters with entries, route distances that add up). Then reread your file once to check that every sheet agrees with every other sheet: the map, elevation, cross-sections, route table, sightlines, materials, structures, hazards, enemies, bosses, NPC and pin cushion, items, secrets, dressing and sketches. Same IDs, squares, elevations and numbers everywhere.
+
+**Call budget:** at most 40 tool calls.
+
+When you are done, reply with one line: `S1 reread: <N> repairs, check <N> FAIL`.
+
+
+## Run rules (from the A1S lessons; these override anything above that conflicts)
+- **Call budget (L01, L84):** at most 30 tool calls. If you get near it, save what you have, then stop and report what is unfinished.
+- **Bounded output (L09, L29, L84):** no single tool output over about 8k tokens. Read long files in ranges of at most 300 lines (Read with offset and limit), use `grep -n` to find things, and pipe command output through `| head -40` or `| tail -40`.
+- **No exploring (L11, L83):** read only the files named here, once each. Do not search the repo or reread a file you already have; edit in place. The one exception: builders must finish with one full sequential reread of their own slice file for sheet agreement (the doubled budget covers it), and must not skip it.
+- **Never ship a regression (L66):** if a change makes your slice worse or breaks a hard rule, revert it and record why. Leave the file no worse than you found it.
+- **Model first (L85):** when fixing, change layout, geometry, scale and silhouette before any colour, material value or lighting note. A colour change never counts as a fix for a shape problem.
