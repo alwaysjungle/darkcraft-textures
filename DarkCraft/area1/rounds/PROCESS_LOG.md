@@ -335,3 +335,4 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - S2's elite (50%) out-hits the boss (45%);
   - the S1/S4 breath twist and the kick-ladder repeats (still awaiting the user).
 - **Fix agents:** six fresh agents, each on Haiku 5.5 at max effort, cap 70.
+- **S3 fix agent (R5.02):** applied, 16 calls, `reread_check` PASS, 0 FAIL, 2946 words. The Gaff now does 0.8x standard damage, capped at +2, which keeps it below the boss drop (H9).
