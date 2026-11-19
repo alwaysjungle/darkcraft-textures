@@ -1,0 +1,246 @@
+{"round": 2, "categories": [
+  {"judge": 1, "category": "Routing and shortcuts",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each underground slice loops instead of running as a hall: S1 rises east, north, west and back to the kiln yard; S3 spirals clockwise round a solid slate core; S4 runs the east mine loop back to the turret; S5 has two return loops.",
+     "spot": "S1 map B11-F1; S3 map core D4-E5; S4.R13-S4.R18; S5 sheet 3 note",
+     "evidence": "S1 sheet 1: 'A rising loop... a kicked ladder drops to pin cushion 2'; S3: 'The route spirals clockwise round a solid slate core (D4-E5)'; S5: 'Two loops: S5.A07 returns to the First Light; S5.A06 lands beside pin cushion 1'.",
+     "would_change_my_mind": "A slice whose critical path runs one way with no return link, or a loop drawn on the map but blocked in the cross-sections."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every shortcut lands on a place the player remembers: S1.Q04 drops to the pin cushion where you rested; S2.Q05 drops onto the Moth Nook; S4.Q03 opens 6 from the Gatehouse Cushion under the same amber window; S6.A06 looks onto the way in.",
+     "spot": "S1.Q04 F4; S2.Q05/S2.R23 G5; S4.Q03 E4; S5.A06 C4; S6.A06 C8",
+     "evidence": "S1.V05 'Pin cushion 2: where you rested'; S2.R23 'kick the ladder down; \"this is where I started\"'; S4.Q03 'opens 6 from the Gatehouse Cushion, under the same amber window'; S6.Q01 'you look onto S6.R01, where you came in'.",
+     "would_change_my_mind": "A shortcut whose far end is a place the player never saw, or the S3 Blue Cut (S3.A03) exiting anywhere but the Blue Seam at C4."}
+   ],
+   "unverified_for_3d": ["Whether each pulled-up ladder or barred gate is noticed from below before it opens (S1.R15, S2.R06, S4.R08)", "How the 54-unit S4.Q03 turret descent feels"]},
+
+  {"judge": 2, "category": "Tone and scale",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The story beats are grim and grounded: you wake among 40 burnt husks, the Warden is feeding a doll into the grate as you enter, glaziers stand set mid-step in resin, and sextons drowned hauling the tower. None of the item text is a joke.",
+     "spot": "S1.D02 B11; S1.D05 F3; S3.D03 C1; S5.D03 C7",
+     "evidence": "S1.D05 'the Warden is feeding one in when you enter'; S3.D03 '9 glaziers set mid-step in a cured pour'; S1.I02 'The burners raked dolls into the fire with these.'",
+     "would_change_my_mind": "A cheerful palette, smiling faces or jokey item text anywhere in the sheets."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Everything is keyed to the 1.2 doll: risers 0.2 on treads of 0.32-0.5, rails 0.7, jump ledges 0.5, doors 2.6 x 3.2-3.4, flue niches 1.6 high and lift gates 1.4 x 2.4.",
+     "spot": "S1.R14 F6; S2.A03 C4; S4.A10 E2; S5.A03 D3; S1.R04 E10; S1.A06 J4; S6.A01",
+     "evidence": "S1.R14 '15 risers of 0.2, treads 0.5'; S4.A10 'tread 0.32, riser 0.2'; S5.A03 'rails 0.7'; S1.R04 'A ledge 0.5 up'; S1.A06 '1.4 wide, 1.6 high'; S6.A01 'gate each side, 1.4 x 2.4 clear'.",
+     "would_change_my_mind": "A riser over 0.3, a required jump over 0.6 or a route door under 2.0 high anywhere in the sheets."}
+   ],
+   "unverified_for_3d": ["Render S6_1 shows a smiling, cute doll face; check that the model keeps plain button eyes", "Whether the 4.0 x 4.5 winding-room doors (S6.C03) read right against the doll"]},
+
+  {"judge": 3, "category": "Interesting paths and secrets",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "There are real choices with risk: go over or under the fallen roof, take the baited slab 4 from a 9-unit lip, cross the skip rail over a 30-deep shaft, or walk the unrailed spine crest 52 over the pit.",
+     "spot": "S5.Q03 D5; S3.Q05 H3; S4.Q02 H4; S2.Q02 C4",
+     "evidence": "S5.Q03 'no flock follows, but a crust pit and S5.E06 lie inside'; S3.H06 'I08 glints on a slab's outer half 4 from the lip'; S4.Q02 'a 1.8 running gap, then S4.H06'; S2.Q02 'no rail, 52 over the pit'.",
+     "would_change_my_mind": "Side routes that rejoin with no risk or reward, or a slice with no optional branch."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every hidden path pays, and each has a readable tell. Two of the three Thimble Seeds sit behind hidden entrances, a whole weapon waits behind the soft ash wall, and armour lies behind a root curtain.",
+     "spot": "S3.Q03 B6; S4.Q01 F3; S1.Q01 H9; S5.Q02 A6; S3.Q04 F4",
+     "evidence": "S3.Q03 'every set hand in the ford points at it' -> S3.I01 Thimble Seed; S4.Q01 'Shoring that inhales' -> S4.I01; S1.Q01 'Smoke drifts into it' -> S1.I02 Stoker's Poker; S5.Q02 -> S5.I02.",
+     "would_change_my_mind": "A hidden path that pays only thread with no story; S2.Q04 (400 thread) is the weakest."}
+   ],
+   "unverified_for_3d": ["Whether the S2.Q04 blue-not-green curtain tell reads when S2.M04 filaments glow both green and blue", "Whether players find the S6.Q02 brake catch and can restart the car"]},
+
+  {"judge": 4, "category": "Landmarks and navigation",
+   "verdicts": [
+    {"q": 1, "verdict": "RED",
+     "worst_problem": "S2's landmark, the Buried Spine and Shroud, can only be placed from a 0.3 s crack glimpse and from inside the hall. Before R10, and from R17 to R25 (E4-H4), nothing in the plan (no glow, strata dip, draught or sound) points back to it.",
+     "reason": "Other slices give a direction cue for their landmark (S3's beds dip toward the Bluefall; S5's guano and crow cries thicken toward the chimney). S2 gives none, so for most of a 530-unit loop the player cannot place its landmark.",
+     "spot": "S2.A01/S2.A02 C4; route S2.R01-S2.R09 and S2.R17-S2.R25",
+     "evidence": "S2.V01 'Visible only from 2 units of tunnel (0.3 s at a run)'; S2.D10 guide strand marks the route, not the hall; S2 has nothing like S3.M01 'beds dip 8 degrees toward the Bluefall' or S5.D10.",
+     "would_change_my_mind": "A warren-wide cue toward C4: knuckles angled at the hall, the Shroud's violet glow leaking through cracks seen from E3/F3, or its slam heard across the slice."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The route reads without a map. Lit guide strands mark S2's path, S3's beds dip toward the fall, tar drips lead into S1's yard, guano and crow cries thicken toward S5's chimney, and lichen sways toward S6's hall.",
+     "spot": "S2.D10 (map g); S3.M01; S1.R25 F4; S5.D10 B5; S6 sheet 4 note",
+     "evidence": "S2.D10 'GUIDE STRAND: lit thread, never web'; S3.M01 'a direction cue'; S5.D10 'Wayfinding without a map'; S6 'lichen sways toward the hall, ember glow marks the bore mouth, door-seam light marks the doors'.",
+     "would_change_my_mind": "A fork on the critical path with no cue between the branches, especially in S4's stacked castle climb."}
+   ],
+   "unverified_for_3d": ["Whether S4's vertical route (S4.R09-S4.R21) reads from gap views alone", "Whether S2 guide-strand pools stand out from other glowing filaments"]},
+
+  {"judge": 5, "category": "Natural dangers and traps",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each hazard is the land behaving as its material would. The flue exhales heat on a breath, web floors hide shafts, resin creeps toward a lip, the shaft breathes an updraft, sludge sinks you and punkwood gives way. Every one is paired with a threat.",
+     "spot": "S1.H06 J5; S2.H03 G3; S3.H05 G3; S4.H04 E3; S5.H01 C7; S6.H01 B7",
+     "evidence": "S1.H06 'each exhale runs up the Flue as a front of heat'; S3.H05 'shallows creeping 1.0 u/s to a 9.0 drop'; S4.H04 'updraft up the Drop every 10 s'; every sheet-7 row has a paired threat.",
+     "would_change_my_mind": "A hazard that is an arbitrary machine with no root in the slice's material."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Lethal hazards are taught safely first and can be read from 6-30 away. The traps are clever: a crow skull hung on a trip-line at eye height, and a baited slab whose item glints on the half that tips.",
+     "spot": "S2.H02 E7 -> S2.H03 G3; S3.H03 C5 -> D7; S5.H07 D4; S3.H06 H3",
+     "evidence": "S2.H03 'after S2.H02'; S3.H03 'first one (C5) a safe 2.5 bowl'; S5.H07 'A crow skull on the line at eye height, seen at 8'; S3.H06 'Bare outer half, litter sliding under'.",
+     "would_change_my_mind": "A lethal edge with a tell under 6 and no safe first meeting; S5.H05 is closest: a '2.5 drop' but 'lip 0.5', a tell only at 6, in the unlit B7 bay."}
+   ],
+   "unverified_for_3d": ["Whether the S5.H05 crust pit reads at 6 in the unlit bay", "Breathing Flue timing: front at 7 u/s against a 6 u/s doll, niches 1.5 s apart", "That the S3.E04 barge and S3.E09 pull stay fair near lethal drops"]},
+
+  {"judge": 6, "category": "Fun and pacing",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each slice adds a movement verb: dash niche to niche between breaths, cut a knot and cross the fallen Shroud, climb the waterfall you froze, ride a breath 9 up a flue, walk a rising beam in the gusts, then ride up through 17 veils.",
+     "spot": "S1.D01 J4; S2.D01 C4; S3.D01 F5; S4.R18 F4; S4.D01 E3; S6.D01",
+     "evidence": "S1.D01 'the doll dashes niche to niche between breaths'; S3.D01 'you climb the waterfall you just froze'; S4.R18 'a breath lifts the doll 9'.",
+     "would_change_my_mind": "Long stretches of half-speed resin wading (RW, 3 u/s) with nothing to do; S3's Spill, slab chamber and ford come closest."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every route table alternates its beats, and each slice has rests and reveals between tests. S5's 208-unit gauntlet ends round a blind corner at a pin cushion, and S3's signature is followed by a quiet climb.",
+     "spot": "S1 sheet 13 rhythm line; S5.R10-S5.R19; S3.R11-S3.R13",
+     "evidence": "S1 'teach (R01-R07), rest (R08), danger and twist (R09-R12), reveal (R13), rest (R15)... elite, quiet climb (R27)'; S5.R19 'Round the corner: pin cushion 2'; S3.R13 'Quiet climbing tunnel'.",
+     "would_change_my_mind": "Four or more danger or test beats in a row with no rest, or the first 67 s of the S6 ride (no threat until the crows) proving to be dead time."}
+   ],
+   "unverified_for_3d": ["Real feel of RW wading", "Whether the first 60 s of the S6 ride (veils only) holds attention", "Feel of the Breathing Flue dash"]},
+
+  {"judge": 7, "category": "Pressure and the boss arena",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Ambushes sit by blind corners and hazards: a Grunt lunges from a dark recess as the Gulf ledge ends, a Gabbion shows only on exhales, an awake Grunt waits in an unlit recess, and crows roost in the dark over an exposed crossing.",
+     "spot": "S1.E05 G7; S1.E10 J2; S2.E07 B6; S5.R11/S5.E07 E5; S4.E05 D4",
+     "evidence": "S1.E05 'lunges as the ledge ends'; S1.E10 'seen only on exhales'; S5.R11 'Exposed crossing between daylight pools under S5.E07; gaps 10 and 14'.",
+     "would_change_my_mind": "Ambushes with no sound or light tell, or a slice with fewer than 3 dark threats."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The bell chamber is a clear 22 x 22 square, 13 high, with an unbroken plank floor. Roof-hole blades shelter you from the brood, and the bell frame gives the Dive a perch. Dread builds from sinking the tower to the Lord seen beyond the Veil to one harmless toll.",
+     "spot": "S5.E16 D2; S5.V06 D3; S5.R20-S5.R22",
+     "evidence": "Sheet 9 S5: 'bell chamber 22 x 22 clear, 13 high, plank floor without holes'; 'Dread: guano drips, the brood chitters, a clank every 6 s'; 'rears and tolls once, harmless'.",
+     "would_change_my_mind": "Pillars or holes in the arena, or the 8-unit Talon Hop and 6-unit lunge leaving no room to move in 22 x 22."}
+   ],
+   "unverified_for_3d": ["Room to move against the Talon Hop and Barb Thrust", "Brood pressure during Bell Toll"]},
+
+  {"judge": 8, "category": "Dressing and storytelling",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The dressing shows who lived here and what happened. The makers burned dolls and the coal-dolls still tend the fire; pour-hands were set in resin where they worked; sextons drowned holding the belfry up; two lift dolls waited 400 apart.",
+     "spot": "S1.D04 F4; S3.D03 C1; S5.D03 C7; S5.D05 F4; S6.D08 F2",
+     "evidence": "S1.D04 'hundreds of tally scratches on the door jambs; husks queued facing the door'; S5.D05 'Six cut ropes... nothing answers'; S6.D08 'two dolls 400 apart, each waiting for the other'.",
+     "would_change_my_mind": "Dressing that states lore with no object the player can see."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every dressing row pairs a placed object with what it tells, and many also point the way: the set hands in the ford point at a secret, a skull marks the trip-line, and gnawed bores warn of the Gnawer before you meet it.",
+     "spot": "S3.D02 C6; S5.D06 D4; S4.D07 F3; S1.D07 F1",
+     "evidence": "S3.D02 '14 sack-doll hands... all reaching west | they point to Q03'; S4.D07 'crystal husks eaten hollow | The Gnawer's sign, before you meet it'; S1.D07 'one pale strand of web drifts down'.",
+     "would_change_my_mind": "More contradictions like the bell, which the death text sends 'into the SW blade' (D2) while S5.D09 places it at D1."}
+   ],
+   "unverified_for_3d": ["Whether small props (tallies, handprints, scratched HEM) read in pooled glow"]},
+
+  {"judge": 9, "category": "Architecture and support",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The few built pieces have distinct silhouettes and are framed at distance: the kiln dome with its ring of glowing ports is seen at 48, and the squat hipped-roof belfry is seen whole in one blade, set against S4's needle spires.",
+     "spot": "S1.A01 F3 (S1.V01); S5.A01 D2 (S5.V01); S4.A01-S4.A04",
+     "evidence": "S1.V01 'the dome crown and its ring of glowing ports at 48'; S5.V01 'The whole tower in one blade'; S5 sheet 6 'L53: a squat square tower, hipped roof, no spires'.",
+     "would_change_my_mind": "A structure seen from over 50 with fewer than three real H14 uses, or two landmarks sharing a silhouette."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "The Shroud cannot stand. It leans 7 degrees south over the pit, but its only cables run south, over the spine near the south lip, down to the knot. Nothing pulls it north, so it would fall at once and the knot would hold nothing.",
+     "reason": "A drawbridge has to be held from behind its hinge. Here the hinge is on the north lip while the restraint sits south, on the same side as the lean. As specified, the signature set piece cannot work.",
+     "spot": "S2.A02 and S2.C01, Spine Hall C4",
+     "evidence": "S2.A02 'base selvedge... on the north lip; before: leans 7 deg south, held by two cables 0.3 thick over the spine to the knot'; S2.C01 spine 'runs E-W 2 in from the S lip'; knot shelf on the south-west rib.",
+     "would_change_my_mind": "The cables run north from the Shroud's top over a rib or knuckle behind the hinge, then to the knot. Separately, S5.A01's tower, 80% of it hung on four bracketed cables, needs a credible load path."}
+   ],
+   "unverified_for_3d": ["The S1.A01 corbelled dome (20 span, 10.5 high) under its iron hoops", "How the fallen Shroud bridge sags and stays anchored"]},
+
+  {"judge": 10, "category": "Readability and boss runback",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every lethal hazard has a tell read at 6-30, and no slice has a dark gap over 14. Enemies carry their own light or glint: button eyes at 6, the copper helm at 8, Watcher candles at 25-30, the Gabbion's coal flaring on each exhale.",
+     "spot": "Sheet 7 tell columns; S1.ET01; S5.ET04; S3.ET02; S1.ET02; sheet 3-4 glow notes",
+     "evidence": "S1.ET01 'button eyes glinting at 6'; S5.ET04 'Copper helm glints at 8'; S3.ET02 'candle seen from 30'; metrics max_dark_gap 12-14 in S1-S5; S6 'Largest dark gap 13'.",
+     "would_change_my_mind": "A tell that relies on darkness inside the darkest stretch; S2.E06's 'dark unlit patch' at S2.R09 is the one to check."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The Lord's runback is 29 railed units from pin cushion 2 to the Veil, with no enemies, drops or traps; the windlass enemies wait 20 away on a dead end. The mini-boss runbacks are 30 and 68, over railed walks.",
+     "spot": "S5.R19 E3 -> S5.R21 D3; S3.R15 G2 -> S3.R17; S4.R19 E4 -> S4.R22",
+     "evidence": "S5: 'pin cushion 2 (S5.R19) to the Veil, railed: 29 units, 0 enemies, 0 drops, 0 traps'; S4: '68 from the Clock Cushion... no enemies, no drop over 3, no trap'; S3: 'Runback 30 from PC2'.",
+     "would_change_my_mind": "If S5.E15's crows on the tower eave come within aggro 8 of the railed gallery after a rest."}
+   ],
+   "unverified_for_3d": ["Exact glow levels at every pool", "Whether S2.E06's dark patch reads in the D6 dark", "Crow aggro reach across the S5 slot"]},
+
+  {"judge": 11, "category": "Glimpses and terrain",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each slice has one glimpse, framed through a slit at a stop, showing something the route reaches later: the Bluefall through a 0.4 fissure (reached 165 later), the whole belfry in one blade (193 later), the kiln dome (160 later). Every other main-route line is 30 or under.",
+     "spot": "S3.V01 C4; S5.V01 B4; S1.V01 F7; S4.V01 E4",
+     "evidence": "S3.V01 'the route reaches it 165 later'; S5.V01 'Reached 193 later (S5.R17)'; S1.V01 'reached 160 later'; metrics longest_sightline 25-30 across S1-S5.",
+     "would_change_my_mind": "A second long view on the main route, or a glimpse whose subject the route never reaches."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The terrain is planned as geology at full scale: tilted shale slumped by seepage with recesses every 5-10, a roof collapse, an undercut channel, a stepped cliff, an undercut lip, charred strata in 0.3-1.2 beds, a 12-unit drop off a crumbling ledge.",
+     "spot": "S3 sheet 5 'Geology' line; S5.M01; S1.M01; S1.C03 G8; S4.M01",
+     "evidence": "S3 'C5 roof collapse; C7 old channel, walls undercut 0.6; D7 shafts; F5 stepped cliff; G3 undercut lip'; S5.M01 'tilted 10-20 deg, slumped by seepage, recesses every 5-10'.",
+     "would_change_my_mind": "Flat-walled tunnels in any slice, or the renders' tabletop props entering the sheets."}
+   ],
+   "unverified_for_3d": ["Renders S1_2 (a tiny house), S4_2 (model turrets) and S5_3 (corrugated card) drift toward tabletop; the full-scale read must be checked in 3D"]},
+
+  {"judge": 12, "category": "Arts and crafts",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every Materials row names a vocabulary material and says how it behaves: resin is glossy, tacky and creeping; web tears in 2 hits and rings when taut; bone plaster flakes to scree; cork rubble trickles grit before it falls; jute roots fray and tighten.",
+     "spot": "RW; S2.M01-S2.M02; S3.M02; S4.M03; S5.M04",
+     "evidence": "S2.M02 'tears in 2 hits; sags; drum-taut over voids (rings)'; S4.M03 'Trickles grit before it moves'; RW 'uncured resin creeps, it does not flow like water'.",
+     "would_change_my_mind": "Behaviour that contradicts the material, such as S6.M09's 'uncured resin skins' holding as membranes across a 6-wide bore."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The land itself is planned as craft: charred card strata read as black stone beyond 3 units, slate is carved cork glazed in tar, the swamp is olive poured resin over gloss-and-flock mud, and the castle is cut from the shaft's own slate.",
+     "spot": "S1.M01 B11; S3.M01; S5.M03 C7; S4.M05 D4",
+     "evidence": "S1.M01 'from 3 units or more a split face reads as black stone'; S5.M03 'olive poured resin... over mud_wet (gloss over dyed sawdust flock)'; S4.M05 'Cut from the shaft's own slate'.",
+     "would_change_my_mind": "Any row planned as real rock, soil or water with craft dressing laid on top."}
+   ],
+   "unverified_for_3d": ["Whether the S1.M01 fluting only shows within 1.5 units", "Honey-like amber drips in renders S1_2, S3_3 and S5_3, which no sheet asks for"]},
+
+  {"judge": 13, "category": "Enemy design and enemy placement",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every enemy is a user cast figure, or an elite grown from one in cast materials, and every move has a physical tell. An area-wide rule keeps the Watcher's flare as the alarm only, and the slice twists are memorable.",
+     "spot": "Sheet 8, all slices; WT; S3.ET03; S5.ET01; S2.ET03",
+     "evidence": "WT 'The candle flare always means the alarm and nothing else'; S3.ET03 'Blind, hunts prints'; S5.ET01 'never enters a daylight blade'; S2.ET03 'web heaves 0.7 s... no knockback'.",
+     "would_change_my_mind": "Cast tells that change between slices with no visible variant: the Grunt's overhead drops from 1.0 s (S1.ET01) to 0.7 s (S3.ET01, S4.ET01)."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "The area's first Sap-Mite is a twist, not a teach. S2.E06 lies under web in S2's darkest stretch, and its only tell is a dark unlit patch. No Sap-Mite comes before it (S1 has none), and S2's reading test, S2.E13, comes 240 units later.",
+     "reason": "For a new enemy type, teach-test-twist runs backwards, and the first meeting is placed where its tell is hardest to see. Its 35% lunge can land before the player has learned the read.",
+     "spot": "S2.E06, D6, S2.R09 (dark gap R09-R10)",
+     "evidence": "S2.E06 'twist: under web in the dark gap'; S2.R09 'into the darkest stretch; Sap-Mite S2.E06 under the web'; S2.ET03 'dark unlit patch 2 wide'; S2.E13 'reading test' at G3 (S2.R22).",
+     "would_change_my_mind": "A lit teaching Sap-Mite before D6 (for example near the E7 teach bowl), with S2.E06 kept as the later twist."}
+   ],
+   "unverified_for_3d": ["Combat timing of every tell", "Whether the 0.7 s heave reads in the D6 dark", "Whether per-slice Grunt and Sap-Mite stat differences read as variants"]},
+
+  {"judge": 14, "category": "Friendly NPC and pin cushions",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Teasel is memorable: one button eye and one socket stitched shut, needle fingertips, unpicking cocoons. She is useful: she teaches the thrum, sells bulbs, hints at the knot and trades a buckler for Hem's gauntlet. She sits at a cushion you keep returning to, then leaves only her bobbin.",
+     "spot": "Teasel at G6 (Moth Nook), S2 sheet 10",
+     "evidence": "'Soft, now. Walk soft. The web carries every step to something that listens.'; with S2.I07 'gives S2.I08; on next rest only her bobbin remains'; S2.D06 '30 emptied cocoons laid in rows round Teasel'.",
+     "would_change_my_mind": "If her quest item S2.I07 sits behind an elite most players miss, with only a draught as the tell (S2.Q01)."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each cushion follows a gauntlet and is staged as relief: a cool room behind a lever grate, the brightest place in S3 under the fall, the first walls and candlelight in S4, a mossy dead end under daylight in S5. Pairs sit 75-216 apart by route, never under 60.",
+     "spot": "S1.R08 I10; S3.R10 F6; S4.R08 D4; S5.R09 C5; S5.R19 E3",
+     "evidence": "S1 'the lever grate lifts on the first cool, quiet room'; S3 'the slot blazes'; S4 'the first walls and candlelight after 158 units and four fights'; spacing 75, 145, 138, 216 (96 by S4.Q03), 208 (87 by S5.A06).",
+     "would_change_my_mind": "Two cushions under 60 walking apart, or a cushion inside an enemy's sightline."}
+   ],
+   "unverified_for_3d": ["Felt relief of each cushion's glow and sound", "Whether the S2 Moth Nook to S3 PC1 stretch (about 315) feels too long"]},
+
+  {"judge": 15, "category": "Mini-boss and main boss",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each boss grows out of its slice's story and materials. Slabback wears the slabs prised from the Bluefall stair; the Gnawer has crystal grown through its shell and the colliers' chain on its tusk; the Lord carries the stolen bell and its brood. Every attack has a tell and a punish.",
+     "spot": "S1.E11 F3; S3.E11 E2; S4.E11 D3; S5.E16 D2",
+     "evidence": "S3.D01 'two empty sockets where Slabback prised slabs off'; S4 'the left in the colliers' rusted chain collar'; S5 table: 'Carrion Dive... 2.2 s, beak stuck'; every move row lists tell and punish.",
+     "would_change_my_mind": "An attack with no tell, or a grab or unblockable move with no punish."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Targets suit a starting area and are designed in: the elite in 1-3 tries using S1's lessons, Slabback 2-3, the Gnawer 1-4, the Lord 3-8. The Lord's tells are 0.6 s or more, only its Dive passes 30%, and punish windows are 1.2 s or more. Its death (toll, bell, veil, daylight) earns the win.",
+     "spot": "Sheet 9: S1.E11, S3.E11, S4.E11, S5.E16 'Tuning' and 'Death'",
+     "evidence": "S5 'Tuning (3-8 tries): tells 0.6 s or more; only the Dive passes 30%; no grabs; punish windows 1.2 s or more; 3-4 minutes'; S4 'Target: 1-4 tries'; S1 'Difficulty: 1-3 tries'.",
+     "would_change_my_mind": "If the Gnawer's 55% drop slam (more than any single Lord hit), or a +3 weapon reachable by S2, pushes the curve off target."}
+   ],
+   "unverified_for_3d": ["True try counts for every boss", "Effect of a +3 weapon on bosses tuned at +2"]},
+
+  {"judge": 16, "category": "Item design and item placement",
+   "verdicts": [
+    {"q": 1, "verdict": "RED",
+     "worst_problem": "The weapon movesets are not distinct. The S1 Stoker's Poker heavy ('hook and wrench... drags a shield aside') is the S4 Gnawer's Mandible heavy ('hook that drags a shield aside'). Four of ten weapons have a hook-pull heavy, and four are slow mauls.",
+     "reason": "Two weapons share a heavy almost word for word, and the roster leans on two archetypes, so loot stops feeling fresh. The armour trade-offs and descriptions are otherwise strong.",
+     "spot": "S1.I02 G9 vs S4.I02 D3; also S3.I05, S5.I06; mauls S2.I03, S4.I06, S5.I03, S6.I01",
+     "evidence": "S1.I02 'Heavy: hook and wrench (1.2 s) that drags a shield aside'; S4.I02 'heavy: hook that drags a shield aside'; S3.I05 'hook-and-drag'; S5.I06 'barb hook pulls'.",
+     "would_change_my_mind": "A unique heavy or skill for the Mandible, and one maul swapped for a different weapon class."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "The +3 cap is reachable at S2.R05. S1.I04 (one pin, to +1) plus S2.I05 (two pins, +1 and +2) give three pins, so the seven later pins do nothing for the main weapon, and the Lord's trident (base equal to +3) is no step up.",
+     "reason": "Upgrade rewards for exploring go flat after S2, while the plan tunes the S3-S5 bosses at +1 or +2.",
+     "spot": "S1.I04 H7; S2.I05 G7; S5.I06 D2",
+     "evidence": "S1.I04 'one weapon to +1'; S2.I05 'Steel Pins x2 | weapon +1 and +2'; S5.I06 'Base equals a +3 standard weapon; no upgrades'; Slabback '18 at +2'; later pins S3.I03, S3.I04, S4.I04, S4.I08, S5.I01.",
+     "would_change_my_mind": "A stated pin cost per level (for example 1/2/3) that puts +3 at S4 or later, or fewer early pins."}
+   ],
+   "unverified_for_3d": ["Real item balance and damage numbers"]}
+ ]}
