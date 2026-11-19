@@ -243,3 +243,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - the S4.E03 drop-down grunt's tell;
   - the S1/S4 shared breath and the kick-ladder repeats (both still with the user).
 - **Fix agents:** six fresh agents (S1-S6), each on Haiku 5.5 at max effort, cap 70.
+- **S3 fix agent (F4.08, F4.09):** applied, 18 calls, full reread (lines 1-170 and 171-end), 0 FAIL, 3074 of 3300 words, no trims.
+  - F4.09: S3.I04 goes from 2 pins to 1, so 5 pins come before Slabback, which buys +2 at most under S2's cost rule. The coordinator confirmed the rule at S2 line 254.
+  - F4.08: S3.I01 is now a brass seed.
+  - **Process issues the agent reported:** it ran `ls` once on `refs/`, outside its read set, and opened nothing from it. It made two mistaken `send_message` calls with placeholder arguments; one was denied and one failed, so nothing was sent. The coordinator records both and found no effect on the slice.
+  - Coordinator note: the new S3.I01 flavour says "wedged in the web" in a resin cave. This is left for the judges.
