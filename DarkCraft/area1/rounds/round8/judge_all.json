@@ -1,0 +1,62 @@
+{"round": 8, "categories": [
+  {"judge": 3, "category": "Interesting paths and secrets",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every slice branches off the route into optional detours with real risk, and it also has a true route choice and looping shortcuts.",
+     "spot": "S5 D5 (S5.R10/S5.Q03); S2 C4 (S2.Q02); S4 H4 (S4.Q02); S3 H3 (S3.Q05); S1 G7 (S1.Q02)",
+     "evidence": "S5.R10 'over it (lit) or under (S5.Q03)'; S2.Q02 crest 'no rail, 52 over pit'; S4.Q02 '1.8 running gap' over a 30-deep shaft; S3.Q05 baited slab '4 from the lip'; S1.Q02 spur on crumble strip; loops S1.Q04, S3.A03, S4.Q03-Q04, S5.A06-A07, S6.Q01.",
+     "would_change_my_mind": "A slice whose optional entries are only pickups on the route with no branch, or a listed detour that its map does not draw."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "The S6 brake stop is a hidden detour you fight for, and its only reward is a key with no combat effect. The key opens a hatch to a note that mostly repeats the flare-means-alarm rule the player has known since S1.",
+     "reason": "The cost is a fight with three crows over the bore. The pay is a lore line the reveal already gets across, so the one hidden path on the signature ride gives nothing tangible.",
+     "spot": "S6 D3/E3, S6.Q02 and S6.I02 (landing S6.A04, -93); hatch at S6.R10",
+     "evidence": "S6.I02: 'No combat effect; the cost is the brake stop's three crows'; S6.Q02 reward: the hatch 'where the keeper's last log and the door weights show'; WT: 'The candle flare always means the alarm and nothing else.'",
+     "would_change_my_mind": "A tangible reward within the H9 cap in the niche or hatch (talisman, pins, thread) alongside the log, or a log that reveals something the reveal does not already say."}
+   ],
+   "unverified_for_3d": ["Whether tells like S1.Q01 smoke drift (6), S2.Q04 blue sheet and S3.Q03 pointing hands actually get noticed", "Feel of the S2.Q02 unrailed crest and the S4.Q02 running gap", "Timing and readability of the S6.Q02 mid-ride brake"]},
+  {"judge": 9, "category": "Architecture and support",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each built landmark has its own silhouette and a framed long read lit by its own glow, even under the 30 sightline cap. The castle reads in pieces, as the user ruled.",
+     "spot": "S1 F3 (S1.A01, S1.V01); S4 E3/E4 (S4.A04, S4.V01); S5 D2 (S5.A01, S5.V01); S6 E5-E2 (S6.A01)",
+     "evidence": "S1.V01 shows 'the dome crown and its ring of glowing ports at 48'; S4.V01 lone tower candle 48 up through the chockstone crack; S5.V01 'The whole tower in one blade'; L53 'a squat square tower, hipped roof, no spires; S4's castle is needle-spired'.",
+     "would_change_my_mind": "A built landmark with no far read, or two landmarks whose silhouettes repeat."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "The south gangway, the only way to the boss, is 4.5 long across a 4.5-wide slot, so its free end has no bearing in its rock notch. Before the sink, nothing is listed to hold it at 50 degrees; only the north bridge has chains.",
+     "reason": "A span that only exactly meets the gap cannot sit in a notch. The pre-sink pose has no hanger or prop, and the north bridge copies the same short span.",
+     "spot": "S5 D3, S5.A03 (S5.R18, S5.R21); also S5.A08 at D1",
+     "evidence": "S5.A03 '4.5 x 2.6, rails 0.7 | Hinged on iron straps; free end drops into a rock notch'; S5.H06 slot '4.5 wide'; S5.C01 'slot 4.5'; S5.R18 'gangway at 50 deg'; S5.A08 'As S5.A03, on chains'.",
+     "would_change_my_mind": "A gangway at least about 5.5 long with stated bearing on the sill and 0.5 or more in the notch, plus a chain or prop for the pre-sink pose."}
+   ],
+   "unverified_for_3d": ["Whether castle 187's pieces read as one castle by glow alone", "Whether S5.V01 shows the whole 59-tall tower through a 0.4 crack", "Felt mass and scale of the S1 kiln dome in its cavity"]},
+  {"judge": 12, "category": "Arts and crafts",
+   "verdicts": [
+    {"q": 1, "verdict": "RED",
+     "worst_problem": "S5 plans paraffin glow-wax as a cold liquid. The arena's bell frame is 'dipped in glow-wax and dripping', and the wax runs across the planks into pools, but there is no flame or heat anywhere in the sump. Cold paraffin sets solid.",
+     "reason": "Wax only drips and runs while it is molten. Here it is the arena's light and floor dressing, and it behaves like water, not wax. The S5 sludge repeats the error.",
+     "spot": "S5 D2, S5.D08 and S5.M12 (also S5.M02 sludge, C7)",
+     "evidence": "S5.D08 'Empty bell frame dipped in glow-wax and dripping'; arena: frame 'drips amber onto cupped planks that run it into three hollows'; S5.M12 'Pools in hollows'; S5.M02 slip 'stiffened in amber glow-wax' that still sinks and bubbles.",
+     "would_change_my_mind": "Wax planned true to its temperature (set drip-stalactites, hardened glowing pools), or a stated heat source such as lit candles on the frame that keeps it running."},
+    {"q": 2, "verdict": "RED",
+     "worst_problem": "In the bore's crystal band, the host rock is plain 'slate' with craft crystal and foil set into it. That is real rock with craft inlays, not a vocabulary material as the land.",
+     "reason": "Every other band names its rock as a craft material; B4 alone plans realistic ground and puts the craft only in its veins.",
+     "spot": "S6 E4/E3, bore band B4 (-180 to -130), S6.M08 (S6.C02, t 53-60 s)",
+     "evidence": "S6.M08: 'B4 slate, cellophane_ice_crinkled veins, foil_aluminum_crinkled'; versus B3 'tar_enamel_black, masonry_split_face' and B6 'frost-white plaster_rock_cliff'; H2 bans 'Realistic rock, soil or water with a craft skin'.",
+     "would_change_my_mind": "B4's rock named as a craft material, e.g. S4.M01's plaster_rock_cliff washed black, matching the shaft it repeats."}
+   ],
+   "unverified_for_3d": ["Grain falloff by range (S1.M01 fluting within 1.5, S4.M01 grain at 2, 6 and 20)", "Whether luminous-pigment glow reads as land light rather than paint", "How resin, wax and flock surfaces actually render"]},
+  {"judge": 16, "category": "Item design and item placement",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each weapon has its own craft identity and a mechanic no other weapon has. Every armour piece trades something real, and the descriptions carry the story without jokes.",
+     "spot": "S1.I02, S3.I05, S4.I06, S5.I06, S6.I01; armour S1.I03, S3.I06, S4.I05, S5.I02, S6.I03",
+     "evidence": "Poker heavy 'drags a shield aside'; Gaff 'pulls a grunt or mite 2 toward you, off a slab'; Gear Maul three-tooth rolling chop; Trident 'plant and brace'; Cordwood heavy 'cancels its eruption'; Smock glue 5 s but 'Watchers see you at 20'; Coat '-10% stamina regen'; 'The colliers are not.'",
+     "would_change_my_mind": "Two weapons with the same light and heavy pattern and no unique effect, or an armour piece with no cost."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Strong pieces sit behind risk or optional fights. Healing and upgrades match the H9 caps, and every weapon is held at or below the Trident's +3.",
+     "spot": "S4 H4 (S4.Q02), S5 E2 (S5.Q04), Thimble Seeds S2.I01/S3.I01/S4.I01, S1.I05, S3.I05",
+     "evidence": "Exactly 3 Thimble Seeds, all hidden or behind the optional elite (H9 '3 + 3'); S4.I05 past 'a 1.8 running gap, then S4.H06'; S5.I05 on a ledge '26 above sludge: a fall kills'; S1.I05 'To +2, its cap' with fire math; Gaff 0.8x, cap +2; Trident 'strongest in the area'.",
+     "would_change_my_mind": "An item above the Trident's +3, a fourth Thimble Seed, or a top-tier piece lying free on the route."}
+   ],
+   "unverified_for_3d": ["Real damage balance (Spine-Knuckle Maul 1.0x on a 1.1 s light; Shingle Maul base +1 cap math; Mandible and Poker at +3 matching the Trident)", "Moveset feel and timings", "Armour value trade-offs in play"]}
+ ]}
