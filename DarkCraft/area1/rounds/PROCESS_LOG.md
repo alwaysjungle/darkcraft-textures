@@ -219,3 +219,27 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **All 7 round-3 fixes are applied.** The checker reads 0 FAIL, 151 ok (`rounds/round4/check_report.txt`).
 - **Renders:** only two prompt blocks changed since the round-3 renders (S2 frame 2, the Shroud frame; S5 frame 2, the four drums), so those two were re-rendered as is. The other 16 were copied.
 - **Judges:** a brand-new blind judge for the 8 open categories (3, 4, 9, 10, 12, 13, 15 and 16, with 15 re-opened), then a brand-new fairness judge.
+
+## Round 4 results and fix routing
+
+- **Blind judge:** 8 open categories, 8 GREEN and 8 RED. **Fairness judge:** 15 upheld, 1 downgraded (10 Q1, the S4.E05 alcove grunts have no tell), 0 struck, process_ok true.
+- **Retired this round: none.** Only category 13 was double GREEN, for the first time since a RED. This is the first round of small gain; another in round 5 triggers the restart rule (new reference images).
+- **Scoring bug fixed:** `rulings.py` re-retired category 15 on its round-1 and round-2 greens, despite the round-3 re-opening and an upheld round-4 RED. It now counts only GREEN rounds after a category's latest non-GREEN round. 15 was removed from `retired`, and the eight earlier retirements were rechecked: all still hold.
+- **Fixes (one per upheld or downgraded RED, 9):**
+  - S1: F4.02 (landmark cue);
+  - S3: F4.09 (6 pins before Slabback; fix in S3);
+  - S4: F4.04 (S4.E05 tell), F4.06 (shaft material reads as real slate), F4.07 (the mini-boss out-hits the area boss);
+  - S5: F4.03 (cradle cables hook only the east side);
+  - S6: F4.01 (the coat comes too late to use), F4.05 (cellophane cannot shatter);
+  - F4.08 (Thimble Seed has three forms) goes to S3 and S4, which match S2.I01's form, the first one found. That is a coordinator choice of the reference copy, not a design change.
+- **Hard-rule repairs (named by the fairness audit, routed as R2.03 was):**
+  - R4.01 S2.I03 has no cap and breaks H9;
+  - R4.02 S2.A02 and S2.A04 break H14;
+  - R4.03 S5.A06 breaks H14;
+  - R4.04 S1.A02 breaks H14.
+- **Not fixed (missed by all):**
+  - the S5 landmark cue gap;
+  - the Lord's tells outside the blades;
+  - the S4.E03 drop-down grunt's tell;
+  - the S1/S4 shared breath and the kick-ladder repeats (both still with the user).
+- **Fix agents:** six fresh agents (S1-S6), each on Haiku 5.5 at max effort, cap 70.

@@ -47,7 +47,10 @@ for n, name, raw, res, g in rows:
 newly = []
 for n in CATS:
     h = st['history'].get(str(n), [])
-    greens = {e['round'] for e in h if e['green']}
+    # Count only GREEN rounds after the category's latest non-GREEN round, so a re-opened category
+    # (round 3, category 15) or one that turns RED again cannot retire on older greens.
+    last_red = max([int(e['round']) for e in h if not e['green']], default=0)
+    greens = {e['round'] for e in h if e['green'] and int(e['round']) > last_red}
     if len(greens) >= 2 and n not in st['retired']:
         newly.append(n)
 if apply:

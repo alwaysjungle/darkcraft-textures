@@ -1,0 +1,83 @@
+[
+ {
+  "judge": 3,
+  "q": 2,
+  "category": "Interesting paths and secrets",
+  "ruling": "UPHELD",
+  "problem": "S6.Q03's reward, the Keeper's Winding Coat (S6.I03: +25% against blunt blows and falling debris), hangs in the loft at +45, reached after every debris fall (S6.H03, S6.H04) and the last enemy, about 15 units before the doors end the demo, so the player can never use it.",
+  "spot": "S6 F2, S6.Q03 / S6.I03 (loft at 45, off S6.R09); sheets 11.S6 and 12.S6",
+  "judge_problem": "S6.Q03's reward can never be used: the Keeper's Winding Coat (+25% vs blunt and falling debris) is found after the ride's debris and the last enemy, about 15 units before the demo ends."
+ },
+ {
+  "judge": 4,
+  "q": 1,
+  "category": "Landmarks and navigation",
+  "ruling": "UPHELD",
+  "problem": "S1's landmark, the Charcoal Kiln (S1.A01, F3), has no cue from the wake: from S1.R01 (B11) past pin cushion 1 to S1.R09 (I9), about 110 units, nothing points to it. The first cue is S1.D03's coal-hauling path at H8 (S1.R10, cumulative 120), then the glimpse S1.V01 at S1.R13 (150).",
+  "spot": "S1.R01-S1.R09 (B11 to I9); sheets 4.S1 and 13.S1",
+  "judge_problem": "S1's landmark, the Charcoal Kiln, cannot be placed for the first 140 of 350 units: no sightline, glow, sound or cue points to it until the glimpse at S1.R13."
+ },
+ {
+  "judge": 9,
+  "q": 2,
+  "category": "Architecture and support",
+  "ruling": "UPHELD",
+  "problem": "The Sunken Belfry's cradle cannot hold it: all four cradle cables wind on drums on the east windlass platform and run down the chimney slot and back, and the only other support is the NE corner wedge. Nothing carries the west half of a 25-wide, 59-tall masonry tower, so it would tip west.",
+  "spot": "S5.A01 D2, S5.A02 E2, section S5.C01; keep S5.V01, S5.D01, S5.D07, S5.Q04 and prompt K02 in agreement (H10)",
+  "judge_problem": "The Sunken Belfry's cradle cannot carry it: all four cables wind on drums on the east platform and loop back to them, so they can only hook the east side of a 25-wide, 59-tall masonry base; nothing carries the west half."
+ },
+ {
+  "judge": 10,
+  "q": 1,
+  "category": "Readability and boss runback",
+  "ruling": "DOWNGRADED",
+  "problem": "S4.E05, two Scraps-Grunts in the unlit alcoves of the guard hall (a listed dark threat), wake when the doll comes within 4 and have no glint or sound tell. Their only telegraph is the club raised 1.0 s, which cannot be seen in the dark (the same flaw fixed for S2.E07 and S2.E12 in round 3). Add tells, not light, so S4 keeps its 4 dark threats.",
+  "spot": "S4.E05, D4, -466 (guard hall at S4.R09); sheets 3.S4 and 8.S4",
+  "judge_problem": null
+ },
+ {
+  "judge": 12,
+  "q": 1,
+  "category": "Arts and crafts",
+  "ruling": "UPHELD",
+  "problem": "S6's ice crusts are crinkled cellophane (S6.M09), yet they shatter like glass into chiming shards that hit for 25% with a 1 s stagger (S6.H04); cellophane creases and tears, it does not shatter.",
+  "spot": "S6.M09, S6.H04 (E2, -28 to 22), S6.D01; keep a 1.6 s audible tell, the growing shadow and S6.I02's 3 s shadow",
+  "judge_problem": "S6's ice crusts are crinkled cellophane, yet they shatter like glass into chiming shards that hit for 25%; cellophane creases and tears, it does not shatter."
+ },
+ {
+  "judge": 12,
+  "q": 2,
+  "category": "Arts and crafts",
+  "ruling": "UPHELD",
+  "problem": "S4.M01, the shaft's land, is planned only with slate's behaviour ('wet-dark, sharp cleavage; breaks into slabs') and shows no plaster grain at any range, so plaster_rock_cliff is just a label on realistic slate (H2).",
+  "spot": "S4.M01 (D4), sheet 5.S4",
+  "judge_problem": "S4's shaft, the slice's whole land, is planned as real slate with plaster as a painted label: its behaviour is pure slate, and no plaster or cork grain shows at any range."
+ },
+ {
+  "judge": 15,
+  "q": 2,
+  "category": "Mini-boss and main boss",
+  "ruling": "UPHELD",
+  "problem": "The S4 mini-boss outhits the area boss. The Lode-Gnawer's Burst + drop slam deals 55% and its Burrow charge 40%, on a court with three lethal 2.0 parapet gaps (and a 5-wide lethal edge in phase 2). The Carrion Lord's biggest single hit is the 45% Dive, on a floor with no holes. So the difficulty curve peaks at S4 and the Gnawer's 1-4 try target is at risk.",
+  "spot": "9.S4 S4.E11 (D3, crown court): Burst + drop slam and Burrow charge rows",
+  "judge_problem": "The curve peaks at the S4 mini-boss, not the area boss: the Lode-Gnawer slams for 55% and charges for 40% beside lethal gaps, while the Carrion Lord is capped so only its Dive (45%) passes 30%."
+ },
+ {
+  "judge": 16,
+  "q": 1,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "One item has three contradictory forms and texts: the Thimble Seed is a brass seed (S2.I01), a drop of glow resin (S3.I01) and hammered copper (S4.I01).",
+  "spot": "11.S2 S2.I01 (D1), 11.S3 S3.I01 (A6), 11.S4 S4.I01 (F3)",
+  "judge_problem": "One item has three contradictory forms: the Thimble Seed is a brass seed (S2.I01), a drop of glow resin (S3.I01) and hammered copper (S4.I01)."
+ },
+ {
+  "judge": 16,
+  "q": 2,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "Steel Pins reach the +3 cap before the first mini-boss. S1.I04 (1), S2.I05 (2), S3.I03 (1) and S3.I04 (2) make 6, which buys +1, +2 and +3 under S2's cost rule, yet Slabback is tuned for a +1 or +2 weapon (9.S3). The S4-S5 pins and the Trident, which equals a +3 standard weapon, then give no step up.",
+  "spot": "S3.I04 (G4, S3.Q04) and S3.I03 (C3); the cost rule in 11.S2; Difficulty in 9.S3. Keep a real reward in S3.Q04",
+  "judge_problem": "Steel Pins reach the +3 cap before the first mini-boss: S1.I04, S2.I05 x2, S3.I03, S3.I04 x2 make 6, which buys +1, +2 and +3, yet Slabback is tuned for +1/+2."
+ }
+]

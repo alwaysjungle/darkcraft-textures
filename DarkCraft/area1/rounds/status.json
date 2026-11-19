@@ -110,6 +110,18 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 4,
+    "raw": [
+     "GREEN",
+     "RED"
+    ],
+    "final": [
+     "GREEN",
+     "RED"
+    ],
+    "green": false
    }
   ],
   "4": [
@@ -148,6 +160,18 @@
      "GREEN"
     ],
     "green": true
+   },
+   {
+    "round": 4,
+    "raw": [
+     "RED",
+     "GREEN"
+    ],
+    "final": [
+     "RED",
+     "GREEN"
+    ],
+    "green": false
    }
   ],
   "5": [
@@ -326,6 +350,18 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 4,
+    "raw": [
+     "GREEN",
+     "RED"
+    ],
+    "final": [
+     "GREEN",
+     "RED"
+    ],
+    "green": false
    }
   ],
   "10": [
@@ -357,6 +393,18 @@
     "round": 3,
     "raw": [
      "RED",
+     "GREEN"
+    ],
+    "final": [
+     "RED",
+     "GREEN"
+    ],
+    "green": false
+   },
+   {
+    "round": 4,
+    "raw": [
+     "GREEN",
      "GREEN"
     ],
     "final": [
@@ -440,6 +488,18 @@
      "STRUCK"
     ],
     "green": false
+   },
+   {
+    "round": 4,
+    "raw": [
+     "RED",
+     "RED"
+    ],
+    "final": [
+     "RED",
+     "RED"
+    ],
+    "green": false
    }
   ],
   "13": [
@@ -478,6 +538,18 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 4,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ],
   "14": [
@@ -530,6 +602,18 @@
      "GREEN"
     ],
     "green": true
+   },
+   {
+    "round": 4,
+    "raw": [
+     "GREEN",
+     "RED"
+    ],
+    "final": [
+     "GREEN",
+     "RED"
+    ],
+    "green": false
    }
   ],
   "16": [
@@ -568,10 +652,23 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 4,
+    "raw": [
+     "RED",
+     "RED"
+    ],
+    "final": [
+     "RED",
+     "RED"
+    ],
+    "green": false
    }
   ]
  },
  "notes": [
-  "Round 3: category 15 re-opened. Its round-2 retirement was conditional on F2.08 keeping the bosses' +1/+2 tuning true; the round-3 fairness judge found 6 Steel Pins before Slabback (enough for +3)."
+  "Round 3: category 15 re-opened. Its round-2 retirement was conditional on F2.08 keeping the bosses' +1/+2 tuning true; the round-3 fairness judge found 6 Steel Pins before Slabback (enough for +3).",
+  "Round 4: rulings.py had re-retired 15 on its round-1/2 greens despite the round-3 re-opening and a round-4 upheld RED; fixed to count only greens after the latest non-GREEN round, and 15 removed from retired."
  ]
 }
