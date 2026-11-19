@@ -405,3 +405,14 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **User ruling 9 triggers** (2 or fewer retired), so the loop restarts with new reference images. F6.01-F6.03 are recorded and not routed.
 - **User interrupt during the fairness run:** the agent's transcript and output were checked first (L75, L80). The judge had already written `fairness.json` (05:56:18Z) and reported, so nothing was lost.
 - **Lessons applied:** the user's A1S lessons are conformed in `rounds/RUN_RULES.md`. New tool `tools/spend_audit.py` prices calls (L84); the first price-weighted audit is in `rounds/COST_LOG.md`.
+
+### User ruling 13 (round 6): finish the map, do not restart
+- The user: "be ambitious finish up the map". This overrides ruling 9's restart trigger: there are no new reference images and no restart, and the loop continues to the finish.
+- **Round-6 routing:**
+  - F6.01 S6: the secret's reward, as a concept change.
+  - F6.02 S5: the belfry's load path, as a concept change (fifth round); it carries R6.02, removing "(was -354)".
+  - F6.03: one problem, glow with no glowing material. It is routed to S2 (the judged spot) and to S4.M02 and S6.M03, the same flaw that the fairness judge named in those slices (L68: fix the shared rule once, everywhere it breaks).
+  - R6.01 S3: the heavy hit counts 1.7 against the area-wide 2 (a sheet disagreement across slices).
+- **Not routed (design calls in categories that passed this round):** the boss damage ladder and the S2/S5 knotted ropes.
+- **Fix brief (lean, L11/L83):** builders read the bible, their brief and their slice. They read STYLES.md and CAST.md only when a fix needs them, and every spot comes with line numbers.
+- **Agents:** five fresh agents (S2-S6), each on Haiku 5.5 at max effort (ruling 5; the user has not yet answered on high effort), cap 70.

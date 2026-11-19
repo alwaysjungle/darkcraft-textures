@@ -1,0 +1,3 @@
+### F6.03 (judge 12, Q1 (Arts and crafts), downgraded)
+- **Spot:** S2.M04 (line 155), S2.M05 (line 156), every glow line and tell that cites them (the pit tells, S2.Q04's blue-filament tell)
+- **Problem and what the fix must achieve:** S2's glow comes from violet-tinted wax fungus (S2.M05) and plain cotton filaments (S2.M04), and neither names a material that glows. Round 5 downgraded S5's sludge for exactly this flaw (F5.02). S3.M02 and S5.M02 solve it by naming a luminous pigment. Give each glow source a material that glows. Keep every pit tell readable at 8 (route safety), and keep S2.Q04's false-curtain tell distinct from the ordinary glow: today it reads "blue, not green" while S2.M04 already gives "green and blue light".

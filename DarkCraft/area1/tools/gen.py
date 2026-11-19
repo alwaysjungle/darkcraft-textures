@@ -87,7 +87,7 @@ You are the lane designer for slice {s} of the first area of DarkCraft. The chan
 
 {BLIND.format(s=s)}
 
-**Read first:** the bible, STYLES.md, CAST.md (the user's enemy and boss figures), your brief and your current slice file `{A}/slices/{s}.md`.
+**Read first:** the bible, your brief and your current slice file `{A}/slices/{s}.md`. Read STYLES.md only if a fix changes how something looks, and CAST.md (the user's enemy and boss figures) only if a fix changes an enemy or boss (lean brief, lessons L11/L83). Each fix lists the line numbers of its spots: start there, and do not search the repo.
 
 **Your fixes** (apply every one, and nothing else beyond what each fix needs):
 
