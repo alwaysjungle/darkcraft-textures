@@ -156,3 +156,4 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - **S5:** it had edited the death line for R2.03 but had not added the change-log entry or done the reread. The coordinator restored S5 to its committed state, discarding the unverified edit, and a fresh S5 agent runs from the start.
   - **S2:** it had read its inputs and made no edits. A fresh S2 agent runs from the start.
   Both fresh agents are on Haiku 5.5 at max effort with the same prompts.
+- **S5 repair R2.03 (fresh agent):** S5.D09 moved from D1 to D2, so the mouth-up bell now lies in the SW blade where the death line rolls it. The death line is unchanged. To hold the cap (2998 words), the row lost "in daylight" (the SW blade is a daylight blade) and "a fern in the fissure"; the change log lists the fern. 14 calls, with the full reread (lines 1-170, 171-340 of 333), and 0 FAIL.
