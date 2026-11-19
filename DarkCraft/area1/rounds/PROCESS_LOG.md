@@ -263,3 +263,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - F4.01: the Winding Coat (S6.I03) moves to a den peg (C7) on the Q01 window route, before the hall and the ride. **The loft secret S6.Q03 and its ladder are removed** (the loft held only the coat), and A02's H14 options are now (a), (e) S6.V04 and (f).
   - F4.05: the ice crust becomes cellophane that creases and tears into flaps; the tell is a 1.6 s crackle; damage drops from 25% to 15%, since a torn sheet wraps rather than stabs.
   - Both are within the fixes' scope as the agent read them. The removal of a secret is noted for the judges of category 3.
+- **S2 fix agent (R4.01, R4.02):** applied, 13 calls, 0 FAIL, 3295 of 3300 words.
+  - R4.01: S2.I03 drops to 1.0x blade damage, capped at +2 (H9).
+  - R4.02: S2.A02 lists (a) R15, (c) new S2.Q06 and (e) new S2.V08; S2.A04 lists (b), (e) V05 and (f) Q05.
+  - Trims were listed (flavour in items, dressing, sightlines, materials, Teasel, Moth Nook).
+  - **Reread:** it did the full sequential reread (lines 1-180, 181-end) after its main edits. That reread found that its own trim had dropped the S2.D04 row (Ossuary: 9 twig swords) and "two guy-lines" from S2.A05. Its last command restored both and reworded its change-log lines, then re-ran the checker and grepped the changed lines. Those restorations were the only edits after the reread. The coordinator accepts this as the reread working, and notes it.
