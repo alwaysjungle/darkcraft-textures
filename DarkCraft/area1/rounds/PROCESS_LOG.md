@@ -248,3 +248,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - F4.08: S3.I01 is now a brass seed.
   - **Process issues the agent reported:** it ran `ls` once on `refs/`, outside its read set, and opened nothing from it. It made two mistaken `send_message` calls with placeholder arguments; one was denied and one failed, so nothing was sent. The coordinator records both and found no effect on the slice.
   - Coordinator note: the new S3.I01 flavour says "wedged in the web" in a resin cave. This is left for the judges.
+- **S4 fix agent (F4.04, F4.06, F4.07, F4.08):** applied, 18 calls, full reread (lines 1-150, 151-300, 301-end), 0 FAIL, 3106 of 3300 words, trimmed: none.
+  - F4.04: the S4.E05 alcove grunts get sound tells (wire joints creak every 2.0 s, a gear-bolt click), heard from 8; the alcoves stay unlit (4 dark threats).
+  - F4.06: S4.M01 is plaster rock with grain at every range.
+  - F4.07: the Gnawer's biggest hit goes from 55% to 35%, under the Lord's 45% Dive.
+  - F4.08: S4.I01 is a brass seed.
