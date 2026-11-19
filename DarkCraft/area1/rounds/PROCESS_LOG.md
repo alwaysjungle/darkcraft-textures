@@ -162,3 +162,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - the sheet-4 glow line lost "S2.E02 and S2.E11 add candles" (both rows keep their candles);
   - the other trims seen are single words.
 - **Open question for the user:** S2 sits at the H12 cap, so two upheld fixes cannot land. Round 3 judging waits on the user's ruling.
+
+## User ruling 7 (round 2): word cap raised
+
+- The user chose to raise the H12 cap so that S2 has room for its two unapplied fixes. **S1-S5 go from 3,000 to 3,300 words; S6 from 2,500 to 2,750** (the same 10%; the coordinator's reading of "raise the cap for every slice", since S6's cap was never 3,000). The change is in `BIBLE.md` H12 and `tools/layout.json`. The checker still reads 0 FAIL, 151 ok.
+- A fresh S2 fix agent (Haiku 5.5, max effort, cap 70) applies F2.01 and F2.08 only (`rounds/round2/fixes_S2.md`). Its first-pass brief and prompt are kept as `fixes_S2_pass1.md` and `prompts/fix_S2_pass1.md`.

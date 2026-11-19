@@ -51,7 +51,7 @@ DarkCraft is a dark, slow, punishing action RPG in the FromSoftware tradition. Y
 - **H9 Power cap.** Demo tier: weapons at most +3, healing at most 3 + 3 Thimble charges, and no item stronger than the area boss's drop.
 - **H10 Sheets agree.** Every entity has the same ID, square and elevation in every sheet that lists it.
 - **H11 Boundaries.** Nothing in a slice sits outside its squares. Tunnel and chamber edges are natural barriers (rock, roots, chasms, resin), never invisible walls.
-- **H12 Length.** S1-S5 are at most 3,000 words each and S6 at most 2,500, not counting fenced blocks.
+- **H12 Length.** S1-S5 are at most 3,300 words each and S6 at most 2,750, not counting fenced blocks (raised from 3,000 and 2,500 by user ruling 7, round 2).
 - **H13 Top tier, every slice.**
   - **(a) The reveal.** At the top of the lift, the doors open on a vast green world showing at least 5 distinct features at once, and the demo ends there on a cliffhanger.
   - **(b) Every slice must sell the game.** It names one signature set piece the player would describe to a friend (the first row of sheet 13, marked SIGNATURE). It has one GLIMPSE (sheet 4): a crack, fissure or drop where, for a moment, the player sees something big that the route later reaches. It adds one mechanic, enemy behaviour or traversal twist that no other slice uses.
