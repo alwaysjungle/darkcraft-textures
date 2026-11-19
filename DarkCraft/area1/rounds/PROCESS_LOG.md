@@ -368,3 +368,7 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - The R07 chimney ladder is now 5.0 (20 rungs) from H11 (-615) to H10 (-610). No jump remains on the critical path (H4).
   - The sheets touched are 1, 3, 7, 8 and 11; the agent's "found, not changed" line was replaced by the R5.08 entry. The coordinator grepped for stale -616, Husk Pit and 4.0-ladder values and found none.
 - **S6 fix agent pass 2 (U5.05):** applied, 15 calls, `reread_check` PASS (last edit at call 11 of 16, then a full reread), 0 FAIL, 2555 words, trimmed: none. S6.A06 is now a hanging root over the ledge lip (0.4 thick, 12 holds). A heavy attack from the ledge cuts it, and it drops 3.0 into the root mouth as a climbable root. S6.Q01 and S6.M12 follow. No render prompt touched.
+- **S2 fix agent pass 2 (U5.02):** applied, 24 calls, `reread_check` PASS (last edit at call 21 of 25, then a full reread), 0 FAIL, 3197 words.
+  - The kick-down ladder is now a web-rope drop. A knotted rope of `thread_cotton_fine` and `cobweb_filament` (new material S2.M13) is held bundled at ledge height by one thread tie. A light attack from the ledge cuts the tie, the rope unrolls 10 to the Moth Nook, and it is climbable both ways.
+  - The sheets touched are the legend, C04, R06, R23, V05, A04, Q05 and pin cushion 1's runback line, plus sketch 3 (a render prompt). Squares, elevations, ports and route distances are unchanged.
+  - Note: commit 652129e (the S6 log) also picked up S2's edits while this agent was still running. The diff was reviewed against 8211397.
