@@ -1,0 +1,121 @@
+{"round": 5, "categories": [
+  {"judge": 3, "category": "Interesting paths and secrets",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every slice has optional branches with stated risk. S5 forces a real route choice: the lit roof with the flock, or the dark underside with a crust pit and S5.E06. Several detours hang over lethal drops for named rewards.",
+     "spot": "S5.Q03 (D5), S4.Q02 (H4), S3.Q05 (H3), S2.Q02 (C4), S1.Q02 (G7)",
+     "evidence": "S5.R10 '2.0 drop onto the fallen roof; over it (lit) or under (S5.Q03)'; S4.Q02 'Skip rail 14 over a 30-deep shaft: a 1.8 running gap'; S3.Q05 baited slab '4 from the lip'; S2.Q02 crest 'no rail, 52 over pit'.",
+     "would_change_my_mind": "A branch shown to be unreachable, or a 'choice' that rejoins with no difference in risk or reward."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each hidden path pays with an item, shortcut or vista matched to its risk, and the riskiest pay most: Thimble Seeds behind S2.Q01, S3.Q03 and S4.Q01, and a boss-prep charm on S5.Q04's lethal cable. The weakest is S2.Q06's 120 thread, a near-free pocket, so it is still proportionate.",
+     "spot": "S1.Q01 (H9), S2.Q01 (C3), S3.Q03 (B6), S4.Q01 (F3), S5.Q04 (E2), S6.Q01 (D7)",
+     "evidence": "S1.Q01 -> Stoker's Poker S1.I02; S5.Q04 -> S5.I05, which 'dulls' the Lord's brood (9.S5); S6.Q01's Cordwood Maul cancels burrower eruptions, usable on S6.E02 right after (S6.R03).",
+     "would_change_my_mind": "A hidden path whose reward has no use after pickup, or a lethal detour that pays only token thread."}
+   ],
+   "unverified_for_3d": ["whether detours look tempting from the route in real light", "how hard the S2.Q02 crest and S5.Q04 cable climbs feel"]},
+
+  {"judge": 4, "category": "Landmarks and navigation",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each slice has one named landmark and a planned cue that places it even unseen. Kiln smoke rolls down S1's route, S2's chevrons all point to the Spine, S3's beds dip toward the Bluefall, and guano and crow cries thicken toward S5's belfry. Each slice also has a GLIMPSE.",
+     "spot": "S1.A01/S1.V08-V09, S2.A01, S3.A01/S3.M01, S4.A01/S4.V01, S5.A01/S5.D10, S6.A01",
+     "evidence": "S2.A01 'every rib run and knuckle chevron in S2 points toward it'; S3.M01 'beds dip 8 degrees toward the Bluefall, a direction cue'; S1.D08 'its smoke comes down the route on every exhale'.",
+     "would_change_my_mind": "A stretch with neither landmark nor cue, e.g. if S4's mine approach (S4.R02-R06) gave no way to place the shaft."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each route is a single thread with dead-end spurs, signed by in-world shape and light: guide strands and chevrons in S2, smoke in S1, the strata dip in S3, roots and guano in S5, and lichen sway and the ember band in S6. In S4, crows blown across the Breath Flue show its lift.",
+     "spot": "S2.D10 (map g), S1.V08-V09, S3.M01, S4.E09/S4.R18, S5.D10, 4.S6 wayfinding note",
+     "evidence": "S2.D10 'GUIDE STRAND ... lit thread, never web'; S5.D10 'Guano streaks and roots thicken toward the chimney ... Wayfinding without a map'; 4.S6 'lichen sways toward the hall, ember glow marks the bore mouth'.",
+     "would_change_my_mind": "A junction with two equal-looking ways and no cue, or playtesters missing the S4.R18 flue ride."}
+   ],
+   "unverified_for_3d": ["whether the cues read at real glow levels", "whether players find the S4.R18 flue ride unaided"]},
+
+  {"judge": 9, "category": "Architecture and support",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each built landmark gets a distinct silhouette, framed at range by a glimpse: the kiln's dome and ring of glowing ports, the castle's lone candle tower and beam-walk, and the belfry's squat hipped square. L53 sets the belfry against S4's needle spires.",
+     "spot": "S1.V01 (F7), S4.V01 (E4), S5.V01 (B4), S2.V02 (C4)",
+     "evidence": "S1.V01 'the dome crown and its ring of glowing ports at 48'; S5.V01 'The whole tower in one blade'; 6.S5 'L53: a squat square tower, hipped roof, no spires; S4's castle is needle-spired'.",
+     "would_change_my_mind": "A built structure seen from beyond 30 with no defined silhouette, or a sheet-6 structure the player only walks past."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Nearly every structure states its load path to rock: the sluice's gate-rope-drum-axle-bearing-post chain, cantilever treads that bear on the one below, a door lintel with a relieving arch, the balsa frame that carries the Shroud's skin, and the belfry's share per cradle cable.",
+     "spot": "S3.C05/S3.A02, S4.A10, S6.A02, S2.A02/S2.M12, S5.A01-A02, S6.A04",
+     "evidence": "S3.C05 'gate -> rope -> drum -> axle -> bearing blocks -> posts -> solid ledge'; S4.A10 'Each tread built 0.6 into the wall, bearing on the one below, plus two iron pegs'; S2.M12 'the only part that bears load'.",
+     "would_change_my_mind": "A statics check showing S5's cradle (west horn below the course) cannot carry the belfry's west half, or that S4's rubble plug cannot span the 38-wide shaft."}
+   ],
+   "unverified_for_3d": ["silhouettes under the real glow", "whether S4.A05's steep unrailed beam and S5's sinking tower look sound in motion"]},
+
+  {"judge": 10, "category": "Readability and boss runback",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every hazard row gives a tell readable at 6 or more. Each lethal hazard follows a safe twin, and enemies in the dark carry glint or sound tells. The longest dark gap is 12-14.",
+     "spot": "7.S1-7.S6 tell columns; S2.H02/H03 (E7, G3); S3.H03 (C5, D7); S2.E07 (B6); S4.E05 (D4)",
+     "evidence": "S2.H03 'same rings and glow, 8' after S2.H02 'safe teach'; S3.H03 'first one (C5) a safe 2.5 bowl'; S2.E07 'glint ... 6, club knock ... 10'; S4.E05 sound tells 'heard from 8'.",
+     "would_change_my_mind": "A lethal hazard with a tell under 6 and no safe first encounter, or an enemy whose only tell is visual inside an unlit spot."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "The area-boss runback is 29 along a railed gallery with no enemies, drops or traps, and the windlass trio waits 20 away on a dead end. Mini-boss runbacks are 30 (S3) and 68 railed (S4). The kicked ladder cuts the S1 elite's runback to 20.",
+     "spot": "S5.R19 (E3) -> Veil (D3); S3.R15 (G2) -> F2; S4.R19 (E4) -> D3; S1.Q04 (F4)",
+     "evidence": "9.S5 'pin cushion 2 (S5.R19) to the Veil, railed: 29 units, 0 enemies, 0 drops, 0 traps. S5.E13 to S5.E15 sit 20 away on a dead end (aggro 8)'; 9.S4 'no enemies, no drop over 3, no trap'.",
+     "would_change_my_mind": "A gap in the S5 gallery rail along the runback, or S5.E15's crows aggroing from the gallery."}
+   ],
+   "unverified_for_3d": ["real visibility in tunnel darkness and the camera at blind corners", "how the runbacks feel and how long they take"]},
+
+  {"judge": 12, "category": "Arts and crafts",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every sheet-5 row names a vocabulary material and gives it behaviour true to it. Charred card shows its fluting only up close and flakes. Plaster puffs chalk and breaks along trowel scores. Jute roots fray three-ply and sag when wet. Cellophane creases, then tears. Resin creeps rather than flows.",
+     "spot": "S1.M01, S4.M01, S5.M04, S6.M09, S6.M01, RW",
+     "evidence": "S4.M01 'A struck face puffs chalk dust and breaks along the scores into pale slabs'; S5.M04 'Three-ply, fraying hairy ends; wet ones sag'; S6.M09 'ice creases, then tears into hanging flaps'.",
+     "would_change_my_mind": "A surface with no craft material, or one acting unlike its material beyond the bible's RW and spore rules (S2.H04's spore haze has no named material)."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Every landform is planned as the material itself at full scale. The castle is cut from the shaft's own plaster rock, mud is gloss over sawdust flock, loam is dyed flock and slate is carved cork glazed in tar. No row plans real rock or soil with a craft skin.",
+     "spot": "S4.M05, S5.M03, S6.M07, S3.M01, S1.M01",
+     "evidence": "S4.M05 'Cut from the shaft's own plaster rock'; S5.M03 '`mud_wet` (gloss over dyed sawdust flock)'; S6.M07 '`soil_loam_dry` (dyed sawdust flock)'; S1.M01 'from 3 units or more a split face reads as black stone'.",
+     "would_change_my_mind": "A sheet-2 or sheet-5 landform given as plain rock, soil or water, e.g. if S6.C03's 'crag bedrock' were meant as real stone."}
+   ],
+   "unverified_for_3d": ["whether grain reads as land, not tabletop, at real scale and light", "how resin, wax and cellophane look in engine"]},
+
+  {"judge": 13, "category": "Enemy design and enemy placement",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Ordinary enemies are the user's six craft figures, each with a slice twist: thrum-woken cocoons, print-hunting mites, gust-riding and daylight-shy crows. Every move lists a wind-up of 0.4 s or more, WT keeps the flare as the alarm only, and the elites are distinct craft builds.",
+     "spot": "8.S2 thrum, 7.S3 glow-prints, S4.ET04, S5.ET01, WT, S5.ET04",
+     "evidence": "S5.ET04 'Thrust: spear back 0.6 s ... bash: shoulder dips 0.5 s ... 1.2 s after the third thrust'; S5.ET01 'never enters a daylight blade'; S2.ET03 'web heaves 0.7 s ... then stuck 1.5 s'.",
+     "would_change_my_mind": "A move with no wind-up, or a figure from outside CAST.md."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Placements carry teach, test and twist roles that escalate for each figure. S5's Sentry goes E08 teach, E10-E11 test, E13 twist. S4's crows teach on a railed landing, then test in the flue. S2's mite goes from lit (E15) to a dark patch (E06) to beside a lethal shaft (E13).",
+     "spot": "8.S5 S5.E08-E13; 8.S4 S4.E06/E09; 8.S2 S2.E15/E06/E13; 8.S1 S1.E01-E07",
+     "evidence": "S4.E06 '5 x 5 railed landing; rise on gusts (teach: block, never roll)'; S4.E09 'each gust blows them across the landing (test)'; S2.E15 'teach: lit at the D7 pool rim'.",
+     "would_change_my_mind": "An attack from behind with no tell (check S1.E07 rising behind at H5), or a placement with no stated role."}
+   ],
+   "unverified_for_3d": ["telegraph timing and how the damage feels", "camera coverage of S1.E07 rising behind and of S5.E07 diving in the dark gaps"]},
+
+  {"judge": 15, "category": "Mini-boss and main boss",
+   "verdicts": [
+    {"q": 1, "verdict": "GREEN", "worst_problem": null,
+     "reason": "All five fights are craft builds tied to their slice's story, and every attack has a named tell and punish. The Lord's wind-ups run 0.7-2.0 s with 1.2-2.5 s punish windows. Slabback's lunge surfaces under a dimming circle. The Gnawer's drops show grit, then glow, on the floor.",
+     "spot": "9.S5 S5.E16 (D2), 9.S3 S3.E11 (E2), 9.S4 S4.E11 (D3), 9.S1 S1.E11 (F3)",
+     "evidence": "Lord 'Carrion Dive ... Leaps to the frame 1.5 s (hittable), screams 1.0 s, shadow circle ... 2.2 s, beak stuck'; Gnawer 'every attack from above has a 1.2-1.5 s floor tell'; Slabback 'Beached 2.5 s'.",
+     "would_change_my_mind": "A boss move with no punish window, a grab, or a boss whose story is unconnected to its slice."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Each fight's target is in range and its tuning levers are stated: Warden 1-3 tries, Slabback 2-3, Gnawer 1-4 and the Lord 3-8, with tells of 0.6 s or more, only the Dive above 30% and no grabs. The win follows the Sinking and a 29-unit runback, and ends in a staged death into daylight.",
+     "spot": "9.S1, 9.S3, 9.S4, 9.S5 Tuning and Death rows, S5.D01 (E2)",
+     "evidence": "9.S5 'Tuning (3-8 tries): tells 0.6 s or more; only the Dive passes 30%; no grabs; punish windows 1.2 s or more'; Death row: 'the bell rings once and rolls mouth-up into the SW blade ... dust settles into daylight'.",
+     "would_change_my_mind": "Playtests showing new players past 8 tries on the Lord (44 hits may run long), or the Gnawer's lethal gaps pushing it past 4."}
+   ],
+   "unverified_for_3d": ["true boss difficulty and try counts", "combat timing of tells and punish windows", "whether the Lord's 3-4 minute, 44-hit fight drags"]},
+
+  {"judge": 16, "category": "Item design and item placement",
+   "verdicts": [
+    {"q": 1, "verdict": "RED", "worst_problem": "Eight of S2's nine items have no description at all, so the warren's items carry no text that hints at the story. That includes the story key item Hem's Unpicked Gauntlet and the Thimble Seed.",
+     "reason": "FromSoft items tell their story through descriptions. S1 and S3-S6 do this, but S2's sheet leaves the description column as '-' for I01-I05 and I07-I09.",
+     "spot": "11.S2: S2.I01-S2.I05, S2.I07-S2.I09",
+     "evidence": "11.S2 description column reads '-' on every row except S2.I06 ('Squeeze, and the light goes out.').",
+     "would_change_my_mind": "Story-hinting descriptions for all nine S2 items, in the style of the S3 and S4 sheets."},
+    {"q": 2, "verdict": "GREEN", "worst_problem": null,
+     "reason": "Power stays at demo tier. Three Thimble Seeds, each behind an elite or hidden, make 3 + 3. The pins allow one +3 weapon, the mauls cap at +2 and the Trident equals a standard +3. Big items sit behind risk: the coat and pin past S4.Q02's 30-deep gap, the charm on S5.Q04's lethal cable.",
+     "spot": "S2.I01 (D1), S3.I01 (A6), S4.I01 (F3), S5.I06 (D2), S4.I05 (H4), S5.I05 (E2)",
+     "evidence": "11.S2 'level n costs n Steel Pins ... the weapon reads +2 when S2 ends'; S5.I06 'Base equals a +3 standard weapon; no upgrades; strongest in the area (H9)'; S2.I03 and S6.I01 capped at +2.",
+     "would_change_my_mind": "A weapon able to exceed the Trident, a fourth Thimble Seed, or a strong item lying on the open route with no risk."}
+   ],
+   "unverified_for_3d": ["real item balance", "how the weapon movesets feel"]}
+ ]}
