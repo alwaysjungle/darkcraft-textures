@@ -1,0 +1,8 @@
+{"slice": "S1", "source": "flagged by the round 5 S1 fix agent on its final reread (sheet 16, 'round 5 reread' line); routed by the coordinator as repair R5.08 per the round 5 fairness finding", "disagreements": [
+ {"where": "sheet 5 route table S1.R04/S1.R05, the elev block (E10, F11), the cross-sections, sheet 11 S1.I01, metrics main_route_max_drop",
+  "what": "S1.R04 (E10, -617) says 'A ledge 0.5 up holds S1.I01: jump', but S1.I01 is listed at -617 (the floor, not 0.5 up). S1.R05 (F11, -616) says 'Blind 1.0 step down into the Husk Pit', but the route column and the elev block rise from -617 at E10 to -616 at F11, so the step down has no support and metrics main_route_max_drop: 1 rests on nothing.",
+  "fix": "the smallest change that makes them agree: e.g. put the Husk Pit floor 1.0 below E10 (F11 -618 in the route table, elev block, cross-sections and any sheet that gives F11's floor) and S1.I01 at -616.5 on its ledge; or reword R04/R05 and the metric to match the grid. Keep the lesson (jump teach at R04, blind step into the pit at R05)."},
+ {"where": "sheet 5 route table S1.R06 -> S1.R07, the elev block (G11, H10), the cross-sections, any structure row for the chimney ladder",
+  "what": "S1.R06 (G11) is -615 and S1.R07 (H10) is -610, a 5.0 climb, but R07 says 'Ladder 4.0 up a hot chimney' with no step or ramp for the other 1.0, so the critical path may need a jump (H4).",
+  "fix": "the smallest change that makes them agree: e.g. make the ladder 5.0 (20 rungs at 0.25) everywhere it is given, or state a 1.0 stair at its foot, or move an elevation by 1.0 in every sheet. No jump on the critical path."}
+], "checker_fails": []}

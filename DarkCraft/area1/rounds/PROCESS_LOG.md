@@ -345,3 +345,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - R5.01: every listed cut line is back (S2.R23, Teasel's shortcut line, S2.D03, S2.D05, the story line, Teasel's intro).
   - R5.05: S2.V08 now looks down at the far wall, 10 across and 30 down to the cocoon glow; the pit floor (40 down, as S2.C01 and S2.H06 give) is out of frame. The view changed, not the geometry.
   - Note: commit 41f3ec1 held this agent's partial edits only to satisfy the turn-end hook; this entry covers the finished file.
+- **S1 fix agent (R5.04):** applied, 18 calls, `reread_check` PASS (last edit at call 15 of 19, then a full reread), 0 FAIL, 3027 words, trimmed: none. The Warden's Fork is now capped at +2, with a stated scale (+0 light 1.00, +0.20 per level, heavy counts as 2 light hits, fire adds +0.10 to each of 3 swings). At +2 it peaks at 1.50 light and 2.90 heavy, below the area drop's 1.60 and 3.20 (H9).
+  - On its final reread it flagged two gaps outside R5.04, which it logged but did not change:
+    - R04/R05 say there is a ledge 0.5 up and a 1.0 step down into the Husk Pit, but the grid rises from -617 to -616, so `main_route_max_drop 1` has no support;
+    - R07 climbs 5.0 on a 4.0 ladder (H4).
+  - **Routed now as repair R5.08** (per the round-5 fairness finding: builder flags are routed, not left for the judges). It goes to a fresh Haiku 5.5 repair agent at max effort, cap 40, with the trim and reread rules added to its brief. Findings: `rounds/round5/audit_S1.json`; prompt: `rounds/round5/prompts/repair_S1.md`.
