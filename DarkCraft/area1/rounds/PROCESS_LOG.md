@@ -295,3 +295,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - **Trims, listed by the agent:** flavour quotes on S2.I06, the S2.R23 shortcut beat ("this is where I started" and Teasel's "You came round. It always comes round."), S2.D03 "one torn open shows a burlap face", S2.D05 "half webbed over", the Warp-Mother clause in the story line, and Teasel's "gaunt ... bleached muslin".
   - **Coordinator note:** C4 has now flipped between -559 and -560 across three repairs (round 2 audit -559, R2.02 -560, now -559), because one square holds two surfaces (ledges at -560, knot shelf at -558). S2 also keeps losing story text to the word cap. Both are left for the judges and the user.
 - **Renders:** S2's prompt blocks are unchanged, so the round-5 storyboard stands.
+
+## User ruling 8 (round 5): S2's word cap raised to 3,600
+
+- S2 had lost most of its item descriptions and several story beats to the 3,300 cap, and any further fix would cut more. The user chose to give **S2 alone** 300 more words (3,600); the other caps are unchanged. The change is in `BIBLE.md` H12 and `tools/layout.json`.
+- It was made while the round-5 redo blind judge was already reading. That judge's PLAN.md was merged before the change and shows the 3,300 cap, and S2 at 3298 passes under either cap. The new room is for round-5 fixes onward.
