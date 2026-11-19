@@ -431,10 +431,24 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
     - New load path, a concept change: the foundation course stands on a two-course stone crib (2.5 x 2.5 x 3.0 blocks, bonded over 25 x 25, on bedrock at -400) that carries 100% in compression. The drums carry 0%. The lever winds in 7 of cable per drum, which draws four iron dowels, and the tower drops 6 in two lurches onto bedrock.
     - S5.Q04's cable is now a sexton's ladder (still the route to S5.I05), and S5.D07's cables are spare lines. "(was -354)" is removed (R6.02).
     - Trimmed (no tell or number lost): one rubble sentence in S5.A01 (the S5.C01 diagram keeps it) and a few words.
-- **Round 7 setup:** the only prompt changed since the round-6 renders (4463823) is S2 #1 (F6.03).
 - **Round 7 setup:**
-  - S2 #1 re-rendered (Nano Banana 2.1, the same references); the other 17 frames copied from round 6. Contact sheet and `space_plan.py --round 7` rebuilt.
+  - The only prompt changed since the round-6 renders (4463823) is S2 #1 (F6.03). S2 #1 re-rendered (Nano Banana 2.1, the same references); the other 17 frames copied from round 6. Contact sheet and `space_plan.py --round 7` rebuilt.
   - `check.py`: 0 FAIL, 151 ok (`rounds/round7/check_report.txt`).
   - Merged; the pre-judge gate confirmed 18 frames in PLAN.md.
   - `gen.py judge` and `gen.py fairness` for the open categories 3, 9, 12, 15 and 16.
   - **Judges:** a brand-new blind judge, then a brand-new fairness judge, each on the session model with no model override.
+
+## Round 7 result
+- **Blind judge** (one fresh agent, the 5 open categories): 3 G/R, 9 G/R, 12 R/G, 15 G/G, 16 R/G.
+- **Fairness judge** (fresh): 10 upheld, 0 downgraded, 0 struck, `process_ok` true.
+  - **Category 15 retires** (double GREEN in rounds 6 and 7). Still open: the flat boss damage ladder, flagged a third time, and 15 reopens if the 12 Q1 fix cuts the arena light.
+  - **Contradictions:** 3 Q2 vs 16 Q2 (S6.I02): fix once, through 3 Q2. 12 Q1 vs 15 Q1 (arena light): keep the light, change only its source (fun outranks looks).
+  - **Record gap noted:** the round-7 setup entry was one line. The detailed entry above now holds the re-render, the check, the merge, the gate and the judge launch, and the duplicate one-liner was removed.
+- **Retired:** 1, 2, 4, 5, 6, 7, 8, 10, 11, 13, 14, 15. **Open:** 3, 9, 12, 16.
+- **Routed** (one fix per upheld RED; the briefs in `round7/fixes_S*.md` use each judge's "would change my mind" text as the pass test, per the fairness advice):
+  - **F7.01 (3 Q2), S6:** the fourth round on S6.Q02's reward. Briefed as a concept change: change what the secret pays, so it is used or seen before S6.R11, and keep the ride non-lethal.
+  - **F7.02 (9 Q2), S5:** the fifth round on the belfry. Model the mechanism first: the dowels must restrain something, e.g. crib blocks on an inclined bed, with the force and the direction given.
+  - **F7.03 (12 Q1), S5:** re-source the arena glow from the dipped bell frame and add a D2 materials row. Also give the Carrion Dive ring and the Roof Rake dust their own sources (the same flaw everywhere it breaks, L68), and add the slot squares to S5.M02 (both fairness notes). Keep the three pools 3-6 across.
+  - **F7.04 (16 Q1), S4:** give the Gear Maul its own timed light string and a story description.
+- **Escalation rule (fairness advice):** if F7.01 or F7.02 comes back RED again, take it to the user instead of running a sixth pass.
+- **Builders:** Haiku 5.5 at max effort (ruling 5), launched from pre-fix commit cc0bf4a.
