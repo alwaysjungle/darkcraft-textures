@@ -1,0 +1,8 @@
+### F7.01 (judge 3, Q2 (Interesting paths and secrets), upheld)
+- **Spot:** S6.Q02 (line 225), S6.I02 (line 217), the twist paragraph (line 185), S6.H03 and S6.H04 (lines 182-183), S6.A01 (line 169), S6.C04 niche section (lines 106-109), S6.C02 ride rows (lines 62-73), S6.R07 and S6.R11 (lines 127, 131); change log entries for S6.I02 (lines 284-295).
+- **Problem and what the fix must achieve:** The brake-catch secret S6.Q02 pays S6.I02, a talisman whose only effect cancels ride debris that cannot kill, in the last ~35 s before the demo ends, at a cost of 5% max health. The hidden path has no real reward. **This is the fourth round on this reward** (thread, shard damage, crow's sight, crow's catch all failed for one reason: after the boss, S6 has nothing left to spend or survive). So **change what the secret pays; do not reword the effect again.** The pay must be something the player uses or sees before the demo ends at S6.R11, for example:
+  - a key or lore item that opens something at the top (the winding room S6.A02 or the door line), giving an extra view, room or story beat on the way out;
+  - or a reward that carries weight in the demo (thread with a use, a Steel Pin with a use).
+- **Pass test (the judge's words):** "A niche reward that carries weight in the demo (thread, a Steel Pin, a lore key), or a place after -93 where the skull's parry prevents real harm."
+- **Must hold:** the ride stays non-lethal and its route safe (route safety outranks everything); the brake-catch stop and its niche stay; every sheet that names S6.I02 or S6.Q02 agrees (route table, items, secrets, sections, dressing, metrics). If S6.I02 changes, give it a name and a description that fit the new pay.
+- **Word cap:** S6 is at 2,615 of 2,750 words.

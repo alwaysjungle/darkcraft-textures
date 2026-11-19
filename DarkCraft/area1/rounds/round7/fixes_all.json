@@ -1,0 +1,38 @@
+[
+ {
+  "judge": 3,
+  "q": 2,
+  "category": "Interesting paths and secrets",
+  "ruling": "UPHELD",
+  "problem": "The brake-catch secret S6.Q02 pays S6.I02, whose only effect cancels ride debris that cannot kill, in the last ~35 s before the demo ends, at a cost of 5% max health. The hidden path has no real reward. Change what the secret pays, not the wording of the effect: something that carries weight in the demo, such as thread, a Steel Pin or a lore key that opens something, or an effect that acts before the ride.",
+  "spot": "S6 D3/E3 at -93: S6.Q02 (sheet 12.S6) and S6.I02 (sheet 11.S6); the 7.S6 twist line and S6.H03/S6.H04 counters; S6.A01's (c)/(d) entries (sheet 6.S6)",
+  "judge_problem": "The brake-catch secret pays a talisman that only acts on ride debris that cannot kill, for the last ~35 s before the demo ends. It also costs 5% max health, so it is a reward in name only."
+ },
+ {
+  "judge": 9,
+  "q": 2,
+  "category": "Architecture and support",
+  "ruling": "UPHELD",
+  "problem": "The Sinking's footing contradicts itself. Drawing four dowels rated 0% load from the crib's east edge cannot make two bonded, fully compressed 100-block courses give way in turn. No force, direction or escape path for the blocks is planned. Model first: change the crib's geometry so that the dowels truly restrain something, e.g. blocks keyed on an inclined bed that slide into the sludge once unpinned. State the dowels' real load share and the direction of slide.",
+  "spot": "S5 D2/E2: S5.A01 and S5.A02 (sheet 6.S5), S5.C01 (sheet 2.S5), S5.D01, S5.D07 and the 13.S5 story line",
+  "judge_problem": "The Sinking's footing logic contradicts itself. The dowels are rated 0% load, yet drawing four from one edge makes two bonded 100-block crib courses give way in turn. No lateral force is named that would push the blocks out from under the tower."
+ },
+ {
+  "judge": 12,
+  "q": 1,
+  "category": "Arts and crafts",
+  "ruling": "UPHELD",
+  "problem": "The boss arena's glow-wax pools rise up through the joints of a suspended plank floor about 30 above any wax, which liquid wax cannot do, and no materials row places glow-wax at D2. Source the arena glow from what the chamber holds, e.g. wax dripping from the glow-wax-dipped bell frame and pooling on the planks. Add D2 to a sheet-5 row. Keep three lit pools 3-6 across so the Lord still reads outside the blades (F5.03, 15 Q1).",
+  "spot": "S5 D2 arena: sheet 9.S5 Arena line; sheet 4.S5 glow line ('arena seeps'); S5.M02 or a new D2 row (sheet 5.S5); S5.D08; prompt S5.K03 (re-render)",
+  "judge_problem": "The boss arena's glow-wax is said to seep UP through the joints of a plank floor hung on joists about 30 above the sludge. Liquid wax cannot rise through a suspended floor, and no sheet-5 row puts glow-wax at D2."
+ },
+ {
+  "judge": 16,
+  "q": 1,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "The Mason's Gear Maul is the one unfinished weapon. Its light ('slow overheads', no timing) copies the Spine-Knuckle Maul's 1.1 s overhead, and its description tells no story. Give it a distinct, timed light string built on the gear (e.g. a rolling tooth chop) and a description that says whose maul it was and why it hangs in the guard hall.",
+  "spot": "S4 D4, guard hall rack: S4.I06 row (sheet 11.S4), against S2.I03 (sheet 11.S2)",
+  "judge_problem": "The Mason's Gear Maul has no timings. Its light ('slow overheads') copies the Spine-Knuckle Maul's 1.1 s overhead, and its text tells no story. It is one of four mauls."
+ }
+]
