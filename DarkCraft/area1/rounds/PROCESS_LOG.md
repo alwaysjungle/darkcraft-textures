@@ -111,3 +111,17 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - the fight-spot line against C01's ledge widths;
   - the max dark gap against the route legs.
   The V01 timing was also a RED in the voided attempt. The auditor found it on its own as an arithmetic disagreement, and it is repaired as one. No fix is routed from the voided verdicts.
+- **S2 repair (redo):** a fresh Haiku 5.5 builder at max effort repaired all 11 disagreements in 15 calls (cap 40) and did the full sequential reread (lines 1-150, 151-300, 301-end). The checker reads 0 FAIL, 151 ok, and S2 is at 2994 words. Its change-log line is "round 2 audit repair: C4 elev -559; spine 2.0; glimpse 40; R05-R22 wording; g pools C6, B6, B5, B4". The agent notes that the max dark gap of 14 after the new `g` pools was checked against the route legs, not a full walk of the map.
+- **Its first pass ran to 3110 words, so it trimmed unflagged text to hold H12, and the change log does not list the trims.** The coordinator records them from the diff:
+  - the legend lost "Post-fall state.";
+  - C02 and C03 headings were shortened;
+  - V01 lost "the spine's arch above" and "Reached at R13, 85 later";
+  - S2.E01 lost "(unlit stretch past the bowl)";
+  - S2.A02 lost "(hinge)";
+  - **S2.H03 lost "its patch dark, not ringed" (a tell detail);**
+  - **the twist lost "The player always sees what they woke.";**
+  - Teasel lost "one strand at a time";
+  - the walking line lost "P1 to Moth Nook: 130";
+  - S2.Q02 was reworded.
+  No entity was removed. The coordinator did not edit the slice.
+- **No re-render:** S2's three prompt blocks are word-for-word unchanged since the round-2 renders, so the storyboard stands as rendered.
