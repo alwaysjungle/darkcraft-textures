@@ -281,3 +281,11 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **Renders:** four prompt blocks changed since the round-4 renders (S1 frame 1, the smoke cue; S4 frames 1 and 2, plaster rock; S6 frame 2, tearing cellophane), and those four were re-rendered as is. The other 14 were copied.
 - **Judges:** a brand-new blind judge for the 8 open categories (3, 4, 9, 10, 12, 13, 15, 16), then a brand-new fairness judge.
 - **Restart rule:** round 4 retired nothing. If round 5 also retires nothing or almost nothing, the loop stops and restarts with new reference images, as the user ruled.
+
+## Round 5, attempt 1: voided
+
+- The fairness judge set `process_ok` false. **The shortcut was the coordinator's.** The round-4 S2 fix agent edited its file after its final reread (it restored S2.D04 and S2.A05's guy-lines and reworded change-log lines). The coordinator accepted that "as the reread working", while in the same round it treated the S1 agent's identical lapse as a shortcut and ordered a fresh reread. So S2 was judged without the required reread: the same slice and the same failure that voided round 2.
+- Its verdict files are kept in `rounds/round5/void_attempt1/` and set aside. Nothing retires from them, no fix is routed from them, they do not count toward the restart rule, and the redo's judges are not given them.
+- **New coordinator tool, `tools/reread_check.py`:** it parses a builder's transcript and passes only if Read calls after the builder's last edit cover every line of the slice. Run on every round-4 builder, it gives FAIL for S1's fix agent (already remedied; the S1 reread agent passes) and for S2's fix agent, and PASS for S3, S4, S5 and S6. From now on the coordinator runs it on every builder before judging, and any FAIL is remedied before a judge sees the slice.
+- **Records the fairness judge asked for:** the round-4 S1 fix agent used 26 calls. S1 reads 3201 words after the reread agent's change-log line (3154 at the fix agent's hand-in).
+- **Remedy:** a fresh Haiku 5.5 builder at max effort (cap 40) rereads and repairs S2 (`rounds/round5/prompts/reread_S2.md`). Its prompt requires its final calls to be a full reread with no edit after. The coordinator checks it with `reread_check.py`, records the diff, and then a brand-new blind judge and a brand-new fairness judge redo round 5.
