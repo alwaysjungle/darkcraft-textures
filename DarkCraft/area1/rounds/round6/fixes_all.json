@@ -1,0 +1,29 @@
+[
+ {
+  "judge": 3,
+  "q": 2,
+  "category": "Interesting paths and secrets",
+  "ruling": "UPHELD",
+  "problem": "The brake-catch secret S6.Q02 pays out the Fledgling Skull S6.I02 (crow's sight, -5% maximum health). Crow's sight only helps against the non-lethal root rubble and crust flaps in the last ~37 s of the ride, so the slice's cleverest hidden stop gives the player nothing they can use.",
+  "spot": "S6 D3/E3, the -93 landing S6.A04: S6.Q02 (sheet 12) and S6.I02 (sheet 11)",
+  "judge_problem": "The S6 brake-catch secret pays out a talisman with almost nothing left to use it on."
+ },
+ {
+  "judge": 9,
+  "q": 2,
+  "category": "Architecture and support",
+  "ruling": "UPHELD",
+  "problem": "The Sunken Belfry (masonry, 25 x 25, walls 1.5, 59 tall) puts 80% of its weight on four 2.4 x 1.6 spool drums of balsa and iron (S5.M10). Each drum is held only by its own ratchet pawl, and one doll-pulled lever releases all four at once (S5.D01). No drum, axle, pawl or 2.4 rock bracket in that path could carry a masonry tower, so the belfry as planned cannot stand.",
+  "spot": "S5 E2, the S5.A02 windlass drums and pawls; the load line in S5.A01 (D2) and the release in S5.D01",
+  "judge_problem": "The Sunken Belfry hangs on four timber spool drums held by ratchet pawls, carrying thousands of tonnes, with no drum, axle or pawl sizing."
+ },
+ {
+  "judge": 12,
+  "q": 1,
+  "category": "Arts and crafts",
+  "ruling": "DOWNGRADED",
+  "problem": "All of S2's rock-grown light comes from materials that cannot glow. The violet shelf fungus (S2.M05) is plain `wax_paraffin_clear` tinted violet, and the glowing filaments (S2.M04) are plain `thread_cotton_fine`. Neither names a luminous component, yet they light the fungus pools, the guide strands that mark the route and the S2.H02/S2.H03 pit tells.",
+  "spot": "S2 sheet 5, S2.M04 and S2.M05 (fungus pools at every station, guide-strand pools `g`, the pit glow at E7 and G3)",
+  "judge_problem": null
+ }
+]

@@ -397,3 +397,11 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **Coordinator rule (new):** after every merge and before any judge launch, grep PLAN.md for `renders/roundN/S*_*.jpg` and confirm there are 18 frames.
 - **Log correction (fairness finding):** the round-5 S5 entry lists the K02 trim ("A few strides away across" became "Beyond") as a round-5 trim. Sheet 16 places it in round 3, and K02 did not change in round 5. The re-render choice (S2 #3 and S5 #3 only) was right.
 - **Labelling note (fairness finding):** the D01 cable payout that the round-5 audit named rode inside F5.01 rather than under its own R code. It was one repair, not an extra design fix.
+
+### Round 6, attempt 2: result
+- **Judges:** a brand-new blind judge, then a brand-new fairness judge, both on the session model. 13 verdicts upheld, 1 downgraded (12 Q1: S2's glow has no glowing material), `process_ok` true.
+- **Categories:** 3 Q2 RED (upheld) on S6.Q02/S6.I02, and 9 Q2 RED (upheld) on the S5 belfry support. Both are repeats; the fairness judge asks that the next fixes be concept changes.
+- **Retired:** 4 and 10. Now retired: 1, 2, 4, 5, 6, 7, 8, 10, 11, 13, 14. Open: 3, 9, 12, 15, 16.
+- **User ruling 9 triggers** (2 or fewer retired), so the loop restarts with new reference images. F6.01-F6.03 are recorded and not routed.
+- **User interrupt during the fairness run:** the agent's transcript and output were checked first (L75, L80). The judge had already written `fairness.json` (05:56:18Z) and reported, so nothing was lost.
+- **Lessons applied:** the user's A1S lessons are conformed in `rounds/RUN_RULES.md`. New tool `tools/spend_audit.py` prices calls (L84); the first price-weighted audit is in `rounds/COST_LOG.md`.
