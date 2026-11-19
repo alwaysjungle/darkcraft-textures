@@ -336,3 +336,7 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - the S1/S4 breath twist and the kick-ladder repeats (still awaiting the user).
 - **Fix agents:** six fresh agents, each on Haiku 5.5 at max effort, cap 70.
 - **S3 fix agent (R5.02):** applied, 16 calls, `reread_check` PASS, 0 FAIL, 2946 words. The Gaff now does 0.8x standard damage, capped at +2, which keeps it below the boss drop (H9).
+- **S4 fix agent (R5.03, R5.06):** applied, 16 calls, `reread_check` PASS, 0 FAIL, 2828 words, trimmed: none.
+  - R5.03: the Gear Maul scales as standard, capped at +2 (H9).
+  - R5.06: S4.E03's upper grunt crouches at the rail with its club over the edge for 1.0 s before it drops, with a gear-bolt click, seen and heard from 8 (H8).
+- **S6 fix agent (R5.07):** applied, 16 calls, `reread_check` PASS, 0 FAIL, 2481 words. New S6.M14 is crag bedrock (`plaster_rock_cliff`), named in C03. S6.M11 now also names the straps, bindings and cork counterweights that C03 already uses.
