@@ -200,3 +200,6 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - from round 3 the coordinator logs every builder's call count and reread.
 - **Coordinator rule added to the fix brief:** "Solve the underlying problem, not only its wording". F1.02 and F1.07 met the letter of the problem and came back RED.
 - **Fix agents:** three fresh agents (S2, S5, S6), each on Haiku 5.5 at max effort, cap 70.
+- **S6 fix agent (F3.01, F3.07):** applied, 16 calls, full reread (lines 1-150 and 151-end), 0 FAIL, 2618 of 2750 words, no trims listed and none seen in the diff.
+  - F3.01: S6.I02 becomes "crow's sight" (debris and bulges read from 12 units, not 6; shard shadows 3 s ahead, not 1.4 s; -5% max health kept), and the repeated "first green" is dropped from S6.Q02.
+  - F3.07: the Maul is capped at +2 on the standard damage scale, which puts it below the boss's Trident (H9).
