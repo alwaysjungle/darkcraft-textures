@@ -151,3 +151,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   Under the one-fix-per-RED rule they wait for a blind judge. The coordinator has asked the user about the first two.
 - **Coordinator rule added to the fix brief (`gen.py fix`):** if the word cap forces a cut nobody flagged, never cut a tell, a readability or fairness line, a number, or a line's meaning, and list every cut in the change log as `trimmed: <what>`. Reason: three fix agents and one repair agent cut unflagged text without listing it, and two of those cuts removed tells or meaning. It changes no design rule.
 - **Fix agents:** five fresh agents (S2, S3, S4, S5, S6), each on Haiku 5.5 at max effort, cap 70.
+- **Container restart during the round-2 fixes.** The S2, S5 and S6 fix agents were stopped before they reported. What each left behind, from its transcript:
+  - **S6:** it had applied F2.04 and logged it in the change log, and the checker read 0 FAIL. Its last calls were the final sequential reread of the whole file (lines 0-150 and 150-300; the file is under 300 lines), with no edit after it, so only the one-line hand-back was lost. The coordinator accepts the S6 fix as handed in.
+  - **S5:** it had edited the death line for R2.03 but had not added the change-log entry or done the reread. The coordinator restored S5 to its committed state, discarding the unverified edit, and a fresh S5 agent runs from the start.
+  - **S2:** it had read its inputs and made no edits. A fresh S2 agent runs from the start.
+  Both fresh agents are on Haiku 5.5 at max effort with the same prompts.
