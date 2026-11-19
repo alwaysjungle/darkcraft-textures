@@ -272,3 +272,12 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - F4.03: each of the four cradle loops runs under the whole course to a natural west horn at C2 and back to its east drum, so the west half is held.
   - R4.03: S5.A06 lists (b) climb at R16, (e) new vista S5.V08, and (f) shortcut to R09.
   - **Agent's note, not acted on:** S5.D01 says 6 of cable pays out per drum, but a loop pays out two legs, so a 6 drop needs about 12 per drum. Left for the judges.
+- **S1 reread (remedy, fresh Haiku builder):** 14 calls. It read the whole file (lines 1-160, 161-end), made 2 repairs (`enemy_placements` 10 to 11 to match E01-E11; S1.C03 "Ember Gulf 10 x 10" to "15 x 10" to match the map), and then did a second full reread after its last edit. 0 FAIL.
+  - **Its note, not acted on:** S1.I03 sits at -585 on a hoop ledge in G2, where the `elev` block gives -594; it asks whether ledges are exempt from the elev rule. Left for the judges.
+
+## Round 5 setup
+
+- **All round-4 fixes and repairs are applied** (F4.01-F4.09, R4.01-R4.04, plus the S1 reread). The checker reads 0 FAIL, 151 ok (`rounds/round5/check_report.txt`).
+- **Renders:** four prompt blocks changed since the round-4 renders (S1 frame 1, the smoke cue; S4 frames 1 and 2, plaster rock; S6 frame 2, tearing cellophane), and those four were re-rendered as is. The other 14 were copied.
+- **Judges:** a brand-new blind judge for the 8 open categories (3, 4, 9, 10, 12, 13, 15, 16), then a brand-new fairness judge.
+- **Restart rule:** round 4 retired nothing. If round 5 also retires nothing or almost nothing, the loop stops and restarts with new reference images, as the user ruled.
