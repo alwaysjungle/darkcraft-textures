@@ -340,3 +340,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - R5.03: the Gear Maul scales as standard, capped at +2 (H9).
   - R5.06: S4.E03's upper grunt crouches at the rail with its club over the edge for 1.0 s before it drops, with a gear-bolt click, seen and heard from 8 (H8).
 - **S6 fix agent (R5.07):** applied, 16 calls, `reread_check` PASS, 0 FAIL, 2481 words. New S6.M14 is crag bedrock (`plaster_rock_cliff`), named in C03. S6.M11 now also names the straps, bindings and cork counterweights that C03 already uses.
+- **S2 fix agent (F5.04, R5.01, R5.05):** applied, 34 calls, `reread_check` PASS (last edit at call 31 of 35, then a full reread), 0 FAIL, 3101 words (cap 3,600), trimmed: none.
+  - F5.04: all nine items (S2.I01-I09) now carry a one-line description that points at the warren's story (Hem, Teasel, the Warp-Mother, the dead knights).
+  - R5.01: every listed cut line is back (S2.R23, Teasel's shortcut line, S2.D03, S2.D05, the story line, Teasel's intro).
+  - R5.05: S2.V08 now looks down at the far wall, 10 across and 30 down to the cocoon glow; the pit floor (40 down, as S2.C01 and S2.H06 give) is out of frame. The view changed, not the geometry.
+  - Note: commit 41f3ec1 held this agent's partial edits only to satisfy the turn-end hook; this entry covers the finished file.
