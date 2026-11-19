@@ -452,3 +452,24 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - **F7.04 (16 Q1), S4:** give the Gear Maul its own timed light string and a story description.
 - **Escalation rule (fairness advice):** if F7.01 or F7.02 comes back RED again, take it to the user instead of running a sixth pass.
 - **Builders:** Haiku 5.5 at max effort (ruling 5), launched from pre-fix commit cc0bf4a.
+
+## Round 7 fixes (Haiku 5.5, max effort; each checked with `reread_check` PASS and `check` 0 FAIL, then committed by explicit path)
+- **S4, F7.04** (14 calls; 3135 of 3300 words): the Gear Maul's light is now a three-hit rolling chop, landing 0.4, 0.8 and 1.4 s after the press. Its description names the keep's master mason, who hung it on the guard-hall rack once the walls were sealed. No trims.
+- **S6, F7.01** (29 calls; 2704 of 2750 words): a concept change. S6.I02 is now the Keeper's Key, with no combat effect and no health cost.
+  - It opens the weight-casing hatch at S6.R10, which shows the door weights and the keeper's last log, new item S6.D11. The log warns of the far tower's flare, which S6.R11's reveal then shows.
+  - The parry counters were removed from S6.H03, S6.H04 and the twist. The ride still cannot kill.
+- **S5, F7.02 and F7.03** (13 calls; 3296 of 3300 words):
+  - **F7.02:** the crib is one bonded two-course slab on a bed falling 10 deg east, greased by sludge (friction 0.1). Its load splits as:
+    - downslope pull: 17%;
+    - friction: 10%;
+    - four dowels in shear: 7% (1.0 square, 10 long, socketed 1 into bedrock).
+    - The windlass lifts the dowels clear, the slab slides east into the sludge, and the tower drops 6 in one fall. The coordinator checked the figures (sin 10 = 0.174; 0.1 x cos 10 = 0.098).
+  - **F7.03:** the bell frame drips glow-wax into three cupped-plank hollows, 3-6 across (new row S5.M12, D2). The Carrion Dive ring and the Roof Rake dust are lit by frame wax. S5.M02 gains D2 and E2.
+  - **Trims:** 20 unflagged cuts, every one listed in its change log. The coordinator checked the riskiest: the trip-line tell survives in S5.H07. The death toll ("the bell rings once") was cut, and the round-8 judge will see that.
+- **Re-renders:** prompt blocks were compared with cc0bf4a, and only S5 #2 and #3 changed. Both were re-rendered into `renders/round8`; the other 16 frames were copied from round 7.
+- **Round 8 setup:**
+  - Contact sheet and `space_plan.py --round 8` rebuilt.
+  - `check.py`: 0 FAIL, 151 ok (`rounds/round8/check_report.txt`).
+  - Merged; the pre-judge gate found 18 round-8 frames in PLAN.md.
+  - `gen.py judge` and `gen.py fairness` for the open categories 3, 9, 12 and 16 (8 verdicts).
+  - **Judges:** a brand-new blind judge, then a brand-new fairness judge, each on the session model.
