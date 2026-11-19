@@ -363,3 +363,7 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - **Why now, before round 6:** so that the round-6 judges see the plan as decided, rather than one about to change.
   - **Files:** the round-5 pass-1 fix files and prompts for S2, S4, S5 and S6 were renamed `*_pass1.md`. The pass-2 files are `rounds/round5/fixes_S*.md` and `prompts/fix_S*.md`.
   - **Agents:** four fresh agents, each on Haiku 5.5 at max effort, cap 70. They run in parallel with the S1 repair R5.08, on separate files.
+- **S1 repair agent (R5.08):** applied, 19 calls, `reread_check` PASS (last edit at call 16 of 20, then a full reread), 0 FAIL, 3051 words, trimmed: none.
+  - The Husk Pit floor is now -618 (F11), 1.0 below the rim at F10/E10 (-617), so `main_route_max_drop 1` is real. A 3.0 stair (15 risers of 0.2) climbs out of the pit's east side to G11 (-615), and S1.I01 sits on its 0.5 ledge at -616.5. S1.H03 and S1.E02 follow the pit floor.
+  - The R07 chimney ladder is now 5.0 (20 rungs) from H11 (-615) to H10 (-610). No jump remains on the critical path (H4).
+  - The sheets touched are 1, 3, 7, 8 and 11; the agent's "found, not changed" line was replaced by the R5.08 entry. The coordinator grepped for stale -616, Husk Pit and 4.0-ladder values and found none.
