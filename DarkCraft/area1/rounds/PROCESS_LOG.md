@@ -386,3 +386,14 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - `check.py`: 0 FAIL, 151 ok (`rounds/round6/check_report.txt`).
   - `merge.py --round 6`: PLAN.md (the judge copy, sheet 16 withheld) is 36,443 words.
   - `gen.py judge` and `gen.py fairness`: 7 open categories (3, 4, 9, 10, 12, 15, 16), 14 verdicts.
+
+### Round 6, attempt 1: VOID
+- **Fairness audit, `process_ok` false.** The judges' copy (PLAN.md) had no S1 frames. The coordinator ran `merge.py --round 6` before copying S1_1-S1_3 into `renders/round6/`, so sheet 0 listed 15 frames, and the judge saw S1 as text only. The coordinator also did not check PLAN.md's frame list before launching the judge, so the "16 copied" in the setup entry did not reach the judges.
+- **Remedy:**
+  - The attempt-1 verdicts, rulings and prompts are moved to `rounds/round6/void_attempt1/` and nothing retires from them.
+  - Re-merged after the copy: PLAN.md now lists all 18 round-6 frames (checked by grep), 36,458 words.
+  - Fresh `gen.py judge` and `gen.py fairness` for round 6 (the blind-judge prompt is unchanged from attempt 1).
+  - A brand-new blind judge and then a brand-new fairness judge redo round 6, both on the session model with no model override, in separate fresh contexts. Open categories: 3, 4, 9, 10, 12, 15 and 16 (14 verdicts). The check report is `rounds/round6/check_report.txt` (0 FAIL, 151 ok).
+- **Coordinator rule (new):** after every merge and before any judge launch, grep PLAN.md for `renders/roundN/S*_*.jpg` and confirm there are 18 frames.
+- **Log correction (fairness finding):** the round-5 S5 entry lists the K02 trim ("A few strides away across" became "Beyond") as a round-5 trim. Sheet 16 places it in round 3, and K02 did not change in round 5. The re-render choice (S2 #3 and S5 #3 only) was right.
+- **Labelling note (fairness finding):** the D01 cable payout that the round-5 audit named rode inside F5.01 rather than under its own R code. It was one repair, not an extra design fix.

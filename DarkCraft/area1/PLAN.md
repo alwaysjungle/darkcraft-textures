@@ -168,6 +168,9 @@ Each lane knows only its own two ports, the elevation at each, and what the slic
 
 Each slice's storyboard (arrival, signature set piece, exit or climax), rendered before judging with the shared style references. The sheets are the authority; a render only shows how the plan reads. View them with the Read tool:
 
+- S1 frame 1: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S1_1.jpg`
+- S1 frame 2: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S1_2.jpg`
+- S1 frame 3: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S1_3.jpg`
 - S2 frame 1: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S2_1.jpg`
 - S2 frame 2: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S2_2.jpg`
 - S2 frame 3: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S2_3.jpg`

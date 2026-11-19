@@ -168,6 +168,9 @@ Each lane knows only its own two ports, the elevation at each, and what the slic
 
 Each slice's storyboard (arrival, signature set piece, exit or climax), rendered before judging with the shared style references. The sheets are the authority; a render only shows how the plan reads. View them with the Read tool:
 
+- S1 frame 1: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S1_1.jpg`
+- S1 frame 2: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S1_2.jpg`
+- S1 frame 3: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S1_3.jpg`
 - S2 frame 1: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S2_1.jpg`
 - S2 frame 2: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S2_2.jpg`
 - S2 frame 3: `/home/user/darkcraft-textures/DarkCraft/area1/renders/round6/S2_3.jpg`
@@ -2829,4 +2832,9 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - U5.03: the kicked 16 ladder is now the ore cage lift S4.A12 in the F4 well, separate from S4.A11 and the cart. A brake lever on the ore landing opens it: the loaded cage drops 16 to the adit with the doll in it, and a crank at the adit winds it back, so it runs both ways. Its H14 features are (a), (b) and (f). The map, elevations, ports and route are unchanged.
 - **All round-5 work is done.** The fixes are F5.01-F5.05, the repairs R5.01-R5.08 and the decisions U5.01-U5.05. Every builder passed `reread_check` and the checker shows 0 FAIL.
 - **Round 6 setup:** the render prompts changed since the round-5 renders (6ec5dd8) are S2 #3 (U5.02) and S5 #3 (F5.03). Only these two are re-rendered; the other 16 frames are copied from round 5.
+- **Round 6 setup done:**
+  - S2 #3 and S5 #3 re-rendered with Nano Banana 2.1 (16:9, 2k, the same references); the other 16 frames copied from round 5. Contact sheet rebuilt; `space_plan.py --round 6`.
+  - `check.py`: 0 FAIL, 151 ok (`rounds/round6/check_report.txt`).
+  - `merge.py --round 6`: PLAN.md (the judge copy, sheet 16 withheld) is 36,443 words.
+  - `gen.py judge` and `gen.py fairness`: 7 open categories (3, 4, 9, 10, 12, 15, 16), 14 verdicts.
 
