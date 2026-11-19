@@ -10,7 +10,8 @@
   10,
   11,
   13,
-  14
+  14,
+  15
  ],
  "history": {
   "1": [
@@ -140,6 +141,18 @@
    },
    {
     "round": 6,
+    "raw": [
+     "GREEN",
+     "RED"
+    ],
+    "final": [
+     "GREEN",
+     "RED"
+    ],
+    "green": false
+   },
+   {
+    "round": 7,
     "raw": [
      "GREEN",
      "RED"
@@ -437,6 +450,18 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 7,
+    "raw": [
+     "GREEN",
+     "RED"
+    ],
+    "final": [
+     "GREEN",
+     "RED"
+    ],
+    "green": false
    }
   ],
   "10": [
@@ -623,6 +648,18 @@
      "GREEN"
     ],
     "green": false
+   },
+   {
+    "round": 7,
+    "raw": [
+     "RED",
+     "GREEN"
+    ],
+    "final": [
+     "RED",
+     "GREEN"
+    ],
+    "green": false
    }
   ],
   "13": [
@@ -773,6 +810,18 @@
      "GREEN"
     ],
     "green": true
+   },
+   {
+    "round": 7,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ],
   "16": [
@@ -847,6 +896,18 @@
      "GREEN"
     ],
     "green": true
+   },
+   {
+    "round": 7,
+    "raw": [
+     "RED",
+     "GREEN"
+    ],
+    "final": [
+     "RED",
+     "GREEN"
+    ],
+    "green": false
    }
   ]
  },
