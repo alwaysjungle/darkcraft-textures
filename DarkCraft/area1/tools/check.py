@@ -109,7 +109,8 @@ def parse(s, text, out):
         if hits:
             out.append(f'FAIL {s} render: prompt {i} uses banned words {hits} (H1, H2, H14: tight tunnels, nothing unreachable, no tabletop)')
     prose = re.sub(r'^```.*?^```', '', text, flags=re.S | re.M)
-    d['words'] = len([w for w in prose.replace('|', ' ').split() if re.search(r'[A-Za-z0-9]', w)])  # table cells count, pipes and --- rows do not
+    counted = re.split(r'^## 16\. ', prose, maxsplit=1, flags=re.M)[0]  # user ruling 10: the change log (sheet 16) is not counted
+    d['words'] = len([w for w in counted.replace('|', ' ').split() if re.search(r'[A-Za-z0-9]', w)])  # table cells count, pipes and --- rows do not
     return d
 
 

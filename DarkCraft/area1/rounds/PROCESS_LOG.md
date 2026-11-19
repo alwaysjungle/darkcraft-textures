@@ -311,3 +311,27 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - the S2 reread changed S2.V08's number to fit H1, leaving S2.C01 at 40, and cut designed text to make room for its own change-log line.
   - The judge routed these as repairs rather than voiding the round.
   - It also noted that H12 counts the change logs, which judges never see.
+
+## User rulings 9 and 10 (round 5)
+
+- **Ruling 9:** keep going. Upheld GREENs rose from 7 to 11 of 16, so rounds 4 and 5 are not treated as two rounds of tiny gains. **If round 6 retires 2 categories or fewer, the loop restarts with new reference images.**
+- **Ruling 10:** sheet 16 (the change log) no longer counts toward H12. This is in `tools/check.py` and `BIBLE.md` H12. Word counts are now S1 2927, S2 2907, S3 2901, S4 2766, S5 3107 and S6 2443. The checker still reads 0 FAIL, 151 ok.
+
+## Round 5 fix routing
+
+- **Fixes (one per upheld or downgraded RED, 5):**
+  - S5: F5.01 (the belfry's west leg pulls down; plus the D01 payout), F5.02 (sludge glow has no glowing material), F5.03 (the Lord's tells outside the blades), F5.05 (S5.I03 has no damage scale or cap);
+  - S2: F5.04 (no item descriptions).
+- **Repairs named by the fairness audit (precedents: R2.01 for restoring trims, R4.01 for H9 caps):**
+  - R5.01 S2: restore the story lines cut by trims;
+  - R5.05 S2: S2.V08 against S2.C01 (H10);
+  - R5.02 S3.I05, R5.03 S4.I06 and R5.04 S1.I05: H9 caps;
+  - R5.06 S4.E03: the drop-down grunt has no tell (H8). It is routed now because category 13 has retired;
+  - R5.07 S6: the crag bedrock has no material row.
+- **Coordinator lesson (fairness finding):** when a builder flags a sheet disagreement or a hard-rule gap, the coordinator routes it as a repair in the next fix pass, instead of leaving it "for the judges" in a log they never see.
+- **Fix brief:** it now states that the final tool calls must be a full reread after the last edit, checked by `reread_check.py`.
+- **Not routed (missed by all, design calls in open or retired categories):**
+  - four boss-tier enemies share a vanish-and-land move;
+  - S2's elite (50%) out-hits the boss (45%);
+  - the S1/S4 breath twist and the kick-ladder repeats (still awaiting the user).
+- **Fix agents:** six fresh agents, each on Haiku 5.5 at max effort, cap 70.
