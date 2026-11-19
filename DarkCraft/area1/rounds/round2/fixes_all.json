@@ -1,0 +1,74 @@
+[
+ {
+  "judge": 4,
+  "q": 1,
+  "category": "Landmarks and navigation",
+  "ruling": "UPHELD",
+  "problem": "S2's landmark, the Buried Spine and Shroud (S2.A01/S2.A02, C4), has no warren-wide direction cue: from S2.R17 to S2.R25 (E4-H4), and before the S2.R10 glimpse, nothing in the land points back to the hall. Fix it with shape first (for example the roof's vertebral knuckles and ribs angled toward C4), not with a glow note.",
+  "spot": "S2.A01 ribs and knuckles (S2.M01) along S2.R17-S2.R25, E4-H4, and S2.R01-S2.R09",
+  "judge_problem": "S2's landmark, the Buried Spine and Shroud, can only be placed from a 0.3 s crack glimpse and from inside the hall. Before R10, and from R17 to R25 (E4-H4), nothing in the plan (no glow, strata dip, draught or sound) points back to it."
+ },
+ {
+  "judge": 9,
+  "q": 2,
+  "category": "Architecture and support",
+  "ruling": "UPHELD",
+  "problem": "The Shroud cannot stand: it is hinged on the north lip and leans 7 degrees south over the Marrow Pit, but its only restraint is two 0.3 cables running south over the spine (2 in from the south lip) to the knot, on the same side as the lean. The restraint must run behind the hinge (north, over a rib or knuckle) and still let the cut knot topple it south.",
+  "spot": "S2.A02 and S2.C01, Spine Hall C4 (cable path, spine S2.A01, knot shelf S2.A03)",
+  "judge_problem": "The Shroud cannot stand. It leans 7 degrees south over the pit, but its only cables run south, over the spine near the south lip, down to the knot. Nothing pulls it north, so it would fall at once and the knot would hold nothing."
+ },
+ {
+  "judge": 10,
+  "q": 1,
+  "category": "Readability and boss runback",
+  "ruling": "DOWNGRADED",
+  "problem": "S2.E06's tell cannot be read: its only tell is a dark unlit patch 2 wide, set under web inside S2's darkest stretch (the 14-unit dark gap S2.R09-S2.R10), where there is no lit web for the patch to stand out against. Move or reshape the placement first (for example at the rim of a glow pool or the S2.R10 violet spill) so the patch or its heave reads; route it to the same S2 fix agent as judge 13 Q2.",
+  "spot": "S2.E06, D6, S2.R09 (S2.ET03, S2.C02)",
+  "judge_problem": null
+ },
+ {
+  "judge": 12,
+  "q": 1,
+  "category": "Arts and crafts",
+  "ruling": "DOWNGRADED",
+  "problem": "The B3 bore veils are planned as uncured resin skins that span the 6 x 6 bore and stretch and crack. Under RW, uncured resin is tacky and creeps: it cannot hold a free 6-wide membrane, and it cannot crack. Make the veil a cured (set) resin crust, as S3's skins are, or resin on a web or root frame, so it behaves as the material does.",
+  "spot": "S6.M09; S6.C02 band B3 rows (-194 and -220, resin skin)",
+  "judge_problem": null
+ },
+ {
+  "judge": 13,
+  "q": 1,
+  "category": "Enemy design and enemy placement",
+  "ruling": "DOWNGRADED",
+  "problem": "The Scraps-Grunt's overhead tell drops from 1.0 s (S1.ET01, where S1.E02 teaches the parry on it) to 0.7 s in S3 and S4, with no visible variant to warn the player. Either keep the cast tell, or give the faster grunts a visible variant that keeps the cast silhouette (CAST rule).",
+  "spot": "S3.ET01, sheet 8 S3 (repeated at S4.ET01)",
+  "judge_problem": null
+ },
+ {
+  "judge": 13,
+  "q": 2,
+  "category": "Enemy design and enemy placement",
+  "ruling": "UPHELD",
+  "problem": "The area's first Sap-Mite, S2.E06, is a twist with no teach before it: it lies under web in S2's darkest stretch with only a dark unlit patch as a tell, no Sap-Mite appears in S1, and the reading test S2.E13 comes 240 units later. Add a lit teaching meeting before D6 and keep S2.E06 as the later twist (coordinate with the judge 10 Q1 fix).",
+  "spot": "S2.E06, D6, S2.R09 (teach placement before D6, for example near the S2.H02 teach bowl at E7)",
+  "judge_problem": "The area's first Sap-Mite is a twist, not a teach. S2.E06 lies under web in S2's darkest stretch, and its only tell is a dark unlit patch. No Sap-Mite comes before it (S1 has none), and S2's reading test, S2.E13, comes 240 units later."
+ },
+ {
+  "judge": 16,
+  "q": 1,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "The Gnawer's Mandible repeats the Stoker's Poker's heavy: both are a hook that drags a shield aside (S1.I02; S4.I02). The Mandible needs its own heavy.",
+  "spot": "S4.I02, D3, sheet 11 S4 (compare S1.I02, G9)",
+  "judge_problem": "The weapon movesets are not distinct. The S1 Stoker's Poker heavy ('hook and wrench... drags a shield aside') is the S4 Gnawer's Mandible heavy ('hook that drags a shield aside'). Four of ten weapons have a hook-pull heavy, and four are slow mauls."
+ },
+ {
+  "judge": 16,
+  "q": 2,
+  "category": "Item design and item placement",
+  "ruling": "UPHELD",
+  "problem": "The +3 cap is reachable at S2.R05: S1.I04 (one pin) and S2.I05 (two pins) give three pins with no stated cost per level, so the seven later pins and the Lord's trident (base equal to +3) add nothing to the main weapon, and the S3-S5 bosses' +1/+2 tuning is undercut.",
+  "spot": "S2.I05, G7 (with S1.I04, H7, and a pin-cost rule in sheet 11)",
+  "judge_problem": "The +3 cap is reachable at S2.R05. S1.I04 (one pin, to +1) plus S2.I05 (two pins, +1 and +2) give three pins, so the seven later pins do nothing for the main weapon, and the Lord's trident (base equal to +3) is no step up."
+ }
+]

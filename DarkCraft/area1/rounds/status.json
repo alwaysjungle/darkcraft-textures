@@ -1,5 +1,10 @@
 {
- "retired": [],
+ "retired": [
+  2,
+  6,
+  14,
+  15
+ ],
  "history": {
   "1": [
    {
@@ -13,11 +18,35 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ],
   "2": [
    {
     "round": 1,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
+   },
+   {
+    "round": 2,
     "raw": [
      "GREEN",
      "GREEN"
@@ -41,11 +70,35 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ],
   "4": [
    {
     "round": 1,
+    "raw": [
+     "RED",
+     "GREEN"
+    ],
+    "final": [
+     "RED",
+     "GREEN"
+    ],
+    "green": false
+   },
+   {
+    "round": 2,
     "raw": [
      "RED",
      "GREEN"
@@ -69,11 +122,35 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ],
   "6": [
    {
     "round": 1,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
+   },
+   {
+    "round": 2,
     "raw": [
      "GREEN",
      "GREEN"
@@ -97,6 +174,18 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ],
   "8": [
@@ -111,11 +200,35 @@
      "GREEN"
     ],
     "green": false
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ],
   "9": [
    {
     "round": 1,
+    "raw": [
+     "GREEN",
+     "RED"
+    ],
+    "final": [
+     "GREEN",
+     "RED"
+    ],
+    "green": false
+   },
+   {
+    "round": 2,
     "raw": [
      "GREEN",
      "RED"
@@ -139,6 +252,18 @@
      "GREEN"
     ],
     "green": false
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "RED",
+     "GREEN"
+    ],
+    "green": false
    }
   ],
   "11": [
@@ -153,6 +278,18 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ],
   "12": [
@@ -160,6 +297,18 @@
     "round": 1,
     "raw": [
      "RED",
+     "GREEN"
+    ],
+    "final": [
+     "RED",
+     "GREEN"
+    ],
+    "green": false
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
      "GREEN"
     ],
     "final": [
@@ -181,11 +330,35 @@
      "RED"
     ],
     "green": false
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
+     "RED"
+    ],
+    "final": [
+     "RED",
+     "RED"
+    ],
+    "green": false
    }
   ],
   "14": [
    {
     "round": 1,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
+   },
+   {
+    "round": 2,
     "raw": [
      "GREEN",
      "GREEN"
@@ -209,11 +382,35 @@
      "GREEN"
     ],
     "green": true
+   },
+   {
+    "round": 2,
+    "raw": [
+     "GREEN",
+     "GREEN"
+    ],
+    "final": [
+     "GREEN",
+     "GREEN"
+    ],
+    "green": true
    }
   ],
   "16": [
    {
     "round": 1,
+    "raw": [
+     "RED",
+     "RED"
+    ],
+    "final": [
+     "RED",
+     "RED"
+    ],
+    "green": false
+   },
+   {
+    "round": 2,
     "raw": [
      "RED",
      "RED"

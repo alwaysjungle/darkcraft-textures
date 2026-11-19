@@ -125,3 +125,29 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - S2.Q02 was reworded.
   No entity was removed. The coordinator did not edit the slice.
 - **No re-render:** S2's three prompt blocks are word-for-word unchanged since the round-2 renders, so the storyboard stands as rendered.
+
+## Round 2 results and fix routing
+
+- **Blind judge (redo):** 27 GREEN, 5 RED. **Fairness judge:** 29 upheld, 3 downgraded, 0 struck, process_ok true.
+- **Retired:** categories 2, 6, 14 and 15 had UPHELD double GREENs in rounds 1 and 2, so they retire (`status.json`). Fairness note on 15: its retirement holds only if the F2.08 fix keeps the bosses' +1/+2 tuning true. That condition is written into F2.08.
+- **Fixes:** one per upheld or downgraded RED, the judge's single worst problem, 8 in all, routed in `rounds/round2/fixes_S*.md`:
+  - S1: none;
+  - S2: F2.01 (landmark direction cue), F2.02 (Shroud restraint behind the hinge), F2.03 and F2.06 (S2.E06 tell, and a lit Sap-Mite teach before it; one agent, as the fairness judge asked), F2.08 (+3 reachable in S2; fix in S2 only);
+  - S3 and S4: F2.05 (Grunt overhead 0.7 s with no visible variant). It is one RED but sits in two slices' sheets, so each lane gets the same problem for its own ET01 only;
+  - S4: F2.07 (Mandible heavy repeats the Poker's);
+  - S5: none;
+  - S6: F2.04 (uncured resin veils cannot stretch or crack).
+- **Repairs (not design fixes), named by the fairness audit:**
+  - R2.01 S2: restore three meanings lost to trims ("Walking on web is silent", the S2.H03 patch tell, "The player always sees what they woke");
+  - R2.02 S2: C4 elevation -559 matches no surface (H10);
+  - R2.03 S5: the bell's square, D2 in sheet 9 against D1 in S5.D09 (H10, missed by the checker).
+  A fix agent for S5 runs for R2.03 alone.
+- **Not fixed (missed by all, not upheld REDs):**
+  - S1 and S4 share their H13b twist (a timed "breath");
+  - the kick-down ladder is the shortcut in five slices (flagged by fairness in rounds 1 and 2);
+  - S2.E07 has no tell;
+  - S2.Q04's blue-filament tell contradicts S2.M04;
+  - the Lord's tells outside the blades.
+  Under the one-fix-per-RED rule they wait for a blind judge. The coordinator has asked the user about the first two.
+- **Coordinator rule added to the fix brief (`gen.py fix`):** if the word cap forces a cut nobody flagged, never cut a tell, a readability or fairness line, a number, or a line's meaning, and list every cut in the change log as `trimmed: <what>`. Reason: three fix agents and one repair agent cut unflagged text without listing it, and two of those cuts removed tells or meaning. It changes no design rule.
+- **Fix agents:** five fresh agents (S2, S3, S4, S5, S6), each on Haiku 5.5 at max effort, cap 70.

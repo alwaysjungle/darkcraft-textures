@@ -98,6 +98,7 @@ You are the lane designer for slice {s} of the first area of DarkCraft. The chan
 - Update every sheet each change touches, so the map, elevation, cross-sections, route table, sightlines, materials, structures, hazards, enemy, boss, NPC, item, secrets, dressing, sketches, ports and metrics all still agree. If two sheets disagree, that is a fail before the judges even look.
 - Re-check every hard rule in the bible after your changes. If a fix would break a hard rule, do not apply it. Record it in the change log as "not applied: breaks H#" with the reason.
 - Add one entry per fix to "## 16. Change log": the fix ID, what changed and which sheets you touched (keep older entries).
+- **Trims (coordinator rule from round 2, after three fix agents cut unflagged text without listing it):** if the word cap (H12) forces you to cut wording nobody flagged, never cut a tell, a readability or fairness line, a number, or what a line means, and list every cut in your change log as `trimmed: <what>`.
 
 {FORMAT_NOTES.format(s=s, A=A)}
 
