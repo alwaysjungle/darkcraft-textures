@@ -81,3 +81,24 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **Renders (policy for this round):** the coordinator compared every prompt block with its round-1 text. Five changed (S2 frames 1 and 3, S3 frame 3, S5 frame 2, S6 frame 1), and those were re-rendered as is with Nano Banana 2.1, using the same prefix and references. The other 13 prompts are word-for-word unchanged, so their round-1 frames were copied into `renders/round2/` rather than re-rolled, to save credits. A re-roll of an unchanged prompt would show the same plan with different random detail. No prompt was reworded.
 - **No #39 cast photo exists in the repo.** The cast is text only (`CAST.md`), so the boss frame (S5 frame 3) still uses the slice's terrain references. This is unchanged from round 1.
 - **Judges:** a brand-new blind judge (one judge for every open category) and a brand-new fairness judge. Both run on the session model.
+
+## Round 2, attempt 1: voided
+
+- The fairness judge set `process_ok` false. The shortcut was the coordinator's: the S2 fix agent skipped the full sequential reread and went one call over its cap, and the coordinator took the hand-in without a reread or repair pass and without recording S2's trims from the diff. S2 was therefore judged in an unverified state. The round is redone.
+- Its verdict files are kept in `rounds/round2/void_attempt1/` for the record. They are set aside: nothing is applied from them, no fix is routed from them, `status.json` is unchanged, and the redo's judges are not given them.
+- **Correction to the S2 entry above:** the S2 fix agent ran before ruling 6, when the fix cap was 35. Ruling 6 (cap 70) came after it, so S2 and S3 both ran on the old cap of 35; only S3 was named before.
+- **S2's trims, recorded by the coordinator from the diff of its fix commit:**
+  - the map legend's "Map shows the state after the Shroud falls" became "Post-fall state";
+  - "Every fight spot ... is at least 6 x 6 clear" became "Fight spots ... is at least 6 x 6 clear" (the grammar broke);
+  - the loop line lost "rings the warren's middle" and "where it began";
+  - the dark-threat list lost "(spore haze)" on S2.E12 and "(unlit patch)" on S2.E13;
+  - S2.A05 lost "stretched";
+  - "The only built pieces underground are S2.A04 and S2.A05; everything else is the land" became "Built pieces: S2.A04 and S2.A05 only";
+  - **meaning changed:** the twist's "Walking on web is silent" became "Walking is silent";
+  - "No boss in this slice. The optional elite" became "No boss. Optional elite";
+  - Teasel's "fingertips of bent needles she unpicks with" became "bent-needle fingertips";
+  - one "a" was dropped in the Moth Nook row;
+  - prompt K01 lost "Pale grey lichen tufts sit in cracks of the chalky floor";
+  - prompt K03's "Pale lichen clings to the steps" was replaced by the green strand (part of F1.03).
+  No entity was removed. The coordinator did not edit the slice.
+- **Redo:** a brand-new consistency auditor (`gen.py audit`, session model) reads the bible and S2 only and lists sheet disagreements, including any the trims caused. A fresh Haiku 5.5 repair builder at max effort (cap 40) then repairs them. After that the coordinator re-checks, re-merges and re-renders any changed prompt, and a brand-new blind judge and a brand-new fairness judge judge round 2 again.
