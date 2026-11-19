@@ -203,3 +203,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **S6 fix agent (F3.01, F3.07):** applied, 16 calls, full reread (lines 1-150 and 151-end), 0 FAIL, 2618 of 2750 words, no trims listed and none seen in the diff.
   - F3.01: S6.I02 becomes "crow's sight" (debris and bulges read from 12 units, not 6; shard shadows 3 s ahead, not 1.4 s; -5% max health kept), and the repeated "first green" is dropped from S6.Q02.
   - F3.07: the Maul is capped at +2 on the standard damage scale, which puts it below the boss's Trident (H9).
+- **S5 fix agent (F3.02, F3.06):** applied, 28 calls, 0 FAIL, 3235 of 3300 words.
+  - F3.02: the belfry now rests on four taut cradle cables looped under its foundation course (20% each) and wound on four rock-bracketed drums, so no wall hangs in tension. A01, A02, C01, M10, Q04, D01, D07 and prompt K02 were updated.
+  - F3.06: the Trident's light is a low tine rake (knockdown), its heavy a plant-and-brace counter; skill, reach, bleed and the +3 base are kept.
+  - Its one listed trim was in prompt K02 ("A few strides away across" became "Beyond").
+  - **Reread caveat:** its final sequential reread covered lines 1-300. Lines 301-336 are the end of the ports block, the `metrics` block (checker-verified, 0 FAIL) and the change log it wrote itself; it had read them in its first pass (lines 299-339) but not in the final pass. No sheet content outside those blocks was left unread. The coordinator records this rather than judging it.
