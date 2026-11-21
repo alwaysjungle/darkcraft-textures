@@ -1,0 +1,97 @@
+[
+ {
+  "id": "S4-05",
+  "verdict": "MISMATCH",
+  "problem": "The scaffold hall reads as a narrow tunnel about four doll-widths across and five high instead of a hall about twelve doll-heights across and eight high."
+ },
+ {
+  "id": "S4-09",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-11",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-14",
+  "verdict": "MISMATCH",
+  "problem": "The gear turret is shown short and freestanding in an open cave, its copper cone and the keep's upper storey only a few turret-widths up, instead of rising out of sight far overhead and bonded to the keep beside a stair squeezed against the rock."
+ },
+ {
+  "id": "S4-17",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-18",
+  "verdict": "MISMATCH",
+  "problem": "The glimpse is a level, close view of a small toy-like tower with an oversized candle, seen past paper and card walls, instead of a steep look up through a crack in the jammed chockstone to a tiny candle about forty doll-heights above."
+ },
+ {
+  "id": "S4-22",
+  "verdict": "MISMATCH",
+  "problem": "The secret shoring is drawn as a low fence under an open frame that shows the shrine plainly, instead of a closed wall of slats that hides the drift and gives itself away only by cobweb drawn into the cracks."
+ },
+ {
+  "id": "S4-23",
+  "verdict": "MISMATCH",
+  "problem": "The incline reads nearly level, and freestanding corrugated fences run beside the rails, cutting the track off from refuge niches set high in the walls, when they should open at floor level."
+ },
+ {
+  "id": "S4-26",
+  "verdict": "MISMATCH",
+  "problem": "The skip rail runs straight onto a cracked slate bay with no running gap, so the jump is missing, and the bay is cracked stone instead of a sagging timber bay with bowed planks."
+ },
+ {
+  "id": "S4-27",
+  "verdict": "MISMATCH",
+  "problem": "The image is split into two panels, and the cage hangs from an iron frame over a plank deck, with no well beneath it and no timber headframe."
+ },
+ {
+  "id": "S4-29",
+  "verdict": "MISMATCH",
+  "problem": "The roosting crows are ordinary feathered white birds rather than the clay-skull, copper-neck, paper-wing Peck-Swarm, the grate sits overhead instead of at the doll's feet, and the chimney is built brick with invented candles."
+ },
+ {
+  "id": "S4-31",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-33",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-35",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-37",
+  "verdict": "MISMATCH",
+  "problem": "The view is near-level onto a narrow ledge, not a steep look down on the wide court; the lone tower has a pitched roof and no candle, and the beam meets its side."
+ },
+ {
+  "id": "S4-38",
+  "verdict": "MISMATCH",
+  "problem": "The sentinel beside the candle has no lit candle cage and no hook staff, and the beam runs into a door in the tower's side instead of rising to the battlement on its open top."
+ },
+ {
+  "id": "S4-40",
+  "verdict": "MISMATCH",
+  "problem": "The Gnawer comes out at floor level from a tunnel at the end of a narrow corridor instead of bursting from a bore high in the rock above the open court's parapet; both tusks are chained, glowing orange crystals are invented, and its tusk-blade drop already lies on the floor."
+ },
+ {
+  "id": "S4-42",
+  "verdict": "MISMATCH",
+  "problem": "The lone tower is a slim card-like column too narrow to stand on, with the sentinel on a side ledge and the beam stopping short of its top, and a green glow and green felt are invented."
+ },
+ {
+  "id": "S4-43",
+  "verdict": "MISMATCH",
+  "problem": "The scene reads as a cardboard diorama, with corrugated card strata, crumpled paper walls and a felt-topped box for the tower top instead of banded black rock and a slate battlemented tower top."
+ }
+]
