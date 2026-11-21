@@ -1,0 +1,62 @@
+[
+ {
+  "id": "S1-01",
+  "verdict": "MISMATCH",
+  "problem": "The doll faces the camera instead of being seen from behind, the board is a measuring ruler with printed numbers, and timber mine props and blood-red drips are invented."
+ },
+ {
+  "id": "S1-08",
+  "verdict": "MISMATCH",
+  "problem": "Huge glossy molten-amber falls pour down both walls and pool on the floor of what should be a cool rest room lit only by dim ember cracks, and the grate is about three doll-heights across instead of about one by one and a half."
+ },
+ {
+  "id": "S1-12",
+  "verdict": "MISMATCH",
+  "problem": "The soft ash patch is shown as a dead end closing the gallery under a roof hole pouring cold daylight, instead of a patch in the side wall of a long, closed, dark gallery."
+ },
+ {
+  "id": "S1-13",
+  "verdict": "MISMATCH",
+  "problem": "The shrine niche is a cubby barely two doll-widths across instead of a small room about five doll-heights wide, and the husk is larger than the doll."
+ },
+ {
+  "id": "S1-16",
+  "verdict": "MISMATCH",
+  "problem": "It reads as a diorama in a tan corrugated cardboard box, with the spur as a log bridge over a pit only a doll-height or two deep instead of a rock ledge along the rim of a ten-doll-height drop."
+ },
+ {
+  "id": "S1-18",
+  "verdict": "MISMATCH",
+  "problem": "The figure at the door is a thin zombie with a flaming head instead of the boxy coal-cage Warden, the kiln is a tall riveted plaster silo instead of a low dome of charred logs, and the fissure is a walkable gap with molten falls."
+ },
+ {
+  "id": "S1-21",
+  "verdict": "MISMATCH",
+  "problem": "The shaft walls are rounded grey-brown boulders and dry-stone masonry instead of charred black strata."
+ },
+ {
+  "id": "S1-27",
+  "verdict": "MISMATCH",
+  "problem": "The walls are brown tree bark with roots and tan cardboard recesses instead of charred black strata, the doll is seen from the side, and the brute's thimble is closed end up with no tar."
+ },
+ {
+  "id": "S1-33",
+  "verdict": "MISMATCH",
+  "problem": "The log tiers rise only about one and a half doll-heights in small steps instead of about seven doll-heights in half-doll-height tiers to a high hoop ledge."
+ },
+ {
+  "id": "S1-34",
+  "verdict": "MISMATCH",
+  "problem": "The shaft looks only two or three doll-heights deep instead of nearly seven, and the ladder is a chain ladder on the far wall reaching the floor instead of a charred timber ladder hooked at the lip beside the doll."
+ },
+ {
+  "id": "S1-36",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S1-39",
+  "verdict": "MATCH",
+  "problem": ""
+ }
+]

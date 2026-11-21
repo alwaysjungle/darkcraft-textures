@@ -23,6 +23,10 @@ exec(re.search(r"^PRE_REVEAL = \(.*?\)\n", src, re.S | re.M).group(0), ns)
 PRE, PRE_REVEAL = ns['PRE'], ns['PRE_REVEAL']
 D = os.path.join(ROOT, 'levelref')
 COVER = ('R', 'A', 'Q', 'V', 'E', 'I', 'H', 'D')
+# Level-reference guard (S1 pilot check: 10 of 12 majors copied objects from the reference photos).
+GUARD = ('The reference photos set only material texture, colour and glow: never copy their objects or features. '
+         'Show only what this scene describes: no amber resin falls, no hanging roots, twine or cords, no rulers, printed numbers or markings, '
+         'unless the scene names them. The camera is behind the doll and the doll faces away from us. ')
 
 
 def shots(s):
@@ -70,7 +74,7 @@ elif cmd == 'requests':
             med = med + [jb[x['anchor']]['job_id']]
         pre = PRE_REVEAL + H.get('reveal_note', '') + ' ' if x.get('pre') == 'reveal' else PRE
         out.append({'index': i, 'params': {'model': H['model'], 'aspect_ratio': H['aspect_ratio'], 'resolution': H['resolution'],
-                    'prompt': pre + (x.get('redo') if wave == 'redo' else x['prompt']),
+                    'prompt': pre + GUARD + (x.get('redo') if wave == 'redo' else x['prompt']),
                     'medias': [{'value': v, 'role': 'image_references'} for v in med]}})
     print(json.dumps(out[frm:frm + n]))
     print(f'# {len(out)} pending in wave {wave}; this batch {frm}-{min(frm + n, len(out)) - 1}', file=sys.stderr)

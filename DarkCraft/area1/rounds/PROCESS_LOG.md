@@ -498,3 +498,6 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - **Check:** a session-model checker compares each image with its shot and the plan; failures get one corrected re-render.
 - **Pilot S1 first.** Images of parts with open REDs (the S5 belfry, gangway and arena wax; the S6 secret and the B4 band) follow the current plan and are re-rendered when those fixes land.
 - **Cost:** 2 credits an image (balance 1,292). Roughly 200-230 images for the whole area.
+- **S1 pilot, major wave:** 12 rendered. The checker found 2 MATCH and 10 MISMATCH. Most images copied objects from the reference photos: glossy amber resin falls, hanging twine, a ruler with numbers. One doll faced the camera, and one image read as a diorama.
+  - **Fix for every slice:** `levelref.py` now adds a guard sentence to every prompt. The reference photos set only texture, colour and glow; no resin falls, twine, rulers or markings unless the scene names them; the doll faces away.
+  - The 10 failed shots are re-rendered with the checker's `redo` text, then re-checked before the minor wave anchors on them.
