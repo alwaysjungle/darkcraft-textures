@@ -1,0 +1,72 @@
+[
+ {
+  "id": "S2-06",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S2-07",
+  "verdict": "MISMATCH",
+  "problem": "The rope bundle hangs from a bone beam spanning the passage only about two doll heights up, within the doll's reach, instead of from a single lip knuckle on a ledge edge eight doll heights overhead, and the thread tie dangles loose instead of holding the bundle."
+ },
+ {
+  "id": "S2-13",
+  "verdict": "MISMATCH",
+  "problem": "The web sheet is seen through a wide open doorway rather than through the narrow crack, stands small on a flat floor instead of ten doll heights tall over a black pit, and the corrugated cardboard ceiling and cork floor make it read as a diorama."
+ },
+ {
+  "id": "S2-16",
+  "verdict": "MISMATCH",
+  "problem": "The stair and chamber floor are heaped with loose skeleton femurs and a pillar carries a giant skull face, invented features in place of a rib stair cut in bone-white strata and a floor of pale scree."
+ },
+ {
+  "id": "S2-17",
+  "verdict": "MISMATCH",
+  "problem": "The web sheet is a small square frame with a spiral orb web, about two doll heights tall, standing on the floor behind a round well-like pit in a pillared hall, instead of a ten-doll-high batten-framed sheet rising from the lip of a pit that spans a tight hall."
+ },
+ {
+  "id": "S2-18",
+  "verdict": "MISMATCH",
+  "problem": "The gap is framed by large banded purple agate geode slabs instead of bone-white strata, and the curtain reads as a smooth cloth drape rather than a sheet of web."
+ },
+ {
+  "id": "S2-21",
+  "verdict": "MISMATCH",
+  "problem": "The walls are brown cork board instead of bone-white strata, and the sheet is a small zigzag-battened panel about three doll heights tall with its cables running to the side walls, the spine forming a doorway arch at the far end instead of crossing the roof."
+ },
+ {
+  "id": "S2-23",
+  "verdict": "MISMATCH",
+  "problem": "The rib is a free-standing vertical skeleton spine, the sheet across the hall is a frameless loose web net about two doll heights tall with no pit visible, and the light is teal-green neon strands hanging in the air with no violet fungus."
+ },
+ {
+  "id": "S2-24",
+  "verdict": "MISMATCH",
+  "problem": "The toppling sheet has no batten frame and reads as a loose sagging web hammock, and the knot and cables are glowing green-blue cords instead of dull wire."
+ },
+ {
+  "id": "S2-26",
+  "verdict": "MISMATCH",
+  "problem": "The vertebra ridge reads as a low natural bridge just above the pit rim and fallen web, about one or two doll heights, instead of a roof crest ten doll heights above the ledges, and its tall upright spines break the smooth walkway."
+ },
+ {
+  "id": "S2-29",
+  "verdict": "MISMATCH",
+  "problem": "The rib-roots are loose femur bones tied to the sheet, the sheet hangs up like a curtain instead of lying across the pit as a bridge, and no pit or violet rim is visible."
+ },
+ {
+  "id": "S2-30",
+  "verdict": "MISMATCH",
+  "problem": "The tunnel walls are woven burlap fabric instead of bone-white strata, which also reads as a craft set."
+ },
+ {
+  "id": "S2-35",
+  "verdict": "MISMATCH",
+  "problem": "The chamber mouth, walls and near floor are woven burlap fabric instead of bone-white strata, and the arena reads about half its planned width."
+ },
+ {
+  "id": "S2-41",
+  "verdict": "MISMATCH",
+  "problem": "The shelf with the mantle sits level with the doll's floor across an open gap instead of a drop about two doll heights down under a web floor, and the knight shape is a shadow cast on the floor rather than a dark shape seen beneath the web."
+ }
+]
