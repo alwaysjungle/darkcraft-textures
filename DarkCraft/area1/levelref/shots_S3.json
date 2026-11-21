@@ -1,0 +1,618 @@
+{
+ "slice": "S3",
+ "shots": [
+  {
+   "id": "S3-01",
+   "tier": "minor",
+   "title": "Bone-white rock gives way to black slate",
+   "square": "A4",
+   "elev": -540,
+   "covers": [
+    "S3.R01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The near walls are still pale, dull bone-white rock, ribbed and soft like a buried spine, but a few doll-lengths on, the rock turns to black slate strata, layered in thick beds with brown seams and faces that are wet and glossy. The roof sits barely two doll-heights overhead and the tunnel runs on out of sight. About ten doll-heights ahead, cyan light spills from round the next bend and lays a faint blue sheen across the floor and the lower walls. Nothing moves. Quiet, heavy and dangerous, lit only by that distant glow."
+  },
+  {
+   "id": "S3-02",
+   "tier": "minor",
+   "title": "Shallow cyan pool with a figure in it",
+   "square": "B4",
+   "elev": -541,
+   "covers": [
+    "S3.R02",
+    "S3.E01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A shallow pool of glowing cyan resin, about twelve doll-heights across, lies in the middle of the tunnel, its skin glossy and slowly drifting with bubbles, lit from below so that rippling bands of light climb the wet black slate walls. The slate roof is low, a couple of doll-heights up, its layered beds dark above the glow. Knee-deep in the resin stands a hunched burlap sack figure with a hood and black button eyes, its back to the doll, a pale wooden club with a rusted gear at its end hanging by its side. Beyond the pool the tunnel bends into shadow. Heavy, quiet, dangerous."
+  },
+  {
+   "id": "S3-03",
+   "tier": "minor",
+   "title": "Dry stair up from the pool",
+   "square": "B3",
+   "elev": -541,
+   "covers": [],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A short climb of black slate steps leads up from the glow of a pool below, the stair dry at the top and wet where the cyan light climbs its risers. Each riser is low and each tread wide enough for the doll's feet, the stone layered in thick beds with brown seams and glossy faces. The stair turns north into a narrow passage whose walls press close on both sides, and ahead a faint pale shine comes from shallow resin. The roof sits a couple of doll-heights overhead, dark and wet. Cramped, quiet, waiting."
+  },
+  {
+   "id": "S3-04",
+   "tier": "minor",
+   "title": "Slab chamber above the shallows",
+   "square": "C3",
+   "elev": -543,
+   "covers": [
+    "S3.R03",
+    "S3.E02",
+    "S3.I03",
+    "S3.H02",
+    "S3.D05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A chamber of stacked black slate lies over a sheet of shallow cyan resin, glossy and still. Two slabs lean out over the water on keels, their lower faces glowing, and the stable half of each is furred with dried yellow-olive lichen. Silver mineral veins run through the slate, and thin tallies scored in silver line the nearest slabs, thicker toward one side. On the far bank, about seventeen doll-heights off, a gaunt figure wrapped in grey ash-stained rags stands with a small square cage of pale balsa on its head, a lit yellow candle dripping wax inside it, a long staff hooked in one hand. A small steel pin glints on the wet floor near the doll's feet. Tense, still, lit from below."
+  },
+  {
+   "id": "S3-05",
+   "tier": "major",
+   "title": "Set glaziers beside a resin arch",
+   "square": "C3",
+   "elev": -543,
+   "covers": [
+    "S3.Q01",
+    "S3.E03",
+    "S3.I06",
+    "S3.D03",
+    "S3.H01",
+    "S3.H02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Through a low arch of set, rippled cyan resin, cold light lies beyond in a small chamber. Inside, nine small burlap figures are frozen mid-step in a cured pour of glowing resin, their hooked gaffs raised and their faces turned toward the arch. Two hunched sackcloth figures with gear-headed clubs stand among them, so still they could be set dolls too. Beyond the frozen figures a dark pool of deep resin spreads across the floor, mirror-smooth and edged by a pale rim, reflecting nothing. Above it, slabs of black slate tilt over the pool on keels. A waxed cloth smock hangs across one frozen figure, its wax catching a faint shine. Quiet, uncanny, dangerous."
+  },
+  {
+   "id": "S3-06",
+   "tier": "minor",
+   "title": "Two figures among the set glaziers",
+   "square": "C2",
+   "elev": -541,
+   "covers": [
+    "S3.Q01",
+    "S3.E03",
+    "S3.H01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Through an opening of set resin, a chamber of cured pour spreads out in a shallow dish. Two hunched sackcloth figures with gear-headed clubs stand among a handful of frozen burlap glaziers, their hooked gaffs raised, so still they could be set dolls too. They wait about five doll-heights away. Between the doll and them a pool of deep resin lies dark and mirror-smooth, edged by a pale rim that reflects nothing. Cold light rises from the cured resin underfoot, and the low roof sits a couple of doll-heights overhead. Quiet, uncanny, dangerous."
+  },
+  {
+   "id": "S3-07",
+   "tier": "minor",
+   "title": "North end of the set-resin chamber",
+   "square": "C1",
+   "elev": -540,
+   "covers": [
+    "S3.Q01",
+    "S3.D03",
+    "S3.I06",
+    "S3.H01",
+    "S3.H02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The north end of a set-resin chamber, where the cured pour has hardened into a glossy floor. Nine small burlap figures stand frozen mid-step in the glowing resin, their hooked gaffs raised, the nearest only an arm's length from the doll. One of them has a waxed cloth smock hanging across its chest, its wax catching a faint shine. Beyond them a pool of deep resin lies dark and mirror-still, edged by a pale rim, and slabs of black slate tilt over its far side on keels. The cyan glow comes up from the set resin below. Quiet, uncanny, dangerous."
+  },
+  {
+   "id": "S3-08",
+   "tier": "minor",
+   "title": "Tipping slab on a north-west ledge",
+   "square": "B1",
+   "elev": -540,
+   "covers": [
+    "S3.H02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "In the far north-west corner of a set-resin chamber, a small dry ledge of black slate juts into the glow. Its south edge is a single tipping slab, lying on a keel above a sheet of mirror-still deep resin, its underside glowing faintly and a keel ridge showing along it. The slab's outer half is bare and no lichen grows on it. The ledge floor is worn slate, and the cyan glow lies across it from below. A short dark wall rises at the back, layered in thick beds with brown seams. Nothing waits on the ledge. Narrow, dangerous, still."
+  },
+  {
+   "id": "S3-09",
+   "tier": "minor",
+   "title": "Dead-end alcove off the deep pool",
+   "square": "B2",
+   "elev": -540,
+   "covers": [
+    "S3.H01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A small dead-end alcove of black slate opens off the edge of a deep pool of resin, one cell deep and no wider than the doll. Its floor is a single step of worn slate, and the glow from the pool climbs its walls in rippling cyan bands. The back wall is solid slate, layered in thick beds with brown seams and a wet, glossy face. Nothing waits in the alcove and nothing shines on its floor. Beyond its lip the mirror-dark pool reflects the glow, with a pale rim at its edge. Quiet, enclosed, deep."
+  },
+  {
+   "id": "S3-10",
+   "tier": "minor",
+   "title": "A blade of cyan light from a seam",
+   "square": "C4",
+   "elev": -545,
+   "covers": [
+    "S3.R04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A narrow seam splits the black slate wall beside the doll, and from it a single blade of cyan light lies across the stone floor, sharp-edged, like a sheet of glass laid down. The passage beyond runs south, sloping down and turning out of sight, its beds layered and glossy. The roof is low, about two doll-heights, dark slate above. The light is the only thing that moves, faint ripples of glow sliding along the stone. Beyond the blade the far walls sink into shadow. Tense, eerie, lit only by the seam."
+  },
+  {
+   "id": "S3-11",
+   "tier": "major",
+   "title": "The glowing fall seen through a fissure",
+   "square": "C4",
+   "elev": -545,
+   "covers": [
+    "S3.V01",
+    "S3.A01",
+    "S3.H04",
+    "S3.E08"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Through a fissure no wider than the doll itself, a glowing fall pours side-on across a deep slot. It is a cyan stream more than ten doll-heights tall, falling down a stepped black cliff in thick, slow ribbons into a basin so deep and bright that it lights the whole slot from below. Its ledges of slate catch the glow along their edges. Far up at the top of the cliff, a single yellow candle flickers inside a small cage on a gaunt sentinel's head. Between the viewer and the fall the rock is solid black slate. Pale spray hangs in the cold air. Vast, heavy, beautiful, dangerous."
+  },
+  {
+   "id": "S3-12",
+   "tier": "minor",
+   "title": "Blind ramp and a skin over a bowl",
+   "square": "C5",
+   "elev": -552,
+   "covers": [
+    "S3.R05",
+    "S3.H03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The tunnel ramps down ahead, its floor of broken black slate and crumbled cork-brown rubble sloping steeply toward a blind turn. Across the way a thin skin of set, rippled cyan glass spans the passage, glowing about twice as bright as the slate around it, with fine hairline cracks across its face. Beneath it lies a bowl of shallow resin, glossy and bubbling slowly, about two doll-heights below the skin. The slate walls are wet and layered, lit from under the skin. The turn beyond hides what waits. Hard, careful, dangerous."
+  },
+  {
+   "id": "S3-13",
+   "tier": "minor",
+   "title": "Zigzag ford between pools of deep resin",
+   "square": "C6",
+   "elev": -560,
+   "covers": [
+    "S3.R06",
+    "S3.E05",
+    "S3.D02",
+    "S3.H01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A zigzag ford of shallow resin, about three doll-heights wide, runs between dark pools of deep resin, each pool mirror-still and edged by a pale rim. Out of the glossy shallows reach fourteen small sack-doll hands with stitched wrists, and three heads set in the resin, all pointing the same way, west. The ford bends and climbs out through a gap ahead. On the near bank a loose heap of cut logs and driftwood lies by the water, dark bristles and yellow-green moss on top, two pale tusk tips curled out beneath it. It is hiding. Light comes only from the cyan resin, rising in bands up the black slate walls. Grim, still, dangerous."
+  },
+  {
+   "id": "S3-14",
+   "tier": "major",
+   "title": "Web cleft on the ford's far bank",
+   "square": "B6",
+   "elev": -560,
+   "covers": [
+    "S3.Q03",
+    "S3.I01",
+    "S3.I07",
+    "S3.E07",
+    "S3.D02",
+    "S3.H01",
+    "S3.H02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "On the far bank of a ford of deep resin, a curtain of pale cobweb filament hangs over a narrow cleft in the black slate wall, the only break in the rock. Two slabs of black slate lie across the deep resin on the way to it, their lower faces glowing faintly, lichen on their stable halves. A brass seed glints in the web at the cleft's mouth. Three clotted lumps of cyan resin sit on a dry ledge beside the doll's feet. Under the slabs the deep resin is mirror-still, and a faint ripple spreads across its surface, a shape moving beneath. Every pale sack-doll hand in the ford points at the web. Quiet, uncanny, dangerous."
+  },
+  {
+   "id": "S3-15",
+   "tier": "minor",
+   "title": "Far west end of the ford",
+   "square": "A6",
+   "elev": -560,
+   "covers": [
+    "S3.Q03",
+    "S3.I01",
+    "S3.E07",
+    "S3.H01",
+    "S3.H02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "At the far west end of a ford of deep resin, two slabs of black slate lie across a dark pool, their lower faces faintly glowing and lichen on their stable halves. The pool is mirror-still and bottomless to the eye, edged by a pale rim. A brass seed glints in a strand of web caught at the wall's foot, cold and heavy. Under the slabs a ripple spreads across the still surface toward one of them, a shape moving beneath. Dark, uncanny, dangerous."
+  },
+  {
+   "id": "S3-16",
+   "tier": "minor",
+   "title": "Low channel with two glow seeps",
+   "square": "C7",
+   "elev": -563,
+   "covers": [
+    "S3.R07"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A low channel, about two and a half doll-heights wide and only just over two doll-heights high, its walls eroded into smooth, undercut bands of black slate. Two thin seeps of cyan resin trickle from cracks in the wall, glowing softly and beading on the rock. The floor is wet and dark with a faint sheen. The channel turns sharply ahead, so its far end is hidden by the bend. Only the seeps give light. Cramped, dripping, quiet, dangerous."
+  },
+  {
+   "id": "S3-17",
+   "tier": "minor",
+   "title": "Four skins over deep shafts",
+   "square": "D7",
+   "elev": -565,
+   "covers": [
+    "S3.R08",
+    "S3.E04",
+    "S3.H03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A floor of four thin skins of set cyan glass, rippled and glowing about twice as bright as the slate around them. Each skin stretches over a dark shaft more than seven doll-heights deep. Hairline cracks run across the skins. In the dark between two of them a hunched sackcloth figure with a gear-headed club crouches low, its shoulders lit from below by the skin glow, ready to lunge. The slate walls are black and wet, and the roof sits well above in darkness. Light comes only from the glassy skins below. Tense, careful, deadly."
+  },
+  {
+   "id": "S3-18",
+   "tier": "minor",
+   "title": "Foot of the short ramp",
+   "square": "E7",
+   "elev": -564,
+   "covers": [],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "At the foot of a short slate ramp, the floor is wet, dark slate with a faint sheen. The ramp climbs steeply north, its layered beds stepping up in glossy ledges toward a dim turn where the tunnel bends out of sight. Behind the doll the passage runs back west along a low floor, dark and quiet. The walls are black slate, slick with wet and undercut at their base. Nothing shows past the turn ahead. Dark, tight, closing in."
+  },
+  {
+   "id": "S3-19",
+   "tier": "minor",
+   "title": "Ramp round a blind corner",
+   "square": "E6",
+   "elev": -563,
+   "covers": [
+    "S3.R09"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A slate ramp climbs away from the doll, its beds stepping up in layered black ledges, wet and glossy, rising about two and a half doll-heights round a blind corner. Broken slate scree lies loose on the slope. The walls close in on both sides, dark and undercut. Around the bend ahead the roof begins to brighten, a soft cyan glow spreading across the rock overhead, as if a pool waits just beyond. Nothing is visible past the turn. Dark, claustrophobic, heavy."
+  },
+  {
+   "id": "S3-20",
+   "tier": "minor",
+   "title": "Foot of the fall, felt cushion on the shelf",
+   "square": "F6",
+   "elev": -562,
+   "covers": [
+    "S3.R10",
+    "S3.V02",
+    "S3.A01",
+    "S3.A02",
+    "S3.H02",
+    "S3.H04"
+   ],
+   "anchor": "S3-11",
+   "pre": "under",
+   "prompt": "At the foot of a tall slot, a broad stream of glowing cyan resin falls in thick, slow ribbons down a stepped cliff into a deep basin, its light filling the slot from below. A slab stair of flat black slate climbs beside the fall, its slabs with empty sockets where others were pried away, and one tipped slab leans out over the basin. A timber winch frame stands black against the pour, a rope running up from it. On a dried lichen shelf at the doll's feet sits a squat cushion of pressed grey felt, bristling with nickel pins. High above, a single candle flickers. Heavy, beautiful, dangerous."
+  },
+  {
+   "id": "S3-21",
+   "tier": "major",
+   "title": "Felt cushion on the lichen shelf",
+   "square": "F6",
+   "elev": -562,
+   "covers": [
+    "S3.R10",
+    "S3.V02",
+    "S3.A01",
+    "S3.A02",
+    "S3.H02",
+    "S3.H04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A dry shelf of black slate, above the rim of a slot, carries a bed of dried yellow-olive lichen. On it sits a squat cushion of pressed grey felt, about the doll's height, bristling with nickel pins, the one place in this dark where the doll can stop and recover its strength. Below the shelf a fall of glowing cyan resin pours down a stepped cliff into a deep basin, the whole slot lit from underneath. Up the cliff a slab stair climbs beside the fall, its tipped slabs edged in silver, and a timber winch frame stands black against the pour. High above, a single candle flickers. No creature stands on this level. The light is cold and blue, from the resin alone. Still, grave, beautiful."
+  },
+  {
+   "id": "S3-22",
+   "tier": "minor",
+   "title": "Winch and slab stair beside the fall",
+   "square": "F5",
+   "elev": -556,
+   "covers": [
+    "S3.R11",
+    "S3.D01",
+    "S3.A01",
+    "S3.A02",
+    "S3.H04",
+    "S3.D05"
+   ],
+   "anchor": "S3-23",
+   "pre": "under",
+   "prompt": "Beside a tall slot of black slate, a stair of flat slabs climbs the wall alongside a broad fall of glowing cyan resin. The pour thins as it nears the top, where its face has begun to set into rippled, glowing glass. One slab tier tilts out over the basin, lichen on its inner half only. A timber winch with a wooden drum and a rope sits on a dark ledge beside the doll, the rope running up toward the fall's crack. Silver lines are scored across the slabs in tallies. The light dims as the top of the fall sets. Heavy, brilliant, dangerous."
+  },
+  {
+   "id": "S3-23",
+   "tier": "major",
+   "title": "The sluice: the fall sets to glass",
+   "square": "F5",
+   "elev": -556,
+   "covers": [
+    "S3.D01",
+    "S3.A02",
+    "S3.A01",
+    "S3.H01",
+    "S3.H02",
+    "S3.H04",
+    "S3.D05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A timber winch with a wooden drum, a jute rope and an iron crank stands on a dark ledge beside a slot of black slate, and the doll's hands grip the crank. The rope runs up to a slate gate sliding in a stone trough at the top of a glowing cyan fall, now setting: the pour thins and its face hardens into rippled, glowing glass that climbs down the cliff. Below the ledge the deep basin is mirror-dark. Four tipping slabs climb the cliff as a stair, each edged with silver veins and scored with silver tallies, and two empty sockets beside them show where slabs were prised away. The slot's light is halving as the glass spreads. Vast, heavy, a moment of melancholy beauty."
+  },
+  {
+   "id": "S3-24",
+   "tier": "major",
+   "title": "Channel of cyan resin above a drop",
+   "square": "G5",
+   "elev": -557,
+   "covers": [
+    "S3.Q02",
+    "S3.I05",
+    "S3.E06",
+    "S3.H05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A channel of glowing cyan resin, lately lit, creeps across a slate floor in a thin sheet, pulled slowly toward a sharp edge where the floor drops into darkness. Drift litter of twig and burnt match slides with the flow, the current plain to see. Two domed beasts of cut cordwood, sawn log ends set in grey felt and beaded with amber resin, sit half-sunk at the channel's edge, pale wooden tusks curved low before them. Near the lip a long pale pole with a hooked iron head lies half in the glow, a small glint on its hook. The glow is brightest where the resin spills over the edge. Slow, dangerous, eerie."
+  },
+  {
+   "id": "S3-25",
+   "tier": "minor",
+   "title": "Creeping channel toward the drop",
+   "square": "G6",
+   "elev": -559,
+   "covers": [
+    "S3.Q02",
+    "S3.H05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A channel of glowing cyan resin, lately lit, runs across the floor in a thin creeping sheet, its surface beading and drifting eastward toward a sharp drop. Drift litter of twig and burnt match slides with the flow, slowly, at a walking pace. The channel walls are black slate, layered in thick beds and slick with resin. Light rises from the flow in bands up the walls, and brightens as the channel bends toward the lip. Nothing stands in the channel itself. Slow, deliberate, dangerous."
+  },
+  {
+   "id": "S3-26",
+   "tier": "minor",
+   "title": "Lip of the drop, with the gaff",
+   "square": "H6",
+   "elev": -560,
+   "covers": [
+    "S3.Q02",
+    "S3.I05",
+    "S3.H05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "At the lip of a sharp drop, the creeping resin spills over the edge in a thin glowing curtain and falls out of sight into a black well. A long pale pole with a hooked iron head lies at the lip, half in the glow, its hook catching a small glint. Litter slides past it and over the edge. The lip is black slate, wet and glossy, worn smooth where the flow has run. Beyond the drop nothing is visible but dark. Dangerous, quiet, deep."
+  },
+  {
+   "id": "S3-27",
+   "tier": "major",
+   "title": "Narrow slot behind the fall's flank",
+   "square": "F5",
+   "elev": -556,
+   "covers": [
+    "S3.Q04",
+    "S3.I04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Beside the fall's edge, a narrow dark slot opens behind the glowing curtain of resin, a gap in the slate barely wider than a doll's shoulders. A still mist hangs in the air between the pour and the wall, lit cyan from below. Past the fall's flank the slot's floor is dry slate, and a small steel pin lies there, glinting. The wall is smooth black slate with silver veins. Nothing moves in the still mist. Quiet, hidden, a little hopeful."
+  },
+  {
+   "id": "S3-28",
+   "tier": "minor",
+   "title": "Climbing the set glass stair",
+   "square": "F4",
+   "elev": -549,
+   "covers": [
+    "S3.R12",
+    "S3.E08",
+    "S3.V03",
+    "S3.D06",
+    "S3.A01"
+   ],
+   "anchor": "S3-11",
+   "pre": "under",
+   "prompt": "A stair of rippled glass climbs the cliff, the set fall rising beside it as a ribbed sheet of cyan glass. Steps of frozen resin run up in narrow tiers, each glowing faintly from within. Near the top a wide ledge of black slate holds a timber lever and a candle stub on a sluice head, its wax a hand thick down the side. On the ledge stands a gaunt sentinel, a small cage of pale balsa on its head with a yellow candle burning inside, its copper-hooked staff raised. Far below, the slot's glow lights the basin, eleven doll-heights down. Tense, lit from below, dangerous."
+  },
+  {
+   "id": "S3-29",
+   "tier": "major",
+   "title": "Closed slab door in the core face",
+   "square": "F4",
+   "elev": -549,
+   "covers": [
+    "S3.A03",
+    "S3.D06"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A tall slab of black slate, about two doll-heights high and wide enough for four dolls side by side, hangs closed in a groove cut into a core of dark rock. Its rope runs up over an iron pulley to a counterweight stone wedged against the wall. Beside it a timber lever a doll-height long rises from the ledge, its iron ratchet worn bright. Where the slab sits in its groove a thin line of darkness shows at the edges, the passage beyond cut straight through the core. Wax from candle stubs on a sluice head has run down a hand deep. Light from the cyan glow below. Heavy, shut, waiting."
+  },
+  {
+   "id": "S3-30",
+   "tier": "minor",
+   "title": "Blue Cut passage, west end",
+   "square": "D4",
+   "elev": -545,
+   "covers": [
+    "S3.A03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A straight passage cut through the black slate core, wide enough for four dolls side by side, its walls cut smooth and square. The floor is level and dry, and the roof sits about two doll-heights up, dark and even. A short way to the west, at the passage's end, a single blade of cyan light lies across the floor from a seam beyond. Far to the east the passage ends in a dark line where a closed slab sits in its groove. Only the light at each end reaches in. Long, straight, silent."
+  },
+  {
+   "id": "S3-31",
+   "tier": "minor",
+   "title": "Blue Cut passage, closed slab",
+   "square": "E4",
+   "elev": -549,
+   "covers": [
+    "S3.A03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The cut runs straight on to a closed slab set in a groove at the passage end, filling the opening from floor to roof. Its rope runs up and away out of sight over a pulley, and a thin line of darkness shows at its edges, the only sign of the ledge beyond. The walls are smooth-cut black slate, banded in thick beds, and the floor is level and dry. Faint cyan light lies on the floor far behind, to the west. The roof sits about two doll-heights up. Still, sealed, waiting."
+  },
+  {
+   "id": "S3-32",
+   "tier": "minor",
+   "title": "Quiet climbing tunnel with drifting litter",
+   "square": "G4",
+   "elev": -540,
+   "covers": [
+    "S3.R13"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A climbing tunnel of black slate rises in a steady slope between two bends, its walls wet and banded in layered beds. The floor is dark and slightly shining, with a slow scatter of twig and burnt match drifting east across the stone, sliding a little at each step. The first blind turn ahead hides what lies beyond, and a second turn follows farther on. The roof sits about two doll-heights up. Only the faint glow of the glass fall far behind lights the tunnel. Quiet, uneasy, a long climb."
+  },
+  {
+   "id": "S3-33",
+   "tier": "minor",
+   "title": "Weir of resin over slabs and a drop",
+   "square": "G3",
+   "elev": -535,
+   "covers": [
+    "S3.R14",
+    "S3.E09",
+    "S3.E10",
+    "S3.H02",
+    "S3.H05",
+    "S3.V04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A weir of shallow cyan resin creeps over a slate floor toward a ledge, drifting in a slow glassy sheet. Two slabs of black slate lie across its path on keels, their outer halves bare and tipping, lichen only on the stable inner halves. Beyond the slabs the flow runs over a lip where the glowing resin falls out of sight. Litter tips over the edge and glow rises from the dark below, brighter at the lip. On the north bank stands a gaunt sentinel, a yellow candle flickering in its cage. Behind the sentinel, deeper in the dark, a squat cube of rusted wire mesh packed with coal waits, a copper thimble head dripping black tar, lit only by the candle's edge."
+  },
+  {
+   "id": "S3-34",
+   "tier": "major",
+   "title": "Baited slab at the lip of a drop",
+   "square": "H3",
+   "elev": -535,
+   "covers": [
+    "S3.Q05",
+    "S3.H06",
+    "S3.I08",
+    "S3.D07",
+    "S3.H05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "At the lip of a drop, a slate slab lies out over a glowing channel, its outer half bare and its inner half furred with lichen. A small pinched-out candle wick glints on the slab's outer edge, three doll-heights from the lip. Beneath the slab the resin slides under it, and litter streams toward the drop and is gone at once. A sack-doll hand set in the resin at the lip stretches its arm back toward the doll, fingers open. The glow rises brighter as it reaches the edge, and the drop beyond is a black well. Narrow, precarious, deadly."
+  },
+  {
+   "id": "S3-35",
+   "tier": "minor",
+   "title": "Dry corridor toward a cyan pulse",
+   "square": "G2",
+   "elev": -526,
+   "covers": [
+    "S3.R15"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A dry corridor of black slate runs on ahead, its floor bare and dry after the wet climb, its walls undercut and smooth. At the far end a faint cyan pulse rises and falls against the rock, the light of a pool beyond, slow as breathing. Beside the doll a dry niche opens in the wall, a bed of dried yellow-olive lichen under its ledge. Nothing moves in the corridor. Cold light, deep quiet, and a turn somewhere past the glow. Heavy and watchful."
+  },
+  {
+   "id": "S3-36",
+   "tier": "major",
+   "title": "Felt cushion in a dry niche",
+   "square": "G2",
+   "elev": -526,
+   "covers": [
+    "S3.R15"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "In a dry niche of black slate, a squat cushion of pressed grey felt, bristling with nickel pins, sits on a ledge about the doll's height, a bed of dried lichen beneath it. The niche is about four doll-heights across and three deep, cut into the wall with smooth edges. Beyond its mouth the corridor runs off into darkness, where a cyan pulse of light rises and falls. The only colour comes from that light and the lichen. Still and private, a quiet place before what follows."
+  },
+  {
+   "id": "S3-37",
+   "tier": "minor",
+   "title": "Grey web curtain over a pointed arch",
+   "square": "F2",
+   "elev": -518,
+   "covers": [
+    "S3.R16",
+    "S3.D04",
+    "S3.V05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A corridor of black slate bends sharply in a long dogleg, about two and a half doll-heights wide and two high. Slate plates nearly two doll-heights long and one doll-height wide lie shed against the walls, and deep gouges score the stone about two doll-heights up, as if something large had dragged along it. At the far end a curtain of grey, tangled thread hangs across a pointed arch, wet and matted, blocking a dim glow beyond. Its under-light dims for a moment as something passes behind it. Ominous, huge, still."
+  },
+  {
+   "id": "S3-38",
+   "tier": "minor",
+   "title": "Moat arm west of the island",
+   "square": "D2",
+   "elev": -512,
+   "covers": [
+    "S3.H01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Beyond the island's western rim, a moat of deep cyan resin runs north and south in a narrow dark arm, mirror-still and bottomless to the eye. A pale shallow rim about two doll-heights wide edges the water where the island's slate meets it. The moat's glow lifts off the surface in a faint cold haze. Beyond the far side of the arm the chamber walls are black slate, layered and wet. Nothing moves on the surface. Still, deep, dangerous."
+  },
+  {
+   "id": "S3-39",
+   "tier": "minor",
+   "title": "Island and moat of slate",
+   "square": "E2",
+   "elev": -512,
+   "covers": [
+    "S3.R17",
+    "S3.H01",
+    "S3.D08"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A flooded chamber of black slate, with an island of dry slate at the doll's feet, its rim pale and glossy. Beyond the rim a moat of deep cyan resin, mirror-dark and unbroken, lit from below. Pale skulls lie in the moat, drifting among the glow. Across the water a narrow stair climbs north into blackness. The roof sits about ten doll-heights up, hung with grey glowing web. Nothing moves in the water; only the faint wash of the moat's light touches the island. Tense, heavy, waiting."
+  },
+  {
+   "id": "S3-40",
+   "tier": "major",
+   "title": "Crayfish beast rising from the moat",
+   "square": "E2",
+   "elev": -512,
+   "covers": [
+    "S3.E11",
+    "S3.I02",
+    "S3.D08",
+    "S3.H01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Facing the doll across the island, a huge crayfish-like beast rises from a moat of deep cyan resin, nearly two and a half doll-heights high at its back and nearly six doll-heights long. Its back is shingled with black slate slabs edged in dried lichen and bound with rope. Its legs are rusted wire, one crushing claw of split stone raised high, the other thin and cutting, of burnt match and wire. Its face is a bone-white clay skull with long copper feelers, and glowing resin weeps from its gills. Set doll hands show between its plates, and pale skulls drift nearby. Beneath the surface a dark shadow blots the glow. On the island lies a curved slate shield, worn into the shape of a back. Heavy, dangerous, dark fantasy."
+  },
+  {
+   "id": "S3-41",
+   "tier": "minor",
+   "title": "Stair north, moat set to glass",
+   "square": "E1",
+   "elev": -500,
+   "covers": [
+    "S3.R18"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A wide stair of black slate steps climbs north, its treads shallow and worn, each step wet and glossy. Behind the doll, the moat has set into a rippled sheet of glass that still glows faintly from beneath, cyan light trapped in its ribs. The stair walls are black slate, layered and dark. It climbs toward a far, black opening where nothing is visible yet. The roof sits a few doll-heights up. The mood is spent and quiet, a long climb ahead. Lit only by the glass below."
+  }
+ ]
+}
