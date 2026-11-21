@@ -44,6 +44,18 @@ def plan_ids(s):
     return sorted(i for i, p in ids if p in COVER)
 
 
+def walkable(s):
+    """Every map square with any non-# cell (columns A.., rows numbered from the top, as the plan names them)."""
+    t = open(os.path.join(ROOT, 'slices', f'{s}.md'), encoding='utf-8').read()
+    m = re.search(r'```map\n(.*?)```', t, re.S).group(1).rstrip('\n').split('\n')
+    n = 12 if s == 'S1' else 8; cw, ch = len(m[0]) // n, len(m) // n; out = set()
+    for r in range(n):
+        for c in range(n):
+            if any(m[r * ch + i][c * cw + j] != '#' for i in range(ch) for j in range(cw) if c * cw + j < len(m[r * ch + i])):
+                out.add(f"{'ABCDEFGHIJKL'[c]}{r + 1}")
+    return out
+
+
 def refs(s):
     sr = H.get('slice_refs', {}).get(s, {})
     return list(H['style_refs'].values()) + list(sr.values() if isinstance(sr, dict) else sr)
@@ -56,9 +68,12 @@ if cmd == 'coverage':
     ids = [x['id'] for x in sh]; dup = {i for i in ids if ids.count(i) > 1}
     bad_anchor = [x['id'] for x in sh if x.get('anchor') and x['anchor'] not in ids]
     words = [len(x['prompt'].split()) for x in sh]
+    prim = {re.findall(r'[A-L][0-9]+', x['square'])[0] for x in sh if re.findall(r'[A-L][0-9]+', x['square'])}
+    sq_miss = sorted(walkable(s) - prim, key=lambda q: (int(q[1:]), q[0]))
     print(f"{s}: {len(sh)} shots ({sum(x['tier'] == 'major' for x in sh)} major), {len(need)} map ids, missing {len(miss)}: {' '.join(miss)}")
     print(f"  prompt words {min(words)}-{max(words)}; duplicate ids {sorted(dup) or 'none'}; bad anchors {bad_anchor or 'none'}")
-    sys.exit(1 if miss or dup or bad_anchor else 0)
+    print(f"  walkable squares {len(walkable(s))}; without a shot of their own {len(sq_miss)}: {' '.join(sq_miss)}")
+    sys.exit(1 if miss or dup or bad_anchor or sq_miss else 0)
 elif cmd == 'requests':
     s = args[0]; wave = args[args.index('--wave') + 1]
     frm = int(args[args.index('--from') + 1]) if '--from' in args else 0

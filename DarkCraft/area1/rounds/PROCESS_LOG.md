@@ -501,3 +501,9 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **S1 pilot, major wave:** 12 rendered. The checker found 2 MATCH and 10 MISMATCH. Most images copied objects from the reference photos: glossy amber resin falls, hanging twine, a ruler with numbers. One doll faced the camera, and one image read as a diorama.
   - **Fix for every slice:** `levelref.py` now adds a guard sentence to every prompt. The reference photos set only texture, colour and glow; no resin falls, twine, rulers or markings unless the scene names them; the doll faces away.
   - The 10 failed shots are re-rendered with the checker's `redo` text, then re-checked before the minor wave anchors on them.
+- **User: "there are way more areas than this".** The check bears it out. The area has 185 walkable map squares, and 67 of them lie off the route: side tunnels, dead ends, alcoves and room edges. The S1 list gave 25 of S1's 53 squares no shot of their own.
+  - **New coverage rule:** every walkable square must be the primary square of at least one shot, on top of the id coverage. `levelref.py coverage` checks it.
+  - Sent to the five running shot-list agents (S2-S6). The S1 agent was resumed to append S1-40 onward for its 25 squares, without touching the existing shots.
+  - **Redone S1 majors:** the 10 are rendered and being re-checked. The checker puts any redo text in its check file rather than the shot file, to avoid two agents writing the same file.
+  - The user uploaded the round-5 `PLAN.md`. The work uses the current round-8 plan: same map, with later fixes in S4-S6.
+- **New estimate:** about 260-280 images (2 credits each) plus redos.
