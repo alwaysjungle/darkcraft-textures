@@ -1,0 +1,67 @@
+[
+ {
+  "id": "S4-05",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-14",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-18",
+  "verdict": "MISMATCH",
+  "problem": "The doll faces the camera with its button eyes showing; it must be seen from behind."
+ },
+ {
+  "id": "S4-22",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-23",
+  "verdict": "MISMATCH",
+  "problem": "The cutting reads as a level, warm-brown timbered drift, not a steep one-in-three incline climbing to the cart."
+ },
+ {
+  "id": "S4-26",
+  "verdict": "MISMATCH",
+  "problem": "There is no skip rail and no running gap: a sagging plank bridge starts at the doll's feet, and green and blue crystals and green moss are invented."
+ },
+ {
+  "id": "S4-27",
+  "verdict": "MISMATCH",
+  "problem": "Glowing cyan and amber mushrooms and a glowing cyan pool are invented light sources; the only glow here should be violet crystal."
+ },
+ {
+  "id": "S4-29",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S4-37",
+  "verdict": "MISMATCH",
+  "problem": "The lone tower's top and candle sit level with or above the spire window and the court lies only a few doll-heights down, instead of everything lying far below the spire top."
+ },
+ {
+  "id": "S4-38",
+  "verdict": "MISMATCH",
+  "problem": "The shaft walls are pale beige-grey rock instead of black-washed banded strata, and the tower top is only about half its planned width."
+ },
+ {
+  "id": "S4-40",
+  "verdict": "MISMATCH",
+  "problem": "The Gnawer's shell reads as grey stone swirls; the sawn log ends are grey like the felt clay instead of clearly raw wood with rings and bark."
+ },
+ {
+  "id": "S4-42",
+  "verdict": "MISMATCH",
+  "problem": "The lone tower's top is a narrow column about a third of its planned width, too small for the sentinel fight it hosts."
+ },
+ {
+  "id": "S4-43",
+  "verdict": "MATCH",
+  "problem": ""
+ }
+]
