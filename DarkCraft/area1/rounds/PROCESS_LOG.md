@@ -508,3 +508,4 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - The user uploaded the round-5 `PLAN.md`. The work uses the current round-8 plan: same map, with later fixes in S4-S6.
 - **New estimate:** about 260-280 images (2 credits each) plus redos.
 - **S1 shot list extended:** 64 shots (12 major); 0 ids missing and 0 squares without a shot. The agent flags a plan issue: G9's top-right cell opens onto G8, so the Burners' Shrine (S1.A04) looks reachable without the Q01 crawl. Logged for the plan; not changed.
+- **Render limit:** the account allows 8 image jobs at once. Five parallel runners hit it, and S2 lost 5 majors to rejected submissions (no credits spent). Renders now go through one runner at a time in batches of 8, and a rate-limit rejection is retried rather than counted as a failure.
