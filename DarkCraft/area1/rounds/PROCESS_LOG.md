@@ -513,3 +513,8 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
 - **Major checks so far:** S6 2/10 MATCH and S5 7/20 MATCH, both rendered before the colour fix. S6 again shows the reference photos' bark and ice crystals where the plan has loam.
   - S5's checker notes that some `square` fields are one square off the plan (S5-13 is listed as B4 but is C5; also S5-17, S5-28, S5-33). Fix them before the index is built.
 - **Credits:** 990 left after about 150 images. A shot gets at most two redo passes; after that it is reported to the user rather than re-rendered.
+- **First-pass major checks:** S1 2/12 (5/12 after one redo), S2 1/14, S3 1/11, S4 6/19, S5 7/20, S6 2/10. About 20% of first renders match the plan to the strict standard. Most were rendered before the colour fix.
+  - **Cost decision (coordinator, user away):** at this rate the strict standard on all 275 images would need about 600 renders (about 1,200 credits) against 950 left.
+  - **Majors** (landmarks, bosses, secrets, set pieces) keep the strict check and up to two redo passes.
+  - **Minors** (route steps and plain squares) use `check_brief_minor.md`: kind, not measure. Materials, missing or invented features, cast figures, the camera and the diorama look count; sizes never do, because the plan's numbers set the geometry. One redo pass.
+  - Each slice's minor wave starts after its majors settle, so the anchors are the checked images.
