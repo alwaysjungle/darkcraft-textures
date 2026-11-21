@@ -1,0 +1,67 @@
+[
+ {
+  "id": "S2-07",
+  "verdict": "MISMATCH",
+  "problem": "The ledge holding the rope bundle is only about one and a half doll heights above the floor, nearly within reach, instead of eight doll heights overhead, and its knuckle is a loose femur lying on it."
+ },
+ {
+  "id": "S2-13",
+  "verdict": "MISMATCH",
+  "problem": "The web sheet is seen through a wide arched opening instead of a narrow crack, and the tunnel walls are knit fabric rather than rock."
+ },
+ {
+  "id": "S2-16",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S2-17",
+  "verdict": "MISMATCH",
+  "problem": "The stair under the doll is built of loose skeleton femurs and the hall walls are brown rock instead of bone-white strata."
+ },
+ {
+  "id": "S2-18",
+  "verdict": "MISMATCH",
+  "problem": "The blue curtain is stringy threads hung to one side, leaving the gap open with the skein in plain view, instead of one even glowing sheet closing the gap."
+ },
+ {
+  "id": "S2-21",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S2-23",
+  "verdict": "MISMATCH",
+  "problem": "The web sheet is only about three to four doll heights tall and roughly square, a third of its planned height, so it reads as a framed panel rather than a wall across the hall."
+ },
+ {
+  "id": "S2-24",
+  "verdict": "MISMATCH",
+  "problem": "The walls are torn corrugated cardboard, the steps are wooden planks and the shelf is a loose femur, so the scene reads as a diorama."
+ },
+ {
+  "id": "S2-26",
+  "verdict": "MISMATCH",
+  "problem": "A corrugated cardboard panel, a coiled rope and a rolled cloth frame the shot, so it reads as a diorama."
+ },
+ {
+  "id": "S2-29",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S2-30",
+  "verdict": "MISMATCH",
+  "problem": "The stair steps are loose femur bones laid crosswise instead of steps cut into the bone-white rock."
+ },
+ {
+  "id": "S2-35",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S2-41",
+  "verdict": "MISMATCH",
+  "problem": "The mantle's shelf sits level with or above the doll instead of two doll heights below, and the knight shape is a standing dark armoured figure that reads as an enemy."
+ }
+]
