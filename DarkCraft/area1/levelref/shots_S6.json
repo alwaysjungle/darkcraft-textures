@@ -1,0 +1,403 @@
+{
+ "slice": "S6",
+ "shots": [
+  {
+   "id": "S6-01",
+   "tier": "minor",
+   "title": "Root plate entry into the hollow trunk",
+   "square": "D8",
+   "elev": -360,
+   "covers": [
+    "S6.R01",
+    "S6.D02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A hollow tree trunk turned to stone, its walls made of fissured grey-brown bark plates that curl and split at the edges. Behind the knight, a huge stone root plate fans outward and frames the way in, its broken ends showing pale growth rings. Ahead, the trunk is about four doll-heights across at its floor and bends sharply out of sight. Pale beards of lichen hang from the bark splits and sway in a faint draught. Clusters of glossy amber shelf fungus glow on the walls, throwing warm pools across a worn pale heartwood floor, with darkness between the pools."
+  },
+  {
+   "id": "S6-02",
+   "tier": "major",
+   "title": "Amber window in the trunk wall",
+   "square": "D7",
+   "elev": -360,
+   "covers": [
+    "S6.A05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A square window cut into the fissured bark wall of a hollow trunk, one doll-height wide and one and a half doll-heights tall, its sill a little under half a doll-height above the worn heartwood floor. Its frame is pegged into the bark, and two of its four iron bars are gone, leaving ragged gaps. Warm amber light glows through the remaining bars from the dark space beyond, catching the flaking edges of the bark. Lichen beards hang from the splits on either side and sway in the draught coming through the bars. Further along, clusters of amber fungus glow on the walls, and dust drifts slowly through the light."
+  },
+  {
+   "id": "S6-03",
+   "tier": "minor",
+   "title": "Trunk bend past the window",
+   "square": "D7",
+   "elev": -360,
+   "covers": [
+    "S6.R02",
+    "S6.E01"
+   ],
+   "anchor": "S6-02",
+   "pre": "under",
+   "prompt": "A hollow trunk of stone bark bows gently to the left. Beside the path, a barred window glows amber, and its warm light falls across the worn heartwood floor in a slanting pool. Inside that pool, a low bulge in the floor throws a long raking shadow back toward the entry, as if something lies just beneath the wood. The lichen sways, but the bulge does not move. The trunk ahead is about four doll-heights wide at its floor and turns out of sight into the dark. Clusters of amber fungus glow on the walls, and between their pools the darkness is thick."
+  },
+  {
+   "id": "S6-04",
+   "tier": "major",
+   "title": "The den seen through the window",
+   "square": "D7",
+   "elev": -360,
+   "covers": [
+    "S6.Q01",
+    "S6.D03",
+    "S6.E04",
+    "S6.E05",
+    "S6.H01",
+    "S6.I01",
+    "S6.I03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Looking through a barred window in a bark wall into a low root cave, a den about thirteen doll-lengths long and nearly four doll-heights high, its floor packed root loam. Stacked cordwood lines the far wall, and a stone hearth sits cold against one wall. A coat hangs on a peg beside the window, one cuff worn through. Near the far side, a rotted floor of pale dry powder sags over a deep black crevice, and a dark domed bulge lies half through the floor by its rim. A log-end club leans on a pale haft at that rim, a small glint on the haft. Under the ledge of the root steps in the far corner, a faint bulge lies in shadow."
+  },
+  {
+   "id": "S6-05",
+   "tier": "minor",
+   "title": "The punkwood pit at the far end of the den",
+   "square": "B7",
+   "elev": -362,
+   "covers": [
+    "S6.H01",
+    "S6.I01",
+    "S6.E05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "At the far west end of a low root cave, a rotted patch of dark bark floor sags over a crevice more than seven doll-heights deep. The patch is about five doll-heights long and four wide, its surface dusted with pale dry powder that puffs into thin wisps where it gives. Near the far rim, a log-end club leans on a pale haft, and a small glint shows on the haft. Along the near side runs a narrow rim path, and beneath its edge a dark domed bulge lies half through the floor, its shell curved and dry. Only a faint amber spill from a distant window reaches this end, so the corners are dark. Root knots and charred matchsticks lie scattered in the gloom."
+  },
+  {
+   "id": "S6-06",
+   "tier": "major",
+   "title": "Root steps up to the hanging root",
+   "square": "C7",
+   "elev": -362,
+   "covers": [
+    "S6.A06"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A flight of root steps climbs the wall of a root cave, each step a knotted bark root grown into the stone and wide enough for a doll's feet. At the top, a small ledge stands about four doll-heights above the floor, its lip edged with pale stone. From the lip, a thick hanging root drops straight down, its bark frayed where it was cut from the root knot above. Twelve knots run down its length, each about a fifth of the doll's height apart. Below the lip, the stone face falls about two and a half doll-heights into a dark root mouth. Far beneath, through gaps in the roots, a faint amber glow shows the way back."
+  },
+  {
+   "id": "S6-07",
+   "tier": "minor",
+   "title": "Ledge at the head of the root steps",
+   "square": "C8",
+   "elev": -357,
+   "covers": [
+    "S6.A06"
+   ],
+   "anchor": "S6-06",
+   "pre": "under",
+   "prompt": "Atop a flight of root steps, a small ledge stands about four doll-heights above a den floor, its lip edged with pale stone. Each step is a knotted bark root grown into the stone, wide enough for a doll's feet. Over the lip hangs a thick root, its bark frayed where it was cut, with twelve knots running down its length. Below the lip, the stone face drops about two and a half doll-heights into a dark root mouth. Looking back through gaps in the roots, the root plate that frames the trunk's entry glows faintly amber, and lichen beards sway in the draught. The ledge is dim, lit only by that faint amber glow."
+  },
+  {
+   "id": "S6-08",
+   "tier": "minor",
+   "title": "Trunk kink with a split view into the hall",
+   "square": "E7",
+   "elev": -360,
+   "covers": [
+    "S6.R03",
+    "S6.V02",
+    "S6.E03"
+   ],
+   "anchor": "S6-09",
+   "pre": "under",
+   "prompt": "A hollow trunk bends into a sharp kink where its stone walls broke and grew back, the broken end-grain rings showing on the faces of the kink. Through a narrow split in the bark, two and a half doll-heights high, a low hall comes into view. Beyond the split, a room of root-loam strata is lit by a band of ember light at a bore mouth in its roof. A rough open cage sits in that mouth, and a hunched dark figure sits on its bench, turned toward the wall. Amber fungus glows on the trunk walls, throwing warm pools across the heartwood floor. The trunk ahead is hidden by a turn, and the dark between the pools is thick."
+  },
+  {
+   "id": "S6-09",
+   "tier": "major",
+   "title": "The lift bore rising from the hall",
+   "square": "E6",
+   "elev": -360,
+   "covers": [
+    "S6.A01",
+    "S6.D04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A low hall roughly fifteen doll-lengths across, its walls root-loam strata ribbed with petrified branches, and dyed sawdust soil layered in bands. Cork-rubble scree lies heaped at the foot of the walls, and bark twigs push through the ribs. In the north roof, a square bore mouth about five doll-heights across opens into a shaft that climbs over three hundred doll-heights into darkness. In the mouth, an open-topped cage of timber rails and rusted iron straps sits flush with the hall floor, its thick twine cable running up into the shaft. A ring of eyeless burlap scraps lies around the cage on the floor. A band of ember light glows at the bore mouth, and amber fungus pools across the hall floor."
+  },
+  {
+   "id": "S6-10",
+   "tier": "major",
+   "title": "Hatch deck shut over the hall",
+   "square": "E6",
+   "elev": -360,
+   "covers": [
+    "S6.A03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Looking up from the hall floor at the roof of the bore mouth, where a hatch deck of pale grey timber, about five doll-heights square, closes the shaft. Its two hinged leaves are shut and held by their own weight, and the beams that frame the deck are socketed into the root-loam walls. Its underside shows pale ribs of timber. Above the deck, the shaft climbs into darkness. Below, the cage waits flush with the floor, and amber fungus pools faintly on the stone."
+  },
+  {
+   "id": "S6-11",
+   "tier": "minor",
+   "title": "Hall floor, resin seep and the bulge",
+   "square": "E6",
+   "elev": -360,
+   "covers": [
+    "S6.R04",
+    "S6.E02",
+    "S6.H02"
+   ],
+   "anchor": "S6-09",
+   "pre": "under",
+   "prompt": "A low hall of root-loam strata, its walls ribbed with pale petrified branches. Ahead on the floor, a shallow pool of amber-tinted resin spreads across the wood, its glossy skin shining in the fungus light, with slow bubbles drifting up through it. Beside the pool, the floor rises in a low ridge, the wood swollen over something buried just beneath. At the far end of the hall, a square bore mouth in the roof holds an open cage flush with the floor, and a ring of eyeless burlap scraps lies around it. A band of ember light glows at the bore mouth. The hall is about fifteen doll-lengths across, and the way on runs through its far end."
+  },
+  {
+   "id": "S6-12",
+   "tier": "minor",
+   "title": "Hall southeast corner beside the scraps ring",
+   "square": "F6",
+   "elev": -360,
+   "covers": [
+    "S6.D04"
+   ],
+   "anchor": "S6-09",
+   "pre": "under",
+   "prompt": "The southeast corner of a low hall of root-loam strata, its walls ribbed with pale petrified branches that stand out from the soil like bones. The soil is dyed sawdust layered in bands, with bark twigs pushed through the gaps between the ribs and cork-rubble scree heaped against the foot of the wall. Thin trickles of loose soil run down from the sockets where the cage's guide rails are bolted in. Across the floor toward the north, the mouth of a bore holds a timber cage, and a ring of eyeless burlap scraps lies around it. Amber fungus glows in clusters on the walls, throwing warm pools across the floor between darker stretches. The hall is about fifteen doll-lengths across."
+  },
+  {
+   "id": "S6-13",
+   "tier": "minor",
+   "title": "Hall northeast corner by the bore mouth",
+   "square": "F5",
+   "elev": -360,
+   "covers": [
+    "S6.D04",
+    "S6.A03"
+   ],
+   "anchor": "S6-09",
+   "pre": "under",
+   "prompt": "The northeast corner of a low hall of root-loam strata, where the north wall rises to the roof beside a square bore mouth. Dyed sawdust soil lies in layered bands, and pale petrified branches rib the wall, with bark twigs pushed through the gaps. Above the bore mouth, a hatch deck of pale grey timber is shut, its beams socketed into the root-loam. Along the floor, a ring of eyeless burlap scraps lies around the timber cage set in the mouth. The cage's far side lies in shadow. A band of ember light glows at the bore mouth, and amber fungus pools across the floor. The hall is about fifteen doll-lengths across."
+  },
+  {
+   "id": "S6-14",
+   "tier": "minor",
+   "title": "On the lift car beside the passenger",
+   "square": "E5",
+   "elev": -360,
+   "covers": [
+    "S6.R05",
+    "S6.E03",
+    "S6.D05",
+    "S6.D04"
+   ],
+   "anchor": "S6-09",
+   "pre": "under",
+   "prompt": "Standing on the open floor of a timber and iron cage that sits flush in the mouth of a shaft. The cage is about three doll-heights square, with rails of pale timber and rusted iron straps. Across it, a dark figure sits on a wooden bench, its back to the knight and its face turned to the rock wall of the shaft. It is a burlap sack doll in torn layered rags, a hood pulled over its head, and a pale wooden club lying across its knees. It sits in dim ember light and is barely readable. A timber lever stands at the cage's edge. Above, the hatch deck is shut in the bore mouth, and a ring of eyeless scraps lies on the floor around the cage."
+  },
+  {
+   "id": "S6-15",
+   "tier": "minor",
+   "title": "The bore walls, bands passing below",
+   "square": "E4",
+   "elev": -227,
+   "covers": [
+    "S6.R06",
+    "S6.D06"
+   ],
+   "anchor": "S6-09",
+   "pre": "under",
+   "prompt": "A narrow shaft climbs through the rock, with the cage rising up its middle and the walls passing close on both sides, a short doll-width away. Below and behind, the walls the cage has passed show a band of glowing ember seams, then ribs of bone-white clay. Ahead and above, the walls are black slate, glossy with cyan seeps of resin. Five torn curtains of cobweb and cured resin hang across the shaft, split open on one side and flapping in the draught. Band by band, the rock changes from charcoal to bone to slate as the shaft climbs."
+  },
+  {
+   "id": "S6-16",
+   "tier": "major",
+   "title": "The landing and the crows' niche",
+   "square": "D3",
+   "elev": -93,
+   "covers": [
+    "S6.A04",
+    "S6.Q02",
+    "S6.I02",
+    "S6.E06"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A small timber landing juts from a shaft wall into the dark, its grey planks held by two pale beams set deep in the rock and braced with rusted iron. A low rail runs along its open edge, and beyond it the shaft drops about twenty doll-heights into a tangle of roots. Beside the landing, a shallow recess holds a nest of twigs and straw, and in the nest a small brass key on a loop of jute catches the light. A blade of cold daylight slants through a crack high in the rock, lighting the nest and a few tufts of new green moss. In the recess's dark corner, three pale crows with bone skulls sit on a root shelf, their grey wings folded."
+  },
+  {
+   "id": "S6-17",
+   "tier": "minor",
+   "title": "Root curtain and crows on the ride",
+   "square": "E3",
+   "elev": -93,
+   "covers": [
+    "S6.R07",
+    "S6.H03",
+    "S6.D07",
+    "S6.Q02"
+   ],
+   "anchor": "S6-09",
+   "pre": "under",
+   "prompt": "Rising up a shaft through a band of tangled roots, the cage climbs with the roots pressing close on one side. Ahead, a curtain of roots hangs across the shaft, and as it parts, a few lumps of dry cork drop from it, each about two-thirds of the doll's height. A dark shadow of a falling lump sharpens on the cage floor just before it lands. Seven small bone-crows burst out of the roots and beat up past the cage, their grey paper wings flapping. Through the roots, a faint green glow shows from a recess to one side, where a blade of daylight has fallen. Amber fungus glows dimly, and the shaft climbs into the dark beyond."
+  },
+  {
+   "id": "S6-18",
+   "tier": "major",
+   "title": "Fissure glimpse up the ice chimney",
+   "square": "E3",
+   "elev": -80,
+   "covers": [
+    "S6.V01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Through a narrow fissure in the shaft wall, a doll-height and a quarter wide and ten doll-heights tall, a crooked natural chimney climbs steeply away. Its walls are pale and frost-white. High up its length, blades of translucent ice crystal burn white-gold in the first full daylight, and a column of bright light pours down the chimney toward the cage. A slanting beam of that light falls across the cage's rails and bench, and the rusted straps glow. Around the light the chimney is dark, its lower rock wet with deep blue seeps. Nothing moves in the chimney but drifting dust."
+  },
+  {
+   "id": "S6-19",
+   "tier": "major",
+   "title": "Ice-gallery ride as the crust tears",
+   "square": "E2",
+   "elev": -2,
+   "covers": [
+    "S6.D01",
+    "S6.H04",
+    "S6.V03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "An open-topped cage of timber rails and rusted iron straps rises fast up a narrow shaft, only a little wider than the cage. The cage is about three doll-heights square, its plank floor worn. The shaft walls are a gallery of tall translucent ice-crystal blades, frosted and glittering, with pebble-filled clefts and glossy dark blue seeps between them. Pale daylight pours down from above, split by the crystal into white-gold beams. Just overhead, a thin crinkled cellophane crust spans the shaft. It creases and tears as the cage's heavy timber crossbeam punches through, and torn sheets sag and tumble back down, their crisp shadows sharpening on the planks beside the knight's feet. Another crust waits higher up. A thick twisted twine cable rises taut into the light."
+  },
+  {
+   "id": "S6-20",
+   "tier": "major",
+   "title": "The winding room from the bore head",
+   "square": "E2",
+   "elev": 40,
+   "covers": [
+    "S6.A02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Looking up through a hatch of pale timber at the top of a shaft, into a dim stone winding room. Its walls are split-face masonry, nearly a doll-height thick, and its ridge stands nearly eight doll-heights high beneath rafters of pale balsa and a felt-shingle roof. A great wooden spool, about two and a half doll-heights across and wrapped in rope, turns on iron-strapped bearings above a headframe of four raked timber legs. Two tall plank doors bound with rusted iron shut the north wall. A boxy casing of cork rubble and stone stands before them. Faint daylight leaks through pinholes in the roof."
+  },
+  {
+   "id": "S6-21",
+   "tier": "minor",
+   "title": "Top hatch into the winding room",
+   "square": "E2",
+   "elev": 40,
+   "covers": [
+    "S6.R08",
+    "S6.A03"
+   ],
+   "anchor": "S6-20",
+   "pre": "under",
+   "prompt": "Rising out of the top of a shaft through a hatch of pale timber leaves that are pushed open, the deck level with the floor of a dim stone room. Ahead, the room's flagstones are scored and dusty, and overhead, rafters of pale balsa hold up a felt roof pricked with pinholes of daylight. A great wooden spool hangs on iron-strapped bearings above the far end. Dust hangs in the still air. Behind the knight, the shaft drops into the dark, its walls glittering faintly with ice-blue frost. The way on runs straight ahead toward the north wall, where two tall plank doors stand shut."
+  },
+  {
+   "id": "S6-22",
+   "tier": "minor",
+   "title": "Winding room southwest corner",
+   "square": "D2",
+   "elev": 40,
+   "covers": [
+    "S6.A02"
+   ],
+   "anchor": "S6-20",
+   "pre": "under",
+   "prompt": "The southwest corner of a dim stone winding room, where two split-face masonry walls, nearly a doll-height thick, meet the floor. The flagstones are scored with long grooves that run east along the south wall. Pale balsa rafters run overhead, a doll-height apart, carrying a felt-shingle roof of navy cloth pricked with pinholes of daylight. To the east, the raked timber legs of a headframe rise from stone footings toward a great wooden spool. Dust hangs in the still air. The corner is dim, and the way on runs east toward the bore head."
+  },
+  {
+   "id": "S6-23",
+   "tier": "minor",
+   "title": "Winding room northwest corner",
+   "square": "D1",
+   "elev": 40,
+   "covers": [
+    "S6.A02"
+   ],
+   "anchor": "S6-20",
+   "pre": "under",
+   "prompt": "The northwest corner of a dim stone winding room, where a split-face masonry wall, nearly a doll-height thick, meets the north wall beside the shut doors. The stone is grey and crumbling at its joints, and the flagstones are scored with grooves. Pale balsa rafters run overhead a doll-height apart, carrying a felt-shingle roof of navy cloth with pinholes of daylight. Iron straps and bindings show on the wood of the door frame to the east. The corner is dim and still, with dust hanging in the air."
+  },
+  {
+   "id": "S6-24",
+   "tier": "minor",
+   "title": "The keeper at the crank",
+   "square": "F2",
+   "elev": 40,
+   "covers": [
+    "S6.R09",
+    "S6.D08"
+   ],
+   "anchor": "S6-20",
+   "pre": "under",
+   "prompt": "In a dim stone winding room, a tall grey felt doll, a keeper, is slumped at a wooden crank beside a great spool. Its felt is matted and grey, its head bowed, and its hands still rest on the crank's handle. Scored grooves run across the flagstones past it. The way on lies to the east, around a boxy casing of cork rubble and stone, toward the north doors. Pinholes of daylight light the room from above, and the keeper's shadow lies still across the stones."
+  },
+  {
+   "id": "S6-25",
+   "tier": "minor",
+   "title": "Winding room northeast corner by the casing",
+   "square": "F1",
+   "elev": 40,
+   "covers": [
+    "S6.A02"
+   ],
+   "anchor": "S6-20",
+   "pre": "under",
+   "prompt": "The northeast corner of a dim stone winding room, where the east wall meets the north wall beside the shut doors. A boxy casing of cork rubble and stone, about three doll-heights long, two deep and two high, stands here with its corner square-edged. On its east face, a small iron-strapped hatch, about two-thirds of a doll-height tall, is shut and held by a keeper's lock. The casing's surface is rough cork and grey stone. Scored flagstones lie underfoot, and pinholes of daylight sprinkle the rafters overhead. The way on turns west along the north side of the casing, toward the doors."
+  },
+  {
+   "id": "S6-26",
+   "tier": "minor",
+   "title": "The casing hatch and the door seams",
+   "square": "E1",
+   "elev": 40,
+   "covers": [
+    "S6.R10",
+    "S6.D09",
+    "S6.D11"
+   ],
+   "anchor": "S6-20",
+   "pre": "under",
+   "prompt": "Beside a boxy casing of cork rubble and stone, a small iron-strapped hatch stands open on its face. Inside, two heavy weights hang on their chains, and a folded paper is pinned to the back of the hatch leaf, its writing too small to read. A chain runs over a pulley to a long iron bar that lifts from the doors. Beyond, the north wall's two tall plank doors are shut and bound with rusted iron, and daylight breaks through their seams in three thin stripes, dust turning slowly in each one. The scored flagstones are dusty underfoot."
+  },
+  {
+   "id": "S6-27",
+   "tier": "major",
+   "title": "The reveal through the open doors",
+   "square": "E1",
+   "elev": 41,
+   "covers": [
+    "S6.V04",
+    "S6.D10"
+   ],
+   "anchor": null,
+   "pre": "reveal",
+   "prompt": "Out through two wide-open doors of a stone winding room, past a pale stone sill, a sheer crag looks over a vast green land. Hills of bright felted grass, wind sheens rippling across them, roll away about fifty doll-heights out. Far below, a moss-rot gorge winds down, a pale resin river catching the sun along its floor. Stacked stone ledges capped with grass step down beside the crag. A bramble hedge lines a dirt trail winding into the valley. A still resin lake, ringed by dark slag monoliths, lies nearly six hundred doll-heights away, and bramble-wrapped rock towers stand beyond it. Mountains rise under torn grey cloud, and on a far ridge a broken watchtower flares with its candle, two smaller flares further along the ridge."
+  },
+  {
+   "id": "S6-28",
+   "tier": "minor",
+   "title": "The doors swing out to the green land",
+   "square": "E1",
+   "elev": 40,
+   "covers": [
+    "S6.R11",
+    "S6.D10"
+   ],
+   "anchor": "S6-20",
+   "pre": "reveal",
+   "prompt": "Standing on a worn flagstone sill as the two tall plank doors of a stone winding room swing outward on their iron hinges, sweeping across the scored flagstones. Daylight floods in, and dust turns in the beams. Beyond the sill the ground falls away sheer, and a vast green land opens below: hills of bright felted grass, a moss-rot gorge with a pale resin river, a bramble hedge along a trail, a still lake ringed by dark monoliths, and a broken watchtower on a far ridge under torn grey cloud, its candle flaring. Iron-bound door leaves frame the view on either side."
+  }
+ ]
+}
