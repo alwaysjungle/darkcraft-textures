@@ -1,0 +1,102 @@
+[
+ {
+  "id": "S5-08",
+  "verdict": "MISMATCH",
+  "problem": "The root curtain is parted wide like an open archway showing the shrine instead of reading as solid wall, and the floor glows green rather than faint amber."
+ },
+ {
+  "id": "S5-11",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S5-13",
+  "verdict": "MISMATCH",
+  "problem": "Two rafters stand crossed in an X over a broad sludge pool instead of one rafter waiting to be kicked, and the crawl beyond reads as a tall tunnel, not a low crawl."
+ },
+ {
+  "id": "S5-15",
+  "verdict": "MISMATCH",
+  "problem": "The lath walk and rope catch sit only about two or three doll-heights above the hollow instead of about ten, and the rope hangs free beside an empty hook."
+ },
+ {
+  "id": "S5-16",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S5-17",
+  "verdict": "MISMATCH",
+  "problem": "The fallen roof rises steeply above the doll like a collapsed lean-to instead of lying almost level about two doll-heights below the lip as a deck to drop onto."
+ },
+ {
+  "id": "S5-19",
+  "verdict": "MISMATCH",
+  "problem": "The crust pit, burrower and maul sit in an open, high-ceilinged cave beside the roof with brick-like walls, not in the low dark space under the roof."
+ },
+ {
+  "id": "S5-20",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S5-22",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S5-28",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S5-29",
+  "verdict": "MISMATCH",
+  "problem": "The fallen roof lies right at the doll's feet at the same level, instead of about twelve doll-heights below and well out from the rope head."
+ },
+ {
+  "id": "S5-32",
+  "verdict": "MISMATCH",
+  "problem": "The belfry reads as a small toy tower a few doll-heights tall sitting in a shallow pool among scattered skulls, instead of a colossal tower across a deep slot."
+ },
+ {
+  "id": "S5-33",
+  "verdict": "MISMATCH",
+  "problem": "The gangway is a gentle, walkable railed ramp up to an open door, where the plan has it tilted steeply at fifty degrees and unusable until the tower sinks."
+ },
+ {
+  "id": "S5-35",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S5-37",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S5-39",
+  "verdict": "MISMATCH",
+  "problem": "The tower is only a few doll-widths wide instead of dwarfing the doll, a rope suspension bridge replaces the railed timber gangway, and the doll works a drum, not the lever."
+ },
+ {
+  "id": "S5-40",
+  "verdict": "MISMATCH",
+  "problem": "The ladder lies almost flat across the gap to a broad ledge at platform level, and a second ladder rises up the wall, instead of one ladder sloping steeply down to a narrow ledge."
+ },
+ {
+  "id": "S5-43",
+  "verdict": "MISMATCH",
+  "problem": "The chamber is a rock cave with a dirt floor instead of a stone bell chamber of planks, the lord has a toothed human skull without a beak, and its bell hangs sideways and empty."
+ },
+ {
+  "id": "S5-44",
+  "verdict": "MISMATCH",
+  "problem": "The fallen lord is a small reddish corpse that does not match its figure, the bell is a huge grey barrel on its side, and the chamber is a rock cave with green and orange water pools."
+ },
+ {
+  "id": "S5-45",
+  "verdict": "MISMATCH",
+  "problem": "The chamber is a rock cave with a green swamp pool on the floor instead of a stone bell chamber of planks, and the chained bridge reads far longer than about four doll-heights."
+ }
+]

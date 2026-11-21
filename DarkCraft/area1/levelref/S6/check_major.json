@@ -1,0 +1,52 @@
+[
+ {
+  "id": "S6-02",
+  "verdict": "MISMATCH",
+  "problem": "Glowing blue ice crystals are scattered through the hollow trunk, a material and light source the plan puts only in the bore's ice and crystal bands, never in the bark tunnel."
+ },
+ {
+  "id": "S6-04",
+  "verdict": "MISMATCH",
+  "problem": "The image shows a doll walking an ice-crystal grotto with blue resin, not the den seen through the barred window: no cordwood, hearth, coat, punkwood pit, burrower bulges or maul."
+ },
+ {
+  "id": "S6-06",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S6-09",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S6-10",
+  "verdict": "MISMATCH",
+  "problem": "It reads as a narrow timber-framed mine passage with cardboard and crystal walls and a low overhead bridge, not the wide root-loam hall with the hatch deck shut in the bore-mouth roof above the waiting cage."
+ },
+ {
+  "id": "S6-16",
+  "verdict": "MISMATCH",
+  "problem": "Ice crystals and bark plate the walls where the plan has root-choked loam, and the doll stands on an invented rock outcrop instead of in the cage held beside the landing."
+ },
+ {
+  "id": "S6-18",
+  "verdict": "MISMATCH",
+  "problem": "The doll stands on a cave floor in a bark tunnel with amber blobs beside a barred iron gate, instead of riding the open lift cage past the root-and-loam shaft wall."
+ },
+ {
+  "id": "S6-19",
+  "verdict": "MISMATCH",
+  "problem": "The falling crust flaps cast no shadows on the planks, so the hazard's tell is missing, and the cable drops into the cage to the doll's head instead of rising from the cage's crossbeam."
+ },
+ {
+  "id": "S6-20",
+  "verdict": "MISMATCH",
+  "problem": "Tree-bark walls frame the room and blue ice crystals and gravel litter the floor, and the bore-head opening is a small single trapdoor well under half the plan's width."
+ },
+ {
+  "id": "S6-27",
+  "verdict": "MISMATCH",
+  "problem": "The land outside starts level with the sill, so the doors read as a ground-level exit onto a walkable meadow instead of a view from a high crag lip over a sheer drop of about thirty doll-heights."
+ }
+]
