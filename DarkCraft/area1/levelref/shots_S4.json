@@ -1,0 +1,708 @@
+{
+ "slice": "S4",
+ "shots": [
+  {
+   "id": "S4-01",
+   "tier": "minor",
+   "title": "Arrival tunnel of plaster rock",
+   "square": "D8",
+   "elev": -500,
+   "covers": [
+    "S4.R01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A tunnel of pale plaster rock runs ahead of the doll, its walls washed black and scored into horizontal bands by a trowel. The roof stands about two and a half doll-heights overhead, with grit-dusted stone bulging a little at the crown. The floor is packed grey gravel holding faint footprints and a few loose pebbles. Far ahead, one violet crystal vein glows on the left wall, giving a small cold pool of light, and beyond it the tunnel bends sharply out of sight. Everything else is deep, unlit dark. Dust hangs in the still air and drifts slowly through the light."
+  },
+  {
+   "id": "S4-02",
+   "tier": "minor",
+   "title": "Blind bend into a rockfall pocket",
+   "square": "D7",
+   "elev": -497,
+   "covers": [
+    "S4.R02",
+    "S4.H01",
+    "S4.E01",
+    "S4.D02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll rounds a blind bend into a small pocket of rock about five doll-heights across, its walls of black-washed plaster scored into bands. In the middle of the pocket, a hunched burlap sack doll with a hood, black button eyes and wire showing at the joints hacks at a violet crystal vein with a club of pale wood, a rusted gear bolted to its end, one fist wrapped in thick twine. The vein glows and has been hacked down to stubs. Tally scratches are cut into the wall beside it. Overhead the roof is cracked, and a thin trickle of grit falls from a crack ahead of the doll, where loose blocks lie in the dust."
+  },
+  {
+   "id": "S4-03",
+   "tier": "minor",
+   "title": "Mine mouth with a burrower in the woodpile",
+   "square": "C7",
+   "elev": -494,
+   "covers": [
+    "S4.R03",
+    "S4.E02",
+    "S4.D03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll enters the mouth of an old mine, a chamber about five doll-heights wide with an arch propped by stacked pit-props of grey split timber and rusted iron ties. Beside the props an ore cart lies overturned, spilling lumps of violet crystal across the floor, glowing faintly. Among the stacked logs of a woodpile in the dark mouth, one pile is no woodpile: a domed burrower of sawn log ends set in grey felt, with dry amber resin beads and two pale wooden tusks just showing, its outline twitching. Black gravel holds ruts underfoot. The walls of black-washed plaster rock are unlit beyond the crystal's glow."
+  },
+  {
+   "id": "S4-04",
+   "tier": "minor",
+   "title": "Passage from the mine mouth into the hall",
+   "square": "B7",
+   "elev": -494,
+   "covers": [
+    "S4.A06",
+    "S4.E03",
+    "S4.H03"
+   ],
+   "anchor": "S4-05",
+   "pre": "under",
+   "prompt": "The doll climbs a short passage of black coal-and-ore gravel that crunches underfoot and holds ruts, rising from the mine mouth toward the scaffold hall. The passage walls are black plaster rock, washed and banded. Ahead, the hall's floor opens, with the scaffold's pale timber uprights standing on copper-pipe footplates at its edge. One bay of the scaffold sags over the way, its planks bowed. A hunched burlap sack doll with a bolted gear club stands on the hall floor ahead, wire showing at its joints. The doll's back is to us, and the passage behind it is dark."
+  },
+  {
+   "id": "S4-05",
+   "tier": "major",
+   "title": "Scaffold hall with a sagging bay",
+   "square": "B6",
+   "elev": -492,
+   "covers": [
+    "S4.A06",
+    "S4.E03",
+    "S4.H03",
+    "S4.D04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A hall some twelve doll-heights across and eight high, its walls black plaster rock. A scaffold of pale timber decks rises up one side on copper-pipe uprights, braced with wire crosses and lashed with frayed rope, two levels stacked up the wall with a rail along the upper edge. One bay of the lower deck sags, its planks bowed and a lashing snapped. On the hall floor, a hunched burlap sack doll with a wire-jointed body and a bolted gear club stands in the grit. On the upper deck a second one crouches at the rail, its club hung over the edge. A miner's doll in a rope harness is slumped below the deck, stuffing trailing toward a round bore in the wall."
+  },
+  {
+   "id": "S4-06",
+   "tier": "minor",
+   "title": "Walking the scaffold hall floor",
+   "square": "B6",
+   "elev": -492,
+   "covers": [
+    "S4.R04",
+    "S4.A06",
+    "S4.E03",
+    "S4.H03"
+   ],
+   "anchor": "S4-05",
+   "pre": "under",
+   "prompt": "The doll walks along the floor of the scaffold hall, facing the far wall where the hall narrows into a passage. Pale timber decks rise on copper-pipe uprights on the left, and the nearest bay sags, its planks bowed and a lashing snapped. A burlap sack doll with a bolted gear club stands on the floor ahead, wire showing at its joints. Higher up, a second one crouches at the upper rail, its club hung over the edge. Black plaster walls, washed and trowel-scored, press in on the right. A violet crystal vein gives one small pool of glow on the far wall. The rest of the hall lies in shadow."
+  },
+  {
+   "id": "S4-07",
+   "tier": "minor",
+   "title": "Stair and ladder up to the top deck",
+   "square": "B5",
+   "elev": -486,
+   "covers": [
+    "S4.R05",
+    "S4.I07",
+    "S4.A06"
+   ],
+   "anchor": "S4-05",
+   "pre": "under",
+   "prompt": "The doll climbs a short stair of pale stepped timber, then a short ladder, up onto the top deck of the scaffold. The deck is a narrow platform of worn planks with a rope rail, its planks bowed under the weight. A dead miner's doll lies slumped against the rail, and a small scatter of rivet darts lies by its hand, the iron tips catching a faint glint. The wall beside the deck is black plaster rock, banded and streaked with ochre dust, with a violet crystal vein glowing above the rail. Below the deck the hall falls into darkness. The doll's back is to us as it climbs."
+  },
+  {
+   "id": "S4-08",
+   "tier": "minor",
+   "title": "Fissure with a kink into shadow",
+   "square": "C5",
+   "elev": -486,
+   "covers": [
+    "S4.R06"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A fissure in the plaster rock, barely wider than the doll's shoulders, runs ahead through a dip in the floor almost two doll-heights deep, then kinks sharply out of sight. The walls are scored in fine bands and washed black, with chalky grit trickling down their faces. Above the fissure's lip a small violet vein glows, lighting a pool on the floor at the bottom of the dip and a patch of the far wall. Beyond the kink the way on is hidden in shadow. The floor is grey grit, scuffed by many passing feet. Nothing moves. The air is still and dusty."
+  },
+  {
+   "id": "S4-09",
+   "tier": "major",
+   "title": "The castle's foot seen from the adit mouth",
+   "square": "D5",
+   "elev": -485,
+   "covers": [
+    "S4.A01",
+    "S4.V02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands in the mouth of a low adit, looking out at the foot of a gothic castle that fills the shaft almost wall to wall. Its round base of black and slate-blue stone blocks, chipped at the courses, rises straight up in front of the doll. A pointed arched gate, glowing amber through its bars, sits about twelve doll-heights away. The walls climb past the gate and vanish into darkness with no top in sight, the castle only seen in pieces. Copper caps glint at the edges. Plaster rock walls press close on both sides, banded and washed black, with violet crystal veins glowing. Broken mine rails and fallen blocks lie in the dust."
+  },
+  {
+   "id": "S4-10",
+   "tier": "minor",
+   "title": "Adit mouth facing the castle gate",
+   "square": "D5",
+   "elev": -485,
+   "covers": [
+    "S4.R07",
+    "S4.A01",
+    "S4.V02"
+   ],
+   "anchor": "S4-09",
+   "pre": "under",
+   "prompt": "The doll stands in the mouth of the adit, facing on toward the castle gate. The arch of the gate is about twelve doll-heights away, glowing amber through its bars. The castle's black and slate-blue walls rise straight up on both sides of the gate, chipped at their parapets, the foot of a tower that disappears into darkness above. The adit's walls of banded black plaster rock press in on either side, with a violet vein glowing low on one wall. The floor is broken grey slabs and fallen stone. The way on runs through the amber gate, and beyond it the passage is shadow."
+  },
+  {
+   "id": "S4-11",
+   "tier": "major",
+   "title": "Gatehouse cushion beneath the portcullis",
+   "square": "D4",
+   "elev": -484,
+   "covers": [
+    "S4.R08",
+    "S4.D05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Inside the gate passage, an iron portcullis hangs half raised, wedged high on a mine prop, and a round arch above it has its gear seal chiselled off. Under an amber window set in the castle wall, a stained quilted cushion bristles with nickel safety pins, its cloth dark with age. Wax drifts lie along the floor at the foot of the stones, a hand deep, pale and fresh. The walls are black and slate-blue blocks, chipped. The doll stands before the cushion with its back to us, looking at it, the passage beyond the portcullis dark."
+  },
+  {
+   "id": "S4-12",
+   "tier": "minor",
+   "title": "Walking the gate passage",
+   "square": "D4",
+   "elev": -484,
+   "covers": [
+    "S4.R08",
+    "S4.A01",
+    "S4.D05"
+   ],
+   "anchor": "S4-09",
+   "pre": "under",
+   "prompt": "The doll walks along the gate passage toward the castle's guard hall. The passage is roofed with black stone blocks and narrows between chipped walls. A portcullis, wedged high on a mine prop, hangs above the way, and beyond its arch a stair climbs into shadow. An amber window high on the wall throws a warm pool onto the wax drifts that lie a hand deep along the floor. A stained quilted cushion bristling with nickel pins sits to one side under the window. The doll's back is to us, and the passage ahead is dim and narrow."
+  },
+  {
+   "id": "S4-13",
+   "tier": "minor",
+   "title": "Keep stair up to the guard hall",
+   "square": "D4",
+   "elev": -466,
+   "covers": [
+    "S4.R09",
+    "S4.E04",
+    "S4.E05",
+    "S4.I06",
+    "S4.A01"
+   ],
+   "anchor": "S4-09",
+   "pre": "under",
+   "prompt": "The doll climbs a stone stair of four flights, each about four dolls wide, rising between black stone walls. At the top, a guard hall about ten doll-heights across opens ahead. In the hall stands a thin, gaunt sentinel wrapped in grey, ash-stained rag bandages, copper wire wound round its limbs, a small square cage of pale balsa on its head holding a lit yellow candle that drips wax down the bars. A long staff with a copper shepherd's hook leans in its hand. On a rack by the door hangs a heavy maul whose head is a spare clock gear. Two burlap sack dolls stand unlit in the dark alcoves beside the stair, visible only as shapes. Only the sentinel's candle lights the hall."
+  },
+  {
+   "id": "S4-14",
+   "tier": "major",
+   "title": "Gear turret beside the squeeze stair",
+   "square": "E4",
+   "elev": -466,
+   "covers": [
+    "S4.A02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "From a postern door, the doll looks up a narrow stair squeezed between a round tower and the rock of the shaft. The tower is a gear turret of coursed slate, about seven doll-heights across, bonded into the castle's black stone and rising into the dark. Small brass and copper gear wheels are set into its face like a clock, on iron axles. A copper cone caps the turret far overhead. Narrow railed steps climb along the turret's curve, the rail about knee high. The shaft rock presses on the other side, with violet crystal glinting in its cracks. A few amber windows glow high up on the castle."
+  },
+  {
+   "id": "S4-15",
+   "tier": "minor",
+   "title": "Postern onto the squeeze stair",
+   "square": "E4",
+   "elev": -466,
+   "covers": [
+    "S4.R10",
+    "S4.A02"
+   ],
+   "anchor": "S4-14",
+   "pre": "under",
+   "prompt": "The doll steps through a postern onto a squeeze stair only a few dolls wide, climbing between a round black stone turret on one side and the plaster rock of the shaft on the other. The treads are slate, chipped at their edges, and a rail runs along the turret side. Copper gear wheels set into the turret face catch the faint light. The gap is narrow enough that the doll must turn sideways to pass. The stair rises ahead and winds out of sight into the dark, lit only by a few amber windows high in the castle and violet crystal glints on the rock. The way on is up."
+  },
+  {
+   "id": "S4-16",
+   "tier": "minor",
+   "title": "Stair winds round the turret in a gust",
+   "square": "E4",
+   "elev": -452,
+   "covers": [
+    "S4.R11",
+    "S4.H04",
+    "S4.E06",
+    "S4.H02",
+    "S4.A02"
+   ],
+   "anchor": "S4-14",
+   "pre": "under",
+   "prompt": "The squeeze stair winds around the turret in a tight curve, its outer edge railed to knee height. Ahead, a railed landing of slate, about four doll-heights square, holds a small flock of three bone-white crows, each a clay skull on a coiled copper neck, with grey torn paper wings folded and long thin pale stick legs. The crows roost in the gaps of the rock. A slate step near the doll's feet has a fresh pale break, and grit falls from it. A gust is building: a low moan rises up the shaft, the amber window flames stretch upward, and grit and dust lift past the rail. Violet crystal glints in the cracks."
+  },
+  {
+   "id": "S4-17",
+   "tier": "major",
+   "title": "Scaffold bridge across the drop",
+   "square": "E4",
+   "elev": -450,
+   "covers": [
+    "S4.A07"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A scaffold bridge of two rusted iron beams carries a pale timber deck four dolls wide across a black gap, a span about seven doll-heights long. Its ends are socketed into stone: at the doll's side, a corbel of the castle, and on the far side, a bracket bolted into the shaft's rock. A rope rail, knee high, runs along one edge, its lashings frayed. The deck sags a little along its grain. The doll stands at the near end of the bridge with its back to us, looking out along the deck toward a round gnawed bore in the far rock wall. Below the deck a deep drop goes into blackness. Violet crystal glints on the rock beyond."
+  },
+  {
+   "id": "S4-18",
+   "tier": "major",
+   "title": "Glimpse up the drop to the lone candle",
+   "square": "E4",
+   "elev": -450,
+   "covers": [
+    "S4.V01",
+    "S4.A04",
+    "S4.A05",
+    "S4.H04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Looking up from the bridge's end, the doll sees straight up a black drop through a narrow crack in the shaft wall, about two and a half doll-heights wide. Far above, a slender octagonal stone tower stands on a rib of plaster rock with a thick yellow candle burning on its open top, its wax dripping in long runs. A rusted iron beam climbs diagonally from the crack toward the tower's battlement. A warm draught stretches the candle flame upward, and grit and violet crystal dust stream up past the doll. Cobweb strands lift in the air. The drop below is dark and unlit."
+  },
+  {
+   "id": "S4-19",
+   "tier": "minor",
+   "title": "Out along the scaffold bridge",
+   "square": "E4",
+   "elev": -450,
+   "covers": [
+    "S4.R12",
+    "S4.A07"
+   ],
+   "anchor": "S4-17",
+   "pre": "under",
+   "prompt": "The doll walks out along the scaffold bridge, its pale timber deck four dolls wide, the rope rail knee high on the left, and the drop open on the right into blackness. The deck sags along its grain and the lashings fray at the ends. Ahead, the bridge runs about seven doll-heights to a far gap in the shaft wall, where a round bore opens onto a gnawed passage. Below the deck the dark is total. A faint violet crystal glow lights the rock wall on the left. A thin draught moves the rope rail. The doll faces forward, toward the far passage, its back to us."
+  },
+  {
+   "id": "S4-20",
+   "tier": "minor",
+   "title": "Gnawed bore into the east adit",
+   "square": "F4",
+   "elev": -450,
+   "covers": [
+    "S4.R13"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll enters the east adit, a round bore gnawed through the rock, about two and a half doll-heights across and high. Its walls are chewed into ridges and scored with tooth marks, the stone pale and dust-caked. Violet crystal veins glow in the bore's walls, lighting small pools on the floor. The bore runs ahead into darkness and bends a little to the left beyond the light. The floor is loose grit with fresh scrapes. Behind the doll, the bridge's far end is a grey strip of timber. Nothing else moves, and the silence is complete."
+  },
+  {
+   "id": "S4-21",
+   "tier": "minor",
+   "title": "Crystal gallery with bursting burrowers",
+   "square": "F3",
+   "elev": -446,
+   "covers": [
+    "S4.R14",
+    "S4.E07",
+    "S4.D07"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A crystal gallery about five doll-heights across, its walls of plaster rock studded with violet crystal husks, hollow and eaten, glowing faintly. Round bores about two and a half doll-heights across pierce the walls. Two domed burrowers, shells of sawn log ends set in grey felt and studded with amber resin beads, sit half in the walls beside the bores, their pale tusks lowered. Grit trickles from the nearest bore mouth. One beast is pushing out of its wall, clawing forward in the moment before it bursts. The gallery floor is grey and littered with broken crystal shards. The doll stands at the gallery's near end, its back to us, facing the bores."
+  },
+  {
+   "id": "S4-22",
+   "tier": "major",
+   "title": "Hidden shrine behind the timber shoring",
+   "square": "F3",
+   "elev": -446,
+   "covers": [
+    "S4.Q01",
+    "S4.I01",
+    "S4.H04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A shoring of old pale timber slats fills a gap in the rock, cobweb and dust drawn into the slats by each draught so the cobweb streams. Beyond the slats, a narrow drift about eight doll-heights long runs back into the rock to a small niche. In the niche, a shrine cut into the rock holds a brass seed resting on a ledge, a small warm glint of metal in the violet crystal light. Violet crystal and cloudy dust rise around it. Wax drips mark the ledge. The doll stands before the slats with its back to us, looking through toward the niche, the banded black plaster walls dark all around."
+  },
+  {
+   "id": "S4-23",
+   "tier": "major",
+   "title": "Steep incline of copper rails",
+   "square": "G3",
+   "elev": -444,
+   "covers": [
+    "S4.A08",
+    "S4.H05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A steep cutting climbs away from the doll at about one in three, some two and a half doll-heights wide, with copper rails laid on iron sleepers and corrugated lagging on timber sets along its walls. Niches a hand deep are cut into the walls every few doll-lengths, each a refuge. At the top, far up the slope, a squat ore cart sits chocked against the rails, its violet ore spilling over the side, with sparks glinting faintly where the chock grinds. The rock floor is smooth from wear. The doll stands at the foot of the incline with its back to us, looking up toward the cart. Black plaster walls, banded, rise on either side."
+  },
+  {
+   "id": "S4-24",
+   "tier": "minor",
+   "title": "Blind corner at the incline foot",
+   "square": "G3",
+   "elev": -444,
+   "covers": [
+    "S4.R15",
+    "S4.A08"
+   ],
+   "anchor": "S4-23",
+   "pre": "under",
+   "prompt": "The doll turns a blind corner at the foot of a steep incline. Copper rails run up the cutting ahead and out of sight. The corner is tight, its walls of black plaster rock banded and washed, with a fresh grit trickle running down one side. Corrugated lagging on timber sets lines the cutting, and a niche is cut into the wall beside the rails. A violet crystal vein glows on the far wall, lighting a pool on the smooth rock floor. The way on climbs the slope. The doll's back is to us, and the upper cutting is hidden in dark."
+  },
+  {
+   "id": "S4-25",
+   "tier": "minor",
+   "title": "Climbing the incline toward the runaway cart",
+   "square": "G4",
+   "elev": -436,
+   "covers": [
+    "S4.R16",
+    "S4.E08",
+    "S4.H05",
+    "S4.A08"
+   ],
+   "anchor": "S4-23",
+   "pre": "under",
+   "prompt": "The doll climbs a steep incline of copper rails, the cutting walls of banded black plaster rock closing in. At the top, a hunched burlap sack doll with a wire-jointed body and a club of pale wood, a rusted gear bolted to its end, stands by a loaded ore cart chocked against the rails. Violet ore spills over the cart's side. The chock clangs, a chain rattles, and sparks glint faintly. A niche is cut into the wall on the doll's right, a refuge close at hand. The incline's top opens into a small landing ahead. The only light is violet, from the ore and the crystal veins. The doll's back is to us, facing up the slope."
+  },
+  {
+   "id": "S4-26",
+   "tier": "major",
+   "title": "Skip rail over the shaft and the ore bin",
+   "square": "H4",
+   "elev": -438,
+   "covers": [
+    "S4.A11",
+    "S4.Q02",
+    "S4.H06",
+    "S4.I04",
+    "S4.I05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "An old skip rail runs along a ledge over a deep shaft, about twelve doll-heights long. It ends short of a narrow running gap of about one and a half doll-heights, beyond which a bay of cracked slate lies. The bay floor is scored with fine cracks, and a line of bright foil glints marks the safe path across it. Past the gap, an iron ore bin about two and a half doll-heights square hangs on two chains from roof eye-bolts, propped by a strut. Inside the bin a steel pin glints, and a tar-felt coat hangs folded over its rim, dark. The drop below the rail is about twenty-five doll-heights, unlit. The doll stands at the rail's near end with its back to us."
+  },
+  {
+   "id": "S4-27",
+   "tier": "major",
+   "title": "Ore cage in its well and the brake lever",
+   "square": "F4",
+   "elev": -434,
+   "covers": [
+    "S4.A12",
+    "S4.Q04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "At the edge of a landing, a timber headframe about six doll-heights tall stands over a well cut into the rock. A square cage about two doll-heights across hangs in the well between iron guide rails running down into the dark. An iron sheave wheel tops the headframe, a jute rope running over it, and a counterweight rides its own guide. Stepped cross-braces climb the headframe like a ladder. A brake lever stands on the landing post beside a chain gate across the well, its handle worn bright. Rust streaks the mine iron. The doll stands at the lever with its back to us, one hand reaching for it."
+  },
+  {
+   "id": "S4-28",
+   "tier": "minor",
+   "title": "Ore landing with roosting crows",
+   "square": "F4",
+   "elev": -434,
+   "covers": [
+    "S4.R17",
+    "S4.E09",
+    "S4.Q04",
+    "S4.A12"
+   ],
+   "anchor": "S4-27",
+   "pre": "under",
+   "prompt": "The doll crosses a square landing of slate, about four doll-heights across, railed at its edges, with a timber headframe rising over a well on one side. A chain gate covers the well, and broken slate and crystal glints lie on the floor. Above the landing, in the dark square mouth of a flue, three small bone-white crows roost, grey torn paper wings folded, pale stick legs, copper-necked clay skulls turned toward the doll. A draught begins to lift grit and dust toward the flue's iron grate. The brake lever stands on the landing post by the well. The way on is up the flue."
+  },
+  {
+   "id": "S4-29",
+   "tier": "major",
+   "title": "Updraft flue rising from the landing",
+   "square": "F4",
+   "elev": -434,
+   "covers": [
+    "S4.A09",
+    "S4.H04",
+    "S4.E09"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A square stone chimney about three dolls across rises out of the landing into the dark, its top a railed ledge. An iron grate with close bars covers its lip a hand below the top. Inside, a draught roars up: the chimney walls are black plaster rock, banded, with violet crystal veins glowing near the rim. Three bone-white crows roost in the flue's gaps. Grit and cobweb are drawn up past the grate. A gust is building, and the flames of candles set in the shaft stretch upward. The doll stands at the landing's edge with its back to us, looking up the flue, leaning slightly into the wind."
+  },
+  {
+   "id": "S4-30",
+   "tier": "minor",
+   "title": "Lifted up the flue by the updraft",
+   "square": "E4",
+   "elev": -425,
+   "covers": [
+    "S4.R18",
+    "S4.H04",
+    "S4.A09"
+   ],
+   "anchor": "S4-29",
+   "pre": "under",
+   "prompt": "The doll stands on a railed ledge at the foot of the flue, a stone chimney rising overhead to an iron grate. A gust roars up the chimney: the doll is lifted, its cloth shoved upward, grit and dust rising past its body, and cobweb streaming up through the grate bars. The flue's walls are banded black plaster rock, with violet crystal veins glowing near the rim. Beside the ledge a small wooden door in the turret wall stands closed. The way on is upward into the flue. Chips of slate tumble past in the draught, and the rock beyond the ledge drops into darkness."
+  },
+  {
+   "id": "S4-31",
+   "tier": "major",
+   "title": "Clock room with the cushion and gears",
+   "square": "E4",
+   "elev": -424,
+   "covers": [
+    "S4.R19",
+    "S4.V03",
+    "S4.D06",
+    "S4.A02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A clock room inside the gear turret, its round wall hung with brass and copper gear wheels on iron axles. A vane outside the flue turns the gears, one tooth clicking with each gust. Below the gears, a stained quilted cushion bristles with nickel safety pins. Through a gap in a large clock face, the shaft beyond is visible, with a few violet crystal glints on its far wall. The clock face is backlit by the violet glow from the walls. The doll stands with its back to us, looking at the cushion and the gears above it. The room is quiet between gusts."
+  },
+  {
+   "id": "S4-32",
+   "tier": "minor",
+   "title": "Clock room, resting at the cushion",
+   "square": "E4",
+   "elev": -424,
+   "covers": [
+    "S4.R19",
+    "S4.D06",
+    "S4.V03",
+    "S4.A02"
+   ],
+   "anchor": "S4-14",
+   "pre": "under",
+   "prompt": "The doll walks into a clock room inside the gear turret. The round wall is hung with brass and copper gear wheels on iron axles, and the gear train turns slowly, one tooth clicking at a time. Ahead, a stained quilted cushion bristling with nickel safety pins stands against the wall. Through a gap in a large clock face, the shaft shows beyond, with violet crystal glinting on its far wall. A narrow stair leads down from the room. The doll's back is to us, and the room is dim, lit only by the violet glow from the walls."
+  },
+  {
+   "id": "S4-33",
+   "tier": "major",
+   "title": "Turret stair down to the barred gate",
+   "square": "E4",
+   "elev": -424,
+   "covers": [
+    "S4.Q03",
+    "S4.A02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A spiral stair is cut into the wall of the gear turret, railed on its inner side, descending a long way into shadow. Far below, at the bottom, an iron gate of old planks stands barred on this side, an iron bar across it. Beyond the bars, a faint amber glow from a window leaks through and falls on the stone. The turret's round walls are slate, coursed, and set with brass gear wheels. The doll stands at the top of the spiral with its back to us, looking down the long worn steps toward the gate."
+  },
+  {
+   "id": "S4-34",
+   "tier": "minor",
+   "title": "Turret stair to the railed parapet walk",
+   "square": "D4",
+   "elev": -414,
+   "covers": [
+    "S4.R20",
+    "S4.A02"
+   ],
+   "anchor": "S4-14",
+   "pre": "under",
+   "prompt": "The doll climbs a turret stair of slate, then steps onto a railed parapet walk about two and a half doll-heights wide that runs along the court's south edge. The rail is knee high, its posts of pale timber. To one side the round gear turret rises, its copper cone catching faint light far above. The walk is open to the dark on its far side, with a drop beyond the rail into blackness. Violet crystal veins glow along the rock wall beside the turret. Broken slate and grit lie on the walk. The doll walks ahead along the parapet, its back to us."
+  },
+  {
+   "id": "S4-35",
+   "tier": "major",
+   "title": "Slate spire rising over the west wall",
+   "square": "D3",
+   "elev": -410,
+   "covers": [
+    "S4.A03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A slate spire rises from the west wall of a flagged court, round and tall, its cone shingled in dark slate, with missing shingles showing charred laths beneath. A slate arch at its base opens into a passage. The spire climbs about thirty doll-heights, and its tip disappears into the dark of the shaft. Its walls are black, with one pale band of plaster rock behind it. The doll stands on a railed walk beside the court with its back to us, looking up along the spire's height. Violet crystal glints on the shaft wall nearby, and the rest of the shaft is shadow."
+  },
+  {
+   "id": "S4-36",
+   "tier": "minor",
+   "title": "West gap walk into the spire passage",
+   "square": "D3",
+   "elev": -410,
+   "covers": [
+    "S4.R21",
+    "S4.A03"
+   ],
+   "anchor": "S4-35",
+   "pre": "under",
+   "prompt": "The doll walks a narrow railed walk along the court's west gap, toward a low passage cut under a slate arch at the foot of a spire. The passage is gnawed, its walls chewed and dusty, about two doll-heights wide. The spire rises to the left, its cone shingled in dark slate, climbing into the dark above. Grit trickles from the spire's base as a draught passes. The walk's rail is knee high. Beyond the passage the court opens out in pools of violet crystal light. The doll's back is to us, facing the arch."
+  },
+  {
+   "id": "S4-37",
+   "tier": "major",
+   "title": "Spire top room looking down on the court",
+   "square": "D3",
+   "elev": -394,
+   "covers": [
+    "S4.Q05",
+    "S4.V05",
+    "S4.I08",
+    "S4.A03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "From a small room at the top of a slate spire, the doll looks down through an open hatch. Far below lies the flagged court, its broken parapet and open gap to the drop, and across the drop a rusted iron beam reaches toward a lone tower. Violet crystal veins glow in the far shaft wall and light the high roof above the court. A steel pin lies on the room's floor, a small glint. The room's slate walls are bulging stone. A ladder of pale timber, about thirteen doll-heights long, leads down through the hatch. The doll stands at the hatch with its back to us."
+  },
+  {
+   "id": "S4-38",
+   "tier": "major",
+   "title": "Lone tower and beam from the court corner",
+   "square": "D3",
+   "elev": -410,
+   "covers": [
+    "S4.A04",
+    "S4.A05",
+    "S4.E10"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "From the north-east corner of a crown court of slate flags, the doll looks east across a black drop. A slender octagonal stone tower stands on a rib of plaster rock, battlemented, with a thick yellow candle burning on its open top and a gaunt sentinel standing beside it. A rusted iron beam with a riveted deck, about ten doll-heights long, rises across the gap from the court's corner to the tower's battlement. Violet crystal veins glint in the far shaft wall. The court's parapet is broken here, open to the drop. The doll stands at the corner with its back to us, facing the tower."
+  },
+  {
+   "id": "S4-39",
+   "tier": "minor",
+   "title": "Entering the empty crown court",
+   "square": "D3",
+   "elev": -410,
+   "covers": [
+    "S4.R22",
+    "S4.D08",
+    "S4.A04",
+    "S4.A05"
+   ],
+   "anchor": "S4-38",
+   "pre": "under",
+   "prompt": "The doll walks into a crown court of slate flags, about seventeen doll-heights across. The parapet is broken, with open gaps to the drop. Three glowing bore mouths pierce the rock beyond the court's north edge, violet crystal glow spilling out and pooling on the flags. Tusk grooves are gouged into the floor, and a snapped iron chain trails from one bore. Across the east drop a slender lone tower stands with a candle on its top, and a rusted beam reaches toward it. The court is empty and quiet. The doll's back is to us, facing the bores."
+  },
+  {
+   "id": "S4-40",
+   "tier": "major",
+   "title": "The Lode-Gnawer bursts from its bore",
+   "square": "D3",
+   "elev": -410,
+   "covers": [
+    "S4.E11",
+    "S4.I02",
+    "S4.D08"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands with its back to us, facing a huge domed beast bursting from a round bore in the rock beyond the court's north parapet. Its shell is a mound of sawn log ends set in grey felt, studded with amber resin beads, with violet crystal grown through it and glowing. Two long pale wooden tusks curve down, one bound in a rusted chain collar. Six twig-and-wire legs splay out across the rock. Grit and slate chips rain from the bore mouth. A growing pool of violet light spreads across the flags where the beast will land, and a loose tusk blade lies glinting on the floor. A dark slate spire rises behind the court."
+  },
+  {
+   "id": "S4-41",
+   "tier": "minor",
+   "title": "Beam walk toward the lone candle",
+   "square": "E3",
+   "elev": -404,
+   "covers": [
+    "S4.R23",
+    "S4.D01",
+    "S4.E10",
+    "S4.I03",
+    "S4.D09",
+    "S4.H04",
+    "S4.A04",
+    "S4.A05"
+   ],
+   "anchor": "S4-38",
+   "pre": "under",
+   "prompt": "The doll steps onto a rusted iron beam walk, two beams under a riveted deck barely wider than its arms, with no rail, bridging the black drop toward the lone tower. The tower's open top is ahead, a yellow candle dripping long runs of wax down its battlement stones. A sentinel wrapped in grey rags stands beside the candle, a small cage of balsa on its head and a copper hook staff in hand. A thick candle with a fresh wick sits at its feet, and a small brass seal glints by the candle. A warm draught rises from below, stretching the flame and lifting grit and violet crystal dust past the doll. The beam is rust-streaked, with rivets. Below, pure darkness."
+  },
+  {
+   "id": "S4-42",
+   "tier": "major",
+   "title": "Signature beam walk in the updraft",
+   "square": "E3",
+   "elev": -404,
+   "covers": [
+    "S4.D01",
+    "S4.V04",
+    "S4.D09",
+    "S4.I03",
+    "S4.E10",
+    "S4.H04",
+    "S4.A04",
+    "S4.A05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Close behind the burlap doll knight, standing on a rusted iron beam over a narrow black shaft, its riveted deck barely wider than the doll's arms, with no rail. Ahead, the open top of a lone slender stone tower rises, a thick yellow candle dripping long runs of wax down broken battlements, and beside it a gaunt rag-wrapped sentinel with a small candle cage on its head and a copper hook staff. A warm draught roars up from below: the candle flame stretches upward, and grit and violet crystal dust stream up past the doll. Cobweb strands lift. Behind, far back across the beam, the crown court's battlements and a slate spire rise into the glow. Below, only blackness."
+  },
+  {
+   "id": "S4-43",
+   "tier": "major",
+   "title": "Pinned stair up the north wall",
+   "square": "E3",
+   "elev": -404,
+   "covers": [
+    "S4.A10",
+    "S4.H02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "From the top of the lone tower, a pinned stair is visible climbing the shaft's north wall. Its slate treads are each built into the rock and pinned in place with two iron pegs, each tread bearing on the one below, about three and a half dolls wide. Two treads near the middle show fresh pale breaks, with grit falling from them. Gear marks are scored across each tread. The stair climbs toward a dark bore mouth high on the wall. Violet crystal glints on the rock beside the stair. The doll stands on the tower's top with its back to us, looking across at the stair."
+  },
+  {
+   "id": "S4-44",
+   "tier": "minor",
+   "title": "Pinned stair climbing to the exit bore",
+   "square": "E2",
+   "elev": -394,
+   "covers": [
+    "S4.R24",
+    "S4.H02",
+    "S4.D10",
+    "S4.A10"
+   ],
+   "anchor": "S4-43",
+   "pre": "under",
+   "prompt": "The doll climbs a pinned stair fixed to the shaft's north wall, its slate treads each built into the rock and pinned with iron pegs. Gear marks are scored across the treads, and one tread ahead shows a fresh pale break with grit falling from its edge. At the stair's top, a round bore mouth opens onto a nest of hollow crow husks and small clay lamp-cups. Violet crystal glints on the rock. The drop beside the stair falls into darkness. The way on runs through the bore. The doll climbs with its back to us."
+  },
+  {
+   "id": "S4-45",
+   "tier": "minor",
+   "title": "Exit tunnel bending east and climbing",
+   "square": "F2",
+   "elev": -386,
+   "covers": [
+    "S4.R25"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The exit tunnel bends east and climbs, its floor a steep ramp of loose slate and scree, its walls banded black plaster rock with a few violet crystal veins glowing above. The doll climbs the ramp with its back to us, the tunnel curving out of sight ahead. Behind, the last tread of the pinned stair is a grey shape in the dark. The only light is the faint crystal glow, and the air is still and dusty."
+  },
+  {
+   "id": "S4-46",
+   "tier": "minor",
+   "title": "Exit bend between the glow pool and the arch",
+   "square": "F1",
+   "elev": -383,
+   "covers": [
+    "S4.R26"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The exit tunnel turns here in a short bend, from the crystal glow pool below toward the arch to the north-west. The floor is scree of loose slate and grit rising toward the arch. Walls of banded black plaster rock press in on both sides, washed and trowel-scored. No glow source lies in this square, so the only light is faint violet spill from the glow pool behind the doll. The arch ahead opens into a passage still in shadow. The doll walks toward the arch with its back to us. Dust hangs in the still air."
+  },
+  {
+   "id": "S4-47",
+   "tier": "minor",
+   "title": "Bend north-west toward the far arch",
+   "square": "E1",
+   "elev": -380,
+   "covers": [
+    "S4.R26"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The tunnel bends north-west, its floor climbing gently over loose slate, its walls banded black plaster rock. Its roof is low, about two doll-heights overhead. The tunnel's far end is a dark arch opening into a passage beyond that is still in shadow. The doll walks toward the arch with its back to us. Faint violet spill from a glow pool behind lights the walls. Dust settles through the still air, and nothing else is lit."
+  }
+ ]
+}
