@@ -21,10 +21,14 @@ ns = {}
 exec(re.search(r"^PRE = \(.*?\)\n", src, re.S | re.M).group(0), ns)
 exec(re.search(r"^PRE_REVEAL = \(.*?\)\n", src, re.S | re.M).group(0), ns)
 PRE, PRE_REVEAL = ns['PRE'], ns['PRE_REVEAL']
+# Level references: the scene text, not the photos, decides materials and colours (S3 check: tan photo rock replaced black slate).
+_M = 'Match the materials, colours and glow of the reference photos, but never their tabletop. '
+assert _M in PRE
+PRE = PRE.replace(_M, 'The scene text decides every landform, material and colour; the reference photos only show how craft-material grain and glow look, never their colours where the scene names others, and never their tabletop. ')
 D = os.path.join(ROOT, 'levelref')
 COVER = ('R', 'A', 'Q', 'V', 'E', 'I', 'H', 'D')
 # Level-reference guard (S1 pilot check: 10 of 12 majors copied objects from the reference photos).
-GUARD = ('The reference photos set only material texture, colour and glow: never copy their objects or features. '
+GUARD = ('Never copy objects or features from the reference photos. '
          'Show only what this scene describes: no amber resin falls, no hanging roots, twine or cords, no rulers, printed numbers or markings, '
          'unless the scene names them. The camera is low behind the doll: we see its back and the back of its burlap head, never its face or button eyes. ')
 # The shared scale photo (a resin fall wrapped in twine) is left out of level-reference renders: the S1 checks

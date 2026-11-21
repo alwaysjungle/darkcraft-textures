@@ -1,0 +1,57 @@
+[
+ {
+  "id": "S3-05",
+  "verdict": "MISMATCH",
+  "problem": "The chamber walls are tan, sandy rock instead of black slate, and the glaziers wade in liquid resin with the slabs leaning on the wall rather than set in cured glass beside slabs on keels over the pit."
+ },
+ {
+  "id": "S3-11",
+  "verdict": "MISMATCH",
+  "problem": "The Watcher is a skeleton beside a birdcage lantern, not the bandaged sentinel with a candle cage on its head, and the view is through a wide walk-through opening with cardboard-layered walls instead of a 0.4-wide fissure."
+ },
+ {
+  "id": "S3-14",
+  "verdict": "MISMATCH",
+  "problem": "The set hands are white cartoon gloves instead of burlap sack-doll hands, and the deep pool meets the bank with no pale rim, so its hazard tell is missing."
+ },
+ {
+  "id": "S3-21",
+  "verdict": "MISMATCH",
+  "problem": "The cushion sits on a raised shelf above the doll on a cork floor under a cork roof, and the view looks down on a short fall instead of up from the basin rim at a 13-high fall."
+ },
+ {
+  "id": "S3-23",
+  "verdict": "MISMATCH",
+  "problem": "The Bluefall is a thin trickle from a spout, not a 6-wide fall setting into glass, and the slot walls are burlap hangings and timber planks instead of slate."
+ },
+ {
+  "id": "S3-24",
+  "verdict": "MISMATCH",
+  "problem": "The Sap-Mites are felt domes with a single big log face and no moss tufts, not the CAST shell of dozens of sawn log ends, and tan boulders are mixed into the slate walls."
+ },
+ {
+  "id": "S3-27",
+  "verdict": "MISMATCH",
+  "problem": "The Bluefall shrinks to a two-doll-high trickle and the secret reads as an open corridor with resin channels running on, not a tight dry dead-end slot behind the fall's flank."
+ },
+ {
+  "id": "S3-29",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S3-34",
+  "verdict": "MISMATCH",
+  "problem": "The channel is a crevice about two doll-widths wide instead of 10, and the baited slab is a fixed ledge cantilevered over the drop instead of a loose tipping slab 4 short of the lip."
+ },
+ {
+  "id": "S3-36",
+  "verdict": "MISMATCH",
+  "problem": "The niche is a small raised wall cubby at chest height, well under half the plan's 5 x 4 walk-in niche."
+ },
+ {
+  "id": "S3-40",
+  "verdict": "MISMATCH",
+  "problem": "The arena reads as a narrow tunnel flooded wall to wall with the doll on a small brown earth mound, not a 22 x 20 chamber with a 17 x 15 dry slate island and moat on the north and west only."
+ }
+]
