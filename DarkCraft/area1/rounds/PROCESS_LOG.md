@@ -519,3 +519,4 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - **Minors** (route steps and plain squares) use `check_brief_minor.md`: kind, not measure. Materials, missing or invented features, cast figures, the camera and the diorama look count; sizes never do, because the plan's numbers set the geometry. One redo pass.
   - Each slice's minor wave starts after its majors settle, so the anchors are the checked images.
 - **S3 recheck after the colour fix:** 6 of 10 now match (7 of 11 majors in all). The last redo pass for S3-05, S3-11, S3-21 and S3-34 runs ahead of S3's minor wave (30).
+- **Stopped by the user** ("stop"). All runners and the S5 recheck were halted mid-run. Images saved so far are committed; pending redo texts stay in the shot files.
