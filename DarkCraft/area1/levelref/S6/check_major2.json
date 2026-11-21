@@ -1,0 +1,42 @@
+[
+ {
+  "id": "S6-02",
+  "verdict": "MISMATCH",
+  "problem": "The window still has three whole bars and a wide board with no gap, so it reads as fully barred instead of the passable window with two of its four bars gone that leads into the den."
+ },
+ {
+  "id": "S6-04",
+  "verdict": "MISMATCH",
+  "problem": "The den is seen through a wide open breach in the trunk wall that the plan does not have, while the real window beside it is fully barred and dark, so the way in is wrong."
+ },
+ {
+  "id": "S6-10",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S6-16",
+  "verdict": "MISMATCH",
+  "problem": "The lift cage is drawn as a crate barely wider than the doll with sides at its waist, well under half the plan's car, so the landing looks twice the car's width."
+ },
+ {
+  "id": "S6-18",
+  "verdict": "MISMATCH",
+  "problem": "The cage stands parked on a dirt-and-pebble floor with the doll standing outside it, so it reads as a cage in a cave room instead of the doll riding inside the cage up the shaft."
+ },
+ {
+  "id": "S6-19",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S6-20",
+  "verdict": "MISMATCH",
+  "problem": "The bore-head opening is still a small trapdoor about one doll wide, under a quarter of the plan's width, and no cage stands in it."
+ },
+ {
+  "id": "S6-27",
+  "verdict": "MATCH",
+  "problem": ""
+ }
+]
