@@ -184,7 +184,8 @@
    "anchor": null,
    "pre": "under",
    "prompt": "The doll seen from behind, stooping out of the low mouth of a crawl through charred black rock, the crawl about one and a half doll-heights high. Beyond it opens a carved shrine niche, a small room about five doll-heights wide and four deep, cut into black stratified rock, with a broad carved ledge along its back wall. On the ledge sits one burnt doll husk no bigger than the doll, scorched burlap with stuffing showing through the burns, a bent iron poker with a jute-wrapped grip laid across its knees. Thin ember cracks in the rock throw small warm pools across the ledge, and the rest of the room is dark. No roots or tangled twine. Quiet, sad, dreadful.",
-   "prompt_v1": "The doll is seen from behind, stooping at the low mouth of a crawl through charred black strata, its opening about two doll-heights high. Beyond, a small carved niche about five doll-heights wide is cut straight into the rock, its ledge carved from charred bedrock. On the ledge sits a burnt doll husk, scorched burlap showing stuffing through the burns, and a bent iron poker with a jute-wrapped grip lies across its knees, the iron glinting with a dull sheen. Faint ember light from the seams in the rock throws small warm pools across the ledge, and the rest of the niche is dark. Quiet, sad, dreadful."
+   "prompt_v1": "The doll is seen from behind, stooping at the low mouth of a crawl through charred black strata, its opening about two doll-heights high. Beyond, a small carved niche about five doll-heights wide is cut straight into the rock, its ledge carved from charred bedrock. On the ledge sits a burnt doll husk, scorched burlap showing stuffing through the burns, and a bent iron poker with a jute-wrapped grip lies across its knees, the iron glinting with a dull sheen. Faint ember light from the seams in the rock throws small warm pools across the ledge, and the rest of the niche is dark. Quiet, sad, dreadful.",
+   "redo": "The doll seen from behind, standing inside a small carved shrine room cut into coal-black rock, about five doll-heights wide and four deep. Every wall is charred black strata in split, flaking beds, with no wood grain and no brown or tan stone. Along the back wall runs a broad carved ledge at the doll's waist height. On it slumps one burnt doll husk the same size as the doll, so seated it reaches only the doll's shoulder: scorched burlap, white stuffing showing through the burns, a bent iron poker with a jute-wrapped grip across its knees. Bare black ledge stretches far to either side of it. Thin ember cracks throw small warm pools; the rest is dark. Quiet, sad, dreadful."
   },
   {
    "id": "S1-14",
@@ -230,7 +231,8 @@
    "anchor": null,
    "pre": "under",
    "prompt": "The doll seen from behind, stepping onto a narrow ledge of charred black rock about one doll-height wide, running ahead along the rim of a huge pit with a rock wall rising on its left. The ledge is part of the cave wall, not a bridge. Its outer half is a thin charcoal crust with glowing orange cracks and falling flakes; its inner half is solid rock. To the right the pit drops sheer about ten doll-heights to a floor of live coal glowing under a skin of ash. About twelve doll-heights ahead, a tiny steel pin glints in the ash at the ledge's end. Every wall is charred black rock, with no cardboard or twine: a real cavern at full size. Narrow, risky, quiet.",
-   "prompt_v1": "The doll is seen from behind as it steps onto a narrow spur of charred black strata about a doll-height wide, running east along the lip of a glowing pit. Its outer half is a crumble strip with glowing cracks and falling flakes, and its inner half is solid rock. The spur runs about twelve doll-heights, and a small glint of bright steel lies in the grey ash at its far end, a thin steel pin. Below the spur's edge, live coal glows through the ash. Narrow, risky, quiet."
+   "prompt_v1": "The doll is seen from behind as it steps onto a narrow spur of charred black strata about a doll-height wide, running east along the lip of a glowing pit. Its outer half is a crumble strip with glowing cracks and falling flakes, and its inner half is solid rock. The spur runs about twelve doll-heights, and a small glint of bright steel lies in the grey ash at its far end, a thin steel pin. Below the spur's edge, live coal glows through the ash. Narrow, risky, quiet.",
+   "redo": "The doll seen from behind on a long, narrow ledge about one doll-height wide that runs straight ahead along the rim of a vast pit, hugging a sheer rock wall on its left for about twelve doll-heights before it ends. A tiny steel pin glints in the ash at that far end. The ledge does not jut out over the pit; it follows the rim. Its outer half is thin charcoal crust with glowing orange cracks and falling flakes. To the right the pit drops sheer about ten doll-heights to live coal under a skin of ash. All rock is charred black strata. The ledge is bare grey ash, with no matchsticks, stakes, twine or straw. Narrow, risky, quiet."
   },
   {
    "id": "S1-17",
@@ -260,7 +262,8 @@
    "anchor": null,
    "pre": "under",
    "prompt": "The doll seen from behind in a dark alcove, peering into a slit in the black rock wall only half a doll-width wide and five doll-heights tall, far too narrow to walk through. Through the slit, very far away, an orange-lit yard opens, and beyond it a broad, low dome of stacked charred logs daubed in grey ash clay, much wider than tall, banded with three rusted iron hoops, with a ring of small square glowing ports and a squat chimney on its crown. At its door paces a tiny, distant boxy brute: a cube cage of rusted wire packed with glowing coal, a copper thimble head brimming with black tar, a rusted door-slab shield. Only thin ember cracks, no molten flows. Vast, distant, dread.",
-   "prompt_v1": "The doll is seen from behind in a dark alcove, peering up a narrow fissure about five doll-heights tall and half a doll-width wide. Through the slot, far away, a broad yard glows orange, and beyond it stands a great domed kiln of charred logs daubed in ash clay, rusted iron hoops banding its base, a chimney rising from its crown and a ring of small glowing ports round its dome. At the kiln's door, far off, a tall rusted figure with a cage of wire packed with glowing coal paces, its burning tar head catching the light. Vast, distant, dread."
+   "prompt_v1": "The doll is seen from behind in a dark alcove, peering up a narrow fissure about five doll-heights tall and half a doll-width wide. Through the slot, far away, a broad yard glows orange, and beyond it stands a great domed kiln of charred logs daubed in ash clay, rusted iron hoops banding its base, a chimney rising from its crown and a ring of small glowing ports round its dome. At the kiln's door, far off, a tall rusted figure with a cage of wire packed with glowing coal paces, its burning tar head catching the light. Vast, distant, dread.",
+   "redo": "The doll seen from behind in a dark alcove of charred black rock, peering into a slit in the wall only half a doll-width wide and five doll-heights tall, too narrow to enter. The slit frames just a thin upright sliver of the far scene: an orange-lit yard, and at about thirty doll-heights a kiln door with a boxy brute pacing before it, a cube cage of rusted wire packed with glowing coal under a copper thimble head brimming with tar. Above the door rises part of a huge, low dome of charred logs daubed in grey ash clay, its gentle curve running out of sight past both edges of the slit, banded by a rusted hoop, with square ports glowing. Vast, distant, dread."
   },
   {
    "id": "S1-19",
@@ -301,7 +304,8 @@
    "anchor": null,
    "pre": "under",
    "prompt": "The doll seen from behind at the foot of a narrow square shaft about two doll-heights across, its walls of charred black rock in thick, split, flaking beds, with no boulders and no masonry. Two rusted iron guide straps run up one wall. Nearly seven doll-heights above, at the lip of the shaft, a ladder of charred timber lashed with jute twine hangs pulled up on two iron staples, its foot well out of reach overhead. Beside the doll on the grey ash floor, a waist-high grey felt mound bristles with nickel pins. The only light is thin ember cracks creeping down the walls; above the ladder, darkness. Confined, vertical, dread.",
-   "prompt_v1": "The doll is seen from behind at the foot of a narrow shaft of charred black strata, its walls scored with iron guide straps. Far above, at the lip of the shaft, a ladder of charred timber, nearly seven doll-heights long, hangs hooked over the edge, its rungs and foot out of reach. Two iron staples hold its top, and the shaft is dark except for ember light creeping down its walls. On the shaft floor a grey felt mound bristles with nickel pins. The floor is grey ash, and the shaft ends in darkness. Confined, vertical, dread."
+   "prompt_v1": "The doll is seen from behind at the foot of a narrow shaft of charred black strata, its walls scored with iron guide straps. Far above, at the lip of the shaft, a ladder of charred timber, nearly seven doll-heights long, hangs hooked over the edge, its rungs and foot out of reach. Two iron staples hold its top, and the shaft is dark except for ember light creeping down its walls. On the shaft floor a grey felt mound bristles with nickel pins. The floor is grey ash, and the shaft ends in darkness. Confined, vertical, dread.",
+   "redo": "The camera is low behind the doll's back, so only the back of its burlap head and shoulders shows, never its face, as it looks up. It stands at the foot of a narrow square shaft about two doll-heights across, with walls of charred black rock in split, flaking beds. Two rusted iron guide straps run up one wall. Nearly seven doll-heights above, at the lip, a long ladder of charred timber lashed with jute twine hangs pulled up on two iron staples, its foot far out of reach. Beside the doll on the grey ash floor, a waist-high grey felt mound bristles with nickel pins. Thin ember cracks glow in the walls, and above the ladder is darkness. Confined, vertical, dread."
   },
   {
    "id": "S1-22",
@@ -389,7 +393,8 @@
    "anchor": null,
    "pre": "under",
    "prompt": "The doll seen from behind, back to the camera, pressed into a recess about a doll-height wide and deep, cut into the side wall of a rising tunnel of charred black rock in layered beds, the roof about two and a half doll-heights up. More recesses line the wall up the slope, about seven doll-heights apart. A front of glowing heat and smoke sweeps up the tunnel past the doll, lighting the passage red-orange, ash lifting off the floor. At the top, a boxy brute twice the doll's height stands unharmed: a cube cage of rusted wire packed with glowing coal, a copper thimble turned open side up and brimming with black tar, a pole tipped with a forked charred match head. No bark, roots or cardboard. Oppressive, immense.",
-   "prompt_v1": "The doll is seen from behind as it stands in a recess cut into the wall of a steep rising tunnel, its roof about two doll-heights and a half overhead. Up the slope, four recesses are cut into the walls at spaced intervals, each about a doll-height deep. A front of glowing heat and smoke rolls up the tunnel past the doll, lighting the whole passage red-orange for an instant. At the top, lit by the blast, a boxy brute stands unharmed in the heat: a cage of rusted wire packed with glowing coal, a head of an upturned copper thimble brimming with tar, a long pole in its grip. Beyond the light, darkness. Oppressive, cinematic, immense against the doll."
+   "prompt_v1": "The doll is seen from behind as it stands in a recess cut into the wall of a steep rising tunnel, its roof about two doll-heights and a half overhead. Up the slope, four recesses are cut into the walls at spaced intervals, each about a doll-height deep. A front of glowing heat and smoke rolls up the tunnel past the doll, lighting the whole passage red-orange for an instant. At the top, lit by the blast, a boxy brute stands unharmed in the heat: a cage of rusted wire packed with glowing coal, a head of an upturned copper thimble brimming with tar, a long pole in its grip. Beyond the light, darkness. Oppressive, cinematic, immense against the doll.",
+   "redo": "The camera is low behind the doll's back, showing the back of its burlap head, never its face, as it presses into a recess in the side wall of a rising tunnel of charred black rock, the roof about two and a half doll-heights up. More recesses line the wall up the slope, about seven doll-heights apart, all empty: the doll is the only doll. A wave of glowing hot air and smoke sweeps up the tunnel, lighting it red-orange. The floor is grey ash with no flames and no molten pools. At the top stands a boxy brute twice the doll's height: a cube cage of rusted wire packed with glowing coal, a copper thimble head brimming with black tar, a pole with a forked match head. Oppressive."
   },
   {
    "id": "S1-28",
@@ -472,7 +477,8 @@
    "anchor": null,
    "pre": "under",
    "prompt": "The doll seen from behind, pushing through a sooty sackcloth drape beside the towering kiln wall of stacked charred logs. Beyond the drape, the log ends of the kiln's courses jut out as a giant stair, each tier about half a doll-height high, climbing the curved wall about seven doll-heights to a narrow ledge on a rusted iron hoop, one doll-height wide, far overhead. On that high ledge lies a small burlap hood packed with grey ash, tiny with distance. Through cracks between the logs the kiln's flank glows orange. The rock behind the drape is charred black strata, not bark. Ember light falls across the tiers, which stand out in dark relief. Hidden, hot, high.",
-   "prompt_v1": "The doll is seen from behind as it pushes through a sooty drape hanging from the rock beside a kiln wall of charred logs. Beyond the drape, the kiln's log-end tiers climb in steps about half a doll-height high each, stacked like a stair of charred log ends, rising about six doll-heights to a narrow ledge at the top. On that ledge lies a hood of burlap packed with grey ash, its shape half hidden. Through cracks in the rock beside the tiers, the kiln's flank glows orange. Ember light falls across the steps, and the tiers stand out in dark relief. Hidden, hot, quiet."
+   "prompt_v1": "The doll is seen from behind as it pushes through a sooty drape hanging from the rock beside a kiln wall of charred logs. Beyond the drape, the kiln's log-end tiers climb in steps about half a doll-height high each, stacked like a stair of charred log ends, rising about six doll-heights to a narrow ledge at the top. On that ledge lies a hood of burlap packed with grey ash, its shape half hidden. Through cracks in the rock beside the tiers, the kiln's flank glows orange. Ember light falls across the steps, and the tiers stand out in dark relief. Hidden, hot, quiet.",
+   "redo": "The camera is low behind the doll and tilted up as it pushes through a sooty sackcloth drape beside the towering curved kiln wall of charred logs. Beside it the log ends of the kiln's courses jut out one above another as steep tiers, each about knee-to-waist high on the doll, sixteen of them rising about seven doll-heights to a narrow ledge along a rusted iron hoop high overhead. On that ledge, small with height, lies a burlap hood packed with grey ash. The surrounding rock is charred black strata in flaking beds, with no rounded boulders. Orange glow seeps through cracks between the logs. Hidden, hot, high."
   },
   {
    "id": "S1-34",
@@ -487,7 +493,8 @@
    "anchor": null,
    "pre": "under",
    "prompt": "The doll seen from behind at the lip of a yard, looking straight down a narrow square shaft about two doll-heights across, its sheer walls of charred black rock dropping nearly seven doll-heights to the floor, deep and dark. Right beside the doll a single ladder of charred timber, lashed with jute twine, is hooked over the lip on two iron staples and pulled up, its foot hanging far above the floor. Two rusted iron guide straps run down the wall beneath it. Far below, small with distance, a grey felt mound bristles with nickel pins on grey ash. Only thin ember cracks glow in the walls, and there is no chain ladder. Vertical, deep, quiet.",
-   "prompt_v1": "The doll is seen from behind at the lip of a yard, looking down into a narrow shaft of charred black strata. A ladder of charred timber hangs hooked over the edge beside the doll, its foot far below. Iron guide straps run down the shaft walls, and the shaft drops nearly seven doll-heights to its floor. At the bottom, a grey felt mound bristles with nickel pins on the grey ash. Ember light creeps down the walls into the dark. Vertical, deep, quiet."
+   "prompt_v1": "The doll is seen from behind at the lip of a yard, looking down into a narrow shaft of charred black strata. A ladder of charred timber hangs hooked over the edge beside the doll, its foot far below. Iron guide straps run down the shaft walls, and the shaft drops nearly seven doll-heights to its floor. At the bottom, a grey felt mound bristles with nickel pins on the grey ash. Ember light creeps down the walls into the dark. Vertical, deep, quiet.",
+   "redo": "The doll seen from behind, standing on a lip of grey ash over charred black rock, looking down a deep square shaft about two doll-heights across. Its sheer black walls fall nearly seven doll-heights, so far that the waist-high grey felt mound bristling with nickel pins at the bottom looks no bigger than the doll's head. Beside the doll a long ladder of charred timber lashed with jute twine hangs hooked on two iron staples at the lip, its foot still far above the floor. Two rusted iron guide straps run down the wall below it. Only thin ember cracks glow in the walls, and there is no pale stone. Vertical, deep, quiet."
   },
   {
    "id": "S1-35",
@@ -558,6 +565,339 @@
    "anchor": null,
    "pre": "under",
    "prompt": "The doll is seen from behind at the top of a chimney of charred logs, looking down its shaft toward the kiln far below. The kiln's glow is dying there, a dull orange on the floor of the dome. Beside the doll, soot handprints of climbing dolls smear the wall by the stair and stop at an iron damper. Past the damper, one pale strand of web drifts down the shaft. The shaft walls are black with soot, and the drop is sheer. Quiet, vast, fading."
+  },
+  {
+   "id": "S1-40",
+   "tier": "minor",
+   "title": "Kiln wall corner, north-west",
+   "square": "D1",
+   "elev": -590,
+   "covers": [
+    "S1.A01"
+   ],
+   "anchor": "S1-36",
+   "pre": "under",
+   "prompt": "The doll seen from behind on packed grey ash in a round kiln chamber, looking toward its north-west corner. The walls are courses of charred logs daubed in ash clay, each log split, blackened and cracked along its grain. A rusted iron hoop wraps the corner where the wall curves in toward the dome, pitted and banded across its joins. Ash lies thick at the foot of the walls. Beyond a small patch of orange light from a draught hole, the corner is lost in shadow, and the black dome curves away overhead. Enclosed, heavy, hot, oppressive."
+  },
+  {
+   "id": "S1-41",
+   "tier": "minor",
+   "title": "Kiln north wall with a draught hole",
+   "square": "E1",
+   "elev": -590,
+   "covers": [
+    "S1.A01"
+   ],
+   "anchor": "S1-36",
+   "pre": "under",
+   "prompt": "The doll seen from behind on the ash floor of a round kiln chamber, facing its north wall. The wall is charred logs stacked in courses and daubed with grey ash clay, their ends blackened and cracked. Low in the wall, a square draught hole glows orange and throws a warm pool of light across the ash. A rusted iron hoop runs along the wall above it. To the right, the wall meets the foot of a chimney, a dark opening that climbs out of sight. Beyond the pool the chamber is dim and smoky. Heavy, hot, enclosed, dread."
+  },
+  {
+   "id": "S1-42",
+   "tier": "minor",
+   "title": "Kiln north-east wall by the chimney",
+   "square": "G1",
+   "elev": -590,
+   "covers": [
+    "S1.A01"
+   ],
+   "anchor": "S1-36",
+   "pre": "under",
+   "prompt": "The doll seen from behind on the ash floor at the chimney's foot, facing the north-east corner of a round kiln chamber. The wall there is charred logs in courses daubed with ash clay, rising to the black curve of the dome. A rusted iron hoop bands the corner, and at its base a square draught hole glows orange, its light spilling over the packed ash. To the left, a chimney stair climbs spiralling into a dark opening high in the north wall. The far corner is lost in smoke. Oppressive, hot, enclosed, vast against the doll."
+  },
+  {
+   "id": "S1-43",
+   "tier": "minor",
+   "title": "Kiln west wall, north half",
+   "square": "D2",
+   "elev": -590,
+   "covers": [
+    "S1.A01"
+   ],
+   "anchor": "S1-36",
+   "pre": "under",
+   "prompt": "The doll seen from behind on the ash floor of a round kiln chamber, facing its west wall. The wall is a stacked course of charred logs, each cracked along its grain and daubed with ash clay that has crumbled at the joints. A rusted iron hoop wraps the wall at mid-height, its rivets dull with soot. Near the floor, a small square draught hole glows orange and throws light across the grey ash. Above, the wall curves toward the dome and disappears into shadow. Quiet, heavy, enclosed, dread."
+  },
+  {
+   "id": "S1-44",
+   "tier": "minor",
+   "title": "Kiln floor, north-west part",
+   "square": "E2",
+   "elev": -590,
+   "covers": [
+    "S1.A01"
+   ],
+   "anchor": "S1-36",
+   "pre": "under",
+   "prompt": "The doll seen from behind on the packed grey ash of a round kiln floor, looking north across its north-west part. The ash is soft and shows faint footprints, with charcoal benches showing through in places. The north wall rises ahead, charred logs daubed with ash clay and banded by a rusted iron hoop. A square draught hole in the wall glows orange, and its light fades across the floor toward the doll. Along the right, the chimney's foot stands in shadow. The rest of the floor is dim. Heavy, enclosed, hot, grim."
+  },
+  {
+   "id": "S1-45",
+   "tier": "minor",
+   "title": "Kiln floor at the chimney foot",
+   "square": "F2",
+   "elev": -590,
+   "covers": [
+    "S1.E11",
+    "S1.I05",
+    "S1.A01"
+   ],
+   "anchor": "S1-36",
+   "pre": "under",
+   "prompt": "The doll seen from behind on the ash floor of a round kiln chamber, facing east toward the foot of its chimney. The chimney is a dark mouth in the north wall, with a stair of charred steps spiralling up inside it and a dark port at its top. On the right, in the middle distance, a towering warden stands nearly three times the doll's height: a cage of rusted wire packed with glowing coal, a head of copper thimble brimming with burning tar, a slab of rusted iron door strapped to one arm as a shield, and a long pole with a forked charred match head. Ember light and smoke fill the space under the dome. Dread, heavy, vast."
+  },
+  {
+   "id": "S1-46",
+   "tier": "minor",
+   "title": "Top hoop ledge at the end of the tiers",
+   "square": "G2",
+   "elev": -594,
+   "covers": [
+    "S1.I03",
+    "S1.A01"
+   ],
+   "anchor": "S1-33",
+   "pre": "under",
+   "prompt": "The doll seen from behind at the foot of the kiln's log-end tiers, looking up toward the top ledge. The tiers are stacked ends of charred logs, each step about half a doll-height, climbing to a narrow shelf of packed grey ash. Where the shelf meets the kiln wall, a rusted iron hoop is fixed around the logs. On the shelf's near edge lies a hood of burlap packed with ash, its shape half hidden by the drop. The wall beside the shelf is cracked, and a faint orange glow shows through the gaps. Hidden, cramped, hot, quiet."
+  },
+  {
+   "id": "S1-47",
+   "tier": "minor",
+   "title": "Soot gallery running east",
+   "square": "I2",
+   "elev": -594,
+   "covers": [],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll seen from behind as it looks east along a gallery three doll-widths wide, its walls of charred black strata gone grey with cooled soot. The floor is grey ash, cold and still. Ahead the gallery continues at the same width and bends slightly out of sight into a darker stretch. The south wall is solid, and the floor lies open to the north. Only a faint glow reaches it from far off, and the soot dulls even that. Nothing moves, and the air is cool and dry. Quiet, empty, lonely, grey."
+  },
+  {
+   "id": "S1-48",
+   "tier": "minor",
+   "title": "Niche in the flue's east wall",
+   "square": "K2",
+   "elev": -595,
+   "covers": [
+    "S1.A06"
+   ],
+   "anchor": "S1-27",
+   "pre": "under",
+   "prompt": "The doll seen from behind on a sloping floor of charred rock, looking east-north-east up a steep tunnel. In its east wall a recess is cut into the stone, about as tall as the doll and a half, its back blackened and its lip crumbling to dust. The sides of the recess are sharp-edged, and the ledge at its base is grey ash. The tunnel's roof lies about two doll-heights overhead. Beyond the recess the walls are seamed with ember cracks, and their light makes small pools with darkness between them. Still, dim, cramped, dread."
+  },
+  {
+   "id": "S1-49",
+   "tier": "minor",
+   "title": "Kiln west wall, middle",
+   "square": "D3",
+   "elev": -590,
+   "covers": [
+    "S1.A01"
+   ],
+   "anchor": "S1-36",
+   "pre": "under",
+   "prompt": "The doll seen from behind on the ash floor of a round kiln chamber, facing its west wall. The wall is stacked charred logs, their cut ends blackened and split, daubed in grey ash clay that has cracked into plates along the seams. A rusted iron hoop wraps the wall at the height of the doll's shoulder. Low down, a square draught hole glows orange and throws a warm pool across the floor. Dark ash drifts along the wall foot, and the upper wall fades into the shadow of the dome. Enclosed, heavy, hot, grim."
+  },
+  {
+   "id": "S1-50",
+   "tier": "minor",
+   "title": "Kiln floor's south-west corner",
+   "square": "E3",
+   "elev": -590,
+   "covers": [
+    "S1.E11",
+    "S1.I05",
+    "S1.A01"
+   ],
+   "anchor": "S1-36",
+   "pre": "under",
+   "prompt": "The doll seen from behind at the top of a short flight of charred steps, looking north-west across the kiln floor. Near the left edge, the floor's south-west corner lies in packed grey ash over charcoal, with the west wall of charred logs rising beyond it. Farther off, a rusted iron hoop banding the wall catches the glow of a draught hole. On the right stands a towering warden of wire and coal, its burning tar head and forked pole lit by its own coal. Far corners fade into smoke under the dome. Dread, heavy, hot, deep."
+  },
+  {
+   "id": "S1-51",
+   "tier": "minor",
+   "title": "Lower niche on the flue's east side",
+   "square": "K3",
+   "elev": -596,
+   "covers": [
+    "S1.A06"
+   ],
+   "anchor": "S1-27",
+   "pre": "under",
+   "prompt": "The doll seen from behind on a steep slope of charred rock, looking north-east up a flue. In the east wall, lower down than the others, a recess is cut into the stone, its back blackened and its lip crumbling to dust. The recess stands about a doll-height and a half tall, and it reaches a good way back into the wall. Above it the wall climbs, seamed with ember cracks that throw small pools of light. The flue's roof lowers ahead. Beyond the light the tunnel is dark. Cramped, oppressive, still."
+  },
+  {
+   "id": "S1-52",
+   "tier": "minor",
+   "title": "Kiln outer wall at the yard's west end",
+   "square": "D4",
+   "elev": -592,
+   "covers": [
+    "S1.A01"
+   ],
+   "anchor": "S1-18",
+   "pre": "under",
+   "prompt": "The doll seen from behind on the ash floor at the west end of a yard, looking west at its boundary. Ahead, the kiln's outer wall closes the yard: a corner of charred logs daubed in ash clay, each log blackened and cracked along its grain, with the lowest courses jutting slightly over the base. A rusted iron hoop wraps the wall at the corner. Tar has dripped down the logs in dark trails to the floor. Beyond the corner the kiln's wall continues into the dark. Ominous, close, heavy, still."
+  },
+  {
+   "id": "S1-53",
+   "tier": "minor",
+   "title": "Yard's south edge under the kiln wall",
+   "square": "E4",
+   "elev": -592,
+   "covers": [
+    "S1.A01",
+    "S1.V01"
+   ],
+   "anchor": "S1-18",
+   "pre": "under",
+   "prompt": "The doll seen from behind at the east end of a yard, looking west along its length. The yard floor is charred slabs and ash, with black tar trailing down the ground in dark lines. On the left, the kiln's south wall rises as courses of charred logs daubed with ash clay, its base ring of squared blocks overhanging the yard, and rusted iron hoops bind the courses. Ahead, the yard narrows against the wall's far corner. A narrow dark slot opens low in the wall on the far left. The door stands ahead on the right. Harsh, cramped, tense, dim."
+  },
+  {
+   "id": "S1-54",
+   "tier": "minor",
+   "title": "Yard's east end turning into the hot flank",
+   "square": "G4",
+   "elev": -592,
+   "covers": [
+    "S1.H07",
+    "S1.A01"
+   ],
+   "anchor": "S1-18",
+   "pre": "under",
+   "prompt": "The doll seen from behind on the yard floor, looking east toward its far end. The yard closes against a wall of charred black strata at its east edge, and at the north-east corner a passage turns up into a narrow flank running north beside the kiln wall. The kiln's logs show along the flank, daubed with ash clay and banded by an iron hoop. Higher along the flank, a small round port glows orange in the kiln wall and brightens. Tar drips along the yard's floor in dark trails. The flank beyond is dim and lost in smoke. Hot, close, ominous, dim."
+  },
+  {
+   "id": "S1-55",
+   "tier": "minor",
+   "title": "Crack in the wall south of the yard",
+   "square": "E5",
+   "elev": -600,
+   "covers": [
+    "S1.V01"
+   ],
+   "anchor": "S1-18",
+   "pre": "under",
+   "prompt": "The doll seen from behind at the west end of a yard, looking south down a narrow crack in the rock. The crack is a slot about half a doll-width across, dark and sheer-walled, running away below the doll's feet. Its walls are charred black strata split in thin beds, with ember light seeping along their seams. Far down the slot, dim light shows from an alcove beyond. The slot is too narrow to enter, so the doll can only look into it. Dark, narrow, distant, quiet."
+  },
+  {
+   "id": "S1-56",
+   "tier": "minor",
+   "title": "The fissure's middle, seen from the alcove",
+   "square": "E6",
+   "elev": -603,
+   "covers": [
+    "S1.V01"
+   ],
+   "anchor": "S1-18",
+   "pre": "under",
+   "prompt": "The doll seen from behind in a dark alcove, looking north-west into a narrow fissure. The slot is half a doll-width across and runs up through the rock toward the yard, its walls black and sheer, split in thin beds of charred strata. Ember seams show faintly along the crack. The fissure's far end is lost in shadow, and the slot is too narrow for the doll to enter. Only a thin strip of distant light reaches the alcove. Narrow, dark, distant, quiet."
+  },
+  {
+   "id": "S1-57",
+   "tier": "minor",
+   "title": "Far lip of the gulf with the steel pin",
+   "square": "H7",
+   "elev": -606,
+   "covers": [
+    "S1.Q02",
+    "S1.I04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll seen from behind on a ledge of charred black strata, looking north-east across a deep pit. Between the ledge and the far lip, the drop falls away into a gulf of live coal glowing orange under a skin of grey ash. The far lip is a narrow shelf of solid rock, and on its end lies a small glint of bright steel, a thin steel pin, half sunk in the ash. The coal's light lifts off the pit's sheer edges. Dangerous, hot, sheer, lonely."
+  },
+  {
+   "id": "S1-58",
+   "tier": "minor",
+   "title": "Gallery mouth at the rise's head",
+   "square": "I8",
+   "elev": -608,
+   "covers": [
+    "S1.V09"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll seen from behind at the foot of a narrow rise, looking north into the mouth of a gallery of charred black strata. The gallery opens ahead and runs west, a long way into the dark, its walls seamed with ember cracks. A slow roll of black smoke with orange glints comes out of the far end of the gallery and drifts toward the doll along the floor. The gallery floor is grey ash, and the near walls are charred stone. The far end cannot be seen from the rise. Dread, heavy, hot, oppressive."
+  },
+  {
+   "id": "S1-59",
+   "tier": "minor",
+   "title": "Burners' niche seen from the crawl",
+   "square": "G9",
+   "elev": -609,
+   "covers": [
+    "S1.A04",
+    "S1.I02",
+    "S1.D06"
+   ],
+   "anchor": "S1-13",
+   "pre": "under",
+   "prompt": "The doll seen from behind, crouched in a low crawl through charred black strata, looking west into a small carved niche. The niche is cut straight into the rock, with a ledge carved from charred bedrock. On the ledge a burnt doll husk sits, its scorched burlap showing stuffing through the burns, and a bent iron poker with a jute grip lies across its knees, the iron glinting dully. The niche walls are smooth and dark, and faint ember light from the rock throws small warm pools across the ledge. Quiet, sad, dreadful."
+  },
+  {
+   "id": "S1-60",
+   "tier": "minor",
+   "title": "Pocket of ash north of the wake",
+   "square": "B10",
+   "elev": -620,
+   "covers": [
+    "S1.D02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll seen from behind on the burn heap, looking north. Just ahead, a pocket of soft grey ash lies at the foot of the heap's north wall, a wall of charred black strata split in thick flaking beds. The ash is thin where it climbs the wall and thick at the foot. Burnt husks lie along the pocket's near side, scorched burlap showing stuffing through the burns. Ember seams in the wall throw small red-orange pools of light, and beyond those pools the pocket is dark. Heavy, grounded, melancholy."
+  },
+  {
+   "id": "S1-61",
+   "tier": "minor",
+   "title": "Ash pocket beside the low seam mouth",
+   "square": "C10",
+   "elev": -619,
+   "covers": [
+    "S1.A05"
+   ],
+   "anchor": "S1-01",
+   "pre": "under",
+   "prompt": "The doll seen from behind on the burn heap, looking north-east toward the low seam's mouth. A pocket of grey ash fills the floor to the right, running north beside a wall of charred black strata in thick split beds. The ash feathers out against the wall's foot, and a ridge of charcoal benches shows through it. Ahead to the east, where the seam's mouth opens, a charred board is propped across the passage. Ember seams in the wall throw small pools of light, with darkness between them. Cramped, dim, heavy, quiet."
+  },
+  {
+   "id": "S1-62",
+   "tier": "minor",
+   "title": "Rim above the husk pit",
+   "square": "F10",
+   "elev": -617,
+   "covers": [
+    "S1.E01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll seen from behind inside a pit of charred black strata, looking north up one step to its rim. The rim is a ledge of grey ash and charred stone, a step higher than the pit floor, and beyond it the passage runs west. At the far left, beside the rim's end, a hunched burlap sack figure with black bead eyes lies asleep against the wall. The pit's walls climb steeply, and a stair of charred steps climbs out on the right side. Ember seams throw small pools of light into the dark. Tense, close, harsh, quiet."
+  },
+  {
+   "id": "S1-63",
+   "tier": "minor",
+   "title": "Trench beyond the propped board",
+   "square": "D11",
+   "elev": -619,
+   "covers": [
+    "S1.A05"
+   ],
+   "anchor": "S1-01",
+   "pre": "under",
+   "prompt": "The doll seen from behind at the mouth of a low passage of charred black strata, looking east past a charred board propped across the way. Beyond the board the floor drops into a trench less than a doll-height deep, its near edge crusted with ash and its far side a ledge of charred strata. The trench floor is ash over charcoal, and the walls on either side are split in thick flaking beds. Past the trench the passage bends north into darkness. Ember seams glow in the walls and throw small pools of light. Narrow, dangerous, cramped, tense."
+  },
+  {
+   "id": "S1-64",
+   "tier": "minor",
+   "title": "Foot of the hot chimney ladder",
+   "square": "H11",
+   "elev": -615,
+   "covers": [
+    "S1.R07"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll seen from behind on a floor of grey ash, looking east toward the foot of a ladder. Ahead, a ladder of charred timber rises out of the floor against a wall of charred black strata, climbing up into a hot chimney whose throat glows orange. Heat shimmers off the ash. The ladder's bottom rung sits just above the floor, and the chimney's shaft is dark above. The wall beside the ladder is seamed with ember cracks that throw small red-orange pools. Hot, cramped, dangerous, hard."
   }
  ]
 }
