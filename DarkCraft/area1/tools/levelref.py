@@ -83,8 +83,13 @@ elif cmd == 'record':
         if r.returncode:
             print(sid, 'FAILED', r.stderr.strip()); continue
         subprocess.run(['convert', tmp, '-resize', '1600x', out]); os.remove(tmp)
+        x = sh[j['index']]
+        if x.get('redo'):  # a redo render: its corrected text becomes the prompt of record
+            x.setdefault('prompt_v1', x['prompt']); x['prompt'] = x.pop('redo')
         jb[sid] = {'job_id': j['job_id'], 'url': j['url']}; print(sid, 'saved')
     json.dump(jb, open(os.path.join(D, s, 'jobs.json'), 'w'), indent=1)
+    fp = os.path.join(D, f'shots_{s}.json'); doc = json.load(open(fp, encoding='utf-8')); doc['shots'] = sh
+    json.dump(doc, open(fp, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 elif cmd == 'sheets':
     s = args[0]; sh = [x for x in shots(s) if os.path.exists(os.path.join(D, s, f"{x['id']}.jpg"))]
     for k in range(0, len(sh), 6):
