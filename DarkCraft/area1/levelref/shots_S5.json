@@ -1,0 +1,692 @@
+{
+ "slice": "S5",
+ "shots": [
+  {
+   "id": "S5-01",
+   "tier": "minor",
+   "title": "Root Throat, the sump's entry passage",
+   "square": "D8",
+   "elev": -380,
+   "covers": [
+    "S5.R01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A narrow tunnel runs ahead, about four doll-widths wide and two and a half doll-heights high. Its roof and walls are dark layered shale in tilted bands, painted slate-black and glossed with wet mud, with milky crystal rosettes caught in the joints. Thick three-ply jute rope roots, some as thick as the doll's arm, hang down from the ceiling to about twice the doll's height and curtain both sides, their frayed ends dripping. The floor is damp dark mud that takes footprints. Ahead the passage bends out of sight. The only light is a faint sickly amber glow leaking from beyond the bend. Heavy, close, silent."
+  },
+  {
+   "id": "S5-02",
+   "tier": "minor",
+   "title": "Bend west through the root passage",
+   "square": "C8",
+   "elev": -382,
+   "covers": [
+    "S5.R02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The tunnel turns sharply to the left through a bend only three doll-widths wide. Shale walls in tilted slate-black bands, glossed with wet mud, step out into ledges about the height of a doll's knee. Rope roots sag from the roof and wind around the inner wall of the bend, tightening where they twist. Low on the far wall a seep of amber glow-wax glistens, its pale crust cracked into polygons at the rim. The floor is damp mud with a few dry root ends. Beyond the bend the passage runs dark, and only the amber seep lights the turn."
+  },
+  {
+   "id": "S5-03",
+   "tier": "minor",
+   "title": "First daylight and moss in the sump",
+   "square": "D7",
+   "elev": -384,
+   "covers": [
+    "S5.R03",
+    "S5.E01",
+    "S5.I04",
+    "S5.D02",
+    "S5.V02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A thin blade of white daylight falls from a hairline crack about ten doll-heights up, onto a cushion of bright green moss on the mud floor, as wide as the doll is tall. This is the first green the doll has seen. The doll's own shadow falls behind it on the mud. Three small wads of moss lie in the light as tiny glints. At the edge of the light, two bone crows, each an unglazed white clay skull on a neck of coiled copper wire, with grey rag bodies and ragged grey paper wings, circle slowly and never enter the blade. Shale walls stand close on both sides, glossed wet. A faint amber glow comes from deeper in."
+  },
+  {
+   "id": "S5-04",
+   "tier": "minor",
+   "title": "Sludge Mere with the sinking carcass",
+   "square": "C7",
+   "elev": -387,
+   "covers": [
+    "S5.R04",
+    "S5.H01",
+    "S5.E02",
+    "S5.D03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A wide pool of sludge fills the tunnel floor, glossy and slow, glowing sickly orange-amber through its skin, with bubbles bursting in brief glowing puffs. Its rim dries to a pale, polygon-cracked crust and its edges feather into the mud. Near the centre a half-sunken carcass is slowly sinking under the surface. About eight doll-heights ahead, a heap of cut twigs lies by the sludge's edge, with two small amber beads glinting on it and two pale tusk tips at its front. Three rag-wrapped figures, each with a small balsa cage on its head and wax dried down the cage, are sunk to the shoulders in the sludge, with ropes running away north over the mud."
+  },
+  {
+   "id": "S5-05",
+   "tier": "minor",
+   "title": "Narrow side passage above the mere",
+   "square": "C6",
+   "elev": -386,
+   "covers": [],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands in a narrow side passage about two and a half doll-widths wide, its floor of damp mud sloping down toward a glow of sludge. Its walls are the tunnel's slate shale strata, painted slate-black and glossed with wet mud, with milky crystal in the joints. The passage has no roots and no moss. Shadows fill its far end, and only a faint amber glow from the sludge below reaches the floor. The mud takes the marks of footprints. Heavy and silent."
+  },
+  {
+   "id": "S5-06",
+   "tier": "minor",
+   "title": "Unlit bay with a crust pit",
+   "square": "B7",
+   "elev": -388,
+   "covers": [
+    "S5.R05",
+    "S5.E05",
+    "S5.H05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The bay is unlit except for a sickly amber glow from cracks in the mud floor. Just ahead, a crust pit sits in the floor, a dark ring about one and a half doll-lengths across, rimmed by pale cracked crust, with amber light seeping along its cracks. Beyond the pit, at the far edge of the dark, a domed beast of cut cordwood crouches, its grey felted clay shell studded with glossy amber resin beads that glint, two pale wooden tusks curving down at its front, and dark bristles and tufts of yellow-green moss on top. Walls of slate shale, glossed wet, close in on both sides. The rest is black."
+  },
+  {
+   "id": "S5-07",
+   "tier": "minor",
+   "title": "Snare run S-bend in rope roots",
+   "square": "B6",
+   "elev": -386,
+   "covers": [
+    "S5.R06",
+    "S5.H02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A tunnel bends in a tight S about three and a half doll-widths wide, its walls of shale in tilted bands glossed with wet mud. Across the mouth of the second bend hang loops of three-ply jute rope from the roof, some sagging wet and some drawn tight, twisted into snares that twitch and creak. Their frayed ends sway. A thin ribbon of amber seep glows along the wall at the second bend. The floor is wet dark mud, cut with the marks of drag. Beyond the second bend the tunnel is black."
+  },
+  {
+   "id": "S5-08",
+   "tier": "major",
+   "title": "The hidden crawl to the Sexton's shrine",
+   "square": "A6",
+   "elev": -386,
+   "covers": [
+    "S5.Q02",
+    "S5.I02",
+    "S5.D04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the mouth of a crawl. A curtain of wet, tangled jute roots hangs across the wall, reading as solid rock, but it sways in a draft, with moss glinting faintly behind it. Through a gap at its foot a low tunnel runs about fourteen doll-lengths long and a doll-height and a half high, its roof of shale strata. At the far end is a small shrine recess with a kneeling sexton in rag, a balsa cage on its head with the wax dried down it, holding a cut bell-rope across its knees. Beside it lies a heap of ash-grey wrappings, catching one small glint. Sludge glow seeps faintly from the crawl's floor."
+  },
+  {
+   "id": "S5-09",
+   "tier": "minor",
+   "title": "The sexton's shrine recess",
+   "square": "A5",
+   "elev": -385,
+   "covers": [
+    "S5.I02",
+    "S5.D04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the end of a low crawl, in a small recess of shale about three doll-lengths across. A kneeling sexton in rag sits against the back wall, a balsa cage on its head with the wax dried down it, holding a cut bell-rope across its knees. Beside it lies a heap of ash-grey wrappings, one small glint of fabric edge catching the light. Dust lies thick on the recess floor, and faint amber glow from the sludge reaches it through the crawl behind. The walls of slate shale are glossed with wet mud."
+  },
+  {
+   "id": "S5-10",
+   "tier": "minor",
+   "title": "Watcher bay with the candle and roost",
+   "square": "B5",
+   "elev": -384,
+   "covers": [
+    "S5.R07",
+    "S5.E03",
+    "S5.E04",
+    "S5.D10"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A bay opens ahead about ten doll-heights across and twelve deep. On a ledge a little over two doll-heights above the floor stands a thin, gaunt figure half again as tall as the doll, wrapped in grey, ash-stained rag bandages with copper wire bound round its limbs. On its head sits a small square cage of pale balsa holding a lit yellow tallow candle that drips wax down the cage, and its long staff ends in a copper shepherd's hook. Above it, three bone crows with grey paper wings hang in a dark roost. Guano streaks run down the walls, and roots thicken toward a chimney in the far wall. Only the candle's yellow light and the amber seeps glow."
+  },
+  {
+   "id": "S5-11",
+   "tier": "major",
+   "title": "The Sunken Belfry through the glimpse crack",
+   "square": "B4",
+   "elev": -382,
+   "covers": [
+    "S5.A01",
+    "S5.V01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll looks through a narrow crack in a dark shale wall. Through it a single blade of pale light shows a tall square stone bell tower, fifty times the doll's height, standing upright in a natural rock chimney. Its walls are split-face grey masonry stained with ash and guano streaks, and its hipped roof of terracotta shingles is broken, with three holes and a few loose tiles. Its base sits sunk in glowing amber sludge far below, and a thin iron cable runs from the tower to a platform on the chimney wall. Dark mud lies in front of the crack. No other light."
+  },
+  {
+   "id": "S5-12",
+   "tier": "minor",
+   "title": "Glimpse crack above the stair",
+   "square": "B4",
+   "elev": -382,
+   "covers": [
+    "S5.R08",
+    "S5.V01"
+   ],
+   "anchor": "S5-11",
+   "pre": "under",
+   "prompt": "The doll stands at the mouth of a bay. In the right-hand wall a narrow vertical crack, as wide as the doll's hand and five doll-heights tall, lets through a thin shaft of pale light and, beyond it, the far grey stone tower of the belfry. Ahead, the floor drops in a short stair of wet shale ledges toward a dark hollow, with a glossy amber seep glowing low on the wall at its foot. The walls are painted slate shale, glossed wet, with milky crystal rosettes in the joints. Only the pale shaft and the amber seep give light."
+  },
+  {
+   "id": "S5-13",
+   "tier": "major",
+   "title": "The kick-beam over the sludge channel",
+   "square": "B4",
+   "elev": -382,
+   "covers": [
+    "S5.A07"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the top of a bank, looking down across a narrow channel of amber sludge about three doll-widths wide. A long grey rafter of silvered balsa, about five doll-heights long and a doll-height thick, leans against the far edge, not yet across. Under the rafter's end, a low crawl a doll-height and a half high runs away into darkness. The sludge glows sickly through its skin, bubbles bursting in slow puffs, and its pale crust dries to polygons at the bank's edge. Walls of slate shale, glossed wet. The only light comes from the sludge."
+  },
+  {
+   "id": "S5-14",
+   "tier": "minor",
+   "title": "Weeping stair to Moss Hollow",
+   "square": "C5",
+   "elev": -386,
+   "covers": [
+    "S5.R09",
+    "S5.A07"
+   ],
+   "anchor": "S5-13",
+   "pre": "under",
+   "prompt": "Wet shale steps climb a short weeping stair, glossed and dripping, to a dead-end hollow about four doll-lengths across under a crack of white daylight. The hollow's floor is dry moss and damp mud. On a ledge at its side sits a squat round pin cushion of faded velvet, stuck all over with steel pins. Across the lower channel lies a long grey silvered timber rafter, leaning on its far edge, and drips fall with a small sound. Only the daylight and the amber glow from below light the hollow."
+  },
+  {
+   "id": "S5-15",
+   "tier": "major",
+   "title": "The sexton's bell rope on its lath catch",
+   "square": "C5",
+   "elev": -386,
+   "covers": [
+    "S5.A06"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "High above on a rock ledge, a long three-ply jute bell rope is caught on an iron hook on a lath walk, about ten doll-heights long, its knots set a fifth of the doll's height apart. Its tail hangs slack and frayed toward the hollow below. Beside the catch, a silvered pale timber lever sticks out of the rock. Charred matchstick laths of the walk lie crossed against the chimney wall. Dark mud and dry moss lie at the foot of the wall. Daylight from a crack catches the rope's twisted fibres, and the rest is shadow."
+  },
+  {
+   "id": "S5-16",
+   "tier": "major",
+   "title": "Pin cushion one in Moss Hollow",
+   "square": "C5",
+   "elev": -386,
+   "covers": [
+    "S5.R09"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the entrance of a dead-end hollow about four doll-lengths across, under a crack of white daylight high overhead. Ahead, on a low ledge, sits a squat round pin cushion of faded velvet, about a doll-height across, stuck all over with steel pins that catch the light. Dry moss covers the hollow's floor and damp mud its edges. The walls of slate shale glisten and drip. Only the daylight and the glow from the stair below light the hollow. Quiet and dim."
+  },
+  {
+   "id": "S5-17",
+   "tier": "major",
+   "title": "The fallen pent roof and its drop",
+   "square": "C5",
+   "elev": -386,
+   "covers": [
+    "S5.A05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the lip of a drop about two doll-heights deep. Below, a broad roof of terracotta shingles lies fallen and tilted eight degrees, its ridge running across the view, about twenty-five doll-heights long and seven wide. It is torn at one edge, showing charred laths and rafters, and its south half is propped about two doll-heights up on its own rafters. Under its lower edge a low dark gap waits. Broken tiles lie in the mud. Walls of slate shale, glossed wet. Daylight blades from the crack above touch the shingles."
+  },
+  {
+   "id": "S5-18",
+   "tier": "minor",
+   "title": "Drop onto the fallen roof",
+   "square": "D5",
+   "elev": -388,
+   "covers": [
+    "S5.R10",
+    "S5.E06",
+    "S5.V07",
+    "S5.A05"
+   ],
+   "anchor": "S5-17",
+   "pre": "under",
+   "prompt": "The doll stands at the lip of a two-doll-height drop. The floor falls away to a tilted roof of terracotta shingles, its ridge running across the view and cutting the sightline. Beyond the ridge the tunnel runs long and dim, lit by a few pools of daylight far off. Under a low mud bank at the foot of the drop, a domed mound of twigs and cordwood lies half hidden, its back ridge showing, with amber beads glinting along it. Walls of slate shale, glossed wet, close in. Only the daylight pools and the amber seeps light the scene."
+  },
+  {
+   "id": "S5-19",
+   "tier": "major",
+   "title": "The low gap under the fallen roof",
+   "square": "D5",
+   "elev": -388,
+   "covers": [
+    "S5.Q03",
+    "S5.I03",
+    "S5.E06"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the foot of a tilted roof of terracotta shingles, looking into a low dark gap beneath its lower edge only about two doll-heights high. Inside, a crust pit lies in the dim floor, a dark ring with amber light leaking from its cracks. Beyond it, a domed beast of cut cordwood crouches low, amber beads glinting along its back. A heavy two-handed maul lies on the mud, its head of stacked terracotta shingles bound with twine, catching a small glint of fired clay and iron. Broken tiles are scattered in the mud, and dust drifts in the dark. Only the sludge's sickly glow from the cracks lights the gap."
+  },
+  {
+   "id": "S5-20",
+   "tier": "major",
+   "title": "The guano ledge past the roost",
+   "square": "D5",
+   "elev": -388,
+   "covers": [
+    "S5.Q01",
+    "S5.H04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A narrow ledge about one and a half doll-widths wide climbs the side of a dark shale wall in a steep run about four doll-heights high. Its surface is a chalk-white crust of guano, slick where it is wet. Along the wall above, rows of pale bird skulls on copper necks perch in a roost of dark ledges, quiet until they stir. Far below the ledge's foot lies a glossy orange-amber pool of sludge two and a half doll-heights down, glowing sickly through its skin, rimmed with pale crust. Walls of slate-black shale, glossed wet, with milky crystal rosettes in the joints."
+  },
+  {
+   "id": "S5-21",
+   "tier": "minor",
+   "title": "Crossing between daylight pools",
+   "square": "E5",
+   "elev": -388,
+   "covers": [
+    "S5.R11",
+    "S5.E07",
+    "S5.I01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A crossing of mud banks runs ahead between shallow pools of olive swamp resin, glossy and tacky, the mud taking footprints. Two patches of white daylight fall on the banks, with a dark stretch about eight doll-heights long between them and another about twelve doll-heights after. Under the first patch of light, two small steel pins glint on the mud. Overhead in the dark, a roost of four bone crows with grey paper wings hangs under a dark ledge, out of the light. Blackened dead stake-trunks stand in the swamp, and walls of slate shale glossed with wet mud close in. Amber glow seeps far off."
+  },
+  {
+   "id": "S5-22",
+   "tier": "major",
+   "title": "The ringers' rope frame",
+   "square": "F5",
+   "elev": -380,
+   "covers": [
+    "S5.A09",
+    "S5.D05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A frame of pale silvered timber posts stands in rock sockets, about five doll-heights wide and three doll-heights tall, with a crossbar along its top. Six three-ply jute ropes hang from the crossbar, each cut through, their frayed ends hanging toward the floor. Iron fittings rust at the joints. Beyond the frame the chamber is dim, its walls slate shale glossed wet with milky crystal. A small glow of amber seep lies on the floor at the frame's foot."
+  },
+  {
+   "id": "S5-23",
+   "tier": "minor",
+   "title": "Guano stair and its guard",
+   "square": "F5",
+   "elev": -380,
+   "covers": [
+    "S5.R12",
+    "S5.E08",
+    "S5.H03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A short stair of shallow, wide steps climbs a slope ahead to a landing about six doll-lengths across. The steps and slope are coated in a chalk-white guano crust, glossy, with streaks of wet slick. On the landing stands a disciplined guard a little taller than the doll. Its torso is a broken terracotta pot shard bound with frayed jute twine, with a second shard held as a shield on one arm. Its helmet is a copper thimble with one round eye-hole, and it grips a pale stick spear with a dark iron leaf blade. Terracotta chips lie on the floor. Walls of slate shale. Only the pale daylight glow from above."
+  },
+  {
+   "id": "S5-24",
+   "tier": "minor",
+   "title": "Ringers' loft with its cut ropes",
+   "square": "F4",
+   "elev": -372,
+   "covers": [
+    "S5.R13",
+    "S5.E09",
+    "S5.E10",
+    "S5.E11",
+    "S5.D05",
+    "S5.A09"
+   ],
+   "anchor": "S5-22",
+   "pre": "under",
+   "prompt": "A loft chamber about thirteen doll-heights across and ten deep. At its centre stands a frame of pale timber posts with six cut ropes hanging from it. A tall thin figure of rag bandages, a small balsa cage on its head, pulls one of the cut ropes, a copper shepherd's hook in its other hand and a flare of yellow candlelight on its cage. To the near side, a squat guard of terracotta shards with a copper thimble helmet levels its pale stick spear. On the far side of the frame, another guard in the same armour stands motionless. Walls of slate shale, glossed wet, with pale wax drips."
+  },
+  {
+   "id": "S5-25",
+   "tier": "minor",
+   "title": "Lath walk over the causeway",
+   "square": "E4",
+   "elev": -372,
+   "covers": [
+    "S5.R14",
+    "S5.H04",
+    "S5.V03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "A walk of charred matchstick laths about three doll-widths wide runs west along the side of a shale wall, its boards creaking, with a thin rail of laths on one side. Above the walk, a row of pale bird skulls sits on a dark ledge, their grey paper wings folded, waiting. Through gaps between the laths and cracks in the floor, a faint light falls from far below, showing a causeway of mud and laths crossed earlier, its mud gleaming. Daylight leaks down through thin cracks in the walls. Shale strata, painted slate-black and glossed wet. Quiet."
+  },
+  {
+   "id": "S5-26",
+   "tier": "minor",
+   "title": "Lath bay with twine and skull",
+   "square": "D4",
+   "elev": -373,
+   "covers": [
+    "S5.R15",
+    "S5.E12",
+    "S5.H07",
+    "S5.D06"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "Past a rounded buttress of shale, a bay about six doll-heights across opens, its floor of mud and loose laths. Three piles of charred matchstick laths lie against the walls. The nearest, the only one with glossy amber beads on it, is a disguised beast whose pale tusk shows through the laths. A taut twine of jute runs across the floor at ankle height, and a small pale crow skull hangs on a peg at the doll's eye height beside it, dust trickling from the roof above. Narrow slits in the lath stores face a far chimney wall where roots thicken. Shale walls, slate-black, glossed wet. Dim amber glow from the seeps."
+  },
+  {
+   "id": "S5-27",
+   "tier": "minor",
+   "title": "Lever pull dropping the bell rope",
+   "square": "C4",
+   "elev": -374,
+   "covers": [
+    "S5.R16",
+    "S5.A06"
+   ],
+   "anchor": "S5-15",
+   "pre": "under",
+   "prompt": "The doll grips a long silvered timber lever set into a rock wall at the height of its hand. Pulled over, the lever has loosed a long three-ply jute bell rope from its iron hook high on a lath walk, and the rope is now dropping, its knots swinging, toward the hollow below and to one side. Its frayed end still whips. Dust drifts down through a crack of daylight. Charred laths lie crossed against the wall. Dark shale strata, painted slate-black and glossed with wet mud, close in on both sides. The way on climbs north up a short stair."
+  },
+  {
+   "id": "S5-28",
+   "tier": "major",
+   "title": "The gallery above the slot",
+   "square": "C4",
+   "elev": -374,
+   "covers": [
+    "S5.A04"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the foot of a steep climbing stair of wet shale steps, looking up and north. Above, a timber gallery runs along a shale wall on pale balsa brackets set every couple of doll-heights, a catwalk about four doll-heights up with a rail less than a doll-height tall. It runs out of sight across the upper slot. Ringers' ropes hang slack from its rail. The walls are slate shale, glossed wet, with milky crystal rosettes. Only daylight spilling from a crack above lights the gallery, and faint amber light rises from seeps far below."
+  },
+  {
+   "id": "S5-29",
+   "tier": "major",
+   "title": "Daylight over the fallen roof",
+   "square": "C4",
+   "elev": -374,
+   "covers": [
+    "S5.V08",
+    "S5.A05"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the rope's iron hook, looking down and south-east over the drop. Two blades of daylight fall through a hole in the roof onto the broad, tilted roof of terracotta shingles below, which lies eight degrees off level, with broken tiles and torn laths. The fallen ridge cuts the view. Beyond it the floor is dim and the shale walls are glossed wet. The daylight blades are the only bright thing, shafts of white haze full of dust. The rusted red of the tiles is the only colour."
+  },
+  {
+   "id": "S5-30",
+   "tier": "minor",
+   "title": "Bellrope stair under the gallery",
+   "square": "C3",
+   "elev": -362,
+   "covers": [
+    "S5.R17",
+    "S5.A04"
+   ],
+   "anchor": "S5-28",
+   "pre": "under",
+   "prompt": "A stair of shallow, worn shale steps about two and a half doll-widths wide climbs a rock wall ahead, each step low and broad. Pale balsa brackets stick out from the wall above, carrying a timber gallery whose catwalk runs east over a black drop. Strips of frayed jute twine tie the rail posts of the stair. A faint blade of daylight falls from a crack high up, with dust turning in it. The walls of slate shale are glossed with wet mud and milky crystal rosettes. The way on runs east along the gallery, its far end out of sight."
+  },
+  {
+   "id": "S5-31",
+   "tier": "minor",
+   "title": "Shaft gap beside the belfry's west wall",
+   "square": "C2",
+   "elev": -362,
+   "covers": [
+    "S5.A01"
+   ],
+   "anchor": "S5-11",
+   "pre": "under",
+   "prompt": "The doll stands at the edge of a stone ledge, looking into a narrow gap between the belfry's west wall and the chimney rock. The gap is about two doll-widths wide and drops away into darkness, with a glossy amber sludge glow far down its depth. The tower's west wall is split-face grey masonry stained with guano, its corner buttress rising beside the gap. The chimney's wet slate walls are glossed with milky crystal rosettes. A thin iron cable crosses the top of the gap. Nothing stands in the gap, and a fall into it would be fatal."
+  },
+  {
+   "id": "S5-32",
+   "tier": "major",
+   "title": "The belfry across the slot",
+   "square": "C3",
+   "elev": -362,
+   "covers": [
+    "S5.V04",
+    "S5.A01"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the head of a stair, looking across a dark slot about four and a half doll-widths wide to the belfry standing in its chimney. Its louvres, slatted arched openings, sit about seven doll-heights up on the tower walls, and its broken roof of terracotta tiles about sixteen doll-heights up, one corner open to the sky. The tower is square and split-faced grey masonry, stained with guano. A thin iron cable runs from its wall across the slot. A blade of daylight falls on the tower's wall. Amber sludge glow lights the slot's far depths."
+  },
+  {
+   "id": "S5-33",
+   "tier": "major",
+   "title": "The south gangway over the slot",
+   "square": "C3",
+   "elev": -362,
+   "covers": [
+    "S5.A03"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the head of the stair, looking across a dark slot about four doll-widths wide to a timber gangway hinged on iron straps at the gallery side. It tilts steeply up at about fifty degrees to a tall doorway in the tower's wall. The gangway is as wide as a cart, its two rails of pale balsa less than a doll-height high, and its free end rests in a rock notch. Iron straps glint. Below it the slot is black, its sides lit faintly by amber sludge far down. Walls of slate shale glossed wet. Daylight from far above touches the rails only."
+  },
+  {
+   "id": "S5-34",
+   "tier": "minor",
+   "title": "Gallery along the slot",
+   "square": "D3",
+   "elev": -360,
+   "covers": [
+    "S5.R18",
+    "S5.H06",
+    "S5.D07",
+    "S5.A03"
+   ],
+   "anchor": "S5-33",
+   "pre": "under",
+   "prompt": "The doll stands on a timber gallery, its rail a little under a doll-height tall, running along the lip of a dark slot about four doll-widths wide. Ahead, a gangway of timber tilts steeply up at fifty degrees to a tall doorway, six doll-heights up, in a square tower's wall. Two snapped spare lines of twine hang frayed in the open slot, their ends swaying. The slot is lit faintly from far below by amber sludge, and its walls are slate shale glossed wet with milky crystal rosettes. High at the doorway a dark shape slips across a slatted louvre and is gone. The rail is unbroken along this side."
+  },
+  {
+   "id": "S5-35",
+   "tier": "major",
+   "title": "The windlass platform and its drums",
+   "square": "D3",
+   "elev": -360,
+   "covers": [
+    "S5.A02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at the end of a timber gallery, looking across a dark slot to a wooden windlass platform built out from the chimney's far wall. Its deck, about six doll-heights long and five deep, has silvered split planks, and four iron-banded spool drums, each about two doll-heights across, sit on rock brackets along the wall, wound with rusted iron cable. A long pale timber lever and a central shaft stand on the deck. Iron cables run from the drums down into the slot to pale iron dowels. Walls of slate shale glossed wet with milky crystal rosettes, and amber sludge glow far below."
+  },
+  {
+   "id": "S5-36",
+   "tier": "minor",
+   "title": "Blind corner to the sexton's niche",
+   "square": "E3",
+   "elev": -360,
+   "covers": [
+    "S5.R19",
+    "S5.A04"
+   ],
+   "anchor": "S5-28",
+   "pre": "under",
+   "prompt": "The tunnel turns a blind corner into a small niche about four doll-lengths across. On a shelf of shale stand three dead candles in small balsa cages, their wicks black and the wax dried down the cages. A squat round pin cushion of faded velvet sits on a low ledge beside them, stuck with steel pins. A blade of pale daylight drops from the chimney above, a column of white light with dust turning in it. Beyond the niche's mouth, a timber gallery runs off toward the slot. Walls of slate shale, glossed wet. Silent."
+  },
+  {
+   "id": "S5-37",
+   "tier": "major",
+   "title": "Pin cushion two in the sexton's niche",
+   "square": "E3",
+   "elev": -360,
+   "covers": [
+    "S5.R19"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands before a niche whose back wall holds a squat round pin cushion of faded velvet, about a doll-height across, stuck all over with steel pins that catch the light from above. Beside it on a shelf stand three dead candles in small balsa cages, their wax dried down the cages. A column of pale daylight drops from the chimney, with dust turning in it. The niche's shale walls are glossed wet with milky crystal rosettes. The timber gallery runs off to one side. Quiet."
+  },
+  {
+   "id": "S5-38",
+   "tier": "minor",
+   "title": "Windlass deck with its lever",
+   "square": "E2",
+   "elev": -360,
+   "covers": [
+    "S5.R20",
+    "S5.E13",
+    "S5.E14",
+    "S5.E15",
+    "S5.A02"
+   ],
+   "anchor": "S5-35",
+   "pre": "under",
+   "prompt": "The doll stands on a timber windlass deck. A long pale lever stands near the deck's edge, with four iron drums behind it and cable running down into the black slot. A guard of terracotta shards and a copper thimble helmet, spear levelled, stands by the lever's swing. At the platform's far end a thin bandaged figure with a candle cage on its head flares its yellow candle, lighting the belfry's eave across the slot, where three pale bone crows with grey paper wings perch in a row. Walls of slate shale, glossed wet. Far below, amber sludge glows up through the slot. Two blades of pale daylight fall from above."
+  },
+  {
+   "id": "S5-39",
+   "tier": "major",
+   "title": "The Sinking: the tower drops",
+   "square": "E2",
+   "elev": -360,
+   "covers": [
+    "S5.D01",
+    "S5.A01",
+    "S5.A02"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at a timber lever while four spool drums wind in iron cable with a groan. Across a dark slot, a great square stone bell tower fifty doll-heights tall slides on its stone slab and drops about five doll-heights, its slatted louvre openings sliding past about four doll-heights from the doll's eye. Its broken roof of terracotta shingles sheds tiles into the gap. A hundred pale bone crows with ragged grey paper wings burst out of the louvres in a cloud. Far below, orange sludge heaves up the slot in a sickly amber pulse. A timber gangway swings level across the slot. One thin blade of daylight from far above cuts through the dust. The tower dwarfs the doll; the walls press close."
+  },
+  {
+   "id": "S5-40",
+   "tier": "major",
+   "title": "The sexton's ladder down the slot",
+   "square": "E2",
+   "elev": -360,
+   "covers": [
+    "S5.Q04",
+    "S5.I05",
+    "S5.H06"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands at a timber platform's rail, looking down through a gap where a long sexton's ladder is hooked over the rail's end. The ladder's pale timber rungs run down the dark slot's wall about five doll-heights to a ledge about two doll-widths wide, its edge crumbling. A loop of copper neck-wire glints on the ledge. Far below the ledge, about twenty doll-heights down, glowing amber sludge heaves in the slot's bottom, its surface bubbling. Slate shale walls glossed wet. The rungs are evenly spaced, a fifth of the doll's height apart. Darkness and height, and a fall that would be fatal."
+  },
+  {
+   "id": "S5-41",
+   "tier": "minor",
+   "title": "Level gangway and the thread veil",
+   "square": "D3",
+   "elev": -360,
+   "covers": [
+    "S5.R21",
+    "S5.A03",
+    "S5.V06"
+   ],
+   "anchor": "S5-33",
+   "pre": "under",
+   "prompt": "The doll stands on a timber gangway that now lies level across a slot. Ahead, a doorway in a square stone tower wall, about three doll-heights tall, is hung with a curtain of grey cotton thread, a tangle drifting slowly like smoke. Beyond the veil, a hunched grey shape of rag and feather crouches in the dim, its outline blurred and stooped under a low beam, a long barbed weapon held low. Daylight blades from the roof holes faintly light the doorway. Walls of split-faced grey masonry stained with guano, and the slot's black depth on both sides."
+  },
+  {
+   "id": "S5-42",
+   "tier": "minor",
+   "title": "Bell chamber, the Lord in view",
+   "square": "D2",
+   "elev": -360,
+   "covers": [
+    "S5.R22",
+    "S5.E16",
+    "S5.A01"
+   ],
+   "anchor": "S5-11",
+   "pre": "under",
+   "prompt": "The doll stands inside a square bell chamber, its planks pale and cupped, streaked dark amber from above. Three blades of pale daylight fall from roof holes onto the planks. Beyond the doll, at the far side of the chamber, a hunched carrion lord four and a half doll-heights tall stands before a dark north doorway hung with a grey thread veil. Its bone-white clay skull has a long cracked beak and a crown of rusted wire bars. Its cloak of torn grey feathers hangs over rags, and it holds a long barbed wire trident low. On its back a cracked green bronze bell hangs mouth up, stuffed with straw and small white skulls. Walls of stone and dark wood."
+  },
+  {
+   "id": "S5-43",
+   "tier": "major",
+   "title": "The Carrion Lord in its bell chamber",
+   "square": "D2",
+   "elev": -360,
+   "covers": [
+    "S5.E16",
+    "S5.D08"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll faces the lord across the chamber's cupped planks, its weapon raised and its back to the south door. The lord stands about four and a half doll-heights tall hunched and about six reared, its bone-white clay skull and crown of rusted wire bars above a cloak of torn grey feathers. Its legs and taloned feet are bundled twig and wire, and it holds a long barbed trident. On its back the green bronze bell hangs mouth up. Three blades of daylight fall through roof holes onto the planks, and amber glow-wax drips from an empty timber bell frame overhead, its cut rope swaying, into three dim hollows in the floor. A heap of broken terracotta tiles lies in one corner."
+  },
+  {
+   "id": "S5-44",
+   "tier": "major",
+   "title": "The Lord fallen, bell in the blade",
+   "square": "D2",
+   "elev": -360,
+   "covers": [
+    "S5.I06",
+    "S5.D09",
+    "S5.D08"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll stands in the bell chamber after the fight. The lord lies toppled across the cupped planks, its clay skull cracked, its long barbed trident fallen across the floor by its talons, the tines catching the light. The bell has rolled mouth up into a blade of daylight at one side, four small white skulls inside it, silent. Pale daylight falls through the roof holes onto the planks. The empty timber bell frame hangs overhead with its cut rope still. Broken terracotta tiles are heaped in one corner, and dust settles through the light. The north doorway's grey veil has come unravelled, letting the dark through."
+  },
+  {
+   "id": "S5-45",
+   "tier": "major",
+   "title": "The north bridge through the veil",
+   "square": "D2",
+   "elev": -360,
+   "covers": [
+    "S5.A08"
+   ],
+   "anchor": null,
+   "pre": "under",
+   "prompt": "The doll looks north across the chamber's cupped planks toward a tall doorway whose grey thread veil lets a dim view through. Beyond it, a narrow timber bridge about four doll-heights long and five doll-widths wide, with low rails, hangs on rusted iron chains across a dark fissure in the rock. Above the far side of the fissure a crack of pale white sky light falls straight down the rock. The chains are rusted and the bridge's planks silvered. Walls of dark rock glossed wet, with milky crystal rosettes."
+  },
+  {
+   "id": "S5-46",
+   "tier": "minor",
+   "title": "Fissure edge at the north-west corner",
+   "square": "C1",
+   "elev": -360,
+   "covers": [
+    "S5.A01"
+   ],
+   "anchor": "S5-11",
+   "pre": "under",
+   "prompt": "The doll stands at the edge of a rock lip, looking along the north side of the belfry's chimney. A fissure of dark air runs beside the tower's north-west corner, its far edge out of sight. The corner is split-face grey masonry stained with ash, rising past the top of the frame. Pale white daylight falls down the fissure from a crack above. Walls of slate shale glossed wet, with milky crystal rosettes. The fissure's bottom is lost in darkness, with a faint glow of amber sludge far down."
+  },
+  {
+   "id": "S5-47",
+   "tier": "minor",
+   "title": "Fissure edge at the north-east corner",
+   "square": "E1",
+   "elev": -360,
+   "covers": [
+    "S5.A01"
+   ],
+   "anchor": "S5-11",
+   "pre": "under",
+   "prompt": "The doll stands at the edge of a rock lip, looking east along the north side of the belfry's chimney. A dark fissure runs beside the tower's north-east corner, its drop lost in darkness. The corner is grey split-face masonry streaked with guano. Daylight falls from a crack above and lights the fissure's near wall, glossy with wet mud. Walls of slate shale with milky crystal rosettes. Far down, a faint amber glow from the sludge."
+  },
+  {
+   "id": "S5-48",
+   "tier": "minor",
+   "title": "North door at the fissure",
+   "square": "D1",
+   "elev": -360,
+   "covers": [
+    "S5.R23",
+    "S5.A08",
+    "S5.V05"
+   ],
+   "anchor": "S5-45",
+   "pre": "under",
+   "prompt": "The doll stands at the north end of a narrow timber bridge hung on rusted chains over a dark fissure. The fissure runs up and away into a tall crack of pale white daylight, its light falling straight down the rock. At the crack's foot a single small green fern grows on a cushion of moss in the daylight. Dark shale walls glossed wet. The bridge's far end disappears into the light."
+  }
+ ]
+}
