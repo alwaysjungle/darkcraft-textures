@@ -13,7 +13,7 @@ The level counts as finished when the built level looks just like these images, 
 - a feature the plan puts there is missing or wrong (a structure, a hazard and its tell, an enemy, an item glint, the way on);
 - a feature the plan does not have is invented;
 - a material or light source is wrong;
-- the scale against the 1.2-tall doll is wrong;
+- the scale against the 1.2-tall doll is wrong by more than about half or double, or reads as a different kind of place (a pit that reads as a puddle). Smaller scale errors are artistic variation, because the plan's numbers set the exact geometry;
 - an enemy does not match its CAST figure;
 - the camera is not third person behind the doll;
 - the image reads as a tabletop, diorama or miniature, or shows text.

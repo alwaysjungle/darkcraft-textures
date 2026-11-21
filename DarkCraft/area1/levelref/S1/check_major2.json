@@ -1,0 +1,59 @@
+[
+ {
+  "id": "S1-01",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S1-08",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S1-12",
+  "verdict": "MATCH",
+  "problem": ""
+ },
+ {
+  "id": "S1-13",
+  "verdict": "MISMATCH",
+  "problem": "The shrine walls are brown wood grain and tan stone instead of charred black rock, the niche is still only about three doll-heights wide, the seated husk is bigger than the doll, and twine tufts are invented.",
+  "redo": "The doll seen from behind, standing inside a small carved shrine room cut into coal-black rock, about five doll-heights wide and four deep. Every wall is charred black strata in split, flaking beds, with no wood grain and no brown or tan stone. Along the back wall runs a broad carved ledge at the doll's waist height. On it slumps one burnt doll husk the same size as the doll, so seated it reaches only the doll's shoulder: scorched burlap, white stuffing showing through the burns, a bent iron poker with a jute-wrapped grip across its knees. Bare black ledge stretches far to either side of it. Thin ember cracks throw small warm pools; the rest is dark. Quiet, sad, dreadful."
+ },
+ {
+  "id": "S1-16",
+  "verdict": "MISMATCH",
+  "problem": "The spur is a short point jutting into the pit that ends about four doll-heights ahead instead of a ledge running about twelve doll-heights along the rim, and giant matchsticks and twine tufts are invented on it.",
+  "redo": "The doll seen from behind on a long, narrow ledge about one doll-height wide that runs straight ahead along the rim of a vast pit, hugging a sheer rock wall on its left for about twelve doll-heights before it ends. A tiny steel pin glints in the ash at that far end. The ledge does not jut out over the pit; it follows the rim. Its outer half is thin charcoal crust with glowing orange cracks and falling flakes. To the right the pit drops sheer about ten doll-heights to live coal under a skin of ash. All rock is charred black strata. The ledge is bare grey ash, with no matchsticks, stakes, twine or straw. Narrow, risky, quiet."
+ },
+ {
+  "id": "S1-18",
+  "verdict": "MISMATCH",
+  "problem": "The kiln is still a small riveted cylinder with a dome cap, taller than it is wide and fully framed by the slit, instead of a huge low dome about two and a half times wider than it is tall.",
+  "redo": "The doll seen from behind in a dark alcove of charred black rock, peering into a slit in the wall only half a doll-width wide and five doll-heights tall, too narrow to enter. The slit frames just a thin upright sliver of the far scene: an orange-lit yard, and at about thirty doll-heights a kiln door with a boxy brute pacing before it, a cube cage of rusted wire packed with glowing coal under a copper thimble head brimming with tar. Above the door rises part of a huge, low dome of charred logs daubed in grey ash clay, its gentle curve running out of sight past both edges of the slit, banded by a rusted hoop, with square ports glowing. Vast, distant, dread."
+ },
+ {
+  "id": "S1-21",
+  "verdict": "MISMATCH",
+  "problem": "The doll faces the camera instead of being seen from behind.",
+  "redo": "The camera is low behind the doll's back, so only the back of its burlap head and shoulders shows, never its face, as it looks up. It stands at the foot of a narrow square shaft about two doll-heights across, with walls of charred black rock in split, flaking beds. Two rusted iron guide straps run up one wall. Nearly seven doll-heights above, at the lip, a long ladder of charred timber lashed with jute twine hangs pulled up on two iron staples, its foot far out of reach. Beside the doll on the grey ash floor, a waist-high grey felt mound bristles with nickel pins. Thin ember cracks glow in the walls, and above the ladder is darkness. Confined, vertical, dread."
+ },
+ {
+  "id": "S1-27",
+  "verdict": "MISMATCH",
+  "problem": "The doll faces the camera, extra dolls stand in every recess, and flames and molten red pools are invented on the tunnel floor.",
+  "redo": "The camera is low behind the doll's back, showing the back of its burlap head, never its face, as it presses into a recess in the side wall of a rising tunnel of charred black rock, the roof about two and a half doll-heights up. More recesses line the wall up the slope, about seven doll-heights apart, all empty: the doll is the only doll. A wave of glowing hot air and smoke sweeps up the tunnel, lighting it red-orange. The floor is grey ash with no flames and no molten pools. At the top stands a boxy brute twice the doll's height: a cube cage of rusted wire packed with glowing coal, a copper thimble head brimming with black tar, a pole with a forked match head. Oppressive."
+ },
+ {
+  "id": "S1-33",
+  "verdict": "MISMATCH",
+  "problem": "The log tiers still rise only about three or four doll-heights in small steps under a ring in the roof, and rounded grey-brown boulders frame the scene instead of charred black strata.",
+  "redo": "The camera is low behind the doll and tilted up as it pushes through a sooty sackcloth drape beside the towering curved kiln wall of charred logs. Beside it the log ends of the kiln's courses jut out one above another as steep tiers, each about knee-to-waist high on the doll, sixteen of them rising about seven doll-heights to a narrow ledge along a rusted iron hoop high overhead. On that ledge, small with height, lies a burlap hood packed with grey ash. The surrounding rock is charred black strata in flaking beds, with no rounded boulders. Orange glow seeps through cracks between the logs. Hidden, hot, high."
+ },
+ {
+  "id": "S1-34",
+  "verdict": "MISMATCH",
+  "problem": "The shaft still looks only about three doll-heights deep, with the pin mound large and close below, and the lip is pale smooth stone instead of grey ash on charred black rock.",
+  "redo": "The doll seen from behind, standing on a lip of grey ash over charred black rock, looking down a deep square shaft about two doll-heights across. Its sheer black walls fall nearly seven doll-heights, so far that the waist-high grey felt mound bristling with nickel pins at the bottom looks no bigger than the doll's head. Beside the doll a long ladder of charred timber lashed with jute twine hangs hooked on two iron staples at the lip, its foot still far above the floor. Two rusted iron guide straps run down the wall below it. Only thin ember cracks glow in the walls, and there is no pale stone. Vertical, deep, quiet."
+ }
+]

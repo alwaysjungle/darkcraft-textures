@@ -26,7 +26,10 @@ COVER = ('R', 'A', 'Q', 'V', 'E', 'I', 'H', 'D')
 # Level-reference guard (S1 pilot check: 10 of 12 majors copied objects from the reference photos).
 GUARD = ('The reference photos set only material texture, colour and glow: never copy their objects or features. '
          'Show only what this scene describes: no amber resin falls, no hanging roots, twine or cords, no rulers, printed numbers or markings, '
-         'unless the scene names them. The camera is behind the doll and the doll faces away from us. ')
+         'unless the scene names them. The camera is low behind the doll: we see its back and the back of its burlap head, never its face or button eyes. ')
+# The shared scale photo (a resin fall wrapped in twine) is left out of level-reference renders: the S1 checks
+# traced the invented resin falls and twine to it. Each slice keeps its own terrain photos.
+LR_SKIP_REFS = {'user_yes_scale_resin_fall'}
 
 
 def shots(s):
@@ -58,7 +61,7 @@ def walkable(s):
 
 def refs(s):
     sr = H.get('slice_refs', {}).get(s, {})
-    return list(H['style_refs'].values()) + list(sr.values() if isinstance(sr, dict) else sr)
+    return [v for k, v in H['style_refs'].items() if k not in LR_SKIP_REFS] + list(sr.values() if isinstance(sr, dict) else sr)
 
 
 cmd, args = sys.argv[1], sys.argv[2:]
