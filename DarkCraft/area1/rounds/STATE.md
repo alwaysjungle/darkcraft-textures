@@ -26,3 +26,7 @@
     - merge, gate on 18 frames, then run the round-8 judges on categories 3, 9, 12 and 16.
   - If F7.01 or F7.02 is RED again, ask the user.
   - After every category retires (ruling 13 finish pass), propose the unrouted design items: the boss damage ladder, the Trident drop tie, and the S2 and S5 knotted ropes.
+- **Update (after round 8): level reference images** (see the PROCESS_LOG section of the same name).
+  - The S1 pilot shot list is being written.
+  - Next: coverage, then render the majors, then the minors with anchors; `sheets`, then the checker, then redo; then S2-S6; then `index`.
+  - The round-8 escalations are still waiting on the user.

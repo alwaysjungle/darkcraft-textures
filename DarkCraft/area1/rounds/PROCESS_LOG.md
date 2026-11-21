@@ -488,3 +488,13 @@ v1-v3 are in `archive/`. The lanes start fresh, with no v3 slice as a starting p
   - **12 Q2 (S6 bore band B4):** bare "slate" as host rock; its violet veins have no luminous material either (missed-by-all).
 - **Correction to the fairness audit:** it reported no round-8 setup entry, but one exists ("Round 8 setup", committed in 99fca0b). Its other gap stands: the round-7 change logs for S5 and S6 lack a hard-rule re-check line.
 - **Routing:** the user is asked about 3 Q2, the S5 sink and gangway, and S5's word cap (4 words of headroom). The 12 Q1 and 12 Q2 fixes wait for those answers so that each slice gets one builder pass.
+
+## Level reference images (user request, after round 8)
+- **The request:** "make an image for every part of this map minor and major for level development", with the user's space plan attached. "Done = looks just like ref image, so be cautious": the images become the acceptance target for the built level.
+- **The open round-8 escalations** (3 Q2, the S5 sink and gangway, S5's word cap) are on hold: the user declined the question for now.
+- **Pipeline** (`tools/levelref.py`, `levelref/`):
+  - **Shot list:** a Haiku builder per slice writes `levelref/shots_Sx.json` from the current plan. Each route row gets a minor shot; each landmark, boss fight, secret, pin cushion, NPC, set piece and glimpse gets a major shot. Every R, A, Q, V, E, I, H and D id must be covered (`levelref.py coverage`).
+  - **Render:** majors first, then minors anchored on their landmark's major image (job id as a reference) so each place looks the same across shots. Same model, preamble and references as the storyboard.
+  - **Check:** a session-model checker compares each image with its shot and the plan; failures get one corrected re-render.
+- **Pilot S1 first.** Images of parts with open REDs (the S5 belfry, gangway and arena wax; the S6 secret and the B4 band) follow the current plan and are re-rendered when those fixes land.
+- **Cost:** 2 credits an image (balance 1,292). Roughly 200-230 images for the whole area.
