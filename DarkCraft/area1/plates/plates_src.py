@@ -9,7 +9,7 @@ W = {
 }
 P = [
 # S1 The Wake
-('S1','The Charcoal Kiln','a colossal corbelled charcoal kiln dome, wider than thirty dolls are tall, filling its cavern; a dark arched door, a ring of eight glowing port holes, a squat chimney rising into the dark'),
+('S1','The Charcoal Kiln','a colossal corbelled charcoal kiln dome, as wide as a cathedral nave, filling its cavern; a dark arched door, a ring of eight glowing port holes, a squat chimney rising into the dark'),
 ('S1','The Yard Ladder','a long charred timber ladder hooked over the lip of a shaft high above, two iron staples, iron guide straps running down the wall, out of reach'),
 ('S1','The Lever Grate','a heavy grate of charred beams blocking a low passage, an iron lever in a bracket, a coal-basket counterweight hanging on a chain over a roof pulley'),
 ('S1','The Burners\' Shrine','a small niche cut from bedrock with a carved ledge, a bent iron kiln poker with a jute grip resting on it, ember light on the walls'),
@@ -21,15 +21,15 @@ P = [
 ('S1','The Ladder Shortcut','looking down a shaft at a kicked timber ladder now standing in its iron straps, a pin mound of grey felt bristling with pins far below'),
 ('S1','The Ash Niche (pin cushion)','a quiet cool room past a lifted grate, seams dimmed to a soft glow, a grey felt mound bristling with steel pins at its centre'),
 ('S1','The Stokers\' Niche (pin cushion)','a shaft floor with a grey felt pin mound, a pulled-up ladder hanging far overhead'),
-('S1','The Kiln Warden','inside the dark kiln floor, a hulking iron-cage figure with a burning bucket head and a long poker and shield stands among glowing ports'),
+('S1','The Kiln Floor','the empty round floor inside the charcoal kiln, walls of stacked charred log ends, a ring of glowing ports, a scorched iron grate at the centre'),
 # S2 The Web Warren
 ('S2','The Buried Spine','a giant natural vertebral ridge arching across the roof of a great hall, its knuckles stepping down like a stair, every rib in the walls pointing toward it'),
 ('S2','The Shroud','a huge sheet of grey skin-like web on a bone frame standing at the lip of a dark pit, held leaning by two thin wire cables'),
-('S2','The Shroud Bridge','the great web sheet fallen flat across a dark pit as a bridge, its frame resting on the far lip, the doll stepping onto it'),
+('S2','The Shroud Bridge','the great web sheet fallen flat across a dark pit as a bridge, its frame resting on the far lip'),
 ('S2','The Knot Shelf Stair','narrow steps cut into a pale rib wall climbing to a small shelf with a low bone lip'),
-('S2','The Kick-Down Ladder','a tall ladder of dried twigs lashed with jute to pale rails, hanging on twine hinges high on a wall above the doll'),
-('S2','The Moth Nook and Teasel','a small alcove with a muslin lean-to on four poles, a gaunt pale seamstress doll with one button eye beside a grey felt pin cushion'),
-('S2','The Loft','a high web-floored loft stretched like a drum over pale bone ribs, cold draught, a spider-like elite shape in the web'),
+('S2','The Kick-Down Ladder','a tall ladder of dried twigs lashed with jute to pale rails, hanging on twine hinges high on a wall, out of reach'),
+('S2','The Moth Nook (pin cushion)','a small alcove with a muslin lean-to on four poles, a spool of thread and a sewing bobbin left on a stool, a grey felt pin cushion'),
+('S2','The Loft','a high web-floored loft stretched like a drum over pale bone ribs, cold draught, empty egg nooks in the web'),
 ('S2','The Loft Branch Stair','a stair climbing away from a hall ledge into thickening web and cold air'),
 ('S2','The Spine Crest','a narrow railless walkway along the top of the vertebral ridge, a deep black pit far below'),
 ('S2','The Knight Under the Web','a web floor with a dark knight-shaped silhouette visible beneath it and a glint of filament'),
@@ -42,12 +42,12 @@ P = [
 ('S3','The Blue Cut','a heavy slab door in a slate face with a lever on the ledge beside it and a counterweight rope'),
 ('S3','The Slab Chamber Arch','a set-resin arch glowing cold blue off a chamber of tipped slate slabs over a deep pour pit'),
 ('S3','The Lamp Race','a dry dark channel off a sluice ledge, about to fill with creeping blue light'),
-('S3','The Ford Veil','a web veil over a cleft on a ford bank, slabs crossing deep glowing resin, set doll hands in the water pointing at it'),
+('S3','The Ford Veil','a web veil over a cleft on a ford bank, slabs crossing deep glowing resin, small cloth hands set in the glassy resin, all pointing at it'),
 ('S3','The Slot Behind the Fall','a narrow dry slot hidden behind the flank of the blue fall, the spray veil hanging still'),
 ('S3','The Baited Slab','a loose slab tipping near the edge of a drop in a glowing channel, a glint lying on it'),
 ('S3','The Slot Shelf (pin cushion)','a dry shelf above a glowing slot, a bed of pale lichen and a felt pin cushion'),
 ('S3','The Weir Niche (pin cushion)','a dry niche off a climb above a weir, a felt pin cushion, the blue pulse of a moat ahead'),
-('S3','Slabback\'s Moat','a wide chamber with a dry slate island ringed on two sides by a glowing cyan moat, a hulking slab-backed beast waiting'),
+('S3','The Moat Arena','a wide chamber with a dry slate island ringed on its north and west sides by a glowing cyan moat, a thread veil arch at the entrance'),
 # S4 The Needle Keep Shaft
 ('S4','The Needle Keep','a tall dark slate castle keep wedged into the shaft on a plug of jammed blocks, its walls bearing on rock corbels, amber windows'),
 ('S4','The Gear Turret','a round slate turret bonded to the keep with a copper cone roof, great gears turning behind its windows'),
@@ -66,7 +66,7 @@ P = [
 ('S4','The Spire Door','a door at the foot of the spire off the court, a ladder climbing inside to a top room'),
 ('S4','The Gatehouse Cushion','a gate passage behind a portcullis wedged on a mine prop, under an amber window, a felt pin cushion'),
 ('S4','The Clock Cushion','a clock room inside the turret, great gears ticking, a felt pin cushion on the floor'),
-('S4','The Gnawer\'s Crown Court','a wide court of slate flags atop the keep, low parapets over lethal drops, a tusked beast of sawn log ends bursting from a bore in the rock above'),
+('S4','The Crown Court','a wide court of slate flags atop the keep, low parapets with three gaps over lethal drops, three dark bores in the rock wall rising above it'),
 # S5 The Sunken Belfry
 ('S5','The Sunken Belfry','a massive square stone bell tower sunk into a natural rock chimney, louvred bell openings, a broken shingle roof, skull crows'),
 ('S5','The Windlass Platform','a timber platform on the chimney wall with four great spool drums wound with iron cable and one iron lever'),
@@ -76,7 +76,7 @@ P = [
 ('S5','The Sexton\'s Ladder','a tall ladder hooked high on iron staples above a hollow'),
 ('S5','The Kick-Beam','a single heavy rafter ready to be kicked across a sludge channel toward a low crawl'),
 ('S5','The North Bridge','a timber bridge with rails hanging on chains toward a fissure'),
-('S5','The Ringers\' Rope Frame','a timber frame in a chamber hung with six cut bell ropes, a candle-headed figure tugging one'),
+('S5','The Ringers\' Rope Frame','a timber frame in a chamber hung with six cut bell ropes, one rope swaying'),
 ('S5','The Guano Ledge','a narrow guano-streaked ledge climbing past rows of skulls and roosting fledglings over sludge'),
 ('S5','The Root Curtain','a curtain of roots that reads as wall, swaying in a draft, moss glinting behind'),
 ('S5','The Sexton\'s Shrine','a hidden shrine at the end of a long low crawl, mossy, dead candles, a small offering on a ledge'),
@@ -84,14 +84,16 @@ P = [
 ('S5','The Cradle Cable','a slack knotted iron cable hanging from the platform down to a narrow girdle ledge high over sludge'),
 ('S5','The Moss Hollow (pin cushion)','a small dead end under a daylight crack, soft moss, dripping water, a felt pin cushion'),
 ('S5','The Sexton\'s Niche (pin cushion)','a niche of dead candles round a blind corner, one blade of daylight, a felt pin cushion'),
-('S5','The Carrion Lord','inside a stone bell chamber with a plank floor, a hunched carrion bird lord four times the doll\'s height, bone skull with cracked beak, wire crown, feather cloak, barbed wire trident, a cracked bell on its back'),
+('S5','The Bell Chamber','inside a square stone bell chamber with a plank floor, an empty bell frame hanging overhead with a cut rope, three blades of daylight through roof holes, a heap of broken tiles in one corner'),
 # S6 The Lift and the Reveal
 ('S6','The Bore and its Lift','a square shaft rising out of sight, an open-topped iron cage lift car on timber rails waiting at its foot'),
 ('S6','The Winding Room','a masonry winding room with a raked timber headframe carrying a great winch drum, heavy closed doors'),
 ('S6','The Hatch Decks','looking up the bore from the cage at a hatch deck of two hinged leaves high above'),
 ('S6','The Landing','a small cantilevered landing on knee braces off the bore wall, a twig nest glowing faintly green'),
-('S6','The Brake Catch','riding the open cage up the bore past a band of roots, the car braking at a single landing, crows flying into a faint green glow'),
+('S6','The Brake Catch','an open cage lift car stopped at a single small landing halfway up the bore, a band of roots, a faint green glow in a twig nest'),
 ('S6','The Den Window','a small window with broken bars glowing amber in a wall of bark, a den of woodpiles and a hearth beyond'),
 ('S6','The Kick-Ladder Root Mouth','a short ladder hooked on a ledge lip above a root-mouth tunnel, root steps climbing beside it'),
 ('S6','The Reveal','the great doors open: below a crag lies a vast green world of rolling hills, a gorge with a shining river, distant ruins and towers, endless sky'),
 ]
+
+SQ = {'The Charcoal Kiln': 'F3', 'The Yard Ladder': 'F4', 'The Lever Grate': 'I10', "The Burners' Shrine": 'G9', 'The Wake Board': 'C11', 'The Breathing Flue Niches': 'J4', 'The Soft Ash Wall': 'H9', 'The Gulf Spur': 'G7', 'The Soot Drape': 'G3', 'The Ladder Shortcut': 'F4', 'The Ash Niche (pin cushion)': 'I10', "The Stokers' Niche (pin cushion)": 'F5', 'The Kiln Floor': 'F3', 'The Buried Spine': 'C4', 'The Shroud': 'C4', 'The Shroud Bridge': 'C4', 'The Knot Shelf Stair': 'C4', 'The Kick-Down Ladder': 'G5', 'The Moth Nook (pin cushion)': 'G6', 'The Loft': 'C1', 'The Loft Branch Stair': 'C3', 'The Spine Crest': 'C4', 'The Knight Under the Web': 'F2', 'The False Curtain': 'B4', 'The Hinge Pocket': 'C4', 'The Ossuary (pin cushion)': 'B5', 'The Bluefall': 'F5', "The Makers' Sluice": 'F5', 'The Blue Cut': 'F4', 'The Slab Chamber Arch': 'C2', 'The Lamp Race': 'G5', 'The Ford Veil': 'B6', 'The Slot Behind the Fall': 'F4', 'The Baited Slab': 'H3', 'The Slot Shelf (pin cushion)': 'F6', 'The Weir Niche (pin cushion)': 'G2', 'The Moat Arena': 'E2', 'The Needle Keep': 'D4', 'The Gear Turret': 'E4', 'The Slate Spire': 'D3', 'The Lone Tower': 'E3', 'The Beam-Walk': 'E3', 'The Copper Scaffold': 'B6', 'The Scaffold Bridge': 'E4', 'The Incline': 'G4', 'The Breath Flue': 'F4', 'The Pinned Stair': 'E2', 'The Skip Rail': 'H4', 'The Breathing Shoring': 'F3', 'The Turret Stair Gate': 'E4', 'The Adit Ladder': 'F4', 'The Spire Door': 'D3', 'The Gatehouse Cushion': 'D4', 'The Clock Cushion': 'E4', 'The Crown Court': 'D4', 'The Sunken Belfry': 'D2', 'The Windlass Platform': 'E2', 'The South Gangway': 'D3', 'The Gallery': 'D3', 'The Fallen Pent Roof': 'D5', "The Sexton's Ladder": 'C4', 'The Kick-Beam': 'C5', 'The North Bridge': 'D1', "The Ringers' Rope Frame": 'F4', 'The Guano Ledge': 'D5', 'The Root Curtain': 'A6', "The Sexton's Shrine": 'A5', 'Under the Fallen Roof': 'D5', 'The Cradle Cable': 'E2', 'The Moss Hollow (pin cushion)': 'C5', "The Sexton's Niche (pin cushion)": 'E3', 'The Bell Chamber': 'D2', 'The Bore and its Lift': 'E5', 'The Winding Room': 'E1', 'The Hatch Decks': 'E3', 'The Landing': 'D3', 'The Den Window': 'D7', 'The Brake Catch': 'D3', 'The Kick-Ladder Root Mouth': 'C8', 'The Reveal': None}
