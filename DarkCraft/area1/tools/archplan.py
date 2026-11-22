@@ -121,7 +121,7 @@ def dashed(d, a, b, col, w=2, on=8, off=6):
         d.line([p, q], fill=col, width=w); t = t1 + off
 
 
-def draw_ga(s, D, C, ox, oy, im, window=None, detail=False):
+def draw_ga(s, D, C, ox, oy, im, window=None, detail=False, clean=False):
     """Plan drawing. C = px per cell. window = (r0, r1, c0, c1) in cells, or None for the whole slice."""
     d = ImageDraw.Draw(im); grid = D['map']; lg = D['legend']; n = SL[s][1]; k = len(grid) // n; ev = D['elev']
     H, W = len(grid), len(grid[0]); r0, r1, c0, c1 = window or (0, H, 0, W)
@@ -186,6 +186,7 @@ def draw_ga(s, D, C, ox, oy, im, window=None, detail=False):
                 elif oa and ob and (a == '_') != (b == '_'): dashed(d, *seg, LINE, 2, 6, 4)
             if r == r0 and open_cell(a, lg) and r > 0 and not open_cell(g(r - 1, c), lg): d.line([(X(c), Y(r)), (X(c + 1), Y(r))], fill=LINE, width=max(3, int(C / 9)))
             if c == c0 and open_cell(a, lg) and c > 0 and not open_cell(g(r, c - 1), lg): d.line([(X(c), Y(r)), (X(c), Y(r + 1))], fill=LINE, width=max(3, int(C / 9)))
+    if clean: return X, Y
     # structural grid (squares) as thin chain lines with bubbles
     f_g = font(18, True)
     for i in range(n + 1):
@@ -523,6 +524,18 @@ def sheet_place(i, s, t, q, D, rt, P_, SQ):
     return im
 
 
+def ref_plan(s, t, q, D, out):
+    """Clean, text-free detail plan for image references: walls, rock hatch, symbols, the place outlined."""
+    n = SL[s][1]; grid = D['map']; k = len(grid) // n
+    col, row = COLS.index(q[0]), int(q[1:]) - 1; r = 2 if k == 2 else 1
+    win = (max(0, (row - r) * k), min(len(grid), (row + r + 1) * k), max(0, (col - r) * k), min(len(grid[0]), (col + r + 1) * k))
+    C = int(min(1400 / (win[3] - win[2]), 1400 / (win[1] - win[0])))
+    im = Image.new('RGB', ((win[3] - win[2]) * C + 40, (win[1] - win[0]) * C + 40), PAPER); d = ImageDraw.Draw(im)
+    X, Y = draw_ga(s, D, C, 20, 20, im, window=win, clean=True)
+    d.rectangle([X(col * k) - 4, Y(row * k) - 4, X(col * k + k) + 4, Y(row * k + k) + 4], outline=CYAN, width=6)
+    im.save(out)
+
+
 if __name__ == '__main__':
     data = load(os.path.join(ROOT, 'plans2d', 'PLAN_round5.md'))
     ns = {}; exec(open(os.path.join(ROOT, 'plates', 'plates_src.py')).read(), ns); P_, SQ = ns['P'], ns['SQ']
@@ -537,4 +550,8 @@ if __name__ == '__main__':
             for i, (sl, t, _) in enumerate(P_):
                 if sl != s or not SQ.get(t): continue
                 sheet_place(i, s, t, SQ[t], D, rt, P_, SQ).save(os.path.join(OUT, 'places', f"{i + 1:02d}_{s}_{re.sub(r'[^A-Za-z0-9]+', '_', t).strip('_')}.png"))
+        if '--refs' in sys.argv:
+            os.makedirs(os.path.join(ROOT, 'plates', 'refviews'), exist_ok=True)
+            for i, (sl, t_, _) in enumerate(P_):
+                if sl == s and SQ.get(t_): ref_plan(s, t_, SQ[t_], D, os.path.join(ROOT, 'plates', 'refviews', f'{i + 1:02d}_plan.png'))
         print(s, 'done')
