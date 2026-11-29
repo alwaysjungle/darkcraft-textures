@@ -1,0 +1,447 @@
+<title>Gnawed Deep Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a level designer's map viewer
+   IDEA the viewport of a level editor: the plan built as blockout geometry, route and stations on it
+   PICTURE the 3D model of both slices filling the screen, with four camera modes
+   COLOUR stone ground, umber walls, chalk and wool floors, amber route, blue doll marker
+   TYPE Inter throughout
+   LAYOUT laptop: toolbar on top, model fills the rest, plan card floats right, walk bar below; phone: toolbar wraps, card becomes a bottom sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ecebe7,#131211);--bg3d:light-dark(#f2f1ee,#1a1817);--panel:light-dark(#ffffff,#211f1d);--ink:light-dark(#1c1a18,#f1ede7);--muted:light-dark(#5d5750,#b3aca3);--line:light-dark(#d6d2cb,#383430);--acc:#2f6fd6;--amber:#d99a1e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+#app{height:100%;display:grid;grid-template-rows:auto 1fr auto}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+.ttl{display:flex;flex-direction:column;margin-right:auto}
+h1{font-size:20px;line-height:1.1;margin:0;letter-spacing:-.01em}
+#stat{color:var(--muted);font-size:13px}
+#stat b{color:var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.ctl label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+select{font:15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--ink);border-radius:999px;padding:7px 30px 7px 14px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat;min-height:38px}
+input[type=range]{accent-color:var(--acc);width:92px}
+.chk input{width:16px;height:16px;accent-color:var(--acc)}
+#stage{position:relative;overflow:hidden;background:var(--bg3d)}
+#c{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;font:600 13px Inter,system-ui,sans-serif;color:#1c1a18;background:#fff;border:1px solid #cfcac2;border-radius:4px;padding:3px 7px;white-space:nowrap;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.lbl i{font-style:normal;font-weight:400;color:#7b746b;margin-right:6px}
+.lbl.poi{background:#f6f3ec;border-style:dashed}
+.lbl.tick{background:transparent;border:0;box-shadow:none;color:var(--muted);font-weight:400;pointer-events:none}
+.lbl:hover{border-color:#1c1a18}
+#info{position:absolute;right:12px;top:12px;width:min(340px,42%);max-height:calc(100% - 24px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+#info h2{font-size:17px;margin:0 0 4px}
+#info .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+#info p{margin:6px 0}
+#info .ent{border-top:1px solid var(--line);padding-top:8px;margin-top:8px;font-size:14px}
+#info .ent b{display:block;font-size:13px}
+#info button{font:600 13px Inter,system-ui,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;margin-top:8px;min-height:36px}
+#help{color:var(--muted);font-size:13px}
+#legend{position:absolute;left:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;max-width:calc(100% - 24px)}
+#legend summary{cursor:pointer;font-weight:600}
+#legend ul{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px}
+#legend li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.sw{width:12px;height:12px;border-radius:3px;flex:none;border:1px solid rgba(0,0,0,.25)}
+.walk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px max(16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);background:var(--panel)}
+.walk button{font:600 14px Inter,system-ui,sans-serif;background:var(--ink);color:var(--panel);border:0;border-radius:999px;padding:8px 18px;min-height:38px;cursor:pointer}
+#pos{flex:1;min-width:140px;width:auto}
+#posl{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#err{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted)}
+@media(max-width:700px){#info{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:40%}#legend{top:8px;bottom:auto;left:8px}.ctl label.opt{display:none}h1{font-size:18px}}
+</style>
+
+<div id="app">
+  <header class="bar">
+    <div class="ttl"><h1>The Gnawed Deep, Area 2</h1><span id="stat">Building the model…</span></div>
+    <div class="ctl">
+      <label>View <select id="view"><option value="fp">First person</option><option value="cut" selected>3D cutaway</option><option value="top">Top view</option><option value="side">Side view</option></select></label>
+      <label>Show <select id="slice"><option value="all">Whole area</option><option value="S1">S1 The Filling Seams</option><option value="S2">S2 The Moth Hollow</option></select></label>
+      <label id="facew" hidden>Face <select id="face"><option value="e">From the east</option><option value="s">From the south</option></select></label>
+      <label class="opt" id="wallw">Wall height <input type="range" id="wallh" min="1" max="10" step="0.5" value="3.5"></label>
+      <label class="opt" id="vexw">Height scale <input type="range" id="vex" min="1" max="4" step="0.5" value="1"></label>
+      <label class="chk"><input type="checkbox" id="lab" checked> Labels</label>
+    </div>
+  </header>
+  <main id="stage">
+    <canvas id="c"></canvas>
+    <div id="labels"></div>
+    <details id="legend" open><summary>Legend</summary><ul>
+      <li><span class="sw" style="background:#e3a82b"></span>Critical path</li>
+      <li><span class="sw" style="background:#1c1a18"></span>Route station</li>
+      <li><span class="sw" style="background:#2f6fd6"></span>Doll (1.2 tall)</li>
+      <li><span class="sw" style="background:#d2402f"></span>Enemy</li>
+      <li><span class="sw" style="background:#f08a24"></span>Hazard or trap</li>
+      <li><span class="sw" style="background:#e2bd26"></span>Item</li>
+      <li><span class="sw" style="background:#8a5cd6"></span>Secret</li>
+      <li><span class="sw" style="background:#ee8fb4"></span>Pin cushion</li>
+      <li><span class="sw" style="background:#2f9e57"></span>Friendly NPC</li>
+      <li><span class="sw" style="background:#22a39b"></span>Side area way</li>
+      <li><span class="sw" style="background:#a77a63"></span>Boss or elite floor</li>
+      <li><span class="sw" style="background:#a98157"></span>Woven panel, door</li>
+      <li><span class="sw" style="background:#e3ddd2"></span>Lace wall</li>
+      <li><span class="sw" style="background:#f2c14e"></span>Glow bank</li>
+    </ul></details>
+    <aside id="info">
+      <p id="help">Drag to orbit, right-drag or Shift-drag to pan, scroll or pinch to zoom. In first person, drag to look and scroll to walk. Click a station, marker or label to see its plan entry.</p>
+      <div id="card"></div>
+    </aside>
+  </main>
+  <footer class="walk">
+    <button id="play" type="button">Play</button>
+    <label><select id="speed"><option value="3">Walk 3 u/s</option><option value="6">Run 6 u/s</option></select></label>
+    <input type="range" id="pos" min="0" max="1000" step="0.5" value="0" aria-label="Position along the critical path">
+    <span id="posl">0 u</span>
+    <label><select id="jump" aria-label="Jump to a station"></select></label>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script>
+{
+const D = /*DATA*/null;
+const $ = id => document.getElementById(id);
+const stage = $('stage'), cv = $('c'), labelsEl = $('labels'), card = $('card');
+if (!window.THREE) { stage.insertAdjacentHTML('beforeend', '<div id="err">The 3D library did not load, so the model cannot be drawn.</div>'); }
+else {
+const T = THREE, TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const PAL = {S1: {floor: 0xcfc2aa, stair: 0xb7a88f, wall: 0x3f3631, cap: 0x7a6c60, arena: 0xa77a63, drift: 0xefe9de, pit: 0x231e1b},
+             S2: {floor: 0xb6b4ad, stair: 0x9f9c94, wall: 0x36373b, cap: 0x6a6b73, arena: 0x8e6f80, drift: 0xd2cfc7, pit: 0x1d1d20}};
+const MK = {E: ['Enemy', 0xd2402f], T: ['Hazard or trap', 0xf08a24], $: ['Item', 0xe2bd26], '?': ['Secret', 0x8a5cd6], '+': ['Pin cushion', 0xee8fb4],
+  N: ['Friendly NPC', 0x2f9e57], '@': ['Wake point', 0xf7f4ee], '>': ['Port P1', 0x2f6fd6], O: ['Side area way', 0x22a39b], m: ['The Moth Door', 0xf7f4ee], g: ['Shrouded glow bank', 0xf2c14e]};
+const renderer = new T.WebGLRenderer({canvas: cv, antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+const scene = new T.Scene();
+const persp = new T.PerspectiveCamera(45, 1, .5, 6000), ortho = new T.OrthographicCamera(-1, 1, 1, -1, -5000, 5000);
+let cam = persp;
+const hemi = new T.HemisphereLight(0xffffff, 0x6b5f55, .85); scene.add(hemi);
+const sun = new T.DirectionalLight(0xffffff, .75); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); scene.add(sun, sun.target);
+const lamp = new T.PointLight(0xffe9c8, 0, 24, 1.4); scene.add(lamp);
+const std = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({color: c, roughness: .92, metalness: 0}, o));
+const MAT = {floor: std(0xffffff), wall: std(0xffffff), cap: std(0xffffff), roof: std(0x2a2522, {roughness: 1}),
+  lace: std(0xe3ddd2, {transparent: true, opacity: .38, depthWrite: false}), glow: std(0xf6d06a, {emissive: 0xf2b632, emissiveIntensity: .9}),
+  glimpse: std(0x9fd3e6, {transparent: true, opacity: .35, depthWrite: false}), veil: std(0xcfc9c0, {transparent: true, opacity: .55, side: T.DoubleSide, depthWrite: false}),
+  weave: std(0xa98157, {transparent: true, opacity: .85}), wood: std(0x4d3a2a), iron: std(0x5a4a42, {metalness: .4, roughness: .6}),
+  route: new T.MeshBasicMaterial({color: 0xe3a82b}), dot: new T.MeshBasicMaterial({color: 0x3b78e0}), stTop: new T.MeshBasicMaterial({color: 0x1c1a18}),
+  stRing: new T.MeshBasicMaterial({color: 0xffffff}), doll: std(0x2f6fd6, {roughness: .5}), ghost: new T.MeshBasicMaterial({color: 0x8a8680, wireframe: true, transparent: true, opacity: .16}),
+  ribbon: std(0xb6b4ad, {side: T.DoubleSide}), tower: std(0x36373b), towerIn: std(0x4a4b50, {side: T.BackSide}), ground: std(0x182016, {roughness: 1}), hill: std(0x0e120d, {roughness: 1})};
+const MKM = {}; for (const k in MK) MKM[k] = std(MK[k][1], {roughness: .5, emissive: k === 'g' ? 0xf2b632 : 0x000000, emissiveIntensity: .6});
+const G = {box: new T.BoxGeometry(1, 1, 1), E: new T.ConeGeometry(.7, 1.6, 12), T: new T.OctahedronGeometry(.85), $: new T.BoxGeometry(.9, .9, .9),
+  '?': new T.IcosahedronGeometry(.8), '+': new T.CylinderGeometry(.9, .9, .6, 20), N: new T.CylinderGeometry(.42, .42, 1.6, 12), '@': new T.OctahedronGeometry(.95),
+  '>': new T.ConeGeometry(.9, 1.8, 4), O: new T.TorusGeometry(.8, .22, 8, 20), m: new T.TorusGeometry(1.5, .28, 8, 28), g: new T.SphereGeometry(.7, 12, 8),
+  st: new T.CylinderGeometry(1.1, 1.1, .35, 24), ring: new T.CylinderGeometry(1.45, 1.45, .25, 24), dot: new T.SphereGeometry(.32, 8, 6), doll: new T.CylinderGeometry(.26, .26, 1.2, 12)};
+const SHARED = new Set(Object.values(G));
+G['>'].rotateX(-Math.PI / 2);
+let mode = 'cut', sel = 'all', wallH = 3.5, vex = 1, showLab = true, face = 'e';
+let world = new T.Group(), content = null, pick = [], floorPick = [], labels = [], RT = null, stations = [], dirty = true, playing = false, pos = 0, speed = 3, doll = null, moths = null, wallMesh = null;
+scene.add(world);
+const orbit = {t: new T.Vector3(), r: 200, th: .75, ph: .95}, flat = {cx: 0, cz: 0, cy: 0, half: 100}, look = {yaw: 0, pitch: 0};
+const bg3d = () => getComputedStyle(stage).backgroundColor || '#f2f1ee';
+
+function inst(list, mat, shadow = true) {
+  if (!list.length) return null;
+  const m = new T.InstancedMesh(G.box, mat, list.length), M = new T.Matrix4(), q = new T.Quaternion(), p = new T.Vector3(), s = new T.Vector3(), c = new T.Color();
+  list.forEach((b, i) => { p.set(b.x, (b.y0 + b.y1) / 2, b.z); s.set(b.sx || 5, Math.max(.05, b.y1 - b.y0), b.sz || 5); M.compose(p, q, s); m.setMatrixAt(i, M); c.setHex(b.c || 0xffffff); m.setColorAt(i, c); });
+  m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  m.castShadow = shadow; m.receiveShadow = true; content.add(m); return m;
+}
+function mesh(geo, mat, x, y, z, parent = content) { const o = new T.Mesh(geo, mat); o.position.set(x, y, z); o.castShadow = true; parent.add(o); return o; }
+function addLabel(text, sub, v, cls, fn) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'lbl ' + (cls || '');
+  if (sub) { const i = document.createElement('i'); i.textContent = sub; b.append(i); }
+  b.append(document.createTextNode(text)); if (fn) b.onclick = fn; labelsEl.append(b); labels.push({el: b, v: v.clone(), cls});
+}
+
+function buildSlice(s, fp) {
+  const S = D.slices[s], [ox, oz] = D.offset[s], P = PAL[s], g = S.grid, H = S.h, R = S.roof, cc = S.chimcells;
+  const inCh = (x, y) => cc && x >= cc[0] && x <= cc[2] && y >= cc[1] && y <= cc[3];
+  const hAt = (x, y) => (x < 0 || y < 0 || x > 31 || y > 31 || inCh(x, y)) ? null : H[y][x];
+  const X = x => ox + x * 5 + 2.5, Z = y => oz + y * 5 + 2.5;
+  const fl = [], wl = [], cp = [], lace = [], glow = [], gl = [], rf = [];
+  const walkNb = (x, y) => [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([dx, dy]) => hAt(x + dx, y + dy) !== null);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+    const c = g[y][x], h = hAt(x, y);
+    if (h !== null) {
+      if (c === '=') {
+        fl.push({x: X(x), z: Z(y), sz: 2, y0: h - .4, y1: h, c: 0x8f8a80});
+      } else {
+        let lo = h; for (const [dx, dy] of walkNb(x, y)) lo = Math.min(lo, hAt(x + dx, y + dy));
+        const col = c === '_' ? P.pit : 'bB'.includes(c) ? P.arena : c === 's' ? P.drift : c === '^' ? P.stair : P.floor;
+        fl.push({x: X(x), z: Z(y), y0: Math.min(lo, h) - 1, y1: h, c: col});
+      }
+      if (fp && c !== '_') rf.push({x: X(x), z: Z(y), y0: h + R[y][x], y1: h + R[y][x] + 1, c: 0x2a2522});
+      if (c === '=') for (const dz of [-1, 1]) cp.push({x: X(x), z: Z(y) + dz, sz: .1, y0: h + .65, y1: h + .75, c: 0xc9b38f});
+      if (c === 'r') for (const dz of [-.45, .45]) cp.push({x: X(x), z: Z(y) + dz, sz: .14, y0: h, y1: h + .14, c: 0x5a4a42});
+      if (c === 'D' || c === 'w') {
+        const ew = hAt(x - 1, y) !== null || hAt(x + 1, y) !== null, ht = Math.min(R[y][x], c === 'D' ? 3.2 : 2.6);
+        const o = mesh(G.box, c === 'D' ? MAT.veil : MAT.weave, X(x), h + ht / 2, Z(y)); o.scale.set(ew ? .3 : 5, ht, ew ? 5 : .3);
+        if (c === 'D') for (const d of [-2.4, 2.4]) { const p = mesh(G.box, MAT.wood, X(x) + (ew ? 0 : d), h + 1.7, Z(y) + (ew ? d : 0)); p.scale.set(.35, 3.4, .35); }
+      }
+      continue;
+    }
+    if (!'#lgf'.includes(c) || inCh(x, y)) continue;
+    let mn = Infinity, mx = -Infinity, mr = -Infinity;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const n = hAt(x + dx, y + dy); if (n === null) continue;
+      mn = Math.min(mn, n); mx = Math.max(mx, n); mr = Math.max(mr, n + R[y + dy][x + dx]);
+    }
+    if (mn === Infinity) continue;
+    const b = {x: X(x), z: Z(y), y0: mn - 1.5, y1: fp ? mr + 1 : mx + wallH, c: P.wall};
+    if (c === 'l') lace.push(b); else if (c === 'g') glow.push(b); else if (c === 'f') gl.push(b);
+    else { wl.push(b); if (!fp) cp.push({x: b.x, z: b.z, y0: b.y1, y1: b.y1 + .25, c: P.cap}); }
+  }
+  const fm = inst(fl, MAT.floor); if (fm) floorPick.push(fm);
+  const wm = inst(wl, MAT.wall); if (wm) wallMesh.push(wm);
+  inst(cp, MAT.cap); inst(lace, MAT.lace, false); inst(glow, MAT.glow); inst(gl, MAT.glimpse, false); inst(rf, MAT.roof, false);
+  for (const L of S.ladders) {
+    const x = ox + L.x, z = oz + L.z, hgt = L.y1 - L.y0;
+    for (const d of [-.45, .45]) { const r = mesh(G.box, MAT.wood, x + d, L.y0 + hgt / 2, z); r.scale.set(.12, hgt, .12); }
+    for (let k = .25; k < hgt; k += .25) { const r = mesh(G.box, MAT.wood, x, L.y0 + k, z); r.scale.set(.9, .06, .08); }
+  }
+  if (S.chimney) buildChimney(S.chimney, ox, oz, fp);
+  for (const m of S.marks) {
+    const o = mesh(G[m.ch], MKM[m.ch], ox + m.x, m.y + (m.ch === 'g' ? 1.6 : m.ch === 'm' ? .4 : fp ? .7 : 1.1), oz + m.z); if (fp && m.ch !== 'm') o.scale.setScalar(.55);
+    if (m.ch === 'm') o.rotation.x = Math.PI / 2;
+    o.userData = {kind: 'mark', s, m}; pick.push(o);
+  }
+  for (const p of S.pois) addLabel(p.name, '', new T.Vector3(ox + p.x, p.y + 2.2, oz + p.z), 'poi', () => showPoi(s, p));
+}
+
+function buildChimney(C, ox, oz, fp) {
+  const cx = ox + C.cx, cz = oz + C.cz, N = 480, posA = [], idx = [];
+  for (let k = 0; k <= N; k++) {
+    const u = k / N, a = C.a0 + u * C.turns * TAU, y = C.y0 + u * (C.y1 - C.y0);
+    for (const [r, dy] of [[C.rin, 0], [C.rout, 0], [C.rin, -.6], [C.rout, -.6]]) posA.push(cx + r * Math.cos(a), y + dy, cz + r * Math.sin(a));
+    if (k) { const b = (k - 1) * 4, c = k * 4; idx.push(b, b + 1, c + 1, b, c + 1, c, b + 2, c + 3, b + 3, b + 2, c + 2, c + 3, b + 1, b + 3, c + 3, b + 1, c + 3, c + 1); }
+  }
+  const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(posA, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+  const rib = mesh(geo, MAT.ribbon, 0, 0, 0); rib.receiveShadow = true; floorPick.push(rib);
+  const foot = mesh(new T.CircleGeometry(C.wall, 48), MAT.ribbon, cx, C.y0, cz); foot.rotation.x = -Math.PI / 2; foot.receiveShadow = true; floorPick.push(foot);
+  const land = mesh(G.box, MAT.ribbon, cx, -.5, cz - 10.5); land.scale.set(7, 1, 9); floorPick.push(land);  // the Moth Door's lip, at 0
+  const top = fp ? C.y1 + .5 : C.y0 + wallH, hgt = top - (C.y0 - 1.5);
+  const outer = mesh(new T.CylinderGeometry(C.wall, C.wall, hgt, 56, 1, true), MAT.tower, cx, C.y0 - 1.5 + hgt / 2, cz);
+  const inner = mesh(new T.CylinderGeometry(C.rout + .05, C.rout + .05, hgt, 56, 1, true), MAT.towerIn, cx, C.y0 - 1.5 + hgt / 2, cz);
+  const rim = mesh(new T.RingGeometry(C.rout, C.wall, 56), std(PAL.S2.cap, {side: T.DoubleSide}), cx, top, cz); rim.rotation.x = -Math.PI / 2;
+  if (!fp) { const gh = mesh(new T.CylinderGeometry(C.wall, C.wall, C.y1 - C.y0, 28, 6, true), MAT.ghost, cx, (C.y0 + C.y1) / 2, cz); gh.castShadow = false; }
+  if (fp) {  // the surface and the far light, for the end of the walk
+    const gr = mesh(new T.RingGeometry(C.wall, 900, 64), MAT.ground, cx, C.y1, cz); gr.rotation.x = -Math.PI / 2;
+    const hill = mesh(new T.SphereGeometry(140, 24, 12), MAT.hill, cx + 60, -40, cz - 650); hill.scale.y = .5;
+    for (let i = 0; i < 9; i++) { const sp = mesh(new T.ConeGeometry(6 + (i * 37) % 7, 40 + (i * 53) % 45, 5), MAT.hill, cx - 260 + i * 16, 18, cz - 380 - (i * 29) % 60); }
+    const cvs = document.createElement('canvas'); cvs.width = cvs.height = 64; const x2 = cvs.getContext('2d'), gd = x2.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gd.addColorStop(0, 'rgba(255,236,190,1)'); gd.addColorStop(.25, 'rgba(255,200,120,.6)'); gd.addColorStop(1, 'rgba(255,200,120,0)'); x2.fillStyle = gd; x2.fillRect(0, 0, 64, 64);
+    const spr = new T.Sprite(new T.SpriteMaterial({map: new T.CanvasTexture(cvs), depthWrite: false})); spr.position.set(cx + 60, 38, cz - 650); spr.scale.set(40, 40, 1); content.add(spr);
+    const n = 600, mp = new Float32Array(n * 3), seed = []; for (let i = 0; i < n; i++) seed.push(Math.random());
+    const mg = new T.BufferGeometry(); mg.setAttribute('position', new T.BufferAttribute(mp, 3));
+    const dc = document.createElement('canvas'); dc.width = dc.height = 32; const dx2 = dc.getContext('2d'); dx2.fillStyle = '#fff'; dx2.beginPath(); dx2.arc(16, 16, 14, 0, TAU); dx2.fill();
+    moths = new T.Points(mg, new T.PointsMaterial({color: 0xdcd6ca, size: .55, map: new T.CanvasTexture(dc), transparent: true, alphaTest: .4})); moths.userData = {seed, from: new T.Vector3(cx, 2, cz), to: spr.position.clone()}; content.add(moths);
+  }
+}
+
+function buildRoute(list) {
+  const pts = []; stations = [];
+  for (const s of list) {
+    const S = D.slices[s], [ox, oz] = D.offset[s];
+    for (const p of S.route) { const v = new T.Vector3(ox + p[0], p[2], oz + p[1]); if (!pts.length || pts[pts.length - 1].distanceTo(v) > .01) pts.push(v); }
+    for (const st of S.stations) stations.push(Object.assign({s, w: new T.Vector3(ox + st.x, st.y, oz + st.z)}, st));
+  }
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + pts[i].distanceTo(pts[i - 1]));
+  RT = {pts, cum, len: cum[cum.length - 1]};
+  const path = new T.CurvePath(); for (let i = 1; i < pts.length; i++) path.add(new T.LineCurve3(pts[i - 1].clone().setY(pts[i - 1].y + .3), pts[i].clone().setY(pts[i].y + .3)));
+  const tube = mesh(new T.TubeGeometry(path, Math.min(5000, pts.length * 4), .22, 5, false), MAT.route, 0, 0, 0); tube.castShadow = false; tube.visible = mode !== 'fp';
+  const dots = []; for (let d = 2.5; d < RT.len; d += 5) dots.push(posAt(d));
+  const dm = new T.InstancedMesh(G.dot, MAT.dot, dots.length), M = new T.Matrix4();
+  dots.forEach((p, i) => { M.makeTranslation(p.x, p.y + .35, p.z); dm.setMatrixAt(i, M); }); dm.visible = mode !== 'fp'; content.add(dm);
+  for (const st of stations) {
+    let best = 0, bd = Infinity; pts.forEach((p, i) => { const d = p.distanceToSquared(st.w); if (d < bd) { bd = d; best = i; } }); st.d = cum[best];
+    const a = mesh(G.ring, MAT.stRing, st.w.x, st.w.y + .15, st.w.z), b = mesh(G.st, MAT.stTop, st.w.x, st.w.y + .3, st.w.z);
+    a.userData = b.userData = {kind: 'station', st}; pick.push(a, b);
+    addLabel(st.name, (sel === 'all' ? st.s + ' ' : '') + st.id, st.w.clone().setY(st.w.y + 1.4), '', () => showStation(st));
+  }
+  const j = $('jump'); j.innerHTML = ''; const o0 = document.createElement('option'); o0.textContent = 'Jump to a station'; o0.value = ''; j.append(o0);
+  for (const st of stations) { const o = document.createElement('option'); o.value = st.d; o.textContent = (sel === 'all' ? st.s + ' ' : '') + st.id + ' ' + st.name; j.append(o); }
+  $('pos').max = RT.len.toFixed(1);
+}
+function posAt(d) {
+  const {pts, cum} = RT; d = clamp(d, 0, RT.len); let lo = 0, hi = cum.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] <= d) lo = m; else hi = m; }
+  const f = cum[hi] > cum[lo] ? (d - cum[lo]) / (cum[hi] - cum[lo]) : 0; return pts[lo].clone().lerp(pts[hi], f);
+}
+
+function build(reframe) {
+  scene.remove(world);
+  world.traverse(o => { if (o.geometry && !SHARED.has(o.geometry)) o.geometry.dispose(); });
+  labelsEl.innerHTML = ''; labels = []; pick = []; floorPick = []; wallMesh = []; moths = null;
+  world = new T.Group(); content = new T.Group(); world.add(content); scene.add(world);
+  const fp = mode === 'fp', list = sel === 'all' ? ['S1', 'S2'] : [sel];
+  for (const s of list) buildSlice(s, fp);
+  buildRoute(list);
+  labels.sort((a, b) => (a.cls === 'poi') - (b.cls === 'poi'));
+  doll = mesh(G.doll, MAT.doll, 0, 0, 0); doll.visible = !fp;
+  if (mode === 'side') addTicks();
+  for (const w of wallMesh) { w.material.transparent = mode === 'side'; w.material.opacity = mode === 'side' ? .16 : 1; w.material.depthWrite = mode !== 'side'; w.material.needsUpdate = true; }
+  check();
+  if (reframe) frame();
+  setLook(); dirty = true;
+}
+function addTicks() {
+  world.scale.y = 1; world.updateMatrixWorld(true);
+  const bb = new T.Box3().setFromObject(content), lo = Math.floor(bb.min.y / 10) * 10, hi = Math.ceil(bb.max.y / 10) * 10, pts = [];
+  for (let e = lo; e <= hi; e += 10) {
+    const a = face === 's' ? new T.Vector3(bb.min.x - 4, e, bb.max.z + 1) : new T.Vector3(bb.max.x + 1, e, bb.max.z + 4);
+    const b = face === 's' ? new T.Vector3(bb.max.x, e, bb.max.z + 1) : new T.Vector3(bb.max.x + 1, e, bb.min.z);
+    pts.push(a, b); addLabel((e > 0 ? '+' : '') + e, '', a.clone().add(face === 's' ? new T.Vector3(-4, 0, 0) : new T.Vector3(0, 0, 4)), 'tick');
+  }
+  const ln = new T.LineSegments(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({color: 0xb9b3aa})); content.add(ln);
+}
+function check() {  // live check: every 2.5 units along the route, cast down and look for modelled floor at the route's height
+  world.scale.y = 1; world.updateMatrixWorld(true);
+  const rc = new T.Raycaster(), down = new T.Vector3(0, -1, 0); let hit = 0, n = 0;
+  for (let d = 0; d <= RT.len; d += 2.5) {
+    const p = posAt(d); rc.set(new T.Vector3(p.x, p.y + 1.5, p.z), down); rc.far = 4; n++;
+    const h = rc.intersectObjects(floorPick, false)[0]; if (h && Math.abs(h.point.y - p.y) < 1.2) hit++;
+  }
+  const st = D.slices; const steep = Math.max(...Object.values(st).map(x => x.stats.max_step_ex_fall));
+  $('stat').innerHTML = '';
+  const add = (b, t) => { const e = document.createElement('b'); e.textContent = b; $('stat').append(e, document.createTextNode(t)); };
+  add(Math.round(RT.len) + ' u', ' of critical path. '); add(hit + ' of ' + n, ' route positions land on modelled floor. Steepest rise ');
+  add(steep + ' u', ' per 5 u (the 2.5 eaten-floor fall in S1 aside).');
+}
+
+function frame() {
+  world.scale.y = mode === 'fp' ? 1 : vex; world.updateMatrixWorld(true);
+  const bb = new T.Box3().setFromObject(content), c = bb.getCenter(new T.Vector3()), sz = bb.getSize(new T.Vector3()), a = stage.clientWidth / Math.max(1, stage.clientHeight);
+  if (mode === 'fp') return;
+  orbit.t.copy(c); orbit.r = Math.max(sz.x, sz.z) * .78 + sz.y * .3; orbit.th = .75; orbit.ph = .92;
+  flat.cx = c.x; flat.cz = c.z; flat.cy = c.y;
+  flat.half = mode === 'top' ? Math.max(sz.z / 2, sz.x / 2 / a) * 1.08 : Math.max(sz.y / 2 * 1.4, (face === 's' ? sz.x : sz.z) / 2 / a * 1.06);
+  const m = Math.max(sz.x, sz.z) * .75; sun.position.set(c.x + 80, bb.max.y + 160, c.z + 60); sun.target.position.copy(c);
+  Object.assign(sun.shadow.camera, {left: -m, right: m, top: m, bottom: -m, near: 1, far: 800}); sun.shadow.camera.updateProjectionMatrix();
+}
+function setLook() {
+  const fp = mode === 'fp', bg = new T.Color(fp ? '#0e0c0b' : bg3d());
+  scene.background = bg; scene.fog = fp ? new T.Fog(0x0e0c0b, 2, 42) : null;
+  hemi.intensity = fp ? .32 : .85; sun.intensity = fp ? 0 : .75; lamp.intensity = fp ? 1.15 : 0;
+  world.scale.y = fp ? 1 : vex; $('facew').hidden = mode !== 'side'; $('wallw').hidden = fp; $('vexw').hidden = fp;
+}
+function applyCam() {
+  const W = stage.clientWidth || 1, H = stage.clientHeight || 1, a = W / H;
+  if (mode === 'cut') {
+    cam = persp; persp.fov = 45; persp.near = .5; persp.far = 8000; persp.aspect = a; persp.updateProjectionMatrix();
+    const {t, r, th, ph} = orbit; persp.up.set(0, 1, 0); persp.position.set(t.x + r * Math.sin(ph) * Math.sin(th), t.y + r * Math.cos(ph), t.z + r * Math.sin(ph) * Math.cos(th)); persp.lookAt(t);
+  } else if (mode === 'fp') {
+    cam = persp; persp.fov = 70; persp.near = .05; persp.far = 3000; persp.aspect = a; persp.updateProjectionMatrix();
+    const p = posAt(pos), q = posAt(Math.min(RT.len, pos + 3)), dir = q.clone().sub(p); dir.y *= .5; if (dir.lengthSq() < 1e-6) dir.set(0, 0, -1); dir.normalize();
+    const yaw = Math.atan2(-dir.x, -dir.z) + look.yaw, pitch = clamp(Math.asin(clamp(dir.y, -1, 1)) * .6 + look.pitch, -1.3, 1.3);
+    const eye = p.clone(); eye.y += 1.0;  // the doll's eye height
+    persp.up.set(0, 1, 0); persp.position.copy(eye); persp.lookAt(eye.x - Math.sin(yaw) * Math.cos(pitch), eye.y + Math.sin(pitch), eye.z - Math.cos(yaw) * Math.cos(pitch));
+    lamp.position.copy(eye);
+    const night = eye.y > -3; scene.background.set(night ? 0x0b1020 : 0x0e0c0b); scene.fog.color.set(night ? 0x0b1020 : 0x0e0c0b); scene.fog.far = night ? 1400 : 42; hemi.intensity = night ? .55 : .32;
+  } else {
+    cam = ortho; const h = flat.half; Object.assign(ortho, {left: -h * a, right: h * a, top: h, bottom: -h}); ortho.updateProjectionMatrix();
+    if (mode === 'top') { ortho.up.set(0, 0, -1); ortho.position.set(flat.cx, 1500, flat.cz); ortho.lookAt(flat.cx, 0, flat.cz); }
+    else if (face === 's') { ortho.up.set(0, 1, 0); ortho.position.set(flat.cx, flat.cy, flat.cz + 2000); ortho.lookAt(flat.cx, flat.cy, flat.cz); }
+    else { ortho.up.set(0, 1, 0); ortho.position.set(flat.cx + 2000, flat.cy, flat.cz); ortho.lookAt(flat.cx, flat.cy, flat.cz); }
+  }
+}
+const tmp = new T.Vector3();
+function placeLabels() {
+  const W = stage.clientWidth, H = stage.clientHeight, placed = [];
+  const order = mode === 'fp' ? [...labels].sort((a, b) => a.v.distanceToSquared(cam.position) - b.v.distanceToSquared(cam.position)) : labels;
+  for (const L of order) {
+    tmp.copy(L.v).applyMatrix4(world.matrixWorld);
+    let vis = showLab || L.cls === 'tick'; if (mode === 'fp' && vis) vis = tmp.distanceTo(cam.position) < 30;
+    tmp.project(cam); if (tmp.z > 1 || Math.abs(tmp.x) > 1.02 || Math.abs(tmp.y) > 1.02) vis = false;
+    const sx = (tmp.x * .5 + .5) * W, sy = (-tmp.y * .5 + .5) * H;
+    if (vis && L.cls !== 'tick') {  // drop a label that would overlap one already placed; zoom in to see it
+      if (!L.w) { L.el.hidden = false; L.w = L.el.offsetWidth; L.h = L.el.offsetHeight; }
+      const r = {x: sx - L.w / 2 - 2, y: sy - L.h * 1.2 - 2, w: L.w + 4, h: L.h + 4};
+      if (placed.some(q => r.x < q.x + q.w && q.x < r.x + r.w && r.y < q.y + q.h && q.y < r.y + r.h)) vis = false; else placed.push(r);
+    }
+    L.el.hidden = !vis; if (vis) L.el.style.transform = `translate(${sx}px,${sy}px) translate(-50%,-120%)`;
+  }
+}
+
+function el(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function showStation(st) {
+  card.innerHTML = ''; card.append(el('h2', st.name), el('div', `${st.s} · ${st.id} · square ${st.sq || ''} · elevation ${st.elev ?? st.y} · ${st.beat || ''} · ${st.cum ?? ''} u along the slice`, 'meta'), el('p', st.what || ''));
+  const b = el('button', 'Walk from here'); b.type = 'button'; b.onclick = () => { setPos(st.d); setMode('fp'); }; card.append(b);
+}
+function showMark(s, m) {
+  card.innerHTML = ''; card.append(el('h2', MK[m.ch][0]), el('div', `${s} · square ${m.sq} · elevation ${m.y}`, 'meta'));
+  if (!m.e.length) card.append(el('p', m.ch === '+' ? 'A rest station (sheet 10).' : m.ch === 'N' ? 'See sheet 10 for this NPC.' : m.ch === '@' ? 'Where the doll wakes.' : m.ch === '>' ? 'P1, the port between the slices, at -45.' : m.ch === 'O' ? 'The way into the Undercroft (S2.Q01).' : m.ch === 'm' ? 'The top of the Moth Road, at 0. The demo ends here.' : 'No sheet row for this square.'));
+  for (const [id, t] of m.e) { const d = el('div', null, 'ent'); d.append(el('b', id), document.createTextNode(t)); card.append(d); }
+}
+function showPoi(s, p) { card.innerHTML = ''; card.append(el('h2', p.name), el('div', `${s} · ${p.id}`, 'meta'), el('p', p.text)); }
+
+const ray = new T.Raycaster(), ndc = new T.Vector2();
+function doPick(e) {
+  const r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(ndc, cam); const h = ray.intersectObjects(pick, false)[0]; if (!h) return;
+  const u = h.object.userData; if (u.kind === 'station') showStation(u.st); else showMark(u.s, u.m);
+}
+const ptrs = new Map(); let down = null, moved = false, pinch = 0;
+const pd = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+function zoomBy(f) { if (mode === 'cut') orbit.r = clamp(orbit.r * f, 4, 3000); else if (mode !== 'fp') flat.half = clamp(flat.half * f, 4, 2000); dirty = true; }
+function pan(dx, dy) {
+  if (mode === 'cut') { const k = orbit.r * .0016, th = orbit.th; orbit.t.x += -dx * k * Math.cos(th) + dy * k * -Math.sin(th); orbit.t.z += dx * k * Math.sin(th) + dy * k * -Math.cos(th); }
+  else { const s = 2 * flat.half / (stage.clientHeight || 1);
+    if (mode === 'top') { flat.cx -= dx * s; flat.cz -= dy * s; } else if (face === 's') { flat.cx -= dx * s; flat.cy += dy * s; } else { flat.cz += dx * s; flat.cy += dy * s; } }
+  dirty = true;
+}
+cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); down = {x: e.clientX, y: e.clientY}; moved = false; if (ptrs.size === 2) pinch = pd(); });
+cv.addEventListener('pointermove', e => {
+  const p = ptrs.get(e.pointerId); if (!p) return; const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) moved = true;
+  if (ptrs.size === 2) { const d = pd(); zoomBy(pinch / d); pinch = d; pan(dx / 2, dy / 2); return; }
+  if (mode === 'fp') { look.yaw -= dx * .005; look.pitch = clamp(look.pitch - dy * .005, -1.2, 1.2); }
+  else if (mode !== 'cut' || e.buttons === 2 || e.shiftKey) pan(dx, dy);
+  else { orbit.th -= dx * .006; orbit.ph = clamp(orbit.ph - dy * .006, .06, 1.52); }
+  dirty = true;
+});
+const up = e => { ptrs.delete(e.pointerId); if (!moved && !ptrs.size && e.type === 'pointerup') doPick(e); };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('contextmenu', e => e.preventDefault());
+cv.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'fp') setPos(pos - e.deltaY * .03); else zoomBy(Math.exp(e.deltaY * .0012)); }, {passive: false});
+
+function setPos(d) { pos = clamp(+d, 0, RT.len); $('pos').value = pos; $('posl').textContent = Math.round(pos) + ' u'; dirty = true;
+  if (mode === 'fp') { let cur = null; for (const st of stations) if (st.d <= pos + .5) cur = st; if (cur && cur !== setPos.last) { setPos.last = cur; showStation(cur); } } }
+function setMode(m) { const was = mode; mode = m; $('view').value = m; look.yaw = look.pitch = 0; build(true); if (m === 'fp' && was !== 'fp') setPos.last = null; setPos(pos); }
+$('view').onchange = e => setMode(e.target.value);
+$('slice').onchange = e => { sel = e.target.value; pos = 0; build(true); setPos(0); };
+$('face').onchange = e => { face = e.target.value; build(true); };
+let wt; $('wallh').oninput = e => { wallH = +e.target.value; clearTimeout(wt); wt = setTimeout(() => build(false), 120); };
+$('vex').oninput = e => { vex = +e.target.value; world.scale.y = vex; if (mode !== 'cut') frame(); dirty = true; };
+$('lab').onchange = e => { showLab = e.target.checked; dirty = true; };
+$('pos').oninput = e => { playing = false; $('play').textContent = 'Play'; setPos(e.target.value); };
+$('jump').onchange = e => { if (e.target.value !== '') { setPos(e.target.value); const st = stations.find(s => Math.abs(s.d - +e.target.value) < .01); if (st) showStation(st); } e.target.value = ''; };
+$('speed').onchange = e => speed = +e.target.value;
+$('play').onclick = () => { playing = !playing; if (playing && pos >= RT.len - .5) setPos(0); $('play').textContent = playing ? 'Pause' : 'Play'; };
+const ro = new ResizeObserver(() => { renderer.setSize(stage.clientWidth, stage.clientHeight, false); dirty = true; }); ro.observe(stage);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { setLook(); dirty = true; });
+new MutationObserver(() => { setLook(); dirty = true; }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+if (innerWidth < 700) $('legend').open = false;
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (playing) { setPos(pos + speed * dt); if (pos >= RT.len) { playing = false; $('play').textContent = 'Play'; } }
+  if (moths && mode === 'fp') { const {seed, from, to} = moths.userData, a = moths.geometry.attributes.position;
+    for (let i = 0; i < seed.length; i++) { const u = (seed[i] + now * .00004 * (1 + seed[(i + 7) % seed.length])) % 1, w = Math.sin(i * 12.9898) * 40;
+      a.setXYZ(i, from.x + (to.x - from.x) * u + w * (1 - u) * .6, from.y + (to.y - from.y) * u + Math.sin(u * 9 + i) * 6 * (1 - u) + u * 20, from.z + (to.z - from.z) * u + Math.cos(i) * 30 * (1 - u)); }
+    a.needsUpdate = true; dirty = true; }
+  if (dirty) {
+    if (doll) { const p = posAt(pos); doll.position.set(p.x, p.y + .6, p.z); }
+    applyCam(); world.updateMatrixWorld(true); renderer.render(scene, cam); placeLabels(); dirty = false;
+  }
+  requestAnimationFrame(loop);
+}
+renderer.setSize(stage.clientWidth, stage.clientHeight, false);
+build(true); setPos(0); requestAnimationFrame(loop);
+}
+}
+</script>
