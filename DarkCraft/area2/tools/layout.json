@@ -1,0 +1,282 @@
+{
+ "order": [
+  "S1",
+  "S2"
+ ],
+ "slices": {
+  "S1": {
+   "grid": "local",
+   "col0": "A",
+   "row0": 1,
+   "cols": 8,
+   "rows": 8,
+   "sq": 20,
+   "cps": 4,
+   "words": 4500
+  },
+  "S2": {
+   "grid": "local",
+   "col0": "A",
+   "row0": 1,
+   "cols": 8,
+   "rows": 8,
+   "sq": 20,
+   "cps": 4,
+   "words": 4500
+  }
+ },
+ "ports": [
+  {
+   "id": "P1",
+   "slice": "S1",
+   "square": "D1",
+   "edge": "north",
+   "elev": -45,
+   "char": ">"
+  },
+  {
+   "id": "P1",
+   "slice": "S2",
+   "square": "D8",
+   "edge": "south",
+   "elev": -45,
+   "char": ">"
+  }
+ ],
+ "borders": [],
+ "special": {
+  "@": {
+   "S1": [
+    1,
+    1
+   ]
+  },
+  "+": {
+   "S1": [
+    2,
+    2
+   ],
+   "S2": [
+    2,
+    2
+   ]
+  },
+  "N": {
+   "S1": [
+    1,
+    1
+   ],
+   "S2": [
+    1,
+    1
+   ]
+  },
+  "b": {
+   "S1": [
+    1,
+    99
+   ],
+   "S2": [
+    1,
+    99
+   ]
+  },
+  "B": {
+   "S2": [
+    1,
+    99
+   ]
+  }
+ },
+ "landmark_squares": {},
+ "metrics": {
+  "S1": {
+   "route_length": [
+    250,
+    900
+   ],
+   "main_route_max_drop": [
+    0,
+    3
+   ],
+   "pin_cushions": [
+    2,
+    2
+   ],
+   "items": [
+    4,
+    12
+   ],
+   "enemy_placements": null,
+   "max_chamber_span": [
+    5,
+    30
+   ],
+   "longest_sightline": [
+    5,
+    30
+   ],
+   "glimpse_length": [
+    10,
+    60
+   ],
+   "blind_corners": [
+    6,
+    99
+   ],
+   "dark_threats": [
+    3,
+    99
+   ],
+   "max_dark_gap": [
+    0,
+    15
+   ],
+   "natural_hazards": [
+    4,
+    99
+   ],
+   "pitfalls": [
+    1,
+    99
+   ],
+   "made_traps": [
+    2,
+    99
+   ],
+   "story_beats": [
+    18,
+    99
+   ],
+   "world_tools": [
+    3,
+    99
+   ],
+   "wake_to_P1": [
+    300,
+    700
+   ],
+   "miniboss_runback": [
+    0,
+    90
+   ],
+   "enemy_types": [
+    2,
+    5
+   ]
+  },
+  "S2": {
+   "route_length": [
+    250,
+    900
+   ],
+   "main_route_max_drop": [
+    0,
+    3
+   ],
+   "pin_cushions": [
+    2,
+    2
+   ],
+   "items": [
+    4,
+    12
+   ],
+   "enemy_placements": null,
+   "max_chamber_span": [
+    5,
+    30
+   ],
+   "longest_sightline": [
+    5,
+    30
+   ],
+   "glimpse_length": [
+    10,
+    60
+   ],
+   "blind_corners": [
+    6,
+    99
+   ],
+   "dark_threats": [
+    3,
+    99
+   ],
+   "max_dark_gap": [
+    0,
+    15
+   ],
+   "natural_hazards": [
+    4,
+    99
+   ],
+   "pitfalls": [
+    1,
+    99
+   ],
+   "made_traps": [
+    2,
+    99
+   ],
+   "story_beats": [
+    18,
+    99
+   ],
+   "world_tools": [
+    3,
+    99
+   ],
+   "boss_runback": [
+    0,
+    45
+   ],
+   "boss_forced_enemies": [
+    0,
+    0
+   ],
+   "boss_max_drop": [
+    0,
+    3
+   ],
+   "boss_traps": [
+    0,
+    0
+   ],
+   "arena_clear_width": [
+    20,
+    24
+   ],
+   "arena_clear_depth": [
+    20,
+    24
+   ],
+   "elite_runback": [
+    0,
+    90
+   ],
+   "enemy_types": [
+    3,
+    7
+   ],
+   "climb_rise": [
+    55,
+    65
+   ],
+   "ending_view_features": [
+    5,
+    99
+   ]
+  }
+ },
+ "area": {
+  "pin_cushions": [
+   4,
+   4
+  ],
+  "npc": [
+   2,
+   2
+  ]
+ }
+}
