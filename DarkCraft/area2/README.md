@@ -1,20 +1,22 @@
-# DarkCraft, Area 2: The Gnawed Deep
+# DarkCraft Area 2: The Mended Deep (paper map, r1)
 
-A compact area in two slices, an abandoned stuffing mine that moths have eaten hollow. It has no elemental places.
+A fresh two-slice concept: a buried world of broken plates mended with gold seams. S1 is the Shard Galleries; S2 is the Geode Throat, with the Reliquary Lift to the surface.
 
-| File | What it holds |
+It is drawn with the user's `paper-level-design` skill set: registered plans and sections, a directed route graph, the route and state ledger, threat and hazard overlays, walkthrough traces and blockout checks.
+
+| File | What it is |
 |---|---|
-| `BIBLE.md` | Premise, the story in order, the rules for this area and the area-wide mechanics (loose ends, light-hunger, Gnaw, finishing the larva, the kick-flip, cedar), the layout and the port. |
-| `CAST.md` | Four ordinary enemies, the Tallyman (mini-boss), the Encased Warden (optional elite), the Mothmother (area boss) and two NPCs: their looks, materials, habits and story. |
-| `slices/S1.md` | The Filling Seams: the full 16-sheet plan (map, sections, route, sightlines, materials, mechanisms, hazards and traps, enemies, the Tallyman fight, NPC, items, secrets, 20 story beats, render prompts, metrics). |
-| `slices/S2.md` | The Moth Hollow: the same sheets, with the Wardens' Line, the Larder, the Undercroft, the Mothmother fight, the Moth Road and the ending view (21 story beats). |
-| `tools/layout.json` | The port contract and metric ranges the checker enforces. |
-| `tools/check.py` | Runs Area 1's checker against this folder. |
-| `viewer/index.html` | Interactive 3D map (three.js, no Blender): first person, 3D cutaway, top and side views, with the route, stations, markers and each plan entry. It is built by `tools/viewer_build.py` from the slice files, using `viewer/template.html`. |
-| `tools/carve_maps.py` | The source of both maps; `legs` in the route tables were measured on these grids (5 units per character). |
-
-Check it:
+| `paper/THE_MENDED_DEEP.md` | The design document: brief, story, assumptions, geometry contract, vertical travel, sections, threats, bosses, refuges, shortcuts, secrets, traces and tests. |
+| `paper/sheet_1_S1.png`, `sheet_2_S2.png`, `sheet_3_graph.png` | The drawing sheets. |
+| `paper/MendedDeep_paper_map.pdf` | The three sheets, for printing. |
+| `paper/tables.md` | Every node and link, measured. |
+| `paper/ledger.json` | The state ledger. |
+| `tools/paper_map.py` | One data set that draws the sheets and writes the tables and ledger. |
+| `tools/skill/verify_routes.py` | The skill's route-state verifier. |
 
 ```
-python3 DarkCraft/area2/tools/check.py
+python3 DarkCraft/area2/tools/paper_map.py
+python3 DarkCraft/area2/tools/skill/verify_routes.py DarkCraft/area2/paper/ledger.json
 ```
+
+The earlier solo attempt, the moth mine, is archived in `../archive/area2_v1_moth_mine/`.

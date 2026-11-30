@@ -1,0 +1,1342 @@
+{
+ "locations": [
+  "N01",
+  "N02",
+  "N03",
+  "N04",
+  "N05",
+  "CP01",
+  "N06",
+  "N07",
+  "N08",
+  "S01",
+  "N09",
+  "N10",
+  "CP02",
+  "N11",
+  "N12",
+  "N13",
+  "N14",
+  "N15",
+  "N16",
+  "S02",
+  "N17",
+  "N18",
+  "N19",
+  "N20",
+  "CP03",
+  "N21",
+  "N22",
+  "N23",
+  "N24"
+ ],
+ "variables": {
+  "drawbridge": [
+   false,
+   true
+  ],
+  "twins_dead": [
+   false,
+   true
+  ],
+  "steps_out": [
+   false,
+   true
+  ],
+  "panel_open": [
+   false,
+   true
+  ],
+  "saint_dead": [
+   false,
+   true
+  ],
+  "cp": [
+   "none",
+   "CP01",
+   "CP02",
+   "CP03"
+  ]
+ },
+ "starts": [
+  {
+   "location": "N01",
+   "values": {
+    "drawbridge": false,
+    "twins_dead": false,
+    "steps_out": false,
+    "panel_open": false,
+    "saint_dead": false,
+    "cp": "none"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "R01",
+   "from": "N01",
+   "to": "N02"
+  },
+  {
+   "id": "R01_back",
+   "from": "N02",
+   "to": "N01"
+  },
+  {
+   "id": "R02",
+   "from": "N02",
+   "to": "N03"
+  },
+  {
+   "id": "R02_back",
+   "from": "N03",
+   "to": "N02"
+  },
+  {
+   "id": "R03",
+   "from": "N03",
+   "to": "N04"
+  },
+  {
+   "id": "R03_back",
+   "from": "N04",
+   "to": "N03"
+  },
+  {
+   "id": "R04",
+   "from": "N04",
+   "to": "N05"
+  },
+  {
+   "id": "R04_back",
+   "from": "N05",
+   "to": "N04"
+  },
+  {
+   "id": "R05",
+   "from": "N04",
+   "to": "CP01"
+  },
+  {
+   "id": "R05_back",
+   "from": "CP01",
+   "to": "N04"
+  },
+  {
+   "id": "R06",
+   "from": "CP01",
+   "to": "N06"
+  },
+  {
+   "id": "R06_back",
+   "from": "N06",
+   "to": "CP01"
+  },
+  {
+   "id": "R07",
+   "from": "N06",
+   "to": "N07"
+  },
+  {
+   "id": "R07_back",
+   "from": "N07",
+   "to": "N06"
+  },
+  {
+   "id": "R08",
+   "from": "N07",
+   "to": "N08"
+  },
+  {
+   "id": "R09",
+   "from": "N08",
+   "to": "N07"
+  },
+  {
+   "id": "R09_back",
+   "from": "N07",
+   "to": "N08"
+  },
+  {
+   "id": "R10",
+   "from": "N08",
+   "to": "S01"
+  },
+  {
+   "id": "R10_back",
+   "from": "S01",
+   "to": "N08"
+  },
+  {
+   "id": "R11",
+   "from": "N07",
+   "to": "N09"
+  },
+  {
+   "id": "R11_back",
+   "from": "N09",
+   "to": "N07"
+  },
+  {
+   "id": "R12",
+   "from": "N09",
+   "to": "N10"
+  },
+  {
+   "id": "R12_back",
+   "from": "N10",
+   "to": "N09"
+  },
+  {
+   "id": "R13",
+   "from": "N10",
+   "to": "CP02"
+  },
+  {
+   "id": "R13_back",
+   "from": "CP02",
+   "to": "N10"
+  },
+  {
+   "id": "R14",
+   "from": "N10",
+   "to": "N11"
+  },
+  {
+   "id": "R14_back",
+   "from": "N11",
+   "to": "N10"
+  },
+  {
+   "id": "R15",
+   "from": "N11",
+   "to": "N12",
+   "when": {
+    "drawbridge": true
+   }
+  },
+  {
+   "id": "R15_back",
+   "from": "N12",
+   "to": "N11",
+   "when": {
+    "drawbridge": true
+   }
+  },
+  {
+   "id": "R15_open",
+   "from": "N11",
+   "to": "N11",
+   "when": {
+    "drawbridge": false
+   },
+   "set": {
+    "drawbridge": true
+   }
+  },
+  {
+   "id": "R16",
+   "from": "N12",
+   "to": "N07"
+  },
+  {
+   "id": "R16_back",
+   "from": "N07",
+   "to": "N12"
+  },
+  {
+   "id": "R17",
+   "from": "N11",
+   "to": "N13"
+  },
+  {
+   "id": "R17_back",
+   "from": "N13",
+   "to": "N11"
+  },
+  {
+   "id": "R18",
+   "from": "N13",
+   "to": "N14"
+  },
+  {
+   "id": "R18_back",
+   "from": "N14",
+   "to": "N13",
+   "when": {
+    "twins_dead": true
+   }
+  },
+  {
+   "id": "R18_fight",
+   "from": "N14",
+   "to": "N14",
+   "when": {
+    "twins_dead": false
+   },
+   "set": {
+    "twins_dead": true
+   }
+  },
+  {
+   "id": "R19",
+   "from": "N14",
+   "to": "N15",
+   "when": {
+    "twins_dead": true
+   }
+  },
+  {
+   "id": "R20",
+   "from": "N15",
+   "to": "N14",
+   "when": {
+    "twins_dead": true
+   }
+  },
+  {
+   "id": "R21",
+   "from": "N15",
+   "to": "N16"
+  },
+  {
+   "id": "R21_back",
+   "from": "N16",
+   "to": "N15"
+  },
+  {
+   "id": "R22",
+   "from": "N16",
+   "to": "S02"
+  },
+  {
+   "id": "R22_back",
+   "from": "S02",
+   "to": "N16"
+  },
+  {
+   "id": "R23",
+   "from": "N16",
+   "to": "N17"
+  },
+  {
+   "id": "R23_back",
+   "from": "N17",
+   "to": "N16"
+  },
+  {
+   "id": "R24",
+   "from": "N17",
+   "to": "N18"
+  },
+  {
+   "id": "R24_back",
+   "from": "N18",
+   "to": "N17"
+  },
+  {
+   "id": "R25",
+   "from": "N18",
+   "to": "N20"
+  },
+  {
+   "id": "R25b",
+   "from": "N20",
+   "to": "N18"
+  },
+  {
+   "id": "R26",
+   "from": "N17",
+   "to": "N19"
+  },
+  {
+   "id": "R26_back",
+   "from": "N19",
+   "to": "N17"
+  },
+  {
+   "id": "R27",
+   "from": "N19",
+   "to": "N20",
+   "when": {
+    "steps_out": true
+   }
+  },
+  {
+   "id": "R27_back",
+   "from": "N20",
+   "to": "N19",
+   "when": {
+    "steps_out": true
+   }
+  },
+  {
+   "id": "R27_lever",
+   "from": "N19",
+   "to": "N19",
+   "when": {
+    "steps_out": false
+   },
+   "set": {
+    "steps_out": true
+   }
+  },
+  {
+   "id": "R28",
+   "from": "N20",
+   "to": "CP03"
+  },
+  {
+   "id": "R28_back",
+   "from": "CP03",
+   "to": "N20"
+  },
+  {
+   "id": "R29",
+   "from": "CP03",
+   "to": "N18",
+   "when": {
+    "panel_open": true
+   }
+  },
+  {
+   "id": "R29_back",
+   "from": "N18",
+   "to": "CP03",
+   "when": {
+    "panel_open": true
+   }
+  },
+  {
+   "id": "R29_open",
+   "from": "CP03",
+   "to": "CP03",
+   "when": {
+    "panel_open": false
+   },
+   "set": {
+    "panel_open": true
+   }
+  },
+  {
+   "id": "R30",
+   "from": "N20",
+   "to": "N21"
+  },
+  {
+   "id": "R30_back",
+   "from": "N21",
+   "to": "N20"
+  },
+  {
+   "id": "R31",
+   "from": "N21",
+   "to": "N22"
+  },
+  {
+   "id": "R31_back",
+   "from": "N22",
+   "to": "N21",
+   "when": {
+    "saint_dead": true
+   }
+  },
+  {
+   "id": "R31_fight",
+   "from": "N22",
+   "to": "N22",
+   "when": {
+    "saint_dead": false
+   },
+   "set": {
+    "saint_dead": true
+   }
+  },
+  {
+   "id": "R32",
+   "from": "N22",
+   "to": "N23"
+  },
+  {
+   "id": "R32_back",
+   "from": "N23",
+   "to": "N22"
+  },
+  {
+   "id": "R33",
+   "from": "N23",
+   "to": "N24"
+  },
+  {
+   "id": "R33_back",
+   "from": "N24",
+   "to": "N23"
+  },
+  {
+   "id": "CP01_rest",
+   "from": "CP01",
+   "to": "CP01",
+   "set": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "CP02_rest",
+   "from": "CP02",
+   "to": "CP02",
+   "set": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "CP03_rest",
+   "from": "CP03",
+   "to": "CP03",
+   "set": {
+    "cp": "CP03"
+   }
+  }
+ ],
+ "recovery_edges": [
+  {
+   "id": "death_N01_none",
+   "from": "N01",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N01_CP01",
+   "from": "N01",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N01_CP02",
+   "from": "N01",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N01_CP03",
+   "from": "N01",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N02_none",
+   "from": "N02",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N02_CP01",
+   "from": "N02",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N02_CP02",
+   "from": "N02",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N02_CP03",
+   "from": "N02",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N03_none",
+   "from": "N03",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N03_CP01",
+   "from": "N03",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N03_CP02",
+   "from": "N03",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N03_CP03",
+   "from": "N03",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N04_none",
+   "from": "N04",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N04_CP01",
+   "from": "N04",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N04_CP02",
+   "from": "N04",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N04_CP03",
+   "from": "N04",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N05_none",
+   "from": "N05",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N05_CP01",
+   "from": "N05",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N05_CP02",
+   "from": "N05",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N05_CP03",
+   "from": "N05",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N06_none",
+   "from": "N06",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N06_CP01",
+   "from": "N06",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N06_CP02",
+   "from": "N06",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N06_CP03",
+   "from": "N06",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N07_none",
+   "from": "N07",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N07_CP01",
+   "from": "N07",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N07_CP02",
+   "from": "N07",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N07_CP03",
+   "from": "N07",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N08_none",
+   "from": "N08",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N08_CP01",
+   "from": "N08",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N08_CP02",
+   "from": "N08",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N08_CP03",
+   "from": "N08",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_S01_none",
+   "from": "S01",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_S01_CP01",
+   "from": "S01",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_S01_CP02",
+   "from": "S01",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_S01_CP03",
+   "from": "S01",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N09_none",
+   "from": "N09",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N09_CP01",
+   "from": "N09",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N09_CP02",
+   "from": "N09",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N09_CP03",
+   "from": "N09",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N10_none",
+   "from": "N10",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N10_CP01",
+   "from": "N10",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N10_CP02",
+   "from": "N10",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N10_CP03",
+   "from": "N10",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N11_none",
+   "from": "N11",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N11_CP01",
+   "from": "N11",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N11_CP02",
+   "from": "N11",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N11_CP03",
+   "from": "N11",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N12_none",
+   "from": "N12",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N12_CP01",
+   "from": "N12",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N12_CP02",
+   "from": "N12",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N12_CP03",
+   "from": "N12",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N13_none",
+   "from": "N13",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N13_CP01",
+   "from": "N13",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N13_CP02",
+   "from": "N13",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N13_CP03",
+   "from": "N13",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N14_none",
+   "from": "N14",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N14_CP01",
+   "from": "N14",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N14_CP02",
+   "from": "N14",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N14_CP03",
+   "from": "N14",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N15_none",
+   "from": "N15",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N15_CP01",
+   "from": "N15",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N15_CP02",
+   "from": "N15",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N15_CP03",
+   "from": "N15",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N16_none",
+   "from": "N16",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N16_CP01",
+   "from": "N16",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N16_CP02",
+   "from": "N16",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N16_CP03",
+   "from": "N16",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_S02_none",
+   "from": "S02",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_S02_CP01",
+   "from": "S02",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_S02_CP02",
+   "from": "S02",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_S02_CP03",
+   "from": "S02",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N17_none",
+   "from": "N17",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N17_CP01",
+   "from": "N17",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N17_CP02",
+   "from": "N17",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N17_CP03",
+   "from": "N17",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N18_none",
+   "from": "N18",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N18_CP01",
+   "from": "N18",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N18_CP02",
+   "from": "N18",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N18_CP03",
+   "from": "N18",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N19_none",
+   "from": "N19",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N19_CP01",
+   "from": "N19",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N19_CP02",
+   "from": "N19",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N19_CP03",
+   "from": "N19",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N20_none",
+   "from": "N20",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N20_CP01",
+   "from": "N20",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N20_CP02",
+   "from": "N20",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N20_CP03",
+   "from": "N20",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N21_none",
+   "from": "N21",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N21_CP01",
+   "from": "N21",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N21_CP02",
+   "from": "N21",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N21_CP03",
+   "from": "N21",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N22_none",
+   "from": "N22",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N22_CP01",
+   "from": "N22",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N22_CP02",
+   "from": "N22",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N22_CP03",
+   "from": "N22",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N23_none",
+   "from": "N23",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N23_CP01",
+   "from": "N23",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N23_CP02",
+   "from": "N23",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N23_CP03",
+   "from": "N23",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  },
+  {
+   "id": "death_N24_none",
+   "from": "N24",
+   "to": "N01",
+   "when": {
+    "cp": "none"
+   }
+  },
+  {
+   "id": "death_N24_CP01",
+   "from": "N24",
+   "to": "CP01",
+   "when": {
+    "cp": "CP01"
+   }
+  },
+  {
+   "id": "death_N24_CP02",
+   "from": "N24",
+   "to": "CP02",
+   "when": {
+    "cp": "CP02"
+   }
+  },
+  {
+   "id": "death_N24_CP03",
+   "from": "N24",
+   "to": "CP03",
+   "when": {
+    "cp": "CP03"
+   }
+  }
+ ],
+ "goals": [
+  {
+   "location": "N24",
+   "when": {
+    "saint_dead": true
+   }
+  }
+ ]
+}
