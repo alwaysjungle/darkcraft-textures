@@ -161,7 +161,7 @@ LEVEL = {
  'traps': [dict(t='deadfall', wire=[59.5, 16.5, 60.5, 20], hit=[58, 16, 62, 20], z=-62),
            dict(t='press', plate=[95, 164.5, 97, 167.5], hit=[94, 164, 98, 168], z=-86),
            dict(t='lacquer', zone=[100, 159, 112, 165], z=-86)],
- 'openings': [[63.8, 205.4, 68.2, 207.5]],
+ 'openings': [[63.8, 205.4, 68.2, 207.5], [72, 99.3, 76, 100.7]],   # the lift-house doors; P1 between the slices
  'zones': [dict(t='scree', zone=[54, 6, 58, 16]), dict(t='spikes', zone=[44, 150, 48, 156], trigger=[48.6, 153], z=-84),
            dict(t='quietlane', zone=[50, 17, 66, 20])],
  'levers': [dict(id='drawbridge', p=[30.5, 74, -72], label='Lower the drawbridge'),

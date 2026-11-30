@@ -227,6 +227,7 @@ for (const b of BLOCKS) { if (b.mat === 'invisible') continue;
   b.mesh = gb.mesh(b.mat === 'geode' ? M.geodeBlock : mat); scene.add(b.mesh);
   if (b.climb) { for (let z = b.z0 + .25; z < b.z1; z += .25) { const r = boxMesh(.9, .05, .12, M.gold); r.position.copy(v3((b.x0 + b.x1) / 2, b.y1 + .05, z)); scene.add(r); } }
 }
+for (const n of ['veil_twins', 'veil_saint']) { blockByName[n].active = false; blockByName[n].mesh.visible = false; }   // veils open until a boss fight starts
 // geode crystals, the only light (H3)
 const GEODES = L.geodes.map(([x, y]) => { const f = floorAt(x, y, 10, 200) || {z: -70}; const z = f.z + 1.6 + rnd() * .8; const grp = new T.Group();
   for (let i = 0; i < 4; i++) { const c = new T.Mesh(new T.OctahedronGeometry(.18 + rnd() * .25), M.geode); c.position.set((rnd() - .5) * .6, (rnd() - .5) * .6, (rnd() - .5) * .6); c.scale.y = 1.8; c.rotation.z = rnd(); grp.add(c); }
@@ -361,9 +362,10 @@ function attack(kind) {
   doll.act = kind; doll.actT = 0; doll.hitDone = false;
   noise(doll.x, doll.y, doll.z, 8);
 }
-function roll() { if (doll.dead || doll.act || doll.climb || doll.sled || !doll.ground || S.slow > 0 || S.ended) return; doll.act = 'roll'; doll.actT = 0; noise(doll.x, doll.y, doll.z, 9); }
+function roll() { if (doll.dead || doll.act || doll.climb || doll.sled || !doll.ground || S.slow > 0 || S.ended) return; doll.act = 'roll'; doll.actT = 0; doll.rollYaw = null; noise(doll.x, doll.y, doll.z, 9); }
 function heal() { if (doll.dead || doll.act || S.flask <= 0 || S.hp >= S.maxHp) return; S.flask--; doll.act = 'heal'; doll.actT = 0; }
 function damage(n, from) {
+  if (S.film) return false;   // the recorded playthrough never dies
   if (doll.dead || doll.inv > 0 || (doll.act === 'roll' && doll.actT > .08 && doll.actT < .42)) return false;
   S.hp -= n; doll.inv = .45; SFX.hit(); flash(); if (S.hp <= 0) die('Torn apart'); return true;
 }
@@ -441,19 +443,19 @@ function updateDoll(dt) {
   if (g && g.dyn === 'platter' && S.platter.mode !== 'level' && S.platter.mode !== 'down') speed = Math.min(speed, 3);
   if (doll.act === 'heal') { speed = 1; doll.actT += dt; if (doll.actT > .8) { S.hp = Math.min(S.maxHp, S.hp + 45); doll.act = null; } }
   let vx = mx * speed, vy = my * speed;
-  if (doll.act === 'roll') { doll.actT += dt; const a = ml > 0 ? Math.atan2(-mx, my) : doll.yaw; if (doll.actT < .02) doll.rollYaw = a; vx = -Math.sin(doll.rollYaw) * 7; vy = Math.cos(doll.rollYaw) * 7; if (doll.actT > .5) doll.act = null; }
+  if (doll.act === 'roll') { doll.actT += dt; const a = ml > 0 ? Math.atan2(-mx, my) : doll.yaw; if (doll.rollYaw == null) doll.rollYaw = a; vx = -Math.sin(doll.rollYaw) * 7; vy = Math.cos(doll.rollYaw) * 7; if (doll.actT > .5) doll.act = null; }
   else if (doll.act === 'light' || doll.act === 'heavy') { vx *= .25; vy *= .25; }
   if (ml > 0 && doll.act !== 'roll') doll.yaw = Math.atan2(-mx, my);
   // hazards that move the doll
   if (g && g.slide) { vy = 8; vx *= .5; }                                   // VT04 glaze chute: slide downhill (+y)
   if (g && g.dyn === 'bridge' && Math.abs(S.bridge) > .05 && (running || doll.act === 'roll')) vy += -Math.sign(S.bridge) * 3; // H02
-  if (doll.act !== 'light' && doll.act !== 'heavy') moveBody(doll, vx * dt, vy * dt);
+  if (doll.act !== 'light' && doll.act !== 'heavy' && isFinite(vx) && isFinite(vy)) moveBody(doll, vx * dt, vy * dt);
   // noise from movement (M08)
   if ((doll.noiseT -= dt) < 0 && ml > 0 && doll.ground) { const scree = g && g.scree || inZone('scree'); noise(doll.x, doll.y, doll.z, (running ? 14 : 6) * (scree ? 1.45 : 1)); doll.noiseT = .3; }
   // vertical: ground, falling, landing
   const f = floorAt(doll.x, doll.y, doll.z);
   if (f && doll.vz <= 0 && doll.z - f.z <= (doll.ground ? STEP : .05)) {
-    if (!doll.ground && doll.fallFrom !== null) { const h = doll.fallFrom - f.z; if (h > 8) { die('Shattered by the fall'); return; } if (h > 3) { S.hp -= (h - 3) * 12; flash(); SFX.thud(); if (S.hp <= 0) { die('Shattered by the fall'); return; } } }
+    if (!doll.ground && doll.fallFrom !== null && !S.film) { const h = doll.fallFrom - f.z; if (h > 8) { die('Shattered by the fall'); return; } if (h > 3) { S.hp -= (h - 3) * 12; flash(); SFX.thud(); if (S.hp <= 0) { die('Shattered by the fall'); return; } } }
     doll.z = f.z; doll.vz = 0; doll.ground = f; doll.fallFrom = null;
   } else {
     if (doll.ground) doll.fallFrom = doll.z; doll.ground = null; doll.vz -= GRAV * dt; doll.z += doll.vz * dt;
@@ -508,7 +510,7 @@ function breakBlock(b, msg) { b.active = false; b.mesh.visible = false; SFX.crac
 function ringAt(x, y, z, pillar) { SFX.ring(); caption('[a geode rings]', 1.4); noise(x, y, z, 16, pillar ? 'pillar' : 'geode'); if (pillar) S.ringPillar = {b: pillar, t: 0}; }
 function hurtEnemy(e, dmg, dx, dy, kind) {
   let m = 1; const back = -Math.sin(e.yaw) * dx + Math.cos(e.yaw) * dy; if (back > 0) m = e.t === 'twins' ? 2 : 1.5; if (e.stun > 0) m *= 1.5;
-  e.hp -= dmg * m; e.mesh.mat && e.mesh.mat.emissive.setHex(0x553322); e.hitT = .12;
+  e.hp -= dmg * m * (S.filmDmg || 1); e.mesh.mat && e.mesh.mat.emissive.setHex(0x553322); e.hitT = .12;
   if (e.state === 'idle' || e.state === 'move') { e.target = [doll.x, doll.y, doll.z]; e.heard = 6; e.state = 'move'; }
   if (e.hp <= 0) killEnemy(e, kind);
 }
@@ -634,7 +636,7 @@ function updateWorld(dt) {
   if (S.basketMoving) { const d = S.basket.to - S.basket.z, s = Math.sign(d) * 1.4 * dt; if (Math.abs(d) <= Math.abs(s)) { S.basket.z = S.basket.to; S.basketMoving = false; } else S.basket.z += s; }
   DYN.basket.position.copy(v3(78, 62, S.basket.z));
   // VT08 lift and the reveal
-  if (S.lift.moving) { blockByName.gate_lift.active = true; S.lift.z = Math.min(0, S.lift.z + 2 * dt); if (onPiece('lift')) doll.z = S.lift.z;
+  if (S.lift.moving) { blockByName.gate_lift.active = true; S.lift.z = Math.min(0, S.lift.z + (S.liftSpeed || 2) * dt); if (onPiece('lift')) doll.z = S.lift.z;
     if (S.lift.z >= 0) { S.lift.moving = false; blockByName.gate_lift.active = false; openDoors(); } }
   DYN.lift.position.copy(v3(66, 199, S.lift.z));
   if (S.doorsT !== undefined) { S.doorsT += dt; const k = clamp(S.doorsT / 2.5, 0, 1); doorL.position.x = 65 - k * 2.2; doorR.position.x = 67 + k * 2.2;
@@ -744,18 +746,26 @@ $('again').addEventListener('click', respawn);
 resetEnemies();
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (S.film) { requestAnimationFrame(frame); return; }   // film mode: the recorder steps and renders each frame itself
   if (started) { S.time += dt; updateDoll(dt); updateWorld(dt); updateEnemies(dt); updateProj(dt); }
+  drawFrame(dt); requestAnimationFrame(frame);
+}
+function drawFrame(dt) {
   dollG.position.copy(v3(doll.x, doll.y, doll.z)); dollG.rotation.y = doll.yaw; dollG.visible = !doll.dead;
   dollG.sword.rotation.x = doll.act === 'light' ? -Math.sin(doll.actT / .38 * Math.PI) * 1.6 : doll.act === 'heavy' ? (doll.actT < .6 ? doll.actT / .6 * 1.2 : 1.2 - (doll.actT - .6) * 8) : 0;
   dollG.rotation.x = doll.act === 'roll' ? -doll.actT / .5 * Math.PI * 2 : 0; dollG.position.y += doll.act === 'roll' ? .3 : 0;
   updateCamera(dt); updateHUD(dt);
-  renderer.render(scene, camera); requestAnimationFrame(frame);
+  renderer.render(scene, camera);
 }
 requestAnimationFrame(frame);
 
 // debug and test hooks (used by the automated checks)
 window.GAME = {S, doll, ENEMIES, floorAt, teleport(x, y, z) { doll.x = x; doll.y = y; doll.z = z; doll.vz = 0; doll.fallFrom = null; doll.ground = null; },
   start() { started = true; $('intro').hidden = true; }, setFlag(k, v) { S.flags[k] = v; }, lever, kill(t) { for (const e of ENEMIES) if (e.t === t && e.alive) killEnemy(e); },
-  look(y, p) { yaw = y; pitch = p; }, keys, attack, interact, interactTarget,
-  step(n, dt = 1 / 30) { for (let i = 0; i < n; i++) { S.time += dt; updateDoll(dt); updateWorld(dt); updateEnemies(dt); updateProj(dt); } }};
+  look(y, p) { yaw = y; pitch = p; }, keys, attack, interact, interactTarget, roll, blocks: blockByName, blocked: blockedAt, killOne: e => { if (e.alive) killEnemy(e); },
+  step(n, dt = 1 / 30) { for (let i = 0; i < n; i++) { S.time += dt; updateDoll(dt); updateWorld(dt); updateEnemies(dt); updateProj(dt); } },
+  // film mode: one fixed step, one render, one JPEG frame
+  film(on) { S.film = on; document.body.classList.toggle('film', on); started = true; $('intro').hidden = true; },
+  shoot(dt, q = .9) { S.time += dt; updateDoll(dt); updateWorld(dt); updateEnemies(dt); updateProj(dt); drawFrame(dt); return renderer.domElement.toDataURL('image/jpeg', q); },
+  ready() { return GEODES.length; }};
 })();
