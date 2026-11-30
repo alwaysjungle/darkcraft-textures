@@ -1,0 +1,73 @@
+<title>The Mended Deep</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a dark-fantasy game blockout
+   IDEA the screen of a FromSoftware-style game: sparse HUD, captions, a title card
+   PICTURE the playable level itself, full screen
+   COLOUR near-black violet, bone text, gold accents for mended things
+   TYPE Cormorant Garamond for titles and area names + Inter for HUD text
+   LAYOUT canvas fills the window; HUD top-left, boss bar bottom centre, prompts and captions low centre */
+:root{color-scheme:dark}
+html,body{height:100%;margin:0;background:#0f0b12;color:#ece4d6;font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;left:max(18px,env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));width:min(320px,70vw)}
+.bar{height:10px;background:rgba(255,255,255,.12);border:1px solid rgba(236,228,214,.35)}
+#hp{height:100%;width:100%;background:#a8323a}
+#flask{margin-top:6px;font-size:14px;color:#d9b45a}
+#area{position:fixed;left:50%;top:22%;transform:translateX(-50%);font:700 clamp(30px,5vw,56px)/1 'Cormorant Garamond',serif;letter-spacing:.02em;color:#efe3c6;opacity:0;pointer-events:none;text-shadow:0 2px 12px #000;white-space:nowrap}
+#area.show{animation:area 4s ease forwards}
+@keyframes area{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+#prompt{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);background:rgba(15,11,18,.72);border:1px solid rgba(217,180,90,.6);padding:7px 14px;font-size:15px;white-space:nowrap}
+#cap{position:fixed;left:50%;bottom:calc(14% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(760px,90vw);text-align:center;font-size:16px;color:#e8dcc4;text-shadow:0 1px 4px #000}
+#toast{position:fixed;right:max(18px,env(safe-area-inset-right,0px));top:calc(16px + env(safe-area-inset-top,0px));max-width:min(360px,80vw);background:rgba(15,11,18,.8);border-left:3px solid #d9b45a;padding:10px 14px;font-size:15px}
+#boss{position:fixed;left:50%;bottom:calc(6% + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(640px,80vw)}
+#bossname{font:700 22px 'Cormorant Garamond',serif;margin-bottom:4px}
+#boss .bar{height:8px}
+#bosshp{height:100%;background:#c9a24a;width:100%}
+#flash{position:fixed;inset:0;background:#a8323a;opacity:0;pointer-events:none}
+.over{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,7,12,.82);padding:24px;text-align:center}
+.over h1{font:700 clamp(40px,7vw,76px)/1 'Cormorant Garamond',serif;margin:0 0 8px;color:#efe3c6}
+.over p{max-width:640px;margin:8px auto;color:#cfc4b2}
+.keys{display:grid;grid-template-columns:auto auto;gap:4px 18px;justify-content:center;margin:18px auto;text-align:left;font-size:14px}
+.keys b{color:#d9b45a;font-weight:600}
+.over button{font:600 16px Inter,system-ui,sans-serif;background:#d9b45a;color:#1a1208;border:0;padding:12px 28px;cursor:pointer;margin-top:12px}
+.over button:hover{background:#ecc56a}
+#dead h1{color:#c8464e}
+#map{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));border:1px solid rgba(217,180,90,.5);background:#16121b}
+.small{font-size:13px;color:#9d927f}
+</style>
+
+<canvas id="c"></canvas>
+<div class="hud"><div class="bar"><div id="hp"></div></div><div id="flask">Thimble 3/3</div></div>
+<div id="area"></div>
+<div id="prompt" hidden></div>
+<div id="cap" hidden></div>
+<div id="toast" hidden></div>
+<div id="boss" hidden><div id="bossname"></div><div class="bar"><div id="bosshp"></div></div></div>
+<div id="flash"></div>
+<div id="map" hidden><canvas id="mapc" width="250" height="420"></canvas></div>
+
+<div class="over" id="intro"><div>
+  <h1>The Mended Deep</h1>
+  <p>DarkCraft, Area 2: a playable blockout built from the paper map. You are a cloth doll fallen into a buried world of broken plates mended with gold. The Menders are blind and hunt by sound. Reach the surface by the lift the Saint of Seams guards.</p>
+  <div class="keys">
+    <b>W A S D</b><span>move (Shift to run, loud)</span>
+    <b>Mouse</b><span>look (click to capture; arrow keys also turn)</span>
+    <b>Left click or J</b><span>light attack, and rings geodes</span>
+    <b>Right click or K</b><span>heavy attack, and shatters crazed floors and walls</span>
+    <b>Space</b><span>roll</span>
+    <b>E</b><span>interact: rest, levers, lifts, talk, pick up</span>
+    <b>Q</b><span>heal (Mending Thimble)</span>
+    <b>M</b><span>map</span>
+  </div>
+  <p class="small">Grey-box geometry: every floor, wall and mechanism comes from the paper map's coordinates. Keyboard and mouse.</p>
+  <button id="start" type="button">Fall in</button>
+</div></div>
+<div class="over" id="dead" hidden><div><h1>YOU FELL APART</h1><p id="deadwhy"></p><p class="small">Ordinary enemies and traps reset. Opened shortcuts, broken floors and slain bosses stay as they are.</p><button id="again" type="button">Rise at the pin cushion (Enter)</button></div></div>
+<div class="over" id="end" hidden><div><h1>The doors open</h1><p>Green hills under open sky, after all that dark. The demo ends here.</p><p id="endstats" class="small"></p></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="level.js"></script>
+<script src="game.js"></script>

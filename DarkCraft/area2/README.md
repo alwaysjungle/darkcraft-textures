@@ -11,6 +11,8 @@ It is drawn with the user's `paper-level-design` skill set: registered plans and
 | `paper/MendedDeep_paper_map.pdf` | The three sheets, for printing. |
 | `paper/tables.md` | Every node and link, measured. |
 | `paper/ledger.json` | The state ledger. |
+| `game/index.html`, `game/game.js`, `game/level.js` | The playable blockout (three.js in the browser), coded from the paper map. |
+| `tools/build_level.py` | Turns the paper map into the game's level data and checks it (every node on a floor, every link walkable). |
 | `tools/paper_map.py` | One data set that draws the sheets and writes the tables and ledger. |
 | `tools/skill/verify_routes.py` | The skill's route-state verifier. |
 
