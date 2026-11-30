@@ -696,7 +696,7 @@ for (const [k, p] of Object.entries(L.checkpoints)) { const g = new T.Group(); c
   g.position.copy(v3(...p)); scene.add(g); }
 { const k = L.npc.pos, g = new T.Group(); const felt = new T.MeshStandardMaterial({color: 0x8a8a92, roughness: 1});
   const b = new T.Mesh(new T.CylinderGeometry(.24, .3, .6, 10), felt); b.position.y = .3; g.add(b); const h = new T.Mesh(new T.SphereGeometry(.22, 12, 10), felt); h.position.y = .78; g.add(h);
-  const plate = new T.Mesh(new T.CylinderGeometry(.35, .35, .04, 20), M.platterMat); plate.position.set(0, .55, -.35); g.add(plate); g.position.copy(v3(...k)); scene.add(g); }
+  const plate = new T.Mesh(new T.CylinderGeometry(.35, .35, .04, 20), M.platterMat); plate.position.set(0, .55, -.35); g.add(plate); g.position.copy(v3(...k)); scene.add(g); DYN.kint = g; }
 
 // ------------------------------------------------------------ camera (third person, kept inside the tunnel)
 let camPos = v3(doll.x, doll.y - 4, doll.z + 2);
@@ -767,5 +767,15 @@ window.GAME = {S, doll, ENEMIES, floorAt, teleport(x, y, z) { doll.x = x; doll.y
   // film mode: one fixed step, one render, one JPEG frame
   film(on) { S.film = on; document.body.classList.toggle('film', on); started = true; $('intro').hidden = true; },
   shoot(dt, q = .9) { S.time += dt; updateDoll(dt); updateWorld(dt); updateEnemies(dt); updateProj(dt); drawFrame(dt); return renderer.domElement.toDataURL('image/jpeg', q); },
-  ready() { return GEODES.length; }};
+  ready() { return GEODES.length; },
+  // reference shots for image generation: no doll, enemies, NPC or items; brighter, a fixed camera
+  refshot(o) {
+    S.film = true; dollG.visible = false; DYN.kint.visible = false; for (const e of ENEMIES) e.mesh.visible = false; for (const it of L.items) it.mesh.visible = false;
+    if (o.state) o.state(GAME);
+    doll.x = o.cam[0]; doll.y = o.cam[1]; doll.z = o.cam[2] - 1; S.lightT = 0; updateWorld(0);
+    if (S.doorsT === undefined) { hemi.intensity = o.hemi || 1.45; scene.fog.density = o.fog ?? .014; }
+    camera.fov = o.fov || 64; camera.updateProjectionMatrix(); camera.position.copy(v3(...o.cam)); camera.lookAt(v3(...o.at));
+    renderer.render(scene, camera); return renderer.domElement.toDataURL('image/jpeg', .92);
+  },
+  openDoors() { S.lift.z = 0; openDoors(); S.doorsT = 9; }, PIECES, byName};
 })();
