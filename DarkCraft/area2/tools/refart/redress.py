@@ -93,3 +93,60 @@ if __name__ == '__main__':
         print(json.dumps(requests(json.load(open(sys.argv[2])), {int(v) for v in sys.argv[3:]})))
     elif sys.argv[1] == 'pieces':
         print(' '.join(sorted({p for v in BASE.values() for p in v} | {d[0] for d in D.values()})))
+
+# Plate 32 (round 2b): the demo's final reveal. User: "when you open the door you should be in awe of the endless vistas and
+# line of sights of areas you can visit ... you will not be able to travel there yet but i at least want to give the audience
+# a glimpse into what could be". Refs: the round-2 plate 32 (job 1340bb1b) + the user's three diorama photos + Needle Keep +
+# rocks 169-171. Four variants were made (A1, A2 doors framing; B1, B2 at the threshold); B2 was chosen.
+VISTA_REFS = ['job:1340bb1b-d3de-4363-91b7-17895a60ad8a', 'user diorama 1', 'user diorama 2', 'user diorama 3', 'structure_187_needle_keep', 'rocks_169-171']
+VISTA = ("Elden Ring style first-reveal vista, AAA next-gen graphics with Bluepoint Demon's Souls remake fidelity: the final shot of the demo, "
+         "the moment the doors open after hours underground. The camera has stepped forward onto the threshold of the dark stone lift house shown "
+         "in image 1: only the edges of the opened heavy gold doors, root-hung stone jambs, a few guttered candles and the cracked gold-mended plate "
+         "floor frame the sides and bottom of the shot; the floor runs out onto a short mossy stone ledge that ends at a sheer drop, with nothing yet "
+         "connecting it to the lands beyond. The vista fills most of the frame: an endless, breathtaking panorama at colossal scale, many layers of "
+         "depth out to the horizon, a glimpse of a whole world still to come, out of reach for now. Every landform is built from handmade diorama "
+         "craft materials at grand scale (static-grass tufts and flock moss as meadows and forests, cork and bark as cliffs, lichen as trees, glossy "
+         "resin as rivers, waterfalls and turquoise pools, sticks and twine as bridges, carved foam as stone ruins) and reads first as a real world. "
+         "Clear lines of sight to distinct landmarks, each a future destination: in the near distance a mossy gorge spanned by a sagging "
+         "rope-and-stick bridge over a black stream; in the middle distance terraced turquoise pools stepping down grey slate cliffs, a ruined grey "
+         "stone watchtower with a timber ladder on a grassy crag, a layered cork cliff pouring a waterfall into a blue pool; far away a dark "
+         "needle-spired castle keep on a distant peak with one warm lit window, a sun-crowned limestone crag, rolling green hills, dark forests and "
+         "a winding river catching the light; on the horizon hazy blue mountain ranges fading into atmospheric haze under a vast bright sky with "
+         "towering clouds and a warm low sun. Golden light rakes across the ledge, dust drifting in the beams. Awe, release and longing after the "
+         "dark. Empty of characters and creatures. The other images are tabletop craft pieces from our library: take only their materials, forms "
+         "and dressing, never their cutting mats, workbench, jars or label cards. No text, no UI, no watermark, no frame or border: a full-bleed in-game view.")
+
+# Plate 32, final version (round 2c): user: "think how elden ring did it when you exited the starting area for the first time".
+# The beat, in our own terms: dark doors open on blinding light -> a rest point on a cliff ledge (the First Stitch, a crimson
+# pin cushion) -> the land opens: one colossal guiding landmark on the horizon (the Golden Spindle, a world-tree of glowing gold
+# thread; the Deep's mending gold is its root), a looming first stronghold (the Needle Keep, from the user's library), and an
+# open field of ruins, bridges, pools and rivers between. Out of reach in the demo: a glimpse of what could be.
+_STYLE = "Elden Ring style cinematic in-game screenshot, AAA next-gen graphics with Bluepoint Demon's Souls remake fidelity and decay. "
+_WORLD = ("Dominating the far horizon: the Golden Spindle, a colossal world-tree woven from twisted glowing gold thread and gold-mended porcelain, "
+          "taller than the mountains, its vast crown unspooling luminous golden filaments into the clouds and washing the whole sky in warm gold light, "
+          "the unmistakable beacon of this world. In the middle distance on a sheer crag, the Needle Keep: a dark needle-spired castle fortress bristling "
+          "with towers and walkways, one warm lit window, the first great stronghold. On the plain below: a ruined grey chapel among lichen trees, a sagging "
+          "rope-and-stick bridge over a mossy gorge, terraced turquoise pools stepping down slate cliffs, a waterfall, a winding river catching the light, dark "
+          "forests and rolling green meadows; hazy blue mountain ranges beyond under towering clouds. Fine gold seams glint in the cliff rock, running toward "
+          "the Spindle like roots. Out of reach for now: a glimpse of everything still to come. Every landform is built from handmade diorama craft materials "
+          "at colossal scale (static-grass tufts and flock moss as meadows and forests, cork and bark as cliffs, lichen as trees, glossy resin as rivers, "
+          "waterfalls and pools, sticks and twine as bridges, carved foam as stone ruins, gold thread) and reads first as a real world. Empty of characters and "
+          "creatures. The reference images are tabletop craft pieces from our library: take only their materials, forms and dressing, never their cutting mats, "
+          "workbench, jars or label cards. No text, no UI, no watermark, no frame or border: a full-bleed in-game view.")
+REVEAL = {
+ '32a The Doors Open': _STYLE + ("The dark stone lift house at the top of the shaft (image 1), seen from inside as the two heavy gold doors grind open: a blinding wedge of daylight "
+        "floods in across the cracked gold-mended plate floor, dust motes and drifting seed fluff in the beam, guttered candles and amber fungus in the gloom on either "
+        "side, roots hanging from the lintel. Through the widening gap only an overexposed glimpse: a grassy slope rising to a bright sky and, far off in the haze, the "
+        "towering warm golden glow of a colossal tree. The breath before the reveal. Everything is built from handmade diorama craft materials at grand scale and reads "
+        "first as real. Empty of characters and creatures. No text, no UI, no watermark, no frame or border: a full-bleed in-game view."),
+ '32b The First Stitch': _STYLE + ("The first open air of the game. A high grassy cliff ledge just outside a small dark doorway in the rock. In the near foreground at the very edge of "
+        "the cliff stands a rest point: a crimson pin cushion bristling with gold pins on a low mossy stone, a few candle stubs, a frayed red thread tied to a stake "
+        "fluttering in the wind; the ledge ends in a sheer drop. The camera is just behind and above the pin cushion, looking out over a vast, breathtaking open world at "
+        "golden hour, layered out to the horizon. ") + _WORLD,
+ '32c The World Beyond': _STYLE + ("Cinematic establishing shot: the camera floats out over the drop and looks back across a towering mossy cork-and-bark cliff face: high up, a tiny "
+        "dark doorway in the rock opens onto a grassy ledge where a crimson pin cushion rest point with gold pins and candles glows at the lip; and sweeping away beside "
+        "and below it, a vast, breathtaking open world at golden hour, layered out to the horizon. ") + _WORLD,
+}
+REVEAL_REFS = {'32a The Doors Open': ['job:1340bb1b (round-2 plate 32)', 'user diorama 1'],
+               '32b The First Stitch': ['user dioramas 1-3', 'structure_187_needle_keep', 'rocks_169-171', 'paths_01-mid'],
+               '32c The World Beyond': ['user dioramas 1-3', 'structure_187_needle_keep', 'rocks_169-171', 'paths_01-mid']}

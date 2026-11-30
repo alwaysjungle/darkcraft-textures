@@ -20,9 +20,13 @@ L = ['# The Mended Deep: dressed reference plates (round 2)', '',
      '| # | Slice | Place | Library pieces | Dressing |', '|---|---|---|---|---|']
 for i, sl, t, *_ in P:
     piece, dress = redress.D[i]
+    if i == 32: dress = 'Final reveal in three shots (32a doors open, 32b the First Stitch rest point on the cliff edge, 32c the world beyond): the Golden Spindle on the horizon, the Needle Keep, ruins, bridge, pools, river. Earlier doorway versions in vista_variants/.'
     L.append(f'| {i:02d} | {sl} | {t} | {", ".join(dict.fromkeys(redress.BASE[sl] + [piece]))} | {dress} |')
 L += ['', '## Full prompts', '']
 for i, sl, t, *_ in P:
+    if i == 32:
+        for k, v in redress.REVEAL.items(): L += [f'**{k}** (refs: {", ".join(redress.REVEAL_REFS[k])})', '', v, '']
+        continue
     L += [f'**{i:02d} {t}**', '', req[i]['params']['prompt'], '']
 open(out + '/INDEX.md', 'w').write('\n'.join(L))
 print(len(arts), 'plates')
