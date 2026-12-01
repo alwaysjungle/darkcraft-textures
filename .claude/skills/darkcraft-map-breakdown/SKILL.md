@@ -64,6 +64,12 @@ The user wrote this process for Area 1, so convert it to the plate in hand. Its 
 
 **Foundation-only handoff:** steps 1–6 plus the material-to-plan assignments from step 9.
 
+**Lessons from Plate 01's final pass** (each one caught by step 10's close-ups, not by the numbers):
+- **Pieces split by a step.** If traced floor pieces straddle a step the plan inferred from the art (a bench or lip edge), re-read that edge through the matched camera and record it (D11). Don't bend or lift the pieces: a lifted slab shows tall sides from the plate camera.
+- **Free props from the trace.** Where the plan fixes only a prop's mark, build each part (fungus cap, root strand) where its camera ray meets the built surface. Take widths from the angle between the edge rays, not from `dist / f`, which understates widths near the frame edges.
+- **A shaft's light must start inside the shaft.** If a throat or chimney is added above an opening, the beam's source has to stand over the throat's own opening or the throat shadows it. Forward-scattering haze (anisotropy 0.7) hides a beam seen from the side. Use about 0.3, and light-link a haze-only beam to the column so the beam reads without over-lighting the floor.
+- **Clay caps stop at openings.** Cast relief caps against the shell without the throat or sky, so a rim stays clean instead of breaking into fragments against the bright sky.
+
 ## The pipeline
 
 Run the methods in four phases. A phase can be partly skipped when its inputs don't exist: say which, and why.
