@@ -218,8 +218,16 @@ for s in ST['stones']:
         t = float(np.clip(side * mpp * 1.3, 0.03, 0.10 if kind == 'floor plate' else 0.08)); proud = 0.0
         if kind in ('heap shard', 'loose shard'): proud = float(np.clip(shadow * mpp * 0.6, 0.0, 0.10))
         if kind == 'pebble': t = float(np.clip(math.sqrt(area) * mpp * 0.45, 0.04, 0.16))
-        top, bot = [], []
-        for i in ok:
+        top, bot = [], []; fz = [floor_z(Hh[i][0].x, Hh[i][0].y) for i in ok]
+        if max(fz) - min(fz) > 0.15 and kind == 'floor plate':   # straddles the bench or lip edge: one flat slab at the centre's support
+            dc = Vector(rays([s['centroid']])[0]); tc = 0.0
+            while tc < 60 and (CW + dc * tc).z > floor_z((CW + dc * tc).x, (CW + dc * tc).y): tc += 0.01
+            zc = floor_z((CW + dc * tc).x, (CW + dc * tc).y) + t
+            for i in ok:
+                d = Vector(D[i]); q = CW + d * ((zc - CW.z) / d.z); top.append(q); bot.append(Vector((q.x, q.y, min(zc - t - 0.03, floor_z(q.x, q.y) - 0.03))))
+            relief_log.setdefault('_flattened', []).append(s['id'])
+        else:
+          for i in ok:
             q = ray_offset(D[i], t + proud, Hh[i][2]); top.append(q); bot.append(Vector((q.x, q.y, floor_z(q.x, q.y) - 0.03)))
         n = len(top); A = sum((top[i].x * top[(i + 1) % n].y - top[(i + 1) % n].x * top[i].y) for i in range(n))
         if A < 0: top.reverse(); bot.reverse()
@@ -276,9 +284,12 @@ for cid in ('C1', 'C2', 'C3'):
     lo = bpy.data.objects.new(f'{cid} candle light', li); lo.location = (x, y, z + .42); C_LIGHT.objects.link(lo)
 for fid in ('F1', 'F2'):
     p, n = near_wall(marks[fid]['at']); zf = ground(*marks[fid]['at'])
+    on_step = marks[fid].get('on') == 'floor'
+    if on_step:   # grows from the bench's front face (y 18) below the mark, facing the room, between floor and bench top
+        n = np.array([0.0, 1.0]); p = np.array([marks[fid]['at'][0], 18.0]); zf = Z0
     for j in range(7):
-        q = p - n * (0.15 + .05 * (j % 3)); tg = np.array([-n[1], n[0]]) * random.uniform(-.35, .35)
-        o = prim('primitive_cylinder_add', f'{fid} amber fungus cap', vertices=20, radius=random.uniform(.14, .30), depth=.05, location=(q[0] + tg[0], q[1] + tg[1], zf + .15 + j * .10))
+        q = p - n * (0.12 + .05 * (j % 3)); tg = np.array([-n[1], n[0]]) * random.uniform(-.35, .35); hz = zf + (0.08 + j * 0.055 if on_step else 0.15 + j * 0.10)
+        o = prim('primitive_cylinder_add', f'{fid} amber fungus cap', vertices=20, radius=random.uniform(.14, .30), depth=.05, location=(q[0] + tg[0], q[1] + tg[1], hz))
         o.scale = (1, .6, 1); o.rotation_euler = (random.uniform(-.2, .2), 0, math.atan2(n[1], n[0]))
     li = bpy.data.lights.new(f'{fid} fungus glow', 'POINT'); li.energy = 40; li.color = (1, .55, .15); lo = bpy.data.objects.new(f'{fid} fungus glow', li)
     q = p - n * .55; lo.location = (q[0], q[1], zf + .45); C_LIGHT.objects.link(lo)
