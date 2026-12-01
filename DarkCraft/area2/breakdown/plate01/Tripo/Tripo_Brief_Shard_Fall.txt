@@ -1,0 +1,35 @@
+DARK CRAFT · AREA 2 · PLATE 01 "THE SHARD FALL" · LEVEL ASSET BRIEF FOR TRIPO
+
+WHAT THIS IS
+A natural cave chamber in a dark-fantasy game. The world is handmade craft materials at grand scale: fired red clay, cream porcelain plates glued back together with gold seams (kintsugi), brass wire and beeswax. The tone is ancient, ruined and heavy, never cute. Image 00 shows the style. Images 01-12 are crops of each asset in the scene, and their file names match the asset names below. Take shape and material from the crops; ignore their lighting and backgrounds.
+
+RULES FOR EVERY ASSET
+- Real-world scale in metres (the player doll is 1.2 m tall). Pivot at the bottom centre, resting on Y = 0. Y-up.
+- One asset per model: no ground plane, no base plate, no background, no characters (the husk is a lifeless prop with no rig).
+- Watertight and game-ready. Hero pieces 15-30k triangles, small props 2-8k.
+- PBR textures at 2K: base colour, normal, roughness (plus emissive where noted). No lighting baked into the colour.
+- Surface detail: chips, grime, dust, fine cracks and gold seam lines. The decay should look like it has been there for centuries.
+- Export: GLB.
+
+BASE COLOURS (unlit; the art is darker because it's candle-lit)
+fired red clay: warm brick red-brown with darker strata bands · porcelain: aged cream with grey grime · gold seams: worn gold, slightly glossy · brass: dull brass with green patina in crevices · beeswax: honey cream
+
+ASSETS
+01 SF_ShardHeap: a mound of broken cream porcelain plates and gold-mended shards over grit. 4.4 m across, 1.2 m high. The top 1.6 m is flattened enough to stand on (the player lands here).
+02 SF_FloorPlates: a set of 6 flat broken plate fragments with thin gold seams, each 0.6-1.2 m across and 0.06 m thick, to scatter and tile across the floor. Make each one a separate mesh.
+03 SF_ClayWall_Module: a natural cave wall section of layered red clay strata, with an undercut base, brass wire veins and gold seam cracks. 4 m wide, 6 m tall, 1.5 m deep. Keep the side edges' profiles similar so modules chain. The back can be flat because it's hidden.
+03b SF_ClayWall_Corner: the same material as an inside corner, rounded with no sharp seam. 4 x 4 m footprint, 6 m tall.
+04 SF_ClayLedge_Bench: a low eroded clay ledge with a walkable, roughly flat top. 2 m deep, 0.5 m high, 2 m long. Also make an L-corner version.
+05 SF_Outcrop: a big clay boulder outcrop with layered strata. 3 m wide, 2 m deep, 3 m tall.
+06 SF_ExitArch: a natural tunnel mouth in red clay with ragged edges. Clear opening 4 m wide x 3.5 m tall, wall thickness 1.5 m. Optional cobweb strands across the upper corners.
+07 SF_AlcoveArch: a smaller blind recess with a closed back. Opening 3.4 m wide x 2.6 m tall, 1.6 m deep.
+08 SF_SkyRim: a 6 x 6 m ceiling slab, 1 m thick, with a ragged 4 x 4 m hole in the middle. The edge of the hole is crazed (fine crackle) and lighter in tone.
+08b SF_HangingRoots: a cluster of pale dry roots hanging 3 m down from a 2 m spread. Separate from the rim so it can be placed freely.
+09 SF_CandleCluster: 3-5 guttered beeswax candle stubs with wax runs on a small clay lump, 0.35 m tall. Emissive flame cards are optional.
+10 SF_AmberFungus: a cluster of glossy amber shelf fungus growing out of clay, 0.5 m wide. Add an emissive mask on the fungus caps for a soft amber glow.
+11 SF_BrassWireFrame: two clay strips set with rows of brass pegs, with brass wires strung taut and crossing between them. 3 m wide x 1.5 m tall. It mounts on a wall.
+12 SF_DollHusk: an empty, faceless burlap doll husk lying slumped, 1.1 m long. Coarse knit texture, torn seams, dusty. Prop only, no face, no rig.
+13 SF_RubbleLip: a low strip of shard rubble 1.4 m x 4 m x 0.3 m, walkable.
+
+PRIORITY IF TIME IS SHORT
+01 ShardHeap, 03 ClayWall_Module, 06 ExitArch, 02 FloorPlates, 08 SkyRim, then the props.
