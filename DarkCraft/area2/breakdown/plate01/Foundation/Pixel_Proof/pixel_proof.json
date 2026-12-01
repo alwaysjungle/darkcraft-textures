@@ -1,0 +1,160 @@
+{
+ "pixel": [
+  1137,
+  1407
+ ],
+ "why": "gold seam between two mended plates (J0262, S0120 / S0122)",
+ "region": {
+  "id": "R0349",
+  "class": "terrain",
+  "name": "gold seam band, cell r6c5"
+ },
+ "stone": null,
+ "rgb8": [
+  145,
+  94,
+  41
+ ],
+ "hex": "#915E29",
+ "decoders_agree": true,
+ "decoders": {
+  "opencv": [
+   145,
+   94,
+   41
+  ],
+  "pillow": [
+   145,
+   94,
+   41
+  ],
+  "hand_png_unfilter": [
+   145,
+   94,
+   41
+  ]
+ },
+ "raster_byte_offset": 11619603,
+ "png": {
+  "ihdr": {
+   "width": 2752,
+   "height": 1536,
+   "bit_depth": 8,
+   "colour_type": 2,
+   "bytes_per_pixel": 3
+  },
+  "idat_bytes": 8780930,
+  "inflated_bytes": 12682752,
+  "row": 1407,
+  "row_filter": {
+   "byte": 0,
+   "name": "None"
+  },
+  "row_offset_in_inflated_stream": 11617599,
+  "pixel_byte_offset_in_row": 3411,
+  "channels": {
+   "R": {
+    "left_a": 167,
+    "above_b": 153,
+    "upper_left_c": 170,
+    "prediction": 0,
+    "stored_filtered_byte": 145,
+    "recovered": 145
+   },
+   "G": {
+    "left_a": 112,
+    "above_b": 102,
+    "upper_left_c": 115,
+    "prediction": 0,
+    "stored_filtered_byte": 94,
+    "recovered": 94
+   },
+   "B": {
+    "left_a": 56,
+    "above_b": 49,
+    "upper_left_c": 59,
+    "prediction": 0,
+    "stored_filtered_byte": 41,
+    "recovered": 41
+   }
+  },
+  "rgb": [
+   145,
+   94,
+   41
+  ]
+ },
+ "mesh": {
+  "triangle_id": 26201,
+  "vertices": [
+   {
+    "id": 5446,
+    "xy": [
+     1122.0,
+     1386.0
+    ],
+    "rgb": [
+     111,
+     104,
+     98
+    ]
+   },
+   {
+    "id": 5606,
+    "xy": [
+     1144.0,
+     1408.0
+    ],
+    "rgb": [
+     68,
+     48,
+     23
+    ]
+   },
+   {
+    "id": 5447,
+    "xy": [
+     1122.0,
+     1408.0
+    ],
+    "rgb": [
+     102,
+     83,
+     68
+    ]
+   }
+  ],
+  "barycentric": [
+   0.045455,
+   0.681818,
+   0.272727
+  ],
+  "interpolated_rgb": [
+   79.227,
+   60.091,
+   38.682
+  ],
+  "rounded_base": [
+   79,
+   60,
+   39
+  ],
+  "signed_residual": [
+   66,
+   34,
+   2
+  ],
+  "base_plus_residual": [
+   145,
+   94,
+   41
+  ]
+ },
+ "mesh_restores_rgb8": true,
+ "band_width_px": {
+  "chromatic_run_across_seam": 17,
+  "seam_art_median_px": 25.0
+ },
+ "source_sha256": "23afcfc31bf4754faa06f28496b9398254580bfe97af852df95e348324536ed2",
+ "format": "PNG, 8-bit RGB, non-interlaced (the native reference; no JPEG stage)"
+}

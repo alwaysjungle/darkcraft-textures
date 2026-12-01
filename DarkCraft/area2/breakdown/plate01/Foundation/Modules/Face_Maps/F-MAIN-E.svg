@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 369" width="236" height="369"><rect width="100%" height="100%" fill="#1c1a18"/>
+<text x="10" y="22" fill="#ece6dc" font-family="sans-serif" font-size="16">F-MAIN-E · mended floor, east quarter (route to R01) · local (x east, y north) · 1 u = 60 px</text>
+<polygon id="S0001" data-kind="loose shard" fill="#3fae66" fill-opacity="0.35" stroke="#3fae66" stroke-width="1.5" points="192.2,334.6 192.2,332.7 199.1,334.6 200.4,332.9 195.2,327.0 193.9,320.6 197.0,318.7 194.2,313.9 196.7,304.4 192.5,299.6 194.8,294.4 202.1,295.5 201.8,289.3 205.6,280.1 198.6,274.4 198.2,272.5 178.0,258.5 155.9,254.9 150.1,265.0 155.3,272.9 169.0,283.0 171.9,287.7 164.8,306.8 166.0,313.7"/>
+<text x="186.1" y="298.7" fill="#fff" font-size="9" font-family="monospace">S0001</text>
+<polygon id="S0005" data-kind="heap shard" fill="#c79a1e" fill-opacity="0.35" stroke="#c79a1e" stroke-width="1.5" points="145.0,176.4 137.1,171.7 135.8,168.8 125.5,162.7 124.9,163.7 114.7,162.2 113.8,165.7 117.8,169.6 45.7,127.4 56.5,135.8 50.5,133.6 30.0,124.0 125.7,189.0 130.3,189.1 135.8,192.7 145.5,195.1 149.5,186.8 147.5,184.9 149.1,182.4"/>
+<text x="114.8" y="167.5" fill="#fff" font-size="9" font-family="monospace">S0005</text>
+<polygon id="S0015" data-kind="heap shard" fill="#c79a1e" fill-opacity="0.35" stroke="#c79a1e" stroke-width="1.5" points="169.4,323.5 146.2,304.8 146.2,306.5 142.9,304.7 141.7,308.0 151.4,316.7 146.4,320.3 146.4,326.4 143.0,328.0 156.1,339.0 161.2,337.0 165.2,338.5 171.1,327.5 168.6,324.5"/>
+<text x="154.0" y="321.8" fill="#fff" font-size="9" font-family="monospace">S0015</text>
+<polygon id="S0024" data-kind="loose shard" fill="#3fae66" fill-opacity="0.35" stroke="#3fae66" stroke-width="1.5" points="115.5,38.6 104.7,33.2 104.9,32.2 100.0,30.3 96.5,34.2 95.2,33.7 94.8,31.4 93.4,30.9 84.8,30.0 84.2,31.3 85.4,32.3 83.0,34.0 85.1,42.7 82.9,44.4 84.2,45.0 89.6,43.0 96.4,48.1 103.8,51.2 104.6,49.4 100.2,46.4 107.6,43.0 108.7,40.7 111.7,40.9 115.1,39.5"/>
+<text x="97.2" y="38.6" fill="#fff" font-size="9" font-family="monospace">S0024</text>
+<polygon id="S0026" data-kind="heap shard" fill="#c79a1e" fill-opacity="0.35" stroke="#c79a1e" stroke-width="1.5" points="90.1,76.2 94.7,76.1 95.6,74.3 93.8,71.8 92.9,67.4 93.9,65.6 90.4,63.5 86.8,58.5 84.5,56.9 84.2,54.1 77.9,51.3 75.2,51.1 75.7,55.7 71.2,59.0 79.6,66.2 84.9,74.3"/>
+<text x="85.7" y="63.9" fill="#fff" font-size="9" font-family="monospace">S0026</text>
+</svg>

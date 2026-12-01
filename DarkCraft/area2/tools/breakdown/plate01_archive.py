@@ -1,0 +1,62 @@
+"""Plate 01 Shard Fall, process step 10: archive the plate.
+
+Writes  DarkCraft/complete levels/Area 2 - The Mended Deep/Plate 01 - The Shard Fall/
+          Plate 01 - The Shard Fall.zip   (editable .blend + textures, source code, measurements, plan, reference, renders, inspector)
+          Plate 01 - The Shard Fall.jpg   (full-resolution final render, beside the ZIP)
+Mirror of  E:\\Dark Craft\\complete levels\\Area 2 - The Mended Deep\\Plate 01 - The Shard Fall\\  on the studio PC.
+The library textures are 39-47 MB masters; the archive carries 2048 px copies and the .blend inside the ZIP points at them.
+"""
+import os, sys, json, shutil, zipfile, tempfile, glob, cv2
+HERE = os.path.dirname(os.path.abspath(__file__)); AREA = os.path.dirname(os.path.dirname(HERE)); REPO = os.path.dirname(os.path.dirname(AREA))
+B = os.path.join(AREA, 'breakdown', 'plate01'); F = os.path.join(B, 'Foundation')
+DEST = os.path.join(REPO, 'DarkCraft', 'complete levels', 'Area 2 - The Mended Deep', 'Plate 01 - The Shard Fall'); NAME = 'Plate 01 - The Shard Fall'
+
+def main():
+    os.makedirs(DEST, exist_ok=True); tmp = tempfile.mkdtemp(); root = os.path.join(tmp, NAME); os.makedirs(root)
+    def put(src, rel):
+        d = os.path.join(root, rel); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy2(src, d)
+    final = os.path.join(B, 'Views', 'Blender_Plate_Camera_final.png')
+    # 1. editable .blend with every image copied beside it (library masters resized to 2048 px)
+    import bpy
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(B, 'Build', 'Plate01_Shard_Fall.blend')); tex = os.path.join(root, 'Blender', 'textures'); os.makedirs(tex, exist_ok=True)
+    for im in bpy.data.images:
+        if not im.filepath: continue
+        src = bpy.path.abspath(im.filepath); name = os.path.basename(src)
+        if not os.path.exists(src): continue
+        if os.path.getsize(src) > 12e6:
+            a = cv2.imread(src, cv2.IMREAD_UNCHANGED); s = 2048 / max(a.shape[:2]); a = cv2.resize(a, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+            name = os.path.splitext(name)[0] + '_2k.jpg'; cv2.imwrite(os.path.join(tex, name), a, [cv2.IMWRITE_JPEG_QUALITY, 92])
+        else: shutil.copy2(src, os.path.join(tex, name))
+        im.filepath = '//textures/' + name
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(root, 'Blender', 'Plate01_Shard_Fall.blend'), relative_remap=False, copy=True)
+    # 2. source code
+    for p in sorted(glob.glob(os.path.join(HERE, '*.py')) + glob.glob(os.path.join(HERE, '*.js'))): put(p, os.path.join('Source', 'tools', 'breakdown', os.path.basename(p)))
+    for p in ('build_level.py', 'paper_map.py'): put(os.path.join(AREA, 'tools', p), os.path.join('Source', 'tools', p))
+    put(os.path.join(REPO, '.claude', 'skills', 'darkcraft-map-breakdown', 'scripts', 'breakdown.py'), os.path.join('Source', 'skill', 'breakdown.py'))
+    # 3. measurements
+    for rel in ('Stones/stones.json', 'Stones/stone_ids.png', 'Stones/Overlay.jpg', 'Regions/regions.json', 'Regions/regions.npz', 'Regions/Reconstruct_check.json',
+                'Regions/Regions_overlay.jpg', 'Plan/Scene_to_Plan.json'):
+        put(os.path.join(F, rel), os.path.join('Measurements', rel))
+    for p in glob.glob(os.path.join(B, 'Build', 'Checks', '*.json')) + glob.glob(os.path.join(B, 'Build', 'Source', 'data', '*.json')): put(p, os.path.join('Measurements', 'Checks', os.path.basename(p)))
+    # 4. plan
+    shapes = json.load(open(os.path.join(AREA, 'paper', 'shapes.json')))
+    os.makedirs(os.path.join(root, 'Plan'), exist_ok=True); json.dump({'Shard Fall': shapes['Shard Fall']}, open(os.path.join(root, 'Plan', 'shapes_Shard_Fall.json'), 'w'), indent=1)
+    for rel in ('Plan/plan.json', 'Plan/Plan_Detail.png', 'Plan/Scene_on_Plan.png'): put(os.path.join(F, rel), os.path.join('Plan', os.path.basename(rel)))
+    put(os.path.join(AREA, 'paper', 'sheet_1_S1.png'), os.path.join('Plan', 'sheet_1_S1.png'))
+    # 5. reference, renders, inspector (opens from the folder: it reads Reference/ next to it)
+    put(os.path.join(F, 'Reference', 'Plate01_Shard_Fall.png'), os.path.join('Reference', 'Plate01_Shard_Fall.png'))
+    put(os.path.join(F, 'Inspect.html'), 'Inspect.html')
+    for p in glob.glob(os.path.join(B, 'Views', 'Blender_*.png')) + glob.glob(os.path.join(B, 'Views', 'Compare_*.jpg')): put(p, os.path.join('Renders', os.path.basename(p)))
+    readme = open(os.path.join(B, 'README.md')).read(); open(os.path.join(root, 'README.md'), 'w').write(readme)
+    # zip + full-resolution JPG beside it
+    zp = os.path.join(DEST, NAME + '.zip')
+    with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for d, _, fs in os.walk(root):
+            for f_ in sorted(fs): p = os.path.join(d, f_); z.write(p, os.path.relpath(p, tmp))
+    cv2.imwrite(os.path.join(DEST, NAME + '.jpg'), cv2.imread(final), [cv2.IMWRITE_JPEG_QUALITY, 95])
+    shutil.rmtree(tmp)
+    print(json.dumps({'zip': zp, 'zip_mb': round(os.path.getsize(zp) / 1e6, 1), 'jpg': os.path.join(DEST, NAME + '.jpg'),
+                      'jpg_px': list(cv2.imread(os.path.join(DEST, NAME + '.jpg')).shape[1::-1])}))
+
+if __name__ == '__main__':
+    main()

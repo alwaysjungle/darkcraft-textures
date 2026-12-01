@@ -31,6 +31,39 @@ Generated art is not metric. A camera fitted from plan landmarks gives a consist
 
 The worked case is in `DarkCraft/area2/breakdown/plate01/` and `DarkCraft/area2/tools/breakdown/plate01_*.py`.
 
+**The matched camera (process step 6) makes the bearings trustworthy.** Fit it only to the plan's *fixed* features (exit jambs at floor and head, the spawn node, the sky-hole centre). Keep it inside the room and under the roof, and let yaw, pitch, roll, focal length and **lens shift** go free. Plate 01: RMS 15.9 px over 2752 px, versus 95 px without shift. Don't add art-derived features (alcoves, outcrops, props) as landmarks: they are outputs of the fit, so re-read them through it and write them back to the plan. The art may still disagree on depth (Plate 01's south and west walls read 3–5 u inside the plan): record that, keep the plan, and use the art only for bearings there. Keep the unseen walls next to the camera from bulging into its view.
+
+## The map build process (12 steps): the user's current process
+
+Use these 12 steps for any plate, from a single prop or passage to a full room or landmark. Start from:
+- the plate ID;
+- its written plan;
+- the dimensioned 2D drawing and sections;
+- the current reference images.
+
+For a revision, record which version is being patched and what prompted the change.
+
+**The written plan and dimensioned drawings control the space.** They set the footprint, floor levels, routes, connections, headroom and gameplay anchors. The art guides construction character, materials, dressing, lighting and atmosphere. Record which details are observed in the art and which are inferred.
+
+The user wrote this process for Area 1, so convert it to the plate in hand. Its "pieces" may be stones, timbers, slabs, metalwork, terrain edges or prop parts. Its anchors are the plate's nodes and links. The effects to build are its own. Its folder sits under the map it belongs to. The worked case is Area 2, Plate 01 (`DarkCraft/area2/breakdown/plate01/`, scripts `DarkCraft/area2/tools/breakdown/plate01_*.py`).
+
+| # | Step | Save | Plate 01 practice |
+|---|---|---|---|
+| 1 | **Break the reference into code.** Trace the pieces that matter. Give each a stable ID and record its native-pixel outline, surface detail, junctions, cracks and seam widths. Use open paths where an edge disappears, and mark occlusion and uncertainty. | Source image, editable outline overlay (SVG), numerical geometry | `plate01_stones.py`. Seams are measured on the Voronoi line between neighbours, both as traced and as the art draws them (strongest edge on each side). |
+| 2 | **Review the traces against the art** in the clickable inspector at full size. Correct missed pieces, misplaced boundaries and bad seams, and keep unresolved candidates identifiable. Where an inset, haze or object hides the scene, use a cleaner reference; failing that, continue the courses, grain, wear and relief across the blind spot. | Reviewed overlay, inspector, notes on unresolved or inferred edges | `Foundation/Inspect.html`. Fixes are code, not hand edits: a gap fill, a half-max edge snap, and returning pockets to their stone. Blind spots are inpainted from their surroundings. |
+| 3 | **Register the plate to the written and 2D plans.** Record footprints, elevations, sections, openings, approach, exit and adjacent links, plus rewards, gates, shortcuts and state changes. Overlay a plan wireframe on the art, and call the camera schematic until it is fitted. | Registered plan and sections, route and feature coordinates, art-to-plan comparison | `plate01_scene_plan.py` and the matched camera (see above). Every piece is cast onto its plan surface. |
+| 4 | **Encode the rest of the reference.** Label terrain, props, materials, effects, background and insets. Keep the exact source RGB separate from the appearance measurements. Save the image-plane colour mesh and its signed residual, then rebuild the source in Python and compare every pixel. | Region data, appearance fields, colour mesh, residual, decoder, reconstruction result | `plate01_regions.py`, plus methods 5–7 (`breakdown.py optics/mesh`). |
+| 5 | **Prove one pixel end to end.** Pick a seam, boundary or feature pixel and record its region ID, RGB8, hex, mesh triangle, interpolated colour and signed residual. For the PNG, also record the scanline filter, the channel predictions and the stored filtered bytes. Check that both decoding paths agree, and measure the local band width. | Proof image, numeric record, runnable example | `plate01_pixel_proof.py` |
+| 6 | **Shape the space and divide it into modules:** floor patches, wall runs, ceilings, openings and landmark parts. Record each module's dimensions, local axes, adjoining edges and receiving faces. Give natural ground varied cross-sections, and carry its dressing with any shape change. Hold the plan's links and anchors. | Module plan, editable face maps, shape-change record | `plate01_modules.py` |
+| 7 | **Build the editable 3D scene** (the user's offline RTX 3090; a cloud session uses its CPU and says so). Fit the coded outlines onto their module faces and keep their source IDs. Take depth from exposed sides and shadows. Carry the construction round unseen surfaces, and flag inferred depths and shapes. | Scene, build scripts, source-to-face mapping, asset dependencies | `plate01_blender.py`. Floor pieces sit where their camera ray stands at their height; clay is a relief cap. Objects carry `source_id`, `module_face` and `inferred`. |
+| 8 | **Match the camera and inspect the space.** Fit the camera to landmarks, silhouettes and framing. Check north-up, section and player-eye views for footing, clearance, floating objects and intersections. Probe the route, branches and returns, and the gates in their states. For a shape patch, compare old and new footprints. | Camera fit, review views, route and clearance checks | Fit on fixed plan features only, with lens shift. Probes run on walkable geometry only. |
+| 9 | **Apply materials, lighting and atmosphere.** Write the material list with each material's source, receiving surfaces and use. Keep continuity across modules, add the plate's weathering, light and atmosphere, and check unseen returns from an oblique view. | Material list, plan assignments, textures, lighting and effects | Projected de-lit albedo where a surface faces the plate camera. Elsewhere, its low-frequency colour times library detail. |
+| 10 | **Preview, compare and correct.** Reference on the left, Blender on the right, full frame and matched close-ups. Correct outlines, seams, relief, texture scale, lighting and occlusion. Trace one rendered pixel to its hit mesh, face, world position and source or material. | Comparison, rendered-pixel proof, corrected scene | `plate01_compare.py` (region colour difference, edge alignment, SSIM, seam widths) |
+| 11 | **Render and verify the review set.** The matched view at native resolution, plus: the full comparison, an elevated cutaway, opposing walking-height views, four sides, sections and a north-up route map. For a traversable plate, a looping north-up GIF over the rendered floor, labelled with approach, exit, direction, gates, pickups and turn-backs, with the outbound and return legs drawn differently. | Full-resolution renders beside the assembled review views | Render set and GIF from `plate01_blender.py --final` and `plate01_review.py` |
+| 12 | **Archive the plate.** ZIP the scene, scripts, references, plan and sections, trace and module data, materials, pixel proofs, inspectors and renders. Verify the ZIP and put a full-resolution ID JPG beside it. For a patch, keep the previous verified revision. | Verified ZIP, ID JPG, README that opens the key files and records the decisions | `complete levels/<Area N - Map>/Plate NN - Name/`, mirroring `E:\Dark Craft\complete levels\...` (a new map gets its own folder) |
+
+**Foundation-only handoff:** steps 1–6 plus the material-to-plan assignments from step 9.
+
 ## The pipeline
 
 Run the methods in four phases. A phase can be partly skipped when its inputs don't exist: say which, and why.
@@ -79,6 +112,18 @@ Plate NN - Name/
       Modular_Plan/ Modules.json  Module_Faces.svg  Index.html
   Build/  Source/data/ (clean_detail.json, clean_camera_fit.json)   Checks/Plan_checks.json
   Views/  Standard_Views.jpg  North_Up_Route.png  Clean_Comparison.png  Renders/Cutaway.png
+```
+
+The 10-step process adds these (Plate 01 layout):
+
+```
+Foundation/  Inspect.html   Stones/ (stones.json, stone_ids.png, Overlay.jpg)   Regions/ (regions.json, regions.npz, Reconstruct_check.json)
+             Plan/ (Scene_to_Plan.json, Scene_on_Plan.png)
+Build/       Plate01_*.blend   Textures/ (albedo_proj.png, gold_proj.png, detail_proj.png)   Source/data/matched_camera.json
+             Checks/ (Blender_checks.json, Compare_<tag>.json, index_pass.png, calib_*.png)
+Views/       Blender_Plate_Camera_{preview,final}.png  Blender_Reverse.png  Blender_Southwest_Low.png  Blender_Top_North_Up.png
+             Compare_<tag>_full.jpg  Compare_<tag>_closeups.jpg
+complete levels/<Area N - Map>/Plate NN - Name/   Plate NN - Name.zip   Plate NN - Name.jpg
 ```
 
 `references/data_contracts.md` gives the JSON shape of each file. Match the original field names whenever the E: drive files are available.
