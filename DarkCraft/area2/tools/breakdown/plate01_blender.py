@@ -177,7 +177,7 @@ def bvh_of(objs):
     for o in objs:
         mw = o.matrix_world; off = len(V); V += [mw @ v.co for v in o.data.vertices]; P += [[off + i for i in p.vertices] for p in o.data.polygons]
     return BVHTree.FromPolygons(V, P)
-BVH_FLOOR = bvh_of([floor]); BVH_WALLS = bvh_of([walls, roof, tunnel, outcrop, rim_lip])
+BVH_FLOOR = bvh_of([floor]); BVH_WALLS = bvh_of([walls, roof, tunnel, outcrop, rim_lip]); BVH_CLAY = bvh_of([walls, roof, tunnel, outcrop])   # clay caps stop at the sky hole's edge (D8)
 
 # ================================================================== traced stones -> geometry (silhouettes from the matched camera)
 def rays(uv): return CAMLIB.rays(CM, np.asarray(uv, float))
@@ -218,13 +218,11 @@ for s in ST['stones']:
         t = float(np.clip(side * mpp * 1.3, 0.03, 0.10 if kind == 'floor plate' else 0.08)); proud = 0.0
         if kind in ('heap shard', 'loose shard'): proud = float(np.clip(shadow * mpp * 0.6, 0.0, 0.10))
         if kind == 'pebble': t = float(np.clip(math.sqrt(area) * mpp * 0.45, 0.04, 0.16))
-        top, bot = [], []; fz = [floor_z(Hh[i][0].x, Hh[i][0].y) for i in ok]
-        if max(fz) - min(fz) > 0.15 and kind == 'floor plate':   # straddles the bench or lip edge: one flat slab at the centre's support
-            dc = Vector(rays([s['centroid']])[0]); tc = 0.0
-            while tc < 60 and (CW + dc * tc).z > floor_z((CW + dc * tc).x, (CW + dc * tc).y): tc += 0.01
-            zc = floor_z((CW + dc * tc).x, (CW + dc * tc).y) + t
+        top, bot = [], []; fz = np.array([floor_z(Hh[i][0].x, Hh[i][0].y) for i in ok])
+        if kind == 'floor plate' and np.max(np.abs(np.diff(np.r_[fz, fz[:1]]))) > 0.25:   # straddles the bench or lip step: an even slab on the level most of its outline sits on
+            zc = (fz.min() if np.mean(fz < (fz.min() + fz.max()) / 2) >= 0.5 else fz.max()) + t
             for i in ok:
-                d = Vector(D[i]); q = CW + d * ((zc - CW.z) / d.z); top.append(q); bot.append(Vector((q.x, q.y, min(zc - t - 0.03, floor_z(q.x, q.y) - 0.03))))
+                d = Vector(D[i]); q = CW + d * ((zc - CW.z) / d.z); top.append(q); bot.append(q - Vector((0, 0, t + 0.03)))
             relief_log.setdefault('_flattened', []).append(s['id'])
         else:
           for i in ok:
@@ -244,7 +242,7 @@ for s in ST['stones']:
         gx, gy = np.meshgrid(np.arange(x0 + g / 2, x1, g), np.arange(y0 + g / 2, y1, g)); gp = np.c_[gx.ravel(), gy.ravel()]
         pth = Path(np.array(s['outline'], float)); gp = gp[pth.contains_points(gp, radius=-g * 0.35) if len(gp) else np.zeros(0, bool)]
         P2 = np.r_[o, gp]; ed = np.r_[np.zeros(len(o)), [edt[int(min(max(q[1] - y0, 0), y1 - y0 - 1)), int(min(max(q[0] - x0, 0), x1 - x0 - 1))] for q in gp]]
-        D, Hh = cast(BVH_WALLS, P2)
+        D, Hh = cast(BVH_CLAY, P2)
         if sum(h is not None for h in Hh) < 6: continue
         dist = float(np.median([h[2] for h in Hh if h is not None])); mpp = dist / FPX; R = 0.35 * math.sqrt(area)
         depth = float(np.clip(0.12 + s['relief']['shadow_px'] * mpp * 2.0 + 0.04 * math.sqrt(area) * mpp, 0.12, 0.75))
@@ -282,19 +280,33 @@ for cid in ('C1', 'C2', 'C3'):
         f = prim('primitive_uv_sphere_add', f'{cid} flame', segments=10, ring_count=8, radius=.018, location=(x + dx, y + dy, z + hgt + .035)); f.scale = (1, 1, 2.6)
     li = bpy.data.lights.new(f'{cid} candle light', 'POINT'); li.energy = 40; li.color = (1.0, 0.55, 0.24); li.shadow_soft_size = 0.04
     lo = bpy.data.objects.new(f'{cid} candle light', li); lo.location = (x, y, z + .42); C_LIGHT.objects.link(lo)
-for fid in ('F1', 'F2'):
-    p, n = near_wall(marks[fid]['at']); zf = ground(*marks[fid]['at'])
-    on_step = marks[fid].get('on') == 'floor'
-    if on_step:   # grows from the bench's front face (y 18) below the mark, facing the room, between floor and bench top
-        n = np.array([0.0, 1.0]); p = np.array([marks[fid]['at'][0], 18.0]); zf = Z0
-    for j in range(7):
-        q = p - n * (0.12 + .05 * (j % 3)); tg = np.array([-n[1], n[0]]) * random.uniform(-.35, .35); hz = zf + (0.08 + j * 0.055 if on_step else 0.15 + j * 0.10)
-        o = prim('primitive_cylinder_add', f'{fid} amber fungus cap', vertices=20, radius=random.uniform(.14, .30), depth=.05, location=(q[0] + tg[0], q[1] + tg[1], hz))
-        o.scale = (1, .6, 1); o.rotation_euler = (random.uniform(-.2, .2), 0, math.atan2(n[1], n[0]))
-    li = bpy.data.lights.new(f'{fid} fungus glow', 'POINT'); li.energy = 40; li.color = (1, .55, .15); lo = bpy.data.objects.new(f'{fid} fungus glow', li)
-    q = p - n * .55; lo.location = (q[0], q[1], zf + .45); C_LIGHT.objects.link(lo)
+LABEL = np.load(os.path.join(F, 'Regions', 'regions.npz'))['label'].astype(np.int32); ART_L = cv2.cvtColor(cv2.imread(REF), cv2.COLOR_BGR2LAB)[:, :, 0]
+def fungus_caps(fid):   # one shelf per bright cap traced in the art: Otsu on lightness inside the fungus region, then its parts
+    r = next(r for r in RG['regions'] if r['name'].startswith(f'amber fungus {fid}')); rid = int(r['id'][1:]); x0, y0, x1, y1 = r['bbox']
+    m = LABEL[y0:y1, x0:x1] == rid; l = ART_L[y0:y1, x0:x1]; th, _ = cv2.threshold(l[m].astype(np.uint8), 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    b = cv2.morphologyEx(((l > th) & m).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); n_, _, st_, ce_ = cv2.connectedComponentsWithStats(b)
+    return sorted([((float(ce_[i, 0] + x0), float(ce_[i, 1] + y0)), int(st_[i, 2])) for i in range(1, n_) if st_[i, 4] > 0.03 * m.sum()], key=lambda c: -c[1])
+fungus_log = {}
+for fid in ('F1', 'F2'):   # each cap grows where its traced pixel's camera ray meets the built surface (bench face, outcrop, wall)
+    cen, nhs = [], []
+    for (u, v), wpx in fungus_caps(fid):
+        d = Vector(rays([[u, v]])[0]); hits = [h for h in (BVH_WALLS.ray_cast(CW, d, 120.0), BVH_FLOOR.ray_cast(CW, d, 120.0)) if h[0] is not None]
+        if not hits: continue
+        loc, nor, _, th = min(hits, key=lambda h: h[3]); nh = Vector((d.x, d.y, 0)); dh = nh.length; nh.normalize()
+        e1, e2 = rays([[u - wpx / 2, v], [u + wpx / 2, v]]); w = 2 * th * math.sin(math.acos(min(1.0, float(np.dot(e1, e2)))) / 2)   # width from the edge rays (off-axis safe)
+        if nor.z > 0.7: q = loc + Vector((0, 0, 0.04)); on = 'floor'          # a cap on the ground at the face's foot
+        else: back = max(0.08, 0.45 * w / 2 - 0.04); q = CW + d * (th - back / max(dh, 0.3)); on = 'face'   # back edge sinks 4 cm into the face
+        ph = random.uniform(0, 6.28); o = prim('primitive_cylinder_add', f'{fid} amber fungus cap', vertices=40, radius=1.0, depth=1.0, location=q)
+        for vt in o.data.vertices:
+            a = math.atan2(vt.co.y, vt.co.x); rr = 1 + 0.10 * math.sin(3 * a + ph) + 0.05 * math.sin(7 * a + 2 * ph); vt.co.x *= rr; vt.co.y *= rr; vt.co.z += 0.33 * math.sin(5 * a + ph)
+        o.scale = (0.45 * w / 2, w / 2, 0.06); o.rotation_euler = (random.uniform(-.06, .06), random.uniform(-.10, .03), math.atan2(nh.y, nh.x)); cen.append(q); nhs.append(nh)
+        fungus_log.setdefault(fid, []).append({'image_px': [round(u), round(v)], 'width_m': round(w, 2), 'at': [round(q.x, 2), round(q.y, 2), round(q.z, 2)], 'on': on})
+    if not cen: continue
+    c_ = sum(cen, Vector()) / len(cen) - (sum(nhs, Vector()) / len(nhs)) * 0.6 + Vector((0, 0, 0.2))   # lights the floor and face round the cluster
+    li = bpy.data.lights.new(f'{fid} fungus glow', 'POINT'); li.energy = 15; li.color = (1, .55, .15); lo = bpy.data.objects.new(f'{fid} fungus glow', li)
+    lo.location = c_; C_LIGHT.objects.link(lo)
+log('fungus caps from the art', fungus_log)
 # husks: inflated from the traced region outlines onto the heap (silhouette exact from the plate camera)
-LABEL = np.load(os.path.join(F, 'Regions', 'regions.npz'))['label'].astype(np.int32)
 for r in RG['regions']:
     if not r['name'].startswith('doll husk'): continue
     rid = int(r['id'][1:]); x0, y0, x1, y1 = r['bbox']; sub = (LABEL[y0:y1, x0:x1] == rid).astype(np.uint8)
@@ -323,18 +335,20 @@ for k in range(7):
     for a_, b_ in ((pegs[0][k], pegs[1][6 - k]), (pegs[0][k], pegs[1][k])):
         d = b_ - a_; w = prim('primitive_cylinder_add', 'W1 brass wire', vertices=6, radius=.006, depth=d.length, location=(a_ + b_) / 2)
         w.rotation_mode = 'QUATERNION'; w.rotation_quaternion = d.to_track_quat('Z', 'Y'); wires += 1
-# hanging roots R1: traced strands on a plane through the sky hole facing the camera
-rr = next(r for r in RG['regions'] if r['name'].startswith('hanging roots')); rid = int(rr['id'][1:])
-rmask = (LABEL == rid).astype(np.uint8) * 255; rs = cv2.HoughLinesP(rmask, 1, np.pi / 360, 25, minLineLength=40, maxLineGap=8)
-rs = np.array(rs if rs is not None else np.zeros((0, 4)), int).reshape(-1, 4).tolist()[:60]
-pn = Vector((CX - CW.x, CY - CW.y, 0)).normalized(); pc = Vector((CX, CY, Z0 + 6.5)); roots = 0
-for x0_, y0_, x1_, y1_ in rs:
-    pts3 = []
-    for d in rays([[x0_, y0_], [x1_, y1_]]):
-        d = Vector(d); t_ = (pc - CW).dot(pn) / max(1e-6, d.dot(pn)); pts3.append(CW + d * t_)
-    cu = bpy.data.curves.new('root', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = random.uniform(.008, .022); sp = cu.splines.new('POLY'); sp.points.add(1)
-    for j, p in enumerate(pts3): sp.points[j].co = (p.x, p.y, p.z, 1)
-    o = bpy.data.objects.new('R1 hanging root', cu); C_PROPS.objects.link(o); PROPS.append(o); roots += 1
+# hanging roots R1: the traced strands themselves (every pixel of the art's root region), inflated into round ribbons on a plane
+# through the sky hole that faces the camera, so the silhouette is the art's from the plate camera
+rr = next(r for r in RG['regions'] if r['name'].startswith('hanging roots')); rid = int(rr['id'][1:]); x0, y0, x1, y1 = rr['bbox']
+sub = (LABEL[y0:y1, x0:x1] == rid).astype(np.uint8); edt = cv2.distanceTransform(np.pad(sub, 1), cv2.DIST_L2, 5)[1:-1, 1:-1]
+cs, _ = cv2.findContours(sub, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE); cont = [resample(c_[:, 0].astype(float) + [x0, y0], 2.0) for c_ in cs if len(c_) >= 8]
+cont = np.vstack(cont) if cont else np.zeros((0, 2)); gx, gy = np.meshgrid(np.arange(x0 + 0.5, x1, 2.0), np.arange(y0 + 0.5, y1, 2.0)); gp = np.c_[gx.ravel(), gy.ravel()]
+ei = edt[(gp[:, 1] - y0).astype(int).clip(0, y1 - y0 - 1), (gp[:, 0] - x0).astype(int).clip(0, x1 - x0 - 1)]; gp = gp[ei >= 1.5]; ei = ei[ei >= 1.5]
+P2 = np.r_[cont, gp]; ed = np.r_[np.zeros(len(cont)), ei]; pn = Vector((CX - CW.x, CY - CW.y, 0)).normalized(); pc = Vector((CX, CY, Z0 + 6.5)); rverts = []
+for d, e in zip(rays(P2), ed):
+    d = Vector(d); t_ = (pc - CW).dot(pn) / max(1e-6, d.dot(pn)); rverts.append(CW + d * (t_ - e * t_ / FPX))   # pulled toward the camera by its local radius
+tri = Delaunay(P2); sm = tri.simplices; cen = P2[sm].mean(1)
+ins = sub[(cen[:, 1] - y0).astype(int).clip(0, y1 - y0 - 1), (cen[:, 0] - x0).astype(int).clip(0, x1 - x0 - 1)] > 0
+el = np.max(np.linalg.norm(P2[sm] - P2[np.roll(sm, 1, 1)], axis=2), axis=1); keep = ins & (el < 6.0)
+ro = obj('R1 hanging roots (traced strands)', rverts, [tuple(int(j) for j in t_) for t_ in sm[keep]], coll=C_PROPS); PROPS.append(ro); roots = int(keep.sum())
 log('props', {'wires': wires, 'roots': roots, 'objects': len(PROPS)})
 
 # ================================================================== camera (process step 6: the matched camera) and the check cameras
@@ -417,10 +431,15 @@ def simple(name, rgb, rough=0.6, metal=0.0, emit=None, strength=0.0, tex=None, t
         mx.inputs[6].default_value = (*rgb, 1); nt.links.new(li.outputs['Color'], mx.inputs[7]); nt.links.new(mx.outputs[2], bs.inputs['Base Color'])
     if emit: bs.inputs['Emission Color'].default_value = (*emit, 1); bs.inputs['Emission Strength'].default_value = strength
     return m
+def fungus_mat():   # amber shelf caps: the glow lives on the upper faces, rims and undersides fall dark so stacked caps separate (as in the art)
+    m, nt, bs, _ = node_mat('M06 Amber fungus'); geo = nt.nodes.new('ShaderNodeNewGeometry'); sep = nt.nodes.new('ShaderNodeSeparateXYZ'); nt.links.new(geo.outputs['Normal'], sep.inputs[0])
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value = -0.3; mr.inputs['From Max'].default_value = 0.95; mr.inputs['To Min'].default_value = 0.08; mr.inputs['To Max'].default_value = 1.0
+    nt.links.new(sep.outputs['Z'], mr.inputs['Value']); bs.inputs['Base Color'].default_value = (0.30, 0.14, 0.03, 1); bs.inputs['Roughness'].default_value = 0.3
+    bs.inputs['Emission Color'].default_value = (1.0, 0.46, 0.07, 1); nt.links.new(mr.outputs['Result'], bs.inputs['Emission Strength']); return m
 def throat_mat():  # crazed pale clay layers rising to daylight (procedural: the throat is above the art's view)
     m, nt, bs, _ = node_mat('M10 Crazed sky throat'); tc = nt.nodes.new('ShaderNodeTexCoord')
-    wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'; wv.inputs['Scale'].default_value = 1.6; wv.inputs['Distortion'].default_value = 4.0
-    nt.links.new(tc.outputs['Object'], wv.inputs['Vector']); rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].color = (0.30, 0.22, 0.16, 1); rp.color_ramp.elements[1].color = (0.62, 0.52, 0.42, 1)
+    wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'; wv.inputs['Scale'].default_value = 1.1; wv.inputs['Distortion'].default_value = 7.0
+    nt.links.new(tc.outputs['Object'], wv.inputs['Vector']); rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].color = (0.46, 0.38, 0.32, 1); rp.color_ramp.elements[1].color = (0.66, 0.57, 0.49, 1)   # soft tiers, as in the art
     nt.links.new(wv.outputs['Fac'], rp.inputs['Fac']); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.feature = 'DISTANCE_TO_EDGE'; vo.inputs['Scale'].default_value = 7.0; nt.links.new(tc.outputs['Object'], vo.inputs['Vector'])
     cr = nt.nodes.new('ShaderNodeMapRange'); cr.inputs['From Min'].default_value = 0.0; cr.inputs['From Max'].default_value = 0.04; cr.inputs['To Min'].default_value = 0.35; cr.inputs['To Max'].default_value = 1.0
     nt.links.new(vo.outputs['Distance'], cr.inputs['Value']); mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0
@@ -435,8 +454,8 @@ def build_materials():
          'tunnel': proj_mat('Tunnel clay (projected albedo)', (0.12, 0.06, 0.04), 'plaster_rock_cliff.png', 0.5, 0.9, gold=False),
          'wax': simple('M07 Beeswax', (0.80, 0.66, 0.44), 0.45, tex='beeswax_dripped.png', tscale=4),
          'flame': simple('Flame', (1, .6, .25), emit=(1, .55, .2), strength=60),
-         'fungus': simple('M06 Amber fungus', (0.85, 0.45, 0.10), 0.3, emit=(1.0, 0.52, 0.10), strength=26),
-         'throat': throat_mat(), 'brass': simple('Brass', (0.72, 0.52, 0.26), 0.35, 1.0), 'roots': simple('M08 Hanging roots', (0.36, 0.31, 0.25), 0.85, tex='bark_twig_dried.png', tscale=3)}
+         'fungus': fungus_mat(),
+         'throat': throat_mat(), 'brass': simple('Brass', (0.72, 0.52, 0.26), 0.35, 1.0), 'roots': simple('M08 Hanging roots', (0.80, 0.72, 0.62), 0.85, emit=(0.85, 0.80, 0.74), strength=0.35, tex='bark_twig_dried.png', tscale=3)}
     return M
 def assign(M):
     for o in (walls, outcrop): o.data.materials.clear(); o.data.materials.append(M['clay'])
@@ -462,20 +481,24 @@ skym = simple('Sky', (1, 1, 1), emit=(0.85, 0.9, 1.0), strength=2.5); skyc.data.
 hzb = obj('Room haze', [(x, y, z) for z in (Z0 - .5, Z0 + 5.5) for x, y in ((3.5, 3.5), (20.5, 3.5), (20.5, 20.5), (3.5, 20.5))], [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], smooth_shade=False, coll=C_LIGHT)
 vm = bpy.data.materials.new('Haze'); nt = vm.node_tree; nt.nodes.remove(nt.nodes['Principled BSDF']); pv = nt.nodes.new('ShaderNodeVolumePrincipled')
 pv.inputs['Density'].default_value = 0.004; pv.inputs['Anisotropy'].default_value = 0.6; nt.links.new(pv.outputs[0], nt.nodes['Material Output'].inputs['Volume']); hzb.data.materials.append(vm)
-spot = bpy.data.lights.new('Shaft spot (sky through the hole)', 'SPOT'); spot.energy = 3200; spot.spot_size = math.radians(15); spot.spot_blend = 0.7; spot.shadow_soft_size = 0.6; spot.color = (0.97, 0.95, 0.92)
+spot = bpy.data.lights.new('Shaft spot (sky through the hole)', 'SPOT'); spot.energy = 5200; spot.spot_size = math.radians(15); spot.spot_blend = 0.7; spot.shadow_soft_size = 0.6; spot.color = (0.97, 0.95, 0.92)
 def ray_plane_z(u, v, z):
     d = Vector(rays([[u, v]])[0]); return CW + d * ((z - CW.z) / d.z)
 TGT = ray_offset(rays([[1530, 900]])[0], 0.0, 30.0) if False else None
 d_t = Vector(rays([[1530, 900]])[0]); tt = 0.0
 while tt < 40 and (CW + d_t * tt).z > floor_z((CW + d_t * tt).x, (CW + d_t * tt).y): tt += 0.01
-TGT = CW + d_t * tt; HOLEPT = ray_plane_z(1760, 60, Z0 + 8.0); SRC = TGT + (HOLEPT - TGT) * ((Z0 + 14 - TGT.z) / (HOLEPT.z - TGT.z))
+TGT = CW + d_t * tt; THT = Vector((CX, CY, THROAT_TOP))   # the beam enters at the throat top's centre, so the throat never shadows it
+SRC = TGT + (THT - TGT) * ((Z0 + 14 - TGT.z) / (THT.z - TGT.z)); HOLEPT = TGT + (THT - TGT) * ((Z0 + 8.0 - TGT.z) / (THT.z - TGT.z))
 spo = bpy.data.objects.new('Shaft spot', spot); spo.location = SRC; C_LIGHT.objects.link(spo)
 aim = TGT - spo.location; spo.rotation_euler = aim.to_track_quat('-Z', 'Y').to_euler()
-bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=1.7, radius2=1.3, depth=8.6); shaft_me = bpy.data.meshes.new('Shaft haze'); bm.to_mesh(shaft_me); bm.free()
+bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=1.7, radius2=0.9, depth=(THT - TGT).length); shaft_me = bpy.data.meshes.new('Shaft haze'); bm.to_mesh(shaft_me); bm.free()
 shaft_o = bpy.data.objects.new('Shaft haze (denser column)', shaft_me); C_LIGHT.objects.link(shaft_o)
-shaft_o.location = TGT + (HOLEPT - TGT) * 0.5; shaft_o.rotation_euler = (HOLEPT - TGT).to_track_quat('Z', 'Y').to_euler()
+shaft_o.location = TGT + (THT - TGT) * 0.5; shaft_o.rotation_euler = (THT - TGT).to_track_quat('Z', 'Y').to_euler()   # the column runs up the throat
 sm_ = bpy.data.materials.new('Shaft haze'); nt2 = sm_.node_tree; nt2.nodes.remove(nt2.nodes['Principled BSDF']); pv2 = nt2.nodes.new('ShaderNodeVolumePrincipled')
-pv2.inputs['Density'].default_value = 0.035; pv2.inputs['Anisotropy'].default_value = 0.7; nt2.links.new(pv2.outputs[0], nt2.nodes['Material Output'].inputs['Volume']); shaft_o.data.materials.append(sm_)
+pv2.inputs['Density'].default_value = 0.05; pv2.inputs['Anisotropy'].default_value = 0.3; nt2.links.new(pv2.outputs[0], nt2.nodes['Material Output'].inputs['Volume']); shaft_o.data.materials.append(sm_)
+beam = bpy.data.lights.new('Shaft beam (lights only the haze column)', 'SPOT'); beam.energy = 55000; beam.spot_size = math.radians(15); beam.spot_blend = 0.7; beam.shadow_soft_size = 0.6; beam.color = (0.97, 0.95, 0.92)
+bmo = bpy.data.objects.new('Shaft beam (haze only, light-linked)', beam); bmo.location = SRC; bmo.rotation_euler = spo.rotation_euler.copy(); C_LIGHT.objects.link(bmo)
+beam_rx = bpy.data.collections.new('Shaft beam receivers'); beam_rx.objects.link(shaft_o); bmo.light_linking.receiver_collection = beam_rx   # the beam reads in the air as in the art without over-lighting the heap
 fill = bpy.data.lights.new('Warm bounce', 'AREA'); fill.size = 6; fill.energy = 60; fill.color = (1, .55, .35)
 fo = bpy.data.objects.new('Warm bounce', fill); fo.location = (15, 17, Z0 + 1.5); fo.rotation_euler = (math.radians(75), 0, math.radians(140)); C_LIGHT.objects.link(fo)
 
@@ -559,7 +582,7 @@ def checks():
         zs = [(o.matrix_world @ vv.co) for vv in o.data.vertices]; low = sorted(zs, key=lambda p: p.z)[:3]
         gaps = []
         for p in low:
-            loc, *_ = BVH_G.ray_cast(p + Vector((0, 0, 0.3)), Vector((0, 0, -1)), 3.0); gaps.append((p.z - loc.z) if loc else 9)
+            loc, *_ = BVH_G.ray_cast(p + Vector((0, 0, 1.0)), Vector((0, 0, -1)), 4.0); gaps.append((p.z - loc.z) if loc else 9)   # from 1 m up: an edge tucked under the bench step reads as embedded
         if min(gaps) > 0.03: floating.append([k, round(min(gaps), 3)])
     # intersections between neighbouring floor stones
     trees = {k: bvh_of([o]) for k, o in stone_objs.items() if 'clay' not in o.name}; keys = list(trees); boxes = {}
@@ -641,14 +664,14 @@ MATLIST = [
  {'id': 'M02', 'material': 'Red clay strata', 'source': 'projected albedo; plaster_rock_cliff.png x red clay elsewhere', 'receives': 'wall runs W-*, clay relief caps, outcrop, W1 posts', 'use': 'walls, pillars, ledges', 'scale': '0.35 per u, box projected', 'roughness': '0.85', 'relief': 'detail bump 0.25, gold veins metallic'},
  {'id': 'M03', 'material': 'Grit floor and gold seams', 'source': 'projected albedo; ash_soot_charcoal.png elsewhere', 'receives': 'F-* floor surface between pieces, heap mound', 'use': 'grit, the gold lacquer in the seams', 'scale': '2 per u', 'roughness': '0.92; 0.3 on gold', 'relief': 'detail bump 0.25'},
  {'id': 'M05', 'material': 'Crumbling roof', 'source': 'projected albedo; plaster_rock_cliff.png x dark clay elsewhere', 'receives': 'R-DOME-*, R-RIM, R-ALC', 'use': 'the dome and its pockets', 'scale': '0.35 per u', 'roughness': '0.9', 'relief': 'detail bump 0.25'},
- {'id': 'M06', 'material': 'Amber fungus', 'source': 'procedural, emissive 26', 'receives': 'F1, F2 caps', 'use': 'warm glow at the wall foot', 'scale': '-', 'roughness': '0.3', 'relief': '-'},
+ {'id': 'M06', 'material': 'Amber fungus', 'source': 'procedural, emissive 0.7 (the art\'s cap colour), caps traced and sized from the art', 'receives': 'F1, F2 caps', 'use': 'warm glow at the wall foot', 'scale': '-', 'roughness': '0.3', 'relief': '-'},
  {'id': 'M07', 'material': 'Beeswax', 'source': 'beeswax_dripped.png x honey cream', 'receives': 'C1-C3 stubs', 'use': 'candles', 'scale': '4 per u', 'roughness': '0.45', 'relief': '-'},
- {'id': 'M08', 'material': 'Hanging roots', 'source': 'bark_twig_dried.png x pale root', 'receives': 'R1 strands', 'use': 'roots through the sky', 'scale': '3 per u', 'roughness': '0.85', 'relief': '-'},
+ {'id': 'M08', 'material': 'Hanging roots', 'source': 'bark_twig_dried.png x pale root; emission 0.35 stands in for the sky backlighting thin roots', 'receives': 'R1 traced strands', 'use': 'roots through the sky', 'scale': '3 per u', 'roughness': '0.85', 'relief': '-'},
  {'id': 'M09', 'material': 'Burlap husk', 'source': 'projected albedo (the art knit); burlap_coarse_tan.png elsewhere', 'receives': 'H1 husks', 'use': 'the two lifeless doll husks', 'scale': '6 per u', 'roughness': '0.95', 'relief': 'detail bump 0.6'},
- {'id': 'M10', 'material': 'Crazed sky throat', 'source': 'procedural layers and crazing', 'receives': 'O-SKY throat', 'use': 'the shaft up to daylight', 'scale': 'bands 1.6 per u, crazing 7 per u', 'roughness': '0.9', 'relief': 'band bump 0.5'},
+ {'id': 'M10', 'material': 'Crazed sky throat', 'source': 'procedural layers and crazing', 'receives': 'O-SKY throat', 'use': 'the shaft up to daylight', 'scale': 'bands 1.1 per u, crazing 7 per u', 'roughness': '0.9', 'relief': 'band bump 0.5'},
  {'id': 'M11', 'material': 'Tunnel clay', 'source': 'projected albedo; plaster_rock_cliff.png x dark clay', 'receives': 'O-R01 portal and the R01 tunnel', 'use': 'the exit', 'scale': '0.5 per u', 'roughness': '0.9', 'relief': '-'},
  {'id': 'M12', 'material': 'Brass', 'source': 'procedural metal', 'receives': 'W1 pegs and wires', 'use': 'the wire frame', 'scale': '-', 'roughness': '0.35', 'relief': '-'},
- {'id': 'FX', 'material': 'Flames, sky, haze', 'source': 'emission and principled volume', 'receives': 'candle flames, sky card, room haze 0.004, shaft column 0.035', 'use': 'light and atmosphere', 'scale': '-', 'roughness': '-', 'relief': '-'}]
+ {'id': 'FX', 'material': 'Flames, sky, haze', 'source': 'emission and principled volume', 'receives': 'candle flames, sky card, room haze 0.004, shaft column 0.05, anisotropy 0.3 (spot 5200 W down the throat, plus a 55 kW beam light-linked to the column only)', 'use': 'light and atmosphere', 'scale': '-', 'roughness': '-', 'relief': '-'}]
 json.dump({'plate': 1, 'materials': MATLIST, 'lights': [{'name': l.name, 'type': l.type, 'energy_w': l.energy, 'colour': list(l.color)} for l in bpy.data.lights]},
           open(os.path.join(B, 'Build', 'Material_List.json'), 'w'), indent=1)
 

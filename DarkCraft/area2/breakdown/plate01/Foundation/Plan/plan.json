@@ -94,7 +94,7 @@
    "id": "D4",
    "art": "a deep ledge along the north and north-east walls (about 6 u at plan scale)",
    "plan": "flat floor",
-   "resolution": "bench 2 u deep, 0.5 high (one step, walkable), from x 13 on the north wall round to the exit jamb"
+   "resolution": "bench 2 u deep, 0.5 high (one step, walkable), from x 14 on the north wall round to the exit jamb (west end re-read in D11)"
   },
   {
    "id": "D5",
@@ -125,6 +125,12 @@
    "art": "the south and west wall bases read 3-5 u inside the plan walls through the matched camera",
    "plan": "16 x 16 envelope with natural walls",
    "resolution": "plan kept; the art is read for bearings (alcove, outcrop, marks) and relative bulge, its wall depth is not used"
+  },
+  {
+   "id": "D11",
+   "art": "the ledge front faces the camera at about x 14; the gold-seamed plates in the bottom-left corner lie on the floor in front of it, with the F2 fungus at its foot",
+   "plan": "revision 2 started the bench at x 13, which split those plates across the step",
+   "resolution": "bench west end re-read through the matched camera: x 13 -> 14 (an art-derived feature, D4); written plan items unchanged; probes re-run"
   }
  ],
  "natural_shape": "paper/shapes.json#Shard Fall"

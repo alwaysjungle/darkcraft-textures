@@ -19,6 +19,7 @@ W, H = 2752, 1536
 MC = json.load(open(os.path.join(OUT, 'Build/Source/data/matched_camera.json'))); CM = CAMLIB.matched(MC)   # process step 6: matched camera
 CAM = np.array(MC['C'][:2])
 X0, Y0, X1, Y1, Z, ROOF = 4, 4, 20, 20, -60, 8; SKY = (10, 10, 14, 14); EXIT = (10, 14); N01 = (12, 12); BAND = 1.25
+BENCH_X0 = 14.0   # the bench west end, re-read through the matched camera (D11; revision 2 had 13)
 
 
 def bearing(x, y=1010):
@@ -132,14 +133,14 @@ poly = [[round(float(x), 3), round(float(y), 3)] for x, y in pts]
 features += [
  {'id': 'SF-HEAP', 'kind': 'heap', 'centre': list(N01), 'terraces': [[2.2, 0.4], [1.5, 0.8], [0.8, 1.2]],
   'note': 'the shard heap the doll lands on; centred on N01 (matched camera puts N01 7 px from the art heap)'},
- {'id': 'SF-BENCH', 'kind': 'bench', 'wall': 'north and NE corner', 'from': [13.0, 20], 'to': [20, 14.5], 'depth': 2.0, 'height': 0.5},
+ {'id': 'SF-BENCH', 'kind': 'bench', 'wall': 'north and NE corner', 'from': [BENCH_X0, 20], 'to': [20, 14.5], 'depth': 2.0, 'height': 0.5},
  {'id': 'SF-LIP', 'kind': 'lip', 'at': [[18.6, 10], [20, 14]], 'height': 0.3},
  {'id': 'SF-HOLE', 'kind': 'sky', 'core': list(SKY), 'rim': 0.5, 'note': 'ragged rim outside the plan core, core stays 4 x 4'}]
 diffs += [
  {'id': 'D3', 'art': 'the heap sits nearer the camera than N01 (back-projects about 3 u west)', 'plan': 'N01 (12, 12)',
   'resolution': 'heap centred on N01: the matched camera lands N01 within 7 px of the art heap'},
  {'id': 'D4', 'art': 'a deep ledge along the north and north-east walls (about 6 u at plan scale)', 'plan': 'flat floor',
-  'resolution': 'bench 2 u deep, 0.5 high (one step, walkable), from x 13 on the north wall round to the exit jamb'},
+  'resolution': 'bench 2 u deep, 0.5 high (one step, walkable), from x 14 on the north wall round to the exit jamb (west end re-read in D11)'},
  {'id': 'D5', 'art': 'a raised sill, about 1 u, under the exit with a candle', 'plan': 'R01 leaves flush at z -60',
   'resolution': 'a 0.3 rubble lip, walkable; the candle moves to the north jamb'},
  {'id': 'D6', 'art': 'the roof reads low (5-6 u) with collapsed pockets, the hole larger and ragged', 'plan': 'roof 8, sky 4 x 4',
@@ -149,11 +150,13 @@ diffs += [
  {'id': 'D8', 'art': 'the sky hole reads about 400 px wide', 'plan': 'the 4 x 4 core plus ragged rim projects about 900 px wide from the matched camera',
   'resolution': 'plan kept (4 x 4 core); the hanging roots and the crazed rim lip narrow the bright opening as in the art'},
  {'id': 'D9', 'art': 'the south and west wall bases read 3-5 u inside the plan walls through the matched camera', 'plan': '16 x 16 envelope with natural walls',
-  'resolution': 'plan kept; the art is read for bearings (alcove, outcrop, marks) and relative bulge, its wall depth is not used'}]
+  'resolution': 'plan kept; the art is read for bearings (alcove, outcrop, marks) and relative bulge, its wall depth is not used'},
+ {'id': 'D11', 'art': 'the ledge front faces the camera at about x 14; the gold-seamed plates in the bottom-left corner lie on the floor in front of it, with the F2 fungus at its foot', 'plan': 'revision 2 started the bench at x 13, which split those plates across the step',
+  'resolution': 'bench west end re-read through the matched camera: x 13 -> 14 (an art-derived feature, D4); written plan items unchanged; probes re-run'}]
 # marks: placed where the matched camera's ray from each prop's foot (Regions) meets the plan floor, bench, lip or heap
 def plan_floor(x, y):
     z = Z
-    if (x >= 13 and y >= 18) or (x >= 18 and y >= 14.5): z += 0.5
+    if (x >= BENCH_X0 and y >= 18) or (x >= 18 and y >= 14.5): z += 0.5
     if 18.6 <= x <= 20 and 10 <= y <= 14: z += 0.3 * min(max((x - 18.6) / 0.6, 0), 1)
     r = math.hypot(x - N01[0], y - N01[1])
     if r < 2.2: z += 1.2 * (1 - (r / 2.2) ** 2) ** 0.9

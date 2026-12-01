@@ -15,6 +15,7 @@ import cam as CAMLIB
 HERE = os.path.dirname(os.path.abspath(__file__)); AREA = os.path.dirname(os.path.dirname(HERE))
 B = os.path.join(AREA, 'breakdown', 'plate01'); F = os.path.join(B, 'Foundation')
 SH = json.load(open(os.path.join(AREA, 'paper', 'shapes.json')))['Shard Fall']; FT = {f['id']: f for f in SH['features']}
+BX0 = FT['SF-BENCH']['from'][0]   # bench west end (D11)
 MC = json.load(open(os.path.join(B, 'Build/Source/data/matched_camera.json'))); CM = CAMLIB.matched(MC); C0 = np.array(MC['C'])
 Z0 = SH['floor']; X0, Y0, X1, Y1 = SH['envelope']; HX0, HY0, HX1, HY1 = FT['SF-HOLE']['core']; ALC = FT['SF-ALC']
 OUT = np.array(SH['outline']); ROOM = Path(OUT)
@@ -24,7 +25,7 @@ INROOM = ROOM.contains_points(np.c_[GX.ravel(), GY.ravel()]).reshape(GX.shape)
 def smooth(a, b, t): t = np.clip((t - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def floor_z(x, y):
     z = np.full_like(x, Z0, dtype=float)
-    z += 0.5 * (((x >= 13) & (y >= 18)) | ((x >= 18) & (y >= 14.5)))
+    z += 0.5 * (((x >= BX0) & (y >= 18)) | ((x >= 18) & (y >= 14.5)))
     z += 0.3 * ((x >= 18.6) & (x <= 20) & (y >= 10) & (y <= 14)) * smooth(18.6, 19.2, x)
     r = np.hypot(x - 12, y - 12); z += np.where(r < 2.2, 1.2 * np.clip(1 - (r / 2.2) ** 2, 0, 1) ** 0.9, 0); return z
 def roof_z(x, y):
@@ -54,7 +55,7 @@ def cast(uv, floor_ok=True, tmax=40.0, step=0.02):
         x, y, z = P[k]
         if what[k] == 'floor':
             r = math.hypot(x - 12, y - 12)
-            what[k] = 'heap (N01)' if r < 2.2 else 'bench' if (x >= 13 and y >= 18) or (x >= 18 and y >= 14.5) else 'lip' if (18.6 <= x <= 20 and 10 <= y <= 14) else 'floor'
+            what[k] = 'heap (N01)' if r < 2.2 else 'bench' if (x >= BX0 and y >= 18) or (x >= 18 and y >= 14.5) else 'lip' if (18.6 <= x <= 20 and 10 <= y <= 14) else 'floor'
         elif what[k] == 'wall':
             if ALC['x'][0] - 0.2 < x < ALC['x'][1] + 0.2 and y < 4.8 and z < Z0 + ALC['roof']: what[k] = 'alcove'
             elif FT['SF-OUT']['x'][0] - 0.3 < x < FT['SF-OUT']['x'][1] + 0.3 and y < 6.6: what[k] = 'outcrop'
@@ -102,7 +103,7 @@ def main():
 def sheet(sj, rj):
     fig, ax = plt.subplots(figsize=(11, 11), dpi=140); fig.patch.set_facecolor('#151311'); ax.set_facecolor('#1c1a18')
     ax.add_patch(plt.Polygon(OUT, closed=True, fc='#2a2622', ec='#e9dfcf', lw=1.6))
-    ax.add_patch(plt.Rectangle((13, 18), 7, 2.2, fc='#3a332b', ec='none')); ax.add_patch(plt.Rectangle((18, 14.5), 2.2, 3.5, fc='#3a332b', ec='none'))
+    ax.add_patch(plt.Rectangle((BX0, 18), 20 - BX0, 2.2, fc='#3a332b', ec='none')); ax.add_patch(plt.Rectangle((18, 14.5), 2.2, 3.5, fc='#3a332b', ec='none'))
     ax.add_patch(plt.Rectangle((18.6, 10), 1.4, 4, fc='#332d27', ec='none')); ax.add_patch(plt.Circle((12, 12), 2.2, fc='#4b443b', ec='#a99c88', lw=0.8))
     ax.add_patch(plt.Rectangle((10, 10), 4, 4, fc='none', ec='#8fc7ff', lw=1.4, ls='--')); ax.text(12, 14.25, 'sky hole (arrival)', color='#8fc7ff', ha='center', fontsize=8)
     col = {'floor plate': '#5ae6ff', 'heap shard': '#ffd25a', 'loose shard': '#7dffa0', 'pebble': '#d27cff', 'clay': '#ff9f78'}

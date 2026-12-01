@@ -2,7 +2,7 @@
  "revision": {
   "from": 1,
   "to": 2,
-  "prompted_by": "the matched camera (process step 6/8): art-derived features re-read through it; written plan items unchanged"
+  "prompted_by": "the matched camera (process step 6/8): art-derived features re-read through it; written plan items unchanged. The bench west end was re-read after the first final render (D11: x 13 -> 14), because the plan split the corner plates across its step"
  },
  "unchanged": [
   "envelope 4-20 x 4-20",
@@ -53,6 +53,23 @@
    "id": "SF-HEAP",
    "before": {},
    "after": {}
+  },
+  {
+   "id": "SF-BENCH",
+   "before": {
+    "depth": 2.0,
+    "from": [
+     13.0,
+     20
+    ]
+   },
+   "after": {
+    "depth": 2.0,
+    "from": [
+     14.0,
+     20
+    ]
+   }
   }
  ],
  "dressing_carried": [
@@ -111,10 +128,10 @@
     19.4
    ],
    "after": [
-    13.01,
-    18.87
+    13.54,
+    18.91
    ],
-   "moved_u": 4.04
+   "moved_u": 4.57
   },
   {
    "id": "W1",

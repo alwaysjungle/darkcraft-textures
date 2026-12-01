@@ -4,11 +4,11 @@
    "id": "SF-FLOOR",
    "kind": "floor",
    "z": -60,
-   "area_u2": 266.2,
+   "area_u2": 275.3,
    "bbox": [
-    2.73,
+    2.37,
     2.38,
-    21.26,
+    21.09,
     21.27
    ],
    "recipe": "M01",
@@ -22,7 +22,7 @@
     16
    ],
    "height": 6,
-   "observed": 0.43,
+   "observed": 0.6,
    "recipe": "M02"
   },
   {
@@ -45,7 +45,7 @@
     48
    ],
    "height": 6,
-   "observed": 0.61,
+   "observed": 0.8,
    "recipe": "M02",
    "includes": [
     "SF-ALC",
@@ -138,7 +138,7 @@
    "depth": 2.0,
    "height": 0.5,
    "from": [
-    13.0,
+    14.0,
     20
    ],
    "to": [
@@ -167,8 +167,8 @@
    "id": "SF-ALC",
    "kind": "alcove",
    "x": [
-    12.1,
-    15.52
+    9.34,
+    12.94
    ],
    "depth": 1.6,
    "roof": 2.6,
@@ -365,8 +365,8 @@
    "module": "marks",
    "kind": "candle",
    "at": [
-    17.9,
-    19.6
+    17.55,
+    19.91
    ]
   },
   {
@@ -374,8 +374,8 @@
    "module": "marks",
    "kind": "candle",
    "at": [
-    19.6,
-    14.4
+    19.68,
+    14.25
    ]
   },
   {
@@ -383,8 +383,8 @@
    "module": "marks",
    "kind": "candle",
    "at": [
-    17.7,
-    4.5
+    14.15,
+    5.49
    ]
   },
   {
@@ -392,8 +392,8 @@
    "module": "marks",
    "kind": "fungus",
    "at": [
-    11.7,
-    4.6
+    7.78,
+    6.04
    ]
   },
   {
@@ -401,8 +401,8 @@
    "module": "marks",
    "kind": "fungus",
    "at": [
-    9.0,
-    19.4
+    13.54,
+    18.91
    ]
   },
   {
@@ -410,8 +410,17 @@
    "module": "marks",
    "kind": "brass wire frame",
    "at": [
-    17.5,
-    19.9
+    20.08,
+    18.59
+   ]
+  },
+  {
+   "ref_id": "H1",
+   "module": "marks",
+   "kind": "doll husks (2)",
+   "at": [
+    13.96,
+    13.28
    ]
   },
   {
@@ -421,15 +430,6 @@
    "at": [
     12,
     12
-   ]
-  },
-  {
-   "ref_id": "H1",
-   "module": "marks",
-   "kind": "doll husks (2)",
-   "at": [
-    12.6,
-    11.4
    ]
   }
  ],

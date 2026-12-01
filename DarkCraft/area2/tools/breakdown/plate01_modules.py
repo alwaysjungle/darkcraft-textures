@@ -112,12 +112,12 @@ def face_maps(st, mods):
 
 def changes():
     fo = {f['id']: f for f in OLD['features']}; mo = {m['id']: m for m in OLD['marks']}; mn = {m['id']: m for m in SH['marks']}
-    feat = [{'id': k, 'before': {kk: fo[k].get(kk) for kk in ('x', 'into_room', 'depth', 'roof') if kk in fo[k]}, 'after': {kk: FT[k].get(kk) for kk in ('x', 'into_room', 'depth', 'roof') if kk in FT[k]}}
+    feat = [{'id': k, 'before': {kk: fo[k].get(kk) for kk in ('x', 'into_room', 'depth', 'roof', 'from') if kk in fo[k]}, 'after': {kk: FT[k].get(kk) for kk in ('x', 'into_room', 'depth', 'roof', 'from') if kk in FT[k]}}
             for k in FT if k in fo and fo[k] != FT[k]]
     marks = [{'id': k, 'before': mo[k]['at'], 'after': mn[k]['at'], 'moved_u': round(math.hypot(mo[k]['at'][0] - mn[k]['at'][0], mo[k]['at'][1] - mn[k]['at'][1]), 2)} for k in mn if k in mo and mo[k]['at'] != mn[k]['at']]
     A, Bo = np.array(OLD['outline']), O; area = lambda P: 0.5 * abs(np.dot(P[:, 0], np.roll(P[:, 1], 1)) - np.dot(P[:, 1], np.roll(P[:, 0], 1)))
     d = np.min(np.hypot(Bo[:, None, 0] - A[None, ::4, 0], Bo[:, None, 1] - A[None, ::4, 1]), axis=1)
-    rec = {'revision': {'from': 1, 'to': 2, 'prompted_by': 'the matched camera (process step 6/8): art-derived features re-read through it; written plan items unchanged'},
+    rec = {'revision': {'from': 1, 'to': 2, 'prompted_by': 'the matched camera (process step 6/8): art-derived features re-read through it; written plan items unchanged. The bench west end was re-read after the first final render (D11: x 13 -> 14), because the plan split the corner plates across its step'},
            'unchanged': ['envelope 4-20 x 4-20', 'floor -60', 'roof 8 at the sky, 6 at the walls', 'sky core 10-14', 'R01 at x 20, y 10-14', 'N01 (12, 12)'],
            'features': feat, 'dressing_carried': marks, 'outline': {'area_before_u2': round(area(A), 2), 'area_after_u2': round(area(Bo), 2), 'max_shift_u': round(float(d.max()), 2), 'mean_shift_u': round(float(d.mean()), 2)}}
     json.dump(rec, open(os.path.join(OUT, 'Shape_Changes.json'), 'w'), indent=1)

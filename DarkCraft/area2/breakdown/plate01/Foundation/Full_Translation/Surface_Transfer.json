@@ -10,8 +10,8 @@
  {
   "surface": "SF-WALL-N",
   "from": "M02",
-  "status": "inferred",
-  "observed_fraction": 0.43,
+  "status": "observed",
+  "observed_fraction": 0.6,
   "axis": "strata horizontal, seams follow the plate pattern",
   "stops_at": []
  },
@@ -29,7 +29,7 @@
   "surface": "SF-WALL-S",
   "from": "M02",
   "status": "observed",
-  "observed_fraction": 0.61,
+  "observed_fraction": 0.8,
   "axis": "strata horizontal, seams follow the plate pattern",
   "stops_at": [
    "SF-ALC mouth"
