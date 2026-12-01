@@ -1,0 +1,8 @@
+{
+ "exact": true,
+ "sha256_reference_pixels": "e23e6280367f588714d4bc6ae15b4da6e9bc8819773f3279e3ee78706782bbc3",
+ "sha256_rebuilt_pixels": "e23e6280367f588714d4bc6ae15b4da6e9bc8819773f3279e3ee78706782bbc3",
+ "regions": 506,
+ "pixels": 4227072,
+ "method": "rebuild(): for each region place its colours at its label positions in raster order"
+}
