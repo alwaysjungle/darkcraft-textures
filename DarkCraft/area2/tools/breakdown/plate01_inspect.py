@@ -28,7 +28,7 @@ button{background:#2a2622;color:var(--ink);border:1px solid var(--line);padding:
 <svg id="ov" viewBox="0 0 2752 1536"></svg></div><div id="hud">scroll = zoom · drag = pan · click = inspect</div></div>
 <div id="side"><h1>Plate 01 · The Shard Fall</h1><p class="sub" id="sum"></p>
 <div class="row"><label><input type="checkbox" id="lStones" checked>stones</label><label><input type="checkbox" id="lSeams" checked>seams</label>
-<label><input type="checkbox" id="lFiss" checked>fissures</label><label><input type="checkbox" id="lCracks">cracks</label>
+<label><input type="checkbox" id="lFiss" checked>fissures</label><label><input type="checkbox" id="lOpen" checked>open paths</label><label><input type="checkbox" id="lCracks">cracks</label>
 <label><input type="checkbox" id="lRegions">regions</label><label><input type="checkbox" id="lFlag" checked>flags</label></div>
 <div class="row"><input type="text" id="q" placeholder="S0101 / J0042 / R0300"><button id="go">Find</button><button id="fit">Fit</button><button id="nextFlag">Next flag</button></div>
 <div id="info"><p class="sub">Click a stone, seam, fissure or region.</p></div></div>
@@ -37,18 +37,19 @@ const NS='http://www.w3.org/2000/svg',ov=document.getElementById('ov'),stage=doc
 const KC={'floor plate':'#5ae6ff','heap shard':'#ffd25a','loose shard':'#7dffa0','clay':'#ff9f78','pebble':'#d27cff'};
 const RC={stone:'#ffffff',prop:'#ffcf4a',terrain:'#9fd47a',effect:'#8fc7ff',background:'#b99cff'};
 function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||ov).appendChild(e);return e}
-const g={regions:el('g',{}),stones:el('g',{}),cracks:el('g',{}),seams:el('g',{}),fiss:el('g',{}),flags:el('g',{}),sel:el('g',{})};
+const g={regions:el('g',{}),stones:el('g',{}),cracks:el('g',{}),seams:el('g',{}),fiss:el('g',{}),open:el('g',{}),flags:el('g',{}),sel:el('g',{})};
 const pts=a=>a.map(p=>p[0]+','+p[1]).join(' ');const byId={};
 D.regions.forEach(r=>{(r.outline||[]).forEach(o=>{const e=el('polygon',{points:pts(o),fill:RC[r.class]||'#fff','fill-opacity':.12,stroke:RC[r.class]||'#fff','stroke-width':1.2},g.regions);e.onclick=ev=>{ev.stopPropagation();show(r.id)}});byId[r.id]={t:'region',o:r}});
 D.stones.forEach(s=>{const e=el('polygon',{points:pts(s.outline),fill:KC[s.kind],'fill-opacity':.08,stroke:KC[s.kind],'stroke-width':1.6},g.stones);e.onclick=ev=>{ev.stopPropagation();show(s.id)};
- s.cracks.forEach(c=>el('polyline',{points:pts(c),fill:'none',stroke:'#ff5edb','stroke-width':.8},g.cracks));byId[s.id]={t:'stone',o:s}});
+ s.cracks.forEach(c=>el('polyline',{points:pts(c),fill:'none',stroke:'#ff5edb','stroke-width':.8},g.cracks));
+ (s.open_edges||[]).forEach(e=>el('polyline',{points:pts(e.path),fill:'none',stroke:'#ff3b2f','stroke-width':2.5,'stroke-dasharray':'7 5'},g.open));byId[s.id]={t:'stone',o:s}});
 D.seams.forEach(j=>{const c=j.kind=='gold seam'?'#ffc400':j.kind=='crevice'?'#a0a0a0':j.kind=='dark gap'?'#e8e8e8':'#7aa';
  const e=el('polyline',{points:pts(j.path),fill:'none',stroke:c,'stroke-width':2.2,'stroke-opacity':.9},g.seams);e.onclick=ev=>{ev.stopPropagation();show(j.id)};byId[j.id]={t:'seam',o:j};
  if(j.flag){el('polyline',{points:pts(j.path),fill:'none',stroke:'#ff3b2f','stroke-width':6,'stroke-opacity':.55},g.flags).onclick=ev=>{ev.stopPropagation();show(j.id)}}});
 D.fissures.forEach(f=>{const e=el('polyline',{points:pts(f.path),fill:'none',stroke:'#ff4040','stroke-width':4},g.fiss);e.onclick=ev=>{ev.stopPropagation();show(f.id)};byId[f.id]={t:'fissure',o:f}});
-const c=D.counts;document.getElementById('sum').textContent=`${c.stones} stones · ${c.seams} seams · ${c.fissures} fissures · ${c.seams_flagged_too_wide} seams flagged`+(D.rcounts?` · ${D.rcounts.regions} regions`:'');
+const c=D.counts;document.getElementById('sum').textContent=`${c.stones} stones · ${c.seams} seams · ${c.fissures} fissures · ${c.open_edges||0} open paths · ${c.uncertain_stones||0} uncertain · ${c.seams_flagged_too_wide} seams flagged`+(D.rcounts?` · ${D.rcounts.regions} regions`:'');
 const tog=(id,k)=>{const f=()=>g[k].style.display=document.getElementById(id).checked?'':'none';document.getElementById(id).onchange=f;f()};
-tog('lStones','stones');tog('lSeams','seams');tog('lFiss','fiss');tog('lCracks','cracks');tog('lRegions','regions');tog('lFlag','flags');
+tog('lStones','stones');tog('lSeams','seams');tog('lFiss','fiss');tog('lOpen','open');tog('lCracks','cracks');tog('lRegions','regions');tog('lFlag','flags');
 let S=1,X=0,Y=0;const apply=()=>stage.style.transform=`translate(${X}px,${Y}px) scale(${S})`;
 function fit(){const r=view.getBoundingClientRect();S=Math.min(r.width/2752,r.height/1536);X=(r.width-2752*S)/2;Y=(r.height-1536*S)/2;apply()}
 view.addEventListener('wheel',e=>{e.preventDefault();const r=view.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,f=e.deltaY<0?1.2:1/1.2;X=mx-(mx-X)*f;Y=my-(my-Y)*f;S*=f;apply()},{passive:false});
@@ -63,7 +64,10 @@ function show(id,zoom){const it=byId[id];if(!it)return;const o=it.o;g.sel.innerH
   <tr><td>centroid</td><td class="k">${o.centroid.join(', ')}</td></tr><tr><td>colour mean / p10 / p90</td><td><span class="sw" style="background:${rgb(d.rgb_mean)}"></span><span class="sw" style="background:${rgb(d.rgb_p10)}"></span><span class="sw" style="background:${rgb(d.rgb_p90)}"></span>${d.rgb_mean.join(', ')}</td></tr>
   <tr><td>L p10/p50/p90</td><td>${d.L_p10_p50_p90.join(' / ')}</td></tr><tr><td>chroma · texture · gloss</td><td>${d.chroma} · ${d.texture} · ${d.gloss_frac}</td></tr><tr><td>gold in face</td><td>${d.gold_frac}</td></tr>
   <tr><td>shape</td><td>solidity ${o.solidity}, axis ${o.axis_deg}°, elongation ${o.elongation}</td></tr><tr><td>cracks</td><td>${o.crack_count} lines, ${o.crack_len_px} px, density ${o.crack_density}</td></tr>
-  <tr><td>relief cues</td><td>side strip ${o.relief.side_px} px · cast shadow ${o.relief.shadow_px} px</td></tr>${o.plan?`<tr><td>plan</td><td class="k">${JSON.stringify(o.plan)}</td></tr>`:''}
+  <tr><td>relief cues</td><td>side strip ${o.relief.side_px} px · cast shadow ${o.relief.shadow_px} px</td></tr>
+  <tr><td>edge support</td><td>${o.support!=null?o.support:'–'}${o.uncertain?' <span class=flag>uncertain</span>':''}</td></tr>
+  <tr><td>occlusion</td><td>${o.occlusion?(o.occlusion.occluded?('by '+(o.occlusion.by.join(', ')||'a prop')):'none')+(o.occlusion.frame_cut?' · cut by frame':''):'–'}</td></tr>
+  <tr><td>open paths</td><td>${(o.open_edges||[]).map(e=>e.why+' ('+e.path.length+' pts)').join(', ')||'none'}</td></tr>${o.plan?`<tr><td>plan</td><td class="k">${JSON.stringify(o.plan)}</td></tr>`:''}
   <tr><td>seams</td><td>${o.seams.map(j=>{const s=byId[j].o;return `${link(j)} ${s.kind} ${s.median_px}px${s.flag?' <span class=flag>⚑</span>':''}`}).join('<br>')||'none'}</td></tr></table>`;zoom&&zoomTo(o.bbox)}
  else if(it.t=='seam'){el('polyline',{points:pts(o.path),fill:'none',stroke:'#fff','stroke-width':4},g.sel);
   h=`<h3 class="k">${o.id} · ${o.kind}</h3><table><tr><td>between</td><td>${o.between.map(link).join(' · ')}</td></tr><tr><td>traced width median (min–max)</td><td>${o.median_px} px (${o.min_px}–${o.max_px})</td></tr>

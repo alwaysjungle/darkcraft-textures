@@ -34,19 +34,25 @@ def main():
     for p in ('build_level.py', 'paper_map.py'): put(os.path.join(AREA, 'tools', p), os.path.join('Source', 'tools', p))
     put(os.path.join(REPO, '.claude', 'skills', 'darkcraft-map-breakdown', 'scripts', 'breakdown.py'), os.path.join('Source', 'skill', 'breakdown.py'))
     # 3. measurements
-    for rel in ('Stones/stones.json', 'Stones/stone_ids.png', 'Stones/Overlay.jpg', 'Regions/regions.json', 'Regions/regions.npz', 'Regions/Reconstruct_check.json',
-                'Regions/Regions_overlay.jpg', 'Plan/Scene_to_Plan.json'):
-        put(os.path.join(F, rel), os.path.join('Measurements', rel))
+    for rel in ('Stones/stones.json', 'Stones/stone_ids.png', 'Stones/Overlay.jpg', 'Stones/Overlay.svg', 'Stones/Review_Notes.json', 'Stones/Review_Notes.md',
+                'Regions/regions.json', 'Regions/regions.npz', 'Regions/Reconstruct_check.json', 'Regions/Regions_overlay.jpg', 'Plan/Scene_to_Plan.json',
+                'Full_Translation/Mesh/image_plane.ply', 'Full_Translation/Mesh/mesh_residual.npz', 'Full_Translation/Mesh/Replay.json',
+                'Full_Translation/Signal/fields.json', 'Full_Translation/Signal/relief.png', 'Full_Translation/Signal/normal_proxy.png', 'Full_Translation/Signal/warm_signal.png',
+                'Pixel_Proof/Pixel_Proof.png', 'Pixel_Proof/pixel_proof.json', 'Modules/Modules.json', 'Modules/Shape_Changes.json', 'Modules/Shape_Change.png'):
+        if os.path.exists(os.path.join(F, rel)): put(os.path.join(F, rel), os.path.join('Measurements', rel))
+    for p in glob.glob(os.path.join(F, 'Modules', 'Face_Maps', '*.svg')): put(p, os.path.join('Measurements', 'Modules', 'Face_Maps', os.path.basename(p)))
+    for rel in ('Source_to_Face.json', 'Asset_Dependencies.json', 'Material_List.json'): put(os.path.join(B, 'Build', rel), os.path.join('Blender', rel))
     for p in glob.glob(os.path.join(B, 'Build', 'Checks', '*.json')) + glob.glob(os.path.join(B, 'Build', 'Source', 'data', '*.json')): put(p, os.path.join('Measurements', 'Checks', os.path.basename(p)))
     # 4. plan
     shapes = json.load(open(os.path.join(AREA, 'paper', 'shapes.json')))
     os.makedirs(os.path.join(root, 'Plan'), exist_ok=True); json.dump({'Shard Fall': shapes['Shard Fall']}, open(os.path.join(root, 'Plan', 'shapes_Shard_Fall.json'), 'w'), indent=1)
-    for rel in ('Plan/plan.json', 'Plan/Plan_Detail.png', 'Plan/Scene_on_Plan.png'): put(os.path.join(F, rel), os.path.join('Plan', os.path.basename(rel)))
+    for rel in ('Plan/plan.json', 'Plan/Plan_Detail.png', 'Plan/Scene_on_Plan.png', 'Plan/shapes_rev1_previous.json'): put(os.path.join(F, rel), os.path.join('Plan', os.path.basename(rel)))
     put(os.path.join(AREA, 'paper', 'sheet_1_S1.png'), os.path.join('Plan', 'sheet_1_S1.png'))
     # 5. reference, renders, inspector (opens from the folder: it reads Reference/ next to it)
     put(os.path.join(F, 'Reference', 'Plate01_Shard_Fall.png'), os.path.join('Reference', 'Plate01_Shard_Fall.png'))
     put(os.path.join(F, 'Inspect.html'), 'Inspect.html')
     for p in glob.glob(os.path.join(B, 'Views', 'Blender_*.png')) + glob.glob(os.path.join(B, 'Views', 'Compare_*.jpg')): put(p, os.path.join('Renders', os.path.basename(p)))
+    for p in glob.glob(os.path.join(B, 'Views', 'Review', '*')): put(p, os.path.join('Renders', 'Review', os.path.basename(p)))
     readme = open(os.path.join(B, 'README.md')).read(); open(os.path.join(root, 'README.md'), 'w').write(readme)
     # zip + full-resolution JPG beside it
     zp = os.path.join(DEST, NAME + '.zip')
@@ -54,8 +60,18 @@ def main():
         for d, _, fs in os.walk(root):
             for f_ in sorted(fs): p = os.path.join(d, f_); z.write(p, os.path.relpath(p, tmp))
     cv2.imwrite(os.path.join(DEST, NAME + '.jpg'), cv2.imread(final), [cv2.IMWRITE_JPEG_QUALITY, 95])
+    # verify: CRC of every member, and each member's bytes against the staged file (sha256 manifest beside the ZIP)
+    import hashlib; man = {}
+    with zipfile.ZipFile(zp) as z:
+        bad = z.testzip(); names = z.namelist()
+        for n in names:
+            h = hashlib.sha256(z.read(n)).hexdigest(); src = os.path.join(tmp, n)
+            man[n] = {'sha256': h, 'matches_staged': h == hashlib.sha256(open(src, 'rb').read()).hexdigest()}
+    ok = bad is None and all(v['matches_staged'] for v in man.values())
+    json.dump({'zip': NAME + '.zip', 'zip_sha256': hashlib.sha256(open(zp, 'rb').read()).hexdigest(), 'members': len(names), 'crc_ok': bad is None,
+               'all_members_match': ok, 'manifest': man}, open(os.path.join(DEST, NAME + ' - manifest.json'), 'w'), indent=1)
     shutil.rmtree(tmp)
-    print(json.dumps({'zip': zp, 'zip_mb': round(os.path.getsize(zp) / 1e6, 1), 'jpg': os.path.join(DEST, NAME + '.jpg'),
+    print(json.dumps({'zip': zp, 'zip_mb': round(os.path.getsize(zp) / 1e6, 1), 'members': len(names), 'verified': ok, 'jpg': os.path.join(DEST, NAME + '.jpg'),
                       'jpg_px': list(cv2.imread(os.path.join(DEST, NAME + '.jpg')).shape[1::-1])}))
 
 if __name__ == '__main__':
