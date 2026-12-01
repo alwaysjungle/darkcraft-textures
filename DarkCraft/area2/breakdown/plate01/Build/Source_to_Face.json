@@ -147,7 +147,7 @@
    "relief": {
     "thick_m": 0.048,
     "proud_m": 0.061,
-    "dist_m": 11.3
+    "dist_m": 11.31
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -213,7 +213,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 10.55
+    "dist_m": 10.58
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -235,7 +235,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.011,
-    "dist_m": 10.97
+    "dist_m": 10.98
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -257,7 +257,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.025,
-    "dist_m": 10.22
+    "dist_m": 10.23
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -279,7 +279,7 @@
    "relief": {
     "thick_m": 0.08,
     "proud_m": 0.0,
-    "dist_m": 10.25
+    "dist_m": 10.26
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -301,7 +301,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 10.55
+    "dist_m": 10.6
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -367,7 +367,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 11.1
+    "dist_m": 11.07
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -609,7 +609,7 @@
    "relief": {
     "thick_m": 0.059,
     "proud_m": 0.0,
-    "dist_m": 10.08
+    "dist_m": 10.09
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -631,7 +631,7 @@
    "relief": {
     "thick_m": 0.044,
     "proud_m": 0.031,
-    "dist_m": 10.3
+    "dist_m": 10.32
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -675,7 +675,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.71
+    "dist_m": 9.72
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -851,7 +851,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 11.18
+    "dist_m": 11.19
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -895,7 +895,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.045,
-    "dist_m": 12.87
+    "dist_m": 12.88
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -917,7 +917,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 11.77
+    "dist_m": 11.78
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -983,7 +983,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 12.26
+    "dist_m": 12.27
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1093,7 +1093,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 13.33
+    "dist_m": 13.34
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1137,7 +1137,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 13.79
+    "dist_m": 13.78
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1313,7 +1313,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 13.74
+    "dist_m": 13.73
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1341,7 +1341,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 10.23
+    "dist_m": 10.38
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1605,7 +1605,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 10.22
+    "dist_m": 10.23
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1627,7 +1627,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.039,
-    "dist_m": 9.91
+    "dist_m": 9.92
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1649,7 +1649,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.67
+    "dist_m": 9.69
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1737,7 +1737,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.33
+    "dist_m": 9.34
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1803,7 +1803,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.46
+    "dist_m": 9.47
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1825,7 +1825,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.93
+    "dist_m": 9.94
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1891,7 +1891,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 11.56
+    "dist_m": 11.57
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -1935,7 +1935,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 12.01
+    "dist_m": 12.0
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2001,7 +2001,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 12.5
+    "dist_m": 12.51
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2104,14 +2104,14 @@
    "module_face": "F-BENCH",
    "plan_surface": "bench",
    "plan_xyz": [
-    13.338,
-    19.622,
-    -59.507
+    14.015,
+    19.721,
+    -59.922
    ],
    "relief": {
-    "thick_m": 0.038,
+    "thick_m": 0.04,
     "proud_m": 0.0,
-    "dist_m": 10.17
+    "dist_m": 10.61
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2126,14 +2126,14 @@
    "module_face": "F-BENCH",
    "plan_surface": "bench",
    "plan_xyz": [
-    13.533,
-    19.572,
-    -59.508
+    14.01,
+    19.637,
+    -59.794
    ],
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 10.23
+    "dist_m": 10.6
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2145,17 +2145,17 @@
    "source_id": "S0099",
    "kind": "floor plate",
    "object": "S0099 floor plate",
-   "module_face": "F-BENCH",
-   "plan_surface": "bench",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
    "plan_xyz": [
-    13.005,
-    19.392,
-    -59.631
+    13.572,
+    19.462,
+    -60.001
    ],
    "relief": {
-    "thick_m": 0.032,
+    "thick_m": 0.034,
     "proud_m": 0.0,
-    "dist_m": 9.83
+    "dist_m": 10.47
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2167,17 +2167,17 @@
    "source_id": "S0100",
    "kind": "floor plate",
    "object": "S0100 floor plate",
-   "module_face": "F-BENCH",
-   "plan_surface": "bench",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
    "plan_xyz": [
-    13.008,
-    18.587,
-    -59.966
+    13.057,
+    18.588,
+    -60.0
    ],
    "relief": {
-    "thick_m": 0.031,
+    "thick_m": 0.032,
     "proud_m": 0.0,
-    "dist_m": 9.79
+    "dist_m": 9.93
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2189,17 +2189,17 @@
    "source_id": "S0101",
    "kind": "floor plate",
    "object": "S0101 floor plate",
-   "module_face": "F-BENCH",
-   "plan_surface": "bench",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
    "plan_xyz": [
-    13.006,
-    18.229,
-    -59.757
+    13.372,
+    18.221,
+    -60.001
    ],
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.77
+    "dist_m": 10.21
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2221,7 +2221,7 @@
    "relief": {
     "thick_m": 0.1,
     "proud_m": 0.0,
-    "dist_m": 9.74
+    "dist_m": 9.75
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2331,7 +2331,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.22
+    "dist_m": 9.2
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2353,7 +2353,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.37
+    "dist_m": 9.36
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2497,17 +2497,17 @@
    "source_id": "S0115",
    "kind": "floor plate",
    "object": "S0115 floor plate",
-   "module_face": "F-BENCH",
-   "plan_surface": "bench",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
    "plan_xyz": [
-    13.006,
-    20.511,
-    -59.892
+    13.168,
+    20.553,
+    -60.002
    ],
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 10.01
+    "dist_m": 10.24
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2519,17 +2519,17 @@
    "source_id": "S0116",
    "kind": "floor plate",
    "object": "S0116 floor plate",
-   "module_face": "F-BENCH",
-   "plan_surface": "bench",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
    "plan_xyz": [
-    13.012,
-    20.321,
-    -59.735
+    13.42,
+    20.418,
+    -60.006
    ],
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.94
+    "dist_m": 10.4
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2541,17 +2541,17 @@
    "source_id": "S0117",
    "kind": "floor plate",
    "object": "S0117 floor plate",
-   "module_face": "F-BENCH",
-   "plan_surface": "bench",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
    "plan_xyz": [
-    13.004,
-    20.116,
-    -59.994
+    13.021,
+    20.119,
+    -60.005
    ],
    "relief": {
     "thick_m": 0.032,
     "proud_m": 0.0,
-    "dist_m": 9.96
+    "dist_m": 10.07
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2573,7 +2573,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.92
+    "dist_m": 9.96
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2661,7 +2661,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 8.41
+    "dist_m": 8.42
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2837,7 +2837,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.2
+    "dist_m": 9.21
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2859,7 +2859,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 9.95
+    "dist_m": 10.03
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -2925,7 +2925,7 @@
    "relief": {
     "thick_m": 0.03,
     "proud_m": 0.0,
-    "dist_m": 8.31
+    "dist_m": 8.3
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3011,7 +3011,7 @@
    ],
    "relief": {
     "depth_m": 0.078,
-    "dist_m": 2.41
+    "dist_m": 2.44
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3032,7 +3032,7 @@
    ],
    "relief": {
     "depth_m": 0.078,
-    "dist_m": 3.88
+    "dist_m": 3.87
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3053,7 +3053,7 @@
    ],
    "relief": {
     "depth_m": 0.08,
-    "dist_m": 4.34
+    "dist_m": 4.33
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3073,8 +3073,8 @@
     -51.998
    ],
    "relief": {
-    "depth_m": 0.092,
-    "dist_m": 10.99
+    "depth_m": 0.089,
+    "dist_m": 8.97
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3095,7 +3095,7 @@
    ],
    "relief": {
     "depth_m": 0.075,
-    "dist_m": 4.25
+    "dist_m": 4.27
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3137,7 +3137,7 @@
    ],
    "relief": {
     "depth_m": 0.079,
-    "dist_m": 8.74
+    "dist_m": 8.73
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3179,7 +3179,7 @@
    ],
    "relief": {
     "depth_m": 0.084,
-    "dist_m": 4.2
+    "dist_m": 4.23
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3200,7 +3200,7 @@
    ],
    "relief": {
     "depth_m": 0.079,
-    "dist_m": 9.64
+    "dist_m": 9.63
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3242,7 +3242,7 @@
    ],
    "relief": {
     "depth_m": 0.09,
-    "dist_m": 9.65
+    "dist_m": 9.67
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3263,7 +3263,7 @@
    ],
    "relief": {
     "depth_m": 0.092,
-    "dist_m": 11.03
+    "dist_m": 11.28
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3283,8 +3283,8 @@
     -52.023
    ],
    "relief": {
-    "depth_m": 0.095,
-    "dist_m": 12.21
+    "depth_m": 0.096,
+    "dist_m": 12.52
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3295,23 +3295,8 @@
   {
    "source_id": "S0152",
    "kind": "clay",
-   "object": "S0152 clay (sky hole)",
-   "module_face": "O-SKY",
-   "plan_surface": "sky hole",
-   "plan_xyz": [
-    10.943,
-    10.388,
-    -51.997
-   ],
-   "relief": {
-    "depth_m": 0.142,
-    "dist_m": 11.05
-   },
-   "observed": "outline (native px), colour, cracks",
-   "inferred": [
-    "depth",
-    "back and underside"
-   ]
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
   },
   {
    "source_id": "S0153",
@@ -3325,8 +3310,8 @@
     -52.009
    ],
    "relief": {
-    "depth_m": 0.219,
-    "dist_m": 11.35
+    "depth_m": 0.221,
+    "dist_m": 11.45
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3347,7 +3332,7 @@
    ],
    "relief": {
     "depth_m": 0.094,
-    "dist_m": 10.98
+    "dist_m": 11.16
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3367,8 +3352,8 @@
     -51.999
    ],
    "relief": {
-    "depth_m": 0.102,
-    "dist_m": 10.55
+    "depth_m": 0.097,
+    "dist_m": 8.78
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3389,7 +3374,7 @@
    ],
    "relief": {
     "depth_m": 0.085,
-    "dist_m": 12.18
+    "dist_m": 12.17
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3410,7 +3395,7 @@
    ],
    "relief": {
     "depth_m": 0.092,
-    "dist_m": 8.66
+    "dist_m": 8.64
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3431,7 +3416,7 @@
    ],
    "relief": {
     "depth_m": 0.153,
-    "dist_m": 10.17
+    "dist_m": 10.16
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3452,7 +3437,7 @@
    ],
    "relief": {
     "depth_m": 0.077,
-    "dist_m": 4.35
+    "dist_m": 4.36
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3473,7 +3458,7 @@
    ],
    "relief": {
     "depth_m": 0.08,
-    "dist_m": 5.78
+    "dist_m": 5.77
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3494,7 +3479,7 @@
    ],
    "relief": {
     "depth_m": 0.084,
-    "dist_m": 5.23
+    "dist_m": 5.22
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3515,7 +3500,7 @@
    ],
    "relief": {
     "depth_m": 0.09,
-    "dist_m": 12.26
+    "dist_m": 12.27
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3557,7 +3542,7 @@
    ],
    "relief": {
     "depth_m": 0.095,
-    "dist_m": 13.7
+    "dist_m": 13.68
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3578,7 +3563,7 @@
    ],
    "relief": {
     "depth_m": 0.087,
-    "dist_m": 14.45
+    "dist_m": 14.44
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3599,7 +3584,7 @@
    ],
    "relief": {
     "depth_m": 0.099,
-    "dist_m": 13.34
+    "dist_m": 13.45
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3620,7 +3605,7 @@
    ],
    "relief": {
     "depth_m": 0.085,
-    "dist_m": 12.41
+    "dist_m": 12.42
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3641,7 +3626,7 @@
    ],
    "relief": {
     "depth_m": 0.101,
-    "dist_m": 13.99
+    "dist_m": 14.0
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3704,7 +3689,7 @@
    ],
    "relief": {
     "depth_m": 0.086,
-    "dist_m": 5.83
+    "dist_m": 5.88
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3872,7 +3857,7 @@
    ],
    "relief": {
     "depth_m": 0.087,
-    "dist_m": 15.34
+    "dist_m": 15.36
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3956,7 +3941,7 @@
    ],
    "relief": {
     "depth_m": 0.094,
-    "dist_m": 15.46
+    "dist_m": 15.45
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -3977,7 +3962,7 @@
    ],
    "relief": {
     "depth_m": 0.157,
-    "dist_m": 15.83
+    "dist_m": 15.82
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -4291,8 +4276,8 @@
     -55.572
    ],
    "relief": {
-    "depth_m": 0.221,
-    "dist_m": 15.87
+    "depth_m": 0.222,
+    "dist_m": 15.98
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -4312,8 +4297,8 @@
     -54.849
    ],
    "relief": {
-    "depth_m": 0.096,
-    "dist_m": 15.09
+    "depth_m": 0.097,
+    "dist_m": 15.2
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -4754,7 +4739,7 @@
    ],
    "relief": {
     "depth_m": 0.169,
-    "dist_m": 15.1
+    "dist_m": 15.19
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -6026,7 +6011,7 @@
    "relief": {
     "thick_m": 0.16,
     "proud_m": 0.0,
-    "dist_m": 12.42
+    "dist_m": 12.41
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -6048,7 +6033,7 @@
    "relief": {
     "thick_m": 0.12,
     "proud_m": 0.0,
-    "dist_m": 11.62
+    "dist_m": 11.61
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -6104,7 +6089,7 @@
    "relief": {
     "thick_m": 0.088,
     "proud_m": 0.0,
-    "dist_m": 11.39
+    "dist_m": 11.4
    },
    "observed": "outline (native px), colour, cracks",
    "inferred": [
@@ -6171,10 +6156,10 @@
   "F1 amber fungus cap.002",
   "F1 amber fungus cap.003",
   "F1 amber fungus cap.004",
-  "F1 amber fungus cap.005",
-  "F1 amber fungus cap.006",
   "F2 amber fungus cap",
   "F2 amber fungus cap.001",
-  "F2 amber fungus cap.002"
+  "F2 amber fungus cap.002",
+  "F2 amber fungus cap.003",
+  "F2 amber fungus cap.004"
  ]
 }

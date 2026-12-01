@@ -44,7 +44,7 @@
   {
    "id": "M06",
    "material": "Amber fungus",
-   "source": "procedural, emissive 26",
+   "source": "procedural, emissive 0.7 (the art's cap colour), caps traced and sized from the art",
    "receives": "F1, F2 caps",
    "use": "warm glow at the wall foot",
    "scale": "-",
@@ -64,8 +64,8 @@
   {
    "id": "M08",
    "material": "Hanging roots",
-   "source": "bark_twig_dried.png x pale root",
-   "receives": "R1 strands",
+   "source": "bark_twig_dried.png x pale root; emission 0.35 stands in for the sky backlighting thin roots",
+   "receives": "R1 traced strands",
    "use": "roots through the sky",
    "scale": "3 per u",
    "roughness": "0.85",
@@ -87,7 +87,7 @@
    "source": "procedural layers and crazing",
    "receives": "O-SKY throat",
    "use": "the shaft up to daylight",
-   "scale": "bands 1.6 per u, crazing 7 per u",
+   "scale": "bands 1.1 per u, crazing 7 per u",
    "roughness": "0.9",
    "relief": "band bump 0.5"
   },
@@ -115,7 +115,7 @@
    "id": "FX",
    "material": "Flames, sky, haze",
    "source": "emission and principled volume",
-   "receives": "candle flames, sky card, room haze 0.004, shaft column 0.035",
+   "receives": "candle flames, sky card, room haze 0.004, shaft column 0.05, anisotropy 0.3 (spot 5200 W down the throat, plus a 30 kW beam light-linked to the column only)",
    "use": "light and atmosphere",
    "scale": "-",
    "roughness": "-",
@@ -156,7 +156,7 @@
   {
    "name": "F1 fungus glow",
    "type": "POINT",
-   "energy_w": 40.0,
+   "energy_w": 15.0,
    "colour": [
     1.0,
     0.550000011920929,
@@ -166,7 +166,7 @@
   {
    "name": "F2 fungus glow",
    "type": "POINT",
-   "energy_w": 40.0,
+   "energy_w": 15.0,
    "colour": [
     1.0,
     0.550000011920929,
@@ -184,9 +184,19 @@
    ]
   },
   {
+   "name": "Shaft beam (lights only the haze column)",
+   "type": "SPOT",
+   "energy_w": 30000.0,
+   "colour": [
+    0.9700000286102295,
+    0.949999988079071,
+    0.9200000166893005
+   ]
+  },
+  {
    "name": "Shaft spot (sky through the hole)",
    "type": "SPOT",
-   "energy_w": 3200.0,
+   "energy_w": 5200.0,
    "colour": [
     0.9700000286102295,
     0.949999988079071,
