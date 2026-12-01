@@ -115,7 +115,7 @@
    "id": "FX",
    "material": "Flames, sky, haze",
    "source": "emission and principled volume",
-   "receives": "candle flames, sky card, room haze 0.004, shaft column 0.05, anisotropy 0.3 (spot 5200 W down the throat, plus a 30 kW beam light-linked to the column only)",
+   "receives": "candle flames, sky card, room haze 0.004, shaft column 0.05, anisotropy 0.3 (spot 5200 W down the throat, plus a 55 kW beam light-linked to the column only)",
    "use": "light and atmosphere",
    "scale": "-",
    "roughness": "-",
@@ -186,7 +186,7 @@
   {
    "name": "Shaft beam (lights only the haze column)",
    "type": "SPOT",
-   "energy_w": 30000.0,
+   "energy_w": 55000.0,
    "colour": [
     0.9700000286102295,
     0.949999988079071,

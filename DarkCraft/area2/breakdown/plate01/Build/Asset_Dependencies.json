@@ -4,7 +4,7 @@
   {
    "image": "albedo_proj.png",
    "file": "DarkCraft/area2/breakdown/plate01/Build/Textures/albedo_proj.png",
-   "bytes": 7841529,
+   "bytes": 7862585,
    "colorspace": "sRGB"
   },
   {
@@ -41,6 +41,12 @@
    "image": "detail_proj.png",
    "file": "DarkCraft/area2/breakdown/plate01/Build/Textures/detail_proj.png",
    "bytes": 2905946,
+   "colorspace": "Non-Color"
+  },
+  {
+   "image": "floor_gold_plan.png",
+   "file": "DarkCraft/area2/breakdown/plate01/Build/Textures/floor_gold_plan.png",
+   "bytes": 47559,
    "colorspace": "Non-Color"
   },
   {

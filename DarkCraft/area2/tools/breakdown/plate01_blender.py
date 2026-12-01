@@ -227,6 +227,14 @@ for s in ST['stones']:
         else:
           for i in ok:
             q = ray_offset(D[i], t + proud, Hh[i][2]); top.append(q); bot.append(Vector((q.x, q.y, floor_z(q.x, q.y) - 0.03)))
+          a3 = 0.5 * sum((top[i].cross(top[(i + 1) % len(top)]) for i in range(len(top))), Vector()).length; stretch = a3 / max(1e-6, area * mpp * mpp)
+          if kind in ('heap shard', 'loose shard') and stretch > 2.0:   # the heap runs along the plate camera's rays here: lay the shard askew in the pile instead of smearing it
+              dc = Vector(rays([s['centroid']])[0]); hc = BVH_FLOOR.ray_cast(CW, dc, 120.0)
+              if hc[0] is not None:
+                  n_s = hc[1] if hc[1].dot(dc) < 0 else -hc[1]; n_p = (n_s - dc).normalized(); P0 = hc[0] + n_s * (0.5 * t + proud); top, bot = [], []
+                  for i in ok:
+                      d = Vector(D[i]); den = d.dot(n_p); den = den if abs(den) > 1e-4 else -1e-4; q = CW + d * ((P0 - CW).dot(n_p) / den); top.append(q); bot.append(q - n_p * (t + 0.02))
+                  relief_log.setdefault('_tilted', []).append(s['id'])
         n = len(top); A = sum((top[i].x * top[(i + 1) % n].y - top[(i + 1) % n].x * top[i].y) for i in range(n))
         if A < 0: top.reverse(); bot.reverse()
         verts = top + bot; faces = [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)]
@@ -247,10 +255,14 @@ for s in ST['stones']:
         dist = float(np.median([h[2] for h in Hh if h is not None])); mpp = dist / FPX; R = 0.35 * math.sqrt(area)
         depth = float(np.clip(0.12 + s['relief']['shadow_px'] * mpp * 2.0 + 0.04 * math.sqrt(area) * mpp, 0.12, 0.75))
         if s['plan']['surface'] == 'roof': depth *= 0.6
+        nsum = Vector()
+        for h, d in zip(Hh, D):
+            if h is not None: nn = Vector(h[1]); nsum += (-nn if nn.dot(Vector(d)) > 0 else nn)
+        nbar = nsum.normalized() if nsum.length > 1e-6 else -Vector(D[0])
         verts, idx = [], {}
         for i, (h, d) in enumerate(zip(Hh, D)):
             if h is None: continue
-            k_ = depth * smooth(0, R, ed[i]); idx[i] = len(verts); verts.append(h[0] - Vector(d) * k_)
+            k_ = depth * smooth(0, R, ed[i]); idx[i] = len(verts); verts.append(h[0] + nbar * k_)   # bulges out of its wall along the mean normal: holds from every view
         tri = Delaunay(P2); cen = P2[tri.simplices].mean(1); inside = pth.contains_points(cen); lim = max(0.6, 4.0 * g * mpp * 1.5)
         faces = [tuple(idx[j] for j in t_) for t_, ins in zip(tri.simplices, inside) if ins and all(j in idx for j in t_)
                  and max((verts[idx[t_[0]]] - verts[idx[t_[1]]]).length, (verts[idx[t_[1]]] - verts[idx[t_[2]]]).length, (verts[idx[t_[2]]] - verts[idx[t_[0]]]).length) < lim]
@@ -306,23 +318,46 @@ for fid in ('F1', 'F2'):   # each cap grows where its traced pixel's camera ray 
     li = bpy.data.lights.new(f'{fid} fungus glow', 'POINT'); li.energy = 15; li.color = (1, .55, .15); lo = bpy.data.objects.new(f'{fid} fungus glow', li)
     lo.location = c_; C_LIGHT.objects.link(lo)
 log('fungus caps from the art', fungus_log)
-# husks: inflated from the traced region outlines onto the heap (silhouette exact from the plate camera)
+# husks: sphere-swept from the traced silhouette. Each disc of the region's medial axis becomes a ball resting on the heap along its own
+# camera ray, so the plate camera sees the traced silhouette and every other view sees round, stuffed knit limbs (not a camera-facing shell).
+def husk_balls(rid, bbox):
+    x0, y0, x1, y1 = bbox; sub = (LABEL[y0:y1, x0:x1] == rid).astype(np.uint8) * 255
+    sub = (cv2.GaussianBlur(np.pad(sub, 12), (0, 0), 3.0) > 127).astype(np.uint8); edt = cv2.distanceTransform(sub, cv2.DIST_L2, 5)
+    ridge = np.zeros(edt.shape, bool)
+    for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1)):   # medial axis: a ridge across at least one direction
+        a_ = np.roll(edt, (dy, dx), (0, 1)); b_ = np.roll(edt, (-dy, -dx), (0, 1)); ridge |= (edt >= a_) & (edt >= b_) & ((edt > a_) | (edt > b_))
+    ridge &= edt >= 3.5; ys, xs = np.nonzero(ridge); rr_ = edt[ys, xs]; keep = []
+    for i in np.argsort(-rr_):
+        if all((xs[i] - xs[j]) ** 2 + (ys[i] - ys[j]) ** 2 > (0.4 * max(rr_[i], rr_[j])) ** 2 for j in keep): keep.append(i)
+    return sub, [(float(xs[i] + x0 - 12), float(ys[i] + y0 - 12), float(rr_[i])) for i in keep]
+def husk_mesh(name, balls_px, k):
+    mbd = bpy.data.metaballs.new(name); mbd.resolution = 0.05; mbd.render_resolution = 0.03; mbd.threshold = 0.6
+    mo = bpy.data.objects.new(name + ' (balls)', mbd); C_PROPS.objects.link(mo); out = []
+    for u, v, rp in balls_px:
+        d = Vector(rays([[u, v]])[0]); loc, _, _, th = BVH_GROUND.ray_cast(CW, d, 120.0)
+        if loc is None: continue
+        R = rp * th / FPX
+        for _ in range(2): c = ray_offset(d, R, th); R = rp * (c - CW).length / FPX
+        el = mbd.elements.new(); el.co = c; el.radius = R * k / 0.575; el.stiffness = 2.0; out.append((c, R))
+    dg = bpy.context.evaluated_depsgraph_get(); me = bpy.data.meshes.new_from_object(mo.evaluated_get(dg)); bpy.data.objects.remove(mo); bpy.data.metaballs.remove(mbd)
+    me.name = name; return me, out
+def mesh_silhouette(me):
+    P = np.array([v.co for v in me.vertices]); uv, dep = CAMLIB.project(CM, P); m = np.zeros((H, W), np.uint8)
+    tris = [p.vertices[:] for p in me.polygons]; cv2.fillPoly(m, [np.round(uv[list(t)]).astype(np.int32) for t in tris], 1); return m
+husk_log = {}
 for r in RG['regions']:
     if not r['name'].startswith('doll husk'): continue
-    rid = int(r['id'][1:]); x0, y0, x1, y1 = r['bbox']; sub = (LABEL[y0:y1, x0:x1] == rid).astype(np.uint8)
-    edt = cv2.distanceTransform(np.pad(sub, 1), cv2.DIST_L2, 5)[1:-1, 1:-1]; g = 9.0
-    cs, _ = cv2.findContours(sub, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); c = max(cs, key=cv2.contourArea)[:, 0] + [x0, y0]
-    o = resample(c, g / 1.3); gx, gy = np.meshgrid(np.arange(x0 + g / 2, x1, g), np.arange(y0 + g / 2, y1, g)); gp = np.c_[gx.ravel(), gy.ravel()]
-    pth = Path(c.astype(float)); gp = gp[pth.contains_points(gp, radius=-g * 0.3)]
-    P2 = np.r_[o, gp]; ed = np.r_[np.zeros(len(o)), [edt[int(q[1] - y0), int(q[0] - x0)] for q in gp]]
-    D, Hh = cast(BVH_GROUND, P2); dist = float(np.median([h[2] for h in Hh if h])); mpp = dist / FPX; Rr = max(ed.max(), 1)
-    verts, idx = [], {}
-    for i, (h, d) in enumerate(zip(Hh, D)):
-        if h is None: continue
-        k_ = 0.30 * math.sqrt(min(ed[i] / Rr, 1.0)); idx[i] = len(verts); verts.append(ray_offset(d, k_, h[2]))
-    tri = Delaunay(P2); cen = P2[tri.simplices].mean(1); ins = pth.contains_points(cen)
-    faces = [tuple(idx[j] for j in t_) for t_, k2 in zip(tri.simplices, ins) if k2 and all(j in idx for j in t_)]
-    ho = obj(r['name'], verts, faces, coll=C_PROPS); ho.pass_index = 400 + rid; PROPS.append(ho)
+    rid = int(r['id'][1:]); sub, balls_px = husk_balls(rid, r['bbox']); target = (LABEL == rid); k = 0.80
+    for it in range(3):   # calibrate the ball radii so the plate-camera silhouette has the traced area
+        me, balls = husk_mesh(r['name'], balls_px, k); sil = mesh_silhouette(me) > 0; ratio = target.sum() / max(1, sil.sum())
+        iou = float((sil & target).sum() / max(1, (sil | target).sum()))
+        if abs(ratio - 1) < 0.06 or it == 2: break
+        bpy.data.meshes.remove(me); k *= ratio ** 0.8
+    for pg in me.polygons: pg.use_smooth = True
+    ho = bpy.data.objects.new(r['name'], me); C_PROPS.objects.link(ho); ho.pass_index = 400 + rid; PROPS.append(ho)
+    span = max((a[0] - b[0]).length for a in balls for b in balls) if len(balls) > 1 else 0
+    husk_log[r['name']] = {'balls': len(balls), 'k': round(k, 3), 'silhouette_iou': round(iou, 3), 'area_ratio': round(float(ratio), 3), 'length_m': round(span + 2 * max(R for _, R in balls), 2), 'faces': len(me.polygons)}
+log('husks sphere-swept from the trace', husk_log)
 # brass wire frame W1 at its plan mark, real size (3 x 1.5 m, Tripo brief): two clay posts, 7 brass pegs each, wires crossing and parallel.
 # The art draws it 4.8 m tall at the plan's depth (D10), so the plan's size and place win over the traced silhouette here.
 p, n = near_wall(marks['W1']['at']); tg = np.array([-n[1], n[0]]); zb = floor_z(*marks['W1']['at']); POSTS = []; pegs = []; wires = 0
@@ -402,26 +437,36 @@ def lib(nt, fname, scale):
     im = nt.nodes.new('ShaderNodeTexImage'); im.projection = 'BOX'; im.projection_blend = 0.35
     if LIB.get(fname): im.image = bpy.data.images.load(LIB[fname], check_existing=True)
     nt.links.new(mp.outputs[0], im.inputs['Vector']); return im
-ALB_PATH = os.path.join(TEXD, 'albedo_proj.png'); GOLD_PATH = os.path.join(TEXD, 'gold_proj.png'); BUMP_PATH = os.path.join(TEXD, 'detail_proj.png')
+PGOLD_PATH = os.path.join(TEXD, 'floor_gold_plan.png'); ALB_PATH = os.path.join(TEXD, 'albedo_proj.png'); GOLD_PATH = os.path.join(TEXD, 'gold_proj.png'); BUMP_PATH = os.path.join(TEXD, 'detail_proj.png')
+PLATE_C = tuple(float(v) for v in MC['C'])
+def view_w(nt, seen):
+    """The art is a camera map for the matched view only: its weight is seen x smoothstep(dot(incoming ray, direction to the plate camera)),
+    so any other camera (walking views, sides, cutaway) shows the scene's own materials instead of the painting stretched off-axis."""
+    geo = nt.nodes.new('ShaderNodeNewGeometry'); vc = nt.nodes.new('ShaderNodeVectorMath'); vc.operation = 'SUBTRACT'; vc.inputs[0].default_value = PLATE_C
+    nt.links.new(geo.outputs['Position'], vc.inputs[1]); vn = nt.nodes.new('ShaderNodeVectorMath'); vn.operation = 'NORMALIZE'; nt.links.new(vc.outputs[0], vn.inputs[0])
+    dp = nt.nodes.new('ShaderNodeVectorMath'); dp.operation = 'DOT_PRODUCT'; nt.links.new(geo.outputs['Incoming'], dp.inputs[0]); nt.links.new(vn.outputs[0], dp.inputs[1])
+    mr = nt.nodes.new('ShaderNodeMapRange'); mr.name = 'VIEW_FADE'; mr.interpolation_type = 'SMOOTHSTEP'; mr.inputs['From Min'].default_value = 0.990; mr.inputs['From Max'].default_value = 0.999
+    nt.links.new(dp.outputs['Value'], mr.inputs['Value']); w = nt.nodes.new('ShaderNodeMath'); w.name = 'VIEW_W'; w.operation = 'MULTIPLY'
+    nt.links.new(seen.outputs['Fac'], w.inputs[0]); nt.links.new(mr.outputs['Result'], w.inputs[1]); return w
 def proj_mat(name, proc_rgb, tex, tscale, rough, gold=True, bump=0.25):
     m, nt, bs, _ = node_mat(name)
     uvn = nt.nodes.new('ShaderNodeUVMap'); uvn.uv_map = 'proj'
     alb = nt.nodes.new('ShaderNodeTexImage'); alb.name = 'ALBEDO'; alb.extension = 'CLIP'; nt.links.new(uvn.outputs[0], alb.inputs[0])
     if os.path.exists(ALB_PATH): alb.image = img(ALB_PATH, 'sRGB')
-    seen = nt.nodes.new('ShaderNodeAttribute'); seen.attribute_name = 'seen'
-    li = lib(nt, tex, tscale); pm = nt.nodes.new('ShaderNodeMix'); pm.data_type = 'RGBA'; pm.blend_type = 'MULTIPLY'; pm.inputs[0].default_value = 0.85
-    pm.inputs[6].default_value = (*proc_rgb, 1); nt.links.new(li.outputs['Color'], pm.inputs[7])
-    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; nt.links.new(seen.outputs['Fac'], mx.inputs[0]); nt.links.new(pm.outputs[2], mx.inputs[6]); nt.links.new(alb.outputs['Color'], mx.inputs[7])
+    seen = nt.nodes.new('ShaderNodeAttribute'); seen.attribute_name = 'seen'; wv = view_w(nt, seen)   # wv: seen x (ray comes from the plate camera)
+    li = lib(nt, tex, tscale); pm = nt.nodes.new('ShaderNodeMix'); pm.name = 'PROC'; pm.data_type = 'RGBA'; pm.blend_type = 'MULTIPLY'; pm.inputs[0].default_value = 0.85
+    pm.inputs[6].default_value = (*proc_rgb, 1); nt.links.new(li.outputs['Color'], pm.inputs[7]); m['lib_tex'] = tex
+    mx = nt.nodes.new('ShaderNodeMix'); mx.name = 'PROJ_MIX'; mx.data_type = 'RGBA'; nt.links.new(wv.outputs[0], mx.inputs[0]); nt.links.new(pm.outputs[2], mx.inputs[6]); nt.links.new(alb.outputs['Color'], mx.inputs[7])
     nt.links.new(mx.outputs[2], bs.inputs['Base Color']); bs.inputs['Roughness'].default_value = rough
     if gold and os.path.exists(GOLD_PATH):
         gm = nt.nodes.new('ShaderNodeTexImage'); gm.image = img(GOLD_PATH); gm.extension = 'CLIP'; nt.links.new(uvn.outputs[0], gm.inputs[0])
-        gw = nt.nodes.new('ShaderNodeMath'); gw.operation = 'MULTIPLY'; nt.links.new(gm.outputs['Color'], gw.inputs[0]); nt.links.new(seen.outputs['Fac'], gw.inputs[1])
+        gw = nt.nodes.new('ShaderNodeMath'); gw.operation = 'MULTIPLY'; nt.links.new(gm.outputs['Color'], gw.inputs[0]); nt.links.new(wv.outputs[0], gw.inputs[1])
         nt.links.new(gw.outputs[0], bs.inputs['Metallic']); rr = nt.nodes.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = rough; rr.inputs['To Max'].default_value = 0.3
         nt.links.new(gw.outputs[0], rr.inputs['Value']); nt.links.new(rr.outputs[0], bs.inputs['Roughness'])
     if bump and os.path.exists(BUMP_PATH):
         dm = nt.nodes.new('ShaderNodeTexImage'); dm.image = img(BUMP_PATH); dm.extension = 'CLIP'; nt.links.new(uvn.outputs[0], dm.inputs[0])
         bb = nt.nodes.new('ShaderNodeBump'); bb.inputs['Distance'].default_value = 0.004; nt.links.new(dm.outputs['Color'], bb.inputs['Height'])
-        bw = nt.nodes.new('ShaderNodeMath'); bw.operation = 'MULTIPLY'; bw.inputs[1].default_value = bump; nt.links.new(seen.outputs['Fac'], bw.inputs[0]); nt.links.new(bw.outputs[0], bb.inputs['Strength'])
+        bw = nt.nodes.new('ShaderNodeMath'); bw.operation = 'MULTIPLY'; bw.inputs[1].default_value = bump; nt.links.new(wv.outputs[0], bw.inputs[0]); nt.links.new(bw.outputs[0], bb.inputs['Strength'])
         nt.links.new(bb.outputs['Normal'], bs.inputs['Normal'])
     return m
 def simple(name, rgb, rough=0.6, metal=0.0, emit=None, strength=0.0, tex=None, tscale=1.0):
@@ -496,6 +541,12 @@ shaft_o = bpy.data.objects.new('Shaft haze (denser column)', shaft_me); C_LIGHT.
 shaft_o.location = TGT + (THT - TGT) * 0.5; shaft_o.rotation_euler = (THT - TGT).to_track_quat('Z', 'Y').to_euler()   # the column runs up the throat
 sm_ = bpy.data.materials.new('Shaft haze'); nt2 = sm_.node_tree; nt2.nodes.remove(nt2.nodes['Principled BSDF']); pv2 = nt2.nodes.new('ShaderNodeVolumePrincipled')
 pv2.inputs['Density'].default_value = 0.05; pv2.inputs['Anisotropy'].default_value = 0.3; nt2.links.new(pv2.outputs[0], nt2.nodes['Material Output'].inputs['Volume']); shaft_o.data.materials.append(sm_)
+tc2 = nt2.nodes.new('ShaderNodeTexCoord'); sx2 = nt2.nodes.new('ShaderNodeSeparateXYZ'); nt2.links.new(tc2.outputs['Object'], sx2.inputs[0]); LEN_ = (THT - TGT).length   # radial falloff
+rho = nt2.nodes.new('ShaderNodeVectorMath'); rho.operation = 'LENGTH'; cxy = nt2.nodes.new('ShaderNodeCombineXYZ'); nt2.links.new(sx2.outputs['X'], cxy.inputs['X']); nt2.links.new(sx2.outputs['Y'], cxy.inputs['Y']); nt2.links.new(cxy.outputs[0], rho.inputs[0])
+rz = nt2.nodes.new('ShaderNodeMapRange'); rz.inputs['From Min'].default_value = -LEN_ / 2; rz.inputs['From Max'].default_value = LEN_ / 2; rz.inputs['To Min'].default_value = 1.7; rz.inputs['To Max'].default_value = 0.9; nt2.links.new(sx2.outputs['Z'], rz.inputs['Value'])
+dv2 = nt2.nodes.new('ShaderNodeMath'); dv2.operation = 'DIVIDE'; nt2.links.new(rho.outputs['Value'], dv2.inputs[0]); nt2.links.new(rz.outputs['Result'], dv2.inputs[1])
+fo2 = nt2.nodes.new('ShaderNodeMapRange'); fo2.interpolation_type = 'SMOOTHSTEP'; fo2.inputs['From Min'].default_value = 0.25; fo2.inputs['From Max'].default_value = 1.0; fo2.inputs['To Min'].default_value = 0.1; fo2.inputs['To Max'].default_value = 0.0
+nt2.links.new(dv2.outputs[0], fo2.inputs['Value']); nt2.links.new(fo2.outputs['Result'], pv2.inputs['Density'])   # 0.1 on the axis, 0 at the rim
 beam = bpy.data.lights.new('Shaft beam (lights only the haze column)', 'SPOT'); beam.energy = 55000; beam.spot_size = math.radians(15); beam.spot_blend = 0.7; beam.shadow_soft_size = 0.6; beam.color = (0.97, 0.95, 0.92)
 bmo = bpy.data.objects.new('Shaft beam (haze only, light-linked)', beam); bmo.location = SRC; bmo.rotation_euler = spo.rotation_euler.copy(); C_LIGHT.objects.link(bmo)
 beam_rx = bpy.data.collections.new('Shaft beam receivers'); beam_rx.objects.link(shaft_o); bmo.light_linking.receiver_collection = beam_rx   # the beam reads in the air as in the art without over-lighting the heap
@@ -548,8 +599,61 @@ def reload_alb():
 
 calib = None; write_aux()
 if not os.path.exists(ALB_PATH): save_alb(np.full((H, W, 3), 0.18, np.float32))
-M = build_materials(); assign(M)
+def add_strata(mat, scale=2.2):
+    """Layered clay (the art's horizontal strata) on the procedural side: distorted bands along z, darken-only."""
+    nt = mat.node_tree; pm = nt.nodes['PROC']; mx = nt.nodes['PROJ_MIX']; tc = nt.nodes.new('ShaderNodeTexCoord'); wv_ = nt.nodes.new('ShaderNodeTexWave')
+    wv_.wave_type = 'BANDS'; wv_.bands_direction = 'Z'; wv_.inputs['Scale'].default_value = scale; wv_.inputs['Distortion'].default_value = 6.0; wv_.inputs['Detail'].default_value = 3.0
+    nt.links.new(tc.outputs['Object'], wv_.inputs['Vector']); rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].color = (0.62, 0.6, 0.6, 1); rp.color_ramp.elements[1].color = (1, 1, 1, 1)
+    nt.links.new(wv_.outputs['Fac'], rp.inputs['Fac']); sm = nt.nodes.new('ShaderNodeMix'); sm.data_type = 'RGBA'; sm.blend_type = 'MULTIPLY'; sm.inputs[0].default_value = 1.0
+    src = mx.inputs[6].links[0].from_socket; nt.links.new(src, sm.inputs[6]); nt.links.new(rp.outputs['Color'], sm.inputs[7]); nt.links.new(sm.outputs[2], mx.inputs[6]); mat['strata_mean'] = 0.81
+def lib_mean(fname):
+    if not LIB.get(fname): return np.array([0.5, 0.5, 0.5])
+    t = cv2.imread(LIB[fname])[..., ::-1].astype(np.float32) / 255; t = np.where(t <= 0.04045, t / 12.92, ((t + 0.055) / 1.055) ** 2.4); return t.reshape(-1, 3).mean(0)
+def auto_proc_colours(M):
+    """Unseen faces and every non-plate view use the procedural branch, so its colour is the median de-lit albedo of that material's seen faces."""
+    A = cv2.imread(ALB_PATH)[..., ::-1].astype(np.float32) / 255; A = np.where(A <= 0.04045, A / 12.92, ((A + 0.055) / 1.055) ** 2.4); ah, aw = A.shape[:2]; out = {}
+    for key, mat in M.items():
+        node = mat.node_tree.nodes.get('PROC') if mat.node_tree else None
+        if node is None: continue
+        samp = []
+        for o in RECEIVERS:
+            if not o.data.materials or o.data.materials[0] != mat or 'seen' not in o.data.color_attributes: continue
+            sv = np.zeros(len(o.data.vertices) * 4, np.float32); o.data.color_attributes['seen'].data.foreach_get('color', sv); sv = sv[0::4]
+            P = np.array([o.matrix_world @ v.co for v in o.data.vertices]); uv, dep = CAMLIB.project(CM, P); ok = (sv > 0.6) & (dep > 0)
+            ui = np.clip((uv[ok, 0] * aw / W).astype(int), 0, aw - 1); vi = np.clip((uv[ok, 1] * ah / H).astype(int), 0, ah - 1); samp.append(A[vi, ui])
+        if not samp or sum(len(x) for x in samp) < 50: continue
+        T = np.median(np.vstack(samp), 0); rgb = T / (0.15 + 0.85 * lib_mean(mat.get('lib_tex', ''))) / float(mat.get('strata_mean', 1.0)); rgb = np.clip(rgb * min(1.0, 0.9 / max(rgb.max(), 1e-6)), 0.02, 0.9)
+        node.inputs[6].default_value = (*[float(c) for c in rgb], 1); out[key] = {'median_albedo': [round(float(c), 3) for c in T], 'proc_rgb': [round(float(c), 3) for c in rgb]}
+    return out
+def floor_gold_mask():
+    """Gold where the floor shows between mended plates (the kintsugi seams), rasterised top-down from the built plates, so it holds from every view."""
+    x0, y0, x1, y1, res = 3.5, 3.5, 20.5, 20.5, 0.01; U = np.zeros((int((y1 - y0) / res), int((x1 - x0) / res)), np.uint8)
+    for k, o in stone_objs.items():
+        if 'floor plate' not in o.name: continue
+        n = len(o.data.vertices) // 2; P = np.array([(o.matrix_world @ v.co)[:2] for v in o.data.vertices[:n]])
+        cv2.fillPoly(U, [np.round(np.c_[(P[:, 0] - x0) / res, (y1 - P[:, 1]) / res]).astype(np.int32)], 255)
+    Cm = cv2.morphologyEx(U, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    G = cv2.GaussianBlur(((Cm > 0) & (U == 0)).astype(np.float32), (0, 0), 0.8); cv2.imwrite(PGOLD_PATH, (np.clip(G * 1.4, 0, 1) * 255).astype(np.uint8))
+    return {'bounds': [x0, y0, x1, y1], 'res_m': res, 'gold_cm2': int((G > 0.5).sum())}
+def add_plan_gold(mat, b):
+    nt = mat.node_tree; pm = nt.nodes['PROC']; mx = nt.nodes['PROJ_MIX']; wv = nt.nodes['VIEW_W']; bs = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); Wx, Wy = b[2] - b[0], b[3] - b[1]
+    mp.inputs['Scale'].default_value = (1 / Wx, 1 / Wy, 1); mp.inputs['Location'].default_value = (-b[0] / Wx, -b[1] / Wy, 0); nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    gi = nt.nodes.new('ShaderNodeTexImage'); gi.image = img(PGOLD_PATH); gi.extension = 'CLIP'; nt.links.new(mp.outputs[0], gi.inputs[0])
+    gm = nt.nodes.new('ShaderNodeMix'); gm.data_type = 'RGBA'; nt.links.new(gi.outputs['Color'], gm.inputs[0]); nt.links.new(pm.outputs[2], gm.inputs[6]); gm.inputs[7].default_value = (0.62, 0.42, 0.14, 1)
+    nt.links.new(gm.outputs[2], mx.inputs[6])   # procedural side only: the matched view keeps the art's own gold
+    one = nt.nodes.new('ShaderNodeMath'); one.operation = 'SUBTRACT'; one.inputs[0].default_value = 1.0; nt.links.new(wv.outputs[0], one.inputs[1])
+    mul = nt.nodes.new('ShaderNodeMath'); mul.operation = 'MULTIPLY'; nt.links.new(gi.outputs['Color'], mul.inputs[0]); nt.links.new(one.outputs[0], mul.inputs[1])
+    lk = next((l for l in nt.links if l.to_socket == bs.inputs['Metallic']), None); mxm = nt.nodes.new('ShaderNodeMath'); mxm.operation = 'MAXIMUM'; nt.links.new(mul.outputs[0], mxm.inputs[0])
+    if lk:
+        src = lk.from_socket; nt.links.remove(lk); nt.links.new(src, mxm.inputs[1])
+        for n in nt.nodes:
+            if n.type == 'MAP_RANGE' and n.name != 'VIEW_FADE' and n.inputs['Value'].is_linked and n.inputs['Value'].links[0].from_socket == src: nt.links.remove(n.inputs['Value'].links[0]); nt.links.new(mxm.outputs[0], n.inputs['Value'])
+    nt.links.new(mxm.outputs[0], bs.inputs['Metallic'])
+plan_gold = floor_gold_mask(); log('plan gold under the plate field', plan_gold)
+M = build_materials(); add_plan_gold(M['floor'], plan_gold['bounds']); [add_strata(M[k_]) for k_ in ('clay', 'roof', 'tunnel')]; assign(M)
 if CALIBRATE: calib = calibrate()
+proc_colours = auto_proc_colours(M); log('procedural colours from the seen albedo', proc_colours)
 log('calibration', calib)
 
 # ================================================================== process step 6 checks: silhouettes, floating, intersections, gaps
@@ -712,7 +816,7 @@ if REVIEW:  # step 11 review set (elevated cutaway, opposing walking views, four
         c = camera(name, loc, at, fov)
         if ortho: c.data.type = 'ORTHO'; c.data.ortho_scale = ortho
         c.data.clip_start = clip; return c
-    hide_top = [roof, rim_lip, skyc, hzb, shaft_o]
+    hide_top = [roof, rim_lip, skyc, hzb, shaft_o] + [o for o in stone_objs.values() if '(roof)' in o.name or '(sky hole)' in o.name] + [o for o in PROPS if o.name.startswith('R1 hanging roots')]
     shots = [('Cutaway_Elevated', cam2('Review: elevated cutaway', (25.0, -1.0, Z0 + 17.0), (12.0, 12.5, Z0 + 0.5), 52), hide_top),
              ('Walk_N01_to_R01', cam2('Review: walking height, N01 to R01', (14.6, 12.2, floor_z(14.6, 12.2) + 1.0), (20.5, 12.0, Z0 + 1.3), 70), []),
              ('Walk_R01_to_N01', cam2('Review: walking height, R01 back to N01', (19.3, 11.8, Z0 + 1.35), (8.0, 12.6, Z0 + 1.0), 70), []),
