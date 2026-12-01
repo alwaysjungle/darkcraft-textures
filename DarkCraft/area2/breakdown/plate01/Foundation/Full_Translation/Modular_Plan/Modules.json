@@ -1,0 +1,441 @@
+{
+ "modules": [
+  {
+   "id": "SF-FLOOR",
+   "kind": "floor",
+   "z": -60,
+   "area_u2": 266.2,
+   "bbox": [
+    2.73,
+    2.38,
+    21.26,
+    21.27
+   ],
+   "recipe": "M01",
+   "chart": "physical"
+  },
+  {
+   "id": "SF-WALL-N",
+   "kind": "wall",
+   "perimeter_s": [
+    0,
+    16
+   ],
+   "height": 6,
+   "observed": 0.43,
+   "recipe": "M02"
+  },
+  {
+   "id": "SF-WALL-E",
+   "kind": "wall",
+   "perimeter_s": [
+    16,
+    32
+   ],
+   "height": 6,
+   "observed": 1.0,
+   "recipe": "M02",
+   "opening": "SF-EXIT"
+  },
+  {
+   "id": "SF-WALL-S",
+   "kind": "wall",
+   "perimeter_s": [
+    32,
+    48
+   ],
+   "height": 6,
+   "observed": 0.61,
+   "recipe": "M02",
+   "includes": [
+    "SF-ALC",
+    "SF-OUT"
+   ]
+  },
+  {
+   "id": "SF-WALL-W",
+   "kind": "wall",
+   "perimeter_s": [
+    48,
+    64
+   ],
+   "height": 6,
+   "observed": 0.0,
+   "recipe": "M02"
+  },
+  {
+   "id": "SF-ROOF",
+   "kind": "roof",
+   "dome": [
+    [
+     3,
+     8
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     99,
+     6
+    ]
+   ],
+   "recipe": "M05"
+  },
+  {
+   "id": "SF-SKY",
+   "kind": "sky",
+   "core": [
+    10,
+    10,
+    14,
+    14
+   ],
+   "rim": 0.5,
+   "recipe": "M08 roots at the rim"
+  },
+  {
+   "id": "SF-EXIT",
+   "kind": "portal",
+   "link": "R01",
+   "x": 20,
+   "y": [
+    10,
+    14
+   ],
+   "size": [
+    4,
+    3.5
+   ],
+   "recipe": "M09 cobweb"
+  },
+  {
+   "id": "SF-HEAP",
+   "kind": "mound",
+   "centre": [
+    12,
+    12
+   ],
+   "terraces": [
+    [
+     2.2,
+     0.4
+    ],
+    [
+     1.5,
+     0.8
+    ],
+    [
+     0.8,
+     1.2
+    ]
+   ],
+   "recipe": "M03"
+  },
+  {
+   "id": "SF-BENCH",
+   "kind": "bench",
+   "depth": 2.0,
+   "height": 0.5,
+   "from": [
+    13.0,
+    20
+   ],
+   "to": [
+    20,
+    14.5
+   ],
+   "recipe": "M02 top, M01 scatter"
+  },
+  {
+   "id": "SF-LIP",
+   "kind": "lip",
+   "at": [
+    [
+     18.6,
+     10
+    ],
+    [
+     20,
+     14
+    ]
+   ],
+   "height": 0.3,
+   "recipe": "M03"
+  },
+  {
+   "id": "SF-ALC",
+   "kind": "alcove",
+   "x": [
+    12.1,
+    15.52
+   ],
+   "depth": 1.6,
+   "roof": 2.6,
+   "recipe": "M02, M09"
+  },
+  {
+   "id": "SF-OUT",
+   "kind": "outcrop",
+   "x": [
+    8.5,
+    11.5
+   ],
+   "into_room": 2.0,
+   "recipe": "M02"
+  }
+ ],
+ "placements": [
+  {
+   "ref_id": "P001",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 2568
+  },
+  {
+   "ref_id": "P002",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 5273
+  },
+  {
+   "ref_id": "P003",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 3400
+  },
+  {
+   "ref_id": "P004",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 6126
+  },
+  {
+   "ref_id": "P005",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 5373
+  },
+  {
+   "ref_id": "P006",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 4799
+  },
+  {
+   "ref_id": "P007",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 5480
+  },
+  {
+   "ref_id": "P008",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 5933
+  },
+  {
+   "ref_id": "P009",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 4194
+  },
+  {
+   "ref_id": "P010",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 3210
+  },
+  {
+   "ref_id": "P011",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 8115
+  },
+  {
+   "ref_id": "P012",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 13964
+  },
+  {
+   "ref_id": "P013",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 9205
+  },
+  {
+   "ref_id": "P014",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 4887
+  },
+  {
+   "ref_id": "P015",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 2738
+  },
+  {
+   "ref_id": "P016",
+   "module": "SF-FLOOR",
+   "use": "donor plate shape for the floor pattern (normalised chart)",
+   "area_px": 3415
+  },
+  {
+   "ref_id": "J001",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 3.875 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J002",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 3.375 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J003",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 3.25 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J004",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 5.0 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J005",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 4.5 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J006",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 3.5 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J007",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 4.0 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J008",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 2.75 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J009",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 5.125 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J010",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 4.25 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J011",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 3.375 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J012",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 4.0 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "J013",
+   "module": "SF-FLOOR",
+   "use": "gold seam, apparent width 5.75 px",
+   "recipe": "M04"
+  },
+  {
+   "ref_id": "C1",
+   "module": "marks",
+   "kind": "candle",
+   "at": [
+    17.9,
+    19.6
+   ]
+  },
+  {
+   "ref_id": "C2",
+   "module": "marks",
+   "kind": "candle",
+   "at": [
+    19.6,
+    14.4
+   ]
+  },
+  {
+   "ref_id": "C3",
+   "module": "marks",
+   "kind": "candle",
+   "at": [
+    17.7,
+    4.5
+   ]
+  },
+  {
+   "ref_id": "F1",
+   "module": "marks",
+   "kind": "fungus",
+   "at": [
+    11.7,
+    4.6
+   ]
+  },
+  {
+   "ref_id": "F2",
+   "module": "marks",
+   "kind": "fungus",
+   "at": [
+    9.0,
+    19.4
+   ]
+  },
+  {
+   "ref_id": "W1",
+   "module": "marks",
+   "kind": "brass wire frame",
+   "at": [
+    17.5,
+    19.9
+   ]
+  },
+  {
+   "ref_id": "R1",
+   "module": "marks",
+   "kind": "roots",
+   "at": [
+    12,
+    12
+   ]
+  },
+  {
+   "ref_id": "H1",
+   "module": "marks",
+   "kind": "doll husks (2)",
+   "at": [
+    12.6,
+    11.4
+   ]
+  }
+ ],
+ "totals": {
+  "modules": 13,
+  "placements": 37,
+  "reference_ids": 37
+ }
+}

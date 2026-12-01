@@ -1,0 +1,12 @@
+{"source": "Plate 01 Shard Fall, native 2752x1536 (job 02b592a5)", "method": "auto clay/floor classes proposed; lines reviewed by eye on a 200 px native grid, about +-12 px",
+ "traces": [
+  {"id": "WB01", "kind": "wall_base", "side": "north bench front", "points": [[0,1280],[120,1240],[300,1205],[600,1190],[900,1150],[1060,1120]]},
+  {"id": "WB02", "kind": "wall_base", "side": "north bench back (cliff foot)", "points": [[120,1000],[400,990],[700,985],[1000,990]]},
+  {"id": "WB03", "kind": "wall_base", "side": "east sill under exit", "points": [[1060,1120],[1100,1050],[1250,1040]]},
+  {"id": "WB04", "kind": "wall_base", "side": "east wall right of heap", "points": [[1920,1000],[2020,1000],[2080,1010]]},
+  {"id": "WB05", "kind": "opening",   "side": "south recess mouth (art-only tunnel)", "points": [[2080,1010],[2260,1005],[2440,1010]]},
+  {"id": "WB06", "kind": "wall_base", "side": "south wall", "points": [[2440,1030],[2420,1120],[2300,1220],[2160,1300],[2120,1536]]},
+  {"id": "HP01", "kind": "heap_outline", "points": [[1250,1090],[1380,1000],[1520,930],[1660,890],[1800,920],[1920,990],[1990,1130],[1940,1210],[1700,1230],[1450,1200],[1300,1160]]},
+  {"id": "EX01", "kind": "exit_opening", "points": [[1095,795],[1100,535],[1250,520],[1395,535],[1400,795]]},
+  {"id": "SK01", "kind": "roof_hole_rim", "points": [[1520,160],[1560,60],[1640,20],[1780,20],[1880,60],[1920,170],[1840,230],[1700,250],[1580,220]]}
+ ]}

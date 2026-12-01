@@ -1,0 +1,828 @@
+[
+ {
+  "id": "C0001",
+  "label": 1,
+  "area_px": 1625,
+  "support": 0.966,
+  "fill": 0.572,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1484,
+   990,
+   1532,
+   1047
+  ]
+ },
+ {
+  "id": "C0002",
+  "label": 2,
+  "area_px": 810,
+  "support": 0.636,
+  "fill": 0.677,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1524,
+   990,
+   1580,
+   1010
+  ]
+ },
+ {
+  "id": "C0003",
+  "label": 22,
+  "area_px": 1210,
+  "support": 0.961,
+  "fill": 0.381,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1244,
+   1034,
+   1303,
+   1086
+  ]
+ },
+ {
+  "id": "C0004",
+  "label": 25,
+  "area_px": 8592,
+  "support": 0.981,
+  "fill": 0.329,
+  "decision": "open_edge",
+  "why": "perimeter partly unsupported (shadow or heap overlap)",
+  "bbox": [
+   1814,
+   1035,
+   1975,
+   1195
+  ]
+ },
+ {
+  "id": "C0005",
+  "label": 37,
+  "area_px": 833,
+  "support": 1.0,
+  "fill": 0.586,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   2015,
+   1064,
+   2093,
+   1081
+  ]
+ },
+ {
+  "id": "C0006",
+  "label": 40,
+  "area_px": 1159,
+  "support": 0.993,
+  "fill": 0.453,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1934,
+   1069,
+   1997,
+   1108
+  ]
+ },
+ {
+  "id": "C0007",
+  "label": 43,
+  "area_px": 1012,
+  "support": 0.967,
+  "fill": 0.399,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1524,
+   1073,
+   1570,
+   1126
+  ]
+ },
+ {
+  "id": "C0008",
+  "label": 44,
+  "area_px": 2568,
+  "support": 0.968,
+  "fill": 0.425,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   1434,
+   1076,
+   1526,
+   1140
+  ],
+  "face": "P001"
+ },
+ {
+  "id": "C0009",
+  "label": 45,
+  "area_px": 1252,
+  "support": 0.98,
+  "fill": 0.534,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1130,
+   1077,
+   1180,
+   1122
+  ]
+ },
+ {
+  "id": "C0010",
+  "label": 49,
+  "area_px": 1499,
+  "support": 1.0,
+  "fill": 0.555,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   2003,
+   1082,
+   2102,
+   1108
+  ]
+ },
+ {
+  "id": "C0011",
+  "label": 55,
+  "area_px": 5273,
+  "support": 0.987,
+  "fill": 0.417,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   2025,
+   1092,
+   2163,
+   1182
+  ],
+  "face": "P002"
+ },
+ {
+  "id": "C0012",
+  "label": 62,
+  "area_px": 959,
+  "support": 1.0,
+  "fill": 0.579,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   2265,
+   1108,
+   2336,
+   1130
+  ]
+ },
+ {
+  "id": "C0013",
+  "label": 66,
+  "area_px": 759,
+  "support": 0.95,
+  "fill": 0.474,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1139,
+   1119,
+   1202,
+   1143
+  ]
+ },
+ {
+  "id": "C0014",
+  "label": 69,
+  "area_px": 2476,
+  "support": 0.995,
+  "fill": 0.459,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1558,
+   1123,
+   1657,
+   1176
+  ]
+ },
+ {
+  "id": "C0015",
+  "label": 72,
+  "area_px": 911,
+  "support": 0.968,
+  "fill": 0.477,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1487,
+   1126,
+   1539,
+   1161
+  ]
+ },
+ {
+  "id": "C0016",
+  "label": 76,
+  "area_px": 3400,
+  "support": 0.996,
+  "fill": 0.557,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   2143,
+   1131,
+   2284,
+   1173
+  ],
+  "face": "P003"
+ },
+ {
+  "id": "C0017",
+  "label": 79,
+  "area_px": 1409,
+  "support": 0.987,
+  "fill": 0.657,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1302,
+   1142,
+   1368,
+   1173
+  ]
+ },
+ {
+  "id": "C0018",
+  "label": 81,
+  "area_px": 848,
+  "support": 0.964,
+  "fill": 0.498,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1084,
+   1145,
+   1157,
+   1167
+  ]
+ },
+ {
+  "id": "C0019",
+  "label": 82,
+  "area_px": 1283,
+  "support": 0.989,
+  "fill": 0.522,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1395,
+   1147,
+   1433,
+   1209
+  ]
+ },
+ {
+  "id": "C0020",
+  "label": 86,
+  "area_px": 1473,
+  "support": 0.978,
+  "fill": 0.429,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1513,
+   1151,
+   1590,
+   1194
+  ]
+ },
+ {
+  "id": "C0021",
+  "label": 88,
+  "area_px": 893,
+  "support": 0.952,
+  "fill": 0.337,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1971,
+   1157,
+   2068,
+   1183
+  ]
+ },
+ {
+  "id": "C0022",
+  "label": 103,
+  "area_px": 6126,
+  "support": 0.993,
+  "fill": 0.402,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   2128,
+   1176,
+   2351,
+   1243
+  ],
+  "face": "P004"
+ },
+ {
+  "id": "C0023",
+  "label": 113,
+  "area_px": 771,
+  "support": 0.984,
+  "fill": 0.363,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1803,
+   1183,
+   1861,
+   1218
+  ]
+ },
+ {
+  "id": "C0024",
+  "label": 115,
+  "area_px": 707,
+  "support": 1.0,
+  "fill": 0.64,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   2295,
+   1184,
+   2342,
+   1206
+  ]
+ },
+ {
+  "id": "C0025",
+  "label": 120,
+  "area_px": 1869,
+  "support": 0.994,
+  "fill": 0.559,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1666,
+   1189,
+   1741,
+   1232
+  ]
+ },
+ {
+  "id": "C0026",
+  "label": 121,
+  "area_px": 5373,
+  "support": 1.0,
+  "fill": 0.466,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   917,
+   1191,
+   1172,
+   1235
+  ],
+  "face": "P005"
+ },
+ {
+  "id": "C0027",
+  "label": 127,
+  "area_px": 1676,
+  "support": 0.992,
+  "fill": 0.429,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   2054,
+   1202,
+   2175,
+   1233
+  ]
+ },
+ {
+  "id": "C0028",
+  "label": 137,
+  "area_px": 2714,
+  "support": 0.963,
+  "fill": 0.337,
+  "decision": "open_edge",
+  "why": "perimeter partly unsupported (shadow or heap overlap)",
+  "bbox": [
+   1129,
+   1212,
+   1272,
+   1267
+  ]
+ },
+ {
+  "id": "C0029",
+  "label": 142,
+  "area_px": 4799,
+  "support": 0.991,
+  "fill": 0.46,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   2047,
+   1215,
+   2187,
+   1288
+  ],
+  "face": "P006"
+ },
+ {
+  "id": "C0030",
+  "label": 147,
+  "area_px": 1340,
+  "support": 1.0,
+  "fill": 0.636,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   778,
+   1219,
+   901,
+   1235
+  ]
+ },
+ {
+  "id": "C0031",
+  "label": 148,
+  "area_px": 772,
+  "support": 0.99,
+  "fill": 0.423,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1654,
+   1220,
+   1701,
+   1257
+  ]
+ },
+ {
+  "id": "C0032",
+  "label": 153,
+  "area_px": 787,
+  "support": 0.983,
+  "fill": 0.565,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1390,
+   1225,
+   1447,
+   1248
+  ]
+ },
+ {
+  "id": "C0033",
+  "label": 158,
+  "area_px": 5480,
+  "support": 0.975,
+  "fill": 0.515,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   1207,
+   1230,
+   1356,
+   1300
+  ],
+  "face": "P007"
+ },
+ {
+  "id": "C0034",
+  "label": 159,
+  "area_px": 1522,
+  "support": 0.994,
+  "fill": 0.585,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1562,
+   1231,
+   1626,
+   1270
+  ]
+ },
+ {
+  "id": "C0035",
+  "label": 160,
+  "area_px": 1110,
+  "support": 0.996,
+  "fill": 0.593,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   865,
+   1232,
+   936,
+   1257
+  ]
+ },
+ {
+  "id": "C0036",
+  "label": 161,
+  "area_px": 5933,
+  "support": 1.0,
+  "fill": 0.561,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   938,
+   1232,
+   1080,
+   1305
+  ],
+  "face": "P008"
+ },
+ {
+  "id": "C0037",
+  "label": 175,
+  "area_px": 1285,
+  "support": 0.992,
+  "fill": 0.415,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1357,
+   1249,
+   1447,
+   1282
+  ]
+ },
+ {
+  "id": "C0038",
+  "label": 181,
+  "area_px": 4194,
+  "support": 0.993,
+  "fill": 0.435,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   1903,
+   1254,
+   2103,
+   1301
+  ],
+  "face": "P009"
+ },
+ {
+  "id": "C0039",
+  "label": 189,
+  "area_px": 629,
+  "support": 1.0,
+  "fill": 0.545,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   837,
+   1260,
+   891,
+   1280
+  ]
+ },
+ {
+  "id": "C0040",
+  "label": 192,
+  "area_px": 2341,
+  "support": 0.987,
+  "fill": 0.419,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1435,
+   1269,
+   1561,
+   1312
+  ]
+ },
+ {
+  "id": "C0041",
+  "label": 193,
+  "area_px": 3210,
+  "support": 1.0,
+  "fill": 0.531,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   987,
+   1270,
+   1100,
+   1322
+  ],
+  "face": "P010"
+ },
+ {
+  "id": "C0042",
+  "label": 194,
+  "area_px": 8115,
+  "support": 1.0,
+  "fill": 0.456,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   1102,
+   1271,
+   1279,
+   1370
+  ],
+  "face": "P011"
+ },
+ {
+  "id": "C0043",
+  "label": 199,
+  "area_px": 2873,
+  "support": 0.981,
+  "fill": 0.24,
+  "decision": "open_edge",
+  "why": "perimeter partly unsupported (shadow or heap overlap)",
+  "bbox": [
+   1567,
+   1276,
+   1756,
+   1338
+  ]
+ },
+ {
+  "id": "C0044",
+  "label": 211,
+  "area_px": 13964,
+  "support": 1.0,
+  "fill": 0.51,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   1327,
+   1285,
+   1614,
+   1379
+  ],
+  "face": "P012"
+ },
+ {
+  "id": "C0045",
+  "label": 222,
+  "area_px": 686,
+  "support": 0.992,
+  "fill": 0.48,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1751,
+   1301,
+   1805,
+   1326
+  ]
+ },
+ {
+  "id": "C0046",
+  "label": 229,
+  "area_px": 9205,
+  "support": 1.0,
+  "fill": 0.487,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   1209,
+   1323,
+   1433,
+   1406
+  ],
+  "face": "P013"
+ },
+ {
+  "id": "C0047",
+  "label": 234,
+  "area_px": 4887,
+  "support": 1.0,
+  "fill": 0.537,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   954,
+   1344,
+   1135,
+   1393
+  ],
+  "face": "P014"
+ },
+ {
+  "id": "C0048",
+  "label": 239,
+  "area_px": 839,
+  "support": 1.0,
+  "fill": 0.518,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   846,
+   1363,
+   905,
+   1389
+  ]
+ },
+ {
+  "id": "C0049",
+  "label": 244,
+  "area_px": 2738,
+  "support": 1.0,
+  "fill": 0.596,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   948,
+   1377,
+   1059,
+   1417
+  ],
+  "face": "P015"
+ },
+ {
+  "id": "C0050",
+  "label": 249,
+  "area_px": 767,
+  "support": 1.0,
+  "fill": 0.505,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1970,
+   1381,
+   2018,
+   1411
+  ]
+ },
+ {
+  "id": "C0051",
+  "label": 251,
+  "area_px": 1611,
+  "support": 1.0,
+  "fill": 0.539,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1460,
+   1385,
+   1520,
+   1433
+  ]
+ },
+ {
+  "id": "C0052",
+  "label": 252,
+  "area_px": 4324,
+  "support": 1.0,
+  "fill": 0.319,
+  "decision": "open_edge",
+  "why": "perimeter partly unsupported (shadow or heap overlap)",
+  "bbox": [
+   1782,
+   1385,
+   1957,
+   1461
+  ]
+ },
+ {
+  "id": "C0053",
+  "label": 257,
+  "area_px": 3415,
+  "support": 1.0,
+  "fill": 0.54,
+  "decision": "keep_face",
+  "why": "perimeter supported by seams or cracks",
+  "bbox": [
+   1162,
+   1401,
+   1272,
+   1457
+  ],
+  "face": "P016"
+ },
+ {
+  "id": "C0054",
+  "label": 259,
+  "area_px": 862,
+  "support": 1.0,
+  "fill": 0.39,
+  "decision": "reject",
+  "why": "too small to read as a plate",
+  "bbox": [
+   1280,
+   1405,
+   1375,
+   1427
+  ]
+ }
+]

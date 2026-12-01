@@ -1,0 +1,8 @@
+{
+ "candidates": 54,
+ "faces": 16,
+ "joints": 13,
+ "open_edges": 4,
+ "rejected": 34,
+ "criteria": "keep_face: area >= 2500 px, seam/crack support >= 0.55 of the perimeter, fill >= 0.35, not cut by the frame; open_edge: large but cut by the frame or partly unsupported; reject: < 2500 px. Reviewed by eye on the board."
+}

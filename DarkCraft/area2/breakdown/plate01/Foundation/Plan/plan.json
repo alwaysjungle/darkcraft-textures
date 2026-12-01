@@ -1,0 +1,119 @@
+{
+ "plate": 1,
+ "feature": "N01",
+ "name": "Shard Fall",
+ "slice": "S1",
+ "datum_FL": -60,
+ "roof": 8,
+ "envelope": [
+  4,
+  4,
+  20,
+  20
+ ],
+ "sky": [
+  10,
+  10,
+  14,
+  14
+ ],
+ "exit": {
+  "link": "R01",
+  "wall": "east",
+  "y": [
+   10,
+   14
+  ],
+  "floor": -60
+ },
+ "schedule": [
+  {
+   "id": "N01",
+   "text": "A heap of shattered plates under the crazed hole the doll fell through, with gold seams in the walls."
+  }
+ ],
+ "art_signal": [
+  {
+   "s": 9.96,
+   "rel_depth": 0.619
+  },
+  {
+   "s": 13.72,
+   "rel_depth": 0.223
+  },
+  {
+   "s": 17.84,
+   "rel_depth": 0.092
+  },
+  {
+   "s": 20.84,
+   "rel_depth": 0.082
+  },
+  {
+   "s": 34.16,
+   "rel_depth": -0.119
+  },
+  {
+   "s": 35.69,
+   "rel_depth": -0.062
+  },
+  {
+   "s": 36.48,
+   "rel_depth": -0.064
+  },
+  {
+   "s": 39.76,
+   "rel_depth": -0.23
+  },
+  {
+   "s": 39.9,
+   "rel_depth": 0.0
+  }
+ ],
+ "median_ratio": 0.341,
+ "differences": [
+  {
+   "id": "D1",
+   "art": "a second tunnel mouth in the south wall (image x 2080-2440)",
+   "plan": "no exit there",
+   "resolution": "blind alcove 1.6 deep, roof 2.6, kept dark; the only exit stays R01 east"
+  },
+  {
+   "id": "D2",
+   "art": "a large clay outcrop fills the right foreground",
+   "plan": "south wall straight at y 4",
+   "resolution": "outcrop pushes the wall 2.0 into the room at x 8.5-11.5, outside the route and the arrival heap"
+  },
+  {
+   "id": "D3",
+   "art": "the heap sits nearer the camera than N01 (back-projects about 3 u west)",
+   "plan": "N01 (12, 12)",
+   "resolution": "heap centred on N01: its bearing in the art matches N01 to 2 px, only the depth disagrees"
+  },
+  {
+   "id": "D4",
+   "art": "a deep ledge along the north and north-east walls (about 6 u at plan scale)",
+   "plan": "flat floor",
+   "resolution": "bench 2 u deep, 0.5 high (one step, walkable), from x 13 on the north wall round to the exit jamb"
+  },
+  {
+   "id": "D5",
+   "art": "a raised sill, about 1 u, under the exit with a candle",
+   "plan": "R01 leaves flush at z -60",
+   "resolution": "a 0.3 rubble lip, walkable; the candle moves to the north jamb"
+  },
+  {
+   "id": "D6",
+   "art": "the roof reads low (5-6 u) with collapsed pockets, the hole larger and ragged",
+   "plan": "roof 8, sky 4 x 4",
+   "resolution": "dome: 8 within 3 u of the hole, 7 to 6 u out, 6 at the walls; ragged rim 0.5 outside the 4 x 4 core"
+  },
+  {
+   "id": "D7",
+   "art": "camera fit from six landmarks lands at roof height outside the room (RMS 19 px)",
+   "plan": "eye-height camera at (5.5, 16)",
+   "resolution": "generated art is not metric; depths are taken from the plan, bearings and relative shape from the art"
+  }
+ ],
+ "natural_shape": "paper/shapes.json#Shard Fall"
+}

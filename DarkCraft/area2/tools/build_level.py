@@ -26,9 +26,54 @@ def F(x0, y0, x1, y1, z, storey, roof=3.5, name=None, slope=None, z1=None, mat='
     d.update(k); P.append(d)
 
 
+def natural_room(sh, st, g=0.5):
+    """A room from its natural outline (paper/shapes.json): rows of 0.5 floor cells inside the outline, a domed roof that keeps
+    the plan's height at the sky, a ragged rim round the plan's sky core, and the raised features (heap, bench, lip)."""
+    from matplotlib.path import Path
+    poly = Path(sh['outline']); x0, y0, x1, y1 = sh['envelope']; z = sh['floor']
+    sky = next(f for f in sh['features'] if f['kind'] == 'sky'); hx0, hy0, hx1, hy1 = sky['core']; cx, cy = (hx0 + hx1) / 2, (hy0 + hy1) / 2
+    alc = [f for f in sh['features'] if f['kind'] == 'alcove']
+    def roof_at(x, y):
+        for a in alc:
+            if a['x'][0] <= x <= a['x'][1] and y < y0 + 0.5: return a['roof']
+        r = max(abs(x - cx), abs(y - cy)) - (hx1 - hx0) / 2
+        return next(h for lim, h in sh['roof_dome'] if r < lim)
+    def sky_for(xa, ya, xb, yb):  # ragged rim: the core is always open, the rim opens on alternate rows and ends
+        rim = sky['rim']; k = int(round(ya / g)) % 3
+        sx0, sx1 = hx0 - (rim if k else 0), hx1 + (rim if k != 1 else 0)
+        sy0, sy1 = hy0 - (rim if xa < cx else 0), hy1 + (rim if xa >= cx else 0)
+        a, b, c, d = max(xa, sx0), max(ya, sy0), min(xb, sx1), min(yb, sy1)
+        return [a, b, c, d] if a < c and b < d else None
+    def rows(inside, zz, roof_fn, **k):
+        y = y0 - 3
+        while y < y1 + 3:
+            x = x0 - 3; run = None
+            while x <= x1 + 3:
+                ok = inside(x + g / 2, y + g / 2); r = roof_fn(x + g / 2, y + g / 2) if ok else None
+                if run and (not ok or r != run[2]):
+                    kk = dict(k); s_ = sky_for(run[0], y, x, y + g)
+                    if s_: kk['sky'] = s_
+                    F(run[0], y, x, y + g, zz, st, run[2] - (zz - z), **kk); run = None
+                if ok and run is None: run = [x, y, r]
+                x += g
+            y += g
+    rows(lambda x, y: poly.contains_point((x, y)), z, roof_at, area=sh['room'])
+    for f in sh['features']:
+        if f['kind'] == 'heap':
+            hx, hy = f['centre']
+            for rad, h in f['terraces']:
+                rows(lambda x, y, rad=rad: (x - hx) ** 2 + (y - hy) ** 2 <= rad * rad, z + h, roof_at, mat='shards')
+        elif f['kind'] == 'bench':
+            (ax_, ay), (bx, by) = f['from'], f['to']; d = f['depth']
+            bp = Path([(ax_, ay + 2), (bx + 2, ay + 2), (bx + 2, by), (bx - d, by), (bx - d, ay - d), (ax_, ay - d)])
+            rows(lambda x, y: bp.contains_point((x, y)) and poly.contains_point((x, y)), z + f['height'], roof_at)
+        elif f['kind'] == 'lip':
+            (a, b), (c, d) = f['at']; F(a, b, c, d, z + f['height'], st, roof_at(c - .5, (b + d) / 2) - f['height'], mat='shards')
+
+
 # ------------------------------------------------------------------ S1, main storey
 S = 'S1'
-F(4, 4, 20, 20, -60, S, 8, sky=[10, 10, 14, 14], area='Shard Fall')
+natural_room(PM.SHAPES['Shard Fall'], S) if 'Shard Fall' in PM.SHAPES else F(4, 4, 20, 20, -60, S, 8, sky=[10, 10, 14, 14], area='Shard Fall')
 F(20, 10, 32, 14, -60, S, 3.5, slope='x', z1=-61)
 for r in ((32, 6, 46, 10), (32, 14, 46, 18), (32, 10, 36, 14), (40, 10, 46, 14)):
     F(*r, -61, S, 5, area='Craze Gallery')

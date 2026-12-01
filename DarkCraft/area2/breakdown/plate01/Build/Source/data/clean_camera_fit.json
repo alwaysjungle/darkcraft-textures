@@ -1,0 +1,51 @@
+{
+ "image_size": [
+  2752,
+  1536
+ ],
+ "fov_y_deg": 50.5,
+ "focal_px": 1628.3930038319713,
+ "rvec": [
+  1.156384694906894,
+  -1.849145850105585,
+  1.3224977837970056
+ ],
+ "tvec": [
+  19.82458800326174,
+  -51.312303995534634,
+  -11.088804011172366
+ ],
+ "camera_plan_position": [
+  2.2070882482256584,
+  19.5821492801899,
+  -52.54137984731963
+ ],
+ "rms_px": 19.176166683367846,
+ "residuals": [
+  {
+   "name": "exit north jamb, floor",
+   "px": 33.22
+  },
+  {
+   "name": "exit south jamb, floor",
+   "px": 13.45
+  },
+  {
+   "name": "exit north jamb, head",
+   "px": 9.25
+  },
+  {
+   "name": "exit south jamb, head",
+   "px": 17.58
+  },
+  {
+   "name": "N01 heap, floor centre",
+   "px": 20.37
+  },
+  {
+   "name": "sky hole centre, roof",
+   "px": 10.61
+  }
+ ],
+ "note": "pinhole fit in plan units; large residuals usually mean the art and the plan disagree, not a bad fit"
+}

@@ -103,7 +103,7 @@ def cmd_optics(a):
 
 def cmd_profile(a):
     from scipy import ndimage as nd
-    L = lum(load(a.img)); pts = [tuple(map(float, p.split(','))) for p in a.path.split(';')]
+    L = lum(load(a.img)); L = 255 - L if a.bright else L; pts = [tuple(map(float, p.split(','))) for p in a.path.split(';')]
     rows = []
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         seg = math.hypot(x1 - x0, y1 - y0); tx, ty = (x1 - x0) / seg, (y1 - y0) / seg; nx, ny = -ty, tx
@@ -121,7 +121,7 @@ def cmd_profile(a):
                          'peak': round(float(v.max()), 1), 'dark_band_px': width})
     ws = [r['dark_band_px'] for r in rows if r['dark_band_px']]
     res = {'samples': len(rows), 'measured': len(ws), 'median_dark_band_px': float(np.median(ws)) if ws else None,
-           'step_px': a.step, 'limits': 'apparent width in image pixels; depends on light and perspective, not physical depth', 'rows': rows}
+           'step_px': a.step, 'band': 'bright' if a.bright else 'dark', 'limits': 'apparent width in image pixels; depends on light and perspective, not physical depth', 'rows': rows}
     if a.out: json.dump(res, open(a.out, 'w'), indent=1)
     res.pop('rows'); out(res)
 
@@ -248,7 +248,7 @@ def main():
     s = sp.add_parser('layers'); s.add_argument('features'); s.add_argument('w', type=int); s.add_argument('h', type=int); s.add_argument('out'); s.add_argument('--svg')
     s = sp.add_parser('optics'); s.add_argument('img'); s.add_argument('outdir')
     s = sp.add_parser('profile'); s.add_argument('img'); s.add_argument('path'); s.add_argument('--half', type=float, default=14); s.add_argument('--step', type=float, default=.25)
-    s.add_argument('--every', type=float, default=6); s.add_argument('--min-drop', dest='min_drop', type=float, default=12); s.add_argument('--out')
+    s.add_argument('--every', type=float, default=6); s.add_argument('--bright', action='store_true', help='measure a bright seam (gold) instead of a dark joint'); s.add_argument('--min-drop', dest='min_drop', type=float, default=12); s.add_argument('--out')
     s = sp.add_parser('patches'); s.add_argument('img'); s.add_argument('out'); s.add_argument('--q', type=int, default=16)
     s = sp.add_parser('pyramid'); s.add_argument('img', nargs='?'); s.add_argument('out'); s.add_argument('--levels', type=int, default=12); s.add_argument('--restore')
     s = sp.add_parser('mesh'); s.add_argument('img'); s.add_argument('outdir'); s.add_argument('--step', type=int, default=24)

@@ -1,0 +1,66 @@
+[
+ {
+  "surface": "SF-FLOOR",
+  "from": "M01",
+  "status": "observed",
+  "observed_fraction": null,
+  "axis": "plan",
+  "stops_at": []
+ },
+ {
+  "surface": "SF-WALL-N",
+  "from": "M02",
+  "status": "inferred",
+  "observed_fraction": 0.43,
+  "axis": "strata horizontal, seams follow the plate pattern",
+  "stops_at": []
+ },
+ {
+  "surface": "SF-WALL-E",
+  "from": "M02",
+  "status": "observed",
+  "observed_fraction": 1.0,
+  "axis": "strata horizontal, seams follow the plate pattern",
+  "stops_at": [
+   "SF-EXIT"
+  ]
+ },
+ {
+  "surface": "SF-WALL-S",
+  "from": "M02",
+  "status": "observed",
+  "observed_fraction": 0.61,
+  "axis": "strata horizontal, seams follow the plate pattern",
+  "stops_at": [
+   "SF-ALC mouth"
+  ]
+ },
+ {
+  "surface": "SF-WALL-W",
+  "from": "M02",
+  "status": "inferred",
+  "observed_fraction": 0.0,
+  "axis": "strata horizontal, seams follow the plate pattern",
+  "stops_at": []
+ },
+ {
+  "surface": "SF-ROOF",
+  "from": "M05",
+  "status": "observed",
+  "observed_fraction": null,
+  "axis": "plan",
+  "stops_at": []
+ },
+ {
+  "surface": "SF-ROOF underside beyond the frame",
+  "from": "M05",
+  "status": "inferred",
+  "axis": "plan"
+ },
+ {
+  "surface": "SF-ALC interior",
+  "from": "M02",
+  "status": "inferred",
+  "note": "the art shows a tunnel mouth only"
+ }
+]

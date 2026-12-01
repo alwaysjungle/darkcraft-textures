@@ -106,6 +106,11 @@ SPECIAL = {  # drawn features: (kind, geometry, label, colour)
         ('spikes', (44, 150, 48, 156), 'H04', None), ('shaft', (63, 196, 69, 202), 'VT08 lift', None), ('pillar', (60, 182), '', None),
         ('pillar', (72, 182), '', None), ('pillar', (66, 190), '', None), ('geode', (64, 120), '', None)]}
 
+# Natural room shapes read back from the reference art (tools/breakdown/*_plan.py). The plan still rules: each shape keeps its
+# room's envelope, floor, roof, sky and exits, and lists where the art disagreed.
+_SP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'paper', 'shapes.json')
+SHAPES = json.load(open(_SP)) if os.path.exists(_SP) else {}
+
 MARKS = {  # (id, x, y, colour)
  'S1': [('E01', 64, 13, RED), ('E02', 104, 20, RED), ('E03', 60, 57, RED), ('E04', 82, 64, RED), ('E06', 54, 84.6, RED),
         ('T01', 61, 16.6, RED), ('H02', 38, 61, BLUE), ('Kint (NPC)', 13, 59.6, GREEN)],
@@ -163,10 +168,42 @@ def route_line(ax, pts, c, lw=3.2, ls='-', z=6):
     ax.plot([p[0] for p in pts], [p[1] for p in pts], color=c, lw=lw, ls=ls, solid_capstyle='round', zorder=z)
 
 
+def draw_shape(ax, sh, detail=False):
+    """A natural room: the plan envelope (dashed), the natural floor outline, and its raised and cut features."""
+    x0, y0, x1, y1 = sh['envelope']
+    ax.add_patch(Polygon(sh['outline'], closed=True, fc=ROOMF, ec=ROOME, lw=1.1, zorder=2))
+    ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc='none', ec=MUTE, lw=.8, ls=(0, (2, 3)), zorder=2.2))
+    for f in sh['features']:
+        k = f['kind']
+        if k == 'heap':
+            for r, h in f['terraces']: ax.add_patch(Circle(f['centre'], r, fc='none', ec=BROWN, lw=.9, zorder=3.2))
+            if detail: lbl(ax, f['centre'][0], f['centre'][1] - 2.8, 'heap +1.2', BROWN, 8.5)
+        elif k == 'bench':
+            (ax_, ay), (bx, by) = f['from'], f['to']; d = f['depth']
+            ax.add_patch(Polygon([(ax_, ay), (bx, ay), (bx, by), (bx - d, by), (bx - d, ay - d), (ax_, ay - d)], closed=True,
+                                 fc='#e6d9c4', ec=BROWN, lw=.9, hatch='\\\\', zorder=3.1))
+            if detail: lbl(ax, (ax_ + bx) / 2 - 1, ay - d / 2, 'bench +0.5', BROWN, 8.5)
+        elif k == 'lip':
+            (a, b), (c, d) = f['at']; ax.add_patch(Rectangle((a, b), c - a, d - b, fc='#e6d9c4', ec=BROWN, lw=.8, zorder=3.1))
+        elif k == 'sky':
+            a, b, c, d = f['core']; r = f['rim']
+            ax.add_patch(Rectangle((a - r, b - r), c - a + 2 * r, d - b + 2 * r, fc='none', ec=BLUE, lw=.8, ls=':', zorder=3.3))
+            ax.add_patch(Rectangle((a, b), c - a, d - b, fc='none', ec=BLUE, lw=1.2, ls='--', zorder=3.3))
+            if detail: lbl(ax, (a + c) / 2, d + 1.2, 'sky 4 x 4 (rim 0.5)', BLUE, 8.5)
+        elif k in ('alcove', 'outcrop') and detail:
+            lbl(ax, sum(f['x']) / 2, sh['envelope'][1] + (-1.2 if k == 'alcove' else 3.2), f"{k} {f.get('depth', f.get('into_room'))}", BROWN, 8.5)
+    if detail:
+        for m in sh['marks']:
+            ax.plot(*m['at'], marker='o' if m['kind'] != 'candle' else '^', ms=5, color=GOLD if m['kind'] in ('candle', 'fungus') else MUTE, zorder=7)
+
+
 def draw_plan(ax, s, level, xr, yr):
     gridded(ax, xr, yr)
     for x0, y0, x1, y1, z, name, lv in ROOMS[s]:
-        if lv == level:
+        if lv == level and name in SHAPES:
+            draw_shape(ax, SHAPES[name])
+            if name: lbl(ax, (x0 + x1) / 2, y1 - 1.6, name, MUTE, 9.5, 'normal', bg=False)
+        elif lv == level:
             ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=ROOMF, ec=ROOME, lw=1.1, zorder=2))
             if name: lbl(ax, (x0 + x1) / 2, y1 - 1.6, name, MUTE, 9.5, 'normal', bg=False)
         elif level == 'main' and lv == 'lower':

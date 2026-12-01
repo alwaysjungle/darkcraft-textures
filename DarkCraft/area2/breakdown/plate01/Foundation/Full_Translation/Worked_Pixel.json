@@ -1,0 +1,21 @@
+{
+ "source": "b01.png",
+ "size": [
+  2752,
+  1536
+ ],
+ "position": [
+  1640,
+  1120
+ ],
+ "rgb": [
+  100,
+  83,
+  65
+ ],
+ "hex": "#645341",
+ "raster_byte_offset": 9251640,
+ "note": "offset into the decoded RGB raster (zero-based); the compressed file offset is a different coordinate",
+ "file_sha256": "23afcfc31bf4754faa06f28496b9398254580bfe97af852df95e348324536ed2",
+ "raster_sha256": "e23e6280367f588714d4bc6ae15b4da6e9bc8819773f3279e3ee78706782bbc3"
+}

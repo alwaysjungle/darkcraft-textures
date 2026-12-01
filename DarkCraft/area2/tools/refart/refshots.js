@@ -6,7 +6,7 @@ const { chromium } = require('playwright'); const fs = require('fs');
   const p = await b.newPage({viewport: {width: 1280, height: 720}}); const errs = []; p.on('pageerror', e => errs.push(e.message));
   for (const s of shots) {
     await p.goto('file://' + harness); await p.waitForTimeout(1800);
-    const url = await p.evaluate(s => { const st = s.state ? new Function('G', s.state) : null; GAME.refshot({cam: s.cam, at: s.at, state: st}); return GAME.refshot({cam: s.cam, at: s.at}); }, s);
+    const url = await p.evaluate(s => { const st = s.state ? new Function('G', s.state) : null; GAME.refshot({cam: s.cam, at: s.at, fov: s.fov, state: st}); return GAME.refshot({cam: s.cam, at: s.at, fov: s.fov}); }, s);
     fs.writeFileSync(`${out}/${String(s.id).padStart(2, '0')}.jpg`, Buffer.from(url.split(',')[1], 'base64')); console.log('shot', s.id);
   }
   console.log('errors', JSON.stringify(errs.slice(0, 5))); await b.close();

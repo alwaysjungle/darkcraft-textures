@@ -1,0 +1,223 @@
+[
+ {
+  "id": "M01",
+  "name": "Mended plate floor",
+  "donor_crop": [
+   900,
+   1300,
+   1300,
+   1500
+  ],
+  "donor_rgb": [
+   100,
+   87,
+   73
+  ],
+  "targets": [
+   {
+    "kind": "floor",
+    "surface": "SF-FLOOR",
+    "bind": "outline"
+   }
+  ],
+  "library": "clay_earthenware_cracked.png + gold_leaf_flaking.png (seams)",
+  "corrections": "donor RGB carries the art lighting (warm candle key, cold shaft); use it for hue and value targets only"
+ },
+ {
+  "id": "M02",
+  "name": "Red clay strata walls",
+  "donor_crop": [
+   2460,
+   380,
+   2720,
+   700
+  ],
+  "donor_rgb": [
+   45,
+   25,
+   17
+  ],
+  "targets": [
+   {
+    "kind": "wall",
+    "surface": "SF-WALL-N"
+   },
+   {
+    "kind": "wall",
+    "surface": "SF-WALL-E"
+   },
+   {
+    "kind": "wall",
+    "surface": "SF-WALL-S"
+   },
+   {
+    "kind": "wall",
+    "surface": "SF-WALL-W"
+   }
+  ],
+  "library": "plaster_rock_cliff.png tinted by the donor RGB",
+  "corrections": "donor RGB carries the art lighting (warm candle key, cold shaft); use it for hue and value targets only"
+ },
+ {
+  "id": "M03",
+  "name": "Shard heap",
+  "donor_crop": [
+   1500,
+   1020,
+   1900,
+   1200
+  ],
+  "donor_rgb": [
+   119,
+   110,
+   100
+  ],
+  "targets": [
+   {
+    "kind": "feature",
+    "surface": "SF-HEAP",
+    "bind": "feature"
+   }
+  ],
+  "library": "clay_earthenware_cracked.png broken into shards + ash_soot_charcoal.png grit",
+  "corrections": "donor RGB carries the art lighting (warm candle key, cold shaft); use it for hue and value targets only"
+ },
+ {
+  "id": "M04",
+  "name": "Gold mending seams",
+  "donor_crop": [
+   740,
+   1250,
+   900,
+   1330
+  ],
+  "donor_rgb": [
+   107,
+   89,
+   73
+  ],
+  "targets": [
+   {
+    "kind": "trim",
+    "surface": "SF-FLOOR joints and wall veins"
+   }
+  ],
+  "library": "gold_leaf_flaking.png",
+  "corrections": "donor RGB carries the art lighting (warm candle key, cold shaft); use it for hue and value targets only"
+ },
+ {
+  "id": "M05",
+  "name": "Dark crumbling roof",
+  "donor_crop": [
+   400,
+   0,
+   1200,
+   250
+  ],
+  "donor_rgb": [
+   35,
+   21,
+   14
+  ],
+  "targets": [
+   {
+    "kind": "roof",
+    "surface": "SF-ROOF"
+   }
+  ],
+  "library": "papier_mache_bark.png + soil_loam_dry.png",
+  "corrections": "donor RGB carries the art lighting (warm candle key, cold shaft); use it for hue and value targets only"
+ },
+ {
+  "id": "M06",
+  "name": "Amber shelf fungus (emissive)",
+  "donor_crop": [
+   460,
+   1210,
+   620,
+   1300
+  ],
+  "donor_rgb": [
+   144,
+   89,
+   26
+  ],
+  "targets": [
+   {
+    "kind": "mark",
+    "surface": "F1, F2"
+   }
+  ],
+  "library": "moss_lichen_dried.png shape, emissive amber from the donor",
+  "corrections": "donor RGB carries the art lighting (warm candle key, cold shaft); use it for hue and value targets only"
+ },
+ {
+  "id": "M07",
+  "name": "Candle wax",
+  "donor_crop": [
+   380,
+   900,
+   460,
+   1010
+  ],
+  "donor_rgb": [
+   152,
+   100,
+   55
+  ],
+  "targets": [
+   {
+    "kind": "mark",
+    "surface": "C1, C2, C3"
+   }
+  ],
+  "library": "beeswax_dripped.png",
+  "corrections": "donor RGB carries the art lighting (warm candle key, cold shaft); use it for hue and value targets only"
+ },
+ {
+  "id": "M08",
+  "name": "Hanging roots",
+  "donor_crop": [
+   1480,
+   100,
+   1700,
+   450
+  ],
+  "donor_rgb": [
+   153,
+   142,
+   141
+  ],
+  "targets": [
+   {
+    "kind": "mark",
+    "surface": "R1 (sky rim)"
+   }
+  ],
+  "library": "bark_twig_dried.png",
+  "corrections": "donor RGB carries the art lighting (warm candle key, cold shaft); use it for hue and value targets only"
+ },
+ {
+  "id": "M09",
+  "name": "Cobweb",
+  "donor_crop": [
+   1100,
+   560,
+   1300,
+   760
+  ],
+  "donor_rgb": [
+   33,
+   23,
+   19
+  ],
+  "targets": [
+   {
+    "kind": "mark",
+    "surface": "EX01 exit mouth, SF-ALC"
+   }
+  ],
+  "library": "cobweb_filament.png",
+  "corrections": "donor RGB carries the art lighting (warm candle key, cold shaft); use it for hue and value targets only"
+ }
+]

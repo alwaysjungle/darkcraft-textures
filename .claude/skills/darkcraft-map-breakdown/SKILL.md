@@ -18,6 +18,19 @@ The original bundle is in `assets/gallery/`. `Index.html` is the illustrated gal
 - **Done means it looks just like the ref.** The build is checked against the artwork from the fitted camera, and along the route, before anyone calls it finished. Complete means a AAA level-design team would accept it.
 - **Build medium.** Plate 1's editable build is a Blender scene. When the user has asked for code only ("all code no blender"), the editable build is the three.js level, and the same checks run there: refshot cameras, route bot, floor and wall probes.
 
+## When the art came from a generator (learned on Area 2, Plate 01)
+
+Generated art is not metric. A camera fitted from plan landmarks gives a consistent fit, but in the wrong place: on Plate 01 it landed at roof height, outside the room. The plan therefore takes precedence, and the art's shape is *returned to the plan*, not measured from it:
+
+1. **Calibrate.** Project the plan with the camera that rendered the generator's guide (`refart.py` shots). Check the bearings on a fixed feature, such as an exit's jambs. Plate 01 matched to within 0.3 u.
+2. **Take bearings.** Map every art feature to the plan wall it faces, using its image x along that camera's rays.
+3. **Take relative shape.** Measure where the traced wall base comes closer or recedes against the plan, normalised by the median ratio. Turn that into offsets inside a tolerance band (1.25 u). Build the outline radially from the room centre and smooth it lightly, so corners round without ears.
+4. **Keep the plan's fixed items exact:** the envelope, floor, roof, sky core, exits and nodes. Size raised features by the plan: walkable steps of 0.6 or less, and a heap under the spawn. Keep clearance round the reference camera, the heap and the route.
+5. **Record every disagreement** (`plan.json` differences), and mark the walls the art never shows as *inferred*.
+6. **Write it back.** Put the outline in `paper/shapes.json` (drawn by `paper_map.py`). `build_level.py` then rasterises it to 0.5-unit floor pieces, a domed roof, a ragged sky rim, and the heap, bench and lip. Re-run the level validation and the paper route verifier, then probe in the game: route samples, every floor cell, and the spawn.
+
+The worked case is in `DarkCraft/area2/breakdown/plate01/` and `DarkCraft/area2/tools/breakdown/plate01_*.py`.
+
 ## The pipeline
 
 Run the methods in four phases. A phase can be partly skipped when its inputs don't exist: say which, and why.

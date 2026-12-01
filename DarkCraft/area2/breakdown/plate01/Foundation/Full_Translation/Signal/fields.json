@@ -1,0 +1,9 @@
+{
+ "luminance": "Rec.709 luma, 0-255",
+ "contrast": "local std of luma, 9 px window",
+ "slope_x/slope_y": "Sobel gradient of luma per px",
+ "texture_dir": "structure-tensor orientation, radians",
+ "texture_coherence": "0 isotropic .. 1 strongly directional",
+ "warm": "(R-B) weighted by luma: a hot-accent proxy",
+ "limits": "image measurements and visualisation proxies only; physical normals, positions and emissive power need other inputs"
+}

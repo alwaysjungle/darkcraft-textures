@@ -59,6 +59,7 @@ const M = {
   roof2: new T.MeshStandardMaterial({map: TX.geodeRock, color: 0x777777, roughness: 1}),
   craze: new T.MeshStandardMaterial({map: TX.craze, roughness: .6, emissive: 0x3a2a08, emissiveIntensity: .4}),
   scree: new T.MeshStandardMaterial({map: TX.scree, roughness: 1}),
+  shards: new T.MeshStandardMaterial({map: TX.plate, color: 0xcfc4b0, roughness: .7}),
   wood: new T.MeshStandardMaterial({map: TX.wood, roughness: .9}),
   glaze: new T.MeshStandardMaterial({map: TX.glaze, roughness: .15, metalness: .1}),
   pit: new T.MeshStandardMaterial({color: 0x0b080d, roughness: 1}),
