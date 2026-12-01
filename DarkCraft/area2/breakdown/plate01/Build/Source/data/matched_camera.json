@@ -1,0 +1,64 @@
+{
+ "name": "Plate 01 matched camera",
+ "method": "least squares on the plan's fixed features only (exit jambs at floor and head, N01, sky-hole centre); camera kept inside the natural outline (0.8 clearance) and 0.5 under the roof; free yaw, pitch, roll, focal and lens shift",
+ "size": [
+  2752,
+  1536
+ ],
+ "C": [
+  4.90685132723364,
+  18.39602798424188,
+  -54.348702615795055
+ ],
+ "yaw": -0.5993028330133295,
+ "pitch": -0.017683209217714456,
+ "roll": 0.06874334856178903,
+ "f": 1214.408699364665,
+ "shift_px": [
+  143.24786733837584,
+  -355.35864216347755
+ ],
+ "fov_y": 64.61905608344244,
+ "rms_px": 15.929537963189789,
+ "residuals_px": {
+  "exit N jamb floor": 24.5,
+  "exit S jamb floor": 23.2,
+  "exit N jamb head": 14.1,
+  "exit S jamb head": 4.2,
+  "N01 heap centre": 6.6,
+  "sky hole centre": 11.3
+ },
+ "rejected": {
+  "inside, no shift": "rms 95 (sky hole 208 px)",
+  "plan landmarks plus alcove": "alcove is art-derived, not plan truth",
+  "hole size constraint": "pitch +25, fov 93, rms 40: the art draws the hole smaller than the plan can"
+ },
+ "blender": {
+  "lens": 15.886160311456372,
+  "sensor_width": 36.0,
+  "shift_x": -0.052052277375863314,
+  "shift_y": -0.12912741357684504,
+  "matrix_cols": [
+   [
+    -0.5617317572709273,
+    -0.8244638860132392,
+    0.06867847940413807
+   ],
+   [
+    0.053311610632804415,
+    0.046768247793679635,
+    0.9974821317547723
+   ],
+   [
+    -0.8255999667181754,
+    0.5639787510698054,
+    0.017682287654320825
+   ],
+   [
+    4.90685132723364,
+    18.39602798424188,
+    -54.348702615795055
+   ]
+  ]
+ }
+}

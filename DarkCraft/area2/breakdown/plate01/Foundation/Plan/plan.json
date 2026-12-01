@@ -34,43 +34,43 @@
  ],
  "art_signal": [
   {
-   "s": 9.96,
-   "rel_depth": 0.619
+   "s": 7.29,
+   "rel_depth": 1.673
   },
   {
-   "s": 13.72,
-   "rel_depth": 0.223
+   "s": 13.08,
+   "rel_depth": 0.333
   },
   {
-   "s": 17.84,
-   "rel_depth": 0.092
-  },
-  {
-   "s": 20.84,
-   "rel_depth": 0.082
-  },
-  {
-   "s": 34.16,
-   "rel_depth": -0.119
-  },
-  {
-   "s": 35.69,
-   "rel_depth": -0.062
-  },
-  {
-   "s": 36.48,
-   "rel_depth": -0.064
-  },
-  {
-   "s": 39.76,
-   "rel_depth": -0.23
-  },
-  {
-   "s": 39.9,
+   "s": 17.99,
    "rel_depth": 0.0
+  },
+  {
+   "s": 20.99,
+   "rel_depth": -0.096
+  },
+  {
+   "s": 36.79,
+   "rel_depth": -0.146
+  },
+  {
+   "s": 38.27,
+   "rel_depth": -0.068
+  },
+  {
+   "s": 39.06,
+   "rel_depth": -0.036
+  },
+  {
+   "s": 42.57,
+   "rel_depth": 0.043
+  },
+  {
+   "s": 42.67,
+   "rel_depth": 0.218
   }
  ],
- "median_ratio": 0.341,
+ "median_ratio": 0.827,
  "differences": [
   {
    "id": "D1",
@@ -82,13 +82,13 @@
    "id": "D2",
    "art": "a large clay outcrop fills the right foreground",
    "plan": "south wall straight at y 4",
-   "resolution": "outcrop pushes the wall 2.0 into the room at x 8.5-11.5, outside the route and the arrival heap"
+   "resolution": "outcrop pushes the wall 2.0 into the room at x 6.3-9.3 (right of the arch, by the matched camera), outside the route and the arrival heap"
   },
   {
    "id": "D3",
    "art": "the heap sits nearer the camera than N01 (back-projects about 3 u west)",
    "plan": "N01 (12, 12)",
-   "resolution": "heap centred on N01: its bearing in the art matches N01 to 2 px, only the depth disagrees"
+   "resolution": "heap centred on N01: the matched camera lands N01 within 7 px of the art heap"
   },
   {
    "id": "D4",
@@ -110,9 +110,21 @@
   },
   {
    "id": "D7",
-   "art": "camera fit from six landmarks lands at roof height outside the room (RMS 19 px)",
-   "plan": "eye-height camera at (5.5, 16)",
-   "resolution": "generated art is not metric; depths are taken from the plan, bearings and relative shape from the art"
+   "art": "a free camera fit lands at roof height outside the room (RMS 19 px)",
+   "plan": "the camera must stand in the room, under the roof",
+   "resolution": "matched camera fitted to the plan's fixed features only, inside the room with lens shift: RMS 15.9 px (Build/Source/data/matched_camera.json)"
+  },
+  {
+   "id": "D8",
+   "art": "the sky hole reads about 400 px wide",
+   "plan": "the 4 x 4 core plus ragged rim projects about 900 px wide from the matched camera",
+   "resolution": "plan kept (4 x 4 core); the hanging roots and the crazed rim lip narrow the bright opening as in the art"
+  },
+  {
+   "id": "D9",
+   "art": "the south and west wall bases read 3-5 u inside the plan walls through the matched camera",
+   "plan": "16 x 16 envelope with natural walls",
+   "resolution": "plan kept; the art is read for bearings (alcove, outcrop, marks) and relative bulge, its wall depth is not used"
   }
  ],
  "natural_shape": "paper/shapes.json#Shard Fall"

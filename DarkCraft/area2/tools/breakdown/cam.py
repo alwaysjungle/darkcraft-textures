@@ -24,3 +24,27 @@ def from_fit(fit):
     R, _ = cv2.Rodrigues(np.array(fit['rvec'])); t = np.array(fit['tvec']).ravel(); W, H = fit['image_size']
     K = np.array([[fit['focal_px'], 0, W / 2], [0, fit['focal_px'], H / 2], [0, 0, 1]])
     return {'R': R, 't': t, 'K': K, 'C': -R.T @ t, 'size': [W, H]}
+
+
+# ---- matched plate camera (process step 6): yaw/pitch/roll, focal px and lens shift, fitted to the plan's fixed features
+def ypr_R(yaw, pitch, roll):
+    f = np.array([np.cos(pitch) * np.cos(yaw), np.cos(pitch) * np.sin(yaw), np.sin(pitch)])
+    r = np.cross(f, [0, 0, 1.0]); r /= np.linalg.norm(r); u = np.cross(r, f); c, s = np.cos(roll), np.sin(roll)
+    return np.stack([c * r + s * u, -(-s * r + c * u), f])          # rows: image right, image down, forward
+
+def matched(m):
+    """m: dict with C, yaw, pitch, roll, f, shift_px, size. Returns the cm dict used by project/ray helpers."""
+    W, H = m.get('size', [2752, 1536]); f = m['f']; sx, sy = m['shift_px']
+    K = np.array([[f, 0, W / 2 + sx], [0, f, H / 2 + sy], [0, 0, 1]]); R = ypr_R(m['yaw'], m['pitch'], m['roll'])
+    C = np.array(m['C'], float); return {'R': R, 't': -R @ C, 'K': K, 'C': C, 'size': [W, H]}
+
+def rays(cm, uv):
+    uv = np.atleast_2d(np.asarray(uv, float)); d = (cm['R'].T @ (np.linalg.inv(cm['K']) @ np.c_[uv, np.ones(len(uv))].T)).T
+    return d / np.linalg.norm(d, axis=1)[:, None]
+
+def blender_params(m, sensor=36.0):
+    """Blender camera: sensor fit horizontal, lens mm, shift in units of the frame width, world matrix columns."""
+    W, H = m.get('size', [2752, 1536]); R = ypr_R(m['yaw'], m['pitch'], m['roll'])
+    right, down, fwd = R; up = -down
+    return {'lens': m['f'] * sensor / W, 'sensor_width': sensor, 'shift_x': -m['shift_px'][0] / W, 'shift_y': m['shift_px'][1] / W,
+            'matrix_cols': [right.tolist(), up.tolist(), (-fwd).tolist(), list(m['C'])]}
