@@ -1,0 +1,217 @@
+{
+ "plate": 1,
+ "materials": [
+  {
+   "id": "M01",
+   "material": "Mended porcelain",
+   "source": "projected de-lit albedo (art / irradiance, 2 passes) where seen; clay_earthenware_cracked.png x cream elsewhere",
+   "receives": "floor plates, heap and loose shards, pebbles (F-*)",
+   "use": "the mended plates and shards",
+   "scale": "library 0.8 per u, box projected",
+   "roughness": "0.32; 0.3 on gold",
+   "relief": "detail bump from the art 0.35, gold seams metallic from the art gold mask"
+  },
+  {
+   "id": "M02",
+   "material": "Red clay strata",
+   "source": "projected albedo; plaster_rock_cliff.png x red clay elsewhere",
+   "receives": "wall runs W-*, clay relief caps, outcrop, W1 posts",
+   "use": "walls, pillars, ledges",
+   "scale": "0.35 per u, box projected",
+   "roughness": "0.85",
+   "relief": "detail bump 0.25, gold veins metallic"
+  },
+  {
+   "id": "M03",
+   "material": "Grit floor and gold seams",
+   "source": "projected albedo; ash_soot_charcoal.png elsewhere",
+   "receives": "F-* floor surface between pieces, heap mound",
+   "use": "grit, the gold lacquer in the seams",
+   "scale": "2 per u",
+   "roughness": "0.92; 0.3 on gold",
+   "relief": "detail bump 0.25"
+  },
+  {
+   "id": "M05",
+   "material": "Crumbling roof",
+   "source": "projected albedo; plaster_rock_cliff.png x dark clay elsewhere",
+   "receives": "R-DOME-*, R-RIM, R-ALC",
+   "use": "the dome and its pockets",
+   "scale": "0.35 per u",
+   "roughness": "0.9",
+   "relief": "detail bump 0.25"
+  },
+  {
+   "id": "M06",
+   "material": "Amber fungus",
+   "source": "procedural, emissive 26",
+   "receives": "F1, F2 caps",
+   "use": "warm glow at the wall foot",
+   "scale": "-",
+   "roughness": "0.3",
+   "relief": "-"
+  },
+  {
+   "id": "M07",
+   "material": "Beeswax",
+   "source": "beeswax_dripped.png x honey cream",
+   "receives": "C1-C3 stubs",
+   "use": "candles",
+   "scale": "4 per u",
+   "roughness": "0.45",
+   "relief": "-"
+  },
+  {
+   "id": "M08",
+   "material": "Hanging roots",
+   "source": "bark_twig_dried.png x pale root",
+   "receives": "R1 strands",
+   "use": "roots through the sky",
+   "scale": "3 per u",
+   "roughness": "0.85",
+   "relief": "-"
+  },
+  {
+   "id": "M09",
+   "material": "Burlap husk",
+   "source": "projected albedo (the art knit); burlap_coarse_tan.png elsewhere",
+   "receives": "H1 husks",
+   "use": "the two lifeless doll husks",
+   "scale": "6 per u",
+   "roughness": "0.95",
+   "relief": "detail bump 0.6"
+  },
+  {
+   "id": "M10",
+   "material": "Crazed sky throat",
+   "source": "procedural layers and crazing",
+   "receives": "O-SKY throat",
+   "use": "the shaft up to daylight",
+   "scale": "bands 1.6 per u, crazing 7 per u",
+   "roughness": "0.9",
+   "relief": "band bump 0.5"
+  },
+  {
+   "id": "M11",
+   "material": "Tunnel clay",
+   "source": "projected albedo; plaster_rock_cliff.png x dark clay",
+   "receives": "O-R01 portal and the R01 tunnel",
+   "use": "the exit",
+   "scale": "0.5 per u",
+   "roughness": "0.9",
+   "relief": "-"
+  },
+  {
+   "id": "M12",
+   "material": "Brass",
+   "source": "procedural metal",
+   "receives": "W1 pegs and wires",
+   "use": "the wire frame",
+   "scale": "-",
+   "roughness": "0.35",
+   "relief": "-"
+  },
+  {
+   "id": "FX",
+   "material": "Flames, sky, haze",
+   "source": "emission and principled volume",
+   "receives": "candle flames, sky card, room haze 0.004, shaft column 0.035",
+   "use": "light and atmosphere",
+   "scale": "-",
+   "roughness": "-",
+   "relief": "-"
+  }
+ ],
+ "lights": [
+  {
+   "name": "C1 candle light",
+   "type": "POINT",
+   "energy_w": 40.0,
+   "colour": [
+    1.0,
+    0.550000011920929,
+    0.23999999463558197
+   ]
+  },
+  {
+   "name": "C2 candle light",
+   "type": "POINT",
+   "energy_w": 40.0,
+   "colour": [
+    1.0,
+    0.550000011920929,
+    0.23999999463558197
+   ]
+  },
+  {
+   "name": "C3 candle light",
+   "type": "POINT",
+   "energy_w": 40.0,
+   "colour": [
+    1.0,
+    0.550000011920929,
+    0.23999999463558197
+   ]
+  },
+  {
+   "name": "F1 fungus glow",
+   "type": "POINT",
+   "energy_w": 40.0,
+   "colour": [
+    1.0,
+    0.550000011920929,
+    0.15000000596046448
+   ]
+  },
+  {
+   "name": "F2 fungus glow",
+   "type": "POINT",
+   "energy_w": 40.0,
+   "colour": [
+    1.0,
+    0.550000011920929,
+    0.15000000596046448
+   ]
+  },
+  {
+   "name": "Shaft (sun through the hole)",
+   "type": "SUN",
+   "energy_w": 0.0,
+   "colour": [
+    0.8999999761581421,
+    0.9300000071525574,
+    1.0
+   ]
+  },
+  {
+   "name": "Shaft spot (sky through the hole)",
+   "type": "SPOT",
+   "energy_w": 3200.0,
+   "colour": [
+    0.9700000286102295,
+    0.949999988079071,
+    0.9200000166893005
+   ]
+  },
+  {
+   "name": "Sky through the crazed hole",
+   "type": "AREA",
+   "energy_w": 1100.0,
+   "colour": [
+    0.9599999785423279,
+    0.949999988079071,
+    0.9800000190734863
+   ]
+  },
+  {
+   "name": "Warm bounce",
+   "type": "AREA",
+   "energy_w": 60.0,
+   "colour": [
+    1.0,
+    0.550000011920929,
+    0.3499999940395355
+   ]
+  }
+ ]
+}

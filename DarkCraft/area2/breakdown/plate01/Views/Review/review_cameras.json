@@ -1,0 +1,23 @@
+{
+ "map_camera": {
+  "centre_xy": [
+   14.0,
+   12.0
+  ],
+  "ortho_scale_u": 24,
+  "north": "up"
+ },
+ "shots": [
+  "Cutaway_Elevated",
+  "Walk_N01_to_R01",
+  "Walk_R01_to_N01",
+  "Side_North_looking_S",
+  "Side_East_looking_W",
+  "Side_South_looking_N",
+  "Side_West_looking_E",
+  "Section_AA_y12_looking_N",
+  "Section_BB_x12_looking_E",
+  "Oblique_Unseen_Returns",
+  "North_Up_Map_base"
+ ]
+}

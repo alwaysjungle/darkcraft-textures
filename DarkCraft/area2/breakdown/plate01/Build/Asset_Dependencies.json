@@ -1,0 +1,68 @@
+{
+ "blender_python": "5.3.0",
+ "images": [
+  {
+   "image": "albedo_proj.png",
+   "file": "DarkCraft/area2/breakdown/plate01/Build/Textures/albedo_proj.png",
+   "bytes": 7814981,
+   "colorspace": "sRGB"
+  },
+  {
+   "image": "ash_soot_charcoal.png",
+   "file": "part1/ash_soot_charcoal.png",
+   "bytes": 44023889,
+   "colorspace": "sRGB"
+  },
+  {
+   "image": "bark_twig_dried.png",
+   "file": "part1/bark_twig_dried.png",
+   "bytes": 46614325,
+   "colorspace": "sRGB"
+  },
+  {
+   "image": "beeswax_dripped.png",
+   "file": "part1/beeswax_dripped.png",
+   "bytes": 43872010,
+   "colorspace": "sRGB"
+  },
+  {
+   "image": "burlap_coarse_tan.png",
+   "file": "part1/burlap_coarse_tan.png",
+   "bytes": 44850071,
+   "colorspace": "sRGB"
+  },
+  {
+   "image": "clay_earthenware_cracked.png",
+   "file": "part1/clay_earthenware_cracked.png",
+   "bytes": 39225030,
+   "colorspace": "sRGB"
+  },
+  {
+   "image": "detail_proj.png",
+   "file": "DarkCraft/area2/breakdown/plate01/Build/Textures/detail_proj.png",
+   "bytes": 2905946,
+   "colorspace": "Non-Color"
+  },
+  {
+   "image": "gold_proj.png",
+   "file": "DarkCraft/area2/breakdown/plate01/Build/Textures/gold_proj.png",
+   "bytes": 183335,
+   "colorspace": "Non-Color"
+  },
+  {
+   "image": "plaster_rock_cliff.png",
+   "file": "part3/plaster_rock_cliff.png",
+   "bytes": 38999217,
+   "colorspace": "sRGB"
+  }
+ ],
+ "data": [
+  "paper/shapes.json",
+  "Foundation/Stones/stones.json",
+  "Foundation/Stones/stone_ids.png",
+  "Foundation/Regions/regions.json",
+  "Foundation/Regions/regions.npz",
+  "Foundation/Modules/Modules.json",
+  "Build/Source/data/matched_camera.json"
+ ]
+}

@@ -1,0 +1,6180 @@
+{
+ "plate": 1,
+ "mapping": [
+  {
+   "source_id": "S0001",
+   "kind": "loose shard",
+   "object": "S0001 loose shard",
+   "module_face": "F-MAIN-E",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    15.61,
+    10.023,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.08,
+    "proud_m": 0.0,
+    "dist_m": 14.77
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0002",
+   "kind": "heap shard",
+   "object": "S0002 heap shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    15.109,
+    8.871,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.072,
+    "proud_m": 0.0,
+    "dist_m": 15.0
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0003",
+   "kind": "loose shard",
+   "object": "S0003 loose shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    15.326,
+    8.568,
+    -60.007
+   ],
+   "relief": {
+    "thick_m": 0.049,
+    "proud_m": 0.0,
+    "dist_m": 15.33
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0004",
+   "kind": "loose shard",
+   "object": "S0004 loose shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    15.31,
+    7.936,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 15.86
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0005",
+   "kind": "heap shard",
+   "object": "S0005 heap shard",
+   "module_face": "F-MAIN-E",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    14.777,
+    11.856,
+    -60.0
+   ],
+   "relief": {
+    "thick_m": 0.08,
+    "proud_m": 0.0,
+    "dist_m": 13.09
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0006",
+   "kind": "heap shard",
+   "object": "S0006 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    13.435,
+    12.712,
+    -59.387
+   ],
+   "relief": {
+    "thick_m": 0.069,
+    "proud_m": 0.0,
+    "dist_m": 12.83
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0007",
+   "kind": "heap shard",
+   "object": "S0007 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    13.029,
+    12.812,
+    -59.188
+   ],
+   "relief": {
+    "thick_m": 0.048,
+    "proud_m": 0.061,
+    "dist_m": 11.3
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0008",
+   "kind": "heap shard",
+   "object": "S0008 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    12.282,
+    13.1,
+    -59.084
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.42
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0009",
+   "kind": "heap shard",
+   "object": "S0009 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    12.032,
+    12.909,
+    -58.991
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.03,
+    "dist_m": 10.24
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0010",
+   "kind": "heap shard",
+   "object": "S0010 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    12.259,
+    12.666,
+    -58.916
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.55
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0011",
+   "kind": "heap shard",
+   "object": "S0011 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    12.479,
+    12.302,
+    -58.87
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.011,
+    "dist_m": 10.97
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0012",
+   "kind": "heap shard",
+   "object": "S0012 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.815,
+    12.596,
+    -58.893
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.025,
+    "dist_m": 10.22
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0013",
+   "kind": "heap shard",
+   "object": "S0013 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.692,
+    12.513,
+    -58.884
+   ],
+   "relief": {
+    "thick_m": 0.08,
+    "proud_m": 0.0,
+    "dist_m": 10.25
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0014",
+   "kind": "heap shard",
+   "object": "S0014 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.997,
+    12.239,
+    -58.82
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.55
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0015",
+   "kind": "heap shard",
+   "object": "S0015 heap shard",
+   "module_face": "F-MAIN-E",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    15.208,
+    9.43,
+    -60.0
+   ],
+   "relief": {
+    "thick_m": 0.079,
+    "proud_m": 0.058,
+    "dist_m": 14.71
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0016",
+   "kind": "heap shard",
+   "object": "S0016 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.914,
+    11.523,
+    -58.855
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.21
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0017",
+   "kind": "heap shard",
+   "object": "S0017 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.714,
+    11.418,
+    -58.903
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.1
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0018",
+   "kind": "heap shard",
+   "object": "S0018 heap shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.122,
+    9.15,
+    -60.003
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.6
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0019",
+   "kind": "heap shard",
+   "object": "S0019 heap shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.944,
+    8.275,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.071,
+    "proud_m": 0.0,
+    "dist_m": 14.77
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0020",
+   "kind": "heap shard",
+   "object": "S0020 heap shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.069,
+    8.328,
+    -60.002
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 14.18
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0021",
+   "kind": "floor plate",
+   "object": "S0021 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.85,
+    15.709,
+    -60.01
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.91
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0022",
+   "kind": "floor plate",
+   "object": "S0022 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.97,
+    15.17,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.16
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0023",
+   "kind": "floor plate",
+   "object": "S0023 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.493,
+    15.228,
+    -60.007
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.78
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0024",
+   "kind": "loose shard",
+   "object": "S0024 loose shard",
+   "module_face": "F-MAIN-E",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    14.239,
+    14.178,
+    -60.007
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.67
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0025",
+   "kind": "loose shard",
+   "object": "S0025 loose shard",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.937,
+    14.174,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.45
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0026",
+   "kind": "heap shard",
+   "object": "S0026 heap shard",
+   "module_face": "F-MAIN-E",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    14.015,
+    13.763,
+    -60.006
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.66
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0027",
+   "kind": "heap shard",
+   "object": "S0027 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    12.757,
+    13.535,
+    -59.473
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.068,
+    "dist_m": 10.66
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0028",
+   "kind": "heap shard",
+   "object": "S0028 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    12.08,
+    13.591,
+    -59.394
+   ],
+   "relief": {
+    "thick_m": 0.059,
+    "proud_m": 0.0,
+    "dist_m": 10.08
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0029",
+   "kind": "heap shard",
+   "object": "S0029 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    12.316,
+    13.436,
+    -59.302
+   ],
+   "relief": {
+    "thick_m": 0.044,
+    "proud_m": 0.031,
+    "dist_m": 10.3
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0030",
+   "kind": "heap shard",
+   "object": "S0030 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.807,
+    13.598,
+    -59.39
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.93
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0031",
+   "kind": "heap shard",
+   "object": "S0031 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.453,
+    13.297,
+    -59.256
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.71
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0032",
+   "kind": "heap shard",
+   "object": "S0032 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.176,
+    13.147,
+    -59.264
+   ],
+   "relief": {
+    "thick_m": 0.08,
+    "proud_m": 0.0,
+    "dist_m": 9.61
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0033",
+   "kind": "heap shard",
+   "object": "S0033 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.65,
+    12.723,
+    -58.947
+   ],
+   "relief": {
+    "thick_m": 0.08,
+    "proud_m": 0.0,
+    "dist_m": 10.03
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0034",
+   "kind": "heap shard",
+   "object": "S0034 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.153,
+    12.941,
+    -59.185
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.024,
+    "dist_m": 9.65
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0035",
+   "kind": "heap shard",
+   "object": "S0035 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.929,
+    12.946,
+    -59.276
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.56
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0036",
+   "kind": "heap shard",
+   "object": "S0036 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.983,
+    12.789,
+    -59.187
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.029,
+    "dist_m": 9.64
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0037",
+   "kind": "heap shard",
+   "object": "S0037 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.025,
+    11.48,
+    -59.09
+   ],
+   "relief": {
+    "thick_m": 0.056,
+    "proud_m": 0.0,
+    "dist_m": 10.53
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0038",
+   "kind": "heap shard",
+   "object": "S0038 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.792,
+    11.453,
+    -59.213
+   ],
+   "relief": {
+    "thick_m": 0.056,
+    "proud_m": 0.0,
+    "dist_m": 10.42
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0039",
+   "kind": "heap shard",
+   "object": "S0039 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.767,
+    10.445,
+    -59.756
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.18
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0040",
+   "kind": "heap shard",
+   "object": "S0040 heap shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    11.842,
+    8.665,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.3
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0041",
+   "kind": "heap shard",
+   "object": "S0041 heap shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    11.344,
+    8.886,
+    -60.002
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.045,
+    "dist_m": 12.87
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0042",
+   "kind": "heap shard",
+   "object": "S0042 heap shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.619,
+    9.76,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.77
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0043",
+   "kind": "loose shard",
+   "object": "S0043 loose shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.997,
+    9.114,
+    -60.006
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 12.44
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0044",
+   "kind": "loose shard",
+   "object": "S0044 loose shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.768,
+    9.152,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 12.27
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0045",
+   "kind": "loose shard",
+   "object": "S0045 loose shard",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.632,
+    9.094,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 12.26
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0046",
+   "kind": "floor plate",
+   "object": "S0046 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.333,
+    8.995,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 12.26
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0047",
+   "kind": "floor plate",
+   "object": "S0047 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.578,
+    8.589,
+    -60.0
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 12.69
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0048",
+   "kind": "floor plate",
+   "object": "S0048 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.85,
+    8.002,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.23
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0049",
+   "kind": "floor plate",
+   "object": "S0049 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.083,
+    8.347,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 12.51
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0050",
+   "kind": "floor plate",
+   "object": "S0050 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.398,
+    7.607,
+    -60.0
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.33
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0051",
+   "kind": "floor plate",
+   "object": "S0051 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.701,
+    7.05,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.87
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0052",
+   "kind": "floor plate",
+   "object": "S0052 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.417,
+    7.103,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.79
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0053",
+   "kind": "floor plate",
+   "object": "S0053 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.294,
+    6.996,
+    -60.007
+   ],
+   "relief": {
+    "thick_m": 0.044,
+    "proud_m": 0.0,
+    "dist_m": 13.78
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0054",
+   "kind": "floor plate",
+   "object": "S0054 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.791,
+    7.443,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.33
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0055",
+   "kind": "floor plate",
+   "object": "S0055 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.023,
+    6.749,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.85
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0056",
+   "kind": "floor plate",
+   "object": "S0056 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.308,
+    5.76,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 14.83
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0057",
+   "kind": "floor plate",
+   "object": "S0057 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.674,
+    6.558,
+    -60.007
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.95
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0058",
+   "kind": "floor plate",
+   "object": "S0058 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.984,
+    5.255,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 15.18
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0059",
+   "kind": "floor plate",
+   "object": "S0059 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.827,
+    5.242,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 15.1
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0060",
+   "kind": "floor plate",
+   "object": "S0060 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.218,
+    6.661,
+    -60.0
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.74
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0061",
+   "kind": "floor plate",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0062",
+   "kind": "floor plate",
+   "object": "S0062 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.573,
+    17.929,
+    -60.006
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.23
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0063",
+   "kind": "floor plate",
+   "object": "S0063 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.67,
+    17.63,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.45
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0064",
+   "kind": "floor plate",
+   "object": "S0064 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.579,
+    17.447,
+    -60.01
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.39
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0065",
+   "kind": "floor plate",
+   "object": "S0065 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.481,
+    17.206,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.36
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0066",
+   "kind": "floor plate",
+   "object": "S0066 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.458,
+    16.79,
+    -60.01
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.36
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0067",
+   "kind": "floor plate",
+   "object": "S0067 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.006,
+    16.036,
+    -60.01
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.18
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0068",
+   "kind": "floor plate",
+   "object": "S0068 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.483,
+    15.885,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.76
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0069",
+   "kind": "floor plate",
+   "object": "S0069 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    13.416,
+    15.579,
+    -60.007
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.57
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0070",
+   "kind": "floor plate",
+   "object": "S0070 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.394,
+    15.571,
+    -60.006
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.8
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0071",
+   "kind": "floor plate",
+   "object": "S0071 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.63,
+    15.118,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.08
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0072",
+   "kind": "floor plate",
+   "object": "S0072 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    11.896,
+    14.982,
+    -60.009
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.69
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0073",
+   "kind": "heap shard",
+   "object": "S0073 heap shard",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.637,
+    14.241,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.33
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0074",
+   "kind": "heap shard",
+   "object": "S0074 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    12.336,
+    14.006,
+    -59.786
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.22
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0075",
+   "kind": "heap shard",
+   "object": "S0075 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.922,
+    14.033,
+    -59.803
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.039,
+    "dist_m": 9.91
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0076",
+   "kind": "floor plate",
+   "object": "S0076 floor plate",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.652,
+    14.155,
+    -59.985
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.67
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0077",
+   "kind": "heap shard",
+   "object": "S0077 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.609,
+    13.734,
+    -59.55
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.055,
+    "dist_m": 9.73
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0078",
+   "kind": "heap shard",
+   "object": "S0078 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.45,
+    13.574,
+    -59.457
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.65
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0079",
+   "kind": "heap shard",
+   "object": "S0079 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.143,
+    13.48,
+    -59.49
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.51
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0080",
+   "kind": "loose shard",
+   "object": "S0080 loose shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.689,
+    13.427,
+    -59.709
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.33
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0081",
+   "kind": "heap shard",
+   "object": "S0081 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.964,
+    13.13,
+    -59.356
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.52
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0082",
+   "kind": "loose shard",
+   "object": "S0082 loose shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.416,
+    12.98,
+    -59.633
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.37
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0083",
+   "kind": "heap shard",
+   "object": "S0083 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.437,
+    12.76,
+    -59.522
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.46
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0084",
+   "kind": "heap shard",
+   "object": "S0084 heap shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.156,
+    11.865,
+    -59.621
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.93
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0085",
+   "kind": "loose shard",
+   "object": "S0085 loose shard",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.017,
+    11.895,
+    -59.756
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.89
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0086",
+   "kind": "floor plate",
+   "object": "S0086 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.877,
+    10.076,
+    -60.002
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.21
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0087",
+   "kind": "floor plate",
+   "object": "S0087 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.02,
+    9.678,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.56
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0088",
+   "kind": "floor plate",
+   "object": "S0088 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.541,
+    10.048,
+    -60.01
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.08
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0089",
+   "kind": "floor plate",
+   "object": "S0089 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.948,
+    9.089,
+    -60.003
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 12.01
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0090",
+   "kind": "floor plate",
+   "object": "S0090 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.253,
+    9.839,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.23
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0091",
+   "kind": "floor plate",
+   "object": "S0091 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.658,
+    8.987,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.94
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0092",
+   "kind": "floor plate",
+   "object": "S0092 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.421,
+    8.104,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 12.5
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0093",
+   "kind": "floor plate",
+   "object": "S0093 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.06,
+    8.733,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 11.86
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0094",
+   "kind": "floor plate",
+   "object": "S0094 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    8.779,
+    7.969,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 12.46
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0095",
+   "kind": "floor plate",
+   "object": "S0095 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    8.851,
+    7.731,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.1,
+    "proud_m": 0.0,
+    "dist_m": 12.67
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0096",
+   "kind": "floor plate",
+   "object": "S0096 floor plate",
+   "module_face": "F-MAIN-S",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    8.918,
+    7.186,
+    -60.002
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 13.25
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0097",
+   "kind": "floor plate",
+   "object": "S0097 floor plate",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    13.338,
+    19.622,
+    -59.507
+   ],
+   "relief": {
+    "thick_m": 0.038,
+    "proud_m": 0.0,
+    "dist_m": 10.17
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0098",
+   "kind": "floor plate",
+   "object": "S0098 floor plate",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    13.533,
+    19.572,
+    -59.508
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.23
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0099",
+   "kind": "floor plate",
+   "object": "S0099 floor plate",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    13.005,
+    19.392,
+    -59.631
+   ],
+   "relief": {
+    "thick_m": 0.032,
+    "proud_m": 0.0,
+    "dist_m": 9.83
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0100",
+   "kind": "floor plate",
+   "object": "S0100 floor plate",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    13.008,
+    18.587,
+    -59.966
+   ],
+   "relief": {
+    "thick_m": 0.031,
+    "proud_m": 0.0,
+    "dist_m": 9.79
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0101",
+   "kind": "floor plate",
+   "object": "S0101 floor plate",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    13.006,
+    18.229,
+    -59.757
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.77
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0102",
+   "kind": "floor plate",
+   "object": "S0102 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.806,
+    17.093,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.1,
+    "proud_m": 0.0,
+    "dist_m": 9.74
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0103",
+   "kind": "floor plate",
+   "object": "S0103 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.235,
+    16.535,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.42
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0104",
+   "kind": "floor plate",
+   "object": "S0104 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    11.728,
+    15.718,
+    -60.009
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.31
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0105",
+   "kind": "floor plate",
+   "object": "S0105 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.999,
+    15.174,
+    -60.012
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.85
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0106",
+   "kind": "floor plate",
+   "object": "S0106 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    11.559,
+    14.507,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.58
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0107",
+   "kind": "floor plate",
+   "object": "S0107 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.822,
+    14.292,
+    -60.012
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.22
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0108",
+   "kind": "floor plate",
+   "object": "S0108 floor plate",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    11.006,
+    13.94,
+    -59.977
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.37
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0109",
+   "kind": "floor plate",
+   "object": "S0109 floor plate",
+   "module_face": "F-HEAP",
+   "plan_surface": "heap (N01)",
+   "plan_xyz": [
+    10.188,
+    13.141,
+    -59.948
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.3
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0110",
+   "kind": "floor plate",
+   "object": "S0110 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.962,
+    13.302,
+    -60.009
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.13
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0111",
+   "kind": "floor plate",
+   "object": "S0111 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.676,
+    12.566,
+    -60.006
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.41
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0112",
+   "kind": "floor plate",
+   "object": "S0112 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.31,
+    12.311,
+    -60.0
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.4
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0113",
+   "kind": "floor plate",
+   "object": "S0113 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.003,
+    11.693,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.057,
+    "proud_m": 0.0,
+    "dist_m": 9.66
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0114",
+   "kind": "floor plate",
+   "object": "S0114 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.455,
+    10.972,
+    -60.0
+   ],
+   "relief": {
+    "thick_m": 0.033,
+    "proud_m": 0.0,
+    "dist_m": 10.4
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0115",
+   "kind": "floor plate",
+   "object": "S0115 floor plate",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    13.006,
+    20.511,
+    -59.892
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 10.01
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0116",
+   "kind": "floor plate",
+   "object": "S0116 floor plate",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    13.012,
+    20.321,
+    -59.735
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.94
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0117",
+   "kind": "floor plate",
+   "object": "S0117 floor plate",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    13.004,
+    20.116,
+    -59.994
+   ],
+   "relief": {
+    "thick_m": 0.032,
+    "proud_m": 0.0,
+    "dist_m": 9.96
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0118",
+   "kind": "floor plate",
+   "object": "S0118 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.997,
+    19.976,
+    -60.01
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.92
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0119",
+   "kind": "floor plate",
+   "object": "S0119 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.669,
+    19.616,
+    -60.003
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.77
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0120",
+   "kind": "floor plate",
+   "object": "S0120 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.073,
+    17.671,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.039,
+    "proud_m": 0.0,
+    "dist_m": 9.19
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0121",
+   "kind": "floor plate",
+   "object": "S0121 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    11.177,
+    16.869,
+    -60.003
+   ],
+   "relief": {
+    "thick_m": 0.065,
+    "proud_m": 0.0,
+    "dist_m": 8.62
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0122",
+   "kind": "floor plate",
+   "object": "S0122 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.515,
+    15.674,
+    -60.009
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.41
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0123",
+   "kind": "floor plate",
+   "object": "S0123 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    10.233,
+    14.445,
+    -60.011
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.71
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0124",
+   "kind": "floor plate",
+   "object": "S0124 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.991,
+    13.775,
+    -60.006
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.98
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0125",
+   "kind": "floor plate",
+   "object": "S0125 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.688,
+    13.98,
+    -60.001
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.66
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0126",
+   "kind": "floor plate",
+   "object": "S0126 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.224,
+    13.67,
+    -60.002
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.58
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0127",
+   "kind": "floor plate",
+   "object": "S0127 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.194,
+    13.648,
+    -60.006
+   ],
+   "relief": {
+    "thick_m": 0.1,
+    "proud_m": 0.0,
+    "dist_m": 8.52
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0128",
+   "kind": "floor plate",
+   "object": "S0128 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.399,
+    13.307,
+    -60.012
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.83
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0129",
+   "kind": "floor plate",
+   "object": "S0129 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.425,
+    12.659,
+    -60.01
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.24
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0130",
+   "kind": "floor plate",
+   "object": "S0130 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    8.749,
+    12.367,
+    -60.011
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.2
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0131",
+   "kind": "floor plate",
+   "object": "S0131 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    12.957,
+    20.297,
+    -60.004
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 9.95
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0132",
+   "kind": "floor plate",
+   "object": "S0132 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    11.666,
+    18.124,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.88
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0133",
+   "kind": "floor plate",
+   "object": "S0133 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    11.135,
+    17.334,
+    -60.005
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.48
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0134",
+   "kind": "floor plate",
+   "object": "S0134 floor plate",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.635,
+    14.594,
+    -60.013
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.31
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0135",
+   "kind": "floor plate",
+   "object": "S0135 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    9.575,
+    14.393,
+    -60.012
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.36
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0136",
+   "kind": "floor plate",
+   "object": "S0136 floor plate",
+   "module_face": "F-MAIN-W",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    8.779,
+    13.24,
+    -60.008
+   ],
+   "relief": {
+    "thick_m": 0.03,
+    "proud_m": 0.0,
+    "dist_m": 8.59
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0137",
+   "kind": "clay",
+   "object": "S0137 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    8.255,
+    19.225,
+    -53.886
+   ],
+   "relief": {
+    "depth_m": 0.074,
+    "dist_m": 2.51
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0138",
+   "kind": "clay",
+   "object": "S0138 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    8.497,
+    18.664,
+    -53.688
+   ],
+   "relief": {
+    "depth_m": 0.078,
+    "dist_m": 2.41
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0139",
+   "kind": "clay",
+   "object": "S0139 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.868,
+    17.021,
+    -52.843
+   ],
+   "relief": {
+    "depth_m": 0.078,
+    "dist_m": 3.88
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0140",
+   "kind": "clay",
+   "object": "S0140 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    12.774,
+    16.127,
+    -52.385
+   ],
+   "relief": {
+    "depth_m": 0.08,
+    "dist_m": 4.34
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0141",
+   "kind": "clay",
+   "object": "S0141 clay (roof)",
+   "module_face": "R-RIM",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    12.038,
+    14.37,
+    -51.998
+   ],
+   "relief": {
+    "depth_m": 0.092,
+    "dist_m": 10.99
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0142",
+   "kind": "clay",
+   "object": "S0142 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.291,
+    19.647,
+    -53.973
+   ],
+   "relief": {
+    "depth_m": 0.075,
+    "dist_m": 4.25
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0143",
+   "kind": "clay",
+   "object": "S0143 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.85,
+    18.318,
+    -53.528
+   ],
+   "relief": {
+    "depth_m": 0.085,
+    "dist_m": 4.54
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0144",
+   "kind": "clay",
+   "object": "S0144 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    17.061,
+    17.039,
+    -52.859
+   ],
+   "relief": {
+    "depth_m": 0.079,
+    "dist_m": 8.74
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0145",
+   "kind": "clay",
+   "object": "S0145 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    16.968,
+    16.826,
+    -52.81
+   ],
+   "relief": {
+    "depth_m": 0.079,
+    "dist_m": 8.99
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0146",
+   "kind": "clay",
+   "object": "S0146 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    11.718,
+    17.261,
+    -52.975
+   ],
+   "relief": {
+    "depth_m": 0.084,
+    "dist_m": 4.2
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0147",
+   "kind": "clay",
+   "object": "S0147 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    16.421,
+    16.106,
+    -52.528
+   ],
+   "relief": {
+    "depth_m": 0.079,
+    "dist_m": 9.64
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0148",
+   "kind": "clay",
+   "object": "S0148 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    16.045,
+    15.056,
+    -52.339
+   ],
+   "relief": {
+    "depth_m": 0.092,
+    "dist_m": 11.82
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0149",
+   "kind": "clay",
+   "object": "S0149 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    13.935,
+    14.897,
+    -52.015
+   ],
+   "relief": {
+    "depth_m": 0.09,
+    "dist_m": 9.65
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0150",
+   "kind": "clay",
+   "object": "S0150 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    14.895,
+    13.513,
+    -52.014
+   ],
+   "relief": {
+    "depth_m": 0.092,
+    "dist_m": 11.03
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0151",
+   "kind": "clay",
+   "object": "S0151 clay (roof)",
+   "module_face": "R-RIM",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    14.964,
+    12.276,
+    -52.023
+   ],
+   "relief": {
+    "depth_m": 0.095,
+    "dist_m": 12.21
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0152",
+   "kind": "clay",
+   "object": "S0152 clay (sky hole)",
+   "module_face": "O-SKY",
+   "plan_surface": "sky hole",
+   "plan_xyz": [
+    10.943,
+    10.388,
+    -51.997
+   ],
+   "relief": {
+    "depth_m": 0.142,
+    "dist_m": 11.05
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0153",
+   "kind": "clay",
+   "object": "S0153 clay (roof)",
+   "module_face": "R-RIM",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    11.401,
+    9.198,
+    -52.009
+   ],
+   "relief": {
+    "depth_m": 0.219,
+    "dist_m": 11.35
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0154",
+   "kind": "clay",
+   "object": "S0154 clay (roof)",
+   "module_face": "R-RIM",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.443,
+    9.62,
+    -51.996
+   ],
+   "relief": {
+    "depth_m": 0.094,
+    "dist_m": 10.98
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0155",
+   "kind": "clay",
+   "object": "S0155 clay (roof)",
+   "module_face": "R-RIM",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    9.468,
+    11.149,
+    -51.999
+   ],
+   "relief": {
+    "depth_m": 0.102,
+    "dist_m": 10.55
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0156",
+   "kind": "clay",
+   "object": "S0156 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.963,
+    8.614,
+    -52.117
+   ],
+   "relief": {
+    "depth_m": 0.085,
+    "dist_m": 12.18
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0157",
+   "kind": "clay",
+   "object": "S0157 clay (roof)",
+   "module_face": "R-DOME-W",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    9.209,
+    9.609,
+    -52.006
+   ],
+   "relief": {
+    "depth_m": 0.092,
+    "dist_m": 8.66
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0158",
+   "kind": "clay",
+   "object": "S0158 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    16.264,
+    21.283,
+    -54.168
+   ],
+   "relief": {
+    "depth_m": 0.153,
+    "dist_m": 10.17
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0159",
+   "kind": "clay",
+   "object": "S0159 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.465,
+    19.782,
+    -53.99
+   ],
+   "relief": {
+    "depth_m": 0.077,
+    "dist_m": 4.35
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0160",
+   "kind": "clay",
+   "object": "S0160 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    13.399,
+    19.702,
+    -53.98
+   ],
+   "relief": {
+    "depth_m": 0.08,
+    "dist_m": 5.78
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0161",
+   "kind": "clay",
+   "object": "S0161 clay (roof)",
+   "module_face": "R-DOME-N",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    15.738,
+    18.983,
+    -53.812
+   ],
+   "relief": {
+    "depth_m": 0.084,
+    "dist_m": 5.23
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0162",
+   "kind": "clay",
+   "object": "S0162 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    16.468,
+    14.539,
+    -52.546
+   ],
+   "relief": {
+    "depth_m": 0.09,
+    "dist_m": 12.26
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0163",
+   "kind": "clay",
+   "object": "S0163 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    17.04,
+    12.718,
+    -52.848
+   ],
+   "relief": {
+    "depth_m": 0.109,
+    "dist_m": 13.66
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0164",
+   "kind": "clay",
+   "object": "S0164 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    16.45,
+    11.637,
+    -52.529
+   ],
+   "relief": {
+    "depth_m": 0.095,
+    "dist_m": 13.7
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0165",
+   "kind": "clay",
+   "object": "S0165 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    13.559,
+    7.121,
+    -52.768
+   ],
+   "relief": {
+    "depth_m": 0.087,
+    "dist_m": 14.45
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0166",
+   "kind": "clay",
+   "object": "S0166 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    12.485,
+    7.786,
+    -52.424
+   ],
+   "relief": {
+    "depth_m": 0.099,
+    "dist_m": 13.34
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0167",
+   "kind": "clay",
+   "object": "S0167 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    11.536,
+    8.437,
+    -52.171
+   ],
+   "relief": {
+    "depth_m": 0.085,
+    "dist_m": 12.41
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0168",
+   "kind": "clay",
+   "object": "S0168 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    12.17,
+    6.997,
+    -52.844
+   ],
+   "relief": {
+    "depth_m": 0.101,
+    "dist_m": 13.99
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0169",
+   "kind": "clay",
+   "object": "S0169 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.666,
+    8.018,
+    -52.326
+   ],
+   "relief": {
+    "depth_m": 0.097,
+    "dist_m": 12.13
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0170",
+   "kind": "clay",
+   "object": "S0170 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    9.677,
+    6.985,
+    -52.836
+   ],
+   "relief": {
+    "depth_m": 0.11,
+    "dist_m": 12.22
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0171",
+   "kind": "clay",
+   "object": "S0171 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    8.268,
+    7.825,
+    -52.413
+   ],
+   "relief": {
+    "depth_m": 0.086,
+    "dist_m": 5.83
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0172",
+   "kind": "clay",
+   "object": "S0172 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    7.929,
+    6.54,
+    -53.092
+   ],
+   "relief": {
+    "depth_m": 0.091,
+    "dist_m": 12.16
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0173",
+   "kind": "clay",
+   "object": "S0173 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    14.66,
+    21.281,
+    -54.785
+   ],
+   "relief": {
+    "depth_m": 0.2,
+    "dist_m": 4.37
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0174",
+   "kind": "clay",
+   "object": "S0174 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    15.289,
+    21.283,
+    -54.643
+   ],
+   "relief": {
+    "depth_m": 0.128,
+    "dist_m": 4.65
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0175",
+   "kind": "clay",
+   "object": "S0175 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.727,
+    17.084,
+    -54.119
+   ],
+   "relief": {
+    "depth_m": 0.158,
+    "dist_m": 14.27
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0176",
+   "kind": "clay",
+   "object": "S0176 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.429,
+    16.414,
+    -54.046
+   ],
+   "relief": {
+    "depth_m": 0.154,
+    "dist_m": 14.2
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0177",
+   "kind": "clay",
+   "object": "S0177 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.607,
+    14.617,
+    -54.597
+   ],
+   "relief": {
+    "depth_m": 0.212,
+    "dist_m": 14.25
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0178",
+   "kind": "clay",
+   "object": "S0178 clay (east wall)",
+   "module_face": "W-E-R01",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    20.005,
+    12.102,
+    -54.068
+   ],
+   "relief": {
+    "depth_m": 0.16,
+    "dist_m": 15.97
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0179",
+   "kind": "clay",
+   "object": "S0179 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    18.59,
+    12.241,
+    -53.654
+   ],
+   "relief": {
+    "depth_m": 0.087,
+    "dist_m": 15.34
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0180",
+   "kind": "clay",
+   "object": "S0180 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    19.125,
+    10.816,
+    -53.854
+   ],
+   "relief": {
+    "depth_m": 0.093,
+    "dist_m": 16.61
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0181",
+   "kind": "clay",
+   "object": "S0181 clay (east wall)",
+   "module_face": "W-E-R01",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    20.011,
+    10.01,
+    -54.722
+   ],
+   "relief": {
+    "depth_m": 0.171,
+    "dist_m": 16.87
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0182",
+   "kind": "clay",
+   "object": "S0182 clay (roof)",
+   "module_face": "R-DOME-E",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    17.912,
+    10.871,
+    -53.327
+   ],
+   "relief": {
+    "depth_m": 0.092,
+    "dist_m": 15.43
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0183",
+   "kind": "clay",
+   "object": "S0183 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    14.215,
+    6.44,
+    -53.147
+   ],
+   "relief": {
+    "depth_m": 0.094,
+    "dist_m": 15.46
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0184",
+   "kind": "clay",
+   "object": "S0184 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    14.164,
+    5.137,
+    -53.807
+   ],
+   "relief": {
+    "depth_m": 0.157,
+    "dist_m": 15.83
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0185",
+   "kind": "clay",
+   "object": "S0185 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    12.642,
+    5.809,
+    -53.472
+   ],
+   "relief": {
+    "depth_m": 0.101,
+    "dist_m": 14.64
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0186",
+   "kind": "clay",
+   "object": "S0186 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    11.276,
+    6.296,
+    -53.231
+   ],
+   "relief": {
+    "depth_m": 0.089,
+    "dist_m": 13.45
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0187",
+   "kind": "clay",
+   "object": "S0187 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.536,
+    5.793,
+    -53.996
+   ],
+   "relief": {
+    "depth_m": 0.138,
+    "dist_m": 12.65
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0188",
+   "kind": "clay",
+   "object": "S0188 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.325,
+    5.774,
+    -53.57
+   ],
+   "relief": {
+    "depth_m": 0.143,
+    "dist_m": 12.4
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0189",
+   "kind": "clay",
+   "object": "S0189 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.763,
+    5.66,
+    -53.908
+   ],
+   "relief": {
+    "depth_m": 0.143,
+    "dist_m": 12.59
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0190",
+   "kind": "clay",
+   "object": "S0190 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    15.365,
+    21.284,
+    -55.163
+   ],
+   "relief": {
+    "depth_m": 0.154,
+    "dist_m": 8.97
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0191",
+   "kind": "clay",
+   "object": "S0191 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    16.577,
+    21.282,
+    -55.726
+   ],
+   "relief": {
+    "depth_m": 0.136,
+    "dist_m": 10.26
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0192",
+   "kind": "clay",
+   "object": "S0192 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    20.496,
+    21.24,
+    -55.878
+   ],
+   "relief": {
+    "depth_m": 0.141,
+    "dist_m": 13.08
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0193",
+   "kind": "clay",
+   "object": "S0193 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    21.108,
+    20.69,
+    -55.717
+   ],
+   "relief": {
+    "depth_m": 0.183,
+    "dist_m": 16.21
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0194",
+   "kind": "clay",
+   "object": "S0194 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    21.089,
+    20.353,
+    -56.492
+   ],
+   "relief": {
+    "depth_m": 0.145,
+    "dist_m": 16.49
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0195",
+   "kind": "clay",
+   "object": "S0195 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    20.872,
+    19.637,
+    -56.018
+   ],
+   "relief": {
+    "depth_m": 0.183,
+    "dist_m": 15.9
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0196",
+   "kind": "clay",
+   "object": "S0196 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.057,
+    15.412,
+    -55.856
+   ],
+   "relief": {
+    "depth_m": 0.383,
+    "dist_m": 14.29
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0197",
+   "kind": "clay",
+   "object": "S0197 clay (east wall)",
+   "module_face": "W-E-R01",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    20.007,
+    10.469,
+    -55.845
+   ],
+   "relief": {
+    "depth_m": 0.152,
+    "dist_m": 16.97
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0198",
+   "kind": "clay",
+   "object": "S0198 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    14.915,
+    5.228,
+    -54.373
+   ],
+   "relief": {
+    "depth_m": 0.144,
+    "dist_m": 15.89
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0199",
+   "kind": "clay",
+   "object": "S0199 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    12.745,
+    4.593,
+    -55.572
+   ],
+   "relief": {
+    "depth_m": 0.221,
+    "dist_m": 15.87
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0200",
+   "kind": "clay",
+   "object": "S0200 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    11.265,
+    4.599,
+    -54.849
+   ],
+   "relief": {
+    "depth_m": 0.096,
+    "dist_m": 15.09
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0201",
+   "kind": "clay",
+   "object": "S0201 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.502,
+    4.587,
+    -54.233
+   ],
+   "relief": {
+    "depth_m": 0.087,
+    "dist_m": 13.22
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0202",
+   "kind": "clay",
+   "object": "S0202 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    9.509,
+    5.872,
+    -55.022
+   ],
+   "relief": {
+    "depth_m": 0.17,
+    "dist_m": 13.01
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0203",
+   "kind": "clay",
+   "object": "S0203 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.557,
+    5.796,
+    -54.559
+   ],
+   "relief": {
+    "depth_m": 0.14,
+    "dist_m": 12.56
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0204",
+   "kind": "clay",
+   "object": "S0204 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.069,
+    5.731,
+    -54.739
+   ],
+   "relief": {
+    "depth_m": 0.147,
+    "dist_m": 12.52
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0205",
+   "kind": "clay",
+   "object": "S0205 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.073,
+    5.727,
+    -54.197
+   ],
+   "relief": {
+    "depth_m": 0.137,
+    "dist_m": 12.5
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0206",
+   "kind": "clay",
+   "object": "S0206 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    15.567,
+    21.282,
+    -55.811
+   ],
+   "relief": {
+    "depth_m": 0.142,
+    "dist_m": 9.31
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0207",
+   "kind": "clay",
+   "object": "S0207 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    15.815,
+    21.281,
+    -56.465
+   ],
+   "relief": {
+    "depth_m": 0.143,
+    "dist_m": 10.83
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0208",
+   "kind": "clay",
+   "object": "S0208 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    18.474,
+    21.262,
+    -56.549
+   ],
+   "relief": {
+    "depth_m": 0.164,
+    "dist_m": 12.82
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0209",
+   "kind": "clay",
+   "object": "S0209 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    20.337,
+    21.263,
+    -56.897
+   ],
+   "relief": {
+    "depth_m": 0.154,
+    "dist_m": 13.92
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0210",
+   "kind": "clay",
+   "object": "S0210 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    21.053,
+    20.889,
+    -57.711
+   ],
+   "relief": {
+    "depth_m": 0.152,
+    "dist_m": 16.89
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0211",
+   "kind": "clay",
+   "object": "S0211 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    21.059,
+    20.887,
+    -56.896
+   ],
+   "relief": {
+    "depth_m": 0.177,
+    "dist_m": 16.55
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0212",
+   "kind": "clay",
+   "object": "S0212 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    20.919,
+    19.716,
+    -57.328
+   ],
+   "relief": {
+    "depth_m": 0.161,
+    "dist_m": 16.29
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0213",
+   "kind": "clay",
+   "object": "S0213 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    20.818,
+    19.466,
+    -56.839
+   ],
+   "relief": {
+    "depth_m": 0.172,
+    "dist_m": 15.92
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0214",
+   "kind": "clay",
+   "object": "S0214 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    20.708,
+    19.202,
+    -57.536
+   ],
+   "relief": {
+    "depth_m": 0.143,
+    "dist_m": 16.08
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0215",
+   "kind": "clay",
+   "object": "S0215 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.632,
+    16.84,
+    -56.743
+   ],
+   "relief": {
+    "depth_m": 0.152,
+    "dist_m": 14.63
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0216",
+   "kind": "clay",
+   "object": "S0216 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.049,
+    15.294,
+    -57.007
+   ],
+   "relief": {
+    "depth_m": 0.192,
+    "dist_m": 14.8
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0217",
+   "kind": "clay",
+   "object": "S0217 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.615,
+    14.554,
+    -56.933
+   ],
+   "relief": {
+    "depth_m": 0.148,
+    "dist_m": 15.39
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0218",
+   "kind": "clay",
+   "object": "S0218 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    14.999,
+    5.227,
+    -57.457
+   ],
+   "relief": {
+    "depth_m": 0.215,
+    "dist_m": 16.83
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0219",
+   "kind": "clay",
+   "object": "S0219 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    14.269,
+    5.18,
+    -56.357
+   ],
+   "relief": {
+    "depth_m": 0.156,
+    "dist_m": 16.3
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0220",
+   "kind": "clay",
+   "object": "S0220 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    12.23,
+    4.594,
+    -56.251
+   ],
+   "relief": {
+    "depth_m": 0.166,
+    "dist_m": 16.48
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0221",
+   "kind": "clay",
+   "object": "S0221 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.788,
+    4.6,
+    -55.717
+   ],
+   "relief": {
+    "depth_m": 0.169,
+    "dist_m": 15.1
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0222",
+   "kind": "clay",
+   "object": "S0222 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    10.142,
+    4.589,
+    -56.341
+   ],
+   "relief": {
+    "depth_m": 0.101,
+    "dist_m": 13.33
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0223",
+   "kind": "clay",
+   "object": "S0223 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    9.468,
+    5.874,
+    -55.54
+   ],
+   "relief": {
+    "depth_m": 0.144,
+    "dist_m": 13.09
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0224",
+   "kind": "clay",
+   "object": "S0224 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.443,
+    5.778,
+    -55.94
+   ],
+   "relief": {
+    "depth_m": 0.139,
+    "dist_m": 12.91
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0225",
+   "kind": "clay",
+   "object": "S0225 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.383,
+    5.767,
+    -55.392
+   ],
+   "relief": {
+    "depth_m": 0.157,
+    "dist_m": 12.8
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0226",
+   "kind": "clay",
+   "object": "S0226 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.006,
+    5.728,
+    -55.782
+   ],
+   "relief": {
+    "depth_m": 0.423,
+    "dist_m": 12.83
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0227",
+   "kind": "clay",
+   "object": "S0227 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.86,
+    5.681,
+    -55.178
+   ],
+   "relief": {
+    "depth_m": 0.141,
+    "dist_m": 12.77
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0228",
+   "kind": "clay",
+   "object": "S0228 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    15.017,
+    21.284,
+    -56.901
+   ],
+   "relief": {
+    "depth_m": 0.138,
+    "dist_m": 9.57
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0229",
+   "kind": "clay",
+   "object": "S0229 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    19.179,
+    21.262,
+    -58.129
+   ],
+   "relief": {
+    "depth_m": 0.142,
+    "dist_m": 14.81
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0230",
+   "kind": "clay",
+   "object": "S0230 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    20.829,
+    21.139,
+    -58.73
+   ],
+   "relief": {
+    "depth_m": 0.15,
+    "dist_m": 16.9
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0231",
+   "kind": "clay",
+   "object": "S0231 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    20.955,
+    19.827,
+    -58.176
+   ],
+   "relief": {
+    "depth_m": 0.181,
+    "dist_m": 16.57
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0232",
+   "kind": "clay",
+   "object": "S0232 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    20.762,
+    19.39,
+    -58.58
+   ],
+   "relief": {
+    "depth_m": 0.146,
+    "dist_m": 16.58
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0233",
+   "kind": "clay",
+   "object": "S0233 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.022,
+    15.279,
+    -58.28
+   ],
+   "relief": {
+    "depth_m": 0.149,
+    "dist_m": 15.14
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0234",
+   "kind": "clay",
+   "object": "S0234 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.612,
+    14.529,
+    -58.998
+   ],
+   "relief": {
+    "depth_m": 0.305,
+    "dist_m": 15.88
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0235",
+   "kind": "clay",
+   "object": "S0235 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    15.894,
+    5.251,
+    -58.715
+   ],
+   "relief": {
+    "depth_m": 0.156,
+    "dist_m": 17.79
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0236",
+   "kind": "clay",
+   "object": "S0236 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    14.712,
+    5.228,
+    -58.761
+   ],
+   "relief": {
+    "depth_m": 0.175,
+    "dist_m": 17.13
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0237",
+   "kind": "clay",
+   "object": "S0237 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    13.621,
+    4.168,
+    -58.36
+   ],
+   "relief": {
+    "depth_m": 0.153,
+    "dist_m": 17.35
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0238",
+   "kind": "clay",
+   "object": "S0238 clay (roof)",
+   "module_face": "R-DOME-S",
+   "plan_surface": "roof",
+   "plan_xyz": [
+    12.802,
+    4.585,
+    -57.189
+   ],
+   "relief": {
+    "depth_m": 0.105,
+    "dist_m": 16.99
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0239",
+   "kind": "clay",
+   "object": "S0239 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.867,
+    5.827,
+    -56.774
+   ],
+   "relief": {
+    "depth_m": 0.144,
+    "dist_m": 13.11
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0240",
+   "kind": "clay",
+   "object": "S0240 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.742,
+    5.818,
+    -56.34
+   ],
+   "relief": {
+    "depth_m": 0.145,
+    "dist_m": 13.09
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0241",
+   "kind": "clay",
+   "object": "S0241 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.362,
+    5.775,
+    -56.614
+   ],
+   "relief": {
+    "depth_m": 0.141,
+    "dist_m": 13.05
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0242",
+   "kind": "clay",
+   "object": "S0242 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.311,
+    5.776,
+    -56.329
+   ],
+   "relief": {
+    "depth_m": 0.139,
+    "dist_m": 13.06
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0243",
+   "kind": "clay",
+   "object": "S0243 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.872,
+    5.699,
+    -56.275
+   ],
+   "relief": {
+    "depth_m": 0.145,
+    "dist_m": 13.13
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0244",
+   "kind": "clay",
+   "object": "S0244 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    16.739,
+    21.281,
+    -58.155
+   ],
+   "relief": {
+    "depth_m": 0.15,
+    "dist_m": 11.48
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0245",
+   "kind": "clay",
+   "object": "S0245 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    17.066,
+    21.281,
+    -57.857
+   ],
+   "relief": {
+    "depth_m": 0.139,
+    "dist_m": 12.32
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0246",
+   "kind": "clay",
+   "object": "S0246 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    19.775,
+    21.263,
+    -58.718
+   ],
+   "relief": {
+    "depth_m": 0.154,
+    "dist_m": 16.07
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0247",
+   "kind": "clay",
+   "object": "S0247 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    20.832,
+    21.134,
+    -59.82
+   ],
+   "relief": {
+    "depth_m": 0.226,
+    "dist_m": 16.8
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0248",
+   "kind": "clay",
+   "object": "S0248 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    20.995,
+    20.999,
+    -59.257
+   ],
+   "relief": {
+    "depth_m": 0.226,
+    "dist_m": 16.89
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0249",
+   "kind": "clay",
+   "object": "S0249 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    21.028,
+    20.1,
+    -59.977
+   ],
+   "relief": {
+    "depth_m": 0.145,
+    "dist_m": 17.32
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0250",
+   "kind": "clay",
+   "object": "S0250 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.409,
+    16.346,
+    -59.299
+   ],
+   "relief": {
+    "depth_m": 0.151,
+    "dist_m": 15.28
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0251",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0252",
+   "kind": "clay",
+   "object": "S0252 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.247,
+    15.989,
+    -59.108
+   ],
+   "relief": {
+    "depth_m": 0.148,
+    "dist_m": 15.16
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0253",
+   "kind": "clay",
+   "object": "S0253 clay (east wall)",
+   "module_face": "W-E1",
+   "plan_surface": "east wall",
+   "plan_xyz": [
+    19.61,
+    14.922,
+    -59.853
+   ],
+   "relief": {
+    "depth_m": 0.17,
+    "dist_m": 15.18
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0254",
+   "kind": "clay",
+   "object": "S0254 clay (R01 opening)",
+   "module_face": "O-R01",
+   "plan_surface": "R01 opening",
+   "plan_xyz": [
+    20.001,
+    12.946,
+    -60.196
+   ],
+   "relief": {
+    "depth_m": 0.184,
+    "dist_m": 17.4
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0255",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0256",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0257",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0258",
+   "kind": "clay",
+   "object": "S0258 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    16.328,
+    5.258,
+    -59.927
+   ],
+   "relief": {
+    "depth_m": 0.186,
+    "dist_m": 17.24
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0259",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0260",
+   "kind": "clay",
+   "object": "S0260 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    14.703,
+    5.236,
+    -60.025
+   ],
+   "relief": {
+    "depth_m": 0.154,
+    "dist_m": 17.35
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0261",
+   "kind": "clay",
+   "object": "S0261 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    14.285,
+    5.193,
+    -59.452
+   ],
+   "relief": {
+    "depth_m": 0.169,
+    "dist_m": 17.37
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0262",
+   "kind": "clay",
+   "object": "S0262 clay (south wall)",
+   "module_face": "W-S1",
+   "plan_surface": "south wall",
+   "plan_xyz": [
+    13.627,
+    4.135,
+    -60.108
+   ],
+   "relief": {
+    "depth_m": 0.157,
+    "dist_m": 17.74
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0263",
+   "kind": "clay",
+   "object": "S0263 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.622,
+    5.782,
+    -57.974
+   ],
+   "relief": {
+    "depth_m": 0.17,
+    "dist_m": 13.24
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0264",
+   "kind": "clay",
+   "object": "S0264 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.17,
+    5.743,
+    -57.316
+   ],
+   "relief": {
+    "depth_m": 0.139,
+    "dist_m": 13.39
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0265",
+   "kind": "clay",
+   "object": "S0265 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.753,
+    5.652,
+    -57.172
+   ],
+   "relief": {
+    "depth_m": 0.173,
+    "dist_m": 13.17
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0266",
+   "kind": "clay",
+   "object": "S0266 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.318,
+    5.357,
+    -56.772
+   ],
+   "relief": {
+    "depth_m": 0.366,
+    "dist_m": 13.42
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0267",
+   "kind": "clay",
+   "object": "S0267 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    17.002,
+    21.281,
+    -59.124
+   ],
+   "relief": {
+    "depth_m": 0.154,
+    "dist_m": 12.89
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0268",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0269",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0270",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0271",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0272",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0273",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0274",
+   "kind": "clay",
+   "object": "S0274 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.007,
+    5.731,
+    -58.488
+   ],
+   "relief": {
+    "depth_m": 0.176,
+    "dist_m": 12.8
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0275",
+   "kind": "clay",
+   "object": "S0275 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.487,
+    5.494,
+    -58.308
+   ],
+   "relief": {
+    "depth_m": 0.333,
+    "dist_m": 12.8
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0276",
+   "kind": "clay",
+   "object": "S0276 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.379,
+    5.384,
+    -58.567
+   ],
+   "relief": {
+    "depth_m": 0.153,
+    "dist_m": 12.72
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0277",
+   "kind": "clay",
+   "object": "S0277 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    15.341,
+    21.281,
+    -58.733
+   ],
+   "relief": {
+    "depth_m": 0.165,
+    "dist_m": 11.06
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0278",
+   "kind": "clay",
+   "object": "S0278 clay (north wall)",
+   "module_face": "W-N2",
+   "plan_surface": "north wall",
+   "plan_xyz": [
+    16.289,
+    21.284,
+    -59.591
+   ],
+   "relief": {
+    "depth_m": 0.138,
+    "dist_m": 13.49
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0279",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0280",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0281",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0282",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0283",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0284",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0285",
+   "kind": "clay",
+   "object": "S0285 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.527,
+    5.8,
+    -59.814
+   ],
+   "relief": {
+    "depth_m": 0.144,
+    "dist_m": 13.17
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0286",
+   "kind": "clay",
+   "object": "S0286 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.935,
+    5.702,
+    -59.527
+   ],
+   "relief": {
+    "depth_m": 0.145,
+    "dist_m": 12.78
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0287",
+   "kind": "clay",
+   "object": "S0287 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.521,
+    5.512,
+    -59.161
+   ],
+   "relief": {
+    "depth_m": 0.154,
+    "dist_m": 12.63
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0288",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0289",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0290",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0291",
+   "kind": "clay",
+   "object": "S0291 clay (outcrop)",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    7.392,
+    5.41,
+    -59.744
+   ],
+   "relief": {
+    "depth_m": 0.145,
+    "dist_m": 13.07
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0292",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0293",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0294",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0295",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0296",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0297",
+   "kind": "clay",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0298",
+   "kind": "pebble",
+   "object": "S0298 pebble",
+   "module_face": "F-MAIN-N",
+   "plan_surface": "floor",
+   "plan_xyz": [
+    15.999,
+    16.592,
+    -60.003
+   ],
+   "relief": {
+    "thick_m": 0.139,
+    "proud_m": 0.0,
+    "dist_m": 12.63
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0299",
+   "kind": "pebble",
+   "object": "S0299 pebble",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    15.39,
+    20.553,
+    -59.505
+   ],
+   "relief": {
+    "thick_m": 0.075,
+    "proud_m": 0.0,
+    "dist_m": 12.06
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0300",
+   "kind": "pebble",
+   "object": "S0300 pebble",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    15.814,
+    20.06,
+    -59.507
+   ],
+   "relief": {
+    "thick_m": 0.16,
+    "proud_m": 0.0,
+    "dist_m": 12.42
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0301",
+   "kind": "pebble",
+   "object": "S0301 pebble",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    15.093,
+    19.13,
+    -59.504
+   ],
+   "relief": {
+    "thick_m": 0.12,
+    "proud_m": 0.0,
+    "dist_m": 11.62
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0302",
+   "kind": "pebble",
+   "object": "S0302 pebble",
+   "module_face": "W-S-OUT",
+   "plan_surface": "outcrop",
+   "plan_xyz": [
+    8.406,
+    5.775,
+    -59.938
+   ],
+   "relief": {
+    "thick_m": 0.128,
+    "proud_m": 0.0,
+    "dist_m": 14.2
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0303",
+   "kind": "pebble",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0304",
+   "kind": "pebble",
+   "object": null,
+   "why": "no plan surface behind enough of its outline"
+  },
+  {
+   "source_id": "S0305",
+   "kind": "pebble",
+   "object": "S0305 pebble",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    14.616,
+    20.915,
+    -59.509
+   ],
+   "relief": {
+    "thick_m": 0.088,
+    "proud_m": 0.0,
+    "dist_m": 11.39
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  },
+  {
+   "source_id": "S0306",
+   "kind": "pebble",
+   "object": "S0306 pebble",
+   "module_face": "F-BENCH",
+   "plan_surface": "bench",
+   "plan_xyz": [
+    15.37,
+    20.76,
+    -59.5
+   ],
+   "relief": {
+    "thick_m": 0.095,
+    "proud_m": 0.0,
+    "dist_m": 12.09
+   },
+   "observed": "outline (native px), colour, cracks",
+   "inferred": [
+    "depth",
+    "back and underside"
+   ]
+  }
+ ],
+ "objects_without_source": [
+  "SF-WALLS (natural, plan outline)",
+  "SF-FLOOR (floor, bench, lip, heap at N01)",
+  "SF-ROOF (dome, ragged sky)",
+  "R01 tunnel (arched portal, to N02)",
+  "SF-OUT outcrop (re-read by the matched camera)",
+  "SF-THROAT crazed sky shaft (3.5 m to daylight)",
+  "C1 candle stub",
+  "C1 flame",
+  "C1 candle stub.001",
+  "C1 flame.001",
+  "C1 candle stub.002",
+  "C1 flame.002",
+  "C1 candle stub.003",
+  "C1 flame.003",
+  "C2 candle stub",
+  "C2 flame",
+  "C2 candle stub.001",
+  "C2 flame.001",
+  "C2 candle stub.002",
+  "C2 flame.002",
+  "C2 candle stub.003",
+  "C2 flame.003",
+  "C3 candle stub",
+  "C3 flame",
+  "C3 candle stub.001",
+  "C3 flame.001",
+  "C3 candle stub.002",
+  "C3 flame.002",
+  "C3 candle stub.003",
+  "C3 flame.003",
+  "F1 amber fungus cap",
+  "F1 amber fungus cap.001",
+  "F1 amber fungus cap.002",
+  "F1 amber fungus cap.003",
+  "F1 amber fungus cap.004",
+  "F1 amber fungus cap.005",
+  "F1 amber fungus cap.006",
+  "F2 amber fungus cap",
+  "F2 amber fungus cap.001",
+  "F2 amber fungus cap.002"
+ ]
+}

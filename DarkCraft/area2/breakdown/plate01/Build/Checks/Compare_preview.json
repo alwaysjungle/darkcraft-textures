@@ -1,0 +1,104 @@
+{
+ "render": "Views/Blender_Plate_Camera_preview.png",
+ "colour_dE": {
+  "effect": {
+   "regions": 4,
+   "median_dE": 30.81,
+   "area_weighted_dE": 18.09
+  },
+  "prop": {
+   "regions": 11,
+   "median_dE": 13.78,
+   "area_weighted_dE": 19.49
+  },
+  "stone": {
+   "regions": 298,
+   "median_dE": 5.14,
+   "area_weighted_dE": 5.9
+  },
+  "background": {
+   "regions": 27,
+   "median_dE": 2.88,
+   "area_weighted_dE": 4.24
+  },
+  "terrain": {
+   "regions": 166,
+   "median_dE": 5.68,
+   "area_weighted_dE": 5.79
+  }
+ },
+ "worst_regions": [
+  {
+   "id": "R0008",
+   "name": "amber fungus F1 (south outcrop)",
+   "dE": 68.9
+  },
+  {
+   "id": "R0007",
+   "name": "amber fungus F2 (north wall foot)",
+   "dE": 64.6
+  },
+  {
+   "id": "R0314",
+   "name": "sky through the crazed hole",
+   "dE": 39.0
+  },
+  {
+   "id": "R0011",
+   "name": "brass wire frame W1 (pegs and strung wires)",
+   "dE": 36.9
+  },
+  {
+   "id": "R0012",
+   "name": "hanging roots R1 (through the sky hole)",
+   "dE": 32.9
+  },
+  {
+   "id": "R0391",
+   "name": "dark seam and gap, cell r7c0",
+   "dE": 30.9
+  },
+  {
+   "id": "R0380",
+   "name": "dark seam and gap, cell r6c0",
+   "dE": 26.2
+  },
+  {
+   "id": "R0046",
+   "name": "heap shard S0039",
+   "dE": 25.5
+  },
+  {
+   "id": "R0137",
+   "name": "floor plate S0131",
+   "dE": 22.4
+  },
+  {
+   "id": "R0158",
+   "name": "clay S0152",
+   "dE": 22.3
+  },
+  {
+   "id": "R0349",
+   "name": "gold seam band, cell r6c5",
+   "dE": 17.6
+  },
+  {
+   "id": "R0427",
+   "name": "floor surface between pieces, cell r4c0",
+   "dE": 17.4
+  }
+ ],
+ "edges": {
+  "art_edge_px": 120999,
+  "render_edge_px": 84279,
+  "median_px": 2.0,
+  "p90_px": 85.92,
+  "within_3px": 0.542
+ },
+ "ssim_luma_half_res": 0.742,
+ "seams": {
+  "gold_seams_compared": 29,
+  "median_abs_width_diff_px": 2.0
+ }
+}

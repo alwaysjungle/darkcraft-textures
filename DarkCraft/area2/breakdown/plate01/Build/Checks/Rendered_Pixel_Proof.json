@@ -1,0 +1,29 @@
+{
+ "pixel": [
+  1180,
+  1320
+ ],
+ "object": "S0104 floor plate",
+ "face_index": 86,
+ "world_xyz": [
+  11.6766,
+  15.749,
+  -59.9655
+ ],
+ "normal": [
+  0.024,
+  -0.034,
+  0.999
+ ],
+ "distance_u": 9.186,
+ "material": "M01 Mended porcelain (projected albedo)",
+ "proj_uv_face_mean": [
+  0.43974,
+  0.14493
+ ],
+ "source_id": "S0104",
+ "module_face": "F-MAIN-N",
+ "plan_surface": "floor",
+ "stone_raster_id_at_pixel": 104,
+ "region_at_pixel": 110
+}
