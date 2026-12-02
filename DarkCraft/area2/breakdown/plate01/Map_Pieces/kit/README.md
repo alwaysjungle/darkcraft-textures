@@ -20,6 +20,8 @@ As fitted, the roof's lowest point sat at 6 m, but that point was outside the wa
 - lowers it 1.25 m, as far as the plate camera (0.45 m under the ceiling) and a 5.9 m room allow;
 - then raises the wall pieces (P01-E 1.25×, P01-N 1.244×, P01-SW 1.25×, P01-W 1.25×, P01-NE 1.192×, P01-S 1.221×, P01-NW 1.25×).
 
+All four quarter turns of the roof about its hole were tried (`turns_tried` in `kit.json`). The fitted one stays: the others cover the walls no better by 3 points, or hide the sky hole from the plate camera.
+
 | At the walls’ inner faces | As fitted | Seated |
 |---|---|---|
 | Gap from wall top to roof (m), 25th · 50th · 75th percentile | 1.51 · 3.44 · 4.73 | 0.0 · 0.1 · 1.3 |
@@ -44,7 +46,7 @@ What's left is where the roof model doesn't reach the walls at all, and where a 
 | P01-SW | `…-9adb889b7ad0.glb` | 0° | 9.82 × 9.82 × 13.40 | 1.00 | +0.0, +0.0 | 1.25× | 29,999 | 1.47 |
 | P01-S | `…-48b99f3d04af.glb` | 90° | 8.54 × 9.32 × 16.07 | 1.09 | +0.0, -0.3 | 1.22× | 29,999 | 1.72 |
 | P01-SE | `…-54352f8c737a.glb` | 90° | 9.78 × 10.21 × 10.42 | 1.04 | -0.3, +0.0 | – | 29,999 | 1.41 |
-| P01-ROOF | `…-f6340a5559c5.glb` | 123° | 25.51 × 28.06 × 11.90 | 1.10 | +0.3, +1.5 | levelled, see below | 29,999 | 1.32 |
+| P01-ROOF | `…-f6340a5559c5.glb` | 123° | 25.51 × 28.06 × 11.90 | 1.10 | +0.3, +1.5 | seated, see above | 29,999 | 1.32 |
 
 **Floor:** pieces alone leave 8.87 m² of the room's floor open, and the one floor covers it. Floor covered twice by pieces: 67.17 m² (overlaps).
 

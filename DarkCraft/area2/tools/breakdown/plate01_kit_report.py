@@ -43,7 +43,7 @@ for pid in order:
     v = P.get(pid)
     if not v: continue
     sx, sy, sz = v['scale_xyz']; off = v.get('offset_from_piece_centre_m', [0, 0]); src = os.path.basename(v.get('source_glb', ''))
-    raised = v.get('raised_to_the_roof'); extra = f"{raised:.2f}×" if raised else ('levelled, see below' if pid == 'P01-ROOF' else '–')
+    raised = v.get('raised_to_the_roof'); extra = f"{raised:.2f}×" if raised else ('seated, see above' if pid == 'P01-ROOF' else '–')
     rows.append(f"| {pid} | `…{src[-17:]}` | {round(v.get('rotation_deg', 0)) % 360}° | {sx:.2f} × {sy:.2f} × {sz:.2f} | {v.get('stretch_xy', 1):.2f} | {off[0]:+.1f}, {off[1]:+.1f} | {extra} | {v['tris']:,} | {v['mb']} |")
 seat = P.get('P01-ROOF', {}).get('seated_on_walls')
 seam = ', '.join(f"{k} {v}" for k, v in kit.get('seam_disagreement_m', {}).items() if v > 0)
@@ -72,6 +72,9 @@ if seat:
         f"- grows it {seat['grown_xy']}× around the sky hole;",
         f"- lowers it {seat['lowered_m']} m, as far as the plate camera (0.45 m under the ceiling) and a 5.9 m room allow;",
         f"- then raises the wall pieces ({', '.join(f'{k} {v}×' for k, v in seat.get('walls_raised_by', {}).items())}).", '',
+        *(["All four quarter turns of the roof about its hole were tried (`turns_tried` in `kit.json`). " +
+           ("The fitted one stays: the others cover the walls no better by 3 points, or hide the sky hole from the plate camera." if not seat.get('quarter_turn_deg') else
+            "The chosen one covers the walls clearly better and keeps the sky hole in the plate camera's view."), ''] if seat.get('turns_tried') else []),
         '| At the walls’ inner faces | As fitted | Seated |', '|---|---|---|',
         f"| Gap from wall top to roof (m), 25th · 50th · 75th percentile | {' · '.join(map(str, b_['gap_m_p25_p50_p75']))} | {' · '.join(map(str, a_['gap_m_p25_p50_p75']))} |",
         f"| Wall faces with no roof over them | {b_['no_roof_over_wall_faces']:.0%} | {a_['no_roof_over_wall_faces']:.0%} |",
