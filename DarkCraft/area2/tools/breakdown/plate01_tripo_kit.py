@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); AREA = os.path.dirname(os.pat
 import plate01_map_pieces as MP   # the map raster and piece bounds
 import cam as CAMLIB
 B = os.path.join(AREA, 'breakdown', 'plate01'); MPD = os.path.join(B, 'Map_Pieces'); IN = os.path.join(MPD, 'tripo_in')
-OUT = os.path.join(MPD, 'kit'); RND = os.path.join(OUT, 'renders'); os.makedirs(RND, exist_ok=True)
+OUT = os.path.join(MPD, 'kit'); RND = os.environ.get('KIT_RND') or os.path.join(OUT, 'renders'); os.makedirs(RND, exist_ok=True)   # KIT_RND: render elsewhere (comparisons)
 PIECES = {p['id']: p for p in json.load(open(os.path.join(MPD, 'pieces.json')))['pieces']}
 ID = {'0a5559c5': 'P01-ROOF', '2f8c737a': 'P01-SE', '3b17c9e1': 'P01-E', '889b7ad0': 'P01-SW', '9f3d04af': 'P01-S',
       'abf2b4df': 'P01-NE', 'de545d14': 'P01-C', 'f1bf264e': 'P01-N', 'f785bede': 'P01-NW', 'f8fd0aa9': 'P01-W'}   # identified by eye from the renders
@@ -230,22 +230,33 @@ def seal_stats(T_, U_, F_, I_):
 MC0 = json.load(open(os.path.join(B, 'Build', 'Source', 'data', 'matched_camera.json'))); CAM0 = [float(v) for v in CAMLIB.blender_params(MC0)['matrix_cols'][3][:3]]; CAM0[2] += 60.0
 rf = objs.get('P01-ROOF')
 if rf is not None and '--keep-roof' not in sys.argv:
-    T5, U5, F5, I5 = seal_grids(rf); before_ = seal_stats(T5, U5, F5, I5); hx5, hy5, hr5, _ = find_hole(rf)
-    mm5 = I5 & ~np.isnan(U5); (sa5, sb5, s05), *_ = np.linalg.lstsq(np.c_[XX5[mm5] - hx5, YY5[mm5] - hy5, np.ones(mm5.sum())], U5[mm5], rcond=None)
-    near5 = F5 & (np.hypot(XX5 - CAM0[0], YY5 - CAM0[1]) < 6.0); best5 = None
-    for f5 in (1.0, 1.05, 1.1):
-        x0 = hx5 + (XX5 - hx5) / f5; y0 = hy5 + (YY5 - hy5) / f5; U0 = U5[np.clip((y0 / C5).astype(int), 0, N5 - 1), np.clip((x0 / C5).astype(int), 0, N5 - 1)] - (sa5 * (XX5 - hx5) + sb5 * (YY5 - hy5))
-        for dz5 in np.arange(-3.0, 0.51, 0.125):
-            U1 = U0 + dz5
-            if np.nanmin(U1[near5]) < CAM0[2] + 0.45 or np.nanpercentile(U1[F5], 1) < 5.9: continue   # keep the plate camera under the ceiling and the room 5.9 m tall
-            gm = float(np.nanmedian(np.clip(U1 - T5, 0, None)[I5])); nr = float(np.isnan(U1[I5]).mean()); sc5 = gm + 2.0 * nr
-            if best5 is None or sc5 < best5[0]: best5 = (sc5, f5, float(dz5))
+    M_fit = rf.matrix_world.copy(); T5, U5, F5, I5 = seal_grids(rf); before_ = seal_stats(T5, U5, F5, I5); hx5, hy5, hr5, _ = find_hole(rf)
+    near5 = F5 & (np.hypot(XX5 - CAM0[0], YY5 - CAM0[1]) < 6.0); best5 = None; turns5 = {}
+    TURN = lambda t_: Matrix.Translation((hx5, hy5, 0)) @ Matrix.Rotation(math.radians(t_), 4, 'Z') @ Matrix.Translation((-hx5, -hy5, 0))
+    for turn5 in (0, 90, 180, 270):   # each quarter turn about the sky hole (the hole stays over the heap), each levelled, grown and lowered
+        rf.matrix_world = TURN(turn5) @ M_fit; bpy.context.view_layer.update(); U_ = seal_grids(rf)[1] if turn5 else U5
+        mm_ = I5 & ~np.isnan(U_)
+        if mm_.sum() < 20: continue
+        (sa_, sb_, s0_), *_ = np.linalg.lstsq(np.c_[XX5[mm_] - hx5, YY5[mm_] - hy5, np.ones(mm_.sum())], U_[mm_], rcond=None); tb = None
+        for f5 in (1.0, 1.05, 1.1):
+            x0 = hx5 + (XX5 - hx5) / f5; y0 = hy5 + (YY5 - hy5) / f5; U0 = U_[np.clip((y0 / C5).astype(int), 0, N5 - 1), np.clip((x0 / C5).astype(int), 0, N5 - 1)] - (sa_ * (XX5 - hx5) + sb_ * (YY5 - hy5))
+            for dz5 in np.arange(-3.0, 0.51, 0.125):
+                U1 = U0 + dz5
+                if np.nanmin(U1[near5]) < CAM0[2] + 0.45 or np.nanpercentile(U1[F5], 1) < 5.9: continue   # keep the plate camera under the ceiling and the room 5.9 m tall
+                gm = float(np.nanmedian(np.clip(U1 - T5, 0, None)[I5])); nr = float(np.isnan(U1[I5]).mean()); sc5 = gm + 6.0 * nr   # the wall raise can close a gap, not a missing roof
+                if tb is None or sc5 < tb[0]: tb = (sc5, f5, float(dz5), turn5, sa_, sb_, s0_, gm, nr)
+        if tb:
+            turns5[turn5] = {'score': round(tb[0], 3), 'gap_median_m': round(tb[7], 2), 'no_roof_over_wall_faces': round(tb[8], 3)}
+            if best5 is None or tb[0] < best5[0]: best5 = tb
+    rf.matrix_world = M_fit; bpy.context.view_layer.update()
     if best5:
-        _, f5, dz5 = best5; nrm5 = Vector((-sa5, -sb5, 1.0)).normalized(); R5 = nrm5.rotation_difference(Vector((0, 0, 1))).to_matrix().to_4x4(); P5 = Vector((hx5, hy5, s05))
-        rf.matrix_world = Matrix.Translation((0, 0, dz5)) @ Matrix.Translation(P5) @ Matrix.Diagonal((f5, f5, 1.0, 1.0)) @ R5 @ Matrix.Translation(-P5) @ rf.matrix_world
+        _, f5, dz5, turn5, sa5, sb5, s05 = best5[:7]; nrm5 = Vector((-sa5, -sb5, 1.0)).normalized(); R5 = nrm5.rotation_difference(Vector((0, 0, 1))).to_matrix().to_4x4(); P5 = Vector((hx5, hy5, s05))
+        rf.matrix_world = Matrix.Translation((0, 0, dz5)) @ Matrix.Translation(P5) @ Matrix.Diagonal((f5, f5, 1.0, 1.0)) @ R5 @ Matrix.Translation(-P5) @ TURN(turn5) @ M_fit
         bpy.context.view_layer.update(); after_ = seal_stats(*seal_grids(rf))
-        fits['P01-ROOF']['seated_on_walls'] = {'levelled_deg': round(math.degrees(math.acos(max(-1.0, min(1.0, nrm5.z)))), 2), 'grown_xy': f5, 'lowered_m': round(-dz5, 3), 'before': before_, 'after': after_,
-                                               'rule': 'underside levelled at the walls, then lowered until the gap to the wall tops is least while the plate camera keeps 0.45 m under the ceiling and the room 5.9 m'}
+        fits['P01-ROOF']['seated_on_walls'] = {'quarter_turn_deg': turn5, 'levelled_deg': round(math.degrees(math.acos(max(-1.0, min(1.0, nrm5.z)))), 2), 'grown_xy': f5, 'lowered_m': round(-dz5, 3),
+                                               'before': before_, 'after': after_, 'turns_tried': turns5,
+                                               'rule': 'each quarter turn about the sky hole, its underside levelled at the walls, grown at most 1.1x and lowered until the gap to the wall tops '
+                                                       '(plus six times the share of wall faces with no roof: the wall raise closes gaps, not missing roof) is least while the plate camera keeps 0.45 m under the ceiling and the room 5.9 m'}
         log('roof seated on the walls', json.dumps(fits['P01-ROOF']['seated_on_walls'], default=float))
     # then each wall piece grows in height (about its floor) until most of its wall tops meet the roof, by a quarter at most: tops tucked under the roof are hidden
     if best5 and '--keep-walls' not in sys.argv:
@@ -309,7 +320,18 @@ if os.path.exists(BUILD_BLEND) and '--no-dressing' not in sys.argv:
             if gz is None: gz = ground(cx_, cy_, zlow + 0.6)
             dz = gz - zlow + 0.005
         for o in obs: o.location.x += dxy[0]; o.location.y += dxy[1]; o.location.z += dz
-        dress_log[key] = {'objects': len(obs), 'dropped_m': round(float(dz), 3), 'moved_xy_m': [round(float(dxy[0]), 2), round(float(dxy[1]), 2)]}
+        settle = 0.0
+        if not key.startswith('doll husk'):   # settle: close the gap where the prop actually bears on the kit (1st percentile of the clearance under its vertices)
+            bpy.context.view_layer.update(); Vg = [mesh_arrays(o)[0] for o in obs if o.type == 'MESH']
+            if Vg:
+                Vg = np.vstack(Vg); cl = []
+                for v in Vg[:: max(1, len(Vg) // 400)]:
+                    h_ = KB.ray_cast(Vector((float(v[0]), float(v[1]), float(v[2]) + 0.05)), Vector((0, 0, -1)), 3.0)
+                    if h_[0] is not None: cl.append(float(v[2]) - h_[0].z)
+                if cl and abs(float(np.percentile(cl, 1)) - 0.003) > 0.01:
+                    settle = -(float(np.percentile(cl, 1)) - 0.003)
+                    for o in obs: o.location.z += settle
+        dress_log[key] = {'objects': len(obs), 'dropped_m': round(float(dz + settle), 3), 'moved_xy_m': [round(float(dxy[0]), 2), round(float(dxy[1]), 2)], **({'settled_m': round(settle, 3)} if settle else {})}
     HUSK_GLB = os.path.join(MPD, 'dressing', 'husk_tripo.glb'); HUSK_LEN = 2.5
     if os.path.exists(HUSK_GLB):   # the generated husk model replaces the sphere-swept stand-ins: same place and long axis, head toward the heap top
         hb2 = objs.get('P01-C'); hcx, hcy = (np.array([tuple(hb2.matrix_world @ Vector(c)) for c in hb2.bound_box])[:, :2].mean(0) if hb2 else (12.0, 12.0))
@@ -416,7 +438,7 @@ for obs in DRESS.values():   # candle pools: warmer and a little stronger than i
 for lk in ('AgX - Punchy', 'Punchy', 'High Contrast', 'Medium High Contrast'):
     try: sc.view_settings.look = lk; break
     except TypeError: pass
-walk = cam_obj('Walking height, N01 to R01', (8.0, 9.0, 1.7), (20.5, 11.6, 1.5), lens=22)   # past the heap's south flank, so the husks do not fill the frame
+walk = cam_obj('Walking height, N01 to R01', (6.0, 11.0, 1.7), (20.4, 12.3, 1.5), lens=22)   # chosen by sight lines: it sees 99% of the arch opening past the heap and husks
 if not ONLY_PLATE: render(os.path.join(RND, 'walk_N01_to_R01.png'), walk, R(1600, 900), spp)
 walk2 = cam_obj('Walking height, R01 back to N01', (18.6, 12.3, 1.7), (6.0, 13.0, 1.4), lens=22)
 if not ONLY_PLATE: render(os.path.join(RND, 'walk_R01_to_N01.png'), walk2, R(1600, 900), spp)
@@ -426,6 +448,7 @@ cols = [Vector(c_) for c_ in bp['matrix_cols']]; Mw = Matrix(((cols[0].x, cols[1
 pco.matrix_world = Mw; pc.lens = bp['lens']; pc.sensor_width = 36; pc.sensor_fit = 'HORIZONTAL'; pc.shift_x = bp['shift_x']; pc.shift_y = bp['shift_y']; pc.clip_end = 400
 render(os.path.join(RND, 'plate_camera.png'), pco, R(1376, 768), spp)
 PLATE_VOID = None
+if EXPORT_ONLY and os.path.exists(os.path.join(OUT, 'kit.json')): PLATE_VOID = json.load(open(os.path.join(OUT, 'kit.json'))).get('plate_camera_void_share')   # renders kept: keep their measure
 if not EXPORT_ONLY:   # how much of the plate frame sees out of the room (the world shows through): a quick transparent-film render
     sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'; sc.render.resolution_x, sc.render.resolution_y = (344, 192); sc.cycles.samples = 4
     sc.render.filepath = os.path.join(RND, 'plate_camera_void.png'); bpy.ops.render.render(write_still=True); sc.render.film_transparent = False
@@ -498,11 +521,17 @@ if dm_objs:   # the dressing as one GLB, placed (the candle and fungus lights ar
     kit['P01-DRESSING'] = {'glb': os.path.relpath(path, MPD), 'mb': round(os.path.getsize(path) / 1e6, 2), 'groups': dress_log,
                            'lights': [{'name': o.name, 'type': o.data.type, 'energy_w': round(o.data.energy, 1), 'at': [round(v, 2) for v in o.location]} for obs in DRESS.values() for o in obs if o.type == 'LIGHT']}
 if 'KB' in dir():   # a walk grid for the browser viewer: ground height every 0.25 m (the roof left out); above 1.6 m is wall
-    WG = {'x0': 0.0, 'y0': 0.0, 'cell': 0.25, 'nx': 97, 'ny': 97, 'note': 'ground z per cell, row-major from (x0, y0) going east then north; null = no ground', 'h': []}
+    WG = {'x0': 0.0, 'y0': 0.0, 'cell': 0.25, 'nx': 97, 'ny': 97, 'note': 'ground z per cell, row-major from (x0, y0) going east then north; null = no ground; above 1.6 m = wall (under an overhang the ground below counts when it faces up with 1.8 m headroom)', 'h': []}
     for j_ in range(WG['ny']):
         for i_ in range(WG['nx']):
-            hit_ = KB.ray_cast(Vector((WG['x0'] + (i_ + 0.5) * WG['cell'], WG['y0'] + (j_ + 0.5) * WG['cell'], 12.0)), Vector((0, 0, -1)), 30.0)
-            WG['h'].append(round(hit_[0].z, 2) if hit_[0] is not None else None)
+            x_, y_ = WG['x0'] + (i_ + 0.5) * WG['cell'], WG['y0'] + (j_ + 0.5) * WG['cell']; hit_ = KB.ray_cast(Vector((x_, y_, 12.0)), Vector((0, 0, -1)), 30.0)
+            g_ = hit_[0].z if hit_[0] is not None else None
+            if g_ is not None and g_ > 1.6:   # something tall: a wall, or an overhang such as the R01 arch. Ground under it counts if it faces up and has headroom
+                lo_ = KB.ray_cast(Vector((x_, y_, 2.2)), Vector((0, 0, -1)), 5.0)
+                if lo_[0] is not None and lo_[1].z > 0.5 and lo_[0].z < 1.6:
+                    up_ = KB.ray_cast(lo_[0] + Vector((0, 0, 0.05)), Vector((0, 0, 1)), 1.8)
+                    if up_[0] is None: g_ = lo_[0].z
+            WG['h'].append(round(g_, 2) if g_ is not None else None)
     json.dump(WG, open(os.path.join(OUT, 'walk_grid.json'), 'w'), separators=(',', ':'))
 json.dump({'plate': 1, 'room': 'Shard Fall', 'units': 'metres', 'floor_z': 0.0, 'plan_datum_z': -60.0, 'wall_top_z': WALL_TOP, 'budget_tris_per_piece': BUDGET, 'texture_px': TEX,
            'method': 'adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added',

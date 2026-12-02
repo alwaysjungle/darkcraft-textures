@@ -22,12 +22,23 @@
   "P01-SE|P01-E": 1.8,
   "P01-E|P01-NE": 2.2
  },
- "floor_gaps_m2": 0.0,
- "floor_overlap_m2": 74.12,
+ "floor_gaps_m2": 8.87,
+ "floor_overlap_m2": 67.17,
+ "sky_hole": {
+  "x": 12.0,
+  "y": 11.31,
+  "r": 2.35,
+  "top": 9.07
+ },
+ "heap_centre": {
+  "x": 12.0,
+  "y": 12.16
+ },
+ "plate_camera_void_share": 0.0,
  "pieces": {
   "P01-E": {
    "glb": "kit/P01-E.glb",
-   "tris": 29999,
+   "tris": 30000,
    "mb": 1.43,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
@@ -35,7 +46,7 @@
    "scale_xyz": [
     9.608,
     8.07,
-    10.152
+    12.69
    ],
    "stretch_xy": 1.19,
    "offset_from_piece_centre_m": [
@@ -71,11 +82,12 @@
      4096,
      4096
     ]
-   ]
+   ],
+   "raised_to_the_roof": 1.25
   },
   "P01-ROOF": {
    "glb": "kit/P01-ROOF.glb",
-   "tris": 30000,
+   "tris": 29999,
    "mb": 1.32,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
@@ -83,7 +95,7 @@
    "scale_xyz": [
     25.508,
     28.059,
-    26.753
+    11.896
    ],
    "stretch_xy": 1.1,
    "offset_from_piece_centre_m": [
@@ -119,11 +131,85 @@
      4096,
      4096
     ]
-   ]
+   ],
+   "seated_on_walls": {
+    "quarter_turn_deg": 270,
+    "levelled_deg": 12.1,
+    "grown_xy": 1.1,
+    "lowered_m": 1.5,
+    "before": {
+     "gap_m_p25_p50_p75": [
+      1.51,
+      3.44,
+      4.73
+     ],
+     "no_roof_over_wall_faces": 0.304,
+     "ceiling_over_floor_m_p1_p50": [
+      6.5,
+      8.32
+     ]
+    },
+    "after": {
+     "gap_m_p25_p50_p75": [
+      0.64,
+      1.14,
+      2.09
+     ],
+     "no_roof_over_wall_faces": 0.176,
+     "ceiling_over_floor_m_p1_p50": [
+      6.03,
+      6.75
+     ]
+    },
+    "turns_tried": {
+     "0": {
+      "score": 2.65,
+      "gap_median_m": 1.41,
+      "no_roof_over_wall_faces": 0.207
+     },
+     "90": {
+      "score": 2.365,
+      "gap_median_m": 1.11,
+      "no_roof_over_wall_faces": 0.21
+     },
+     "180": {
+      "score": 2.561,
+      "gap_median_m": 0.91,
+      "no_roof_over_wall_faces": 0.276
+     },
+     "270": {
+      "score": 2.218,
+      "gap_median_m": 1.12,
+      "no_roof_over_wall_faces": 0.184
+     }
+    },
+    "rule": "each quarter turn about the sky hole, its underside levelled at the walls, grown at most 1.1x and lowered until the gap to the wall tops (plus six times the share of wall faces with no roof: the wall raise closes gaps, not missing roof) is least while the plate camera keeps 0.45 m under the ceiling and the room 5.9 m",
+    "walls_raised_by": {
+     "P01-E": 1.25,
+     "P01-N": 1.183,
+     "P01-SW": 1.25,
+     "P01-W": 1.25,
+     "P01-NE": 1.218,
+     "P01-S": 1.14,
+     "P01-NW": 1.22
+    },
+    "after_walls_raised": {
+     "gap_m_p25_p50_p75": [
+      0.0,
+      0.02,
+      0.98
+     ],
+     "no_roof_over_wall_faces": 0.182,
+     "ceiling_over_floor_m_p1_p50": [
+      6.03,
+      6.75
+     ]
+    }
+   }
   },
   "P01-N": {
    "glb": "kit/P01-N.glb",
-   "tris": 29999,
+   "tris": 30000,
    "mb": 1.46,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 3,
@@ -131,7 +217,7 @@
    "scale_xyz": [
     7.457,
     8.948,
-    12.767
+    15.109
    ],
    "stretch_xy": 1.2,
    "offset_from_piece_centre_m": [
@@ -167,19 +253,20 @@
      4096,
      4096
     ]
-   ]
+   ],
+   "raised_to_the_roof": 1.183
   },
   "P01-SW": {
    "glb": "kit/P01-SW.glb",
-   "tris": 30000,
-   "mb": 1.46,
+   "tris": 29999,
+   "mb": 1.47,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 3,
    "rotation_deg": 359.98,
    "scale_xyz": [
     9.816,
     9.816,
-    10.719
+    13.399
    ],
    "stretch_xy": 1.0,
    "offset_from_piece_centre_m": [
@@ -215,11 +302,12 @@
      4096,
      4096
     ]
-   ]
+   ],
+   "raised_to_the_roof": 1.25
   },
   "P01-W": {
    "glb": "kit/P01-W.glb",
-   "tris": 30000,
+   "tris": 29999,
    "mb": 1.7,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 2,
@@ -227,7 +315,7 @@
    "scale_xyz": [
     9.525,
     8.001,
-    11.752
+    14.69
    ],
    "stretch_xy": 1.19,
    "offset_from_piece_centre_m": [
@@ -263,26 +351,27 @@
      4096,
      4096
     ]
-   ]
+   ],
+   "raised_to_the_roof": 1.25
   },
   "P01-C": {
    "glb": "kit/P01-C.glb",
-   "tris": 29998,
+   "tris": 29999,
    "mb": 1.83,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 0,
    "rotation_deg": 0.01,
    "scale_xyz": [
-    7.01,
-    6.73,
-    6.868
+    5.328,
+    5.608,
+    5.466
    ],
-   "stretch_xy": 1.042,
+   "stretch_xy": 1.053,
    "offset_from_piece_centre_m": [
-    -0.3,
-    0.3
+    0.0,
+    0.0
    ],
-   "fit_score": 0.792,
+   "fit_score": 0.8,
    "floor_lift_m": 0.0,
    "floor_model_z": 0.126,
    "top_model_z": 0.2724,
@@ -298,7 +387,6 @@
    },
    "source_glb": "tripo_in/tripo_convert_81df0e5e-5d3c-402d-8df6-83dede545d14.glb",
    "tris_in": 96996,
-   "placed_last": "covers its piece and the open floor round it",
    "textures_in": [
     [
      4096,
@@ -316,7 +404,7 @@
   },
   "P01-NE": {
    "glb": "kit/P01-NE.glb",
-   "tris": 30000,
+   "tris": 29999,
    "mb": 1.51,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 2,
@@ -324,7 +412,7 @@
    "scale_xyz": [
     9.735,
     8.924,
-    12.207
+    14.862
    ],
    "stretch_xy": 1.091,
    "offset_from_piece_centre_m": [
@@ -360,11 +448,12 @@
      4096,
      4096
     ]
-   ]
+   ],
+   "raised_to_the_roof": 1.218
   },
   "P01-S": {
    "glb": "kit/P01-S.glb",
-   "tris": 29999,
+   "tris": 30000,
    "mb": 1.72,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
@@ -372,7 +461,7 @@
    "scale_xyz": [
     8.542,
     9.318,
-    13.164
+    15.006
    ],
    "stretch_xy": 1.091,
    "offset_from_piece_centre_m": [
@@ -408,7 +497,8 @@
      4096,
      4096
     ]
-   ]
+   ],
+   "raised_to_the_roof": 1.14
   },
   "P01-NW": {
    "glb": "kit/P01-NW.glb",
@@ -420,7 +510,7 @@
    "scale_xyz": [
     10.307,
     9.483,
-    11.893
+    14.514
    ],
    "stretch_xy": 1.087,
    "offset_from_piece_centre_m": [
@@ -456,7 +546,8 @@
      4096,
      4096
     ]
-   ]
+   ],
+   "raised_to_the_roof": 1.22
   },
   "P01-SE": {
    "glb": "kit/P01-SE.glb",
@@ -504,6 +595,153 @@
      4096,
      4096
     ]
+   ]
+  },
+  "P01-FLOOR": {
+   "glb": "kit/P01-FLOOR.glb",
+   "tris": 29999,
+   "mb": 3.63,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "source_glb": "floor/P01-FLOOR_tripo.glb",
+   "tris_in": 98518,
+   "scale_xyz": [
+    19.19499969482422,
+    19.18199920654297,
+    3.964
+   ],
+   "size_m": [
+    19.0,
+    19.0,
+    0.3
+   ],
+   "centre_m": [
+    10.5,
+    11.82
+   ],
+   "top_z": 0.03,
+   "what": "one floor for the whole room (P01-SE style); its top sits 3 cm over the pieces own floors, walls, bench, lip and heap rise through it"
+  },
+  "P01-DRESSING": {
+   "glb": "kit/P01-DRESSING.glb",
+   "mb": 5.84,
+   "groups": {
+    "W1": {
+     "objects": 30,
+     "dropped_m": -0.402,
+     "moved_xy_m": [
+      0.0,
+      0.0
+     ],
+     "settled_m": -0.046
+    },
+    "R1 hanging roots": {
+     "objects": 1,
+     "note": "hangs from the sky hole, kept at its plan height"
+    },
+    "F2": {
+     "objects": 6,
+     "dropped_m": 0.006,
+     "moved_xy_m": [
+      0.0,
+      0.0
+     ]
+    },
+    "F1": {
+     "objects": 6,
+     "dropped_m": 0.168,
+     "moved_xy_m": [
+      0.0,
+      0.0
+     ]
+    },
+    "doll husk H2": {
+     "model": "dressing/husk_tripo.glb",
+     "length_m": 2.5,
+     "yaw_deg": 157.6,
+     "slope_deg": 20.4
+    },
+    "doll husk H1": {
+     "model": "dressing/husk_tripo.glb",
+     "length_m": 2.5,
+     "yaw_deg": 313.0,
+     "slope_deg": 21.5
+    },
+    "C3": {
+     "objects": 9,
+     "dropped_m": 0.033,
+     "moved_xy_m": [
+      0.0,
+      0.0
+     ]
+    },
+    "C2": {
+     "objects": 9,
+     "dropped_m": 0.038,
+     "moved_xy_m": [
+      0.0,
+      0.0
+     ]
+    },
+    "C1": {
+     "objects": 9,
+     "dropped_m": -0.392,
+     "moved_xy_m": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "lights": [
+    {
+     "name": "F2 fungus glow",
+     "type": "POINT",
+     "energy_w": 15.0,
+     "at": [
+      13.2,
+      18.97,
+      0.4
+     ]
+    },
+    {
+     "name": "F1 fungus glow",
+     "type": "POINT",
+     "energy_w": 15.0,
+     "at": [
+      7.57,
+      7.69,
+      0.49
+     ]
+    },
+    {
+     "name": "C3 candle light",
+     "type": "POINT",
+     "energy_w": 55.0,
+     "at": [
+      14.15,
+      5.49,
+      0.45
+     ]
+    },
+    {
+     "name": "C2 candle light",
+     "type": "POINT",
+     "energy_w": 55.0,
+     "at": [
+      19.68,
+      14.25,
+      0.46
+     ]
+    },
+    {
+     "name": "C1 candle light",
+     "type": "POINT",
+     "energy_w": 55.0,
+     "at": [
+      17.55,
+      19.91,
+      0.46
+     ]
+    }
    ]
   }
  }

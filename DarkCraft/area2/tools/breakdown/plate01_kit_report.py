@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); AREA = os.path.dirname(os.pat
 B = os.path.join(AREA, 'breakdown', 'plate01'); KIT = os.path.join(B, 'Map_Pieces', 'kit'); RND = os.path.join(KIT, 'renders')
 kit = json.load(open(os.path.join(KIT, 'kit.json'))); P = kit['pieces']
 leaks = json.load(open(os.path.join(KIT, 'leaks.json'))) if os.path.exists(os.path.join(KIT, 'leaks.json')) else None
+VOID_AS_FITTED = 0.0697   # measured: plate01_tripo_kit.py --only-plate --quick --keep-roof --keep-walls (the roof as fitted, tonight's light)
 
 # ---------------------------------------------------------------- the sheet: the art beside the plate camera, then the other views
 def font(sz):
@@ -28,6 +29,12 @@ for i, (t, p) in enumerate(tiles):
     im = Image.open(p).convert('RGB'); im.thumbnail((TW, TH)); x = PAD + (i % 2) * (TW + PAD); y = 60 + PAD + (i // 2) * (TH + HEAD + PAD)
     d.text((x, y + 4), t, font=font(20), fill=(227, 176, 75)); sheet.paste(im, (x + (TW - im.size[0]) // 2, y + HEAD + (TH - im.size[1]) // 2))
 sheet.save(os.path.join(KIT, 'Plate01_Tripo_Kit_Sheet.jpg'), quality=88)
+
+# ---------------------------------------------------------------- the viewer's mini-map: the 2D map at 20 px per metre, its frame in minimap.json
+import sys; sys.path.insert(0, HERE); import plate01_map_pieces as MP
+os.makedirs(os.path.join(KIT, 'viewer'), exist_ok=True); mm_ = MP.draw_map(labels=False).convert('RGB'); k_ = 20 / MP.PPM
+mm_.resize((round(mm_.size[0] * k_), round(mm_.size[1] * k_)), Image.LANCZOS).save(os.path.join(KIT, 'viewer', 'minimap.jpg'), quality=85)
+json.dump({'x0': MP.X0, 'x1': MP.X1, 'y0': MP.Y0, 'y1': MP.Y1, 'px_per_m': 20}, open(os.path.join(KIT, 'viewer', 'minimap.json'), 'w'))
 
 # ---------------------------------------------------------------- the README
 order = ['P01-NW', 'P01-N', 'P01-NE', 'P01-W', 'P01-C', 'P01-E', 'P01-SW', 'P01-S', 'P01-SE', 'P01-ROOF']
@@ -60,6 +67,7 @@ if seat:
     lines += ['', '## The roof, seated on the walls', '',
         f"As fitted, the roof's lowest point sat at 6 m, but that point was outside the walls. The shell was tilted, and at the walls' inner faces its underside started "
         f"a median {b_['gap_m_p25_p50_p75'][1]} m above the wall tops, so a band of void showed all round. The seat:",
+        *([f"- turns it a further {seat['quarter_turn_deg']}° about the sky hole: of the four quarter turns, that one covers the walls best;"] if seat.get('quarter_turn_deg') else []),
         f"- levels its underside at the walls ({seat['levelled_deg']}°);",
         f"- grows it {seat['grown_xy']}× around the sky hole;",
         f"- lowers it {seat['lowered_m']} m, as far as the plate camera (0.45 m under the ceiling) and a 5.9 m room allow;",
@@ -68,8 +76,9 @@ if seat:
         f"| Gap from wall top to roof (m), 25th · 50th · 75th percentile | {' · '.join(map(str, b_['gap_m_p25_p50_p75']))} | {' · '.join(map(str, a_['gap_m_p25_p50_p75']))} |",
         f"| Wall faces with no roof over them | {b_['no_roof_over_wall_faces']:.0%} | {a_['no_roof_over_wall_faces']:.0%} |",
         f"| Ceiling over the floor (m), 1st · 50th percentile | {' · '.join(map(str, b_['ceiling_over_floor_m_p1_p50']))} | {' · '.join(map(str, a_['ceiling_over_floor_m_p1_p50']))} |"]
-    if kit.get('plate_camera_void_share') is not None: lines.append(f"| Plate-camera frame that sees out of the room | 3.3% (seat alone) | {kit['plate_camera_void_share']:.1%} |")
-    lines += ['', "What's left is mostly the north-east corner. There the roof model doesn't reach the walls at all, and adjusting can't close that (see `REVIEW_NOTES.md`)."]
+    if kit.get('plate_camera_void_share') is not None: lines.append(f"| Plate-camera frame that sees out of the room | {VOID_AS_FITTED:.1%} | {kit['plate_camera_void_share']:.1%} |")
+    lines += ['', "What's left is where the roof model doesn't reach the walls at all, and where a wall top dips low (see `REVIEW_NOTES.md`). Adjusting can't close those.",
+              '', '![before and after](renders/before_after_roof_seat.jpg)']
 lines += ['', '## The pieces', '', '| Piece | Source GLB | Turn | Scale x × y × z | Stretch | Offset (m) | Raised to the roof | Tris | MB |', '|---|---|---|---|---|---|---|---|---|'] + rows + ['',
     f"**Floor:** pieces alone leave {kit.get('floor_gaps_m2')} m² of the room's floor open, and the one floor covers it. Floor covered twice by pieces: {kit.get('floor_overlap_m2')} m² (overlaps).", '',
     f"**Where neighbouring walls still disagree** (metres along each seam): {seam}. P01-S has its own side wall on its east edge where the map has open floor (S|SE). Trimming it would be an edit, not an adjustment."]
@@ -79,6 +88,12 @@ if leaks:
         f"`leaks.json` and `renders/leaks_over_map.png` come from `plate01_kit_leaks.py`. From {leaks['origins']} walkable points it casts {leaks['level_rays']:,} level rays "
         f"(1, 2.5 and 4.5 m up) and {leaks['upward_rays']:,} upward rays. Of these, **{wg} level rays and {rg} upward rays leave the room** other than through the sky hole.",
         "Red circles on the map are wall gaps and blue squares are roof gaps. `renders/roof_seal_map.png` shows where the roof meets each wall."]
+    if leaks.get('contacts'):
+        cs = leaks['contacts']; fl_ = [k for k, v in cs.items() if v['note'] == 'floating']
+        lines += ['', '**Contacts.** For each dressing group, the gap between its lowest point and the kit beneath it: ' +
+                  ', '.join(f"{k} {v['gap_to_surface_m']:+.2f} m" for k, v in cs.items() if v.get('gap_to_surface_m') is not None and not k.startswith('R1')) +
+                  ('. The roots hang from the sky hole by design.' if any(k.startswith('R1') for k in cs) else '.') +
+                  (f" **Floating:** {', '.join(fl_)}." if fl_ else ' Nothing floats.')]
 if dr:
     lines += ['', '## Dressing and light', '',
         f"`P01-DRESSING.glb` ({dr['mb']} MB) holds the plate's props at their plan marks, each dropped onto the kit:",
@@ -90,7 +105,8 @@ lines += ['', '## Using the kit', '',
     "- **Coordinates.** Units are metres. x is east and y is north in the plan, the floor is at 0 (the plan datum is −60), and glTF is Y-up.",
     "- **The record.** `kit.json` records every transform, the fit scores, the roof seat and the seam and coverage checks. `walk_grid.json` holds the ground height every 0.25 m for walking.",
     "- **The views.** `renders/` holds the plate camera, two walking-height views, the aerial and exploded views, the fit on the map and the seal and leak maps.",
-    "- **The walk-through.** `viewer/index.html` is a browser viewer with the plate camera, presets and a walk mode. Serve `Map_Pieces/` (for example `python3 -m http.server`) and open `/kit/viewer/`.",
+    "- **The walk-through.** `viewer/index.html` is a browser viewer. It has the plate camera, the painting as an overlay on it, presets, a mini-map and a walk mode. "
+    "Serve `Map_Pieces/` (for example `python3 -m http.server`) and open `/kit/viewer/`.",
     '', '## Rebuild', '', '```bash',
     'python3 DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py                  # full quality: renders, GLBs, kit.json (about 25 min on CPU)',
     'python3 DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py --quick          # half-size renders, for checking',

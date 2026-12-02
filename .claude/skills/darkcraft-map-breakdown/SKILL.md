@@ -70,6 +70,20 @@ The user wrote this process for Area 1, so convert it to the plate in hand. Its 
 - **A shaft's light must start inside the shaft.** If a throat or chimney is added above an opening, the beam's source has to stand over the throat's own opening or the throat shadows it. Forward-scattering haze (anisotropy 0.7) hides a beam seen from the side. Use about 0.3, and light-link a haze-only beam to the column so the beam reads without over-lighting the floor.
 - **Clay caps stop at openings.** Cast relief caps against the shell without the throat or sky, so a rim stays clean instead of breaking into fragments against the bright sky.
 
+**Lessons from Plate 01's kit** (structural pieces generated per map piece, then assembled; `plate01_tripo_kit.py`):
+- **Adjust generated pieces, don't edit them.** Turn, scale and move each piece onto the map: no cuts, no filler geometry, no tiled patches. The user's rule. What adjustment can't fix goes in the review notes, with its location and a fix (for example a regeneration brief).
+- **Seat the roof by measurement.** A generated roof's lowest point can sit outside the walls, and its shell can come out tilted. Sample wall tops and the roof's underside on a grid. Then:
+  - level the underside at the walls' inner faces;
+  - try each quarter turn about the sky hole;
+  - grow it at most 1.1×;
+  - lower it until the gap is least, with the plate camera kept 0.45 m under the ceiling;
+  - grow each wall piece's height (at most 1.25×) to meet it.
+
+  Score a missing roof over a wall far above a gap (6×): raising the walls closes gaps, but can't add roof.
+- **Measure what the player can see out of.** A transparent-film render from the plate camera gives the void share of the frame (Plate 01: 3.3% → 0.3%). A ray leak test from walkable points finds slots in walls and gaps in the roof (`plate01_kit_leaks.py`).
+- **Choose the light by scoring.** Render light variants of the plate camera in one session and score each against the art by region (Lab difference per plan surface). The look that wins by eye can lose by region.
+- **Walk grids must see under overhangs.** Casting down from above makes an arch read as wall. Also probe from below the head height, and keep ground that faces up with 1.8 m of headroom. Inside a closed wall shell the first hit faces down, so walls stay walls.
+
 ## The pipeline
 
 Run the methods in four phases. A phase can be partly skipped when its inputs don't exist: say which, and why.

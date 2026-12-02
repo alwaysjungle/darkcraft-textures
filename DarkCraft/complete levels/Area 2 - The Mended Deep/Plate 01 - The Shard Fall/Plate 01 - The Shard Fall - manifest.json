@@ -1,0 +1,896 @@
+{
+ "zips": {
+  "Plate 01 - The Shard Fall.zip": {
+   "zip_sha256": "86096f256387b134846e425fdcb3728ab41ca162c2587afc4139f7ad54610aff",
+   "mb": 87.3,
+   "members": 126,
+   "crc_ok": true,
+   "all_members_match": true,
+   "manifest": {
+    "Plate 01 - The Shard Fall/Blender/Asset_Dependencies.json": {
+     "sha256": "18ae6dad12fd0b71c87ab458282c84335f0a1f836482ad62c80770eb7d384ff6",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/Material_List.json": {
+     "sha256": "0a33ab1bff428366478705240e99c32772e05c4934ee7cc89aed12edfe183761",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/Plate01_Shard_Fall.blend": {
+     "sha256": "bc86fdf2150d81784a88656d35ca45a2af60c7bb5a8c52492b0e6dd8c3328bbf",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/Source_to_Face.json": {
+     "sha256": "1a7f4b18a40163c56aa57da45d598f161dc6ac13d719e845eb7211b8b85e42a0",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/albedo_proj.png": {
+     "sha256": "5821c28e336f277bbfa9535dbe04ddd2a926610c2a8fe9ac54bfa09a2f8be861",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/ash_soot_charcoal_2k.jpg": {
+     "sha256": "06428ced8f23fbbd02e132b6f3b516b74303fb84617c48f951cab1aec82a32e8",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/bark_twig_dried_2k.jpg": {
+     "sha256": "6d2e234cf73bfe3129476bddb109b846354a8341fb3c6fef70b9479c2af24485",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/beeswax_dripped_2k.jpg": {
+     "sha256": "5e5853ddad44c422be903d86304b678c024940a6a7dd45417a0ac2b055ad941a",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/burlap_coarse_tan_2k.jpg": {
+     "sha256": "833296c057a08e3a1dcf94e82130aebb52d5cf2d4d12776e022f2e69bbe9d0b4",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/clay_earthenware_cracked_2k.jpg": {
+     "sha256": "0e3d6417572569487107ba255ae53d434bdd0e9fe26e156a0263258e630aba84",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/detail_proj.png": {
+     "sha256": "3db1c7e9bd11cd01d2525ab57380f50ccbf286b0cf9403af310b14c68db320f1",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/floor_gold_plan.png": {
+     "sha256": "a5aec4bf2749b51b9bb45e3aa19f42cb80c033e9720298d2d58922d1b5c55fb4",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/gold_proj.png": {
+     "sha256": "053a3e01d99f30ab0854ced7e90fbf3086466b165cf0fcc8ed5f14e25f0d44c9",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Blender/textures/plaster_rock_cliff_2k.jpg": {
+     "sha256": "5ee0c371b3555d246af3cca5e340e21b06d7db8885d79bbd9db25045440ab12f",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Inspect.html": {
+     "sha256": "bef89c26196602504eeb2fd5c1a8c060710b5174df07fbefc14182ad0a80bd1b",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Checks/Blender_checks.json": {
+     "sha256": "357f1d6196c7c914248d60420133283bd8d77c09df26d2a644d753b2bb4bd73f",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Checks/Compare_final.json": {
+     "sha256": "d61597d8e3bc92acb6e3cbf4865a7f5310403b42122f8c0cea94662822c5b887",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Checks/Compare_preview.json": {
+     "sha256": "a652e9bdc21e6206a0ad0ee293504ed641d24a5bab318deadcb93fdbcc2781f2",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Checks/Compare_quick.json": {
+     "sha256": "2c97e2f79bef480e0321aff9d7c0cf42f80ffcf64cdd6220c4a5b89ea99eb97e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Checks/Plan_checks.json": {
+     "sha256": "f31d0f74cac232a47feb9c3d380af191bed91b623e71fc5929e1aa2889d4e351",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Checks/Rendered_Pixel_Proof.json": {
+     "sha256": "2bfbec39434d9e30c9a91369f258fd2d6001f7fd14aa1004f570844d695ebb4d",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Checks/clean_camera_fit.json": {
+     "sha256": "6563f2e3ab84f745154dfa00eb08b3957bbef893ac3a9a7a7b31a96b9bcd5700",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Checks/landmarks.json": {
+     "sha256": "1c30a1c583b867566db03c536363fba5f084109935fc13e82157f42931df16e6",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Checks/matched_camera.json": {
+     "sha256": "10c4d23c1fe7cca66ede31a344413f5e308dc10e9df516b54804768d708a800a",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Full_Translation/Mesh/Replay.json": {
+     "sha256": "b89b9aac53c7e0ad1efeefe7737fe60b7abdf533d843018438286719289aab55",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Full_Translation/Mesh/image_plane.ply": {
+     "sha256": "44f69bb525d9766f472e9e34bf5db7381f95b9121a3a71327af74ec4c4261de9",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Full_Translation/Mesh/mesh_residual.npz": {
+     "sha256": "018bf7924d06d5b92f14e3e2efa046084cc1a6c8dc60d444a1d95860e956cc65",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Full_Translation/Signal/fields.json": {
+     "sha256": "ee27e4634b800590d4e74c270e7edf3bed10eefb8317bf878cf5b3607615b178",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Full_Translation/Signal/normal_proxy.png": {
+     "sha256": "f44b50996ba4eb0ec93d6e7765466b253256d66a9196b61f98688c719dfbf215",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Full_Translation/Signal/relief.png": {
+     "sha256": "9c25cfc0067263a76588a7c2fdb91a27594764665cc24ae5241bd2b79b4ed6db",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Full_Translation/Signal/warm_signal.png": {
+     "sha256": "301eb296b1ffd5a08735b0e3b9ccef05f17b01f1c714adc51bc242e5720846a8",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/F-BENCH.svg": {
+     "sha256": "a66732759efe99af5e6ab4615069f8bf0f746de704b20023fffb35027fd79cdf",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/F-HEAP.svg": {
+     "sha256": "74b5cd67b261b9e768c964171db11cc9a7f7d99c27e78d7b3356f33c9d468ebd",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/F-MAIN-E.svg": {
+     "sha256": "bca15fb7ae92f3556d99e20a076462d8339fa4f63324a7807a86c671501c3a9b",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/F-MAIN-N.svg": {
+     "sha256": "c1d000f4ea8e8407977072131afa1ffb6fa116ce6c59bfabcb88771b8134b0cd",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/F-MAIN-S.svg": {
+     "sha256": "e02f0100326ca71e2d285cdfc7628fd368fff4500eef82ca3e025b7e144a5ca3",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/F-MAIN-W.svg": {
+     "sha256": "74901c4c7a02ca003a911cc14e0e9d179185b66f405685bf27abd6bed6eacd4b",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/O-R01.svg": {
+     "sha256": "92e1b8d3269cbdec26cc81e427a3d16740596af0e8a65f83c3d50f1c327b7c7e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/O-SKY.svg": {
+     "sha256": "607434aa5ce16e871835f58380891012fa725120f23254f3fa72e9c243206fab",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/R-DOME-E.svg": {
+     "sha256": "4659bb6c664aa2a1b7444bfbaf6a435456bae544e49e54cf4ac93515d0b9a34e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/R-DOME-N.svg": {
+     "sha256": "23a74cac41157cb9ef838d95e256c80e802469c21d2763aeceb80095aa854f89",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/R-DOME-S.svg": {
+     "sha256": "e0c60cc54d098c6459112dfc29fa29690798fd2b6448faaf21cc1eda1f94f003",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/R-DOME-W.svg": {
+     "sha256": "383d2e6d93e069d873794602009e8689fc4a7dec60597636713d83f50118914e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/R-RIM.svg": {
+     "sha256": "021f3d134e853e588512ad30a440e941db5330878689a6fbe624396f8668fb08",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/W-E-R01.svg": {
+     "sha256": "582d536912ed6683ef660ae6f152fc6f6aa1b665aaa46ec1f0ac3e0839ddb9f4",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/W-E1.svg": {
+     "sha256": "efa2146a7aa5777b7a6d139582e5cf9ea74d1c20acd03384d7fe02f682ccff8c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/W-E2.svg": {
+     "sha256": "bb87560a2852cd37204532d68ba70d6055eeb0c8389c07175572b87387540a97",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/W-N2.svg": {
+     "sha256": "8e3b10397f45c3e5dc34a5d9ed3c6bd37c688c722a72f433522c7de00b43c2af",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/W-S-ALC.svg": {
+     "sha256": "5f7b0bb046ac6a6089f44963e3e4bfa9c30752dd88e095d172e9b566628a8c2f",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/W-S-OUT.svg": {
+     "sha256": "d11a06f524d714b550de6c06a4c4e6cec09ba762b656d38ba413e0817d3fb172",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Face_Maps/W-S1.svg": {
+     "sha256": "900e35f3dd8ac4dbd1e3ff61d7d85f6b01a95447882e01db8b6ed2fb2f4d3ccb",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Modules.json": {
+     "sha256": "42b33fff7b7a7f2d63c5c3dd20ad2c235202e2df200e1fbea7dffe06686cdf41",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Shape_Change.png": {
+     "sha256": "3cea0155c04d897548fbfda853375cd5ad7a58d075044efe2efa0532d2663c09",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Modules/Shape_Changes.json": {
+     "sha256": "23608f2f03f4382a26880a1e8852e833cbc4979e5e514c7483ea7dd5073ccc3d",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Pixel_Proof/Pixel_Proof.png": {
+     "sha256": "80dfd40a4e217a96480b260cd4c367fb6a5a84a4be7d60f6c878c06f2df46ee4",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Pixel_Proof/pixel_proof.json": {
+     "sha256": "4509ed98c7950ff1fc45d44b84be132697adb6d70f9f68fea1f85396583cdf74",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Plan/Scene_to_Plan.json": {
+     "sha256": "bb6cdc31f1d6c8c5d06e0634d17ed115a2add91817c05c035ae0a945e8271087",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Regions/Reconstruct_check.json": {
+     "sha256": "8b416b26754142dc4805e19fb6d04ef554641c6fd3aa43400ee6345daa6db06a",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Regions/Regions_overlay.jpg": {
+     "sha256": "c712052b17802e23cf82ae659d503a636443eb306fb9f9911f05fbbf55edffb2",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Regions/regions.json": {
+     "sha256": "5f967b54a4a046bf8a2fc229a441cdef9ce6fe04be449c126d097986bae863fb",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Regions/regions.npz": {
+     "sha256": "2fd26a943234931258f87f8764c33f0ee7a932272cf7d683c860f1d6b02bb1c6",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Stones/Overlay.jpg": {
+     "sha256": "7472f035f794b4b319e3b91c377b6ed0f613cc7f75229610e5f431afb16452b9",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Stones/Overlay.svg": {
+     "sha256": "b90e1559c38fe9dffab8ad130749200ec79e69e29a224d3f1669de670225b751",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Stones/Review_Notes.json": {
+     "sha256": "67a871b0bc7c6bb3881f333bb005fc65115f3021304baf540ee8c5d259f31d87",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Stones/Review_Notes.md": {
+     "sha256": "c07e802e0e7e4a9b8211e69c7e5e65aa609d877feecc20f8df5240e62f733cbb",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Stones/stone_ids.png": {
+     "sha256": "4c6e6ded50d11c56ec1cb807acfaf8202e19b6753983b23290a1b697cc3e24b6",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Measurements/Stones/stones.json": {
+     "sha256": "6c217d8e115cfc7f86a06e6155612a1ebff4869b9c6a98cc6d8c5c75db28b8e8",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Plan/Plan_Detail.png": {
+     "sha256": "ec6f9fef1a13a8ac7b19f91bd959f9ab4ee3dab5eef2da64239f7a50db3f08a3",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Plan/Scene_on_Plan.png": {
+     "sha256": "9411a84bcdc381824919a61e3608d5c3ba374a7f854f5804d07296bed03679be",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Plan/plan.json": {
+     "sha256": "eea4b6aa23352d944ce58ba5c333484d6413da855f50e2d7a08b8be3e3725903",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Plan/shapes_Shard_Fall.json": {
+     "sha256": "1d6da6a51295adefc52661c5aa1a8f227ad27d8342e46e3ede2933067a5ec74c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Plan/shapes_rev1_previous.json": {
+     "sha256": "bd8ff1630312f356660d404139ad131a172288cce9b6a85661d578ae1c7dc757",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Plan/sheet_1_S1.png": {
+     "sha256": "d34514ebdfd3c6dca2c0915ffb03616603689792b0c092584d29c977187f581c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/README.md": {
+     "sha256": "f0986eee8fa5f55f5593206faa624a012a417fba16d30df359a788a58c7cda08",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Reference/Plate01_Shard_Fall.png": {
+     "sha256": "23afcfc31bf4754faa06f28496b9398254580bfe97af852df95e348324536ed2",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Blender_Hero_View.png": {
+     "sha256": "97397cfccc9fd99e200240f0311672bc1ae17bf4c3243a51a6bb9419ea220b41",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Blender_Plate_Camera.png": {
+     "sha256": "cdbe2b8a055f4aaeba938dc432f6ff917f4e83609afcdabd17ddd0e6c591764d",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Blender_Plate_Camera_preview.png": {
+     "sha256": "574b770bef72516a30f525dd5e23eee0f08935c3764ab99bfab4ee8205793bfa",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Blender_Plate_Camera_quick.png": {
+     "sha256": "012c3c120f07eeea3edc4fd4e2299b945ee11733d61484d13ab030e4f9ec2a8d",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Blender_Reverse.png": {
+     "sha256": "53261b34d10a550b183e81e77f2ba142741754b49f3f5c1145b88df66e6bd5da",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Blender_Southwest_Low.png": {
+     "sha256": "0f9ef97aa99f1bc1931f30988efcb0201c37075eff1e175b14323d8a4dcb086d",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Blender_Top_North_Up.png": {
+     "sha256": "48f74791050a14380ed033564b80ca3a664e7925f7b9cabf64c2530ab35ca396",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Compare_final_closeups.jpg": {
+     "sha256": "be2e46387e9bb0cb208c6947091edb615c64a50c03b74dd680f0861c26c0f460",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Compare_final_full.jpg": {
+     "sha256": "8d71d5106a506da57fd39602fcdb24914c64ce6d7afa8d5fb2971a407d469af1",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Compare_preview_closeups.jpg": {
+     "sha256": "2931002ff2ea8188d360cb562ba8af17590f9dc8641c349de3c492b697bd6074",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Compare_preview_full.jpg": {
+     "sha256": "0f5547a1b9e1ff9c85ba89f1351a4aefc9bf0fc7618ee731c21f80376239aeb2",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Compare_quick_closeups.jpg": {
+     "sha256": "514cd4126f2e06e25dce81e9018ba63b648e98609fac2d67658b2769fe0f1f8b",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Compare_quick_full.jpg": {
+     "sha256": "50ea5651510de85dd1e5a2b361d2a978977ab7b60c05df11584759e809b1f5b8",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Cutaway_Elevated.png": {
+     "sha256": "b37aac2a4f76aa1e1086836833af2f9ef1fac7bafdfb67ab04500d27a7ceda18",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/North_Up_Map_base.png": {
+     "sha256": "9b42c6c5a0661f73d4e8bb7e9059b444b2c63d388ca126b970e4cd6cb1cd4e2c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/North_Up_Route.gif": {
+     "sha256": "c6272adb0e928b4cc2cf4e21072159adfd41ab9ea0f3d579f31dd9f5ebad6e90",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/North_Up_Route_map.png": {
+     "sha256": "0101c4efc87f882d7ca61d61cc1434be814135ffb3c5487db01d7495b93ffc57",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Oblique_Unseen_Returns.png": {
+     "sha256": "3ff3a3126114f2ddbd7ca768a13f68feb8d200ae52cc85a6da0a4eadf7980662",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Section_AA_y12_looking_N.png": {
+     "sha256": "e689e4feaf325f4fcf82568c345828a4549ba6f8e0e5a25c59c5f7b5cbfdf605",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Section_BB_x12_looking_E.png": {
+     "sha256": "e91604779acb9854c6e13dac98f2db45f26b3fac206fd9504ee2eeccf7b2f412",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Side_East_looking_W.png": {
+     "sha256": "3f6b63793a4da2d235d6c9e80ecac0fc06e8fa813876d7793c6afe5d65bb9178",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Side_North_looking_S.png": {
+     "sha256": "842194102dc466522b860c4d071aed2b0323e396a2e153cdd200aa5023ec43fd",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Side_South_looking_N.png": {
+     "sha256": "df7101aa161db3955ff27273720f166d06cf7ed4a1518513047d6abac3af0847",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Side_West_looking_E.png": {
+     "sha256": "7994793300c6265f3f771f9be25c1af0858840bff2953abf66f544b79a6d4389",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Walk_N01_to_R01.png": {
+     "sha256": "f346c591f0d559af0b1da89bd72d687472259b5ebb616169a9a0c8f8aef15a62",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/Walk_R01_to_N01.png": {
+     "sha256": "83999db7fd0a09e247fac3937cd1f419bd84392a781dcda40f8e16f5d1fe085c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Renders/Review/review_cameras.json": {
+     "sha256": "b63a38b9f52e54f1cdce4016f3eae8d9e21e188b042c610b63e121b92bfe56ef",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/skill/breakdown.py": {
+     "sha256": "68a6413d558b8516edb564e311cd0bfbe8991c9f4d68ecdc3e1d32f7a3e5fee1",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/cam.py": {
+     "sha256": "b95d5676e8e5d23f9b83461bdbc10c7bb41a265d8f340023fd533102fdcef8fa",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_archive.py": {
+     "sha256": "3922fc1b455476b0ae9b03dac3bab26e3d4fed348aab5539cb6b0010c94fc781",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_blender.py": {
+     "sha256": "ab903969987e4405356313130a922caf092482ee7807beda649f4d88b896a02f",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_boards.py": {
+     "sha256": "d44cb7e6d5a47393588a0e480dedc8290276852e663ad14c8b5393f0f5be3a0e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_build.py": {
+     "sha256": "5ba96114d9c7c9b53f7e26110cb321828ecf3d499a7852214215ac6882a371d3",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_compare.py": {
+     "sha256": "56bdf9652c34158ee04a947616d9aabf03a24257d7177e1f6d41840c48c9e5dc",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_inspect.py": {
+     "sha256": "d45b7b1a3c99233ce717a49914876b0d71e297d9976a80ba62b8a5ac7253630a",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_kit_leaks.py": {
+     "sha256": "f831ed5a8f220d1ac46760051baa9e83ec78402b798eff49c290d62736f5d9f8",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_kit_report.py": {
+     "sha256": "83d22d9a79a466395a858e7bff2c5647d70c78f73e2ffbbe5fde86ab579d5d7c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_map_pieces.py": {
+     "sha256": "a4cdb1412362e82a47c64d2aa014f6f33ce416021efbab41cdc2c3d08f527bf7",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_modules.py": {
+     "sha256": "c91be03266bfbd3da4e60658a2800fa66ee5f85415deb37981137e6f4128314b",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_pixel_proof.py": {
+     "sha256": "fcd9002d76191e65d5b0838b4eee772795bff2059df66a6658938ee11432a4b3",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_plan.py": {
+     "sha256": "9a62fe2f0038c1cbd16e1d1d569b39e2ade004bbed5df963e2c0cc36c3cd811f",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_reference.py": {
+     "sha256": "ffc4308d0ec04aae5824e1c00250c8e1ac2be6ec027e699c1ea78085574902bc",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_regions.py": {
+     "sha256": "4093a35eea22340537e2c385a30dd4de6e10b1c7cf2964a333f317385df7f3e7",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_route_gif.py": {
+     "sha256": "516d8a65c97581c330066f7d896361191f119c7622cd84627e03daaf939c02ed",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_scene_plan.py": {
+     "sha256": "fefd09c060ae7808d685507b44c343314c3d8b57504ead583a3382a8d1a1c7e0",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_stones.py": {
+     "sha256": "6b5b858e4fe198abd137137ce8ed082761570499867befda203d915a727c5277",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_trace_review.py": {
+     "sha256": "12ae5c4625c3c1ed00bf225c574a309d5f5e88125f169cc058da4364f963f8fe",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/plate01_tripo_kit.py": {
+     "sha256": "597330de2fea88bc9e709a99defca5a1855888f789e65a43e7634582e9c396f3",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/breakdown/probe01.js": {
+     "sha256": "8013411e7410269bde251a70ab6f88e164bee44a5b60c9ac0cd38189bae6281e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/build_level.py": {
+     "sha256": "9c21a4205a488cd704dc464a1f766c892e4ceb1bb2700474941e3ca8f9323c06",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Source/tools/paper_map.py": {
+     "sha256": "05659c9e04cb7dcee05511583eb73011e8f91ecdd9d95da76989814074fe4ad8",
+     "matches_staged": true
+    }
+   }
+  },
+  "Plate 01 - The Shard Fall - Level Kit.zip": {
+   "zip_sha256": "b64735ec23823293c6f9af524eb6f525164e4d67abde2f7769ff1dd3d9205c0e",
+   "mb": 41.9,
+   "members": 92,
+   "crc_ok": true,
+   "all_members_match": true,
+   "manifest": {
+    "Plate 01 - The Shard Fall/Kit/P01-C.glb": {
+     "sha256": "7fa5de94a3ef6149f39a06ee57414952d5daa973e423876332b3559976f9779f",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-DRESSING.glb": {
+     "sha256": "64f6f249140f496ef955e87ae634bfc65eb92fe60006b489d18013402f5a07a6",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-E.glb": {
+     "sha256": "49a2c7516a9f0aae2028e582bb61fc1948699f38ee847219830be333244a40a0",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-FLOOR.glb": {
+     "sha256": "26f99cf6fedf949564a35535bd2c15422c6862ecf25566d12ffb362b6a14ab60",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-N.glb": {
+     "sha256": "2995f89a61d3b157fe36dc09117999180178c6e197119a594c9c3c1fdb7ae142",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-NE.glb": {
+     "sha256": "84d4270c67d3601ced54d1b0213784dae311afe4b0be2446954a46fe76687a7e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-NW.glb": {
+     "sha256": "6ccf8d1da0cb10199b9095172ca3be7a953d5085b591de16e7920f4b206cd045",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-ROOF.glb": {
+     "sha256": "e1153ca2dfdd484a8df7cea708d37b4b4ced6a7fb28d257bce40491fa4a4e545",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-S.glb": {
+     "sha256": "4c547b97bec5a046ffe98cb3d2afb1eec45de44591df8ea846f77e6f51b8dcf8",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-SE.glb": {
+     "sha256": "4b47ff81481b0187f4231484df6134f4d7bb2e3ce3119d456500a8e68507db0b",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-SW.glb": {
+     "sha256": "6e3ddd38d07d37fbf95df35e4b08e9d9e0208fd51ad2c81478cb5f0e80ab73be",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/P01-W.glb": {
+     "sha256": "44db5f32085e50e0cfa5825660ca1a01578b48387d1e20299e5ea9117e7bbcf2",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/Plate01_Tripo_Kit_Sheet.jpg": {
+     "sha256": "867b02e57536aaa4c91b9e8af98b09432224ad0b85f0802bf6caf9ae71a2e1f2",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/README.md": {
+     "sha256": "79ebf84c163763c9c69779e09f99dfdbab9f72fa74654d464129b4ea42fabcd8",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/REVIEW_NOTES.md": {
+     "sha256": "a08ac6f0565386fb2eec3b5884c801d01139638e3903438484183a69f4270011",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/kit.json": {
+     "sha256": "6c746c33b9e96634ac02bb3baef2ede5abf03ebab0a9c478479e0d7b734b4528",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/leaks.json": {
+     "sha256": "2fe64670a1a2bed08775ff3978b6bd894fee52244044da44dc86ac7a5e3c55ab",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/aerial_no_roof.jpg": {
+     "sha256": "88ec303c0f0ff49e1e4cb7dcb5b45e4874f07b63e75dcd0bc7015784145e179c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/exploded_roof_lifted.jpg": {
+     "sha256": "7f7ef9db2f9684b35e07f3f7560baa3a1846b54470aadca3314040a7b88f7d70",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/fit_over_map.jpg": {
+     "sha256": "392d33f91db1b9ab9407f800041b30313d0a42efa19a39a5f5331a4ec58678a1",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/leaks_over_map.jpg": {
+     "sha256": "0b552523ecc77881a66e013f642b179e849494a10934396d3d2dc1c154dd502d",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/plate_camera.jpg": {
+     "sha256": "0988b936e312cd08218c2359c41ee2a3e5be6d0241ef1ca7d0762eb674755589",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/plate_camera_void.jpg": {
+     "sha256": "497e0bcd6e452ce38d4446143070fe2deb596ac4fc611a4dd011230f54995b42",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/roof_seal_map.jpg": {
+     "sha256": "cd6d42efac53d0ade6359d9f29d7aa1502a037d5fdf406bd0f9db9945ce7b858",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/top_raw.jpg": {
+     "sha256": "55c6313f7cadfe9f05b36a331fc4c8b2d31aeb175d5ef40adfe81cc9a464e295",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_a_base.jpg": {
+     "sha256": "eb65dfa4f850bfbf0cce13be1f8b6d1d479a030eb6449e9aa7c232e6039de6c2",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_b_agxbase.jpg": {
+     "sha256": "5399ed167c6c8ec4837bc685b11c7c398cb6b2d788d80241e4acda017925394a",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_c_base_w2.jpg": {
+     "sha256": "1491ffc5d2b60a4c88088a8fdbfe1d86206096a98378fbeb7f96da416cd8fe79",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_d_base_w2_b.jpg": {
+     "sha256": "0528e8f7438aaef88333e16f01b440e4354d3f9613f0f4973cfecc31050b7d66",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_e_base_w2_b_hz.jpg": {
+     "sha256": "2a4c1afd1d81667a695cfccb2c5cb21d297c8b4fe83bb40df73f826add0b3fd4",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_f_none_w2_b.jpg": {
+     "sha256": "cf540e02a083b075ff3a1aaec56cbda089ed4d5081e6860eb41e86d2c5027b4c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_g_base_w3_b.jpg": {
+     "sha256": "eec4793494a50dc3ec3e91560be970da62e05c6a1fa35b3ba29c7e413496891d",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_h_mhc_w2_b.jpg": {
+     "sha256": "edaa297adb0d87a56e3904e0efb1f4caab813527c13fbd5640395f0795b50d52",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_i_sky700_shaft18k.jpg": {
+     "sha256": "229a28b5f18c4b7659dc6f8ca81fb00dc052057d0981779a172193eeebe3f339",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_j_world05.jpg": {
+     "sha256": "b23f76284ed85a86ccc1c7ea90ea9fd5dad999c699bd940e6a25c0464b766236",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_k_nobounce.jpg": {
+     "sha256": "9d522fd521c3c749d9e6d436c94ce30c279e3b074fbc164fa2ebbd58bbc9a89d",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_l_candle40.jpg": {
+     "sha256": "ac782a4c2f9bcebc4325884f2ff0abbfca57fd33772edc138be5cb8c111874ec",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_m_shaftwide.jpg": {
+     "sha256": "135a197d37baffc5ef3c11499b98f523e144d4cb658519d4d9987392a17dc54d",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_n_combo.jpg": {
+     "sha256": "37dae12e740695eadad4ecf0b94ae4577ae6862c2422544af2eaab6398f11429",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/variants/plate_o_combo_cool.jpg": {
+     "sha256": "84c1315a866d5057824f81b2c6f4b67b0884a54f7440f302919841073c1f85ee",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/walk_N01_to_R01.jpg": {
+     "sha256": "264fc63fc6602ff37e4ed8c7772112986a07209886f9c8ecddc157c1d0927a78",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/renders/walk_R01_to_N01.jpg": {
+     "sha256": "6967e3e1ab62001621b9692b40e77a50e3315500a4f29401fb598a799f49d184",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/viewer/art.jpg": {
+     "sha256": "c5386bf03634dd14f4a33ba566a07b10d4cd49fff9bed3711e0a9377859cd566",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/viewer/index.html": {
+     "sha256": "2a3d828d31c0827921ae5c20ba188dc896fe93158fcc668485fad3743818607f",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/viewer/minimap.jpg": {
+     "sha256": "5b929679340ec8d0a50d02758421710ac51cff8e3eb3d9131a64a0448f27eaa6",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/viewer/minimap.json": {
+     "sha256": "b8c6a8d5490f870ec64fc86258b0a1a075dad0246c04c512f79ea39908005b78",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Kit/walk_grid.json": {
+     "sha256": "6a8ee9f1f8f729c89c5281614d945012ad867c564bda892295f57b5de12c5ef4",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/Material_Reference.jpg": {
+     "sha256": "3c86b39c072fb794a10a81ddf1c8987f12981d9fb7c34ddc6f280591b2649ecc",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/Plate01_Map.png": {
+     "sha256": "3ba6ab30804899bc5197d1aa550defeda8ff36fa58e16e844224b93bb135a300",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/Plate01_Map_Pieces_Contact_Sheet.jpg": {
+     "sha256": "5dd1264f7ecf74bd1f051cd9905444bfad3d1cad30bba9270050da74baf4feb1",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/Plate01_Map_Pieces_Index.png": {
+     "sha256": "12ba3835bbb428bcff13f27045634de7b9f9a8d8e8a88227c29942dfe82f82d5",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/README.md": {
+     "sha256": "0e80bd18400aae14c80da3b1ed9061726dc8f201230ad10040d433aa4408f52b",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/dressing/husk_fresh.jpg": {
+     "sha256": "8a0763947f0a5553da0d286f810a7f4c22e8477080609ab66b976b43a4c17748",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/floor/P01-FLOOR_fresh_a.jpg": {
+     "sha256": "2bedc8cca3997dadac11db78d8cddb31fd3077be138a243138a36dbfa7007bc1",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/floor/P01-FLOOR_fresh_b.jpg": {
+     "sha256": "5588bde73ff402eaca38d0b7826a5550faee5006483c5dc2d79ab6257896e1ec",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/floor/README.md": {
+     "sha256": "33aced5c24094b0dbc67881f64024fb93d565e2b2e9162463dfb2765e98261dd",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/floor/floor_style_reference_from_P01-SE.jpg": {
+     "sha256": "8381be040b291728231297c58d644df6e42e211d3488946f3cd393ad584337aa",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-C_fresh.jpg": {
+     "sha256": "eb188472cd1da806341fe0d39e4900da844ef18b222e7b4f435fcc3e0c14255c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-E_fresh.jpg": {
+     "sha256": "42429d722e187f022f727412260bc9cde0bfff05fc284fda3e6c28d31a74abc7",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-E_fresh_v1_north_wall.jpg": {
+     "sha256": "411e075221daed3f8ff4820aa35289df6ffc479bb7ef81cbb78a6de801c96a1a",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-NE_fresh.jpg": {
+     "sha256": "ba74511a50c8465c9ddc7b1fc948705a1b0a8f6a1391d3eb803ea70980c6c2c4",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-NW_fresh.jpg": {
+     "sha256": "01d32608b88d2b5f121350767fedade4f4ff00fe9dc3f74e396b9053318411bb",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-N_fresh.jpg": {
+     "sha256": "a154fbc0d8c217f1019fd50dbbb575aee4f63cad18b9e1664145ba87f7c052b3",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-ROOF_fresh.jpg": {
+     "sha256": "b88793aa17c8fb6e6fea54881ce85078db409a52be49009ba8a5c30385fd752a",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-SE_fresh.jpg": {
+     "sha256": "60e9efdfbf279c4c34c0036e485d590b067f2ac2685e627d314cd9411e3b5b9a",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-SW_fresh.jpg": {
+     "sha256": "f073273edd15b63b7ba52a8f408707c62ce978c8204b7d83dcbaa0a1a5b3e72a",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-S_fresh.jpg": {
+     "sha256": "8ac9abad7087a960f040765b25f2fec154bf6c3140a1911cd48c6705930a65ea",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/generated/P01-W_fresh.jpg": {
+     "sha256": "66cc6769d91f9d217f6900d38b5605c454cef2d5966c6b33de1617f4ce2df073",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/higgsfield_inputs.json": {
+     "sha256": "f26b6ebbe284b2c768234710e19cc5cbb77f5e93b9ed35a5a2945e5a3c7554ab",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces.json": {
+     "sha256": "1ef450de7ee3c036844311163854dce6891b140370907593b10d074bc98141cf",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-C_map.png": {
+     "sha256": "e1749469526f0c6288675f4811c39a70a6712cf2ab3fd2bfcc55618fbefed792",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-E_map.png": {
+     "sha256": "bacd2916b2f2168b758bc15319e5b207d7c58c83423c5634002088cec36f7ed5",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-NE_map.png": {
+     "sha256": "11788b832f0e72bd394c34d3e3ce4bfd601a0627a74c7529bcfcf862a9520742",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-NW_map.png": {
+     "sha256": "42cb460863646c6dd27de160cd0c17446be80d21eec897c5bcead532cc417c21",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-N_map.png": {
+     "sha256": "9cd039af89a073a8f523e3e8209355244c45922ea0159bb474a1abc7e55bcef0",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-ROOF_map.png": {
+     "sha256": "55a25691afece72206f1a0e2f52c940937813f611cd40501db31178828b75e6e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-SE_map.png": {
+     "sha256": "6852407e28f956c23bd47e77fc27ec2f0fab2f4152608066827e541771de7ad5",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-SW_map.png": {
+     "sha256": "c29d9b8f8b943a243c81b4b10ecf648fc271667535f24b8e6400b26e617b66ee",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-S_map.png": {
+     "sha256": "1b381d5b701dbd287caa9bab4bd73f5461ee926b9a3f9966b6a33a9e7f920d29",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/pieces/P01-W_map.png": {
+     "sha256": "1752e2268266b54f362fed9feaa8704476412e6b3c78ff1b40039c652682abe8",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-C.txt": {
+     "sha256": "44171ab6a2dbb2e2011149a83f94f84e0036fb379aa92a5f263f196c471f988f",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-E.txt": {
+     "sha256": "1e3682e6ffcff779c4298eb29f7199c7be58f25a7521f853b08ca420b80bd464",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-N.txt": {
+     "sha256": "9c51631234aadea3db653b6bea21f334f16b0670036be70382f8eaeecda2b0e9",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-NE.txt": {
+     "sha256": "089fb69b6fda8000cbde3d91c26bbe9e3c993cc0085b3d3bba6d6023bf65f86e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-NW.txt": {
+     "sha256": "e1fab48114bdfb4760400264c3feeccff2d25f282f0cffba6508b5ee5d066332",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-ROOF.txt": {
+     "sha256": "d7333c8ed551ff5e940d38befb434e89dc26130d39f87545859c35df81fb8a31",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-S.txt": {
+     "sha256": "9b9cabaf6a8bdf5c6ed91613762e333f982495d647d3655bdb6fde45f51ae00e",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-SE.txt": {
+     "sha256": "331c4f67fc712c3751e0e22597b069d76e7212033d7276490497ba234f8fde0c",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-SW.txt": {
+     "sha256": "985d78484783117c0339732fd912f5ccb2ccbc52c9bcdede365b1808d2a17b35",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/prompts/P01-W.txt": {
+     "sha256": "7308746393d0cb3f6c3160301e0735d96db242ec756a8ae96685167ab691ba41",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/Map_Pieces/tripo_in - where.txt": {
+     "sha256": "5b4270a4bcbdb56a37b424b6d54c70045d7e2c9709028c990d8cb84655ff59c9",
+     "matches_staged": true
+    },
+    "Plate 01 - The Shard Fall/README.md": {
+     "sha256": "f0986eee8fa5f55f5593206faa624a012a417fba16d30df359a788a58c7cda08",
+     "matches_staged": true
+    }
+   }
+  }
+ },
+ "note": "Split in two so each ZIP stays under GitHub's 100 MB file limit. Unzip both into the same folder.",
+ "all_verified": true
+}

@@ -1,8 +1,9 @@
 """Plate 01 Shard Fall, process step 10 (step 12 of the level plan): archive the plate.
 
 Writes  DarkCraft/complete levels/Area 2 - The Mended Deep/Plate 01 - The Shard Fall/
-          Plate 01 - The Shard Fall.zip   (editable .blend + textures, source code, measurements, plan, reference, renders, inspector,
-                                           and the level: the Tripo kit GLBs, its renders, the browser viewer and the review notes)
+          Plate 01 - The Shard Fall.zip             (editable .blend + textures, source code, measurements, plan, reference, renders, inspector)
+          Plate 01 - The Shard Fall - Level Kit.zip (the level: the Tripo kit GLBs, its renders, the browser viewer, the review notes, the map pieces)
+          Plate 01 - The Shard Fall - manifest.json (sha256 of every member of both, checked against the staged files)
           Plate 01 - The Shard Fall.jpg   (the plate-camera render, beside the ZIP: the final plate render if it exists, else the kit's)
 Mirror of  E:\\Dark Craft\\complete levels\\Area 2 - The Mended Deep\\Plate 01 - The Shard Fall\\  on the studio PC.
 The library textures are 39-47 MB masters; the archive carries 2048 px copies and the .blend inside the ZIP points at them.
@@ -56,13 +57,19 @@ def main():
     put(os.path.join(F, 'Inspect.html'), 'Inspect.html')
     for p in glob.glob(os.path.join(B, 'Views', 'Blender_*.png')) + glob.glob(os.path.join(B, 'Views', 'Compare_*.jpg')): put(p, os.path.join('Renders', os.path.basename(p)))
     for p in glob.glob(os.path.join(B, 'Views', 'Review', '*')): put(p, os.path.join('Renders', 'Review', os.path.basename(p)))
-    readme = open(os.path.join(B, 'README.md')).read(); open(os.path.join(root, 'README.md'), 'w').write(readme)
+    readme = open(os.path.join(B, 'README.md')).read()
+    readme += ('\n\n## The level in this archive (Kit/)\n\n'
+               'The playable level is your 10 Tripo pieces adjusted onto the map, with the one floor, the dressing and the light: `Kit/*.glb`, '
+               'placed in plan metres and ready to import together. `Kit/README.md` explains each adjustment, `Kit/REVIEW_NOTES.md` lists the open issues, '
+               'and `Kit/viewer/index.html` is the browser walk-through (serve this folder and open `/Kit/viewer/`; it reads the GLBs one folder up). '
+               'The structural map pieces, their prompts and generated images are in `Map_Pieces/`.\n')
+    open(os.path.join(root, 'README.md'), 'w').write(readme)
     # 6. the level as it stands: the 10 Tripo pieces fitted to the map, the one floor, the dressing, renders, the browser viewer and the review notes
     MPD = os.path.join(B, 'Map_Pieces')
     for p in sorted(glob.glob(os.path.join(KIT, '*.glb')) + glob.glob(os.path.join(KIT, '*.json')) + glob.glob(os.path.join(KIT, '*.md')) + glob.glob(os.path.join(KIT, '*.jpg'))):
         put(p, os.path.join('Kit', os.path.basename(p)))
     for p in sorted(glob.glob(os.path.join(KIT, 'renders', '*.png')) + glob.glob(os.path.join(KIT, 'renders', 'variants', '*.png'))): put(p, os.path.join('Kit', os.path.relpath(p, KIT)))
-    if os.path.exists(os.path.join(KIT, 'viewer', 'index.html')): put(os.path.join(KIT, 'viewer', 'index.html'), os.path.join('Kit', 'viewer', 'index.html'))
+    for p in sorted(glob.glob(os.path.join(KIT, 'viewer', '*'))): put(p, os.path.join('Kit', 'viewer', os.path.basename(p)))   # the page and its mini-map
     for sub in ('pieces', 'prompts', 'generated', 'floor', 'dressing'):   # images as JPEG copies; the source GLBs stay in the repository (see the note)
         for p in sorted(glob.glob(os.path.join(MPD, sub, '*'))):
             if not os.path.isfile(p) or p.endswith('.glb'): continue
@@ -74,24 +81,40 @@ def main():
     open(os.path.join(root, 'Map_Pieces', 'tripo_in - where.txt'), 'w').write('The 10 source Tripo GLBs (112 MB) are not in this ZIP. They are in the repository at '
         'DarkCraft/area2/breakdown/plate01/Map_Pieces/tripo_in/, beside floor/P01-FLOOR_tripo.glb and dressing/husk_tripo.glb. Kit/*.glb are the same models placed on the map '
         '(decimated, 2K textures); the PNGs here are JPEG copies.\n')
-    # zip + full-resolution JPG beside it
-    zp = os.path.join(DEST, NAME + '.zip')
-    with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for d, _, fs in os.walk(root):
-            for f_ in sorted(fs): p = os.path.join(d, f_); z.write(p, os.path.relpath(p, tmp))
+    # two ZIPs, so each stays under GitHub's 100 MB file limit: the plate breakdown, and the level kit with its map pieces; the README goes in both
+    KIT_DIRS = ('Kit', 'Map_Pieces'); NAME_KIT = NAME + ' - Level Kit'
+    zips = {NAME: os.path.join(DEST, NAME + '.zip'), NAME_KIT: os.path.join(DEST, NAME_KIT + '.zip')}
+    staged = {}   # member name in its ZIP -> staged file
+    for d, _, fs in os.walk(root):
+        for f_ in sorted(fs):
+            p = os.path.join(d, f_); rel = os.path.relpath(p, root); top = rel.split(os.sep)[0]
+            targets = [NAME, NAME_KIT] if rel == 'README.md' else [NAME_KIT if top in KIT_DIRS else NAME]
+            for t in targets:
+                if top == 'Kit' and rel.startswith(os.path.join('Kit', 'renders')) and p.endswith('.png'):   # renders as JPEG copies in the archive (PNGs stay in the repository)
+                    jp = os.path.splitext(p)[0] + '.jpg'
+                    if not os.path.exists(jp): cv2.imwrite(jp, cv2.imread(p), [cv2.IMWRITE_JPEG_QUALITY, 92])
+                    staged[(t, os.path.join(NAME, os.path.splitext(rel)[0] + '.jpg'))] = jp
+                else: staged[(t, os.path.join(NAME, rel))] = p
+    for t, zp in zips.items():
+        with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            for (t_, n), p in sorted(staged.items()):
+                if t_ == t: z.write(p, n)
     cv2.imwrite(os.path.join(DEST, NAME + '.jpg'), cv2.imread(final), [cv2.IMWRITE_JPEG_QUALITY, 95])
-    # verify: CRC of every member, and each member's bytes against the staged file (sha256 manifest beside the ZIP)
-    import hashlib; man = {}
-    with zipfile.ZipFile(zp) as z:
-        bad = z.testzip(); names = z.namelist()
-        for n in names:
-            h = hashlib.sha256(z.read(n)).hexdigest(); src = os.path.join(tmp, n)
-            man[n] = {'sha256': h, 'matches_staged': h == hashlib.sha256(open(src, 'rb').read()).hexdigest()}
-    ok = bad is None and all(v['matches_staged'] for v in man.values())
-    json.dump({'zip': NAME + '.zip', 'zip_sha256': hashlib.sha256(open(zp, 'rb').read()).hexdigest(), 'members': len(names), 'crc_ok': bad is None,
-               'all_members_match': ok, 'manifest': man}, open(os.path.join(DEST, NAME + ' - manifest.json'), 'w'), indent=1)
+    # verify: CRC of every member, and each member's bytes against the staged file (sha256 manifest beside the ZIPs)
+    import hashlib; out = {'zips': {}, 'note': 'Split in two so each ZIP stays under GitHub\'s 100 MB file limit. Unzip both into the same folder.'}; ok_all = True
+    for t, zp in zips.items():
+        man = {}
+        with zipfile.ZipFile(zp) as z:
+            bad = z.testzip(); names = z.namelist()
+            for n in names:
+                h = hashlib.sha256(z.read(n)).hexdigest(); man[n] = {'sha256': h, 'matches_staged': h == hashlib.sha256(open(staged[(t, n)], 'rb').read()).hexdigest()}
+        ok = bad is None and all(v['matches_staged'] for v in man.values()); ok_all = ok_all and ok
+        out['zips'][os.path.basename(zp)] = {'zip_sha256': hashlib.sha256(open(zp, 'rb').read()).hexdigest(), 'mb': round(os.path.getsize(zp) / 1e6, 1), 'members': len(names),
+                                             'crc_ok': bad is None, 'all_members_match': ok, 'manifest': man}
+    out['all_verified'] = ok_all
+    json.dump(out, open(os.path.join(DEST, NAME + ' - manifest.json'), 'w'), indent=1)
     shutil.rmtree(tmp)
-    print(json.dumps({'zip': zp, 'zip_mb': round(os.path.getsize(zp) / 1e6, 1), 'members': len(names), 'verified': ok, 'jpg': os.path.join(DEST, NAME + '.jpg'),
+    print(json.dumps({'zips': {k: (v['mb'], v['members']) for k, v in out['zips'].items()}, 'verified': ok_all, 'jpg': os.path.join(DEST, NAME + '.jpg'),
                       'jpg_px': list(cv2.imread(os.path.join(DEST, NAME + '.jpg')).shape[1::-1])}))
 
 if __name__ == '__main__':

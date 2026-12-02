@@ -119,6 +119,22 @@ res['roof_seal'] = {'what': 'at the inner face of every wall (grid 0.25 m): does
     'roof_underside_over_the_floor_m_p5_p50': [round(float(v), 2) for v in np.nanpercentile(UND[FLO], [5, 50])],
     'floor_without_roof_m2': round(float(np.isnan(UND[FLO]).sum() * c4 * c4), 1), 'sky_hole_m2': round(math.pi * H['r'] ** 2, 1),
     'underside_tilt_at_the_walls_deg': round(math.degrees(math.atan(math.hypot(sa, sb))), 1), 'underside_slope_m_per_m_east_north': [round(float(sa), 3), round(float(sb), 3)]}
+# contacts: each dressing group's lowest point against the kit surface under it (roof left out); the roots hang by design
+DG = os.path.join(KIT, 'P01-DRESSING.glb'); contacts = {}
+if os.path.exists(DG):
+    before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=DG); groups_ = {}
+    for o in [o for o in bpy.data.objects if o not in before and o.type == 'MESH']:
+        key = o.name.split(' (')[0] if o.name.startswith('doll husk') else o.name.split(' ')[0]
+        M = np.array(o.matrix_world); n = len(o.data.vertices); V = np.zeros(n * 3, np.float32); o.data.vertices.foreach_get('co', V); groups_.setdefault(key, []).append(V.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])
+    for key, Vl in sorted(groups_.items()):
+        V = np.vstack(Vl); gaps = []   # the clearance under every sampled vertex; its 1st percentile is where the prop bears on the kit
+        for v in V[:: max(1, len(V) // 400)]:
+            h_ = WALLS.ray_cast(Vector((float(v[0]), float(v[1]), float(v[2]) + 0.05)), Vector((0, 0, -1)), 3.0)
+            if h_[0] is not None: gaps.append(float(v[2]) - h_[0].z)
+        bear = float(np.percentile(gaps, 1)) if gaps else None
+        contacts[key] = {'lowest_z': round(float(V[:, 2].min()), 3), 'gap_to_surface_m': round(bear, 3) if bear is not None else None,
+                         'note': 'hangs from the sky hole' if key.startswith('R1') else ('floating' if bear is not None and bear > 0.05 else 'rests on the kit')}
+res['contacts'] = contacts
 json.dump(res, open(os.path.join(KIT, 'leaks.json'), 'w'), indent=1)
 from PIL import Image as _I, ImageDraw as _D
 k4 = 9; px4 = np.zeros((n4, n4, 3), np.uint8); has = ~np.isnan(UND); t4 = np.clip((UND - 6) / 6, 0, 1)
@@ -150,3 +166,4 @@ for c in res['wall_gaps'][:12]: print('  wall', c)
 for c in res['roof_gaps'][:12]: print('  roof', c)
 for pid, v in rim_summary.items(): print('  rim', pid, v)
 print('  roof seal', json.dumps(res['roof_seal']))
+for k_, v_ in res['contacts'].items(): print('  contact', k_, v_)

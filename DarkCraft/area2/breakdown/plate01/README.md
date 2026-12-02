@@ -1,5 +1,14 @@
 # Plate 01 · The Shard Fall: map breakdown
 
+> **The level as it stands is in [`Map_Pieces/kit/`](Map_Pieces/kit/README.md).** It has:
+> - the 10 generated structural pieces, adjusted onto the map;
+> - the one floor;
+> - the dressing and light;
+> - a browser walk-through ([`viewer/index.html`](Map_Pieces/kit/viewer/index.html));
+> - the open issues, in [`REVIEW_NOTES.md`](Map_Pieces/kit/REVIEW_NOTES.md).
+>
+> The breakdown below is how the plate was read and planned.
+
 Area 2, The Mended Deep. The 14 Dark Craft map-breakdown methods (skill `darkcraft-map-breakdown`), run on the dressed reference plate 01.
 
 **The plan takes precedence.** The art was read for style, light, atmosphere and natural shape, and that shape was written back into the 2D plan (`paper/shapes.json`, drawn on Sheet 1) and the playable blockout (`game/level.js`). The plan kept the 16 x 16 envelope, floor -60, roof 8, the 4 x 4 sky, the R01 exit and N01.
