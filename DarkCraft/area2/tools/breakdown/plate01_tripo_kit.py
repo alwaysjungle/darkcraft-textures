@@ -539,7 +539,8 @@ for pid, o in objs.items():
         for n in (m.node_tree.nodes if m and m.node_tree else []):
             # colour maps keep 4K (road step 1: the 8K sources were cut to 2K, 68-98 px/m on the walls); normal and roughness stay at TEX.
             # The one floor spans 19 m: all its maps keep 4K.
-            lim_ = 4096 if (pid == 'P01-FLOOR' or feeds_base_color(n)) else TEX
+            base_ = feeds_base_color(n)
+            lim_ = (8192 if base_ else 4096) if pid == 'P01-FLOOR' else (4096 if base_ else TEX)   # the floor's colour keeps its full 8K source
             if n.type == 'TEX_IMAGE' and n.image and max(n.image.size) > lim_: n.image.scale(lim_, lim_)
     path = os.path.join(OUT, f'{pid}.glb')
     bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_apply=True)
@@ -550,7 +551,8 @@ if dm_objs:   # the dressing as one GLB, placed (the candle and fungus lights ar
     for o in dm_objs:
         for m in (o.data.materials if hasattr(o.data, 'materials') else []):
             for n in (m.node_tree.nodes if m and m.node_tree else []):
-                if n.type == 'TEX_IMAGE' and n.image and max(n.image.size) > TEX: n.image.scale(TEX, TEX)
+                lim_ = 4096 if feeds_base_color(n) else TEX   # dressing colour maps keep up to 4K from their sources (husk, beeswax, plaster)
+                if n.type == 'TEX_IMAGE' and n.image and max(n.image.size) > lim_: n.image.scale(lim_, lim_)
     bpy.ops.object.select_all(action='DESELECT')
     for o in dm_objs: o.select_set(True)
     bpy.context.view_layer.objects.active = dm_objs[0]; path = os.path.join(OUT, 'P01-DRESSING.glb')

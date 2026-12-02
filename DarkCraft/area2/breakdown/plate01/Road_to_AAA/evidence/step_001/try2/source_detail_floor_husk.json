@@ -1,0 +1,17 @@
+{
+ "what": "Fine detail in the floor and husk colour sources: RMS grey levels lost if the map were held at half or quarter of its source size (the export now keeps the floor at its full 8192 and the husk at its full 4096).",
+ "sources": [
+  {
+   "source": "floor (P01-FLOOR_tripo.glb)",
+   "size": 8192,
+   "lost_if_held_at_half_size": 0.76,
+   "lost_if_held_at_quarter_size": 1.52
+  },
+  {
+   "source": "husk (husk_tripo.glb)",
+   "size": 4096,
+   "lost_if_held_at_half_size": 1.09,
+   "lost_if_held_at_quarter_size": 2.94
+  }
+ ]
+}

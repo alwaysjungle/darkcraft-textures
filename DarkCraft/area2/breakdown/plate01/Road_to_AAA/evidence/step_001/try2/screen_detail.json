@@ -1,0 +1,109 @@
+{
+ "what": "On-screen fine detail (RMS of the image minus a 1.5 px Gaussian blur, grey levels) in 1920x1080 walk-through shots from the same cameras, before (0% baseline kit) and after (this try).",
+ "shots": {
+  "wall_north": {
+   "before": {
+    "fine_detail_rms": 2.566,
+    "laplacian_var": 42.7,
+    "mean_grey": 24.7
+   },
+   "after": {
+    "fine_detail_rms": 2.591,
+    "laplacian_var": 43.2,
+    "mean_grey": 24.7
+   },
+   "fine_detail_change_pct": 1.0
+  },
+  "wall_west": {
+   "before": {
+    "fine_detail_rms": 2.447,
+    "laplacian_var": 38.1,
+    "mean_grey": 29.6
+   },
+   "after": {
+    "fine_detail_rms": 2.45,
+    "laplacian_var": 38.2,
+    "mean_grey": 29.5
+   },
+   "fine_detail_change_pct": 0.1
+  },
+  "wall_east": {
+   "before": {
+    "fine_detail_rms": 3.185,
+    "laplacian_var": 64.0,
+    "mean_grey": 45.3
+   },
+   "after": {
+    "fine_detail_rms": 3.472,
+    "laplacian_var": 71.5,
+    "mean_grey": 45.3
+   },
+   "fine_detail_change_pct": 9.0
+  },
+  "floor": {
+   "before": {
+    "fine_detail_rms": 4.025,
+    "laplacian_var": 126.8,
+    "mean_grey": 184.7
+   },
+   "after": {
+    "fine_detail_rms": 4.259,
+    "laplacian_var": 139.7,
+    "mean_grey": 184.6
+   },
+   "fine_detail_change_pct": 5.8
+  },
+  "husk": {
+   "before": {
+    "fine_detail_rms": 9.611,
+    "laplacian_var": 504.2,
+    "mean_grey": 123.8
+   },
+   "after": {
+    "fine_detail_rms": 9.916,
+    "laplacian_var": 528.5,
+    "mean_grey": 123.6
+   },
+   "fine_detail_change_pct": 3.2
+  },
+  "heap": {
+   "before": {
+    "fine_detail_rms": 10.948,
+    "laplacian_var": 704.6,
+    "mean_grey": 118.4
+   },
+   "after": {
+    "fine_detail_rms": 11.103,
+    "laplacian_var": 719.4,
+    "mean_grey": 118.4
+   },
+   "fine_detail_change_pct": 1.4
+  },
+  "roof": {
+   "before": {
+    "fine_detail_rms": 2.765,
+    "laplacian_var": 47.5,
+    "mean_grey": 17.7
+   },
+   "after": {
+    "fine_detail_rms": 2.815,
+    "laplacian_var": 49.1,
+    "mean_grey": 17.7
+   },
+   "fine_detail_change_pct": 1.8
+  },
+  "plate": {
+   "before": {
+    "fine_detail_rms": 8.507,
+    "laplacian_var": 560.0,
+    "mean_grey": 85.2
+   },
+   "after": {
+    "fine_detail_rms": 8.55,
+    "laplacian_var": 565.8,
+    "mean_grey": 85.1
+   },
+   "fine_detail_change_pct": 0.5
+  }
+ }
+}

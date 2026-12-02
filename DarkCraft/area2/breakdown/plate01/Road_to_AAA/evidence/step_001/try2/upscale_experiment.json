@@ -1,0 +1,11 @@
+{
+ "what": "Tried and rejected before this try: AI upscaling (Higgsfield bytedance upscaler, 2 credits each, 10 maps) of each piece colour map held at 2K up to 4K. Measured on the 5 results checked (P01-N, C, NW, ROOF, SE): fine detail above the 2K band 0.71-0.99 RMS, against 1.10 for P01-N source held at 4K; downscaled back to 2K they differ from their inputs by 4.8-9.6 RMS. The upscales add no detail beyond what the sources hold and change content, so they are not used.",
+ "pieces_checked": {
+  "P01-C": 0.99,
+  "P01-NW": 0.82,
+  "P01-N": 0.76,
+  "P01-ROOF": 0.71,
+  "P01-SE": 0.74
+ },
+ "P01-N_source_at_4K": 1.1
+}

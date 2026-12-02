@@ -612,7 +612,7 @@
   "P01-FLOOR": {
    "glb": "kit/P01-FLOOR.glb",
    "tris": 29999,
-   "mb": 3.63,
+   "mb": 11.08,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "source_glb": "floor/P01-FLOOR_tripo.glb",
    "tris_in": 98518,
@@ -635,7 +635,7 @@
   },
   "P01-DRESSING": {
    "glb": "kit/P01-DRESSING.glb",
-   "mb": 5.84,
+   "mb": 15.59,
    "groups": {
     "W1": {
      "objects": 30,
