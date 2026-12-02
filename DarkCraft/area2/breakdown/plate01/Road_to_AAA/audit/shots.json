@@ -1,0 +1,2162 @@
+[
+ {
+  "group": "walk",
+  "id": "W01N",
+  "pos": [
+   3.5,
+   3.5,
+   1.69
+  ],
+  "at": [
+   3.5,
+   9.5,
+   1.34
+  ],
+  "note": "walking height at x 3.5, y 3.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W01E",
+  "pos": [
+   3.5,
+   3.5,
+   1.69
+  ],
+  "at": [
+   9.5,
+   3.5,
+   1.34
+  ],
+  "note": "walking height at x 3.5, y 3.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W01S",
+  "pos": [
+   3.5,
+   3.5,
+   1.69
+  ],
+  "at": [
+   3.5,
+   -2.5,
+   1.34
+  ],
+  "note": "walking height at x 3.5, y 3.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W01W",
+  "pos": [
+   3.5,
+   3.5,
+   1.69
+  ],
+  "at": [
+   -2.5,
+   3.5,
+   1.34
+  ],
+  "note": "walking height at x 3.5, y 3.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W02N",
+  "pos": [
+   12.5,
+   3.5,
+   1.68
+  ],
+  "at": [
+   12.5,
+   9.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 3.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W02E",
+  "pos": [
+   12.5,
+   3.5,
+   1.68
+  ],
+  "at": [
+   18.5,
+   3.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 3.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W02S",
+  "pos": [
+   12.5,
+   3.5,
+   1.68
+  ],
+  "at": [
+   12.5,
+   -2.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 3.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W02W",
+  "pos": [
+   12.5,
+   3.5,
+   1.68
+  ],
+  "at": [
+   6.5,
+   3.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 3.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W03N",
+  "pos": [
+   3.5,
+   6.5,
+   1.68
+  ],
+  "at": [
+   3.5,
+   12.5,
+   1.33
+  ],
+  "note": "walking height at x 3.5, y 6.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W03E",
+  "pos": [
+   3.5,
+   6.5,
+   1.68
+  ],
+  "at": [
+   9.5,
+   6.5,
+   1.33
+  ],
+  "note": "walking height at x 3.5, y 6.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W03S",
+  "pos": [
+   3.5,
+   6.5,
+   1.68
+  ],
+  "at": [
+   3.5,
+   0.5,
+   1.33
+  ],
+  "note": "walking height at x 3.5, y 6.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W03W",
+  "pos": [
+   3.5,
+   6.5,
+   1.68
+  ],
+  "at": [
+   -2.5,
+   6.5,
+   1.33
+  ],
+  "note": "walking height at x 3.5, y 6.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W04N",
+  "pos": [
+   6.5,
+   6.5,
+   1.7
+  ],
+  "at": [
+   6.5,
+   12.5,
+   1.35
+  ],
+  "note": "walking height at x 6.5, y 6.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W04E",
+  "pos": [
+   6.5,
+   6.5,
+   1.7
+  ],
+  "at": [
+   12.5,
+   6.5,
+   1.35
+  ],
+  "note": "walking height at x 6.5, y 6.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W04S",
+  "pos": [
+   6.5,
+   6.5,
+   1.7
+  ],
+  "at": [
+   6.5,
+   0.5,
+   1.35
+  ],
+  "note": "walking height at x 6.5, y 6.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W04W",
+  "pos": [
+   6.5,
+   6.5,
+   1.7
+  ],
+  "at": [
+   0.5,
+   6.5,
+   1.35
+  ],
+  "note": "walking height at x 6.5, y 6.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W05N",
+  "pos": [
+   9.5,
+   6.5,
+   1.87
+  ],
+  "at": [
+   9.5,
+   12.5,
+   1.52
+  ],
+  "note": "walking height at x 9.5, y 6.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W05E",
+  "pos": [
+   9.5,
+   6.5,
+   1.87
+  ],
+  "at": [
+   15.5,
+   6.5,
+   1.52
+  ],
+  "note": "walking height at x 9.5, y 6.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W05S",
+  "pos": [
+   9.5,
+   6.5,
+   1.87
+  ],
+  "at": [
+   9.5,
+   0.5,
+   1.52
+  ],
+  "note": "walking height at x 9.5, y 6.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W05W",
+  "pos": [
+   9.5,
+   6.5,
+   1.87
+  ],
+  "at": [
+   3.5,
+   6.5,
+   1.52
+  ],
+  "note": "walking height at x 9.5, y 6.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W06N",
+  "pos": [
+   12.5,
+   6.5,
+   1.69
+  ],
+  "at": [
+   12.5,
+   12.5,
+   1.34
+  ],
+  "note": "walking height at x 12.5, y 6.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W06E",
+  "pos": [
+   12.5,
+   6.5,
+   1.69
+  ],
+  "at": [
+   18.5,
+   6.5,
+   1.34
+  ],
+  "note": "walking height at x 12.5, y 6.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W06S",
+  "pos": [
+   12.5,
+   6.5,
+   1.69
+  ],
+  "at": [
+   12.5,
+   0.5,
+   1.34
+  ],
+  "note": "walking height at x 12.5, y 6.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W06W",
+  "pos": [
+   12.5,
+   6.5,
+   1.69
+  ],
+  "at": [
+   6.5,
+   6.5,
+   1.34
+  ],
+  "note": "walking height at x 12.5, y 6.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W07N",
+  "pos": [
+   15.5,
+   6.5,
+   1.7
+  ],
+  "at": [
+   15.5,
+   12.5,
+   1.35
+  ],
+  "note": "walking height at x 15.5, y 6.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W07E",
+  "pos": [
+   15.5,
+   6.5,
+   1.7
+  ],
+  "at": [
+   21.5,
+   6.5,
+   1.35
+  ],
+  "note": "walking height at x 15.5, y 6.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W07S",
+  "pos": [
+   15.5,
+   6.5,
+   1.7
+  ],
+  "at": [
+   15.5,
+   0.5,
+   1.35
+  ],
+  "note": "walking height at x 15.5, y 6.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W07W",
+  "pos": [
+   15.5,
+   6.5,
+   1.7
+  ],
+  "at": [
+   9.5,
+   6.5,
+   1.35
+  ],
+  "note": "walking height at x 15.5, y 6.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W08N",
+  "pos": [
+   18.5,
+   6.5,
+   1.66
+  ],
+  "at": [
+   18.5,
+   12.5,
+   1.31
+  ],
+  "note": "walking height at x 18.5, y 6.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W08E",
+  "pos": [
+   18.5,
+   6.5,
+   1.66
+  ],
+  "at": [
+   24.5,
+   6.5,
+   1.31
+  ],
+  "note": "walking height at x 18.5, y 6.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W08S",
+  "pos": [
+   18.5,
+   6.5,
+   1.66
+  ],
+  "at": [
+   18.5,
+   0.5,
+   1.31
+  ],
+  "note": "walking height at x 18.5, y 6.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W08W",
+  "pos": [
+   18.5,
+   6.5,
+   1.66
+  ],
+  "at": [
+   12.5,
+   6.5,
+   1.31
+  ],
+  "note": "walking height at x 18.5, y 6.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W09N",
+  "pos": [
+   6.5,
+   9.5,
+   1.69
+  ],
+  "at": [
+   6.5,
+   15.5,
+   1.34
+  ],
+  "note": "walking height at x 6.5, y 9.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W09E",
+  "pos": [
+   6.5,
+   9.5,
+   1.69
+  ],
+  "at": [
+   12.5,
+   9.5,
+   1.34
+  ],
+  "note": "walking height at x 6.5, y 9.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W09S",
+  "pos": [
+   6.5,
+   9.5,
+   1.69
+  ],
+  "at": [
+   6.5,
+   3.5,
+   1.34
+  ],
+  "note": "walking height at x 6.5, y 9.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W09W",
+  "pos": [
+   6.5,
+   9.5,
+   1.69
+  ],
+  "at": [
+   0.5,
+   9.5,
+   1.34
+  ],
+  "note": "walking height at x 6.5, y 9.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W10N",
+  "pos": [
+   9.5,
+   9.5,
+   1.86
+  ],
+  "at": [
+   9.5,
+   15.5,
+   1.51
+  ],
+  "note": "walking height at x 9.5, y 9.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W10E",
+  "pos": [
+   9.5,
+   9.5,
+   1.86
+  ],
+  "at": [
+   15.5,
+   9.5,
+   1.51
+  ],
+  "note": "walking height at x 9.5, y 9.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W10S",
+  "pos": [
+   9.5,
+   9.5,
+   1.86
+  ],
+  "at": [
+   9.5,
+   3.5,
+   1.51
+  ],
+  "note": "walking height at x 9.5, y 9.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W10W",
+  "pos": [
+   9.5,
+   9.5,
+   1.86
+  ],
+  "at": [
+   3.5,
+   9.5,
+   1.51
+  ],
+  "note": "walking height at x 9.5, y 9.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W11N",
+  "pos": [
+   12.5,
+   9.5,
+   1.68
+  ],
+  "at": [
+   12.5,
+   15.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 9.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W11E",
+  "pos": [
+   12.5,
+   9.5,
+   1.68
+  ],
+  "at": [
+   18.5,
+   9.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 9.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W11S",
+  "pos": [
+   12.5,
+   9.5,
+   1.68
+  ],
+  "at": [
+   12.5,
+   3.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 9.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W11W",
+  "pos": [
+   12.5,
+   9.5,
+   1.68
+  ],
+  "at": [
+   6.5,
+   9.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 9.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W12N",
+  "pos": [
+   15.5,
+   9.5,
+   1.71
+  ],
+  "at": [
+   15.5,
+   15.5,
+   1.36
+  ],
+  "note": "walking height at x 15.5, y 9.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W12E",
+  "pos": [
+   15.5,
+   9.5,
+   1.71
+  ],
+  "at": [
+   21.5,
+   9.5,
+   1.36
+  ],
+  "note": "walking height at x 15.5, y 9.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W12S",
+  "pos": [
+   15.5,
+   9.5,
+   1.71
+  ],
+  "at": [
+   15.5,
+   3.5,
+   1.36
+  ],
+  "note": "walking height at x 15.5, y 9.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W12W",
+  "pos": [
+   15.5,
+   9.5,
+   1.71
+  ],
+  "at": [
+   9.5,
+   9.5,
+   1.36
+  ],
+  "note": "walking height at x 15.5, y 9.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W13N",
+  "pos": [
+   3.5,
+   12.5,
+   1.78
+  ],
+  "at": [
+   3.5,
+   18.5,
+   1.43
+  ],
+  "note": "walking height at x 3.5, y 12.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W13E",
+  "pos": [
+   3.5,
+   12.5,
+   1.78
+  ],
+  "at": [
+   9.5,
+   12.5,
+   1.43
+  ],
+  "note": "walking height at x 3.5, y 12.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W13S",
+  "pos": [
+   3.5,
+   12.5,
+   1.78
+  ],
+  "at": [
+   3.5,
+   6.5,
+   1.43
+  ],
+  "note": "walking height at x 3.5, y 12.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W13W",
+  "pos": [
+   3.5,
+   12.5,
+   1.78
+  ],
+  "at": [
+   -2.5,
+   12.5,
+   1.43
+  ],
+  "note": "walking height at x 3.5, y 12.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W14N",
+  "pos": [
+   6.5,
+   12.5,
+   1.68
+  ],
+  "at": [
+   6.5,
+   18.5,
+   1.33
+  ],
+  "note": "walking height at x 6.5, y 12.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W14E",
+  "pos": [
+   6.5,
+   12.5,
+   1.68
+  ],
+  "at": [
+   12.5,
+   12.5,
+   1.33
+  ],
+  "note": "walking height at x 6.5, y 12.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W14S",
+  "pos": [
+   6.5,
+   12.5,
+   1.68
+  ],
+  "at": [
+   6.5,
+   6.5,
+   1.33
+  ],
+  "note": "walking height at x 6.5, y 12.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W14W",
+  "pos": [
+   6.5,
+   12.5,
+   1.68
+  ],
+  "at": [
+   0.5,
+   12.5,
+   1.33
+  ],
+  "note": "walking height at x 6.5, y 12.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W15N",
+  "pos": [
+   9.5,
+   12.5,
+   1.69
+  ],
+  "at": [
+   9.5,
+   18.5,
+   1.34
+  ],
+  "note": "walking height at x 9.5, y 12.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W15E",
+  "pos": [
+   9.5,
+   12.5,
+   1.69
+  ],
+  "at": [
+   15.5,
+   12.5,
+   1.34
+  ],
+  "note": "walking height at x 9.5, y 12.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W15S",
+  "pos": [
+   9.5,
+   12.5,
+   1.69
+  ],
+  "at": [
+   9.5,
+   6.5,
+   1.34
+  ],
+  "note": "walking height at x 9.5, y 12.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W15W",
+  "pos": [
+   9.5,
+   12.5,
+   1.69
+  ],
+  "at": [
+   3.5,
+   12.5,
+   1.34
+  ],
+  "note": "walking height at x 9.5, y 12.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W16N",
+  "pos": [
+   15.5,
+   12.5,
+   1.68
+  ],
+  "at": [
+   15.5,
+   18.5,
+   1.33
+  ],
+  "note": "walking height at x 15.5, y 12.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W16E",
+  "pos": [
+   15.5,
+   12.5,
+   1.68
+  ],
+  "at": [
+   21.5,
+   12.5,
+   1.33
+  ],
+  "note": "walking height at x 15.5, y 12.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W16S",
+  "pos": [
+   15.5,
+   12.5,
+   1.68
+  ],
+  "at": [
+   15.5,
+   6.5,
+   1.33
+  ],
+  "note": "walking height at x 15.5, y 12.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W16W",
+  "pos": [
+   15.5,
+   12.5,
+   1.68
+  ],
+  "at": [
+   9.5,
+   12.5,
+   1.33
+  ],
+  "note": "walking height at x 15.5, y 12.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W17N",
+  "pos": [
+   18.5,
+   12.5,
+   1.69
+  ],
+  "at": [
+   18.5,
+   18.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 12.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W17E",
+  "pos": [
+   18.5,
+   12.5,
+   1.69
+  ],
+  "at": [
+   24.5,
+   12.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 12.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W17S",
+  "pos": [
+   18.5,
+   12.5,
+   1.69
+  ],
+  "at": [
+   18.5,
+   6.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 12.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W17W",
+  "pos": [
+   18.5,
+   12.5,
+   1.69
+  ],
+  "at": [
+   12.5,
+   12.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 12.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W18N",
+  "pos": [
+   3.5,
+   15.5,
+   1.68
+  ],
+  "at": [
+   3.5,
+   21.5,
+   1.33
+  ],
+  "note": "walking height at x 3.5, y 15.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W18E",
+  "pos": [
+   3.5,
+   15.5,
+   1.68
+  ],
+  "at": [
+   9.5,
+   15.5,
+   1.33
+  ],
+  "note": "walking height at x 3.5, y 15.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W18S",
+  "pos": [
+   3.5,
+   15.5,
+   1.68
+  ],
+  "at": [
+   3.5,
+   9.5,
+   1.33
+  ],
+  "note": "walking height at x 3.5, y 15.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W18W",
+  "pos": [
+   3.5,
+   15.5,
+   1.68
+  ],
+  "at": [
+   -2.5,
+   15.5,
+   1.33
+  ],
+  "note": "walking height at x 3.5, y 15.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W19N",
+  "pos": [
+   6.5,
+   15.5,
+   1.76
+  ],
+  "at": [
+   6.5,
+   21.5,
+   1.41
+  ],
+  "note": "walking height at x 6.5, y 15.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W19E",
+  "pos": [
+   6.5,
+   15.5,
+   1.76
+  ],
+  "at": [
+   12.5,
+   15.5,
+   1.41
+  ],
+  "note": "walking height at x 6.5, y 15.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W19S",
+  "pos": [
+   6.5,
+   15.5,
+   1.76
+  ],
+  "at": [
+   6.5,
+   9.5,
+   1.41
+  ],
+  "note": "walking height at x 6.5, y 15.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W19W",
+  "pos": [
+   6.5,
+   15.5,
+   1.76
+  ],
+  "at": [
+   0.5,
+   15.5,
+   1.41
+  ],
+  "note": "walking height at x 6.5, y 15.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W20N",
+  "pos": [
+   9.5,
+   15.5,
+   1.87
+  ],
+  "at": [
+   9.5,
+   21.5,
+   1.52
+  ],
+  "note": "walking height at x 9.5, y 15.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W20E",
+  "pos": [
+   9.5,
+   15.5,
+   1.87
+  ],
+  "at": [
+   15.5,
+   15.5,
+   1.52
+  ],
+  "note": "walking height at x 9.5, y 15.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W20S",
+  "pos": [
+   9.5,
+   15.5,
+   1.87
+  ],
+  "at": [
+   9.5,
+   9.5,
+   1.52
+  ],
+  "note": "walking height at x 9.5, y 15.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W20W",
+  "pos": [
+   9.5,
+   15.5,
+   1.87
+  ],
+  "at": [
+   3.5,
+   15.5,
+   1.52
+  ],
+  "note": "walking height at x 9.5, y 15.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W21N",
+  "pos": [
+   12.5,
+   15.5,
+   1.7
+  ],
+  "at": [
+   12.5,
+   21.5,
+   1.35
+  ],
+  "note": "walking height at x 12.5, y 15.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W21E",
+  "pos": [
+   12.5,
+   15.5,
+   1.7
+  ],
+  "at": [
+   18.5,
+   15.5,
+   1.35
+  ],
+  "note": "walking height at x 12.5, y 15.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W21S",
+  "pos": [
+   12.5,
+   15.5,
+   1.7
+  ],
+  "at": [
+   12.5,
+   9.5,
+   1.35
+  ],
+  "note": "walking height at x 12.5, y 15.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W21W",
+  "pos": [
+   12.5,
+   15.5,
+   1.7
+  ],
+  "at": [
+   6.5,
+   15.5,
+   1.35
+  ],
+  "note": "walking height at x 12.5, y 15.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W22N",
+  "pos": [
+   15.5,
+   15.5,
+   1.7
+  ],
+  "at": [
+   15.5,
+   21.5,
+   1.35
+  ],
+  "note": "walking height at x 15.5, y 15.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W22E",
+  "pos": [
+   15.5,
+   15.5,
+   1.7
+  ],
+  "at": [
+   21.5,
+   15.5,
+   1.35
+  ],
+  "note": "walking height at x 15.5, y 15.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W22S",
+  "pos": [
+   15.5,
+   15.5,
+   1.7
+  ],
+  "at": [
+   15.5,
+   9.5,
+   1.35
+  ],
+  "note": "walking height at x 15.5, y 15.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W22W",
+  "pos": [
+   15.5,
+   15.5,
+   1.7
+  ],
+  "at": [
+   9.5,
+   15.5,
+   1.35
+  ],
+  "note": "walking height at x 15.5, y 15.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W23N",
+  "pos": [
+   18.5,
+   15.5,
+   1.69
+  ],
+  "at": [
+   18.5,
+   21.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 15.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W23E",
+  "pos": [
+   18.5,
+   15.5,
+   1.69
+  ],
+  "at": [
+   24.5,
+   15.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 15.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W23S",
+  "pos": [
+   18.5,
+   15.5,
+   1.69
+  ],
+  "at": [
+   18.5,
+   9.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 15.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W23W",
+  "pos": [
+   18.5,
+   15.5,
+   1.69
+  ],
+  "at": [
+   12.5,
+   15.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 15.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W24N",
+  "pos": [
+   6.5,
+   18.5,
+   1.68
+  ],
+  "at": [
+   6.5,
+   24.5,
+   1.33
+  ],
+  "note": "walking height at x 6.5, y 18.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W24E",
+  "pos": [
+   6.5,
+   18.5,
+   1.68
+  ],
+  "at": [
+   12.5,
+   18.5,
+   1.33
+  ],
+  "note": "walking height at x 6.5, y 18.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W24S",
+  "pos": [
+   6.5,
+   18.5,
+   1.68
+  ],
+  "at": [
+   6.5,
+   12.5,
+   1.33
+  ],
+  "note": "walking height at x 6.5, y 18.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W24W",
+  "pos": [
+   6.5,
+   18.5,
+   1.68
+  ],
+  "at": [
+   0.5,
+   18.5,
+   1.33
+  ],
+  "note": "walking height at x 6.5, y 18.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W25N",
+  "pos": [
+   9.5,
+   18.5,
+   1.76
+  ],
+  "at": [
+   9.5,
+   24.5,
+   1.41
+  ],
+  "note": "walking height at x 9.5, y 18.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W25E",
+  "pos": [
+   9.5,
+   18.5,
+   1.76
+  ],
+  "at": [
+   15.5,
+   18.5,
+   1.41
+  ],
+  "note": "walking height at x 9.5, y 18.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W25S",
+  "pos": [
+   9.5,
+   18.5,
+   1.76
+  ],
+  "at": [
+   9.5,
+   12.5,
+   1.41
+  ],
+  "note": "walking height at x 9.5, y 18.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W25W",
+  "pos": [
+   9.5,
+   18.5,
+   1.76
+  ],
+  "at": [
+   3.5,
+   18.5,
+   1.41
+  ],
+  "note": "walking height at x 9.5, y 18.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W26N",
+  "pos": [
+   12.5,
+   18.5,
+   1.68
+  ],
+  "at": [
+   12.5,
+   24.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 18.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W26E",
+  "pos": [
+   12.5,
+   18.5,
+   1.68
+  ],
+  "at": [
+   18.5,
+   18.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 18.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W26S",
+  "pos": [
+   12.5,
+   18.5,
+   1.68
+  ],
+  "at": [
+   12.5,
+   12.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 18.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W26W",
+  "pos": [
+   12.5,
+   18.5,
+   1.68
+  ],
+  "at": [
+   6.5,
+   18.5,
+   1.33
+  ],
+  "note": "walking height at x 12.5, y 18.5, facing W"
+ },
+ {
+  "group": "walk",
+  "id": "W27N",
+  "pos": [
+   18.5,
+   18.5,
+   1.69
+  ],
+  "at": [
+   18.5,
+   24.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 18.5, facing N"
+ },
+ {
+  "group": "walk",
+  "id": "W27E",
+  "pos": [
+   18.5,
+   18.5,
+   1.69
+  ],
+  "at": [
+   24.5,
+   18.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 18.5, facing E"
+ },
+ {
+  "group": "walk",
+  "id": "W27S",
+  "pos": [
+   18.5,
+   18.5,
+   1.69
+  ],
+  "at": [
+   18.5,
+   12.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 18.5, facing S"
+ },
+ {
+  "group": "walk",
+  "id": "W27W",
+  "pos": [
+   18.5,
+   18.5,
+   1.69
+  ],
+  "at": [
+   12.5,
+   18.5,
+   1.34
+  ],
+  "note": "walking height at x 18.5, y 18.5, facing W"
+ },
+ {
+  "group": "wall",
+  "id": "C01",
+  "pos": [
+   4.93,
+   18.39,
+   1.64
+  ],
+  "at": [
+   4.93,
+   20.19,
+   1.8
+  ],
+  "note": "wall close-up at x 4.9, y 20.2"
+ },
+ {
+  "group": "wall",
+  "id": "C02",
+  "pos": [
+   6.55,
+   19.08,
+   1.63
+  ],
+  "at": [
+   7.8,
+   20.37,
+   1.8
+  ],
+  "note": "wall close-up at x 7.8, y 20.4"
+ },
+ {
+  "group": "wall",
+  "id": "C03",
+  "pos": [
+   10.86,
+   19.47,
+   1.65
+  ],
+  "at": [
+   10.81,
+   21.27,
+   1.8
+  ],
+  "note": "wall close-up at x 10.8, y 21.3"
+ },
+ {
+  "group": "wall",
+  "id": "C04",
+  "pos": [
+   17.81,
+   19.46,
+   1.64
+  ],
+  "at": [
+   17.81,
+   21.26,
+   1.8
+  ],
+  "note": "wall close-up at x 17.8, y 21.3"
+ },
+ {
+  "group": "wall",
+  "id": "C05",
+  "pos": [
+   19.3,
+   20.45,
+   1.63
+  ],
+  "at": [
+   21.07,
+   20.74,
+   1.8
+  ],
+  "note": "wall close-up at x 21.1, y 20.7"
+ },
+ {
+  "group": "wall",
+  "id": "C06",
+  "pos": [
+   18.24,
+   18.22,
+   1.62
+  ],
+  "at": [
+   19.89,
+   17.48,
+   1.8
+  ],
+  "note": "wall close-up at x 19.9, y 17.5"
+ },
+ {
+  "group": "wall",
+  "id": "C07",
+  "pos": [
+   17.8,
+   14.71,
+   1.63
+  ],
+  "at": [
+   19.6,
+   14.71,
+   1.8
+  ],
+  "note": "wall close-up at x 19.6, y 14.7"
+ },
+ {
+  "group": "wall",
+  "id": "C08",
+  "pos": [
+   18.2,
+   11.52,
+   1.63
+  ],
+  "at": [
+   20.0,
+   11.52,
+   1.8
+  ],
+  "note": "wall close-up at x 20.0, y 11.5"
+ },
+ {
+  "group": "wall",
+  "id": "C09",
+  "pos": [
+   18.98,
+   10.69,
+   2.15
+  ],
+  "at": [
+   19.03,
+   8.89,
+   1.8
+  ],
+  "note": "wall close-up at x 19.0, y 8.9"
+ },
+ {
+  "group": "wall",
+  "id": "C10",
+  "pos": [
+   17.01,
+   6.29,
+   1.63
+  ],
+  "at": [
+   18.67,
+   5.59,
+   1.8
+  ],
+  "note": "wall close-up at x 18.7, y 5.6"
+ },
+ {
+  "group": "wall",
+  "id": "C11",
+  "pos": [
+   15.3,
+   7.04,
+   1.64
+  ],
+  "at": [
+   15.3,
+   5.24,
+   1.8
+  ],
+  "note": "wall close-up at x 15.3, y 5.2"
+ },
+ {
+  "group": "wall",
+  "id": "C12",
+  "pos": [
+   11.63,
+   4.06,
+   1.65
+  ],
+  "at": [
+   13.12,
+   3.06,
+   1.8
+  ],
+  "note": "wall close-up at x 13.1, y 3.1"
+ },
+ {
+  "group": "wall",
+  "id": "C13",
+  "pos": [
+   11.82,
+   3.86,
+   1.65
+  ],
+  "at": [
+   10.18,
+   3.11,
+   1.8
+  ],
+  "note": "wall close-up at x 10.2, y 3.1"
+ },
+ {
+  "group": "wall",
+  "id": "C14",
+  "pos": [
+   8.66,
+   7.62,
+   1.8
+  ],
+  "at": [
+   8.88,
+   5.83,
+   1.8
+  ],
+  "note": "wall close-up at x 8.9, y 5.8"
+ },
+ {
+  "group": "wall",
+  "id": "C15",
+  "pos": [
+   4.79,
+   5.61,
+   1.64
+  ],
+  "at": [
+   5.9,
+   4.2,
+   1.8
+  ],
+  "note": "wall close-up at x 5.9, y 4.2"
+ },
+ {
+  "group": "wall",
+  "id": "C16",
+  "pos": [
+   4.47,
+   4.02,
+   1.63
+  ],
+  "at": [
+   2.9,
+   3.14,
+   1.8
+  ],
+  "note": "wall close-up at x 2.9, y 3.1"
+ },
+ {
+  "group": "wall",
+  "id": "C17",
+  "pos": [
+   4.54,
+   6.61,
+   1.63
+  ],
+  "at": [
+   2.74,
+   6.61,
+   1.8
+  ],
+  "note": "wall close-up at x 2.7, y 6.6"
+ },
+ {
+  "group": "wall",
+  "id": "C18",
+  "pos": [
+   5.47,
+   8.51,
+   1.64
+  ],
+  "at": [
+   4.1,
+   9.68,
+   1.8
+  ],
+  "note": "wall close-up at x 4.1, y 9.7"
+ },
+ {
+  "group": "wall",
+  "id": "C19",
+  "pos": [
+   4.53,
+   12.45,
+   1.63
+  ],
+  "at": [
+   2.73,
+   12.4,
+   1.8
+  ],
+  "note": "wall close-up at x 2.7, y 12.4"
+ },
+ {
+  "group": "wall",
+  "id": "C20",
+  "pos": [
+   4.0,
+   16.99,
+   1.63
+  ],
+  "at": [
+   2.96,
+   15.52,
+   1.8
+  ],
+  "note": "wall close-up at x 3.0, y 15.5"
+ },
+ {
+  "group": "wall",
+  "id": "C21",
+  "pos": [
+   5.14,
+   17.27,
+   1.64
+  ],
+  "at": [
+   3.71,
+   18.36,
+   1.8
+  ],
+  "note": "wall close-up at x 3.7, y 18.4"
+ },
+ {
+  "group": "props",
+  "id": "P_C1",
+  "pos": [
+   16.54,
+   18.51,
+   1.2
+  ],
+  "at": [
+   17.52,
+   19.9,
+   0.18
+  ],
+  "note": "prop close-up: C1"
+ },
+ {
+  "group": "props",
+  "id": "P_C2",
+  "pos": [
+   18.04,
+   13.76,
+   1.2
+  ],
+  "at": [
+   19.68,
+   14.23,
+   0.23
+  ],
+  "note": "prop close-up: C2"
+ },
+ {
+  "group": "props",
+  "id": "P_C3",
+  "pos": [
+   13.62,
+   7.07,
+   1.2
+  ],
+  "at": [
+   14.15,
+   5.46,
+   0.2
+  ],
+  "note": "prop close-up: C3"
+ },
+ {
+  "group": "props",
+  "id": "P_doll_husk_H1",
+  "pos": [
+   12.21,
+   12.19,
+   1.47
+  ],
+  "at": [
+   13.5,
+   13.3,
+   0.57
+  ],
+  "note": "prop close-up: doll husk H1"
+ },
+ {
+  "group": "props",
+  "id": "P_doll_husk_H2",
+  "pos": [
+   12.59,
+   12.01,
+   1.82
+  ],
+  "at": [
+   10.89,
+   11.98,
+   0.92
+  ],
+  "note": "prop close-up: doll husk H2"
+ },
+ {
+  "group": "props",
+  "id": "P_F1",
+  "pos": [
+   8.82,
+   8.36,
+   1.2
+  ],
+  "at": [
+   7.7,
+   7.08,
+   0.29
+  ],
+  "note": "prop close-up: F1"
+ },
+ {
+  "group": "props",
+  "id": "P_F2",
+  "pos": [
+   13.36,
+   17.39,
+   1.2
+  ],
+  "at": [
+   13.77,
+   19.04,
+   0.2
+  ],
+  "note": "prop close-up: F2"
+ },
+ {
+  "group": "props",
+  "id": "P_R1",
+  "pos": [
+   13.01,
+   13.12,
+   7.46
+  ],
+  "at": [
+   11.87,
+   11.86,
+   6.56
+  ],
+  "note": "prop close-up: R1"
+ },
+ {
+  "group": "props",
+  "id": "P_W1",
+  "pos": [
+   18.57,
+   17.59,
+   1.79
+  ],
+  "at": [
+   19.86,
+   18.69,
+   0.89
+  ],
+  "note": "prop close-up: W1"
+ },
+ {
+  "group": "ceiling",
+  "id": "U1",
+  "pos": [
+   12,
+   12,
+   2.47
+  ],
+  "at": [
+   13.5,
+   13.5,
+   9.0
+  ],
+  "note": "looking up at x 12, y 12"
+ },
+ {
+  "group": "ceiling",
+  "id": "U2",
+  "pos": [
+   6,
+   17,
+   1.68
+  ],
+  "at": [
+   7.5,
+   18.5,
+   9.0
+  ],
+  "note": "looking up at x 6, y 17"
+ },
+ {
+  "group": "ceiling",
+  "id": "U3",
+  "pos": [
+   17,
+   18,
+   1.68
+  ],
+  "at": [
+   18.5,
+   19.5,
+   9.0
+  ],
+  "note": "looking up at x 17, y 18"
+ },
+ {
+  "group": "ceiling",
+  "id": "U4",
+  "pos": [
+   6,
+   7,
+   1.69
+  ],
+  "at": [
+   7.5,
+   8.5,
+   9.0
+  ],
+  "note": "looking up at x 6, y 7"
+ },
+ {
+  "group": "ceiling",
+  "id": "U5",
+  "pos": [
+   17,
+   6,
+   1.69
+  ],
+  "at": [
+   18.5,
+   7.5,
+   9.0
+  ],
+  "note": "looking up at x 17, y 6"
+ },
+ {
+  "group": "ceiling",
+  "id": "U6",
+  "pos": [
+   12,
+   16.5,
+   1.69
+  ],
+  "at": [
+   13.5,
+   18.0,
+   9.0
+  ],
+  "note": "looking up at x 12, y 16.5"
+ }
+]

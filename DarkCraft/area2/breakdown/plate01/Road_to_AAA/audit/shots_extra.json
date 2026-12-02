@@ -1,0 +1,57 @@
+[
+ {
+  "group": "overview",
+  "id": "V_plate",
+  "note": "the plate camera (matched to the painting)"
+ },
+ {
+  "group": "overview",
+  "id": "V_plate_art",
+  "note": "the plate camera with the painting laid over at 50%"
+ },
+ {
+  "group": "overview",
+  "id": "V_air_SW",
+  "note": "aerial with the roof, from SW"
+ },
+ {
+  "group": "overview",
+  "id": "V_air_SE",
+  "note": "aerial with the roof, from SE"
+ },
+ {
+  "group": "overview",
+  "id": "V_air_NE",
+  "note": "aerial with the roof, from NE"
+ },
+ {
+  "group": "overview",
+  "id": "V_air_NW",
+  "note": "aerial with the roof, from NW"
+ },
+ {
+  "group": "overview",
+  "id": "V_air_SW_open",
+  "note": "aerial without the roof, from SW"
+ },
+ {
+  "group": "overview",
+  "id": "V_air_SE_open",
+  "note": "aerial without the roof, from SE"
+ },
+ {
+  "group": "overview",
+  "id": "V_air_NE_open",
+  "note": "aerial without the roof, from NE"
+ },
+ {
+  "group": "overview",
+  "id": "V_air_NW_open",
+  "note": "aerial without the roof, from NW"
+ },
+ {
+  "group": "overview",
+  "id": "V_top_open",
+  "note": "from above, roof off (north up)"
+ }
+]

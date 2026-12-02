@@ -1,0 +1,134 @@
+{
+ "pieces": {
+  "P01-C": {
+   "render_tris": 29999,
+   "collision_tris": 2470,
+   "within_0_10_m": 1.0,
+   "distance_m_p50_p95_max": [
+    0.006,
+    0.031,
+    0.1
+   ]
+  },
+  "P01-E": {
+   "render_tris": 30000,
+   "collision_tris": 2470,
+   "within_0_10_m": 0.9893,
+   "distance_m_p50_p95_max": [
+    0.005,
+    0.057,
+    0.205
+   ]
+  },
+  "P01-FLOOR": {
+   "render_tris": 29999,
+   "collision_tris": 2470,
+   "within_0_10_m": 1.0,
+   "distance_m_p50_p95_max": [
+    0.001,
+    0.01,
+    0.036
+   ]
+  },
+  "P01-N": {
+   "render_tris": 30000,
+   "collision_tris": 2469,
+   "within_0_10_m": 0.9982,
+   "distance_m_p50_p95_max": [
+    0.005,
+    0.042,
+    0.181
+   ]
+  },
+  "P01-NE": {
+   "render_tris": 30000,
+   "collision_tris": 2469,
+   "within_0_10_m": 0.9867,
+   "distance_m_p50_p95_max": [
+    0.008,
+    0.062,
+    0.233
+   ]
+  },
+  "P01-NW": {
+   "render_tris": 30000,
+   "collision_tris": 2469,
+   "within_0_10_m": 0.9792,
+   "distance_m_p50_p95_max": [
+    0.008,
+    0.07,
+    0.265
+   ]
+  },
+  "P01-ROOF": {
+   "render_tris": 59999,
+   "collision_tris": 2470,
+   "within_0_10_m": 0.2228,
+   "distance_m_p50_p95_max": [
+    0.301,
+    1.022,
+    1.988
+   ]
+  },
+  "P01-S": {
+   "render_tris": 29999,
+   "collision_tris": 2469,
+   "within_0_10_m": 0.991,
+   "distance_m_p50_p95_max": [
+    0.006,
+    0.051,
+    0.347
+   ]
+  },
+  "P01-SE": {
+   "render_tris": 29999,
+   "collision_tris": 2469,
+   "within_0_10_m": 0.982,
+   "distance_m_p50_p95_max": [
+    0.005,
+    0.067,
+    0.281
+   ]
+  },
+  "P01-SW": {
+   "render_tris": 29999,
+   "collision_tris": 2469,
+   "within_0_10_m": 0.9828,
+   "distance_m_p50_p95_max": [
+    0.006,
+    0.07,
+    0.344
+   ]
+  },
+  "P01-W": {
+   "render_tris": 29999,
+   "collision_tris": 2469,
+   "within_0_10_m": 0.9802,
+   "distance_m_p50_p95_max": [
+    0.007,
+    0.068,
+    0.278
+   ]
+  }
+ },
+ "walking": {
+  "walkable_cells": 5230,
+  "within_5_cm": 0.9719,
+  "height_diff_m_p50_p98_max": [
+   0.005,
+   0.083,
+   7.48
+  ],
+  "cells_walkable_on_render_but_not_on_collision": 26,
+  "cells_walkable_on_collision_but_not_on_render": 70
+ },
+ "rule": {
+  "max_tris": 2500,
+  "surface_fit_m": 0.1,
+  "walk_m": 0.05,
+  "method": "render mesh welded at texture seams (1.5 cm), then decimated by MeshLab quadric edge collapse with up-facing surfaces below 2 m weighted 25x and wall feet below 2 m 4x; no UVs or materials"
+ },
+ "all_within_budget": true,
+ "surface_fit_pass": false,
+ "walking_pass": false
+}
