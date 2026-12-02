@@ -80,6 +80,8 @@ The user wrote this process for Area 1, so convert it to the plate in hand. Its 
   - grow each wall piece's height (at most 1.25×) to meet it.
 
   Score a missing roof over a wall far above a gap (6×): raising the walls closes gaps, but can't add roof.
+
+  **Keep the sky hole where the art has it.** Turn only for a clear gain in coverage (3 points or more), and only if the plate camera still sees the hole's opening in its underside, not the top of its shaft. Plate 01's 270° turn covered 2 points more wall, but its rim hid the hole from the plate camera, and the render read 10 L darker than the art.
 - **Measure what the player can see out of.** A transparent-film render from the plate camera gives the void share of the frame (Plate 01: 3.3% → 0.3%). A ray leak test from walkable points finds slots in walls and gaps in the roof (`plate01_kit_leaks.py`).
 - **Choose the light by scoring.** Render light variants of the plate camera in one session and score each against the art by region (Lab difference per plan surface). The look that wins by eye can lose by region.
 - **Walk grids must see under overhangs.** Casting down from above makes an arch read as wall. Also probe from below the head height, and keep ground that faces up with 1.8 m of headroom. Inside a closed wall shell the first hit faces down, so walls stay walls.

@@ -246,17 +246,38 @@ if rf is not None and '--keep-roof' not in sys.argv:
                 gm = float(np.nanmedian(np.clip(U1 - T5, 0, None)[I5])); nr = float(np.isnan(U1[I5]).mean()); sc5 = gm + 6.0 * nr   # the wall raise can close a gap, not a missing roof
                 if tb is None or sc5 < tb[0]: tb = (sc5, f5, float(dz5), turn5, sa_, sb_, s0_, gm, nr)
         if tb:
-            turns5[turn5] = {'score': round(tb[0], 3), 'gap_median_m': round(tb[7], 2), 'no_roof_over_wall_faces': round(tb[8], 3)}
-            if best5 is None or tb[0] < best5[0]: best5 = tb
+            turns5[turn5] = {'score': round(tb[0], 3), 'gap_median_m': round(tb[7], 2), 'no_roof_over_wall_faces': round(tb[8], 3), '_cand': tb}
+    # the plate camera must still see the sky hole, as the painting does: of the turns whose seat keeps at least 70% of the hole in sight and in frame, the best score wins
+    MC5 = CAMLIB.blender_params(MC0); cols5 = [Vector(c_[:3]) for c_ in MC5['matrix_cols']]; CP5 = Vector(CAM0); th5 = 18.0 / MC5['lens']; asp5 = 1376 / 768
+    def seat_matrix(c_):
+        _, f_, dz_, t_, sa_, sb_, s0_ = c_[:7]; n_ = Vector((-sa_, -sb_, 1.0)).normalized(); R_ = n_.rotation_difference(Vector((0, 0, 1))).to_matrix().to_4x4(); P_ = Vector((hx5, hy5, s0_))
+        return Matrix.Translation((0, 0, dz_)) @ Matrix.Translation(P_) @ Matrix.Diagonal((f_, f_, 1.0, 1.0)) @ R_ @ Matrix.Translation(-P_) @ TURN(t_) @ M_fit, n_
+    def hole_in_view():   # the hole's opening in the underside (what the camera sees from the room): in frame, and not hidden by the roof's own lobes
+        hx_, hy_, hr_, _ = find_hole(rf); RV_ = mesh_arrays(rf)[0]; rr_ = np.hypot(RV_[:, 0] - hx_, RV_[:, 1] - hy_); ring_ = (rr_ > hr_) & (rr_ < hr_ + 1.0)
+        zo_ = float(np.percentile(RV_[ring_, 2], 10)) if ring_.any() else float(RV_[:, 2].min()); ht_ = zo_ - 0.1   # just under the opening
+        RB_ = bvh_of([rf]); seen = 0; pts = [(0.0, 0.0)] + [(0.6 * hr_ * math.cos(a_), 0.6 * hr_ * math.sin(a_)) for a_ in np.linspace(0, 2 * math.pi, 12, endpoint=False)]
+        for ox, oy in pts:
+            q_ = Vector((hx_ + ox, hy_ + oy, ht_)); d_ = q_ - CP5; h_ = RB_.ray_cast(CP5, d_.normalized(), d_.length - 0.05)
+            if h_[0] is None: seen += 1
+        v_ = Vector((hx_, hy_, ht_)) - CP5; zc = -v_.dot(cols5[2]); nx_ = (v_.dot(cols5[0]) / zc) / th5 - 2 * MC5['shift_x']; ny_ = (v_.dot(cols5[1]) / zc) / (th5 / asp5) - 2 * MC5['shift_y'] * asp5
+        return seen / len(pts), (zc > 0 and abs(nx_) < 0.95 and abs(ny_) < 0.92), round(ny_, 3)
+    for t_, d_ in sorted(turns5.items(), key=lambda kv: kv[1]['score']):
+        rf.matrix_world = seat_matrix(d_['_cand'])[0]; bpy.context.view_layer.update(); vis_, inf_, ny_ = hole_in_view()
+        d_['plate_camera_sees_hole'] = round(vis_, 2); d_['hole_in_frame'] = bool(inf_); d_['hole_frame_y'] = ny_
+    # the fitted orientation puts the hole where the painting has it; another turn wins only if it covers clearly more wall (3 points) and keeps the hole in view
+    best5 = turns5[0]['_cand'] if 0 in turns5 else None
+    for t_, d_ in sorted(turns5.items(), key=lambda kv: kv[1]['score']):
+        if t_ and 0 in turns5 and d_['plate_camera_sees_hole'] >= 0.7 and d_['hole_in_frame'] and turns5[0]['no_roof_over_wall_faces'] - d_['no_roof_over_wall_faces'] >= 0.03:
+            best5 = d_['_cand']; break
+    for d_ in turns5.values(): d_.pop('_cand', None)
     rf.matrix_world = M_fit; bpy.context.view_layer.update()
     if best5:
-        _, f5, dz5, turn5, sa5, sb5, s05 = best5[:7]; nrm5 = Vector((-sa5, -sb5, 1.0)).normalized(); R5 = nrm5.rotation_difference(Vector((0, 0, 1))).to_matrix().to_4x4(); P5 = Vector((hx5, hy5, s05))
-        rf.matrix_world = Matrix.Translation((0, 0, dz5)) @ Matrix.Translation(P5) @ Matrix.Diagonal((f5, f5, 1.0, 1.0)) @ R5 @ Matrix.Translation(-P5) @ TURN(turn5) @ M_fit
+        _, f5, dz5, turn5 = best5[:4]; M5, nrm5 = seat_matrix(best5); rf.matrix_world = M5
         bpy.context.view_layer.update(); after_ = seal_stats(*seal_grids(rf))
         fits['P01-ROOF']['seated_on_walls'] = {'quarter_turn_deg': turn5, 'levelled_deg': round(math.degrees(math.acos(max(-1.0, min(1.0, nrm5.z)))), 2), 'grown_xy': f5, 'lowered_m': round(-dz5, 3),
                                                'before': before_, 'after': after_, 'turns_tried': turns5,
                                                'rule': 'each quarter turn about the sky hole, its underside levelled at the walls, grown at most 1.1x and lowered until the gap to the wall tops '
-                                                       '(plus six times the share of wall faces with no roof: the wall raise closes gaps, not missing roof) is least while the plate camera keeps 0.45 m under the ceiling and the room 5.9 m'}
+                                                       '(plus six times the share of wall faces with no roof: the wall raise closes gaps, not missing roof) is least; the fitted orientation stays unless another turn covers 3 points more wall and keeps 70% of the opening of the hole in the sight and frame of the plate camera, while the plate camera keeps 0.45 m under the ceiling and the room 5.9 m'}
         log('roof seated on the walls', json.dumps(fits['P01-ROOF']['seated_on_walls'], default=float))
     # then each wall piece grows in height (about its floor) until most of its wall tops meet the roof, by a quarter at most: tops tucked under the roof are hidden
     if best5 and '--keep-walls' not in sys.argv:

@@ -4,6 +4,8 @@ This folder breaks the plate's 2D map into big structural chunks so you can gene
 
 ![contact sheet](Plate01_Map_Pieces_Contact_Sheet.jpg)
 
+**The assembled level** is in [`kit/`](kit/README.md). It's your 10 Tripo models of these pieces (`tripo_in/`), adjusted onto the map, with the one floor (`floor/`), the dressing (`dressing/`) and the light. Open issues are in [`kit/REVIEW_NOTES.md`](kit/REVIEW_NOTES.md).
+
 ## How the map is cut
 
 The 2D map is redrawn from `paper/shapes.json`. It has the same geometry as `Foundation/Plan/Plan_Detail.png` and the paper map sheet S1, without the camera, rays and notes.

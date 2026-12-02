@@ -15,18 +15,17 @@ The ten GLBs in `../tripo_in/` are the structural map pieces as generated. This 
 ## The roof, seated on the walls
 
 As fitted, the roof's lowest point sat at 6 m, but that point was outside the walls. The shell was tilted, and at the walls' inner faces its underside started a median 3.44 m above the wall tops, so a band of void showed all round. The seat:
-- turns it a further 270° about the sky hole: of the four quarter turns, that one covers the walls best;
-- levels its underside at the walls (12.1°);
+- levels its underside at the walls (11.6°);
 - grows it 1.1× around the sky hole;
-- lowers it 1.5 m, as far as the plate camera (0.45 m under the ceiling) and a 5.9 m room allow;
-- then raises the wall pieces (P01-E 1.25×, P01-N 1.183×, P01-SW 1.25×, P01-W 1.25×, P01-NE 1.218×, P01-S 1.14×, P01-NW 1.22×).
+- lowers it 1.25 m, as far as the plate camera (0.45 m under the ceiling) and a 5.9 m room allow;
+- then raises the wall pieces (P01-E 1.25×, P01-N 1.244×, P01-SW 1.25×, P01-W 1.25×, P01-NE 1.192×, P01-S 1.221×, P01-NW 1.25×).
 
 | At the walls’ inner faces | As fitted | Seated |
 |---|---|---|
-| Gap from wall top to roof (m), 25th · 50th · 75th percentile | 1.51 · 3.44 · 4.73 | 0.0 · 0.02 · 0.98 |
-| Wall faces with no roof over them | 30% | 18% |
-| Ceiling over the floor (m), 1st · 50th percentile | 6.5 · 8.32 | 6.03 · 6.75 |
-| Plate-camera frame that sees out of the room | 7.0% | 0.0% |
+| Gap from wall top to roof (m), 25th · 50th · 75th percentile | 1.51 · 3.44 · 4.73 | 0.0 · 0.1 · 1.3 |
+| Wall faces with no roof over them | 30% | 21% |
+| Ceiling over the floor (m), 1st · 50th percentile | 6.5 · 8.32 | 6.28 · 6.97 |
+| Plate-camera frame that sees out of the room | 7.0% | 0.3% |
 
 What's left is where the roof model doesn't reach the walls at all, and where a wall top dips low (see `REVIEW_NOTES.md`). Adjusting can't close those.
 
@@ -36,14 +35,14 @@ What's left is where the roof model doesn't reach the walls at all, and where a 
 
 | Piece | Source GLB | Turn | Scale x × y × z | Stretch | Offset (m) | Raised to the roof | Tris | MB |
 |---|---|---|---|---|---|---|---|---|
-| P01-NW | `…-1679f785bede.glb` | 270° | 10.31 × 9.48 × 14.51 | 1.09 | +0.0, +0.6 | 1.22× | 30,000 | 1.5 |
-| P01-N | `…-3b0cf1bf264e.glb` | 270° | 7.46 × 8.95 × 15.11 | 1.20 | +0.0, +0.6 | 1.18× | 30,000 | 1.46 |
-| P01-NE | `…-5216abf2b4df.glb` | 180° | 9.73 × 8.92 × 14.86 | 1.09 | +0.0, +0.0 | 1.22× | 29,999 | 1.51 |
+| P01-NW | `…-1679f785bede.glb` | 270° | 10.31 × 9.48 × 14.87 | 1.09 | +0.0, +0.6 | 1.25× | 30,000 | 1.5 |
+| P01-N | `…-3b0cf1bf264e.glb` | 270° | 7.46 × 8.95 × 15.88 | 1.20 | +0.0, +0.6 | 1.24× | 30,000 | 1.46 |
+| P01-NE | `…-5216abf2b4df.glb` | 180° | 9.73 × 8.92 × 14.54 | 1.09 | +0.0, +0.0 | 1.19× | 30,000 | 1.51 |
 | P01-W | `…-b501f8fd0aa9.glb` | 269° | 9.53 × 8.00 × 14.69 | 1.19 | -0.9, -0.3 | 1.25× | 29,999 | 1.7 |
 | P01-C | `…-83dede545d14.glb` | 0° | 5.33 × 5.61 × 5.47 | 1.05 | +0.0, +0.0 | – | 29,999 | 1.83 |
 | P01-E | `…-dc063b17c9e1.glb` | 180° | 9.61 × 8.07 × 12.69 | 1.19 | +0.3, +0.3 | 1.25× | 30,000 | 1.43 |
 | P01-SW | `…-9adb889b7ad0.glb` | 0° | 9.82 × 9.82 × 13.40 | 1.00 | +0.0, +0.0 | 1.25× | 29,999 | 1.47 |
-| P01-S | `…-48b99f3d04af.glb` | 90° | 8.54 × 9.32 × 15.01 | 1.09 | +0.0, -0.3 | 1.14× | 30,000 | 1.72 |
+| P01-S | `…-48b99f3d04af.glb` | 90° | 8.54 × 9.32 × 16.07 | 1.09 | +0.0, -0.3 | 1.22× | 29,999 | 1.72 |
 | P01-SE | `…-54352f8c737a.glb` | 90° | 9.78 × 10.21 × 10.42 | 1.04 | -0.3, +0.0 | – | 29,999 | 1.41 |
 | P01-ROOF | `…-f6340a5559c5.glb` | 123° | 25.51 × 28.06 × 11.90 | 1.10 | +0.3, +1.5 | levelled, see below | 29,999 | 1.32 |
 
@@ -53,7 +52,7 @@ What's left is where the roof model doesn't reach the walls at all, and where a 
 
 ## Leak test
 
-`leaks.json` and `renders/leaks_over_map.png` come from `plate01_kit_leaks.py`. From 116 walkable points it casts 62,640 level rays (1, 2.5 and 4.5 m up) and 33,408 upward rays. Of these, **238 level rays and 315 upward rays leave the room** other than through the sky hole.
+`leaks.json` and `renders/leaks_over_map.png` come from `plate01_kit_leaks.py`. From 117 walkable points it casts 63,180 level rays (1, 2.5 and 4.5 m up) and 33,696 upward rays. Of these, **225 level rays and 1237 upward rays leave the room** other than through the sky hole.
 Red circles on the map are wall gaps and blue squares are roof gaps. `renders/roof_seal_map.png` shows where the roof meets each wall.
 
 **Contacts.** For each dressing group, the gap between its lowest point and the kit beneath it: C1 +0.00 m, C2 +0.00 m, C3 +0.00 m, F1 -0.00 m, F2 +0.00 m, W1 +0.00 m, doll husk H1 +0.01 m, doll husk H2 +0.00 m. The roots hang from the sky hole by design. Nothing floats.
