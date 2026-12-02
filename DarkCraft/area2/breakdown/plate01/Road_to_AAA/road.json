@@ -1,0 +1,1014 @@
+{
+ "name": "Plate 01: the road to triple-A",
+ "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
+ "percent": 0,
+ "steps": [
+  {
+   "id": 1,
+   "phase": "Foundations",
+   "title": "Sharper textures",
+   "work": "Export each piece's colour map at 4096 from its 8K source (normal and roughness stay 2048).",
+   "accept": "Every structural piece's base colour is 4096 px. Texel density at least doubles on every piece (scorecard). The plate view is otherwise unchanged and the walk-through still loads.",
+   "needs": "here",
+   "status": "failed",
+   "attempts": [
+    {
+     "when": "2026-12-02 22:14 UTC",
+     "verdict": "FAIL",
+     "file": "verdicts/step_001_try_1.json",
+     "summary": "The ten Tripo pieces really do carry 4K colour cut from their 8K sources, with nothing else changed, and the walk-through loads. But texel density did not double on P01-FLOOR or P01-DRESSING. Both have larger colour sources than they ship, contrary to the evidence. On the ten pieces the visible sharpening is small and only shows within about 2 m."
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "phase": "Foundations",
+   "title": "Collision",
+   "work": "A simplified collision mesh per piece (at most 2,500 triangles).",
+   "accept": "95% of render-surface samples lie within 0.10 m of the collision. A walk grid from collision matches the render walk grid within 5 cm on 98% of walkable cells.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 3,
+   "phase": "Foundations",
+   "title": "LODs",
+   "work": "LOD1 (about 40%) and LOD2 (about 12%) per piece.",
+   "accept": "Mean surface deviation LOD1 at most 2 cm, LOD2 at most 8 cm. Triangle counts recorded.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 4,
+   "phase": "Foundations",
+   "title": "Lightmap UVs",
+   "work": "A second UV set (UV2) per piece for baked light.",
+   "accept": "UV2 present on every piece. 0% overlapping area. At least 55% of the UV square used.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 5,
+   "phase": "Foundations",
+   "title": "Navmesh",
+   "work": "A walkable navmesh from collision (agent radius 0.3 m, step 0.45 m, slope 45 degrees).",
+   "accept": "A path joins the spawn to the exit. Area within 5% of the reachable walk-grid area. No navmesh inside walls.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 6,
+   "phase": "Foundations",
+   "title": "Spawn and exit",
+   "work": "The N01 spawn on the heap and an R01 exit trigger in the passage, exported with the kit.",
+   "accept": "Spawn stands on walkable ground with at least 2.1 m headroom. The exit volume spans the passage. Path spawn to exit at most 25 m.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 7,
+   "phase": "Foundations",
+   "title": "R01 arch on the plan",
+   "work": "Move P01-E so its arch sits on the plan's R01.",
+   "accept": "Arch centre within 0.3 m of the plan (now about 1 m south). Seams E|NE and SE|E no worse by more than 0.2 m. Passage still walkable.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 8,
+   "phase": "Foundations",
+   "title": "Dressing materials fixed for glTF",
+   "work": "Export the hanging roots and clay-strata parts with valid texture coordinates.",
+   "accept": "No texture in P01-DRESSING points at a missing UV set. The roots show their texture in the walk-through.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 9,
+   "phase": "Structure",
+   "title": "Roof v2 concept",
+   "work": "A new roof concept image from the roof brief.",
+   "accept": "Rim follows the room outline as a flat seat ring, porous lobed underside, ragged crazed sky hole. Judged against the brief and the art's ceiling.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 10,
+   "phase": "Structure",
+   "title": "Roof v2 model",
+   "work": "The roof as a 3D model.",
+   "accept": "One through-hole (the sky hole), no other hole wider than 0.3 m, at least 6 underside cavities deeper than 0.5 m, colour maps at least 4K.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 11,
+   "phase": "Structure",
+   "title": "Roof v2 seated",
+   "work": "Fit and seat the new roof on the walls.",
+   "accept": "Wall faces with no roof over them at most 5% (now 21%). Median wall-top gap at most 0.1 m. Plate-camera void at most 0.1%.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 12,
+   "phase": "Structure",
+   "title": "Roof sealed",
+   "work": "Close every leak above the walls.",
+   "accept": "Upward leak rays at most 30 of about 33,700 (now 396), none over a wall top.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 13,
+   "phase": "Structure",
+   "title": "Sky hole like the art",
+   "work": "The hole's opening placed and sized like the art's.",
+   "accept": "From the plate camera, the opening's centroid within 3% of frame width of the art's sky opening, area within 25%.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 14,
+   "phase": "Structure",
+   "title": "Ceiling cavities",
+   "work": "The underside reads as the art's cavernous ceiling.",
+   "accept": "Side by side from the plate camera, the ceiling's hollows and lobes read like the art's (critic).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 15,
+   "phase": "Structure",
+   "title": "Roots on the new rim",
+   "work": "Re-hang the roots from the new hole rim.",
+   "accept": "Every strand's top within 5 cm of the rim. No strand passes through the roof.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 16,
+   "phase": "Structure",
+   "title": "P01-S v2 concept",
+   "work": "P01-S without its east side wall, the blind alcove kept.",
+   "accept": "Open floor along its east edge, alcove 3.4 x 2.6 x 1.6 m. Judged against the map piece.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 17,
+   "phase": "Structure",
+   "title": "P01-S v2 fitted",
+   "work": "Fit the new P01-S.",
+   "accept": "S|SE seam disagreement at most 1.0 m (now 6.7). No wall standing in the plan's open floor.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 18,
+   "phase": "Structure",
+   "title": "Arrival sightline",
+   "work": "Clear view from the heap to the exit.",
+   "accept": "From the heap top, at least 90% of the R01 opening is visible (sight-line test).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 19,
+   "phase": "Structure",
+   "title": "West wall sealed",
+   "work": "Close the W|NW seam and its slot.",
+   "accept": "W|NW seam at most 0.5 m (now 1.7). Zero level leak rays (now 225).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 20,
+   "phase": "Structure",
+   "title": "NW|N seam",
+   "work": "Make P01-NW and P01-N meet.",
+   "accept": "Seam at most 0.5 m (now 1.6).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 21,
+   "phase": "Structure",
+   "title": "E|NE seam",
+   "work": "Make P01-E and P01-NE meet.",
+   "accept": "Seam at most 0.5 m (now 2.2).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 22,
+   "phase": "Structure",
+   "title": "SE|E seam",
+   "work": "Make P01-SE and P01-E meet.",
+   "accept": "Seam at most 0.5 m (now 1.8).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 23,
+   "phase": "Structure",
+   "title": "SW|W seam",
+   "work": "Make P01-SW and P01-W meet.",
+   "accept": "Seam at most 0.5 m (now 1.4).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 24,
+   "phase": "Structure",
+   "title": "SW|S seam",
+   "work": "Make P01-SW and P01-S meet.",
+   "accept": "Seam at most 0.5 m (now 1.3).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 25,
+   "phase": "Structure",
+   "title": "Seam faces",
+   "work": "No visible steps where pieces meet.",
+   "accept": "No step in a wall face larger than 0.3 m at any seam, in eight walking views (critic).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 26,
+   "phase": "Structure",
+   "title": "Bench at plan height",
+   "work": "The NE bench at the plan's +0.5 m.",
+   "accept": "Bench top 0.5 +/- 0.1 m along its run (now about 0.86).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 27,
+   "phase": "Structure",
+   "title": "R01 lip at plan height",
+   "work": "The lip at the plan's +0.3 m.",
+   "accept": "Lip 0.3 +/- 0.05 m (now 0.55).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 28,
+   "phase": "Structure",
+   "title": "Heap at plan height",
+   "work": "The heap's terraces up to the plan's +1.2 m.",
+   "accept": "Heap top 1.2 +/- 0.1 m (now 0.8).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 29,
+   "phase": "Structure",
+   "title": "Walls unstretched",
+   "work": "Walls at true proportions.",
+   "accept": "Every wall piece's height-to-width scale at most 1.2 (now up to 1.94), wall tops still meeting the roof.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 30,
+   "phase": "Structure",
+   "title": "P01-N v2",
+   "work": "Regenerate P01-N at true proportions.",
+   "accept": "Scale ratio at most 1.2, seams with neighbours at most 0.5 m.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 31,
+   "phase": "Structure",
+   "title": "P01-NE v2",
+   "work": "Regenerate P01-NE at true proportions.",
+   "accept": "Scale ratio at most 1.2, seams at most 0.5 m, bench at plan height.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 32,
+   "phase": "Structure",
+   "title": "P01-NW v2",
+   "work": "Regenerate P01-NW at true proportions.",
+   "accept": "Scale ratio at most 1.2, seams at most 0.5 m.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 33,
+   "phase": "Structure",
+   "title": "P01-W v2",
+   "work": "Regenerate P01-W at true proportions.",
+   "accept": "Scale ratio at most 1.2, seams at most 0.5 m.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 34,
+   "phase": "Structure",
+   "title": "P01-E v2",
+   "work": "Regenerate P01-E at true proportions.",
+   "accept": "Scale ratio at most 1.2, arch on the plan, lip at plan height.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 35,
+   "phase": "Structure",
+   "title": "P01-SW v2",
+   "work": "Regenerate P01-SW at true proportions, outcrop kept.",
+   "accept": "Scale ratio at most 1.2, seams at most 0.5 m.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 36,
+   "phase": "Structure",
+   "title": "P01-SE v2",
+   "work": "Regenerate P01-SE at true proportions.",
+   "accept": "Scale ratio at most 1.2, seams at most 0.5 m.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 37,
+   "phase": "Structure",
+   "title": "Heap v2 concept",
+   "work": "A mound of white porcelain shards with gold seams, terraced to 1.2 m.",
+   "accept": "Reads like the art's heap, not a ring round a dais (critic against the art).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 38,
+   "phase": "Structure",
+   "title": "Heap v2 fitted",
+   "work": "Fit the new heap at plan size.",
+   "accept": "Footprint 4.4 m +/- 0.3, top 1.2 +/- 0.1 m.",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 39,
+   "phase": "Structure",
+   "title": "Husks on the new heap",
+   "work": "Drape the husks over the new heap like the art.",
+   "accept": "Bearing contact at most 2 cm, poses follow the slope (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 40,
+   "phase": "Structure",
+   "title": "Husk size",
+   "work": "Decide the husk size and match it to the art.",
+   "accept": "Husk length to heap width within 15% of the art's ratio.",
+   "needs": "your call",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 41,
+   "phase": "Surfaces",
+   "title": "One rock palette",
+   "work": "Bring every wall piece to one shared clay palette.",
+   "accept": "Each wall piece's median albedo within delta-E 5 of a target taken from the art's walls.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 42,
+   "phase": "Surfaces",
+   "title": "De-lit albedo",
+   "work": "Remove the shading baked into the colour maps.",
+   "accept": "Albedo brightness versus each mesh's own occlusion: correlation at most 0.2.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 43,
+   "phase": "Surfaces",
+   "title": "Seam colour",
+   "work": "No colour jump where pieces meet.",
+   "accept": "Mean delta-E across each seam at most 3.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 44,
+   "phase": "Surfaces",
+   "title": "Close-up detail",
+   "work": "A detail layer for walking distance.",
+   "accept": "Effective texel density at least 256 px/m on walls.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 45,
+   "phase": "Surfaces",
+   "title": "Strata read",
+   "work": "Horizontal clay strata on the walls as in the art.",
+   "accept": "Side by side with the art, the walls read as layered strata (critic).",
+   "needs": "new model",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 46,
+   "phase": "Surfaces",
+   "title": "Gold seams",
+   "work": "Kintsugi seams as gold metal with a faint glow.",
+   "accept": "Gold texels metallic at least 0.9, roughness at most 0.35, glow visible in dark areas.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 47,
+   "phase": "Surfaces",
+   "title": "Floor tone",
+   "work": "Keep your P01-SE floor pattern, match the art's floor value and colour.",
+   "accept": "Floor region within delta-E 6 of the art.",
+   "needs": "your call",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 48,
+   "phase": "Surfaces",
+   "title": "Crazed rims",
+   "work": "Fine crackle on the hole rim, the alcove lip and the shards.",
+   "accept": "Crackle visible at walking distance (critic against the art).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 49,
+   "phase": "Surfaces",
+   "title": "Ceiling material",
+   "work": "Porous clay with crackle on the roof underside.",
+   "accept": "Reads like the art's ceiling (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 50,
+   "phase": "Surfaces",
+   "title": "Heap porcelain",
+   "work": "White glaze with gold seams on the heap.",
+   "accept": "Reads like the art's shards (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 51,
+   "phase": "Surfaces",
+   "title": "Husk material",
+   "work": "Knitted or burlap husks with stitching like the art.",
+   "accept": "Reads like the art's dolls at walking distance (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 52,
+   "phase": "Surfaces",
+   "title": "Brass",
+   "work": "The wire frame as aged brass.",
+   "accept": "Metallic at least 0.9 on brass, reads as brass in the walk-through.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 53,
+   "phase": "Surfaces",
+   "title": "Candle wax",
+   "work": "Translucent wax and real flames.",
+   "accept": "Wax lets light through at the edges, flames emissive (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 54,
+   "phase": "Surfaces",
+   "title": "Fungus",
+   "work": "Amber translucent fungus with glow.",
+   "accept": "Matches the art's fungus colour within delta-E 8, glow visible.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 55,
+   "phase": "Surfaces",
+   "title": "Normal maps consistent",
+   "work": "One tangent-space convention across the kit.",
+   "accept": "No lighting inversion on any piece in a test render under a moving light.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 56,
+   "phase": "Surfaces",
+   "title": "Roughness and metal sane",
+   "work": "Physically sensible values everywhere.",
+   "accept": "Metallic at most 0.05 on clay, rock and porcelain.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 57,
+   "phase": "Surfaces",
+   "title": "Texture memory",
+   "work": "A texture budget for the room.",
+   "accept": "Total at most 512 MB block-compressed, recorded per piece.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 58,
+   "phase": "Surfaces",
+   "title": "Materials engine-ready",
+   "work": "One material per surface type, named for engine import.",
+   "accept": "Material list complete, no duplicates, every texture used.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 59,
+   "phase": "Dressing",
+   "title": "Shards round the heap",
+   "work": "Scatter porcelain shards round the heap like the art.",
+   "accept": "Density within 25% of the art's in the plate view.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 60,
+   "phase": "Dressing",
+   "title": "Shards at wall bases",
+   "work": "Shards along the wall bases and the bench.",
+   "accept": "Present where the art has them (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 61,
+   "phase": "Dressing",
+   "title": "Cobwebs",
+   "work": "Cobwebs where the art has them.",
+   "accept": "At least 4 visible in the plate view, at the art's places.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 62,
+   "phase": "Dressing",
+   "title": "Rubble and dust",
+   "work": "Small rubble and dust at wall bases.",
+   "accept": "Wall bases no longer meet the floor in a clean line (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 63,
+   "phase": "Dressing",
+   "title": "Candles as in the art",
+   "work": "Candle count and places from the art.",
+   "accept": "Every candle the art shows, within 0.5 m of its traced place.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 64,
+   "phase": "Dressing",
+   "title": "Wax drips",
+   "work": "Drips and puddles under the candles.",
+   "accept": "Present under every candle (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 65,
+   "phase": "Dressing",
+   "title": "Fungus clusters",
+   "work": "F1 and F2 at the art's sizes.",
+   "accept": "Cluster sizes within 20% of the art-derived sizes.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 66,
+   "phase": "Dressing",
+   "title": "Wire loom",
+   "work": "The W1 loom's strands and pegs as in the art.",
+   "accept": "Strand count and layout match the art (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 67,
+   "phase": "Dressing",
+   "title": "Roots",
+   "work": "Root density and length as in the art.",
+   "accept": "Strand count within 25% of the art's, lengths within 25%.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 68,
+   "phase": "Dressing",
+   "title": "Alcove contents",
+   "work": "The alcove and niches dressed as in the art.",
+   "accept": "Matches the art (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 69,
+   "phase": "Dressing",
+   "title": "Soot and stains",
+   "work": "Soot above the candles, stains on the walls.",
+   "accept": "Present above every candle (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 70,
+   "phase": "Dressing",
+   "title": "Dust in the shaft",
+   "work": "Dust motes in the light shaft.",
+   "accept": "Visible in the shaft in the plate view (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 71,
+   "phase": "Dressing",
+   "title": "Prop sizes",
+   "work": "Every prop at its art-derived size.",
+   "accept": "Every prop within 10% of its art-derived size.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 72,
+   "phase": "Dressing",
+   "title": "Contacts",
+   "work": "Every prop sits properly.",
+   "accept": "No prop floating more than 1 cm or sunk more than 3 cm.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 73,
+   "phase": "Dressing",
+   "title": "Dressing budget",
+   "work": "Triangle and draw-call budget for the dressing.",
+   "accept": "Dressing at most 150k triangles and 60 draw calls.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 74,
+   "phase": "Dressing",
+   "title": "Dressing like the art",
+   "work": "Plate-view dressing pass.",
+   "accept": "Side by side, the dressing reads like the art (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 75,
+   "phase": "Dressing",
+   "title": "Dressing clear of the route",
+   "work": "Walking views read intentional.",
+   "accept": "Nothing blocks the golden path; no clutter in the walking views (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 76,
+   "phase": "Light",
+   "title": "Candle pools",
+   "work": "Warm candle light on the walls like the art.",
+   "accept": "Wall brightness near each candle within 6 L of the art.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 77,
+   "phase": "Light",
+   "title": "Shaft",
+   "work": "The beam's angle, width and brightness like the art.",
+   "accept": "Beam region within 6 L of the art; angle within 5 degrees.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 78,
+   "phase": "Light",
+   "title": "Sky opening",
+   "work": "Sky brightness and bloom like the art.",
+   "accept": "Sky opening region within 8 L of the art.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 79,
+   "phase": "Light",
+   "title": "Fungus light",
+   "work": "Light pools round the fungus.",
+   "accept": "Pools visible, fungus regions within 8 L of the art.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 80,
+   "phase": "Light",
+   "title": "Walls lit like the art",
+   "work": "Wall light by region.",
+   "accept": "Every wall region within 6 L of the art (now -6 to -12).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 81,
+   "phase": "Light",
+   "title": "Floor lit like the art",
+   "work": "Floor light.",
+   "accept": "Floor region within 6 L of the art (now about +9).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 82,
+   "phase": "Light",
+   "title": "Heap lit like the art",
+   "work": "Heap light.",
+   "accept": "Heap region within 5 L of the art.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 83,
+   "phase": "Light",
+   "title": "Grade",
+   "work": "Colour grade.",
+   "accept": "Frame mean colour within delta-E 4 of the art.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 84,
+   "phase": "Light",
+   "title": "Contrast and vignette",
+   "work": "Contrast and vignette like the art.",
+   "accept": "Luminance histogram within 10% of the art (earth mover distance on L).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 85,
+   "phase": "Light",
+   "title": "Haze",
+   "work": "Depth haze like the art.",
+   "accept": "Far-wall contrast within 15% of the art (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 86,
+   "phase": "Light",
+   "title": "Contact shadows",
+   "work": "Occlusion at wall bases and under props.",
+   "accept": "Visible contact shadows (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 87,
+   "phase": "Light",
+   "title": "Engine lighting spec",
+   "work": "Baked-light settings, light list and probes, exported.",
+   "accept": "Spec file complete; lights match the renders.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 88,
+   "phase": "Play and engine",
+   "title": "Golden path",
+   "work": "A bot walks spawn to exit.",
+   "accept": "Reaches the exit with no stuck point, in at most 20 s at walking speed.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 89,
+   "phase": "Play and engine",
+   "title": "Coverage",
+   "work": "Every walkable cell checked.",
+   "accept": "Every walkable cell reachable or deliberately blocked, with a report.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 90,
+   "phase": "Play and engine",
+   "title": "No invisible walls",
+   "work": "Collision against render.",
+   "accept": "No collision where nothing is drawn; no drawn floor without collision.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 91,
+   "phase": "Play and engine",
+   "title": "Headroom",
+   "work": "Clearance along the route.",
+   "accept": "At least 2.1 m headroom along the whole golden path.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 92,
+   "phase": "Play and engine",
+   "title": "The exit reads",
+   "work": "Landmarking.",
+   "accept": "From the spawn, the exit lies within 30 degrees of the forward view and is lit.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 93,
+   "phase": "Play and engine",
+   "title": "Performance",
+   "work": "Room budget.",
+   "accept": "At the plate camera: at most 500k visible triangles and 200 draw calls.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 94,
+   "phase": "Play and engine",
+   "title": "LOD transitions",
+   "work": "No popping.",
+   "accept": "Flythrough frames show no visible popping (critic).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 95,
+   "phase": "Play and engine",
+   "title": "glTF valid",
+   "work": "Validator clean.",
+   "accept": "0 errors across every kit file.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 96,
+   "phase": "Play and engine",
+   "title": "Naming and pivots",
+   "work": "Engine conventions.",
+   "accept": "Names, pivots and folders follow one documented convention.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 97,
+   "phase": "Sign-off",
+   "title": "Colour match",
+   "work": "Plate camera against the art.",
+   "accept": "Region-weighted delta-E at most 6 (now about 10).",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 98,
+   "phase": "Sign-off",
+   "title": "Structure match",
+   "work": "Edges against the art through the overlay.",
+   "accept": "Edge overlap with the art at least 0.6.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 99,
+   "phase": "Sign-off",
+   "title": "Blind panel",
+   "work": "Three fresh critics compare the render with the art.",
+   "accept": "All three judge it the same scene at AAA quality.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  },
+  {
+   "id": 100,
+   "phase": "Sign-off",
+   "title": "AAA sign-off",
+   "work": "Final review set and archive.",
+   "accept": "A fresh critic signs off the walking views, the GIF and the archive.",
+   "needs": "here",
+   "status": "pending",
+   "attempts": []
+  }
+ ]
+}

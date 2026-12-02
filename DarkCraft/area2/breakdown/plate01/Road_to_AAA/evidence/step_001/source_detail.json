@@ -1,0 +1,4 @@
+{"what": "How much fine detail the 8K source colour maps (Map_Pieces/tripo_in/*.glb) hold. For three sources: RMS (0-255 grey levels) of the difference between the original 8K map and the map downsampled to 2K or 4K and back up; 'total' is the RMS difference against a 512 px version (all fine detail).",
+ "pieces": [{"source": "...63b17c9e1.glb (P01-E)", "lost_at_2K": 1.53, "lost_at_4K": 0.81, "total_fine_detail": 4.69},
+            {"source": "...40a5559c5.glb (P01-ROOF)", "lost_at_2K": 0.85, "lost_at_4K": 0.53, "total_fine_detail": 2.85},
+            {"source": "...cf1bf264e.glb (P01-N)", "lost_at_2K": 1.27, "lost_at_4K": 0.64, "total_fine_detail": 4.07}]}

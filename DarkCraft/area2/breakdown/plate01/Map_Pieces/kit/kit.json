@@ -39,7 +39,7 @@
   "P01-E": {
    "glb": "kit/P01-E.glb",
    "tris": 30000,
-   "mb": 1.43,
+   "mb": 1.86,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
    "rotation_deg": 179.9,
@@ -88,7 +88,7 @@
   "P01-ROOF": {
    "glb": "kit/P01-ROOF.glb",
    "tris": 59999,
-   "mb": 1.99,
+   "mb": 2.43,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
    "rotation_deg": 123.12,
@@ -222,7 +222,7 @@
   "P01-N": {
    "glb": "kit/P01-N.glb",
    "tris": 30000,
-   "mb": 1.46,
+   "mb": 1.91,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 3,
    "rotation_deg": 270.0,
@@ -271,7 +271,7 @@
   "P01-SW": {
    "glb": "kit/P01-SW.glb",
    "tris": 29999,
-   "mb": 1.47,
+   "mb": 1.98,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 3,
    "rotation_deg": 359.98,
@@ -320,7 +320,7 @@
   "P01-W": {
    "glb": "kit/P01-W.glb",
    "tris": 29999,
-   "mb": 1.7,
+   "mb": 2.31,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 2,
    "rotation_deg": 269.28,
@@ -369,7 +369,7 @@
   "P01-C": {
    "glb": "kit/P01-C.glb",
    "tris": 29999,
-   "mb": 1.83,
+   "mb": 2.66,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 0,
    "rotation_deg": 0.01,
@@ -417,7 +417,7 @@
   "P01-NE": {
    "glb": "kit/P01-NE.glb",
    "tris": 30000,
-   "mb": 1.51,
+   "mb": 2.05,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 2,
    "rotation_deg": 180.06,
@@ -466,7 +466,7 @@
   "P01-S": {
    "glb": "kit/P01-S.glb",
    "tris": 29999,
-   "mb": 1.72,
+   "mb": 2.24,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
    "rotation_deg": 90.03,
@@ -515,7 +515,7 @@
   "P01-NW": {
    "glb": "kit/P01-NW.glb",
    "tris": 30000,
-   "mb": 1.5,
+   "mb": 1.97,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 3,
    "rotation_deg": 270.24,
@@ -564,7 +564,7 @@
   "P01-SE": {
    "glb": "kit/P01-SE.glb",
    "tris": 29999,
-   "mb": 1.41,
+   "mb": 1.88,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 0,
    "rotation_deg": 89.94,

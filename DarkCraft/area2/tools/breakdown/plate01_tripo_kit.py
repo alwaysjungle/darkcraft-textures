@@ -514,6 +514,19 @@ for y in MP.YS[1:-1]: d.line([(0, MP.px(0, y)[1] * k_), (top.size[0], MP.px(0, y
 base.convert('RGB').save(os.path.join(RND, 'fit_over_map.png'))
 
 # ------------------------------------------------------------------ game kit: per-piece GLBs in plan coordinates, decimated, 2K textures
+def feeds_base_color(n, depth=4):
+    """True when an image node's colour reaches a shader's Base Color input, directly or through a few mix or colour nodes."""
+    if n.type != 'TEX_IMAGE': return False
+    frontier = [n]
+    for _ in range(depth):
+        nxt = []
+        for nd in frontier:
+            for out in nd.outputs:
+                for l in out.links:
+                    if l.to_socket.name == 'Base Color': return True
+                    nxt.append(l.to_node)
+        frontier = nxt
+    return False
 kit = {}
 for pid, o in objs.items():
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
@@ -524,7 +537,9 @@ for pid, o in objs.items():
         dm = o.modifiers.new('budget', 'DECIMATE'); dm.ratio = bud_ / n0; bpy.ops.object.modifier_apply(modifier=dm.name)
     for m in o.data.materials:
         for n in (m.node_tree.nodes if m and m.node_tree else []):
-            lim_ = 4096 if pid == 'P01-FLOOR' else TEX   # the one floor spans 19 m: it keeps 4K
+            # colour maps keep 4K (road step 1: the 8K sources were cut to 2K, 68-98 px/m on the walls); normal and roughness stay at TEX.
+            # The one floor spans 19 m: all its maps keep 4K.
+            lim_ = 4096 if (pid == 'P01-FLOOR' or feeds_base_color(n)) else TEX
             if n.type == 'TEX_IMAGE' and n.image and max(n.image.size) > lim_: n.image.scale(lim_, lim_)
     path = os.path.join(OUT, f'{pid}.glb')
     bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_apply=True)
