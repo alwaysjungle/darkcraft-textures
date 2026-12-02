@@ -519,8 +519,9 @@ for pid, o in objs.items():
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     n0 = sum(len(pg.vertices) - 2 for pg in o.data.polygons)
-    if n0 > BUDGET:
-        dm = o.modifiers.new('budget', 'DECIMATE'); dm.ratio = BUDGET / n0; bpy.ops.object.modifier_apply(modifier=dm.name)
+    bud_ = 2 * BUDGET if pid == 'P01-ROOF' else BUDGET   # the roof spans the room: at 30k its thin shell decimates to pinholes the leak test sees
+    if n0 > bud_:
+        dm = o.modifiers.new('budget', 'DECIMATE'); dm.ratio = bud_ / n0; bpy.ops.object.modifier_apply(modifier=dm.name)
     for m in o.data.materials:
         for n in (m.node_tree.nodes if m and m.node_tree else []):
             lim_ = 4096 if pid == 'P01-FLOOR' else TEX   # the one floor spans 19 m: it keeps 4K
@@ -542,7 +543,7 @@ if dm_objs:   # the dressing as one GLB, placed (the candle and fungus lights ar
     kit['P01-DRESSING'] = {'glb': os.path.relpath(path, MPD), 'mb': round(os.path.getsize(path) / 1e6, 2), 'groups': dress_log,
                            'lights': [{'name': o.name, 'type': o.data.type, 'energy_w': round(o.data.energy, 1), 'at': [round(v, 2) for v in o.location]} for obs in DRESS.values() for o in obs if o.type == 'LIGHT']}
 if 'KB' in dir():   # a walk grid for the browser viewer: ground height every 0.25 m (the roof left out); above 1.6 m is wall
-    WG = {'x0': 0.0, 'y0': 0.0, 'cell': 0.25, 'nx': 97, 'ny': 97, 'note': 'ground z per cell, row-major from (x0, y0) going east then north; null = no ground; above 1.6 m = wall (under an overhang the ground below counts when it faces up with 1.8 m headroom)', 'h': []}
+    WG = {'x0': 0.0, 'y0': 0.0, 'cell': 0.25, 'nx': 97, 'ny': 97, 'note': 'ground z per cell, row-major from (x0, y0) going east then north; null = no ground; above 1.6 m = wall (under an overhang the ground below counts when it faces up with 1.8 m headroom and the sides round it face in, not away as inside a wall shell)', 'h': []}
     for j_ in range(WG['ny']):
         for i_ in range(WG['nx']):
             x_, y_ = WG['x0'] + (i_ + 0.5) * WG['cell'], WG['y0'] + (j_ + 0.5) * WG['cell']; hit_ = KB.ray_cast(Vector((x_, y_, 12.0)), Vector((0, 0, -1)), 30.0)
@@ -551,7 +552,12 @@ if 'KB' in dir():   # a walk grid for the browser viewer: ground height every 0.
                 lo_ = KB.ray_cast(Vector((x_, y_, 2.2)), Vector((0, 0, -1)), 5.0)
                 if lo_[0] is not None and lo_[1].z > 0.5 and lo_[0].z < 1.6:
                     up_ = KB.ray_cast(lo_[0] + Vector((0, 0, 0.05)), Vector((0, 0, 1)), 1.8)
-                    if up_[0] is None: g_ = lo_[0].z
+                    if up_[0] is None:   # inside an open-bottomed wall shell the sides face away (back faces); under an arch they face in
+                        o_ = lo_[0] + Vector((0, 0, 1.0)); n_hit = n_back = 0
+                        for a_ in range(0, 360, 45):
+                            d_ = Vector((math.cos(math.radians(a_)), math.sin(math.radians(a_)), 0.0)); h2_ = KB.ray_cast(o_, d_, 6.0)
+                            if h2_[0] is not None: n_hit += 1; n_back += h2_[1].dot(d_) > 0
+                        if n_hit == 0 or n_back / n_hit < 0.5: g_ = lo_[0].z
             WG['h'].append(round(g_, 2) if g_ is not None else None)
     json.dump(WG, open(os.path.join(OUT, 'walk_grid.json'), 'w'), separators=(',', ':'))
 json.dump({'plate': 1, 'room': 'Shard Fall', 'units': 'metres', 'floor_z': 0.0, 'plan_datum_z': -60.0, 'wall_top_z': WALL_TOP, 'budget_tris_per_piece': BUDGET, 'texture_px': TEX,

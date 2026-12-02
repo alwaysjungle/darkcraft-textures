@@ -46,7 +46,7 @@ What's left is where the roof model doesn't reach the walls at all, and where a 
 | P01-SW | `…-9adb889b7ad0.glb` | 0° | 9.82 × 9.82 × 13.40 | 1.00 | +0.0, +0.0 | 1.25× | 29,999 | 1.47 |
 | P01-S | `…-48b99f3d04af.glb` | 90° | 8.54 × 9.32 × 16.07 | 1.09 | +0.0, -0.3 | 1.22× | 29,999 | 1.72 |
 | P01-SE | `…-54352f8c737a.glb` | 90° | 9.78 × 10.21 × 10.42 | 1.04 | -0.3, +0.0 | – | 29,999 | 1.41 |
-| P01-ROOF | `…-f6340a5559c5.glb` | 123° | 25.51 × 28.06 × 11.90 | 1.10 | +0.3, +1.5 | seated, see above | 29,999 | 1.32 |
+| P01-ROOF | `…-f6340a5559c5.glb` | 123° | 25.51 × 28.06 × 11.90 | 1.10 | +0.3, +1.5 | seated, see above | 59,999 | 1.99 |
 
 **Floor:** pieces alone leave 8.87 m² of the room's floor open, and the one floor covers it. Floor covered twice by pieces: 67.17 m² (overlaps).
 
@@ -54,7 +54,7 @@ What's left is where the roof model doesn't reach the walls at all, and where a 
 
 ## Leak test
 
-`leaks.json` and `renders/leaks_over_map.png` come from `plate01_kit_leaks.py`. From 117 walkable points it casts 63,180 level rays (1, 2.5 and 4.5 m up) and 33,696 upward rays. Of these, **225 level rays and 1237 upward rays leave the room** other than through the sky hole.
+`leaks.json` and `renders/leaks_over_map.png` come from `plate01_kit_leaks.py`. From 117 walkable points it casts 63,180 level rays (1, 2.5 and 4.5 m up) and 33,696 upward rays. Of these, **225 level rays and 396 upward rays leave the room** other than through the sky hole.
 Red circles on the map are wall gaps and blue squares are roof gaps. `renders/roof_seal_map.png` shows where the roof meets each wall.
 
 **Contacts.** For each dressing group, the gap between its lowest point and the kit beneath it: C1 +0.00 m, C2 +0.00 m, C3 +0.00 m, F1 -0.00 m, F2 +0.00 m, W1 +0.00 m, doll husk H1 +0.01 m, doll husk H2 +0.00 m. The roots hang from the sky hole by design. Nothing floats.
@@ -72,7 +72,7 @@ The light follows the painting: daylight down the sky hole, a visible shaft onto
 
 ## Using the kit
 
-- **The files.** Each `P01-*.glb` is decimated to 30,000 triangles with 2048 px textures (the floor keeps 4096) and is already placed. Import them all into Blender or an engine and the plate assembles itself.
+- **The files.** Each `P01-*.glb` is decimated to 30,000 triangles with 2048 px textures and is already placed. The roof keeps 60,000 triangles and the floor keeps 4096 px, because each spans the whole room. Import them all into Blender or an engine and the plate assembles itself.
 - **Coordinates.** Units are metres. x is east and y is north in the plan, the floor is at 0 (the plan datum is −60), and glTF is Y-up.
 - **The record.** `kit.json` records every transform, the fit scores, the roof seat and the seam and coverage checks. `walk_grid.json` holds the ground height every 0.25 m for walking.
 - **The views.** `renders/` holds the plate camera, two walking-height views, the aerial and exploded views, the fit on the map and the seal and leak maps.

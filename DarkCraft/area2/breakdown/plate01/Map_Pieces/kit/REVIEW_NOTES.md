@@ -7,7 +7,7 @@ You asked me to finish the level and then polish it without stopping, noting iss
 1. **The walk-through:** [Shard Fall Walkthrough](https://claude.ai/artifact/6LM2kQX3TPkAqFf1QjAn1V). It's a browser viewer of the assembled level. It's private to you; share it from its Share menu.
    - Views: the plate camera (matched to the painting), an aerial, and two walking-height views.
    - Toggles: roof, dressing and the mini-map.
-   - Walk mode: WASD on desktop, following the floor, heap and bench and stopping at walls.
+   - Walk mode: WASD on desktop. It follows the floor, heap and bench, takes steps up to 0.55 m and slopes up to 60°, and stops at walls. You can walk out through the R01 arch along its passage.
    - **Art overlay:** lays the painting over the plate camera view, with an opacity slider. The camera is the one matched to the art, so you can judge the match directly.
    - A mini-map shows where you are and which way you face.
    - The same page is in `viewer/index.html`.
@@ -27,7 +27,7 @@ You asked me to finish the level and then polish it without stopping, noting iss
   - two husks on the heap.
 - **Light:** daylight down the sky hole, a visible shaft onto the heap, candle pools, fungus glow and a low warm bounce. Everything else stays dark, as in the painting.
 - **Game kit:** one GLB per piece, plus the floor and the dressing.
-  - 30k triangles each, 2K textures; the floor keeps 4K.
+  - 30k triangles each, 2K textures. The roof keeps 60k triangles and the floor keeps 4K, because each spans the room.
   - `kit.json` holds every transform. `walk_grid.json` holds the ground height for walking.
 
 ## Decisions I made without asking
@@ -71,7 +71,7 @@ You asked me to finish the level and then polish it without stopping, noting iss
 ## Open issues for you
 
 1. **The roof model can't seal the room by adjustment alone.**
-   - Even seated, 21% of the walls' inner faces have no roof over them. 1,237 of 33,696 upward leak rays still leave the room other than through the sky hole, down from 3,500 as fitted.
+   - Even seated, 21% of the walls' inner faces have no roof over them. 396 of 33,696 upward leak rays still leave the room other than through the sky hole, down from 3,500 as fitted. 279 of them pass over the north-east and south-east wall tops.
    - The worst spot is the north-east corner (x 20–22, y 15–21), where the roof model doesn't reach the walls. See `renders/roof_seal_map.png`.
    - The plate camera barely sees it. In the walk-through, look up near those walls.
    - The real fix is a roof whose rim follows the room outline and rests flat on the wall tops. The prompt for that is in "A roof brief" below, if you want to regenerate P01-ROOF.

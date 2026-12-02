@@ -214,7 +214,7 @@ function stepWalk(dt) {
   if (fwd || side) {
     const old = camera.position.clone();
     walk.moveForward(fwd * sp); walk.moveRight(side * sp);
-    const ok = (x, z) => { const g = groundAt(x, -z); return g !== null && g - here < STEP && g < 1.6; };
+    const ok = (x, z) => { const g = groundAt(x, -z), d = Math.hypot(x - old.x, z - old.z); return g !== null && g - here < Math.min(STEP, 0.05 + 1.73 * d) && g < 1.6; };   // steps up to 0.55 m, slopes up to 60 degrees
     const n = camera.position.clone();
     if (!ok(n.x, n.z)) { camera.position.copy(old); if (ok(n.x, old.z)) camera.position.x = n.x; else if (ok(old.x, n.z)) camera.position.z = n.z; }
   }
@@ -243,7 +243,11 @@ function tick() {
   renderer.render(scene, camera); drawMini(); requestAnimationFrame(tick);
 }
 renderer.setSize(stage.clientWidth, stage.clientHeight, false); setView('plate'); tick();
-window.shardFall = {camera, orbit, setView, groundAt, look(pos, at) { exact = false; shift = [0, 0]; camera.position.copy(P(...pos)); orbit.target.copy(P(...at)); camera.lookAt(orbit.target); project(); }};   // for scripted review views from the console
+window.shardFall = {camera, orbit, setView, groundAt, look(pos, at) { exact = false; shift = [0, 0]; camera.position.copy(P(...pos)); orbit.target.copy(P(...at)); camera.lookAt(orbit.target); project(); },
+  walk(codes, seconds) {   // walk without pointer lock (for checks): hold the keys for the given time at 60 steps a second; returns where the walker ends
+    const was = walking; walking = true; codes.forEach(c => keys[c] = true); let path = [];
+    for (let i = 0; i < Math.round(seconds * 60); i++) { camera.updateMatrixWorld(); stepWalk(1 / 60); if (i % 30 === 0) path.push([+camera.position.x.toFixed(2), +(-camera.position.z).toFixed(2), +camera.position.y.toFixed(2)]); }
+    codes.forEach(c => keys[c] = false); walking = was; return path; }};   // for scripted review views and checks from the console
 Promise.all([
   fetch(BASE + 'kit.json').then(r => r.ok ? r.json() : null).catch(() => null),
   fetch(BASE + 'walk_grid.json').then(r => r.ok ? r.json() : null).catch(() => null)

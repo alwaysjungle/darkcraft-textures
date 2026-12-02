@@ -28,7 +28,7 @@
   "x": 11.76,
   "y": 11.62,
   "r": 2.35,
-  "top": 17.27
+  "top": 9.27
  },
  "heap_centre": {
   "x": 12.0,
@@ -87,8 +87,8 @@
   },
   "P01-ROOF": {
    "glb": "kit/P01-ROOF.glb",
-   "tris": 29999,
-   "mb": 1.32,
+   "tris": 59999,
+   "mb": 1.99,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
    "rotation_deg": 123.12,

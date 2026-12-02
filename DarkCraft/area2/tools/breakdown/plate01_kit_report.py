@@ -104,7 +104,7 @@ if dr:
         "The light follows the painting: daylight down the sky hole, a visible shaft onto the heap, candle pools, fungus glow and a low warm bounce. "
         "It was chosen by scoring 15 lighting variants against the art, region by region (`renders/variants/`). `kit.json` lists the candle and fungus lights."]
 lines += ['', '## Using the kit', '',
-    "- **The files.** Each `P01-*.glb` is decimated to 30,000 triangles with 2048 px textures (the floor keeps 4096) and is already placed. Import them all into Blender or an engine and the plate assembles itself.",
+    "- **The files.** Each `P01-*.glb` is decimated to 30,000 triangles with 2048 px textures and is already placed. The roof keeps 60,000 triangles and the floor keeps 4096 px, because each spans the whole room. Import them all into Blender or an engine and the plate assembles itself.",
     "- **Coordinates.** Units are metres. x is east and y is north in the plan, the floor is at 0 (the plan datum is −60), and glTF is Y-up.",
     "- **The record.** `kit.json` records every transform, the fit scores, the roof seat and the seam and coverage checks. `walk_grid.json` holds the ground height every 0.25 m for walking.",
     "- **The views.** `renders/` holds the plate camera, two walking-height views, the aerial and exploded views, the fit on the map and the seal and leak maps.",
