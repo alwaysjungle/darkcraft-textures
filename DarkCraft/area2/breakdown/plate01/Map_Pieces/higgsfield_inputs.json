@@ -1,0 +1,21 @@
+{
+ "material_board": "ea3a0309-1d51-40a9-bb9d-0fdb3b796269",
+ "maps": {
+  "SW": "caf9fead-e477-4977-9298-5163afce23ac",
+  "S": "b8f0e809-9e63-4fe3-9e60-a99a215592ac",
+  "SE": "75b3c9bd-6c55-4410-a344-5b815735a50d",
+  "W": "282409d7-84b8-4177-a7b6-171a70f479db",
+  "C": "6c5d3a97-6ac4-4f4a-a072-742f1293390f",
+  "E": "db627e93-73bc-4490-94ae-a3f23f03006f",
+  "NW": "b13b60b0-0159-4f93-9ad2-de12d6048fea",
+  "N": "2126782b-7df2-487c-a35f-30a9d07efea5",
+  "NE": "28651b12-950e-47d6-80b1-d9b0d0c88900",
+  "ROOF": "025591dd-69d6-44e5-a8fd-ffe7086c741b"
+ },
+ "model": "nano_banana_2_1",
+ "params": {
+  "resolution": "2k",
+  "thinking_level": "high",
+  "aspect_ratio": "4:3 (roof 16:9)"
+ }
+}

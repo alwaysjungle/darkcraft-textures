@@ -1,0 +1,7 @@
+Image 1 is the material reference board: take only its materials and surface character, not its composition. Image 2 is this piece's part of the level's 2D floor plan (north up, 1 grid square = 1 m): build exactly that footprint; dark outline = cave wall face, hatched brown = solid rock behind it, beige = walkable floor, red dashed lines = straight cut seams to the neighbouring pieces.
+
+Make a fresh render of one modular structural chunk of a cave level, P01-W, west wall (8.3 m x 5.7 m footprint): A straight-ish stretch of the natural west wall: layered red clay strata with gold seam cracks, undercut at the base. Floor: grit and mended porcelain plates with gold seams. (This side is behind the camera in the painting, so keep it in the same family as the other walls.)
+
+Dark-fantasy handmade-craft world at grand scale: fired red clay and cream porcelain glued back together with gold kintsugi seams; ancient, ruined and heavy, never cute.
+
+Show it as a single game-ready 3D environment kit piece in a three-quarter view from the east, about 35 degrees above the floor, on a plain mid-grey studio background with soft even lighting. The seams on its south (joins P01-SW), east (joins P01-C), north (joins P01-NW) sides are flat vertical cut faces showing a clean cross-section of clay rock and floor. Walls rise about 6 m and end in a flat cut top (the ceiling is a separate piece). Structure only: no props or dressing (no candles, fungus, dolls, roots, cobwebs, brass wire, loose shards), no characters, no text or labels.

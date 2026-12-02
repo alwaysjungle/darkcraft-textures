@@ -1,0 +1,433 @@
+{
+ "plate": 1,
+ "room": "Shard Fall",
+ "map_source": "paper/shapes.json (same geometry as Foundation/Plan/Plan_Detail.png and the paper map sheet S1)",
+ "map_frame_m": {
+  "x": [
+   1.0,
+   23.0
+  ],
+  "y": [
+   1.0,
+   22.5
+  ]
+ },
+ "seams_m": {
+  "x": [
+   9.33,
+   14.67
+  ],
+  "y": [
+   9.33,
+   15.0
+  ]
+ },
+ "material_reference": "Material_Reference.jpg",
+ "scope": "structure only: floor, walls, bench, lip, heap, alcove, outcrop, R01 arch mouth, roof and sky hole. No dressing, no background.",
+ "pieces": [
+  {
+   "id": "P01-SW",
+   "title": "south-west corner with the outcrop",
+   "bounds_m": {
+    "x": [
+     1.0,
+     9.33
+    ],
+    "y": [
+     1.0,
+     9.33
+    ]
+   },
+   "size_m": [
+    8.33,
+    8.33
+   ],
+   "seams": {
+    "east": "P01-S",
+    "north": "P01-W"
+   },
+   "view": "from the north-east, 35 degrees up",
+   "description": "The rounded south-west corner of the cave: a natural wall of layered red fired-clay strata curving from the west wall into the south wall, undercut at the base, with thin gold kintsugi seams running through the cracks. On the south wall at the east side of this piece a big clay outcrop boulder (about 3 m wide, 3 m tall) pushes 2 m into the room, layered like the wall. Floor: dark grit, with mended cream porcelain floor plates (thin gold seams between them) toward the room side.",
+   "map": "pieces/P01-SW_map.png",
+   "prompt": "prompts/P01-SW.txt",
+   "generated": "generated/P01-SW_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "4:3",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-SW_map.png"
+    ],
+    "job_id": "17d89af3-37e1-455e-9852-388abaa82157",
+    "credits": 2
+   }
+  },
+  {
+   "id": "P01-S",
+   "title": "south wall with the blind alcove",
+   "bounds_m": {
+    "x": [
+     9.33,
+     14.67
+    ],
+    "y": [
+     1.0,
+     9.33
+    ]
+   },
+   "size_m": [
+    5.34,
+    8.33
+   ],
+   "seams": {
+    "west": "P01-SW",
+    "east": "P01-SE",
+    "north": "P01-C"
+   },
+   "view": "from the north, 35 degrees up",
+   "description": "A stretch of the south cave wall of layered red clay strata with gold seam cracks. In it, a blind alcove: a rounded recess 3.4 m wide, 2.6 m tall and 1.6 m deep with a closed, shadowed back and a low clay ceiling. Floor: mended cream porcelain plates with thin gold kintsugi seams, grit along the wall foot.",
+   "map": "pieces/P01-S_map.png",
+   "prompt": "prompts/P01-S.txt",
+   "generated": "generated/P01-S_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "4:3",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-S_map.png"
+    ],
+    "job_id": "7560357a-cc4b-4bde-87f0-02a63004df80",
+    "credits": 2
+   }
+  },
+  {
+   "id": "P01-SE",
+   "title": "south-east corner",
+   "bounds_m": {
+    "x": [
+     14.67,
+     23.0
+    ],
+    "y": [
+     1.0,
+     9.33
+    ]
+   },
+   "size_m": [
+    8.33,
+    8.33
+   ],
+   "seams": {
+    "west": "P01-S",
+    "north": "P01-E"
+   },
+   "view": "from the north-west, 35 degrees up",
+   "description": "The rounded south-east corner: the south wall turns into the east wall (south of the exit). Natural layered red clay with gold veins, an undercut base and deep horizontal strata ledges. Floor: grit and a few mended porcelain plates.",
+   "map": "pieces/P01-SE_map.png",
+   "prompt": "prompts/P01-SE.txt",
+   "generated": "generated/P01-SE_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "4:3",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-SE_map.png"
+    ],
+    "job_id": "3033b0e6-f7d5-405e-959b-8678314b6ad6",
+    "credits": 2
+   }
+  },
+  {
+   "id": "P01-W",
+   "title": "west wall",
+   "bounds_m": {
+    "x": [
+     1.0,
+     9.33
+    ],
+    "y": [
+     9.33,
+     15.0
+    ]
+   },
+   "size_m": [
+    8.33,
+    5.67
+   ],
+   "seams": {
+    "south": "P01-SW",
+    "east": "P01-C",
+    "north": "P01-NW"
+   },
+   "view": "from the east, 35 degrees up",
+   "description": "A straight-ish stretch of the natural west wall: layered red clay strata with gold seam cracks, undercut at the base. Floor: grit and mended porcelain plates with gold seams. (This side is behind the camera in the painting, so keep it in the same family as the other walls.)",
+   "map": "pieces/P01-W_map.png",
+   "prompt": "prompts/P01-W.txt",
+   "generated": "generated/P01-W_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "4:3",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-W_map.png"
+    ],
+    "job_id": "02a2c8fa-85ea-4dca-8fc0-48f3a4719d77",
+    "credits": 2
+   }
+  },
+  {
+   "id": "P01-C",
+   "title": "the arrival heap (N01)",
+   "bounds_m": {
+    "x": [
+     9.33,
+     14.67
+    ],
+    "y": [
+     9.33,
+     15.0
+    ]
+   },
+   "size_m": [
+    5.34,
+    5.67
+   ],
+   "seams": {
+    "south": "P01-S",
+    "west": "P01-W",
+    "east": "P01-E",
+    "north": "P01-N"
+   },
+   "view": "from the south-west, 35 degrees up",
+   "description": "The centre of the room, where the player lands: a low mound of broken cream porcelain plates and gold-mended shards piled over grey grit, about 4.4 m across, rising in three soft terraces to 1.2 m with a flattish top 1.6 m wide. Around it, a floor of large mended porcelain plates with thin gold kintsugi seams. No walls in this piece; the sky hole is in the separate roof piece above it.",
+   "map": "pieces/P01-C_map.png",
+   "prompt": "prompts/P01-C.txt",
+   "generated": "generated/P01-C_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "4:3",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-C_map.png"
+    ],
+    "job_id": "4aae2f83-0ed6-4729-a54e-76abfef68317",
+    "credits": 2
+   }
+  },
+  {
+   "id": "P01-E",
+   "title": "east wall with the R01 exit arch",
+   "bounds_m": {
+    "x": [
+     14.67,
+     23.0
+    ],
+    "y": [
+     9.33,
+     15.0
+    ]
+   },
+   "size_m": [
+    8.33,
+    5.67
+   ],
+   "seams": {
+    "west": "P01-C",
+    "south": "P01-SE",
+    "north": "P01-NE"
+   },
+   "view": "from the west, 35 degrees up",
+   "description": "The east cave wall with the only exit: a natural round-arched tunnel mouth in red clay, clear opening 3.7 m wide and 3.4 m tall (the arch springs at 2.4 m), with a ragged thick clay frame; the first 2 m of the tunnel run east into darkness, its floor falling gently. Across the floor in front of the arch, a low rubble lip 0.3 m high and 1.4 m deep (walkable). Layered clay walls with gold seam veins on both sides; at the north jamb the 0.5 m clay bench from the north-east corner ends. The tunnel is cut off 2 m in (it continues as the next link).",
+   "map": "pieces/P01-E_map.png",
+   "prompt": "prompts/P01-E.txt",
+   "generated": "generated/P01-E_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "4:3",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-E_map.png"
+    ],
+    "job_id": "3cd068cd-82a9-4b99-8c1c-3584b573206e",
+    "credits": 2,
+    "note": "second attempt kept: the first (generated/P01-E_fresh_v1_north_wall.png, job 64c0fee2) put a full wall along the open north edge; an earlier submit (job 7ba980e2) was refused by the content filter, so the arch is worded as an archway and passage"
+   }
+  },
+  {
+   "id": "P01-NW",
+   "title": "north-west corner",
+   "bounds_m": {
+    "x": [
+     1.0,
+     9.33
+    ],
+    "y": [
+     15.0,
+     22.5
+    ]
+   },
+   "size_m": [
+    8.33,
+    7.5
+   ],
+   "seams": {
+    "south": "P01-W",
+    "east": "P01-N"
+   },
+   "view": "from the south-east, 35 degrees up",
+   "description": "The rounded north-west corner: natural layered red clay wall curving from the west wall into the north wall, gold seam cracks, undercut base. Floor: grit and mended porcelain plates.",
+   "map": "pieces/P01-NW_map.png",
+   "prompt": "prompts/P01-NW.txt",
+   "generated": "generated/P01-NW_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "4:3",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-NW_map.png"
+    ],
+    "job_id": "63a21775-b63c-4861-89ca-a55ba479c792",
+    "credits": 2
+   }
+  },
+  {
+   "id": "P01-N",
+   "title": "north wall where the bench begins",
+   "bounds_m": {
+    "x": [
+     9.33,
+     14.67
+    ],
+    "y": [
+     15.0,
+     22.5
+    ]
+   },
+   "size_m": [
+    5.34,
+    7.5
+   ],
+   "seams": {
+    "west": "P01-NW",
+    "south": "P01-C",
+    "east": "P01-NE"
+   },
+   "view": "from the south, 35 degrees up",
+   "description": "A stretch of the north cave wall of layered red clay strata with gold veins. At the east end of this piece a low eroded clay bench begins: 0.5 m high, 2 m deep along the wall, with a walkable, roughly flat sandy top and a rounded front face; it continues east across the seam. Floor: mended cream porcelain plates with gold seams.",
+   "map": "pieces/P01-N_map.png",
+   "prompt": "prompts/P01-N.txt",
+   "generated": "generated/P01-N_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "4:3",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-N_map.png"
+    ],
+    "job_id": "c84f360a-9e41-40f2-9b4e-5084d6cadb10",
+    "credits": 2,
+    "note": "first submit (job 6e3fe643) was refused by the content filter (false positive); resubmitted with the bench worded as a ledge"
+   }
+  },
+  {
+   "id": "P01-NE",
+   "title": "north-east corner with the wrapping bench",
+   "bounds_m": {
+    "x": [
+     14.67,
+     23.0
+    ],
+    "y": [
+     15.0,
+     22.5
+    ]
+   },
+   "size_m": [
+    8.33,
+    7.5
+   ],
+   "seams": {
+    "west": "P01-N",
+    "south": "P01-E"
+   },
+   "view": "from the south-west, 35 degrees up",
+   "description": "The rounded north-east corner. A low eroded clay bench (0.5 m high, 2 m deep, walkable sandy top, rounded front face) runs along the north wall and wraps the corner, turning south down the east wall to stop beside the exit jamb. Behind it, tall walls of layered red clay strata with gold kintsugi seam veins. Floor in front: mended porcelain plates.",
+   "map": "pieces/P01-NE_map.png",
+   "prompt": "prompts/P01-NE.txt",
+   "generated": "generated/P01-NE_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "4:3",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-NE_map.png"
+    ],
+    "job_id": "263dbcb8-deac-40de-b020-d89e4313c6c1",
+    "credits": 2
+   }
+  },
+  {
+   "id": "P01-ROOF",
+   "title": "the cave ceiling and sky hole",
+   "bounds_m": {
+    "x": [
+     1.0,
+     23.0
+    ],
+    "y": [
+     1.0,
+     22.5
+    ]
+   },
+   "seams": {
+    "all round": "sits on the wall tops of every wall piece"
+   },
+   "view": "from below, three-quarter",
+   "description": "the cave ceiling over the whole room as one piece: a low domed shell of crumbling red-brown clay whose underside is sculpted into heavy lobes and hollows, 6 m above the floor at the walls, rising to 7 m and then 8 m near the centre. In the middle, above the arrival heap, a ragged 4 x 4 m hole with a pale crazed (fine crackle) clay edge rises as a 3.5 m shaft of stacked crazed clay layers, tapering, to daylight. Footprint about 19 x 19 m.",
+   "map": "pieces/P01-ROOF_map.png",
+   "prompt": "prompts/P01-ROOF.txt",
+   "generated": "generated/P01-ROOF_fresh.png",
+   "generation": {
+    "model": "nano_banana_2_1",
+    "resolution": "2k",
+    "thinking_level": "high",
+    "aspect_ratio": "16:9",
+    "references": [
+     "Material_Reference.jpg",
+     "pieces/P01-ROOF_map.png"
+    ],
+    "job_id": "5a7f2e35-2589-489d-981a-942563a6fbdc",
+    "credits": 2
+   }
+  }
+ ],
+ "generation": {
+  "model": "Nano Banana 2.1 (Higgsfield nano_banana_2_1)",
+  "inputs_per_piece": [
+   "the material reference board",
+   "that piece's crop of the 2D map",
+   "the written description (prompts/*.txt)"
+  ],
+  "credits_spent": 26,
+  "attempts": 13,
+  "kept": 10
+ }
+}

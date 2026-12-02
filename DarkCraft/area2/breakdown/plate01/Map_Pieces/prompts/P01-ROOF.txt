@@ -1,0 +1,7 @@
+Image 1 is the material reference board: take only its materials and surface character. Image 2 is the roof plan of this piece (north up, 1 grid square = 1 m, heights above the floor).
+
+Make a fresh render of one modular structural piece of a cave level, P01-ROOF: the cave ceiling over the whole room as one piece: a low domed shell of crumbling red-brown clay whose underside is sculpted into heavy lobes and hollows, 6 m above the floor at the walls, rising to 7 m and then 8 m near the centre. In the middle, above the arrival heap, a ragged 4 x 4 m hole with a pale crazed (fine crackle) clay edge rises as a 3.5 m shaft of stacked crazed clay layers, tapering, to daylight. Footprint about 19 x 19 m.
+
+Dark-fantasy handmade-craft world at grand scale: fired red clay and cream porcelain glued back together with gold kintsugi seams; ancient, ruined and heavy, never cute.
+
+Show it as a single game-ready 3D environment kit piece, seen from below at a three-quarter angle so the sculpted underside and the hole are visible, floating on a plain mid-grey studio background with soft even lighting. Its outer edge is a clean cut where it sits on the wall tops. No props or dressing (no roots, cobwebs, candles), no characters, no text or labels.
