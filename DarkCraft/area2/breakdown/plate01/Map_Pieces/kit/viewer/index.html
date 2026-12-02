@@ -1,0 +1,225 @@
+<meta charset="utf-8">
+<title>Shard Fall Walkthrough</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* A level review tool: the assembled Plate 01 fills the screen; a slim bar of views and toggles above, a help line below.
+   The scene is always the dark cave; the chrome follows the light or dark theme. */
+:root{--bg:#efe9e2;--panel:#f7f3ee;--ink:#231a14;--mute:#6b5b4e;--line:rgba(35,26,20,.18);--gold:#e3b04b;--on-gold:#1a1208;--focus:#8a5a00;--scene:#0d0b0a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0b0a;--panel:rgba(20,16,14,.92);--ink:#f1e4d6;--mute:#bfae9d;--line:rgba(241,228,214,.16);--focus:#e3b04b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0b0a;--panel:rgba(20,16,14,.92);--ink:#f1e4d6;--mute:#bfae9d;--line:rgba(241,228,214,.16);--focus:#e3b04b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 "Red Hat Text",system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:10px max(3vw,16px,env(safe-area-inset-right,0px)) 10px max(3vw,16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font:700 22px/1.05 "Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;margin:0;white-space:nowrap}
+.sub{color:var(--mute);font-size:13px;margin-top:3px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>span{color:var(--mute);font-size:13px;margin-right:2px}
+button{font:500 14px "Red Hat Text",system-ui,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:7px;padding:7px 11px;min-height:36px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+button[aria-pressed=true]{background:var(--gold);color:var(--on-gold);border-color:var(--gold)}
+#stage{position:relative;overflow:hidden;background:var(--scene)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,80vw);text-align:center;color:#bfae9d}
+#bar{height:4px;background:rgba(241,228,214,.16);border-radius:2px;margin-top:10px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#e3b04b;transition:width .2s}
+#err{color:#e2733b;margin-top:8px}
+#where{position:absolute;left:12px;bottom:10px;font:500 13px "Red Hat Text",system-ui,sans-serif;color:#f1e4d6;background:rgba(13,11,10,.6);padding:4px 8px;border-radius:6px;pointer-events:none}
+footer{padding:8px max(3vw,16px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(3vw,16px,env(safe-area-inset-left,0px));background:var(--panel);border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+footer b{color:var(--ink);font-weight:500}
+@media(max-width:640px){h1{font-size:19px}.sub{display:none}header{gap:8px 14px}button{padding:6px 9px;font-size:13px}.walkonly{display:none}}
+</style>
+<header>
+  <div><h1>Shard Fall Walkthrough</h1><div class="sub">Plate 01 &middot; your 10 Tripo pieces on the map, one floor, the plate&rsquo;s dressing</div></div>
+  <div class="grp" role="group" aria-label="Views"><span>View</span>
+    <button id="v-plate" aria-pressed="true" title="Key 1">Plate camera</button>
+    <button id="v-aerial" aria-pressed="false" title="Key 2">Aerial</button>
+    <button id="v-in" aria-pressed="false" title="Key 3">Heap to exit</button>
+    <button id="v-out" aria-pressed="false" title="Key 4">Exit to heap</button>
+  </div>
+  <div class="grp" role="group" aria-label="Show"><span>Show</span>
+    <button id="t-roof" aria-pressed="true">Roof</button>
+    <button id="t-dress" aria-pressed="true">Dressing</button>
+    <button id="t-walk" class="walkonly" aria-pressed="false">Walk mode</button>
+  </div>
+</header>
+<div id="stage"><div id="load">Loading the level <span id="pct">0%</span><div id="bar"><i></i></div><div id="err"></div></div><div id="where" hidden></div></div>
+<footer><span id="help"><b>Drag</b> to orbit &middot; <b>scroll</b> to zoom &middot; <b>right-drag</b> to pan &middot; <b>1&ndash;4</b> for the views</span><span>Plan metres, north up &middot; floor z 0 = plan &minus;60 &middot; walls 6 m</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+<script>
+{
+const BASE = /\/kit\/viewer\//.test(location.pathname) ? '../' : 'glb/';
+const PIECES = ['P01-FLOOR', 'P01-NW', 'P01-N', 'P01-NE', 'P01-W', 'P01-C', 'P01-E', 'P01-SW', 'P01-S', 'P01-SE', 'P01-ROOF', 'P01-DRESSING'];
+const P = (x, y, z) => new THREE.Vector3(x, z, -y);   // plan (x east, y north, z up) to three.js (y up)
+const EYE = 1.65, STEP = 0.55;
+// The plate camera is the camera matched to the painting: its basis, lens and lens shift (horizontal sensor fit).
+const PLATE = {pos: P(4.9069, 18.396, 5.6513), right: P(-0.56173, -0.82446, 0.06868), up: P(0.05331, 0.04677, 0.99748), back: P(-0.8256, 0.56398, 0.01768), hfov: 97.139, shift: [-0.05205, -0.12913]};
+const VIEWS = {
+  aerial: {pos: P(-6, -9, 24), at: P(12.5, 12, 0), hfov: 61.93},
+  in: {pos: P(8.0, 9.0, 1.7), at: P(20.5, 11.6, 1.5), hfov: 78.58},
+  out: {pos: P(18.6, 12.3, 1.7), at: P(6.0, 13.0, 1.4), hfov: 78.58}
+};
+let HOLE = {x: 11.88, y: 11.42, r: 1.96, top: 11.0}, HEAP = {x: 11.9, y: 11.8}, GRID = null;
+const stage = document.getElementById('stage'), where = document.getElementById('where');
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0d0b0a); scene.fog = new THREE.FogExp2(0x120e0b, 0.016);
+const camera = new THREE.PerspectiveCamera(60, 1, 0.05, 300);
+scene.add(new THREE.AmbientLight(0x8a7464, 0.30), new THREE.HemisphereLight(0xb7c3d6, 0x3b2618, 0.20));
+const groups = {}, dressLights = [], sky = [];
+function spot(color, intensity, from, to, angle, penumbra) {
+  const s = new THREE.SpotLight(color, intensity, 0, angle, penumbra, 1);
+  s.position.copy(from); s.target.position.copy(to); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); s.shadow.bias = -0.0004; s.shadow.camera.near = 1; s.shadow.camera.far = 60;
+  scene.add(s, s.target); return s;
+}
+function beamMaterial(opacity) {
+  return new THREE.ShaderMaterial({
+    uniforms: {uColor: {value: new THREE.Color(0xfff4e2)}, uOpacity: {value: opacity}},
+    vertexShader: 'varying vec3 vN; varying vec3 vV; varying float vH; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vH = uv.y; gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 uColor; uniform float uOpacity; varying vec3 vN; varying vec3 vV; varying float vH; void main(){ float f = pow(abs(dot(normalize(vN), normalize(vV))), 2.2); float h = smoothstep(0.0, 0.12, vH) * (0.45 + 0.55 * vH); gl_FragColor = vec4(uColor * f * h * uOpacity, 1.0); }',
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+  });
+}
+function placeSky() {
+  const top = P(HOLE.x, HOLE.y, HOLE.top), heap = P(HEAP.x, HEAP.y, 0.8), dir = top.clone().sub(heap).normalize();
+  // the sun through the hole: a narrow spot on the heap, from well above the hole on the line through it
+  sky.push(spot(0xf6f3ff, 5.5, heap.clone().add(dir.clone().multiplyScalar(heap.distanceTo(top) + 6)), heap, 0.13, 0.6));
+  // the open sky: a broad cool light from just above the rim, so the shaft has soft edges and the rim reads lit
+  sky.push(spot(0xdfe7ff, 2.2, P(HOLE.x, HOLE.y, HOLE.top + 0.6), P(HOLE.x, HOLE.y, 0), 0.62, 0.9));
+  const card = new THREE.Mesh(new THREE.CircleGeometry(HOLE.r * 2.2, 48), new THREE.MeshBasicMaterial({color: 0xeef3ff, toneMapped: false, fog: false}));
+  card.rotation.x = Math.PI / 2; card.position.copy(P(HOLE.x, HOLE.y, HOLE.top + 1.4)); scene.add(card); sky.push(card);
+  const len = top.distanceTo(heap);
+  for (const [r0, r1, o] of [[HOLE.r * 0.75, 1.5, 0.30], [HOLE.r * 1.05, 2.3, 0.14]]) {
+    const beam = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, len, 48, 1, true), beamMaterial(o));
+    beam.position.copy(top.clone().add(heap).multiplyScalar(0.5)); beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); beam.renderOrder = 2; scene.add(beam); sky.push(beam);
+  }
+  const bounce = new THREE.PointLight(0xffb27a, 0.7, 9, 2); bounce.position.copy(P(HEAP.x, HEAP.y, 0.8)); scene.add(bounce);
+}
+function addDressLights(kit) {
+  const list = (kit && kit.pieces && kit.pieces['P01-DRESSING'] && kit.pieces['P01-DRESSING'].lights) || [
+    {name: 'C1 candle light', at: [17.55, 19.91, 0.46]}, {name: 'C2 candle light', at: [19.68, 14.25, 0.46]}, {name: 'C3 candle light', at: [14.15, 5.49, 0.45]},
+    {name: 'F1 fungus glow', at: [7.57, 7.69, 0.46]}, {name: 'F2 fungus glow', at: [13.2, 18.97, 0.4]}];
+  for (const l of list) {
+    const candle = /candle/i.test(l.name);
+    const pl = new THREE.PointLight(candle ? 0xff8a3c : 0xffa531, candle ? 2.4 : 1.5, candle ? 6.5 : 4, 2);
+    pl.position.copy(P(l.at[0], l.at[1], l.at[2] + 0.15)); scene.add(pl); dressLights.push(pl);
+  }
+}
+// ground under a plan point, from the walk grid (bilinear); null where there is no ground
+function groundAt(x, y) {
+  if (!GRID) return 0;
+  const gx = (x - GRID.x0) / GRID.cell - 0.5, gy = (y - GRID.y0) / GRID.cell - 0.5, i = Math.floor(gx), j = Math.floor(gy), fx = gx - i, fy = gy - j;
+  const h = (a, b) => (a < 0 || b < 0 || a >= GRID.nx || b >= GRID.ny) ? null : GRID.h[b * GRID.nx + a];
+  const q = [h(i, j), h(i + 1, j), h(i, j + 1), h(i + 1, j + 1)];
+  if (q.some(v => v === null)) return null;
+  return (q[0] * (1 - fx) + q[1] * fx) * (1 - fy) + (q[2] * (1 - fx) + q[3] * fx) * fy;
+}
+const loader = new THREE.GLTFLoader(); const prog = {};
+const bar = document.querySelector('#bar i'), pct = document.getElementById('pct'), err = document.getElementById('err');
+function showProgress() { const f = Object.values(prog).reduce((a, p) => a + (p.total ? Math.min(1, p.loaded / p.total) : 0), 0) / PIECES.length; bar.style.width = (f * 100).toFixed(1) + '%'; pct.textContent = Math.round(f * 100) + '%'; }
+function loadOne(name) {
+  return new Promise(res => loader.load(BASE + name + '.glb', g => {
+    g.scene.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = true; o.receiveShadow = true;
+      const m = o.material; if (!m) return;
+      if ('metalness' in m) m.metalness = Math.min(m.metalness, 0.15);   // there is no environment map, so full metals would read black
+      if (m.map) m.map.anisotropy = 4;
+      if (/flame/i.test(m.name || '') || /flame/i.test(o.name)) { m.toneMapped = false; o.castShadow = false; o.receiveShadow = false; }
+    });
+    groups[name] = g.scene; scene.add(g.scene); prog[name] = {loaded: 1, total: 1}; showProgress(); res(true);
+  }, x => { prog[name] = {loaded: x.loaded, total: x.total || x.loaded * 1.3}; showProgress(); },
+  () => { prog[name] = {loaded: 1, total: 1}; err.textContent = 'Could not load ' + name + '.glb'; res(false); }));
+}
+const orbit = new THREE.OrbitControls(camera, renderer.domElement); orbit.enableDamping = true; orbit.dampingFactor = 0.08; orbit.maxDistance = 70;
+const walk = new THREE.PointerLockControls(camera, renderer.domElement); let walking = false, exact = false, hfov = 60, shift = [0, 0]; const keys = {};
+function project() {
+  const a = stage.clientWidth / Math.max(1, stage.clientHeight);
+  camera.aspect = a; camera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(hfov / 2)) / a)); camera.updateProjectionMatrix();
+  camera.projectionMatrix.elements[8] = 2 * shift[0]; camera.projectionMatrix.elements[9] = 2 * shift[1] * a; camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}
+function leaveExact() {   // the first drag in the plate view: keep looking where the shifted frame looked, then orbit normally
+  if (!exact) return; exact = false;
+  const e = camera.projectionMatrix.elements, d = new THREE.Vector3(e[8] / e[0], e[9] / e[5], -1).applyQuaternion(camera.quaternion).normalize();
+  shift = [0, 0]; camera.up.set(0, 1, 0); orbit.target.copy(camera.position).addScaledVector(d, 8); camera.lookAt(orbit.target); project();
+}
+function setView(k) {
+  if (walking) walk.unlock();
+  exact = k === 'plate'; camera.up.set(0, 1, 0);
+  if (exact) {
+    camera.position.copy(PLATE.pos); camera.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(PLATE.right, PLATE.up, PLATE.back));
+    hfov = PLATE.hfov; shift = PLATE.shift.slice(); orbit.target.copy(PLATE.pos).addScaledVector(PLATE.back, -8);
+  } else {
+    const v = VIEWS[k]; camera.position.copy(v.pos); orbit.target.copy(v.at); camera.lookAt(v.at); hfov = v.hfov; shift = [0, 0]; orbit.update();
+  }
+  project();
+  for (const id of ['plate', 'aerial', 'in', 'out']) document.getElementById('v-' + id).setAttribute('aria-pressed', String(id === k));
+}
+orbit.addEventListener('start', leaveExact);
+function toggle(btn, fn) { btn.addEventListener('click', () => { const on = btn.getAttribute('aria-pressed') !== 'true'; btn.setAttribute('aria-pressed', String(on)); fn(on); }); }
+for (const id of ['plate', 'aerial', 'in', 'out']) document.getElementById('v-' + id).addEventListener('click', () => setView(id));
+toggle(document.getElementById('t-roof'), on => { if (groups['P01-ROOF']) groups['P01-ROOF'].visible = on; sky.forEach(s => { if (s.isMesh && !s.material.isShaderMaterial) s.visible = on; }); });
+toggle(document.getElementById('t-dress'), on => { if (groups['P01-DRESSING']) groups['P01-DRESSING'].visible = on; dressLights.forEach(l => l.visible = on); });
+const help = document.getElementById('help'), orbitHelp = help.innerHTML, walkBtn = document.getElementById('t-walk');
+walkBtn.addEventListener('click', () => { if (walking) { walk.unlock(); return; } try { walk.lock(); } catch (e) { err.textContent = 'Walk mode needs pointer lock, which this browser blocked.'; } });
+walk.addEventListener('lock', () => {
+  walking = true; orbit.enabled = false; exact = false; shift = [0, 0]; hfov = 78.58; camera.up.set(0, 1, 0);
+  let x = camera.position.x, y = -camera.position.z, g = groundAt(x, y);
+  const d = new THREE.Vector3(); camera.getWorldDirection(d); let yaw = Math.atan2(-d.x, -d.z);
+  if (g === null || g > 1.6 || camera.position.y - g > 4) { const s = VIEWS.in; x = s.pos.x; y = -s.pos.z; g = groundAt(x, y) || 0; const f = s.at.clone().sub(s.pos); yaw = Math.atan2(-f.x, -f.z); }
+  camera.position.set(x, g + EYE, -y); camera.rotation.order = 'YXZ'; camera.rotation.set(0, yaw, 0); project();
+  walkBtn.setAttribute('aria-pressed', 'true'); where.hidden = false;
+  help.innerHTML = '<b>W A S D</b> to walk &middot; <b>mouse</b> to look &middot; <b>Shift</b> to hurry &middot; <b>Esc</b> to stop';
+});
+walk.addEventListener('unlock', () => {
+  walking = false; orbit.enabled = true; walkBtn.setAttribute('aria-pressed', 'false'); where.hidden = true; help.innerHTML = orbitHelp;
+  const f = new THREE.Vector3(); camera.getWorldDirection(f); orbit.target.copy(camera.position).add(f.multiplyScalar(4)); camera.up.set(0, 1, 0);
+});
+addEventListener('keydown', e => {
+  keys[e.code] = true;
+  if (!walking && !e.metaKey && !e.ctrlKey && !e.altKey) { const v = {Digit1: 'plate', Digit2: 'aerial', Digit3: 'in', Digit4: 'out'}[e.code]; if (v) setView(v); }
+});
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+new ResizeObserver(() => { renderer.setSize(stage.clientWidth, stage.clientHeight, false); project(); }).observe(stage);
+function stepWalk(dt) {
+  const sp = (keys.ShiftLeft || keys.ShiftRight ? 4.2 : 2.0) * dt;
+  const fwd = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0), side = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+  const here = groundAt(camera.position.x, -camera.position.z) ?? 0;
+  if (fwd || side) {
+    const old = camera.position.clone();
+    walk.moveForward(fwd * sp); walk.moveRight(side * sp);
+    const ok = (x, z) => { const g = groundAt(x, -z); return g !== null && g - here < STEP && g < 1.6; };
+    const n = camera.position.clone();
+    if (!ok(n.x, n.z)) { camera.position.copy(old); if (ok(n.x, old.z)) camera.position.x = n.x; else if (ok(old.x, n.z)) camera.position.z = n.z; }
+  }
+  const g = groundAt(camera.position.x, -camera.position.z) ?? here;
+  camera.position.y += (g + EYE - camera.position.y) * Math.min(1, dt * 10);
+  where.textContent = 'x ' + camera.position.x.toFixed(1) + ' · y ' + (-camera.position.z).toFixed(1) + ' m · ground ' + g.toFixed(2) + ' m';
+}
+const clock = new THREE.Clock();
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  if (walking) stepWalk(dt); else if (!exact) orbit.update();
+  renderer.render(scene, camera); requestAnimationFrame(tick);
+}
+renderer.setSize(stage.clientWidth, stage.clientHeight, false); setView('plate'); tick();
+Promise.all([
+  fetch(BASE + 'kit.json').then(r => r.ok ? r.json() : null).catch(() => null),
+  fetch(BASE + 'walk_grid.json').then(r => r.ok ? r.json() : null).catch(() => null)
+]).then(([kit, grid]) => {
+  if (kit && kit.sky_hole) HOLE = kit.sky_hole; if (kit && kit.heap_centre) HEAP = kit.heap_centre; GRID = grid;
+  placeSky(); addDressLights(kit);
+  return Promise.all(PIECES.map(loadOne));
+}).then(() => { document.getElementById('load').hidden = true; });
+}
+</script>

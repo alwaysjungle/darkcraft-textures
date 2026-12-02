@@ -1,8 +1,9 @@
-"""Plate 01 Shard Fall, process step 10: archive the plate.
+"""Plate 01 Shard Fall, process step 10 (step 12 of the level plan): archive the plate.
 
 Writes  DarkCraft/complete levels/Area 2 - The Mended Deep/Plate 01 - The Shard Fall/
-          Plate 01 - The Shard Fall.zip   (editable .blend + textures, source code, measurements, plan, reference, renders, inspector)
-          Plate 01 - The Shard Fall.jpg   (full-resolution final render, beside the ZIP)
+          Plate 01 - The Shard Fall.zip   (editable .blend + textures, source code, measurements, plan, reference, renders, inspector,
+                                           and the level: the Tripo kit GLBs, its renders, the browser viewer and the review notes)
+          Plate 01 - The Shard Fall.jpg   (the plate-camera render, beside the ZIP: the final plate render if it exists, else the kit's)
 Mirror of  E:\\Dark Craft\\complete levels\\Area 2 - The Mended Deep\\Plate 01 - The Shard Fall\\  on the studio PC.
 The library textures are 39-47 MB masters; the archive carries 2048 px copies and the .blend inside the ZIP points at them.
 """
@@ -16,6 +17,8 @@ def main():
     def put(src, rel):
         d = os.path.join(root, rel); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy2(src, d)
     final = os.path.join(B, 'Views', 'Blender_Plate_Camera_final.png')
+    KIT = os.path.join(B, 'Map_Pieces', 'kit')
+    if not os.path.exists(final): final = os.path.join(KIT, 'renders', 'plate_camera.png')   # the level is the Tripo kit: its plate-camera render is the ID image
     # 1. editable .blend with every image copied beside it (library masters resized to 2048 px)
     import bpy
     bpy.ops.wm.open_mainfile(filepath=os.path.join(B, 'Build', 'Plate01_Shard_Fall.blend')); tex = os.path.join(root, 'Blender', 'textures'); os.makedirs(tex, exist_ok=True)
@@ -54,6 +57,23 @@ def main():
     for p in glob.glob(os.path.join(B, 'Views', 'Blender_*.png')) + glob.glob(os.path.join(B, 'Views', 'Compare_*.jpg')): put(p, os.path.join('Renders', os.path.basename(p)))
     for p in glob.glob(os.path.join(B, 'Views', 'Review', '*')): put(p, os.path.join('Renders', 'Review', os.path.basename(p)))
     readme = open(os.path.join(B, 'README.md')).read(); open(os.path.join(root, 'README.md'), 'w').write(readme)
+    # 6. the level as it stands: the 10 Tripo pieces fitted to the map, the one floor, the dressing, renders, the browser viewer and the review notes
+    MPD = os.path.join(B, 'Map_Pieces')
+    for p in sorted(glob.glob(os.path.join(KIT, '*.glb')) + glob.glob(os.path.join(KIT, '*.json')) + glob.glob(os.path.join(KIT, '*.md')) + glob.glob(os.path.join(KIT, '*.jpg'))):
+        put(p, os.path.join('Kit', os.path.basename(p)))
+    for p in sorted(glob.glob(os.path.join(KIT, 'renders', '*.png')) + glob.glob(os.path.join(KIT, 'renders', 'variants', '*.png'))): put(p, os.path.join('Kit', os.path.relpath(p, KIT)))
+    if os.path.exists(os.path.join(KIT, 'viewer', 'index.html')): put(os.path.join(KIT, 'viewer', 'index.html'), os.path.join('Kit', 'viewer', 'index.html'))
+    for sub in ('pieces', 'prompts', 'generated', 'floor', 'dressing'):   # images as JPEG copies; the source GLBs stay in the repository (see the note)
+        for p in sorted(glob.glob(os.path.join(MPD, sub, '*'))):
+            if not os.path.isfile(p) or p.endswith('.glb'): continue
+            if sub in ('generated', 'floor', 'dressing') and p.endswith('.png'):
+                d = os.path.join(root, 'Map_Pieces', sub, os.path.splitext(os.path.basename(p))[0] + '.jpg'); os.makedirs(os.path.dirname(d), exist_ok=True)
+                cv2.imwrite(d, cv2.imread(p), [cv2.IMWRITE_JPEG_QUALITY, 92])
+            else: put(p, os.path.join('Map_Pieces', sub, os.path.basename(p)))
+    for p in sorted(glob.glob(os.path.join(MPD, '*.*'))): put(p, os.path.join('Map_Pieces', os.path.basename(p)))
+    open(os.path.join(root, 'Map_Pieces', 'tripo_in - where.txt'), 'w').write('The 10 source Tripo GLBs (112 MB) are not in this ZIP. They are in the repository at '
+        'DarkCraft/area2/breakdown/plate01/Map_Pieces/tripo_in/, beside floor/P01-FLOOR_tripo.glb and dressing/husk_tripo.glb. Kit/*.glb are the same models placed on the map '
+        '(decimated, 2K textures); the PNGs here are JPEG copies.\n')
     # zip + full-resolution JPG beside it
     zp = os.path.join(DEST, NAME + '.zip')
     with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:

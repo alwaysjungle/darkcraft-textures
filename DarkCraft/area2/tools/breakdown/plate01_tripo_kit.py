@@ -23,7 +23,7 @@ PIECES = {p['id']: p for p in json.load(open(os.path.join(MPD, 'pieces.json')))[
 ID = {'0a5559c5': 'P01-ROOF', '2f8c737a': 'P01-SE', '3b17c9e1': 'P01-E', '889b7ad0': 'P01-SW', '9f3d04af': 'P01-S',
       'abf2b4df': 'P01-NE', 'de545d14': 'P01-C', 'f1bf264e': 'P01-N', 'f785bede': 'P01-NW', 'f8fd0aa9': 'P01-W'}   # identified by eye from the renders
 WALL_TOP, BUDGET, TEX = 6.0, 30000, 2048; ROOF_RISE = 5.5
-QUICK = '--quick' in sys.argv; ONLY_PLATE = '--only-plate' in sys.argv
+QUICK = '--quick' in sys.argv; ONLY_PLATE = '--only-plate' in sys.argv; EXPORT_ONLY = '--export-only' in sys.argv   # --export-only: keep the renders on disk, rebuild the GLBs and kit.json
 def log(*a): print('[kit]', *a, flush=True)
 
 # ------------------------------------------------------------------ the map's expectation: what is tall in each piece
@@ -149,7 +149,7 @@ for p in sorted(glob.glob(os.path.join(IN, '*.glb'))):
         for o in new: o.select_set(True)
         bpy.context.view_layer.objects.active = new[0]; bpy.ops.object.join()
     o = new[0]; o.name = pid; o.data.name = pid
-    if pid == 'P01-C': deferred = (o, p); objs[pid] = o; continue
+    if pid == 'P01-C' and not os.path.exists(os.path.join(MPD, 'floor', 'P01-FLOOR_tripo.glb')): deferred = (o, p); objs[pid] = o; continue   # with the one floor the heap no longer fills gaps: it keeps its plan size
     info, G, E = fit(o, pid); info['source_glb'] = os.path.relpath(p, MPD); info['tris_in'] = sum(len(pg.vertices) - 2 for pg in o.data.polygons)
     imgs = sorted({n.image.name: n.image.size[:] for m in o.data.materials if m and m.node_tree for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image}.items())
     info['textures_in'] = [list(s) for _, s in imgs]; fits[pid] = info; objs[pid] = o; G_by[pid] = G
@@ -196,8 +196,78 @@ if os.path.exists(FLOOR_GLB):
                          'what': 'one floor for the whole room (P01-SE style); its top sits 3 cm over the pieces own floors, walls, bench, lip and heap rise through it'}
     log('single floor', json.dumps(fits['P01-FLOOR'], default=float))
 
-# ------------------------------------------------------------------ dressing: the plate's props at their plan marks, dropped onto the kit
+# ------------------------------------------------------------------ seat the roof on the walls (turn, scale, move only)
+# The fitted roof sat with its lowest point at 6 m, but that point is outside the walls, the shell was tilted 11.5 degrees (high over the
+# north-west) and at the walls' inner faces its underside started a median 3.4 m above the wall tops: a band of void all round. Level its
+# underside at the walls, let it grow up to 1.1x round the sky hole, and lower it as far as the plate camera and the room allow.
 from mathutils.bvhtree import BVHTree
+def find_hole(rf):
+    RV = mesh_arrays(rf)[0]; c4 = 0.2; rx0, ry0 = RV[:, 0].min(), RV[:, 1].min(); nx4, ny4 = int(np.ptp(RV[:, 0]) / c4) + 3, int(np.ptp(RV[:, 1]) / c4) + 3
+    F4 = np.zeros((ny4, nx4), np.uint8); F4[((RV[:, 1] - ry0) / c4).astype(int) + 1, ((RV[:, 0] - rx0) / c4).astype(int) + 1] = 255; F4 = cv2.morphologyEx(F4, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    cs4, hi4 = cv2.findContours(F4, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE); holes = [c for c, h in zip(cs4, hi4[0]) if h[3] >= 0] if hi4 is not None else []
+    hx, hy, hr = 12.0, 12.0, 2.0
+    if holes:
+        hc = max(holes, key=cv2.contourArea); (hx_, hy_), _ = cv2.minEnclosingCircle(hc); hx, hy = rx0 + (hx_ - 1) * c4, ry0 + (hy_ - 1) * c4; hr = math.sqrt(cv2.contourArea(hc) / math.pi) * c4
+    near_h = np.hypot(RV[:, 0] - hx, RV[:, 1] - hy) < hr + 1.5; return float(hx), float(hy), float(hr), float(RV[near_h, 2].max()) if near_h.any() else float(RV[:, 2].max())
+def bvh_of(obs_):
+    Vs_, Ps_ = [], []
+    for o_ in obs_:
+        V_ = mesh_arrays(o_)[0]; off = sum(len(v) for v in Vs_); Vs_.append(V_); Ps_ += [[off + i for i in pg.vertices] for pg in o_.data.polygons]
+    return BVHTree.FromPolygons([tuple(v) for v in np.vstack(Vs_)], Ps_)
+C5 = 0.25; N5 = int(24 / C5); JJ5, II5 = np.mgrid[0:N5, 0:N5]; XX5, YY5 = (II5 + 0.5) * C5, (JJ5 + 0.5) * C5
+def seal_grids(rf):
+    WB, RB = bvh_of([o_ for p_, o_ in objs.items() if p_ != 'P01-ROOF']), bvh_of([rf]); T_ = np.full((N5, N5), np.nan); U_ = np.full((N5, N5), np.nan)
+    for j in range(N5):
+        for i in range(N5):
+            x, y = (i + 0.5) * C5, (j + 0.5) * C5; h_ = WB.ray_cast(Vector((x, y, 30.0)), Vector((0, 0, -1)), 60.0); u_ = RB.ray_cast(Vector((x, y, -1.0)), Vector((0, 0, 1)), 60.0)
+            if h_[0] is not None: T_[j, i] = h_[0].z
+            if u_[0] is not None: U_[j, i] = u_[0].z
+    F_ = (T_ < 1.6) & ~np.isnan(T_); I_ = (T_ > 3.0) & (cv2.dilate(F_.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0); return T_, U_, F_, I_
+def seal_stats(T_, U_, F_, I_):
+    g_ = np.clip(U_ - T_, 0, None)
+    return {'gap_m_p25_p50_p75': [round(float(v), 2) for v in np.nanpercentile(g_[I_], [25, 50, 75])], 'no_roof_over_wall_faces': round(float(np.isnan(U_[I_]).mean()), 3),
+            'ceiling_over_floor_m_p1_p50': [round(float(v), 2) for v in np.nanpercentile(U_[F_], [1, 50])]}
+MC0 = json.load(open(os.path.join(B, 'Build', 'Source', 'data', 'matched_camera.json'))); CAM0 = [float(v) for v in CAMLIB.blender_params(MC0)['matrix_cols'][3][:3]]; CAM0[2] += 60.0
+rf = objs.get('P01-ROOF')
+if rf is not None and '--keep-roof' not in sys.argv:
+    T5, U5, F5, I5 = seal_grids(rf); before_ = seal_stats(T5, U5, F5, I5); hx5, hy5, hr5, _ = find_hole(rf)
+    mm5 = I5 & ~np.isnan(U5); (sa5, sb5, s05), *_ = np.linalg.lstsq(np.c_[XX5[mm5] - hx5, YY5[mm5] - hy5, np.ones(mm5.sum())], U5[mm5], rcond=None)
+    near5 = F5 & (np.hypot(XX5 - CAM0[0], YY5 - CAM0[1]) < 6.0); best5 = None
+    for f5 in (1.0, 1.05, 1.1):
+        x0 = hx5 + (XX5 - hx5) / f5; y0 = hy5 + (YY5 - hy5) / f5; U0 = U5[np.clip((y0 / C5).astype(int), 0, N5 - 1), np.clip((x0 / C5).astype(int), 0, N5 - 1)] - (sa5 * (XX5 - hx5) + sb5 * (YY5 - hy5))
+        for dz5 in np.arange(-3.0, 0.51, 0.125):
+            U1 = U0 + dz5
+            if np.nanmin(U1[near5]) < CAM0[2] + 0.45 or np.nanpercentile(U1[F5], 1) < 5.9: continue   # keep the plate camera under the ceiling and the room 5.9 m tall
+            gm = float(np.nanmedian(np.clip(U1 - T5, 0, None)[I5])); nr = float(np.isnan(U1[I5]).mean()); sc5 = gm + 2.0 * nr
+            if best5 is None or sc5 < best5[0]: best5 = (sc5, f5, float(dz5))
+    if best5:
+        _, f5, dz5 = best5; nrm5 = Vector((-sa5, -sb5, 1.0)).normalized(); R5 = nrm5.rotation_difference(Vector((0, 0, 1))).to_matrix().to_4x4(); P5 = Vector((hx5, hy5, s05))
+        rf.matrix_world = Matrix.Translation((0, 0, dz5)) @ Matrix.Translation(P5) @ Matrix.Diagonal((f5, f5, 1.0, 1.0)) @ R5 @ Matrix.Translation(-P5) @ rf.matrix_world
+        bpy.context.view_layer.update(); after_ = seal_stats(*seal_grids(rf))
+        fits['P01-ROOF']['seated_on_walls'] = {'levelled_deg': round(math.degrees(math.acos(max(-1.0, min(1.0, nrm5.z)))), 2), 'grown_xy': f5, 'lowered_m': round(-dz5, 3), 'before': before_, 'after': after_,
+                                               'rule': 'underside levelled at the walls, then lowered until the gap to the wall tops is least while the plate camera keeps 0.45 m under the ceiling and the room 5.9 m'}
+        log('roof seated on the walls', json.dumps(fits['P01-ROOF']['seated_on_walls'], default=float))
+    # then each wall piece grows in height (about its floor) until most of its wall tops meet the roof, by a quarter at most: tops tucked under the roof are hidden
+    if best5 and '--keep-walls' not in sys.argv:
+        T5, U5, F5, I5 = seal_grids(rf); raised = {}
+        for pid_, o_ in objs.items():
+            if pid_ in ('P01-ROOF', 'P01-FLOOR', 'P01-C'): continue
+            PB = bvh_of([o_]); Tp = np.full((N5, N5), np.nan)
+            for j in range(N5):
+                for i in range(N5):
+                    h_ = PB.ray_cast(Vector(((i + 0.5) * C5, (j + 0.5) * C5, 30.0)), Vector((0, 0, -1)), 60.0)
+                    if h_[0] is not None: Tp[j, i] = h_[0].z
+            own = I5 & (np.abs(Tp - T5) < 0.05) & ~np.isnan(U5)
+            if own.sum() < 8: continue
+            need = float(np.percentile(np.clip(U5[own] - T5[own], 0, None), 60)); t_med = float(np.median(T5[own]))
+            k_ = min(1.25, (t_med + need) / t_med) if need > 0.1 else 1.0
+            if k_ > 1.001:
+                o_.matrix_world = Matrix.Diagonal((1.0, 1.0, k_, 1.0)) @ o_.matrix_world; fits[pid_]['scale_xyz'][2] = round(fits[pid_]['scale_xyz'][2] * k_, 3)
+                fits[pid_]['raised_to_the_roof'] = round(k_, 3); raised[pid_] = round(k_, 3)
+        bpy.context.view_layer.update(); fits['P01-ROOF']['seated_on_walls']['walls_raised_by'] = raised; fits['P01-ROOF']['seated_on_walls']['after_walls_raised'] = seal_stats(*seal_grids(rf))
+        log('walls raised to meet the roof', raised, fits['P01-ROOF']['seated_on_walls']['after_walls_raised'])
+
+# ------------------------------------------------------------------ dressing: the plate's props at their plan marks, dropped onto the kit
 BUILD_BLEND = os.path.join(B, 'Build', 'Plate01_Shard_Fall.blend'); DRESS = {}; dress_log = {}
 DRESS_PREFIX = ('C1', 'C2', 'C3', 'F1', 'F2', 'W1', 'doll husk', 'R1 hanging roots')
 if os.path.exists(BUILD_BLEND) and '--no-dressing' not in sys.argv:
@@ -246,11 +316,13 @@ if os.path.exists(BUILD_BLEND) and '--no-dressing' not in sys.argv:
         for key in [k for k in list(groups) if k.startswith('doll husk')]:
             old_o = groups[key][0]; P_ = mesh_arrays(old_o)[0]; c2 = P_[:, :2].mean(0); ev, evec = np.linalg.eigh(np.cov((P_[:, :2] - c2).T)); ax = evec[:, np.argmax(ev)]
             ends = [c2 + ax * 2.0, c2 - ax * 2.0]; head_dir = ax if np.hypot(*(ends[0] - (hcx, hcy))) < np.hypot(*(ends[1] - (hcx, hcy))) else -ax
-            before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=HUSK_GLB); newh = [o for o in bpy.data.objects if o not in before and o.type == 'MESH']
-            for o in [o for o in bpy.data.objects if o not in before and o.type != 'MESH']:
-                for ch in o.children: mw_ = ch.matrix_world.copy(); ch.parent = None; ch.matrix_world = mw_
-                bpy.data.objects.remove(o)
-            h = newh[0]; h.name = key + ' (Tripo husk)'; HV = mesh_arrays(h)[0]; hc_ = (HV.min(0) + HV.max(0)) / 2; L_ = np.ptp(HV[:, 0])
+            if 'husk_src' not in dir():   # import once; every husk shares its mesh and textures
+                before = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=HUSK_GLB); newh = [o for o in bpy.data.objects if o not in before and o.type == 'MESH']
+                for o in [o for o in bpy.data.objects if o not in before and o.type != 'MESH']:
+                    for ch in o.children: mw_ = ch.matrix_world.copy(); ch.parent = None; ch.matrix_world = mw_
+                    bpy.data.objects.remove(o)
+                husk_src = newh[0]; husk_src.hide_render = True; husk_src.hide_set(True)
+            h = husk_src.copy(); sc.collection.objects.link(h); h.hide_render = False; h.name = key + ' (Tripo husk)'; HV = mesh_arrays(h)[0]; hc_ = (HV.min(0) + HV.max(0)) / 2; L_ = np.ptp(HV[:, 0])
             hx_end = 1.0 if HV[HV[:, 0] > hc_[0] + 0.3 * L_, 2].max() > HV[HV[:, 0] < hc_[0] - 0.3 * L_, 2].max() else -1.0   # the head is the taller end
             sc_h = HUSK_LEN / L_; yaw = math.atan2(head_dir[1], head_dir[0]) - (0.0 if hx_end > 0 else math.pi)
             M0 = Matrix.Translation((c2[0], c2[1], 0.0)) @ Matrix.Rotation(yaw, 4, 'Z') @ Matrix.Diagonal((sc_h, sc_h, sc_h, 1.0)) @ Matrix.Translation((-hc_[0], -hc_[1], -HV[:, 2].min()))
@@ -262,6 +334,7 @@ if os.path.exists(BUILD_BLEND) and '--no-dressing' not in sys.argv:
             gaps = np.array([vz - ground(vx, vy, vz + 2.0) for vx, vy, vz in HV3]); h.location.z -= float(np.percentile(gaps, 1)) - 0.01
             for o in groups[key]: bpy.data.objects.remove(o)
             groups[key] = [h]; dress_log[key] = {'model': os.path.relpath(HUSK_GLB, MPD), 'length_m': HUSK_LEN, 'yaw_deg': round(math.degrees(yaw) % 360, 1), 'slope_deg': round(math.degrees(math.acos(max(-1, min(1, nrm.z)))), 1)}
+    if 'husk_src' in dir(): bpy.data.objects.remove(husk_src)
     DRESS = groups; log('dressing', dress_log)
 
 # ------------------------------------------------------------------ renders
@@ -279,6 +352,7 @@ def cam_obj(name, loc, at, lens=35, ortho=None):
     if ortho: c.type = 'ORTHO'; c.ortho_scale = ortho
     return co
 def render(path, cam, res, spp, hide=()):
+    if EXPORT_ONLY: return
     for o in hide: o.hide_render = True
     sc.camera = cam; sc.render.resolution_x, sc.render.resolution_y = res; sc.cycles.samples = spp; sc.render.filepath = path; bpy.ops.render.render(write_still=True)
     for o in hide: o.hide_render = False
@@ -301,27 +375,22 @@ if roof and not ONLY_PLATE:
     roof.location.z += 8.0; exc = cam_obj('Exploded', (-16.0, -20.0, 25.0), (12.0, 12.0, 8.0), lens=26)
     render(os.path.join(RND, 'exploded_roof_lifted.png'), exc, R(1600, 1000), spp); roof.location.z -= 8.0
 # 4. walking height inside (roof on): from the heap's west foot looking east to the R01 arch; 5. the plate camera
-bg.inputs[0].default_value = (0.035, 0.03, 0.026, 1); bg.inputs[1].default_value = 1.0
+bg.inputs[0].default_value = (0.03, 0.03, 0.032, 1); bg.inputs[1].default_value = 0.7   # light chosen by scoring render variants against the art (variant o)
 suno.rotation_euler = (math.radians(14), math.radians(-9), 0); sun.energy = 6.0; sun.color = (0.92, 0.94, 1.0)   # daylight down the throat
 HX, HY = 12.0, 12.0; heap = objs.get('P01-C')
 if heap: hb_ = np.array([tuple(heap.matrix_world @ Vector(c)) for c in heap.bound_box]); HX, HY = float(hb_[:, 0].mean()), float(hb_[:, 1].mean())
 HOLE_X, HOLE_Y, HOLE_R, ROOF_TOP = 12.0, 12.0, 2.0, 8.0
 if roof:   # where the fitted roof really has its sky hole: the largest gap enclosed by its footprint
-    RV = mesh_arrays(roof)[0]; c4 = 0.2; rx0, ry0 = RV[:, 0].min(), RV[:, 1].min(); nx4, ny4 = int(np.ptp(RV[:, 0]) / c4) + 3, int(np.ptp(RV[:, 1]) / c4) + 3
-    F4 = np.zeros((ny4, nx4), np.uint8); F4[((RV[:, 1] - ry0) / c4).astype(int) + 1, ((RV[:, 0] - rx0) / c4).astype(int) + 1] = 255; F4 = cv2.morphologyEx(F4, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-    cs4, hi4 = cv2.findContours(F4, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE); holes = [c for c, h in zip(cs4, hi4[0]) if h[3] >= 0] if hi4 is not None else []
-    if holes:
-        hc = max(holes, key=cv2.contourArea); (hx_, hy_), hr_ = cv2.minEnclosingCircle(hc); HOLE_X, HOLE_Y = rx0 + (hx_ - 1) * c4, ry0 + (hy_ - 1) * c4; HOLE_R = math.sqrt(cv2.contourArea(hc) / math.pi) * c4
-    near_h = np.hypot(RV[:, 0] - HOLE_X, RV[:, 1] - HOLE_Y) < HOLE_R + 1.5; ROOF_TOP = float(RV[near_h, 2].max()) if near_h.any() else float(RV[:, 2].max())
+    HOLE_X, HOLE_Y, HOLE_R, ROOF_TOP = find_hole(roof)
     log('sky hole in the fitted roof', {'centre': [round(HOLE_X, 2), round(HOLE_Y, 2)], 'radius_m': round(HOLE_R, 2), 'rim_top_z': round(ROOF_TOP, 2)})
 skc_me = bpy.data.meshes.new('Sky card'); r_ = HOLE_R * 3.0; z_ = ROOF_TOP + 1.5
 skc_me.from_pydata([(HOLE_X - r_, HOLE_Y - r_, z_), (HOLE_X + r_, HOLE_Y - r_, z_), (HOLE_X + r_, HOLE_Y + r_, z_), (HOLE_X - r_, HOLE_Y + r_, z_)], [], [(0, 1, 2, 3)])
 skc = bpy.data.objects.new('Sky card (daylight seen up the hole)', skc_me); sc.collection.objects.link(skc); skm = bpy.data.materials.new('Sky'); skm.use_nodes = True
 skm.node_tree.nodes['Principled BSDF'].inputs['Emission Color'].default_value = (0.85, 0.9, 1.0, 1); skm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 4.0
 skc.data.materials.append(skm); skc.visible_shadow = False
-skyl = bpy.data.lights.new('Sky through the hole', 'AREA'); skyl.shape = 'DISK'; skyl.size = HOLE_R * 1.8; skyl.energy = 1400; skyl.color = (0.93, 0.95, 1.0)
+skyl = bpy.data.lights.new('Sky through the hole', 'AREA'); skyl.shape = 'DISK'; skyl.size = HOLE_R * 1.8; skyl.energy = 900 * ((ROOF_TOP + 0.3) / 11.3) ** 2; skyl.color = (0.85, 0.9, 1.0)   # tuned with the hole rim at 11 m: the same light on the floor wherever the seated roof puts it
 sko = bpy.data.objects.new('Sky through the hole', skyl); sc.collection.objects.link(sko); sko.location = (HOLE_X, HOLE_Y, ROOF_TOP + 0.3)
-sp_ = bpy.data.lights.new('Shaft (sun through the hole)', 'SPOT'); sp_.energy = 12000; sp_.spot_size = math.radians(14); sp_.spot_blend = 0.6; sp_.shadow_soft_size = 0.4; sp_.color = (0.97, 0.95, 0.9)
+sp_ = bpy.data.lights.new('Shaft (sun through the hole)', 'SPOT'); sp_.energy = 28000; sp_.spot_size = math.radians(24); sp_.spot_blend = 0.6; sp_.shadow_soft_size = 0.4; sp_.color = (0.9, 0.94, 1.0)
 tgt_ = Vector((HX, HY, 0.8)); thr_ = Vector((HOLE_X, HOLE_Y, ROOF_TOP)); src_ = tgt_ + (thr_ - tgt_) * ((16.0 - tgt_.z) / max(0.1, thr_.z - tgt_.z))   # above the hole, on the line from the heap through it
 spo_ = bpy.data.objects.new('Shaft spot', sp_); sc.collection.objects.link(spo_); spo_.location = src_; spo_.rotation_euler = (tgt_ - src_).to_track_quat('-Z', 'Y').to_euler()
 hz_me = bpy.data.meshes.new('Room haze'); hz_me.from_pydata([(x, y, z) for z in (-0.2, 8.5) for x, y in ((2.0, 2.0), (21.5, 2.0), (21.5, 22.0), (2.0, 22.0))], [], [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)])
@@ -340,14 +409,14 @@ bm_l = bpy.data.lights.new('Shaft beam (lights only the haze column)', 'SPOT'); 
 bmo_ = bpy.data.objects.new('Shaft beam (haze only)', bm_l); sc.collection.objects.link(bmo_); bmo_.location = src_; bmo_.rotation_euler = spo_.rotation_euler.copy()
 rx_ = bpy.data.collections.new('Shaft beam receivers'); rx_.objects.link(sho); bmo_.light_linking.receiver_collection = rx_
 pvh.inputs['Density'].default_value = 0.0035
-fill = bpy.data.lights.new('Warm bounce', 'AREA'); fill.energy = 160; fill.size = 6.0; fill.color = (1.0, 0.6, 0.36); fo = bpy.data.objects.new('Warm bounce', fill); sc.collection.objects.link(fo); fo.location = (HX, HY, 0.6); fo.rotation_euler = (math.radians(180), 0, 0)
+fill = bpy.data.lights.new('Warm bounce', 'AREA'); fill.energy = 110; fill.size = 6.0; fill.color = (1.0, 0.72, 0.5); fo = bpy.data.objects.new('Warm bounce', fill); sc.collection.objects.link(fo); fo.location = (HX, HY, 0.6); fo.rotation_euler = (math.radians(180), 0, 0)
 for obs in DRESS.values():   # candle pools: warmer and a little stronger than in the plate build
     for o in obs:
-        if o.type == 'LIGHT' and 'candle' in o.name: o.data.energy = 70; o.data.color = (1.0, 0.5, 0.2); o.data.shadow_soft_size = 0.05
+        if o.type == 'LIGHT' and 'candle' in o.name: o.data.energy = 55; o.data.color = (1.0, 0.5, 0.2); o.data.shadow_soft_size = 0.05
 for lk in ('AgX - Punchy', 'Punchy', 'High Contrast', 'Medium High Contrast'):
     try: sc.view_settings.look = lk; break
     except TypeError: pass
-walk = cam_obj('Walking height, N01 to R01', (8.6, 11.6, 1.7), (20.5, 12.0, 1.6), lens=22)
+walk = cam_obj('Walking height, N01 to R01', (8.0, 9.0, 1.7), (20.5, 11.6, 1.5), lens=22)   # past the heap's south flank, so the husks do not fill the frame
 if not ONLY_PLATE: render(os.path.join(RND, 'walk_N01_to_R01.png'), walk, R(1600, 900), spp)
 walk2 = cam_obj('Walking height, R01 back to N01', (18.6, 12.3, 1.7), (6.0, 13.0, 1.4), lens=22)
 if not ONLY_PLATE: render(os.path.join(RND, 'walk_R01_to_N01.png'), walk2, R(1600, 900), spp)
@@ -356,6 +425,38 @@ pc = bpy.data.cameras.new('Plate camera'); pco = bpy.data.objects.new('Plate cam
 cols = [Vector(c_) for c_ in bp['matrix_cols']]; Mw = Matrix(((cols[0].x, cols[1].x, cols[2].x, cols[3].x), (cols[0].y, cols[1].y, cols[2].y, cols[3].y), (cols[0].z, cols[1].z, cols[2].z, cols[3].z + 60.0), (0, 0, 0, 1)))
 pco.matrix_world = Mw; pc.lens = bp['lens']; pc.sensor_width = 36; pc.sensor_fit = 'HORIZONTAL'; pc.shift_x = bp['shift_x']; pc.shift_y = bp['shift_y']; pc.clip_end = 400
 render(os.path.join(RND, 'plate_camera.png'), pco, R(1376, 768), spp)
+PLATE_VOID = None
+if not EXPORT_ONLY:   # how much of the plate frame sees out of the room (the world shows through): a quick transparent-film render
+    sc.render.film_transparent = True; sc.render.image_settings.color_mode = 'RGBA'; sc.render.resolution_x, sc.render.resolution_y = (344, 192); sc.cycles.samples = 4
+    sc.render.filepath = os.path.join(RND, 'plate_camera_void.png'); bpy.ops.render.render(write_still=True); sc.render.film_transparent = False
+    from PIL import Image as _PI
+    PLATE_VOID = round(float((np.asarray(_PI.open(sc.render.filepath).convert('RGBA'))[..., 3] < 128).mean()), 4); log('plate camera: share of the frame that sees out of the room', PLATE_VOID)
+VARIANTS = json.loads(os.environ.get('KIT_VARIANTS', '[]'))   # light tuning: each variant re-renders the plate camera small, for scoring against the art
+for v_ in VARIANTS:
+    for lk_ in ((v_['look'], v_['look'].replace('AgX - ', '')) if 'look' in v_ else ()):
+        try: sc.view_settings.look = lk_; break
+        except TypeError: pass
+    if 'exposure' in v_: sc.view_settings.exposure = v_['exposure']
+    if 'world' in v_: bg.inputs[0].default_value = (*v_['world'][:3], 1); bg.inputs[1].default_value = v_['world'][3]
+    if 'bounce' in v_: fill.energy = v_['bounce'][0]; fill.color = v_['bounce'][1]
+    if 'haze' in v_: pvh.inputs['Density'].default_value = v_['haze']
+    if 'sky' in v_: skyl.energy = v_['sky']
+    if 'shaft' in v_: sp_.energy = v_['shaft']
+    if 'shaft_deg' in v_: sp_.spot_size = math.radians(v_['shaft_deg'])
+    if 'shaft_color' in v_: sp_.color = v_['shaft_color']
+    if 'sky_color' in v_: skyl.color = v_['sky_color']
+    if 'fungus' in v_:
+        for obs in DRESS.values():
+            for o in obs:
+                if o.type == 'LIGHT' and 'fungus' in o.name: o.data.energy = v_['fungus']
+    if 'candle' in v_:
+        for obs in DRESS.values():
+            for o in obs:
+                if o.type == 'LIGHT' and 'candle' in o.name: o.data.energy = v_['candle']
+    os.makedirs(os.path.join(RND, 'variants'), exist_ok=True); sc.view_settings.view_transform = sc.view_settings.view_transform
+    sc.camera = pco; sc.render.resolution_x, sc.render.resolution_y = (688, 384); sc.cycles.samples = 16; sc.render.filepath = os.path.join(RND, 'variants', f"plate_{v_['name']}.png"); bpy.ops.render.render(write_still=True)
+    log('variant', v_)
+if VARIANTS: sys.exit(0)
 
 if ONLY_PLATE: log('plate camera only: done'); sys.exit(0)
 # ------------------------------------------------------------------ the fit sheet: pieces over the map's wall line and seams
@@ -386,14 +487,26 @@ for pid, o in objs.items():
     kit[pid] = {'glb': os.path.relpath(path, MPD), 'tris': tris, 'mb': round(os.path.getsize(path) / 1e6, 2), 'placed_at_origin_of': 'plan (x east, y north, floor z 0 = plan -60)', **fits[pid]}
 dm_objs = [o for obs in DRESS.values() for o in obs if o.type in ('MESH', 'CURVE')]
 if dm_objs:   # the dressing as one GLB, placed (the candle and fungus lights are listed in kit.json)
+    for o in dm_objs:
+        for m in (o.data.materials if hasattr(o.data, 'materials') else []):
+            for n in (m.node_tree.nodes if m and m.node_tree else []):
+                if n.type == 'TEX_IMAGE' and n.image and max(n.image.size) > TEX: n.image.scale(TEX, TEX)
     bpy.ops.object.select_all(action='DESELECT')
     for o in dm_objs: o.select_set(True)
     bpy.context.view_layer.objects.active = dm_objs[0]; path = os.path.join(OUT, 'P01-DRESSING.glb')
     bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_apply=True)
     kit['P01-DRESSING'] = {'glb': os.path.relpath(path, MPD), 'mb': round(os.path.getsize(path) / 1e6, 2), 'groups': dress_log,
                            'lights': [{'name': o.name, 'type': o.data.type, 'energy_w': round(o.data.energy, 1), 'at': [round(v, 2) for v in o.location]} for obs in DRESS.values() for o in obs if o.type == 'LIGHT']}
+if 'KB' in dir():   # a walk grid for the browser viewer: ground height every 0.25 m (the roof left out); above 1.6 m is wall
+    WG = {'x0': 0.0, 'y0': 0.0, 'cell': 0.25, 'nx': 97, 'ny': 97, 'note': 'ground z per cell, row-major from (x0, y0) going east then north; null = no ground', 'h': []}
+    for j_ in range(WG['ny']):
+        for i_ in range(WG['nx']):
+            hit_ = KB.ray_cast(Vector((WG['x0'] + (i_ + 0.5) * WG['cell'], WG['y0'] + (j_ + 0.5) * WG['cell'], 12.0)), Vector((0, 0, -1)), 30.0)
+            WG['h'].append(round(hit_[0].z, 2) if hit_[0] is not None else None)
+    json.dump(WG, open(os.path.join(OUT, 'walk_grid.json'), 'w'), separators=(',', ':'))
 json.dump({'plate': 1, 'room': 'Shard Fall', 'units': 'metres', 'floor_z': 0.0, 'plan_datum_z': -60.0, 'wall_top_z': WALL_TOP, 'budget_tris_per_piece': BUDGET, 'texture_px': TEX,
            'method': 'adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added',
-           'seam_disagreement_m': seam_gap, 'floor_gaps_m2': floor_gaps, 'floor_overlap_m2': overlap, 'pieces': kit}, open(os.path.join(OUT, 'kit.json'), 'w'), indent=1, default=float)
+           'seam_disagreement_m': seam_gap, 'floor_gaps_m2': floor_gaps, 'floor_overlap_m2': overlap,
+           'sky_hole': {'x': round(HOLE_X, 2), 'y': round(HOLE_Y, 2), 'r': round(HOLE_R, 2), 'top': round(ROOF_TOP, 2)}, 'heap_centre': {'x': round(HX, 2), 'y': round(HY, 2)}, 'plate_camera_void_share': PLATE_VOID, 'pieces': kit}, open(os.path.join(OUT, 'kit.json'), 'w'), indent=1, default=float)
 if '--blend' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'Plate01_Tripo_Kit.blend'), compress=True)   # ~100 MB with the packed 8K maps: local only
 log('done', {k: (v.get('tris'), v['mb'], v.get('fit_score'), v.get('scale_xyz')) for k, v in kit.items()})
