@@ -1,7 +1,7 @@
 {
  "name": "Plate 01: the road to triple-A",
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
- "percent": 0,
+ "percent": 1,
  "steps": [
   {
    "id": 1,
@@ -10,13 +10,19 @@
    "work": "Export each piece's colour map at 4096 from its 8K source (normal and roughness stay 2048).",
    "accept": "Every structural piece's base colour is 4096 px. Texel density at least doubles on every piece (scorecard). The plate view is otherwise unchanged and the walk-through still loads.",
    "needs": "here",
-   "status": "failed",
+   "status": "passed",
    "attempts": [
     {
      "when": "2026-12-02 22:14 UTC",
      "verdict": "FAIL",
      "file": "verdicts/step_001_try_1.json",
      "summary": "The ten Tripo pieces really do carry 4K colour cut from their 8K sources, with nothing else changed, and the walk-through loads. But texel density did not double on P01-FLOOR or P01-DRESSING. Both have larger colour sources than they ship, contrary to the evidence. On the ten pieces the visible sharpening is small and only shows within about 2 m."
+    },
+    {
+     "when": "2026-12-02 22:53 UTC",
+     "verdict": "PASS",
+     "file": "verdicts/step_001_try_2.json",
+     "summary": "Every piece now ships the colour detail its source really holds: the ten Tripo pieces at 4K cut from 8K, the floor at its full 8K source, and the dressing at its 4K sources. Nothing else changed, and the scorecard shows x2 everywhere. The on-screen gain is real but modest (crisper gold seams, floor cracks and dressing, while the clay faces stay soft), and the evidence says so honestly."
     }
    ]
   },
@@ -1009,6 +1015,28 @@
    "needs": "here",
    "status": "pending",
    "attempts": []
+  }
+ ],
+ "carried": [
+  {
+   "from_step": 1,
+   "for_step": 8,
+   "note": "The roots' bark colour map now ships at 4K but cannot show until its missing UV set is fixed; until then it costs about 85 MB of GPU memory for nothing."
+  },
+  {
+   "from_step": 1,
+   "for_step": 57,
+   "note": "Uncompressed GPU texture memory doubled to about 2.2 GB, and the floor colour map is 8K (low-end GPUs and three.js r128 downscale it). The texture budget must allow for both."
+  },
+  {
+   "from_step": 1,
+   "for_step": 100,
+   "note": "The archived Level Kit ZIP under DarkCraft/complete levels/ still holds the 0% GLBs; refresh it at sign-off (or sooner)."
+  },
+  {
+   "from_step": 1,
+   "for_step": null,
+   "note": "Evidence notes must state the image region they measured (screen_detail.json did not)."
   }
  ]
 }

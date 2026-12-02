@@ -1,12 +1,12 @@
 # Plate 01 · the road to triple-A
 
-**0%** `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+**1%** `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 0% is the level as it stood at the audit, not AAA. 100% is full AAA quality. Each step is 1%: one real fix with an acceptance test.
 
 A step counts only when a **blind critic** passes it. The critic is a fresh reviewer for every step: it sees the goal, the acceptance test and the evidence, but never how the work was done or what the builder thinks of it. If it fails the step, the road stays at that percent until the fix is real. See `CRITIC.md`.
 
-**Next:** step 1, Sharper textures.
+**Next:** step 2, Collision.
 
 Needs: *here* = I can do it in this session; *new model* = a regenerated piece (Higgsfield or your Tripo); *your call* = a decision.
 
@@ -23,11 +23,18 @@ Needs: *here* = I can do it in this session; *new model* = a regenerated piece (
 | Plate camera against the art (region-weighted delta-E) | 11.27 | at most 6 |
 | Collision, LODs, lightmap UVs, navmesh | none | all |
 
+## Carried forward from critics
+
+- **For step 8** (from step 1): The roots' bark colour map now ships at 4K but cannot show until its missing UV set is fixed; until then it costs about 85 MB of GPU memory for nothing.
+- **For step 57** (from step 1): Uncompressed GPU texture memory doubled to about 2.2 GB, and the floor colour map is 8K (low-end GPUs and three.js r128 downscale it). The texture budget must allow for both.
+- **For step 100** (from step 1): The archived Level Kit ZIP under DarkCraft/complete levels/ still holds the 0% GLBs; refresh it at sign-off (or sooner).
+- (from step 1) Evidence notes must state the image region they measured (screen_detail.json did not).
+
 ## Foundations
 
 | % | Step | Acceptance | Needs | Status |
 |---|---|---|---|---|
-| 1 | **Sharper textures**: Export each piece's colour map at 4096 from its 8K source (normal and roughness stay 2048). | Every structural piece's base colour is 4096 px. Texel density at least doubles on every piece (scorecard). The plate view is otherwise unchanged and the walk-through still loads. | here | failed (1 tries) |
+| 1 | **Sharper textures**: Export each piece's colour map at 4096 from its 8K source (normal and roughness stay 2048). | Every structural piece's base colour is 4096 px. Texel density at least doubles on every piece (scorecard). The plate view is otherwise unchanged and the walk-through still loads. | here | passed |
 | 2 | **Collision**: A simplified collision mesh per piece (at most 2,500 triangles). | 95% of render-surface samples lie within 0.10 m of the collision. A walk grid from collision matches the render walk grid within 5 cm on 98% of walkable cells. | here |  |
 | 3 | **LODs**: LOD1 (about 40%) and LOD2 (about 12%) per piece. | Mean surface deviation LOD1 at most 2 cm, LOD2 at most 8 cm. Triangle counts recorded. | here |  |
 | 4 | **Lightmap UVs**: A second UV set (UV2) per piece for baked light. | UV2 present on every piece. 0% overlapping area. At least 55% of the UV square used. | here |  |

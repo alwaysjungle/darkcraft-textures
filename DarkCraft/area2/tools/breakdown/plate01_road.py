@@ -292,6 +292,8 @@ def readme(r=None):
               f"| Wall height-to-width scale | up to {max(v['height_to_width_scale'] for v in b0['pieces'].values() if v.get('height_to_width_scale'))} | at most 1.2 |",
               f"| Plate camera against the art (region-weighted delta-E) | {am0['weighted_dE']} | at most 6 |",
               f"| Collision, LODs, lightmap UVs, navmesh | {'none' if not any(b0['engine'][k] for k in ('collision', 'lods', 'uv2_on_every_piece', 'navmesh')) else 'partial'} | all |", '']
+    if r.get('carried'):   # notes a critic left for later steps
+        L += ['## Carried forward from critics', ''] + [f"- **For step {c['for_step']}** (from step {c['from_step']}): {c['note']}" if c['for_step'] else f"- (from step {c['from_step']}) {c['note']}" for c in r['carried']] + ['']
     for ph in dict.fromkeys(s['phase'] for s in r['steps']):
         L += [f'## {ph}', '', '| % | Step | Acceptance | Needs | Status |', '|---|---|---|---|---|']
         for s in [x for x in r['steps'] if x['phase'] == ph]:
