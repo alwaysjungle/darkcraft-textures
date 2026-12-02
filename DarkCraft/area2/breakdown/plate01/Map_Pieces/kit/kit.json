@@ -1,0 +1,510 @@
+{
+ "plate": 1,
+ "room": "Shard Fall",
+ "units": "metres",
+ "floor_z": 0.0,
+ "plan_datum_z": -60.0,
+ "wall_top_z": 6.0,
+ "budget_tris_per_piece": 30000,
+ "texture_px": 2048,
+ "method": "adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added",
+ "seam_disagreement_m": {
+  "P01-NW|P01-N": 1.6,
+  "P01-N|P01-NE": 0.4,
+  "P01-W|P01-C": 0.0,
+  "P01-C|P01-E": 0.0,
+  "P01-SW|P01-S": 1.3,
+  "P01-S|P01-SE": 6.7,
+  "P01-SW|P01-W": 1.4,
+  "P01-W|P01-NW": 1.7,
+  "P01-S|P01-C": 0.6,
+  "P01-C|P01-N": 0.0,
+  "P01-SE|P01-E": 1.8,
+  "P01-E|P01-NE": 2.2
+ },
+ "floor_gaps_m2": 0.0,
+ "floor_overlap_m2": 74.12,
+ "pieces": {
+  "P01-E": {
+   "glb": "kit/P01-E.glb",
+   "tris": 29999,
+   "mb": 1.43,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 1,
+   "rotation_deg": 179.9,
+   "scale_xyz": [
+    9.608,
+    8.07,
+    10.152
+   ],
+   "stretch_xy": 1.19,
+   "offset_from_piece_centre_m": [
+    0.3,
+    0.3
+   ],
+   "fit_score": 1.357,
+   "floor_lift_m": 0.012,
+   "floor_model_z": 0.0671,
+   "top_model_z": 0.6581,
+   "bounds_m": {
+    "x": [
+     14.67,
+     23.0
+    ],
+    "y": [
+     9.33,
+     15.0
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_2a5d81bd-5f99-4b1f-a422-dc063b17c9e1.glb",
+   "tris_in": 98184,
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  },
+  "P01-ROOF": {
+   "glb": "kit/P01-ROOF.glb",
+   "tris": 30000,
+   "mb": 1.32,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 1,
+   "rotation_deg": 123.12,
+   "scale_xyz": [
+    25.508,
+    28.059,
+    26.753
+   ],
+   "stretch_xy": 1.1,
+   "offset_from_piece_centre_m": [
+    0.3,
+    1.5
+   ],
+   "fit_score": 0.799,
+   "floor_lift_m": 0.0,
+   "floor_model_z": 0.0,
+   "top_model_z": 0.4623,
+   "bounds_m": {
+    "x": [
+     1.1150000000000002,
+     22.336
+    ],
+    "y": [
+     1.129,
+     22.521
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_3a6854a6-5403-4494-93fb-f6340a5559c5.glb",
+   "tris_in": 94662,
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  },
+  "P01-N": {
+   "glb": "kit/P01-N.glb",
+   "tris": 29999,
+   "mb": 1.46,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 3,
+   "rotation_deg": 270.0,
+   "scale_xyz": [
+    7.457,
+    8.948,
+    12.767
+   ],
+   "stretch_xy": 1.2,
+   "offset_from_piece_centre_m": [
+    0.0,
+    0.6
+   ],
+   "fit_score": 1.255,
+   "floor_lift_m": 0.012,
+   "floor_model_z": 0.0667,
+   "top_model_z": 0.5367,
+   "bounds_m": {
+    "x": [
+     9.33,
+     14.67
+    ],
+    "y": [
+     15.0,
+     22.5
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_3b0506f3-070a-4d14-8bcd-3b0cf1bf264e.glb",
+   "tris_in": 94782,
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  },
+  "P01-SW": {
+   "glb": "kit/P01-SW.glb",
+   "tris": 30000,
+   "mb": 1.46,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 3,
+   "rotation_deg": 359.98,
+   "scale_xyz": [
+    9.816,
+    9.816,
+    10.719
+   ],
+   "stretch_xy": 1.0,
+   "offset_from_piece_centre_m": [
+    0.0,
+    0.0
+   ],
+   "fit_score": 1.456,
+   "floor_lift_m": 0.0,
+   "floor_model_z": 0.119,
+   "top_model_z": 0.6788,
+   "bounds_m": {
+    "x": [
+     1.0,
+     9.33
+    ],
+    "y": [
+     1.0,
+     9.33
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_45c1ac0e-faf0-48a4-9d8e-9adb889b7ad0.glb",
+   "tris_in": 98768,
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  },
+  "P01-W": {
+   "glb": "kit/P01-W.glb",
+   "tris": 30000,
+   "mb": 1.7,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 2,
+   "rotation_deg": 269.28,
+   "scale_xyz": [
+    9.525,
+    8.001,
+    11.752
+   ],
+   "stretch_xy": 1.19,
+   "offset_from_piece_centre_m": [
+    -0.9,
+    -0.3
+   ],
+   "fit_score": 1.408,
+   "floor_lift_m": 0.012,
+   "floor_model_z": 0.1563,
+   "top_model_z": 0.6668,
+   "bounds_m": {
+    "x": [
+     1.0,
+     9.33
+    ],
+    "y": [
+     9.33,
+     15.0
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_53cc6803-ea36-4d9a-9042-b501f8fd0aa9.glb",
+   "tris_in": 95948,
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  },
+  "P01-C": {
+   "glb": "kit/P01-C.glb",
+   "tris": 29998,
+   "mb": 1.83,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 0,
+   "rotation_deg": 0.01,
+   "scale_xyz": [
+    7.01,
+    6.73,
+    6.868
+   ],
+   "stretch_xy": 1.042,
+   "offset_from_piece_centre_m": [
+    -0.3,
+    0.3
+   ],
+   "fit_score": 0.792,
+   "floor_lift_m": 0.0,
+   "floor_model_z": 0.126,
+   "top_model_z": 0.2724,
+   "bounds_m": {
+    "x": [
+     9.33,
+     14.67
+    ],
+    "y": [
+     9.33,
+     15.0
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_81df0e5e-5d3c-402d-8df6-83dede545d14.glb",
+   "tris_in": 96996,
+   "placed_last": "covers its piece and the open floor round it",
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  },
+  "P01-NE": {
+   "glb": "kit/P01-NE.glb",
+   "tris": 30000,
+   "mb": 1.51,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 2,
+   "rotation_deg": 180.06,
+   "scale_xyz": [
+    9.735,
+    8.924,
+    12.207
+   ],
+   "stretch_xy": 1.091,
+   "offset_from_piece_centre_m": [
+    0.0,
+    0.0
+   ],
+   "fit_score": 1.306,
+   "floor_lift_m": 0.0,
+   "floor_model_z": 0.0896,
+   "top_model_z": 0.5811,
+   "bounds_m": {
+    "x": [
+     14.67,
+     23.0
+    ],
+    "y": [
+     15.0,
+     22.5
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_93c4a39c-de0e-4d89-b5f3-5216abf2b4df.glb",
+   "tris_in": 94726,
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  },
+  "P01-S": {
+   "glb": "kit/P01-S.glb",
+   "tris": 29999,
+   "mb": 1.72,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 1,
+   "rotation_deg": 90.03,
+   "scale_xyz": [
+    8.542,
+    9.318,
+    13.164
+   ],
+   "stretch_xy": 1.091,
+   "offset_from_piece_centre_m": [
+    0.0,
+    -0.3
+   ],
+   "fit_score": 1.361,
+   "floor_lift_m": 0.012,
+   "floor_model_z": 0.1373,
+   "top_model_z": 0.5931,
+   "bounds_m": {
+    "x": [
+     9.33,
+     14.67
+    ],
+    "y": [
+     1.0,
+     9.33
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_9a632cfd-dd67-495d-bc1e-48b99f3d04af.glb",
+   "tris_in": 97452,
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  },
+  "P01-NW": {
+   "glb": "kit/P01-NW.glb",
+   "tris": 30000,
+   "mb": 1.5,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 3,
+   "rotation_deg": 270.24,
+   "scale_xyz": [
+    10.307,
+    9.483,
+    11.893
+   ],
+   "stretch_xy": 1.087,
+   "offset_from_piece_centre_m": [
+    0.0,
+    0.6
+   ],
+   "fit_score": 1.526,
+   "floor_lift_m": 0.0,
+   "floor_model_z": 0.1488,
+   "top_model_z": 0.6533,
+   "bounds_m": {
+    "x": [
+     1.0,
+     9.33
+    ],
+    "y": [
+     15.0,
+     22.5
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_b7117171-1cc2-4093-bc5d-1679f785bede.glb",
+   "tris_in": 95634,
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  },
+  "P01-SE": {
+   "glb": "kit/P01-SE.glb",
+   "tris": 29999,
+   "mb": 1.41,
+   "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
+   "quarter_turns": 0,
+   "rotation_deg": 89.94,
+   "scale_xyz": [
+    9.78,
+    10.206,
+    10.419
+   ],
+   "stretch_xy": 1.043,
+   "offset_from_piece_centre_m": [
+    -0.3,
+    0.0
+   ],
+   "fit_score": 1.343,
+   "floor_lift_m": 0.0,
+   "floor_model_z": 0.0602,
+   "top_model_z": 0.6361,
+   "bounds_m": {
+    "x": [
+     14.67,
+     23.0
+    ],
+    "y": [
+     1.0,
+     9.33
+    ]
+   },
+   "source_glb": "tripo_in/tripo_convert_d6535241-8f4d-49fa-b8e8-54352f8c737a.glb",
+   "tris_in": 96690,
+   "textures_in": [
+    [
+     4096,
+     4096
+    ],
+    [
+     8192,
+     8192
+    ],
+    [
+     4096,
+     4096
+    ]
+   ]
+  }
+ }
+}
