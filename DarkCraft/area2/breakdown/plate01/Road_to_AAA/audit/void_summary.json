@@ -1,0 +1,905 @@
+{
+ "method": "Every audit camera rendered again with the scene background set to pure magenta (viewer otherwise unchanged), 1280 x 720 PNG. Magenta is empty background showing through the room. Blobs under 30 px are pinholes; 30 px and up are gaps. Near-black: pixels with every channel at most 12 of 255 in the lower half of the normal screenshots (minimap corner left out).",
+ "views_total": 144,
+ "pinholes": 3118,
+ "pinhole_views": 140,
+ "tops_walk": 68,
+ "tops_walk_500": 45,
+ "closeups_with_slivers": 16,
+ "U3_gap_pct": 4.63,
+ "U5_gap_pct": 12.27,
+ "near_black_walk_mean": 2.17,
+ "near_black_W04W": 25.07,
+ "per_shot": {
+  "W01N": {
+   "specks": 2,
+   "gap_px": 30,
+   "gap_px_upper": 30,
+   "near_black_lower": 9.19
+  },
+  "W01E": {
+   "specks": 1,
+   "gap_px": 327,
+   "gap_px_upper": 327,
+   "near_black_lower": 21.48
+  },
+  "W01S": {
+   "specks": 3,
+   "gap_px": 59,
+   "gap_px_upper": 0,
+   "near_black_lower": 2.28
+  },
+  "W01W": {
+   "specks": 22,
+   "gap_px": 1107,
+   "gap_px_upper": 911,
+   "near_black_lower": 0.22
+  },
+  "W02N": {
+   "specks": 7,
+   "gap_px": 232,
+   "gap_px_upper": 232,
+   "near_black_lower": 0.13
+  },
+  "W02E": {
+   "specks": 0,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "W02S": {
+   "specks": 19,
+   "gap_px": 209,
+   "gap_px_upper": 209,
+   "near_black_lower": 0.0
+  },
+  "W02W": {
+   "specks": 5,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 1.17
+  },
+  "W03N": {
+   "specks": 4,
+   "gap_px": 119,
+   "gap_px_upper": 119,
+   "near_black_lower": 4.91
+  },
+  "W03E": {
+   "specks": 2,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 4.03
+  },
+  "W03S": {
+   "specks": 21,
+   "gap_px": 170,
+   "gap_px_upper": 170,
+   "near_black_lower": 40.5
+  },
+  "W03W": {
+   "specks": 30,
+   "gap_px": 470,
+   "gap_px_upper": 390,
+   "near_black_lower": 0.02
+  },
+  "W04N": {
+   "specks": 17,
+   "gap_px": 78,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.22
+  },
+  "W04E": {
+   "specks": 6,
+   "gap_px": 723,
+   "gap_px_upper": 723,
+   "near_black_lower": 7.09
+  },
+  "W04S": {
+   "specks": 22,
+   "gap_px": 152,
+   "gap_px_upper": 152,
+   "near_black_lower": 15.66
+  },
+  "W04W": {
+   "specks": 30,
+   "gap_px": 142,
+   "gap_px_upper": 91,
+   "near_black_lower": 25.07
+  },
+  "W05N": {
+   "specks": 13,
+   "gap_px": 1141,
+   "gap_px_upper": 1141,
+   "near_black_lower": 0.26
+  },
+  "W05E": {
+   "specks": 11,
+   "gap_px": 2278,
+   "gap_px_upper": 2278,
+   "near_black_lower": 0.03
+  },
+  "W05S": {
+   "specks": 28,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "W05W": {
+   "specks": 29,
+   "gap_px": 30,
+   "gap_px_upper": 30,
+   "near_black_lower": 8.35
+  },
+  "W06N": {
+   "specks": 10,
+   "gap_px": 2340,
+   "gap_px_upper": 2340,
+   "near_black_lower": 0.38
+  },
+  "W06E": {
+   "specks": 3,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "W06S": {
+   "specks": 17,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "W06W": {
+   "specks": 13,
+   "gap_px": 2167,
+   "gap_px_upper": 2167,
+   "near_black_lower": 5.98
+  },
+  "W07N": {
+   "specks": 2,
+   "gap_px": 3139,
+   "gap_px_upper": 3139,
+   "near_black_lower": 0.03
+  },
+  "W07E": {
+   "specks": 43,
+   "gap_px": 206,
+   "gap_px_upper": 111,
+   "near_black_lower": 0.04
+  },
+  "W07S": {
+   "specks": 29,
+   "gap_px": 261,
+   "gap_px_upper": 207,
+   "near_black_lower": 0.0
+  },
+  "W07W": {
+   "specks": 0,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "W08N": {
+   "specks": 6,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.47
+  },
+  "W08E": {
+   "specks": 40,
+   "gap_px": 2347,
+   "gap_px_upper": 991,
+   "near_black_lower": 0.09
+  },
+  "W08S": {
+   "specks": 16,
+   "gap_px": 992,
+   "gap_px_upper": 992,
+   "near_black_lower": 0.0
+  },
+  "W08W": {
+   "specks": 2,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "W09N": {
+   "specks": 17,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "W09E": {
+   "specks": 9,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.63
+  },
+  "W09S": {
+   "specks": 28,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 11.02
+  },
+  "W09W": {
+   "specks": 64,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 9.98
+  },
+  "W10N": {
+   "specks": 14,
+   "gap_px": 1422,
+   "gap_px_upper": 1422,
+   "near_black_lower": 0.64
+  },
+  "W10E": {
+   "specks": 15,
+   "gap_px": 39,
+   "gap_px_upper": 39,
+   "near_black_lower": 0.04
+  },
+  "W10S": {
+   "specks": 24,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 5.64
+  },
+  "W10W": {
+   "specks": 40,
+   "gap_px": 4297,
+   "gap_px_upper": 4297,
+   "near_black_lower": 6.42
+  },
+  "W11N": {
+   "specks": 16,
+   "gap_px": 56,
+   "gap_px_upper": 56,
+   "near_black_lower": 0.49
+  },
+  "W11E": {
+   "specks": 11,
+   "gap_px": 811,
+   "gap_px_upper": 811,
+   "near_black_lower": 0.07
+  },
+  "W11S": {
+   "specks": 9,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.44
+  },
+  "W11W": {
+   "specks": 29,
+   "gap_px": 4732,
+   "gap_px_upper": 4732,
+   "near_black_lower": 5.01
+  },
+  "W12N": {
+   "specks": 17,
+   "gap_px": 1184,
+   "gap_px_upper": 1184,
+   "near_black_lower": 0.79
+  },
+  "W12E": {
+   "specks": 31,
+   "gap_px": 138,
+   "gap_px_upper": 96,
+   "near_black_lower": 0.0
+  },
+  "W12S": {
+   "specks": 37,
+   "gap_px": 5086,
+   "gap_px_upper": 5025,
+   "near_black_lower": 0.0
+  },
+  "W12W": {
+   "specks": 5,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.31
+  },
+  "W13N": {
+   "specks": 15,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.01
+  },
+  "W13E": {
+   "specks": 6,
+   "gap_px": 776,
+   "gap_px_upper": 776,
+   "near_black_lower": 0.22
+  },
+  "W13S": {
+   "specks": 9,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 2.14
+  },
+  "W13W": {
+   "specks": 6,
+   "gap_px": 98,
+   "gap_px_upper": 98,
+   "near_black_lower": 0.0
+  },
+  "W14N": {
+   "specks": 20,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.02
+  },
+  "W14E": {
+   "specks": 9,
+   "gap_px": 1637,
+   "gap_px_upper": 1637,
+   "near_black_lower": 0.56
+  },
+  "W14S": {
+   "specks": 27,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 5.06
+  },
+  "W14W": {
+   "specks": 28,
+   "gap_px": 1274,
+   "gap_px_upper": 1237,
+   "near_black_lower": 2.79
+  },
+  "W15N": {
+   "specks": 21,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.01
+  },
+  "W15E": {
+   "specks": 20,
+   "gap_px": 1763,
+   "gap_px_upper": 1763,
+   "near_black_lower": 0.63
+  },
+  "W15S": {
+   "specks": 25,
+   "gap_px": 42,
+   "gap_px_upper": 42,
+   "near_black_lower": 2.52
+  },
+  "W15W": {
+   "specks": 42,
+   "gap_px": 10782,
+   "gap_px_upper": 10782,
+   "near_black_lower": 2.64
+  },
+  "W16N": {
+   "specks": 15,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.05
+  },
+  "W16E": {
+   "specks": 32,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.02
+  },
+  "W16S": {
+   "specks": 37,
+   "gap_px": 33574,
+   "gap_px_upper": 33574,
+   "near_black_lower": 0.0
+  },
+  "W16W": {
+   "specks": 18,
+   "gap_px": 5335,
+   "gap_px_upper": 5335,
+   "near_black_lower": 1.54
+  },
+  "W17N": {
+   "specks": 20,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.29
+  },
+  "W17E": {
+   "specks": 16,
+   "gap_px": 127,
+   "gap_px_upper": 127,
+   "near_black_lower": 0.0
+  },
+  "W17S": {
+   "specks": 13,
+   "gap_px": 27778,
+   "gap_px_upper": 27778,
+   "near_black_lower": 0.0
+  },
+  "W17W": {
+   "specks": 9,
+   "gap_px": 3844,
+   "gap_px_upper": 3844,
+   "near_black_lower": 1.07
+  },
+  "W18N": {
+   "specks": 40,
+   "gap_px": 112,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.06
+  },
+  "W18E": {
+   "specks": 5,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.29
+  },
+  "W18S": {
+   "specks": 10,
+   "gap_px": 411,
+   "gap_px_upper": 85,
+   "near_black_lower": 1.26
+  },
+  "W18W": {
+   "specks": 1,
+   "gap_px": 162,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "W19N": {
+   "specks": 36,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.05
+  },
+  "W19E": {
+   "specks": 9,
+   "gap_px": 184,
+   "gap_px_upper": 184,
+   "near_black_lower": 0.35
+  },
+  "W19S": {
+   "specks": 11,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 3.5
+  },
+  "W19W": {
+   "specks": 33,
+   "gap_px": 11366,
+   "gap_px_upper": 11366,
+   "near_black_lower": 0.03
+  },
+  "W20N": {
+   "specks": 32,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.04
+  },
+  "W20E": {
+   "specks": 19,
+   "gap_px": 8276,
+   "gap_px_upper": 8276,
+   "near_black_lower": 0.91
+  },
+  "W20S": {
+   "specks": 12,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 2.62
+  },
+  "W20W": {
+   "specks": 60,
+   "gap_px": 18045,
+   "gap_px_upper": 18045,
+   "near_black_lower": 0.76
+  },
+  "W21N": {
+   "specks": 33,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.03
+  },
+  "W21E": {
+   "specks": 30,
+   "gap_px": 8886,
+   "gap_px_upper": 8886,
+   "near_black_lower": 0.09
+  },
+  "W21S": {
+   "specks": 33,
+   "gap_px": 30151,
+   "gap_px_upper": 30151,
+   "near_black_lower": 0.38
+  },
+  "W21W": {
+   "specks": 38,
+   "gap_px": 10236,
+   "gap_px_upper": 10236,
+   "near_black_lower": 1.2
+  },
+  "W22N": {
+   "specks": 30,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.01
+  },
+  "W22E": {
+   "specks": 25,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.49
+  },
+  "W22S": {
+   "specks": 12,
+   "gap_px": 30736,
+   "gap_px_upper": 30736,
+   "near_black_lower": 0.33
+  },
+  "W22W": {
+   "specks": 27,
+   "gap_px": 6499,
+   "gap_px_upper": 6499,
+   "near_black_lower": 1.34
+  },
+  "W23N": {
+   "specks": 29,
+   "gap_px": 34,
+   "gap_px_upper": 0,
+   "near_black_lower": 1.73
+  },
+  "W23E": {
+   "specks": 32,
+   "gap_px": 113,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "W23S": {
+   "specks": 21,
+   "gap_px": 15285,
+   "gap_px_upper": 15156,
+   "near_black_lower": 0.0
+  },
+  "W23W": {
+   "specks": 11,
+   "gap_px": 4487,
+   "gap_px_upper": 4487,
+   "near_black_lower": 0.98
+  },
+  "W24N": {
+   "specks": 51,
+   "gap_px": 545,
+   "gap_px_upper": 180,
+   "near_black_lower": 0.04
+  },
+  "W24E": {
+   "specks": 7,
+   "gap_px": 6337,
+   "gap_px_upper": 6337,
+   "near_black_lower": 0.25
+  },
+  "W24S": {
+   "specks": 14,
+   "gap_px": 605,
+   "gap_px_upper": 605,
+   "near_black_lower": 1.57
+  },
+  "W24W": {
+   "specks": 52,
+   "gap_px": 1202,
+   "gap_px_upper": 1202,
+   "near_black_lower": 0.04
+  },
+  "W25N": {
+   "specks": 72,
+   "gap_px": 74,
+   "gap_px_upper": 39,
+   "near_black_lower": 0.09
+  },
+  "W25E": {
+   "specks": 22,
+   "gap_px": 8013,
+   "gap_px_upper": 7969,
+   "near_black_lower": 0.01
+  },
+  "W25S": {
+   "specks": 15,
+   "gap_px": 18544,
+   "gap_px_upper": 18544,
+   "near_black_lower": 2.2
+  },
+  "W25W": {
+   "specks": 65,
+   "gap_px": 12265,
+   "gap_px_upper": 12265,
+   "near_black_lower": 0.01
+  },
+  "W26N": {
+   "specks": 24,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.08
+  },
+  "W26E": {
+   "specks": 37,
+   "gap_px": 647,
+   "gap_px_upper": 647,
+   "near_black_lower": 0.02
+  },
+  "W26S": {
+   "specks": 15,
+   "gap_px": 18136,
+   "gap_px_upper": 18136,
+   "near_black_lower": 1.3
+  },
+  "W26W": {
+   "specks": 45,
+   "gap_px": 8189,
+   "gap_px_upper": 8189,
+   "near_black_lower": 0.31
+  },
+  "W27N": {
+   "specks": 31,
+   "gap_px": 107,
+   "gap_px_upper": 43,
+   "near_black_lower": 0.0
+  },
+  "W27E": {
+   "specks": 24,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 1.39
+  },
+  "W27S": {
+   "specks": 10,
+   "gap_px": 8340,
+   "gap_px_upper": 8340,
+   "near_black_lower": 1.69
+  },
+  "W27W": {
+   "specks": 7,
+   "gap_px": 3978,
+   "gap_px_upper": 3978,
+   "near_black_lower": 0.54
+  },
+  "C01": {
+   "specks": 51,
+   "gap_px": 417,
+   "gap_px_upper": 95,
+   "near_black_lower": 0.08
+  },
+  "C02": {
+   "specks": 28,
+   "gap_px": 217,
+   "gap_px_upper": 37,
+   "near_black_lower": 0.04
+  },
+  "C03": {
+   "specks": 6,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.03
+  },
+  "C04": {
+   "specks": 25,
+   "gap_px": 1264,
+   "gap_px_upper": 168,
+   "near_black_lower": 0.05
+  },
+  "C05": {
+   "specks": 59,
+   "gap_px": 490,
+   "gap_px_upper": 232,
+   "near_black_lower": 3.66
+  },
+  "C06": {
+   "specks": 22,
+   "gap_px": 56,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.81
+  },
+  "C07": {
+   "specks": 29,
+   "gap_px": 109,
+   "gap_px_upper": 109,
+   "near_black_lower": 0.0
+  },
+  "C08": {
+   "specks": 9,
+   "gap_px": 65,
+   "gap_px_upper": 65,
+   "near_black_lower": 0.0
+  },
+  "C09": {
+   "specks": 32,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "C10": {
+   "specks": 67,
+   "gap_px": 5744,
+   "gap_px_upper": 5397,
+   "near_black_lower": 0.0
+  },
+  "C11": {
+   "specks": 37,
+   "gap_px": 426,
+   "gap_px_upper": 192,
+   "near_black_lower": 0.0
+  },
+  "C12": {
+   "specks": 15,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "C13": {
+   "specks": 11,
+   "gap_px": 247,
+   "gap_px_upper": 247,
+   "near_black_lower": 0.0
+  },
+  "C14": {
+   "specks": 15,
+   "gap_px": 44,
+   "gap_px_upper": 44,
+   "near_black_lower": 5.39
+  },
+  "C15": {
+   "specks": 10,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 11.14
+  },
+  "C16": {
+   "specks": 26,
+   "gap_px": 438,
+   "gap_px_upper": 438,
+   "near_black_lower": 1.53
+  },
+  "C17": {
+   "specks": 27,
+   "gap_px": 64,
+   "gap_px_upper": 64,
+   "near_black_lower": 0.35
+  },
+  "C18": {
+   "specks": 30,
+   "gap_px": 49,
+   "gap_px_upper": 0,
+   "near_black_lower": 1.96
+  },
+  "C19": {
+   "specks": 43,
+   "gap_px": 279,
+   "gap_px_upper": 49,
+   "near_black_lower": 0.0
+  },
+  "C20": {
+   "specks": 20,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 2.08
+  },
+  "C21": {
+   "specks": 68,
+   "gap_px": 273,
+   "gap_px_upper": 98,
+   "near_black_lower": 0.07
+  },
+  "P_C1": {
+   "specks": 3,
+   "gap_px": 154,
+   "gap_px_upper": 154,
+   "near_black_lower": 0.0
+  },
+  "P_C2": {
+   "specks": 40,
+   "gap_px": 283,
+   "gap_px_upper": 283,
+   "near_black_lower": 0.0
+  },
+  "P_C3": {
+   "specks": 3,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "P_doll_husk_H1": {
+   "specks": 26,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.39
+  },
+  "P_doll_husk_H2": {
+   "specks": 26,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 4.07
+  },
+  "P_F1": {
+   "specks": 5,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 1.66
+  },
+  "P_F2": {
+   "specks": 28,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "P_R1": {
+   "specks": 23,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "P_W1": {
+   "specks": 35,
+   "gap_px": 92,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.04
+  },
+  "U1": {
+   "specks": 0,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.0
+  },
+  "U2": {
+   "specks": 1,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 0.02
+  },
+  "U3": {
+   "specks": 8,
+   "gap_px": 42642,
+   "gap_px_upper": 0,
+   "near_black_lower": 5.12
+  },
+  "U4": {
+   "specks": 0,
+   "gap_px": 2156,
+   "gap_px_upper": 2156,
+   "near_black_lower": 0.57
+  },
+  "U5": {
+   "specks": 2,
+   "gap_px": 113044,
+   "gap_px_upper": 113044,
+   "near_black_lower": 6.96
+  },
+  "U6": {
+   "specks": 1,
+   "gap_px": 0,
+   "gap_px_upper": 0,
+   "near_black_lower": 2.08
+  }
+ },
+ "gap_test_views": [
+  "U5",
+  "U3",
+  "W16S",
+  "W22S",
+  "W21S",
+  "W17S",
+  "W25S",
+  "W26S",
+  "W20W",
+  "W23S",
+  "W25W",
+  "W19W",
+  "W15W",
+  "W21W",
+  "W21E",
+  "W27S",
+  "W04W",
+  "W09S",
+  "W11W",
+  "W13E",
+  "C04",
+  "C11",
+  "W19E",
+  "W01N"
+ ]
+}
