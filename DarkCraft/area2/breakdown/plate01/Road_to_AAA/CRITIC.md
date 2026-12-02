@@ -11,6 +11,10 @@ It checks every acceptance criterion **itself**:
 - It re-runs the measurements: `python3 DarkCraft/area2/tools/breakdown/plate01_road.py scorecard <out.json>`, `plate01_kit_leaks.py`, or its own code on the GLBs.
 - If a criterion can't be shown to be met, it fails. Uncertain means fail.
 
+**RAM.** One heavy job runs at a time, and each stays within its cap:
+- builder jobs run under `DarkCraft/area2/tools/memcap.py` (cap 14 GB of 16, leaving 2 GB for the system);
+- critics stay under about 8 GB, with one heavy command at a time.
+
 It answers with JSON only, saved to `verdicts/step_NNN_try_K.json`:
 
 ```json
@@ -35,4 +39,4 @@ It answers with JSON only, saved to `verdicts/step_NNN_try_K.json`:
 >
 > Evidence: EVIDENCE PATHS. The kit is in `DarkCraft/area2/breakdown/plate01/Map_Pieces/kit/`. The scorecard tool is `DarkCraft/area2/tools/breakdown/plate01_road.py scorecard OUT.json`.
 >
-> Check every acceptance criterion yourself: open the images and re-measure what can be measured. The builder's evidence notes can be wrong, so check them too. Be sceptical. If you cannot show a criterion is met, it is not met. Keep the checks proportionate: aim to finish in about 10 minutes. Reply with the JSON verdict only.
+> Check every acceptance criterion yourself: open the images and re-measure what can be measured. The builder's evidence notes can be wrong, so check them too. Be sceptical. If you cannot show a criterion is met, it is not met. Keep the checks proportionate: aim to finish in about 10 minutes. The machine has 16 GB of RAM, shared: keep your memory use under about 8 GB. Don't run Blender or a browser. Read big textures as uint8 arrays or crops, and run one heavy command at a time. Reply with the JSON verdict only.

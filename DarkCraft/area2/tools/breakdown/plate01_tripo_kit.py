@@ -24,6 +24,28 @@ ID = {'0a5559c5': 'P01-ROOF', '2f8c737a': 'P01-SE', '3b17c9e1': 'P01-E', '889b7a
       'abf2b4df': 'P01-NE', 'de545d14': 'P01-C', 'f1bf264e': 'P01-N', 'f785bede': 'P01-NW', 'f8fd0aa9': 'P01-W'}   # identified by eye from the renders
 WALL_TOP, BUDGET, TEX = 6.0, 30000, 2048; ROOF_RISE = 5.5
 QUICK = '--quick' in sys.argv; ONLY_PLATE = '--only-plate' in sys.argv; EXPORT_ONLY = '--export-only' in sys.argv   # --export-only: keep the renders on disk, rebuild the GLBs and kit.json
+def feeds_base_color(n, depth=4):
+    """True when an image node's colour reaches a shader's Base Color input, directly or through a few mix or colour nodes."""
+    if n.type != 'TEX_IMAGE': return False
+    frontier = [n]
+    for _ in range(depth):
+        nxt = []
+        for nd in frontier:
+            for out in nd.outputs:
+                for l in out.links:
+                    if l.to_socket.name == 'Base Color': return True
+                    nxt.append(l.to_node)
+        frontier = nxt
+    return False
+def cap_images(obs_, base_cap, other_cap):
+    """Shrink images to the size the kit ships, right after import. The 8K sources cost several GB of RAM; the exports are the same."""
+    seen = set()
+    for o_ in obs_:
+        for m in (o_.data.materials if hasattr(o_.data, 'materials') else []):
+            for n in (m.node_tree.nodes if m and m.node_tree else []):
+                if n.type == 'TEX_IMAGE' and n.image and n.image.name not in seen:
+                    seen.add(n.image.name); lim = base_cap if feeds_base_color(n) else other_cap
+                    if max(n.image.size) > lim: n.image.scale(lim, lim)
 def log(*a): print('[kit]', *a, flush=True)
 
 # ------------------------------------------------------------------ the map's expectation: what is tall in each piece
@@ -148,7 +170,7 @@ for p in sorted(glob.glob(os.path.join(IN, '*.glb'))):
         bpy.ops.object.select_all(action='DESELECT')
         for o in new: o.select_set(True)
         bpy.context.view_layer.objects.active = new[0]; bpy.ops.object.join()
-    o = new[0]; o.name = pid; o.data.name = pid
+    o = new[0]; o.name = pid; o.data.name = pid; cap_images([o], 4096, TEX)   # RAM: ship sizes from the start
     if pid == 'P01-C' and not os.path.exists(os.path.join(MPD, 'floor', 'P01-FLOOR_tripo.glb')): deferred = (o, p); objs[pid] = o; continue   # with the one floor the heap no longer fills gaps: it keeps its plan size
     info, G, E = fit(o, pid); info['source_glb'] = os.path.relpath(p, MPD); info['tris_in'] = sum(len(pg.vertices) - 2 for pg in o.data.polygons)
     imgs = sorted({n.image.name: n.image.size[:] for m in o.data.materials if m and m.node_tree for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image}.items())
@@ -184,7 +206,7 @@ if os.path.exists(FLOOR_GLB):
     for o in [o for o in bpy.data.objects if o not in before and o.type != 'MESH']:
         for ch in o.children: mw_ = ch.matrix_world.copy(); ch.parent = None; ch.matrix_world = mw_
         bpy.data.objects.remove(o)
-    fo_ = new[0]; fo_.name = fo_.data.name = 'P01-FLOOR'; V, Nrm, Ctr, Ar = mesh_arrays(fo_)
+    fo_ = new[0]; fo_.name = fo_.data.name = 'P01-FLOOR'; cap_images([fo_], 8192, 4096); V, Nrm, Ctr, Ar = mesh_arrays(fo_)
     s_ = 1000.0 / max(np.ptp(V[:, 0]), np.ptp(V[:, 1])); (cx, cy), (rw, rh), ang = cv2.minAreaRect(cv2.convexHull((V[:, :2] * s_).astype(np.float32))); cx, cy, rw, rh = cx / s_, cy / s_, rw / s_, rh / s_
     up = Nrm[:, 2] > 0.85; h, e = np.histogram(Ctr[up, 2], bins=200, weights=Ar[up]); ztop = float(e[np.argmax(h)] + (e[1] - e[0]) / 2); zmin = float(V[:, 2].min())
     sx, sy, sz = FLOOR_SIZE / rw, FLOOR_SIZE / rh, FLOOR_T / max(1e-6, ztop - zmin)
@@ -318,6 +340,7 @@ if os.path.exists(BUILD_BLEND) and '--no-dressing' not in sys.argv:
     def ground(x, y, top=12.0):
         hit = KB.ray_cast(Vector((x, y, top)), Vector((0, 0, -1)), 30.0); return hit[0].z if hit[0] is not None else 0.0
     groups = {}
+    cap_images([o for o in dst.objects if o is not None and o.type in ('MESH', 'CURVE')], 4096, TEX)   # RAM: the library masters are up to 47 MB each
     for o in dst.objects:
         if o is None: continue
         sc.collection.objects.link(o); o.location.z += 60.0; key = next(p_ for p_ in DRESS_PREFIX if o.name.startswith(p_))
@@ -364,7 +387,7 @@ if os.path.exists(BUILD_BLEND) and '--no-dressing' not in sys.argv:
                 for o in [o for o in bpy.data.objects if o not in before and o.type != 'MESH']:
                     for ch in o.children: mw_ = ch.matrix_world.copy(); ch.parent = None; ch.matrix_world = mw_
                     bpy.data.objects.remove(o)
-                husk_src = newh[0]; husk_src.hide_render = True; husk_src.hide_set(True)
+                husk_src = newh[0]; husk_src.hide_render = True; husk_src.hide_set(True); cap_images([husk_src], 4096, TEX)
             h = husk_src.copy(); sc.collection.objects.link(h); h.hide_render = False; h.name = key + ' (Tripo husk)'; HV = mesh_arrays(h)[0]; hc_ = (HV.min(0) + HV.max(0)) / 2; L_ = np.ptp(HV[:, 0])
             hx_end = 1.0 if HV[HV[:, 0] > hc_[0] + 0.3 * L_, 2].max() > HV[HV[:, 0] < hc_[0] - 0.3 * L_, 2].max() else -1.0   # the head is the taller end
             sc_h = HUSK_LEN / L_; yaw = math.atan2(head_dir[1], head_dir[0]) - (0.0 if hx_end > 0 else math.pi)
@@ -514,19 +537,6 @@ for y in MP.YS[1:-1]: d.line([(0, MP.px(0, y)[1] * k_), (top.size[0], MP.px(0, y
 base.convert('RGB').save(os.path.join(RND, 'fit_over_map.png'))
 
 # ------------------------------------------------------------------ game kit: per-piece GLBs in plan coordinates, decimated, 2K textures
-def feeds_base_color(n, depth=4):
-    """True when an image node's colour reaches a shader's Base Color input, directly or through a few mix or colour nodes."""
-    if n.type != 'TEX_IMAGE': return False
-    frontier = [n]
-    for _ in range(depth):
-        nxt = []
-        for nd in frontier:
-            for out in nd.outputs:
-                for l in out.links:
-                    if l.to_socket.name == 'Base Color': return True
-                    nxt.append(l.to_node)
-        frontier = nxt
-    return False
 kit = {}
 for pid, o in objs.items():
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
