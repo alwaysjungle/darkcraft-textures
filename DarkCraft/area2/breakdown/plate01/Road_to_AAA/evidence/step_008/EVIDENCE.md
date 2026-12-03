@@ -222,8 +222,13 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 - **Over the face's top, x 2 and over, the roof is over every cell**, before and after.
 - Behind it, the S brings the rim down into the wall's body, so more cells have the roof only below their top. Those cells are covered by the wall's own rock; seen from above, the roof's rim stops inside it.
 - **The 15 cells with no roof surface** are at x 0.6-1.4, y 14.9-15.6, under the roof's notch (11 before, the same place). They are 1.18-2.08 m behind the plan line, outside the room.
-- **The roof's plan reach** (`make/roof_reach.py`, a 5 cm raster of the roof seen from above over x −3 to 6, y 5 to 20): no cell is roofed only after; 1,194 cells (2.99 m²) are roofed only before. The roof's westmost edge moved in at y 7-15, by 0.15-0.5 m (the most at y 8-9, from x 0.33 to 0.83; at y 9-15 it now ends at x 0.53-0.58, inside P01-W's back face: C2d), and at y 16-17 by 0.05 m. All of it is behind P01-W's face.
-- **Sections** across the west wall (`sections.png`, `make/sections.py`): ⟪P:sections⟫
+- **The roof's plan reach** (`make/roof_reach.py`, a 5 cm raster of the roof seen from above over x −3 to 6, y 5 to 20): no cell is roofed only after; 1,194 cells (2.99 m²) are roofed only before (orange in `roof_reach.png`: a strip along the roof's west edge at y 7.5-14.5, and the notch's south edge at y 14.8-15.6). The roof's westmost edge moved in at y 7-15, by 0.15-0.5 m (the most at y 8-9, from x 0.33 to 0.83; at y 9-15 it now ends at x 0.53-0.58, inside P01-W's back face: C2d), and at y 16-17 by 0.05 m. All of it is behind P01-W's face.
+- **Sections** across the west wall (`sections.png`, `make/sections.py`), at y 8, 9, 10, 11, 12, 13, 14, 15, 15.5, 16.25, 17 and 18 m: the kit before in grey, after in colour.
+  - **y 10-14, the span.** The roof's underside turns down on the S in front of P01-W's face and comes down past the wall's top. Behind the face the rim runs back west inside the wall's body, about 4 m up, and ends just inside the back face (C2d).
+  - **y 8-9, the south fade.** The bend is partial; the rim comes down over P01-SW, and its end lies inside P01-SW's rock.
+  - **y 15-15.5, the notch and the reach droop.** The roof's notched edge comes down to about 5 m, 1-2 m behind the face. Behind it the back of the wall's top has no roof over it (C2c's 15 cells).
+  - **y 16.25-18, the north fade, over P01-NW.** The roof comes down toward P01-NW's top. At y 16.25 a gap stays between them: the west slot (C3; `west_slot.json` reads it as open by 0.42-0.71 m in the rows at y 16.125 and 16.375).
+  - In every panel the underside at the 1.5 m line is above 6 m (the ceiling measure above).
 
 #### C2d. No roof through P01-W's back face (`roof_behind_west_wall.json`, rule 7)
 
@@ -302,7 +307,7 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 ⟪P:c5_closeups⟫
 
 **P01-W's colour drawn flat** (`elevation_P01-W.jpg`, `elevation_P01-W.json`, `make/elevation8.py`). An orthographic view of P01-W alone, seen from the room (looking west, north on the right), at 1 cm a pixel. Each pixel takes the base colour image's texel at the first surface along its ray, with no light. The panels run before | after, with z 0 marked.
-- The face's strata are level bands, drawn 0.71 times as tall as before. ⟪P:elev_look⟫
+- The face's strata are level bands, drawn 0.71 times as tall as before. Its rock reads as layered blocks rather than tall slabs, and the gold veins keep their courses, shorter. The tuft and the purple stone painted at its foot are 0.71 times as tall too. Below z 0 is the part of the piece under the room's floor, which no view sees.
 - **The streak measure.** On each panel, G_h is the mean luminance step between neighbouring pixels along the horizontal, and G_v along the vertical. Level bands make G_v the larger; drawing them 1.4 times as tall lowers G_v by about that much.
   - Before: G_h 2.245, G_v 1.916, G_h/G_v **1.172** (75.2 m² of face covered, top at 7.59 m).
   - After: G_h 2.243, G_v 2.517, G_h/G_v **0.891** (53.6 m², top at 5.41 m).
@@ -383,7 +388,7 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 ⟪P:step4⟫
 
 **Step 5: smooth shading.**
-- `normal_breaks_after.json`, `all_pass`: ⟪P:nb_range⟫ P01-W 1.884% (1.887% before this step), P01-ROOF 1.874% (1.878%). The limit is 2%.
+- `normal_breaks_after.json`, `all_pass`: 0.635-1.894% of interior edges per piece break above 40° (P01-W 1.884%, 1.887% before this step; P01-ROOF 1.874%, 1.878% before), and P01-DRESSING 0%. The other nine pieces are as at step 7. The limit is 2%.
 ⟪P:step5⟫
 
 **Step 6: P01-N.**
