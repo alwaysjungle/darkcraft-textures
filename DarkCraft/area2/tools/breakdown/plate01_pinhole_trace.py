@@ -17,17 +17,21 @@ counted apart, as sky. For pinhole-sized blobs it also reports how close the ray
 and where along the ray). Things the viewer draws itself (the sky card, the light shaft, the haze) are not in the GLBs and are not
 traced. --check N tests the camera the other way: N pixels per view that are not magenta, outside the mini-map box (x 1040-1279,
 y 360-719), should almost all have a ray that hits a facing surface (the rest show the viewer's own sky card or light shaft, or sit
-on a silhouette).
+on a silhouette). With --kit-only (captures made with KIT_ONLY=1: the viewer's sky meshes and mini-map hidden) the check takes
+pixels from the whole frame.
 
 The camera is the viewer's (Map_Pieces/kit/viewer/index.html): window.shardFall.look(pos, at) puts the camera at pos looking at
 at with world up, keeps the horizontal field of view the page set at load (the plate view's, 97.139 degrees), with no lens shift,
 on a 1280 x 720 canvas. Kit coordinates are metres, Z up. Pixel (i, j) has its centre at (i + 0.5, j + 0.5), j counted down.
 
-    python3 plate01_pinhole_trace.py CAPTURES SHOTS.json OUT.json [--all-pixels] [--check N] [--kit KIT_DIR]
+    python3 plate01_pinhole_trace.py CAPTURES SHOTS.json OUT.json [--all-pixels] [--check N] [--kit-only] [--kit KIT_DIR]
 
-CAPTURES holds VIEW_ID.png from plate01_view_capture.js with MAGENTA=1; SHOTS is the shots.json the captures were made from
+CAPTURES holds VIEW_ID.png from plate01_view_capture.js with MAGENTA=1, or is a .npz of their magenta masks written by --pack
+(one packed bit array per view: re-tracing needs no browser). SHOTS is the shots.json the captures were made from
 (Road_to_AAA/audit/shots.json for the 144 audit views). --all-pixels traces every magenta pixel of every blob (not only the
 pinholes'). Pure numpy and scipy; one view at a time, under 2 GB.
+
+    python3 plate01_pinhole_trace.py --pack CAPTURES SHOTS.json MASKS.npz      # the magenta masks of CAPTURES, for the evidence
 """
 import argparse, glob, json, math, os, struct, sys
 import numpy as np
@@ -168,8 +172,16 @@ def clearance(cam, K, px, py, margin=4.0):
     return [(k, round(v[0] * 1000, 1), round(v[1], 2)) for k, v in sorted(best.items(), key=lambda kv: kv[1][0])[:3]]
 
 # ------------------------------------------------------------------ main
-def blobs(path):
-    a = np.asarray(Image.open(path).convert('RGB')).astype(np.int16); m = (a[..., 0] > 200) & (a[..., 1] < 70) & (a[..., 2] > 200)
+def magenta(path):
+    a = np.asarray(Image.open(path).convert('RGB')).astype(np.int16); return (a[..., 0] > 200) & (a[..., 1] < 70) & (a[..., 2] > 200)
+
+def masks(captures, ids):
+    """{view id: magenta mask} from a capture folder (VIEW_ID.png) or a .npz written by --pack."""
+    if captures.endswith('.npz'):
+        z = np.load(captures); return {v: np.unpackbits(z[v])[:W * H].reshape(H, W).astype(bool) for v in ids if v in z.files}
+    return {v: magenta(os.path.join(captures, v + '.png')) for v in ids if os.path.exists(os.path.join(captures, v + '.png'))}
+
+def blobs(m):
     lab, n = ndimage.label(m, structure=np.ones((3, 3))); sz = ndimage.sum(m, lab, range(1, n + 1)) if n else np.zeros(0)
     return m, lab, sz
 
@@ -180,21 +192,25 @@ def sky_share(cam, qx, qy, hole):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('captures'); ap.add_argument('shots'); ap.add_argument('out')
-    ap.add_argument('--all-pixels', action='store_true'); ap.add_argument('--check', type=int, default=0); ap.add_argument('--kit', default=KIT); a = ap.parse_args()
-    K = load_kit(a.kit); shots = {s['id']: s for s in json.load(open(a.shots))}; hole = json.load(open(os.path.join(a.kit, 'kit.json')))['sky_hole']
+    ap.add_argument('--all-pixels', action='store_true'); ap.add_argument('--check', type=int, default=0); ap.add_argument('--kit-only', action='store_true'); ap.add_argument('--kit', default=KIT)
+    ap.add_argument('--pack', action='store_true'); a = ap.parse_args()
+    shots = {s['id']: s for s in json.load(open(a.shots))}
+    if a.pack:   # the magenta masks only, one packed bit array per view (a 1280 x 720 mask is 115,200 bytes before compression)
+        M = masks(a.captures, sorted(shots)); np.savez_compressed(a.out, **{v: np.packbits(m.ravel()) for v, m in M.items()})
+        print('packed', len(M), 'views,', sum(int(m.sum()) for m in M.values()), 'magenta px ->', a.out, os.path.getsize(a.out), 'bytes'); return
+    K = load_kit(a.kit); hole = json.load(open(os.path.join(a.kit, 'kit.json')))['sky_hole']
     rep = {'what': __doc__.split('\n\n')[1].replace('\n', ' '), 'kit': os.path.relpath(a.kit, REPO), 'triangles': int(len(K['A'])), 'pieces': K['names'],
-           'camera': {'hfov_deg': HFOV, 'size': [W, H], 'near_m': NEAR, 'up': 'kit +Z'}, 'pinhole_px_under': PIN, 'sky_hole': hole, 'views': {}}
+           'camera': {'hfov_deg': HFOV, 'size': [W, H], 'near_m': NEAR, 'up': 'kit +Z'}, 'pinhole_px_under': PIN, 'sky_hole': hole, 'captures_kit_only': a.kit_only, 'views': {}}
     tot = {'views': 0, 'views_with_magenta': 0, 'magenta_px': 0, 'traced_px': 0, 'through': 0, 'back': 0, 'between': 0, 'between_through_sky_hole': 0, 'pinholes': 0, 'pinhole_px': 0,
            'pinholes_through_a_piece': 0, 'pinholes_back_faces_only': 0, 'pinholes_between_pieces': 0, 'check_px': 0, 'check_px_hitting_a_surface': 0}
     rng = np.random.default_rng(1)
-    for vid in sorted(shots):
-        p = os.path.join(a.captures, vid + '.png')
-        if not os.path.exists(p): continue
-        m, lab, sz = blobs(p); tot['views'] += 1; tot['magenta_px'] += int(m.sum()); tot['views_with_magenta'] += int(m.any())
+    M = masks(a.captures, sorted(shots)); rep['captures'] = os.path.basename(a.captures.rstrip('/'))
+    for vid in sorted(M):
+        m, lab, sz = blobs(M[vid]); tot['views'] += 1; tot['magenta_px'] += int(m.sum()); tot['views_with_magenta'] += int(m.any())
         small = [i + 1 for i, s in enumerate(sz) if s < PIN]; q = np.isin(lab, small) if not a.all_pixels else m
         v = {'magenta_px': int(m.sum()), 'blobs': int(len(sz)), 'pinholes': len(small)}; cam = camera(shots[vid]['pos'], shots[vid]['at'])
         if a.check:   # the camera the other way round: pixels that show something should have a surface on their ray
-            cy, cx = np.nonzero(~m); keep = ~((cx >= 1040) & (cy >= 360)); cy, cx = cy[keep], cx[keep]; pick = rng.choice(len(cx), min(a.check, len(cx)), replace=False)
+            cy, cx = np.nonzero(~m); keep = ~((cx >= 1040) & (cy >= 360)) | a.kit_only; cy, cx = cy[keep], cx[keep]; pick = rng.choice(len(cx), min(a.check, len(cx)), replace=False)
             cm = np.zeros((H, W), bool); cm[cy[pick], cx[pick]] = True; _, _, ccls, _, _, _, _ = classify(cam, K, cm)
             v['check_px'] = int(len(ccls)); v['check_px_hitting_a_surface'] = int((ccls == 'through').sum()); tot['check_px'] += v['check_px']; tot['check_px_hitting_a_surface'] += v['check_px_hitting_a_surface']
         if q.any():

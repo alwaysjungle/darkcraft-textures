@@ -1,0 +1,5 @@
+05:09:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+05:09:16 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+05:09:16 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+[kit] done {'P01-E': (98184, 3.38, 1.357, [9.608, 8.07, 12.69]), 'P01-ROOF': (94662, 3.19, 0.799, [25.508, 28.059, 11.896]), 'P01-N': (94782, 3.35, 1.255, [7.457, 8.948, 15.877]), 'P01-SW': (98768, 3.52, 1.456, [9.816, 9.816, 13.399]), 'P01-W': (95948, 3.79, 1.408, [9.525, 8.001, 14.69]), 'P01-C': (
+[memcap] peak 3280 MB of 12000 MB

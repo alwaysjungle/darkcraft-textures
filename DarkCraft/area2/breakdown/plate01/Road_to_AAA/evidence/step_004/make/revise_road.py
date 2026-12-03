@@ -6,14 +6,18 @@ weld: every piece is closed. The 9 specks left were traced by ray, and every one
 of gaps that only the sealing steps (31 to 37) can close, after steps 6 to 12 reshape the walls. So step 4 keeps what welding can
 deliver (no hole in any piece, checked on every export, and no background seen through a piece in any view), and the specks between
 pieces move to step 37, which is made stricter: no background pixel of any size outside the sky hole in any of the 144 views.
-The figures in the new text are read from the step 4 evidence files, not typed.
+The figures in the new text are read from the step 4 evidence files, not typed: the specks from trace_144_after_step3.json (the step 3
+gap-test captures), the step 37 baseline from trace_144_kit_only.json (captures with the viewer's sky meshes and mini-map hidden, so
+every pixel the kit does not cover is background).
     python3 revise_road.py
 """
 import datetime, json, os, sys
 E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REPO = os.path.abspath(os.path.join(E, *(['..'] * 7)))
 sys.path.insert(0, os.path.join(REPO, 'DarkCraft', 'area2', 'tools', 'breakdown')); import plate01_road as R
-T144 = json.load(open(os.path.join(E, 'trace_144_after_step3.json'))); t144 = T144['total']
-out_views = sum(1 for v in T144['views'].values() if v['magenta_px'] - v.get('between_through_sky_hole_px', 0) > 0)   # views with background outside the sky hole
+T144 = json.load(open(os.path.join(E, 'trace_144_after_step3.json'))); t144 = T144['total']     # the step 3 gap-test captures: the specks
+K144 = json.load(open(os.path.join(E, 'trace_144_kit_only.json'))); k144 = K144['total']          # kit-only captures: every background pixel
+out_px = k144['magenta_px'] - k144['between_through_sky_hole']                                    # background outside the sky hole
+out_views = sum(1 for v in K144['views'].values() if v['magenta_px'] - v['between_through_sky_hole_px'] > 0)
 r = R.load(); s4, s37 = r['steps'][3], r['steps'][36]; assert s4['id'] == 4 and s37['id'] == 37
 if any(rv['at_step'] == 4 for rv in s4.get('revisions', [])): sys.exit('already revised')
 when = datetime.date.today().isoformat()
@@ -29,9 +33,11 @@ why4 = (f"After step 3 every full-density piece was already closed, so there was
         'reshape the walls. Closing them now would be undone. So this step keeps what welding delivers (no hole in any piece, checked on every export, '
         'and no background seen through a piece in any view), and the specks between pieces move to step 37, which is made stricter.')
 new37 = s37['accept'] + (f" As the last sealing step: 0 empty-background pixels outside the sky hole in all 144 views, blobs of any size (after step 3: "
-                         f"{t144['magenta_px'] - t144['between_through_sky_hole']:,} px in {out_views} views, the {t144['pinholes']} pinhole-sized specks from step 4 among them).")
+                         f"{out_px:,} px in {out_views} views, counted on kit-only captures, the {t144['pinholes']} pinhole-sized specks from step 4 among them).")
 why37 = (f"Takes over the {t144['pinholes']} pinhole-sized specks between pieces from step 4. The sealing steps before it count only gaps of 30 px and over "
-         'in some of the views. This step, the last of them, must leave no empty background outside the sky hole in any of the 144 views, whatever its size.')
+         'in some of the views. This step, the last of them, must leave no empty background outside the sky hole in any of the 144 views, whatever its size. '
+         "Count it on captures with the viewer's sky meshes and mini-map hidden (plate01_view_capture.js KIT_ONLY=1) or by ray (plate01_pinhole_trace.py): "
+         'in the standard captures the sky card and the mini-map hide some of it.')
 s4.setdefault('revisions', []).append({'at_step': 4, 'when': when, 'was': {'work': s4['work'], 'accept': s4['accept']}, 'why': why4})
 s37.setdefault('revisions', []).append({'at_step': 4, 'when': when, 'was': {'work': s37['work'], 'accept': s37['accept']}, 'why': why37})
 s4.update(new4); s37['accept'] = new37

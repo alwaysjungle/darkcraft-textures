@@ -1,0 +1,1660 @@
+{
+ "what": "The gap test (plate01_views_report.py) counts magenta pixels in captures made with MAGENTA=1 (the viewer's empty background turned magenta: R > 200, G < 70, B > 200), as 8-connected blobs: under 30 px a pinhole, 30 px and over a gap. This tool traces each magenta pixel back into the kit. A float64 ray goes through the pixel's centre, with the viewer's camera for that view, and is tested exactly (Moller-Trumbore) against every triangle of every kit GLB (the eleven structural pieces and the dressing, at their node transforms). Each pixel is then one of:",
+ "kit": "DarkCraft/area2/breakdown/plate01/Map_Pieces/kit",
+ "triangles": 1134318,
+ "pieces": [
+  "P01-C",
+  "P01-DRESSING",
+  "P01-E",
+  "P01-FLOOR",
+  "P01-N",
+  "P01-NE",
+  "P01-NW",
+  "P01-ROOF",
+  "P01-S",
+  "P01-SE",
+  "P01-SW",
+  "P01-W"
+ ],
+ "camera": {
+  "hfov_deg": 97.139,
+  "size": [
+   1280,
+   720
+  ],
+  "near_m": 0.05,
+  "up": "kit +Z"
+ },
+ "pinhole_px_under": 30,
+ "sky_hole": {
+  "x": 11.76,
+  "y": 11.62,
+  "r": 2.35,
+  "top": 9.27
+ },
+ "views": {
+  "C01": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C02": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C03": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C04": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C05": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C06": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C07": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C08": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C09": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C10": {
+   "magenta_px": 5030,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 5030,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2216,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "C11": {
+   "magenta_px": 125,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 125,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 317,
+   "triangles_crossing_near_plane": 3,
+   "pinhole_list": [
+    {
+     "px": 6,
+     "at": [
+      334,
+      0
+     ],
+     "touches_frame_edge": true,
+     "pixels": {
+      "between": 6
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-SE",
+       6.7,
+       7.91
+      ]
+     ]
+    }
+   ]
+  },
+  "C12": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C13": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C14": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C15": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C16": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C17": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C18": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C19": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C20": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "C21": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "P_C1": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "P_C2": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "P_C3": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "P_F1": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "P_F2": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "P_R1": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "P_W1": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "P_doll_husk_H1": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "P_doll_husk_H2": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "U1": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 328
+  },
+  "U2": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 378
+  },
+  "U3": {
+   "magenta_px": 42560,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 42560,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 53102,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "U4": {
+   "magenta_px": 2103,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 383,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 2103,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2584,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "U5": {
+   "magenta_px": 113008,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 113008,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 66934,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 3,
+     "at": [
+      873,
+      718
+     ],
+     "touches_frame_edge": true,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-SE",
+       3.5,
+       6.9
+      ],
+      [
+       "P01-ROOF",
+       9.2,
+       9.04
+      ]
+     ]
+    }
+   ]
+  },
+  "U6": {
+   "magenta_px": 1,
+   "blobs": 1,
+   "pinholes": 1,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 380,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 1,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 27,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      1155,
+      719
+     ],
+     "touches_frame_edge": true,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       5.3,
+       9.26
+      ],
+      [
+       "P01-E",
+       8.4,
+       10.72
+      ]
+     ]
+    }
+   ]
+  },
+  "W01E": {
+   "magenta_px": 323,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 323,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1030,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W01N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W01S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W01W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W02E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W02N": {
+   "magenta_px": 243,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 243,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 768,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W02S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W02W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W03E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W03N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W03S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W03W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W04E": {
+   "magenta_px": 718,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 718,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1099,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W04N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W04S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W04W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W05E": {
+   "magenta_px": 2227,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 2227,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2893,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W05N": {
+   "magenta_px": 1144,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 1144,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 6121,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W05S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W05W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W06E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W06N": {
+   "magenta_px": 2322,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 2322,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1308,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W06S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W06W": {
+   "magenta_px": 2188,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 2188,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1998,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W07E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W07N": {
+   "magenta_px": 3136,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 3136,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 5164,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W07S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W07W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W08E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W08N": {
+   "magenta_px": 12,
+   "blobs": 1,
+   "pinholes": 1,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 12,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 123,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 12,
+     "at": [
+      766,
+      1
+     ],
+     "touches_frame_edge": true,
+     "pixels": {
+      "between": 12
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-E",
+       12.3,
+       9.3
+      ],
+      [
+       "P01-ROOF",
+       32.2,
+       11.84
+      ]
+     ]
+    }
+   ]
+  },
+  "W08S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W08W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W09E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W09N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W09S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W09W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W10E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 399
+  },
+  "W10N": {
+   "magenta_px": 1414,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 1414,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 947,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W10S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W10W": {
+   "magenta_px": 4328,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 4328,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3380,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      1145,
+      142
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-W",
+       3.9,
+       9.54
+      ],
+      [
+       "P01-NW",
+       5.3,
+       12.45
+      ]
+     ]
+    }
+   ]
+  },
+  "W11E": {
+   "magenta_px": 808,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 808,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1442,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 5,
+     "at": [
+      22,
+      12
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 5
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       7.7,
+       13.71
+      ],
+      [
+       "P01-NE",
+       14.9,
+       15.9
+      ]
+     ]
+    }
+   ]
+  },
+  "W11N": {
+   "magenta_px": 56,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 56,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 931,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 3,
+     "at": [
+      1191,
+      30
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       5.8,
+       13.71
+      ],
+      [
+       "P01-NE",
+       16.0,
+       15.9
+      ]
+     ]
+    }
+   ]
+  },
+  "W11S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W11W": {
+   "magenta_px": 4753,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 4753,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3452,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W12E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W12N": {
+   "magenta_px": 1176,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 1176,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4196,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W12S": {
+   "magenta_px": 4847,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 4847,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2619,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W12W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 399
+  },
+  "W13E": {
+   "magenta_px": 768,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 768,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1631,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W13N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W13S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W13W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W14E": {
+   "magenta_px": 1642,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 1642,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2359,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W14N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W14S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W14W": {
+   "magenta_px": 1241,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 1241,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2500,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W15E": {
+   "magenta_px": 1701,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 398,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 1701,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3170,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W15N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W15S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W15W": {
+   "magenta_px": 10799,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 10799,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 6272,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W16E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W16N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W16S": {
+   "magenta_px": 33527,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 33527,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 9510,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W16W": {
+   "magenta_px": 5335,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 5335,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4754,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W17E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W17N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W17S": {
+   "magenta_px": 27730,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 399,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 27730,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 7172,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W17W": {
+   "magenta_px": 3831,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 3831,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3334,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W18E": {
+   "magenta_px": 16,
+   "blobs": 1,
+   "pinholes": 1,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 16,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 365,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 16,
+     "at": [
+      606,
+      158
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 16
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       12.5,
+       17.22
+      ],
+      [
+       "P01-NE",
+       39.9,
+       19.69
+      ]
+     ]
+    }
+   ]
+  },
+  "W18N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W18S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W18W": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W19E": {
+   "magenta_px": 182,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 397,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 182,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1255,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W19N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W19S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W19W": {
+   "magenta_px": 11142,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 11142,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 9743,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W20E": {
+   "magenta_px": 8267,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 390,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 8267,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 6543,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W20N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W20S": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 396
+  },
+  "W20W": {
+   "magenta_px": 17981,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 17981,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 9119,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W21E": {
+   "magenta_px": 8874,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 399,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 8874,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2552,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W21N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W21S": {
+   "magenta_px": 30134,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 30134,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 9822,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W21W": {
+   "magenta_px": 10196,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 10196,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 6765,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W22E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W22N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W22S": {
+   "magenta_px": 30703,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 30703,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 11196,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W22W": {
+   "magenta_px": 6477,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 6477,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 5550,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W23E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W23N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W23S": {
+   "magenta_px": 15119,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 15119,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 9741,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W23W": {
+   "magenta_px": 4469,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 4469,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4523,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W24E": {
+   "magenta_px": 6332,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 396,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 6332,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3764,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W24N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W24S": {
+   "magenta_px": 605,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 398,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 605,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 206,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W24W": {
+   "magenta_px": 1181,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 1181,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1846,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W25E": {
+   "magenta_px": 7964,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 7964,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 6621,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W25N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W25S": {
+   "magenta_px": 18542,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 18542,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 8320,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W25W": {
+   "magenta_px": 12224,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 12224,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4795,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W26E": {
+   "magenta_px": 632,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 632,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1281,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 2,
+     "at": [
+      640,
+      7
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-NE",
+       5.6,
+       11.4
+      ],
+      [
+       "P01-ROOF",
+       12.3,
+       9.82
+      ]
+     ]
+    }
+   ]
+  },
+  "W26N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W26S": {
+   "magenta_px": 18126,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 18126,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 7444,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W26W": {
+   "magenta_px": 8111,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 8111,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4087,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "W27E": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W27N": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400
+  },
+  "W27S": {
+   "magenta_px": 8287,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 8287,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4426,
+   "triangles_crossing_near_plane": 96,
+   "pinhole_list": []
+  },
+  "W27W": {
+   "magenta_px": 3969,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 400,
+   "check_px_hitting_a_surface": 400,
+   "through_px": 0,
+   "back_px": 0,
+   "between_px": 3969,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4053,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  }
+ },
+ "total": {
+  "views": 144,
+  "views_with_magenta": 54,
+  "magenta_px": 508629,
+  "traced_px": 508629,
+  "through": 0,
+  "back": 0,
+  "between": 508629,
+  "between_through_sky_hole": 0,
+  "pinholes": 9,
+  "pinhole_px": 49,
+  "pinholes_through_a_piece": 0,
+  "pinholes_back_faces_only": 0,
+  "pinholes_between_pieces": 9,
+  "check_px": 57600,
+  "check_px_hitting_a_surface": 57440
+ }
+}

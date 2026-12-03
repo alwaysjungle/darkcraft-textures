@@ -1,0 +1,40 @@
+{
+ "source": "DarkCraft/area2/breakdown/plate01/Map_Pieces/tripo_in/tripo_convert_3b0506f3-070a-4d14-8bcd-3b0cf1bf264e.glb",
+ "budget": 30000,
+ "as_before": {
+  "triangles": 29999,
+  "vertices": 25290,
+  "positions": 18326,
+  "open_edges": 10069,
+  "non_manifold_edges": 8,
+  "winding_flips": 12,
+  "volume_m3": 0.1062,
+  "near_misses_under_0.1mm": 915,
+  "degenerate_triangles": 0,
+  "duplicate_vertices": 19,
+  "double_sided": false,
+  "held_to_closed": true,
+  "closed": false,
+  "source_triangles": 94782,
+  "blender_vertices_imported": 56196,
+  "blender_vertices_after_weld": 56196
+ },
+ "welded_first": {
+  "triangles": 30000,
+  "vertices": 18335,
+  "positions": 14926,
+  "open_edges": 0,
+  "non_manifold_edges": 0,
+  "winding_flips": 0,
+  "volume_m3": 0.1062,
+  "near_misses_under_0.1mm": 0,
+  "degenerate_triangles": 0,
+  "duplicate_vertices": 0,
+  "double_sided": false,
+  "held_to_closed": true,
+  "closed": true,
+  "source_triangles": 94782,
+  "blender_vertices_imported": 56196,
+  "blender_vertices_after_weld": 47317
+ }
+}
