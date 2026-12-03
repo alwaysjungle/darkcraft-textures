@@ -12,7 +12,8 @@ the same way turns past 90 degrees with the surface around it; that is not a fol
 (theta, degrees), the angle between its normal after and its normal before turned by theta (under 90 degrees unless it is folded), and
 the angle between its normal after and the mean normal after of the roof surface within 0.3 m of it (area-weighted). For every point
 of one seen from a view, whether the camera is in front of it (its normal after toward the camera) or behind it: the viewer draws the
-roof single-sided, so a triangle seen from behind would not be drawn and would show what is behind it.
+roof single-sided, so a triangle seen from behind would not be drawn and would show what is behind it; for each one seen from behind,
+its area and its area on that view's screen (in pixels) are listed.
     python3 folds_seen.py KIT_BEFORE KIT_AFTER WALL OUT.json"""
 import json, math, os, sys
 import numpy as np
@@ -93,10 +94,14 @@ def main():
                 if h[0] is not None and h[3] >= L - 0.003:
                     seen.setdefault(name, set()).add(i)
                     if float(np.dot(NRM[i], o - q)) <= 0: behind.setdefault(name, set()).add(i)
+    px_area = {}   # view -> function giving a triangle's area on screen, in pixels
     for s in shots:
         cam = T.camera(s['pos'], s['at']); o = np.array(cam['pos'], float)
         def inf(q, cam=cam):
             sx, sy, z = T.screen(cam, q[None]); return bool(z[0] > T.NEAR and 0 <= sx[0] < T.W and 0 <= sy[0] < T.H)
+        def area(t3, cam=cam):
+            sx, sy, _ = T.screen(cam, t3); return 0.5 * abs((sx[1] - sx[0]) * (sy[2] - sy[0]) - (sx[2] - sx[0]) * (sy[1] - sy[0]))
+        px_area[s['id']] = area
         test(s['id'], o, inf)
     spec = importlib.util.spec_from_file_location('cam', os.path.join(BD, 'cam.py') if os.path.exists(os.path.join(BD, 'cam.py')) else os.path.join(REPO, 'DarkCraft', 'area2', 'tools', 'cam.py'))
     CAM = importlib.util.module_from_spec(spec); spec.loader.exec_module(CAM)
@@ -107,8 +112,17 @@ def main():
         if v[2] >= -0.05: return False
         xn = v[0] / -v[2] * bp['lens'] / 36.0 - bp['shift_x']; yn = v[1] / -v[2] * bp['lens'] / 36.0 - bp['shift_y']
         px = (xn + 0.5) * PW - 0.5; py = (0.5 - yn * PW / PH) * PH - 0.5; return bool(0 <= px < PW and 0 <= py < PH)
+    def plate_px(q):
+        v = R.T @ (q - C); xn = v[0] / -v[2] * bp['lens'] / 36.0 - bp['shift_x']; yn = v[1] / -v[2] * bp['lens'] / 36.0 - bp['shift_y']
+        return (xn + 0.5) * PW - 0.5, (0.5 - yn * PW / PH) * PH - 0.5
+    def plate_area(t3):
+        (x0, y0), (x1, y1), (x2, y2) = [plate_px(q) for q in t3]; return 0.5 * abs((x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0))
+    px_area['plate_camera'] = plate_area
     test('plate_camera', C, inplate)
-    rep = {'what': __doc__.split('\n    python3')[0].strip(), 'wall': wall, 'fade': brep.get('fade'), 'folded_triangles': n, 'area_m2': round(float(AREA.sum()), 4),
+    behind_detail = [{'view': v, 'centroid_x_y_z': np.round(cen[i], 2).tolist(), 'area_cm2': round(float(np.linalg.norm(np.cross(TR[i][1] - TR[i][0], TR[i][2] - TR[i][0])) / 2 * 1e4), 2),
+                      'area_on_screen_px': round(float(px_area[v](TR[i])), 3), 'screen_px': '344 x 192' if v == 'plate_camera' else '1280 x 720'}
+                     for v, s_ in sorted(behind.items()) for i in sorted(s_) if i >= nf]
+    rep = {'what': __doc__.split('\n    python3')[0].strip(), 'wall': wall, 'fade': brep.get('fade'), 'folded_triangles': nf, 'area_m2': round(float(AREA.sum()), 4),
            'per_triangle_area_cm2_before_after': [[round(float(x_) * 1e4, 2), round(float(y_) * 1e4, 2)] for x_, y_ in zip(a0, a1)],
            'per_triangle_narrowest_width_mm_before_after': [[round(float(x_) * 1e3, 2), round(float(y_) * 1e3, 2)] for x_, y_ in zip(w0, w1)],
            'matched_in_the_kit_after_centroid_m_max': round(float(d.max()), 5), 'matched_corner_m_max': round(float(corner.max()), 5),
@@ -121,6 +135,8 @@ def main():
                            'views_that_see_one': {v: len([i for i in s if i >= nf]) for v, s in sorted(seen.items()) if any(i >= nf for i in s)},
                            'seen_from_behind_from_any_view': len({i for s in behind.values() for i in s if i >= nf}),
                            'views_that_see_one_from_behind': {v: len([i for i in s if i >= nf]) for v, s in sorted(behind.items()) if any(i >= nf for i in s)},
+                           'seen_from_behind_each': behind_detail,
+                           'seen_from_behind_area_on_screen_px_max': max([b['area_on_screen_px'] for b in behind_detail], default=0.0),
                            'centroids_x_y_z_min_max': [np.round(cen[nf:].min(0), 2).tolist(), np.round(cen[nf:].max(0), 2).tolist()] if n > nf else None}}
     json.dump(rep, open(dest, 'w'), indent=0); print(json.dumps({k: v for k, v in rep.items() if k not in ('folded_centroids_x_y_z', 'what')})[:3000])
 

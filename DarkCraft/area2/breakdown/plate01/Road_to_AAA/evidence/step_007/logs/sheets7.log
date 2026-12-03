@@ -1,0 +1,6 @@
+{"colour_summary": {"views": 148, "views_over_24_on_1_percent_or_more": ["C12", "C13", "C14", "C15", "P_C3", "P_R1", "U4", "V_in", "V_out", "V_plate", "W01E", "W02E", "W02N", "W02S", "W02W", "W03E", "W04E", "W05E", "W05S", "W06E", "W06N", "W06S", "W09E", "W09S", "W10E", "W10S", "W11E", "W11S", "W12W", "W13E", "W13S", "W14E", "W14S", "W15E", "W15S", "W16S", "W17S", "W17W", "W18E", "W18S", "W19E", "W19S", "W20S", "W21S", "W22S", "W23S", "W24S", "W25S", "W26S", "W27S"], "views_over_24_on_under_0_1_percent": 77}, "clay_summary": {"views": 41, "views_over_24_on_1_percent_or_more": ["C11", "C12", "C13", "C14", "C15", "P_C3", "U4", "U5", "V_aerial", "V_in", "V_plate", "W02S", "W05S", "W06S", "W09S", "W10S", "W11S", "W12S", "W13S", "W14S", "W15S", "W16S", "W17S", "W18S", "W19S", "W20S", "W21S", "W22S", "W23S", "W24S", "W25S", "W26S", "W27S"], "views_over_24_on_under_0_1_percent": 6}}
+[memcap] peak 90 MB of 6000 MB
+
+real	0m10.056s
+user	0m9.745s
+sys	0m0.196s

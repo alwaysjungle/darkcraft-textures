@@ -1,0 +1,38 @@
+{
+ "what": "Road step 7: P01-S's colour drawn flat at true scale, before and after this step (pure numpy, no Blender).\n\nTwo orthographic views of P01-S alone (its GLB: every triangle at its node transform, in kit space, Z up), 1 px = 1 cm, z 0 on the\nsame row in every panel:\n  the wall seen from the room   looking south (-y) at x 8.8-13.7 (east on the left): the south wall west of the fin, with the alcove;\n  the fin's east face           looking west (-x) at y 0.4-9.4 (north on the right): the flat face at x 15.21, the cut at the tile\n                                boundary; the plan's wall line crosses it at y 5.24, and north of that it stands in the open floor.\nEach pixel takes the first surface along its ray (a z-buffer over every triangle) and the base colour image's texel at that point's\nUV (nearest texel; glTF puts v = 0 at the image's top). No light: the colour as painted, drawn at the piece's own proportions.\n\nThe texture's streaks, measured on each panel: the mean absolute luminance step between neighbouring pixels along the horizontal\n(G_h) and along the vertical (G_v), over the pairs where both pixels are on the surface. Horizontal bands (strata) make G_v larger;\nvertical streaks make G_h larger. A texture drawn s times as tall lowers G_v by about s, so G_h/G_v grows by about s.",
+ "px_m": 0.01,
+ "panels": {
+  "wall_before": {
+   "looking": "south (-y), east on the left",
+   "covered_m2": 46.35,
+   "G_h": 1.556,
+   "G_v": 1.235,
+   "G_h_over_G_v": 1.261,
+   "z_top_m": 7.4
+  },
+  "fin_east_face_before": {
+   "looking": "west (-x), north on the right",
+   "covered_m2": 85.23,
+   "G_h": 0.574,
+   "G_v": 0.469,
+   "G_h_over_G_v": 1.223,
+   "z_top_m": 7.4
+  },
+  "wall_after": {
+   "looking": "south (-y), east on the left",
+   "covered_m2": 30.87,
+   "G_h": 1.553,
+   "G_v": 1.71,
+   "G_h_over_G_v": 0.908,
+   "z_top_m": 4.93
+  },
+  "fin_east_face_after": {
+   "looking": "west (-x), north on the right",
+   "covered_m2": 56.77,
+   "G_h": 0.574,
+   "G_v": 0.66,
+   "G_h_over_G_v": 0.871,
+   "z_top_m": 4.93
+  }
+ }
+}

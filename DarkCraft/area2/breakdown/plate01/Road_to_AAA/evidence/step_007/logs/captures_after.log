@@ -1,0 +1,23 @@
+== after_kitonly 18:32:33
+kit only: sky meshes hidden: 3 ; mini-map hidden
+shots 144 in 877 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5774 MB of 9000 MB
+148
+== after_std 18:47:10
+loaded in 27 s
+shots 144 in 857 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5843 MB of 9000 MB
+148
+== after_clay 19:01:27
+clay: 66 materials grey, a raking light on the camera
+shots 37 in 229 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5804 MB of 9000 MB
+41
+== after_kitonly_200 19:05:17
+kit only: sky meshes hidden: 3 ; mini-map hidden
+shots 200 in 1108 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5789 MB of 9000 MB
+204
+CAPDONE 19:23:46
+kit = step_007/kit_sha1_after.txt at 18:32:33
+kit = step_007/kit_sha1_after.txt at 19:23:46

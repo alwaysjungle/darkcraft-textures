@@ -18,6 +18,17 @@ FL = RS['face_line']; SK = RS['skirt']; TB = J('trace_144_before.json')['sky_hol
 rim = [s for s in J('leaks_after.json')['rim']['samples'] if s['piece'] == 'P01-S' and s['roof_under'] is not None and s['roof_under'] - s['wall_top'] > 0.15]
 rim.sort(key=lambda s: s['x']); mouth = [s for s in rim if s['x'] < 13.0]; finrim = [s for s in rim if s['x'] >= 13.0]
 fmt = lambda v: f'{v:g}'
+NS = J('new_sky_traced.json'); PV = J('plate_void_traced.json'); T2 = J('trace_200_compare.json'); FS = J('folds_seen.json')['turned_over']
+def leave_ext(piece):   # the extent of the crossing points of the new background pixels that leave past a piece, over all views
+    ex = [v['leave_after_by_sky_by_piece_rule'][piece] for v in NS['views'].values() if piece in v['leave_after_by_sky_by_piece_rule']]
+    return {k: [min(e[k][0] for e in ex), max(e[k][1] for e in ex)] for k in 'xy'}
+LF, LS = leave_ext('P01-FLOOR'), leave_ext('P01-SE')
+span = lambda r: f'{r[0]}' if r[0] == r[1] else f'{r[0]}-{r[1]}'
+and_join = lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1] if len(xs) > 1 else ''.join(xs)
+PVx = [o['leaves_the_roof_cover_at_x_y_z_and_roof_underside_there'] for o in PV['only_after']]
+X174 = (json.load(open(os.path.join(E, '..', 'step_006', 'trace_200_after.json')))['views']['X174']['magenta_px'], J('trace_200_after.json')['views']['X174'])
+BC = [e['centroid_x_y_z'] for e in FS['seen_from_behind_each']]
+rng = lambda i: f"{min(c[i] for c in BC):.2f}-{max(c[i] for c in BC):.2f}"
 notes = [
     (7, 14, f"Since step 7 P01-S's east side wall (the fin, x 13.71-15.21, from the south wall north to y 9.5) stops "
             f"{FI['gap_m_p5_p50_p95'][0]}-{FI['gap_m_p5_p50_p95'][2]} m under the roof over the open floor: its {FI['cells']} cells inside the plan outline "
@@ -79,6 +90,26 @@ notes = [
             f"{TA['kit_json_circle']['y']} while the opening stayed the same ({TA['sky_hole_m2']} m2 in both kits by the trace's own count). The viewer places its "
             "sky light, its card and the beam from that circle, so their shadows moved with it in every view. When the opening is warped to the painting's, find "
             "it on a fixed grid (or from the trace's lid), so the lights follow the opening and not the raster."),
+    (7, 35, f"Since step 7 the fin's lower top lets the camera see past it onto gaps that were already open. {NS['new_px']} background pixels are new in "
+            f"{NS['views_with_new_px']} audit views (new_sky_traced.json): they leave the room at its east corner, past P01-FLOOR's rim at x "
+            f"{span(LF['x'])}, y {span(LF['y'])}, and past P01-SE's at x {span(LS['x'])}, y {span(LS['y'])}, with a "
+            f"few over the roof (U5) and past P01-E (W06N). The plate camera has {PV['void_only_after']} new void pixels, leaving the roof's cover under its "
+            f"cut-back south-east corner at x {min(o[0] for o in PVx)}-{max(o[0] for o in PVx)}, y {min(o[1] for o in PVx)}-{max(o[1] for o in PVx)} "
+            f"(plate_void_traced.json). With P01-S taken out of the kit before, all of these rays get out too "
+            f"({NS['rays_that_hit_nothing_in_the_kit_before_with_P01-S_taken_out']} and {PV['only_after_void_in_the_kit_before_with_P01-S_taken_out']}). "
+            "The one-pixel pinholes in W06N and in X043 of the 200 views are of the same kind. When the wall tops meet the roof, close these gaps and check "
+            "them again with make/new_sky_traced.py and make/plate_void_traced.py."),
+    (7, 37, f"The 200 random views (step 4's extra_shots.json) have {T2['now']['pinholes']} pinholes after step 7 ({T2['step_6']['pinholes']} at step 6, "
+            f"{T2['step_4']['pinholes']} at step 4): {T2['now']['pinholes_through_a_piece']} through a piece, {T2['now']['pinholes_between_pieces']} between "
+            f"pieces, {T2['now']['pinholes_at_a_surface_edge']} at a surface edge (trace_200_compare.json). In X174 the bend's west fade lowered the roof over "
+            f"P01-SW: the view's background shrank from {X174[0]:,} to {X174[1]['magenta_px']:,} px, and what is left of the gap between P01-ROOF and P01-SW "
+            f"is now {X174[1]['pinholes']} pinholes, of " + and_join([str(q['px']) for q in X174[1]['pinhole_list']]) + " px. When the ceiling is closed at "
+            "the edges, trace these views again and compare with make/trace200_compare.py."),
+    (7, 27, f"Of the {FS['triangles']:,} roof triangles the bend over P01-S turns over, {FS['seen_from_behind_from_any_view']} are seen from behind from some "
+            f"view (folds_seen.json). They lie where the roof comes down onto P01-SE's south back rim (x {rng(0)}, y {rng(1)}, z {rng(2)}), and the viewer, "
+            f"which draws the roof single-sided, does not draw them. Each covers at most {FS['seen_from_behind_area_on_screen_px_max']} px of a 1280 x 720 "
+            "frame (W12S), and a ray through every 2nd pixel of every view meets none of them (backfaces_in_view.json). When P01-S and P01-SE are bent to "
+            "meet, run make/folds_seen.py and make/backfaces_in_view.py there again."),
 ]
 r = R.load(); have = {(c['from_step'], c['for_step'], c['note']) for c in r['carried']}; n = 0
 for f, t, note in notes:

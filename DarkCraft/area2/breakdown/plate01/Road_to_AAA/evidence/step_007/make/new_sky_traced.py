@@ -7,9 +7,11 @@ plate01_pinhole_trace.camera and .rays) is cast into every GLB of each kit (a ma
 - in the kit after: whether it hits anything (the capture's pixels are anti-aliased, so a pixel on a surface's edge can be magenta while
   the ray through its centre hits), and, by make/sky_by_piece.py's own rule, where it leaves the room: the point where it crosses the
   plan outline, given to P01-ROOF when it crosses above the roof's underside there, else to the piece of the nearest rim sample of the
-  kit's leak test (leaks_after.json).
+  kit's leak test (leaks_after.json);
+- in the kit before with P01-S taken out: whether it hits anything. A ray that hits nothing there looks through a gap that was
+  already open in the kit before, which P01-S covered from that camera.
 Reported per view and in total: the new pixels; what they hit before, by piece, with the extent of the hit points; and where they leave
-after, by piece, with the extent of the crossing points.
+after, by piece, with the extent of the crossing points; and how many get out in the kit before without P01-S.
     python3 new_sky_traced.py KIT_BEFORE KIT_AFTER MASKS_BEFORE.npz MASKS_AFTER.npz SHOTS.json LEAKS_AFTER.json OUT.json
 """
 import json, os, sys
@@ -38,6 +40,7 @@ def main():
     shots = {s['id']: s for s in json.load(open(shots_path))}; ids = sorted(shots)
     MB, MA = T.masks(mb_path, ids), T.masks(ma_path, ids)
     KB, KA = T.load_kit(kb), T.load_kit(ka); BB, BA = bvh(KB), bvh(KA)
+    keep = KB['piece'] != KB['names'].index('P01-S'); BBS = bvh({k: KB[k][keep] for k in ('A', 'B', 'C')}); nos = []
     R = SB.roof_underside(KA); rim = json.load(open(leaks_path))['rim']['samples']; RXY = np.array([(r['x'], r['y']) for r in rim]); RP = np.array([r['piece'] for r in rim])
     O = np.array(SB.MP.O, float); views = {}; allb, alla = [], []
     for v in ids:
@@ -49,12 +52,15 @@ def main():
         for d in D:
             h = BB.ray_cast(Vector(o), Vector(d), 500.0); hb.append((KB['names'][KB['piece'][h[2]]], h[0][0], h[0][1], h[0][2], h[3]) if h[0] is not None else ('nothing', np.nan, np.nan, np.nan, np.nan))
             g = BA.ray_cast(Vector(o), Vector(d), 500.0); ha.append(KA['names'][KA['piece'][g[2]]] if g[0] is not None else 'nothing')
+            nos.append(BBS.ray_cast(Vector(o), Vector(d), 500.0)[0] is None)
         t = SB.outline_crossing(o, D, O); X = o[None] + np.where(np.isfinite(t), t, 0)[:, None] * D
         u = SB.under_at(R, X[:, 0], X[:, 1]); below = np.isfinite(t) & (np.isnan(u) | (X[:, 2] < u))
         near = np.argmin(np.hypot(RXY[None, :, 0] - X[:, None, 0], RXY[None, :, 1] - X[:, None, 1]), axis=1)
         who = np.where(below, RP[near], np.where(np.isfinite(t), 'P01-ROOF', 'no crossing')); ha = np.array(ha)
         pb = np.array([r[0] for r in hb]); XB = np.array([r[1:4] for r in hb], float); dist = np.array([r[4] for r in hb], float)
+        out_bs = int(np.sum(nos[-len(D):]))
         rec = {'new_px': int(new.sum()), 'rays_through_their_centres_that_hit_a_surface_in_the_kit_after': int((ha != 'nothing').sum()),
+               'rays_that_hit_nothing_in_the_kit_before_with_P01-S_taken_out': out_bs,
                'hit_before': {p_: {'px': int((pb == p_).sum()), **(ext(XB[pb == p_]) if p_ != 'nothing' else {}),
                                    'distance_m_min_max': [round(float(np.nanmin(dist[pb == p_])), 2), round(float(np.nanmax(dist[pb == p_])), 2)] if p_ != 'nothing' else None}
                               for p_ in sorted(set(pb))},
@@ -64,6 +70,7 @@ def main():
     pb = np.concatenate(allb) if allb else np.array([]); who = np.concatenate(alla) if alla else np.array([])
     rep = {'what': __doc__.split('\n    python3')[0].strip(), 'views_with_new_px': len(views), 'new_px': int(sum(r['new_px'] for r in views.values())),
            'hit_before_by_piece_px': {p_: int((pb == p_).sum()) for p_ in sorted(set(pb))}, 'leave_after_by_piece_px': {p_: int((who == p_).sum()) for p_ in sorted(set(who))},
+           'rays_that_hit_nothing_in_the_kit_before_with_P01-S_taken_out': int(sum(nos)),
            'views': views}
     json.dump(rep, open(dest, 'w'), indent=1); print(json.dumps({k: v for k, v in rep.items() if k not in ('views', 'what')}))
 

@@ -1,0 +1,5 @@
+wall before {'looking': 'south (-y), east on the left', 'covered_m2': 46.35, 'G_h': 1.556, 'G_v': 1.235, 'G_h_over_G_v': 1.261, 'z_top_m': np.float64(7.4)}
+fin_east_face before {'looking': 'west (-x), north on the right', 'covered_m2': 85.23, 'G_h': 0.574, 'G_v': 0.469, 'G_h_over_G_v': 1.223, 'z_top_m': np.float64(7.4)}
+wall after {'looking': 'south (-y), east on the left', 'covered_m2': 30.87, 'G_h': 1.553, 'G_v': 1.71, 'G_h_over_G_v': 0.908, 'z_top_m': np.float64(4.93)}
+fin_east_face after {'looking': 'west (-x), north on the right', 'covered_m2': 56.77, 'G_h': 0.574, 'G_v': 0.66, 'G_h_over_G_v': 0.871, 'z_top_m': np.float64(4.93)}
+[memcap] peak 187 MB of 4000 MB

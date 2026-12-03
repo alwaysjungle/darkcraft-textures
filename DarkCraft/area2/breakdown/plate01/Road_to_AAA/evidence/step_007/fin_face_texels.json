@@ -1,0 +1,83 @@
+{
+ "what": "Road step 7: how densely the texture is drawn on the fin's flat east face, against the rest of P01-S's wall (pure numpy).\n\nThe fin's east face is P01-S's triangles whose centroid lies east of x 15.15 and whose normal points east (its x part over 0.9):\nthe flat cut at x 15.21, the tile boundary. The rest of the wall is P01-S's other wall faces (normal within 30 degrees of level)\nsouth of y 5.6. For each triangle, as texel_stretch.py measures it: the texture's scale along the face's horizontal and along its\nvertical, in UV units per metre, times the base colour image's 4096 px: texels per metre each way. Reported per kit (before, after):\nthe triangles, their area and extent, and the area-weighted median texels per metre across and up, and their ratio (the vertical\nstretch: 1 where a texel is drawn as tall as it is wide).",
+ "before": {
+  "the_fins_east_face": {
+   "triangles": 10917,
+   "area_m2": 83.2,
+   "centroids_x_y_z_min_max": [
+    [
+     15.15,
+     0.42,
+     -2.13
+    ],
+    [
+     15.21,
+     9.31,
+     7.31
+    ]
+   ],
+   "texels_per_m_across_p50": 173.3,
+   "texels_per_m_up_p50": 103.4,
+   "vertical_stretch_p50": 1.728
+  },
+  "the_rest_of_the_wall_south_of_y_5_6": {
+   "triangles": 37285,
+   "area_m2": 165.37,
+   "centroids_x_y_z_min_max": [
+    [
+     8.8,
+     0.3,
+     -2.17
+    ],
+    [
+     15.21,
+     5.6,
+     7.4
+    ]
+   ],
+   "texels_per_m_across_p50": 174.4,
+   "texels_per_m_up_p50": 99.8,
+   "vertical_stretch_p50": 1.723
+  }
+ },
+ "after": {
+  "the_fins_east_face": {
+   "triangles": 10670,
+   "area_m2": 55.27,
+   "centroids_x_y_z_min_max": [
+    [
+     15.15,
+     0.42,
+     -1.41
+    ],
+    [
+     15.21,
+     9.31,
+     4.87
+    ]
+   ],
+   "texels_per_m_across_p50": 173.4,
+   "texels_per_m_up_p50": 155.1,
+   "vertical_stretch_p50": 1.151
+  },
+  "the_rest_of_the_wall_south_of_y_5_6": {
+   "triangles": 32748,
+   "area_m2": 101.67,
+   "centroids_x_y_z_min_max": [
+    [
+     8.8,
+     0.3,
+     -1.45
+    ],
+    [
+     15.21,
+     5.6,
+     4.92
+    ]
+   ],
+   "texels_per_m_across_p50": 174.3,
+   "texels_per_m_up_p50": 145.9,
+   "vertical_stretch_p50": 1.17
+  }
+ }
+}

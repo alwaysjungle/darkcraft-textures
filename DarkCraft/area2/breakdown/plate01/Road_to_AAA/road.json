@@ -221,6 +221,66 @@
    "from_step": 6,
    "for_step": 57,
    "note": "From step 6 the builder re-renders renders/plate_camera.png (and its void render) on every export, so the scorecard's art_match reads the kit as it is (weighted delta-E 9.25; the kit before step 6, rendered by the same builder, 9.54; the old c29ff89 render read 11.27)."
+  },
+  {
+   "from_step": 7,
+   "for_step": 14,
+   "note": "Since step 7 P01-S's east side wall (the fin, x 13.71-15.21, from the south wall north to y 9.5) stops 2.18-2.59 m under the roof over the open floor: its 509 cells inside the plan outline (0.1 m grid, y 4.25-9.25) top out at 4.88 m (median), under the roof's underside at 7.24 m, which covers every one of them (evidence/step_007/fin_under_roof.json; before step 7 the stretched fin met the roof, gap -0.09 m at the median). The roof bend does not come down over it: its face line has no face of its own over x 13.71-15.21 (the first part of P01-S met there stands more than 2 m in from the plan line), so it runs across the fin from the faces on either side. The fin's top shows from the plate camera, right of the light shaft (evidence/step_007/plate_render_compare.jpg). Once the fin is folded into the south wall line or trimmed, re-export: the bend should then find P01-S's own face there and bring the rim down onto it (check that kit.json's record no longer lists x 13.71-15.21 under face_line.no_face_of_its_own), and re-run make/fin_under_roof.py and make/roof_seal_cells.py."
+  },
+  {
+   "from_step": 7,
+   "for_step": 35,
+   "note": "The scorecard's median wall-top gap reads 0.37 m since step 7 (0.09 before) because of the fin (step 14): its 60 inner wall cells on the leak test's 0.25 m grid have a median gap of 2.34 m (evidence/step_007/roof_seal_cells.json, which makes the seal's grid again cell by cell and matches leaks.json). Without them the median is 0.14 m (0.15 before). The fin also makes 2.5 m of the 3.0 m of 'gap under the roof' that the leak test's rim measure reads along P01-S. Read both again after step 14."
+  },
+  {
+   "from_step": 7,
+   "for_step": 15,
+   "note": "Since step 7 P01-S's alcove is lower with the rest of the wall (height scale 0.666). Over the reachable cells whose headroom changed, the lowest is 2.18 m at x 10.38, y 1.88 in the alcove (3.27 m before; evidence/step_007/headroom.json), under the plan's 2.6 m. Its back (7 cells, 0.44 m2, x 10.75-13.5, y 1.0-1.75) is no longer reachable on the render walk grid: the ceiling there is now under the grid's 1.8 m of headroom, so the grid reads P01-S's top (4.87 m) as the ground (route.json). Over the alcove's lip the roof bend holds its face line 1.25 m in from the plan line (x 10.96-12.46), and the leak test's rim measure reads 0.16-0.20 m of gap at the alcove's mouth (x 11.49-11.74). Fitting the alcove to the plan should bring its back onto the walk grid again; re-export after, so the bend's face line follows the new lip, and check 2.1 m of headroom where step 95 puts the spawn."
+  },
+  {
+   "from_step": 7,
+   "for_step": 96,
+   "note": "Headroom since step 7 (evidence/step_007/headroom.json, make/headroom.py): reachable cells under 2.1 m 72 -> 73. The new one is the fin's foot ledge at x 14.12, y 5.38 (2.08 m, under the fin's own overhang), walkable since the fin came down. One more walkable cell under 2.1 m is not reachable: x 13.62, y 2.88 (1.96 m), a pocket in P01-S's top west of the fin. Where P01-S is the lowest surface over a changed reachable cell, headroom after over before is 0.665, its height scale; the lowest over those cells is 2.18 m, in the alcove (step 15). Re-measure after steps 14 and 15, and at each wall step."
+  },
+  {
+   "from_step": 7,
+   "for_step": 12,
+   "note": "The roof's rim bend over P01-S (plate01_roof_bend.py) fades out over 3 m past P01-S's west end, x 6.71-9.71 m, over P01-SW; there the face line also ran onto a neighbour's top for 5 cm (x 6.86-6.91). When P01-SW comes to true proportions, its own bend takes over that stretch of the rim: check the section at x 8.2 (make/sections.py) and which piece each ray sees (make/strata_in_view.py)."
+  },
+  {
+   "from_step": 7,
+   "for_step": 27,
+   "note": "Past P01-S's east end the roof bend stays full along P01-SE's south back rim (x 15.21-19.71, its top 4.4-6.1 m: rule 1 of plate01_roof_bend.py), holds its face line at plan y 1.46 past it (rule 2), fades over x 19.71-22.71, and droops the roof's cut-back south-east corner by up to 1.518 m (the skirt, x 20.54-22.39, 1,834 vertices). When the meeting ends of P01-S and P01-SE are bent to meet, re-export and check these against the new ends (make/sections.py at x 15.8-22.0; evidence/step_007/sections.png)."
+  },
+  {
+   "from_step": 7,
+   "for_step": 33,
+   "note": "Seen from outside (V_aerial), since step 7 the roof's top also dips along its south edge: the bend moves the rim's whole thickness down behind P01-S and along P01-SE's south back rim, and the skirt droops its cut-back south-east corner (evidence/step_007/aerial_south_edge.jpg). Behind P01-S's face the roof no longer covers the wall's top: 342 of the 736 cells of P01-S's east part outside the plan outline have no roof over them (61 before; fin_under_roof.json). No walking view sees it. When the roof is made whole, give its top a clean edge there."
+  },
+  {
+   "from_step": 7,
+   "for_step": 51,
+   "note": "P01-ROOF's texel density reads 96 px/m after step 7 (97 before): the bend over P01-S adds 19.9 m2 of surface (1133.9 to 1153.8 m2) under the same 4096 px map, so it is 1.96x its 0% value, as P01-W has been since step 3. Each wall step bends more of the rim."
+  },
+  {
+   "from_step": 7,
+   "for_step": 38,
+   "note": "The builder's sky-hole circle (kit.json sky_hole, find_hole in plate01_tripo_kit.py) is found on a 0.2 m raster of the roof's vertices that starts at the roof's lowest x and y, so a bend that moves the roof's extremes moves the circle: at step 7 it moved from y 11.62 to 11.63 while the opening stayed the same (17.606 m2 in both kits by the trace's own count). The viewer places its sky light, its card and the beam from that circle, so their shadows moved with it in every view. When the opening is warped to the painting's, find it on a fixed grid (or from the trace's lid), so the lights follow the opening and not the raster."
+  },
+  {
+   "from_step": 7,
+   "for_step": 35,
+   "note": "Since step 7 the fin's lower top lets the camera see past it onto gaps that were already open. 481 background pixels are new in 11 audit views (new_sky_traced.json): they leave the room at its east corner, past P01-FLOOR's rim at x 18.76, y 6.75-8.34, and past P01-SE's at x 18.63-18.68, y 5.53-5.62, with a few over the roof (U5) and past P01-E (W06N). The plate camera has 10 new void pixels, leaving the roof's cover under its cut-back south-east corner at x 20.9-21.03, y 3.07-4.1 (plate_void_traced.json). With P01-S taken out of the kit before, all of these rays get out too (481 and 10). The one-pixel pinholes in W06N and in X043 of the 200 views are of the same kind. When the wall tops meet the roof, close these gaps and check them again with make/new_sky_traced.py and make/plate_void_traced.py."
+  },
+  {
+   "from_step": 7,
+   "for_step": 37,
+   "note": "The 200 random views (step 4's extra_shots.json) have 102 pinholes after step 7 (100 at step 6, 100 at step 4): 0 through a piece, 101 between pieces, 1 at a surface edge (trace_200_compare.json). In X174 the bend's west fade lowered the roof over P01-SW: the view's background shrank from 2,350 to 562 px, and what is left of the gap between P01-ROOF and P01-SW is now 3 pinholes, of 15, 2 and 20 px. When the ceiling is closed at the edges, trace these views again and compare with make/trace200_compare.py."
+  },
+  {
+   "from_step": 7,
+   "for_step": 27,
+   "note": "Of the 1,296 roof triangles the bend over P01-S turns over, 10 are seen from behind from some view (folds_seen.json). They lie where the roof comes down onto P01-SE's south back rim (x 19.24-19.76, y 1.24-1.95, z 5.50-6.00), and the viewer, which draws the roof single-sided, does not draw them. Each covers at most 7.277 px of a 1280 x 720 frame (W12S), and a ray through every 2nd pixel of every view meets none of them (backfaces_in_view.json). When P01-S and P01-SE are bent to meet, run make/folds_seen.py and make/backfaces_in_view.py there again."
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",

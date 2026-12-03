@@ -39,19 +39,19 @@
   - where the roof's cut-back south-east corner stops short of the face line (x 20.54–22.39), the roof's edge droops the rest of the way down (the skirt, at most 1.52 m).
   - At P01-S's face the roof comes down 2.74 m (median). In every one of the 110 face columns, the roof's underside reaches at least 0.22 m *below* the wall's top (0.60 m at the median) within 25 cm behind the face.
   - The ceiling 1.5 m or more in from the wall line: its lowest point is 6.28 m before and 6.27 m after (the plan asks for 6 m).
-  - 5 roof triangles fold, none in the room, and @@FOLDS_SEEN.
+  - 5 roof triangles fold, none in the room, and no view sees one (`folds_seen.json`: the 144 audit views and the plate camera). Of the 1,296 it turns over (188 in the room), 10 are seen from behind, where the viewer does not draw them. They lie where the roof comes down onto P01-SE's back rim (x 19.2–19.8, y 1.2–2.0), and each covers at most 7.3 px of a 1280 × 720 frame (W12S). A ray through every 2nd pixel of every view meets none of them (`backfaces_in_view.json`).
 - **Wall faces with no roof over them:** 0.203 → **0.202** overall. Over P01-S: 0.102 → **0.100**.
-- **Upward leak rays:** 394 → **297** overall. Over P01-S: 0 → **0**. @@SAME_ORIGINS_SHORT
-- **Sky pixels in the 108 walking views:** 404,269 → **249,061**. Past P01-S: 0 → **0**. Every piece's count is the same or lower. @@NEW_PX_SHORT
+- **Upward leak rays:** 394 → **297** overall. Over P01-S: 0 → **0**. From the same 120 points in both kits: 394 → 297 (`leaks_same_origins.json`). 98 rays from them no longer get out. One gets out that did not, through the sky hole's edge: it counts now because the builder's circle moved 1 cm (C3).
+- **Sky pixels in the 108 walking views:** 404,269 → **249,061**. Past P01-S: 0 → **0**. Every piece's count is the same or lower. 481 background pixels are new, in 10 walking views and U5. Before, each was the fin's north end or its anti-aliased edge. Now each looks past the fin, through a gap that was already open: with P01-S taken out of the kit before, all 481 of their rays get out there too (`new_sky_traced.json`, C4).
 - **The strata.**
   - The vertical texture stretch on P01-S's wall faces (area-weighted median) went from 1.711 to **1.154**. The source model's own is 0.985.
-  - @@STRATA_IN_VIEW_SHORT
-  - @@CLOSEUPS_SHORT
+  - Where the camera sees its wall faces (`strata_in_view.json`, a ray every 4th pixel): over the 33 views with more than 2,000 such rays, the median per view went from 1.35–1.85 to **1.04–1.19**. The share of those rays over 1.4 went from 0.47–1.00 to 0.01–0.20. In the plan's three views: W12S 1.69 → 1.12, W16S 1.66 → 1.15, W17S 1.72 → 1.14.
+  - P01-S's colour drawn flat at 1 cm a pixel (`elevation_P01-S.jpg`, C5) shows the alcove's strata as level bands, drawn 0.67 times as tall as before. In the plan's three views, P01-S is mostly the fin: its flat east face in W12S and W17S, and its north end in W16S. That face is a plain red-brown with no streaks of its own. W12S sees it almost edge-on from 0.3 m, so there it reads as vertical streaks, before and after (C5).
 - **The fin stops 2.4 m under the roof.** P01-S's east side wall, which stands in the plan's open floor (step 14's subject), came down with the rest of the wall: its top is 4.88 m and the roof over it stays at 7.24 m (medians). The bend does not bring the roof down over the open floor.
   - It shows from the plate camera and in the south views (`plate_render_compare.jpg`, `south_colour.jpg`).
   - It is what moves the scorecard's median wall-top gap, 0.09 → 0.37 m; without the fin's cells it is 0.15 → 0.14 m (`roof_seal_cells.json`).
-  - It is also 2.5 m of the 3.0 m of "gap under the roof" that the leak test's rim measure now reads along P01-S (0 before); the other 0.5 m is at the alcove's mouth, 0.16–0.20 m. @@SEAL_SHORT
-- **Side effects, each carried to the step that owns it:** the fin (step 14, and step 35 for the gap); the lower alcove and its back strip leaving the walk grid (step 15); one new reachable cell under 2.1 m of headroom, 2.08 m on the fin's foot ledge (step 96); the bend's fades and run past P01-S's ends (steps 12 and 27); the roof's top dipping along its south edge, seen only from outside (step 33); the roof's texel density 97 → 96 px/m (step 51); the builder's sky-hole circle moving 1 cm (step 38).@@SIDE_MORE
+  - It is also 2.5 m of the 3.0 m of "gap under the roof" that the leak test's rim measure now reads along P01-S (0 before); the other 0.5 m is at the alcove's mouth, 0.16–0.20 m. Nothing gets out there: the dense seal test (`south_rim_seal.json`, C2b) sends no ray out over P01-S in either kit. The roof reaches the wall's top in all 111 columns along P01-S. Along P01-SE's back rim it now reaches the top in all 90 columns (0 before), and the 29,827 rays that got out there before are now 0.
+- **Side effects, each carried to the step that owns it:** the fin (step 14, and step 35 for the gap); the lower alcove and its back strip leaving the walk grid (step 15); one new reachable cell under 2.1 m of headroom, 2.08 m on the fin's foot ledge (step 96); the bend's fades and run past P01-S's ends (steps 12 and 27); the roof's top dipping along its south edge, seen only from outside (step 33); the roof's texel density 97 → 96 px/m (step 51); the builder's sky-hole circle moving 1 cm (step 38). Also carried: lines of sight past the lowered fin onto gaps that were already open (481 new background pixels, 10 new void pixels from the plate camera, two one-pixel pinholes) to step 35; the 200 random views' pinholes, 100 → 102, all between pieces, to step 37; and 10 turned-over roof triangles seen from behind, at most 7.3 px each, to step 27.
 
 ## The criteria
 
@@ -61,7 +61,7 @@
 | 2 | Wall faces with no roof over them: no worse, over P01-S and overall | `leaks_*.json` `roof_seal.no_roof_over_the_wall` and `roof_seal.by_piece['P01-S']`. The scorecard's `structure.wall_faces_without_roof` | 0.203 of 374 cells; P01-S 0.102 of 88 | **0.202** of 376 cells; P01-S **0.100** of 90 | yes |
 | 3 | Upward leak rays: no worse, over P01-S and overall | `leaks_*.json` `rays_out_by_piece` (P01-S has no entry: 0). The scorecard's `structure.upward_leak_rays`. Same points in both kits: `leaks_same_origins.json` | 394; P01-S 0 | **297**; P01-S **0** | yes |
 | 4 | Sky pixels in the walking views: no worse, over P01-S and overall | `sky_144_*.json` `walking_views` (`magenta_px`, `outside_by_piece`) | 404,269 px; P01-S 0 | **249,061** px; P01-S **0** | yes |
-| 5 | Its strata no longer smeared in its close-ups (critic) | `closeup_W12S.jpg`, `closeup_W16S.jpg`, `closeup_W17S.jpg` (colour and clay, before and after); `strata_*.jpg`; `texel_stretch_P01-S.json`; `strata_in_view.json` | stretch median 1.711; in view @@ | stretch median **1.154**; in view **@@** | for the critic |
+| 5 | Its strata no longer smeared in its close-ups (critic) | `closeup_W12S.jpg`, `closeup_W16S.jpg`, `closeup_W17S.jpg` (colour and clay, before and after); `strata_*.jpg`; `texel_stretch_P01-S.json`; `strata_in_view.json` (per view, the median over its rays); `elevation_P01-S.jpg` (the colour drawn flat) | stretch median 1.711; in view 1.35–1.85 | stretch median **1.154**; in view **1.04–1.19** | for the critic |
 
 ## What this step did
 
@@ -95,7 +95,9 @@
      - The plan asks for at least 6 m (`measure.ceiling_1_5_m_or_more_in_from_the_wall_line`).
    - **Turned and folded triangles** (the measure's words, above):
      - 10,613 roof triangles moved. 1,296 of them are turned over, 188 of those in the room.
-     - **5 are folded, none in the room**, one within 0.6 m of the outline. @@FOLDS_DETAIL
+     - **5 are folded, none in the room**, one within 0.6 m of the outline. They are slivers: 9–27 cm² each after (28–100 cm² before), 3–14 mm across at their narrowest, 0.0075 m² in all. Four lie in the fade and skirt past the run (x 20.7–21.1, y 3.1–5.9, z 6.2–6.8), and one at (13.74, 3.07, 4.05), by the fin's west side, south of the plan line.
+     - **No view sees a folded triangle** (`folds_seen.json`, `make/folds_seen.py`). 7 points on each were tested from the 144 audit views and the plate camera; a point is seen when it is in the frame and the first surface along the ray to it is within 3 mm of it.
+     - **The turned-over triangles, by the same test:** 624 of the 1,296 are seen from some view. 10 of those are seen from behind, where the viewer does not draw them. They lie where the roof comes down onto P01-SE's back rim (x 19.24–19.76, y 1.24–1.95, z 5.5–6.0) and are 19–53 cm² each. On screen, the largest covers 7.3 px of a 1280 × 720 frame (W12S). The next covers 4.8 px (C11), and the rest under 2 px each. A ray through every 2nd pixel of every view meets none of them (`backfaces_in_view.json`, `make/backfaces_in_view.py`: 33,177,600 rays, no first surface a roof triangle seen from behind, in either kit). Carried to step 27.
      - The underside's edges in the room keep their length within 0.85–1.15× (p1–p99).
    - **P01-N's bend is unchanged.** No roof position north of y 7.84 moved (`same_shape.json`). The builder's record of P01-N's bend in this kit gives step 6's figures (6,146 vertices moved, 40 turned over, none in the room). Rules 1, 2 and 4 find nothing to do there, and rule 3 keeps the smoothstep that step 6 used.
 3. **Props.** No prop rests on P01-S. No prop moved: every dressing primitive's vertices are where they were (`same_shape.json`, `props_moves.json`).
@@ -107,7 +109,7 @@
    - the plate camera render.
 5. **Tools.**
    - `plate01_roof_bend.py` gained the four rules (above). Run on P01-N's bend, it gives step 6's roof.
-   - `plate01_kit_report.py` now names each true wall's own road step in the kit README's table; the README and sheet were regenerated with it (`@@README_COMMIT`).
+   - `plate01_kit_report.py` now names each true wall's own road step in the kit README's table; the README and sheet were regenerated with it (`d797dc3`).
 
 ## Checks
 
@@ -174,7 +176,36 @@
 
 **The question it stands for is answered directly by `make/south_rim_seal.py`** (`south_rim_seal.json`). Can anything get out between P01-S's top and the roof?
 
-@@SOUTH_RIM_SEAL
+It has two parts (`make/south_rim_seal.py`; its docstring gives each in full).
+
+- **Ray fans.** For every 0.05 m of plan x from 6.7 to 19.7 m, rays go south in the vertical plane, at every 0.25° from −10° to +85°. That span covers the west fade, P01-S's span and the run along P01-SE's back rim. The rays start from up to 12 origins in the room in front of the wall: 0.75–5.25 m from the plan line, at z 1.6, 3.0 and 4.5 m. An origin is used only where it stands in open air.
+
+  | | Before | After |
+  |---|---|---|
+  | Origins used (skipped: not in open air) | 3,036 (96) | 2,868 (264) |
+  | Rays cast | 1,156,716 | 1,092,708 |
+  | Rays out | 30,512 | **64** |
+  | of them over P01-S, x 9.71–15.21 | **0** | **0** |
+  | in the west fade, x 6.7–9.71 | 685 | 64 |
+  | along P01-SE's back rim, x 15.21–19.7 | 29,827 | **0** |
+
+  - The 64 left are at x 6.7–7.95, where the fade starts over P01-SW (step 12).
+  - **The skipped origins**, 96 → 264. All 180 that are new are at x 10.45–15.2, inside rock:
+    - 123 are in the fin's columns, inside the fin. There, the roof's underside ran through the stretched fin's top before, so the open-air test read the inside of the fin as open air.
+    - 56 are at z 4.5, inside P01-S's lowered top (x 10.45–13.2).
+    - 12 origins that were skipped before are used now. Every column over P01-S keeps at least 3 used origins.
+- **The roof over the wall's top, column by column.** The test steps every 0.05 m of x along P01-S (111 columns) and along P01-SE's back rim (90 columns), and every 0.02 m of y from 10 m down to 0. At each point it finds the wall's top and the lowest roof surface above 0.5 m.
+
+  | | Before | After |
+  |---|---|---|
+  | P01-S: columns where the roof reaches the wall's top | 111 of 111 | **111 of 111** |
+  | P01-S: overlap min/p50/max (m) | 0.19/0.29/0.43 | 0.02/0.58/1.03 |
+  | P01-SE's back rim: columns where the roof reaches its top | 0 of 90 | **90 of 90** |
+  | P01-SE's back rim: overlap min/p50/max (m) | −1.51/−1.27/−1.23 | 0.06/0.26/0.55 |
+
+  - **West of the fin** (x 9.7–13.7), the roof reaches the wall's top where the face's top is. It is within 0.06 m behind it, or up to 0.24 m in front of it, toward the room.
+  - **On the fin's columns** (x 13.95–15.2), the face's top is the fin's north end, at y 7.2–9.32. The roof reaches the fin's top only at y 2.34–3.88, 3.3–6.9 m behind that, because the face line runs across the fin (C2c). The roof stays over the fin's top there (7.24 m), and no ray gets out over it.
+  - **Along P01-SE's back rim** the roof now comes down onto the rim's top at y 1.24–2.1. Before, it stayed 1.23–1.51 m above it.
 
 #### C2c. The fin (`fin_under_roof.json`, `roof_seal_cells.json`, `plate_render_compare.jpg`)
 
@@ -217,7 +248,17 @@ The fin is P01-S's east side wall, x 13.71–15.21, from the south wall north to
 
 **The same points in both kits** (`leaks_same_origins.json`, `make/leaks_same_origins.py`).
 
-@@SAME_ORIGINS
+- **The points.** The kit before has 120 walkable points and the kit after 116. From the kit before's 120, the rays give the leak test's own figures in the kit before: 394 upward out, 232 level. In the kit after, the same points give **297** upward out and 232 level. The kit after's own 116 points give its leak test's figures, 297 and 232.
+- **The changed rays.** 98 upward rays from the same points no longer get out, mostly from points at x 15–19.5. They are the falls in C3's table: P01-FLOOR 38, P01-SE 36, P01-E 20 and P01-SW 4. The one ray that gets out only after is P01-ROOF's one more.
+- **The one ray that gets out only after.** It starts at (15.0, 15.0, 1.64) and goes up at 45° toward the south-west, through the sky hole's edge.
+  - It crosses the hole's top 2.948 m from the circle's centre before, and 2.954 m after.
+  - The test counts a ray as out when it crosses more than 2.95 m from the centre (the radius, 2.35 m, plus 0.6).
+  - The builder's circle moved 1 cm north (`kit.json` `sky_hole` y 11.62 → 11.63), and that carried the ray past the margin (step 38).
+- **The points that changed.** The kit after has no point the kit before lacks. It no longer has 4:
+  - (10.5, 3.0), in the alcove: its lower ceiling now stands under the 5.5 m the test looks down from (step 15);
+  - (15.0, 6.0), (15.0, 7.5) and (15.0, 9.0), inside the fin, which counted as walkable before because the stretched fin's top stood above 5.5 m.
+  - None of the 98 changed rays comes from these 4 points.
+- The ground under the shared points moved by at most 2.7 cm.
 
 **Level rays** (not in this step's acceptance): 232 → **232**, all through the west slot (P01-NW 179, P01-W 53), as before.
 
@@ -247,7 +288,16 @@ The fin is P01-S's east side wall, x 13.71–15.21, from the south wall north to
 - 208,612 background pixels are gone, in 21 views: U5 50,704, W16S 23,370, W17S 20,280, W22S 18,868, W21S 15,332, W23S 13,921, W26S 11,170, W25S 9,467, W20E 9,409, W27S 8,236, and fewer in W20S, W24E, W12S, W24S, W25E, U4, W19E, W15E, W18E, C11 and W14E.
 - **481 pixels are new**, in 11 views: W15E 113, W13E 83, W20E 79, W20S 57, W19E 42, W14E 34, W18E 32, W24E 19, W24S 12, U5 9, W06N 1. Each of these views loses more background than it gains, except three: W13E (754 → 837 px) and W06N (2,322 → 2,323) only gain, and W14E gains and loses 34 (2,165 px in both).
 
-@@NEW_PX
+**The 481 new pixels, traced** (`new_sky_traced.json`, `make/new_sky_traced.py`). Each new pixel's ray, through the pixel's centre, was cast into both kits.
+- **Before**, 396 of the rays hit P01-S, all at the fin's north end (x 14.4–15.2, y 9.26–9.34). The other 85 hit nothing. They pass just beside the fin's edge, which covered part of each pixel in the anti-aliased capture.
+- **After**, none of the 481 hits a surface. By `sky_by_piece.py`'s rule, they leave the room:
+  - 304 past P01-FLOOR's rim, at the room's east corner (x 18.76, y 6.75–8.34, z 4.87–6.16): W15E 113, W13E 83, W19E 42, W14E 34 and W18E 32;
+  - 167 past P01-SE's rim, at x 18.63–18.68, y 5.53–5.62, z 4.98–5.53: W20E 79, W20S 57, W24E 19 and W24S 12;
+  - 9 over the roof: U5, crossing the outline at x 9.2, y 20.24, 15.5 m up;
+  - 1 past P01-E: W06N.
+- **With P01-S taken out of the kit before, all 481 rays get out too.** So each one looks through a gap that was already open in the kit before, which the taller fin covered from that camera.
+  - They count toward P01-FLOOR, P01-SE, P01-ROOF and P01-E, and each of those pieces' totals still fell (the table above).
+  - The gaps are step 35's (the wall tops meeting the roof), and the fin is step 14's.
 
 **The gap trace** (`trace_144_before.json`, `trace_144_after.json`; `plate01_pinhole_trace.py --all-pixels --check 400 --kit-only`). Every background pixel is traced into the kit.
 - 850,761 → 642,630 px, 0 through a piece and 19 at a surface edge in both kits.
@@ -274,15 +324,72 @@ The fin is P01-S's east side wall, x 13.71–15.21, from the south wall north to
 - One ray goes through every 4th pixel of each view, the viewer's camera at 1280 × 720 (57,600 rays). Each ray that first hits a wall face of P01-S takes that triangle's stretch.
 - It was run on the 37 views that look at the south wall and its neighbours.
 
-@@STRATA_TABLE
+33 of the 37 views have more than 2,000 rays on P01-S's wall faces before. The other four (W01S, W03S, W04S and P_F1) have none in either kit.
+
+| View | Rays on its wall faces | Stretch p50 | Share over 1.4 | P01-S share of the frame |
+|---|---|---|---|---|
+| W02S | 53,617 → 46,850 | 1.68 → **1.17** | 0.88 → 0.11 | 100% → 100% |
+| C12 | 49,624 → 39,564 | 1.60 → **1.14** | 0.74 → 0.13 | 100% → 100% |
+| C11 | 28,225 → 28,225 | 1.85 → **1.13** | 1.00 → 0.01 | 49% → 49% |
+| W12S | 27,325 → 27,272 | 1.69 → **1.12** | 0.98 → 0.03 | 47% → 47% |
+| W07S | 26,862 → 26,864 | 1.74 → **1.12** | 1.00 → 0.02 | 47% → 47% |
+| W06S | 31,741 → 25,440 | 1.63 → **1.15** | 0.75 → 0.17 | 73% → 73% |
+| P_C3 | 28,971 → 22,015 | 1.35 → **1.04** | 0.47 → 0.07 | 79% → 77% |
+| W11S | 25,828 → 20,251 | 1.58 → **1.10** | 0.70 → 0.15 | 59% → 56% |
+| C13 | 25,053 → 18,596 | 1.74 → **1.19** | 0.88 → 0.20 | 46% → 46% |
+| W17S | 15,114 → 14,156 | 1.72 → **1.14** | 0.92 → 0.06 | 27% → 25% |
+| W05S | 16,699 → 13,178 | 1.68 → **1.16** | 0.84 → 0.15 | 36% → 36% |
+| W10S | 15,296 → 11,558 | 1.67 → **1.14** | 0.78 → 0.17 | 36% → 31% |
+| C09 | 11,435 → 11,318 | 1.74 → **1.15** | 0.99 → 0.03 | 20% → 20% |
+| C14 | 13,932 → 10,941 | 1.64 → **1.16** | 0.78 → 0.16 | 31% → 30% |
+| W15S | 15,211 → 10,540 | 1.60 → **1.10** | 0.72 → 0.13 | 34% → 27% |
+| W08S | 8,067 → 8,067 | 1.75 → **1.17** | 0.98 → 0.05 | 14% → 14% |
+| W16S | 10,420 → 7,861 | 1.66 → **1.15** | 0.77 → 0.15 | 21% → 17% |
+| W20S | 10,948 → 6,899 | 1.62 → **1.12** | 0.74 → 0.13 | 22% → 16% |
+| W19S | 10,159 → 5,764 | 1.59 → **1.10** | 0.72 → 0.12 | 21% → 14% |
+| W23S | 7,238 → 5,594 | 1.71 → **1.14** | 0.87 → 0.09 | 13% → 10% |
+| W14S | 9,619 → 5,423 | 1.63 → **1.12** | 0.76 → 0.15 | 21% → 14% |
+| W21S | 8,198 → 5,231 | 1.66 → **1.14** | 0.77 → 0.14 | 17% → 12% |
+| W09S | 6,379 → 4,699 | 1.66 → **1.16** | 0.82 → 0.14 | 14% → 12% |
+| U5 | 8,595 → 4,164 | 1.68 → **1.10** | 0.96 → 0.04 | 15% → 7% |
+| W22S | 5,806 → 3,886 | 1.71 → **1.17** | 0.82 → 0.16 | 12% → 8% |
+| W24S | 7,200 → 3,792 | 1.63 → **1.12** | 0.75 → 0.12 | 15% → 9% |
+| W25S | 6,086 → 3,272 | 1.66 → **1.14** | 0.77 → 0.14 | 12% → 7% |
+| W18S | 6,611 → 3,217 | 1.63 → **1.12** | 0.75 → 0.14 | 14% → 8% |
+| W27S | 4,588 → 2,762 | 1.72 → **1.15** | 0.86 → 0.11 | 9% → 5% |
+| C15 | 4,899 → 2,654 | 1.56 → **1.08** | 0.69 → 0.17 | 11% → 7% |
+| W26S | 4,825 → 2,570 | 1.69 → **1.15** | 0.79 → 0.15 | 10% → 6% |
+| W13S | 5,292 → 2,328 | 1.68 → **1.15** | 0.82 → 0.13 | 11% → 6% |
+| U4 | 2,455 → 0 | 1.61 → **–** | 0.70 → – | 5% → 0% |
+
+- **The median per view** went from 1.35–1.85 to **1.04–1.19**, and the share over 1.4 from 0.47–1.00 to 0.01–0.20. U4 no longer sees P01-S.
+- **The views where P01-S fills the most of the frame** are the alcove's: W02S and C12 see nothing else. Their medians are 1.17 and 1.14.
+- **In the plan's three views** P01-S is mostly the fin (below).
 
 **The close-ups** (`closeup_W12S.jpg`, `closeup_W16S.jpg`, `closeup_W17S.jpg`, the plan's three views for this step). Each sheet shows colour before | after on top and clay before | after below, at full size.
 
-@@CLOSEUPS
+- **What P01-S is in each** (the stretch sheets below tint every P01-S pixel):
+  - in W12S and W17S, the fin's flat east face (x 15.21), on the right of the frame;
+  - in W16S, the fin's north end, in the middle, and its west side beyond.
+  - The walls with gold veins left of the fin in W16S and W17S, and on the left in W12S, are P01-SE's. This step did not change them; the roof's rim now comes down over P01-SE's back rim at the top of the frame.
+- **W16S.** Before, the fin's north end is a tall column of dark red, with its bands drawn out into vertical smears. After, it is 0.67 times as tall, and its ledges read as level layers.
+- **W17S.** The fin's east face is shorter after, and its speckled patch is round rather than drawn out. Its top now ends in a straight edge under the roof's underside.
+- **W12S.** The camera stands 0.3 m from the fin's east face and sees it almost edge-on, so its texture is foreshortened across the view into vertical streaks, before and after. Drawn flat, that face has no streaks (below).
+- **Clay.** P01-S shows no facets in any of the three, before or after. The fin's top is lower, and the roof's bent rim shows at the top of W16S and W17S.
+- **C12** (`closeup_C12.jpg`, the same layout) is step 5's close-up of P01-S at the alcove's east side (x 13.1, y 3.1), from 1.8 m. Its colour after shows the strata as level bands, closer together, and its clay is smooth-shaded (step 5, below).
 
-**The stretch sheets** (`strata_W12S.jpg`, `strata_W16S.jpg`, `strata_W17S.jpg`, and the close-ups @@STRATA_C). They tint every P01-S wall pixel by its stretch: blue under 1.1, green 1.1–1.4, yellow 1.4–1.7, red over 1.7. The tint is drawn from the rays, so it also covers the viewer's mini-map in the lower right.
+**P01-S's colour drawn flat** (`elevation_P01-S.jpg`, `elevation_P01-S.json`, `make/elevation7.py`). Two orthographic views of P01-S alone, at 1 cm a pixel: the wall west of the fin, seen from the room, and the fin's east face. Each pixel takes the base colour image's texel at the first surface along its ray, with no light. The panels run before | after, with z 0 marked in blue.
+- **On the wall**, the alcove's strata are level bands, with the gold veins running down through them. Before, they were drawn 1.5 times as tall.
+- **The streak measure.** On each panel, G_h is the mean luminance step between neighbouring pixels along the horizontal, and G_v along the vertical. Level bands make G_v the larger; drawing them 1.5 times as tall lowers G_v by about that much.
+  - The wall: G_h/G_v **1.26 → 0.91**.
+  - The fin's east face: **1.22 → 0.87**.
+- **The fin's east face** is a plain red-brown with a speckled patch. It is lower in contrast than the wall (G_h 0.57 against 1.55), and it has no streaks of its own.
+  - Its texels are drawn 173 px/m across and 155 px/m up after, a ratio of 1.15 (`fin_face_texels.json`, `make/fin_face_texels.py`). The rest of the wall south of y 5.6 has 174 and 146 px/m (1.17). Before, both had 1.72–1.73.
+  - The vertical streaks it shows in W12S, W07 and C11 come from the camera, which stands 0.1–0.3 m from the face.
 
-**The other south views:** `south_colour.jpg` and `south_clay.jpg` show @@SOUTH_SHEET, and V_plate, before | after at half size.
+**The stretch sheets** (`strata_W12S.jpg`, `strata_W16S.jpg`, `strata_W17S.jpg`, and the close-ups `strata_C11.jpg`, `strata_C12.jpg`, `strata_C13.jpg`, `strata_C14.jpg`). They tint every P01-S wall pixel by its stretch: blue under 1.1, green 1.1–1.4, yellow 1.4–1.7, red over 1.7. The tint is drawn from the rays, so it also covers the viewer's mini-map in the lower right.
+
+**The other south views:** `south_colour.jpg` and `south_clay.jpg` show 14 views and V_plate, before | after at half size. The 14 are the 12 south views where P01-S fills the most of the frame, besides the plan's three (W02S, C12, P_C3, W06S, W11S, C11, W07S, C13, W05S, W10S, C14 and W15S), and W21S and W23S, where the fin's lowered top shows most.
 
 ## What else changed, and what did not
 
@@ -308,13 +415,25 @@ The fin is P01-S's east side wall, x 13.71–15.21, from the south wall north to
 
 **The frames** (`frames_changed.json`, `changed_views_colour.jpg`, `pieces_changed.jpg`). The same 144 views and 4 presets were captured before and after.
 
-@@FRAMES
+- **Colour.** 50 of the 148 frames (the 144 views and 4 presets) changed by more than 24 levels (of 255, in the largest channel) on 1% or more of the frame. 77 changed on under 0.1%.
+  - The presets: V_in 7.2%, V_plate 3.7%, V_out 1.3% and V_aerial 0.7%.
+- **Clay.** 33 of the 41 clay frames changed on 1% or more.
+- **Why each changed** (`frames_why.json`, `make/frames_why.py`). Only P01-S and the roof's south side moved in the GLBs (`same_shape.json`). So a ray every 4th pixel of each audit view was cast into both kits. It counts the rays that see P01-S, or P01-ROOF inside the box where the bend moved it (x 6.7–23.6, y 0.6–7.9), in either kit.
+  - Each of the 47 audit views that changed on 1% or more sees them on 1% or more of its rays. No view changed that much without them.
+  - Seven views see them on 14–100% of their rays, yet changed on under 0.1%: W07N, W07S, W07W, W08S, W12S, C09 and C11.
+  - Each of those seven looks at the fin's flat east face. That face is a plain red-brown (C5), so it looks the same drawn 0.67 times as tall. W07W, 0.3 m from it, sees nothing else.
+- **Step 5's close-ups for facets:** C19 is identical (largest difference 0) and C18 differs by at most 4 levels. C12 changed on 31% of its frame: it looks at P01-S alone (step 5, below).
+- **The sheets.** `changed_views_colour.jpg` shows the 12 colour views with the largest share changed, after, with those pixels outlined. `pieces_changed.jpg` shows the views where 0.5% or more of the rays changed piece, with those rays marked.
 
 **The plate camera** (`plate_render_compare.json` and `.jpg`). Blender renders by today's builder: the kit before (its own render, made at step 6's export) against the kit after.
 - Art match against the painting: 9.25 → 9.28 weighted ΔE. By surface, the south wall went from 10.5 to 11.0 (ΔL −10.5 → −10.9) and the alcove from 16.8 to 17.0; the roof 6.0 → 6.1; the outcrop 5.1 → 5.0. The rest are the same.
 - The change is right of the light shaft, where P01-S stands in this camera: its face is lower, the fin's top ends under the roof, and the bent rim fills the wall's old top with the roof's darker underside.
 - Pixel change: mean ΔE 0.57; 2.6% of pixels changed by more than 5, 0.75% by more than 10.
-- Void share: 0.0029 → **0.0018**. @@PLATE_VOID
+- Void share: 0.0029 → **0.0018**. It was traced pixel by pixel too (`plate_void_traced.json` and `.png`, `make/plate_void_traced.py`): a ray through every pixel's centre of the same camera, 344 × 192, into every GLB.
+  - **211 → 131** void pixels (0.319% → 0.198%).
+  - **90 are no longer void.** They now hit the roof's bent rim (x 19.6–21.8, y 4.6–7.0).
+  - **10 are void only after.** Before, they hit the fin's north end (x 14.4–15.2, y 9.28, z 5.9–6.0). Now they pass over the fin and leave the roof's cover at x 20.9–21.0, y 3.1–4.1, z 6.0–6.2. That is under the roof's cut-back south-east corner, whose underside is at 6.6–6.8 m there.
+  - **With P01-S taken out of the kit before, all 10 are void there too.** The gap was already open, and the taller fin covered it from this camera (step 35).
 
 **Walking** (`route.json`, `route_change.png`, `headroom.json`).
 - On the render walk grid, walkable 327.0 → 327.5 m² and reachable from the heap 306.1 → 306.6 m².
@@ -350,16 +469,38 @@ The fin is P01-S's east side wall, x 13.71–15.21, from the south wall north to
 - **144 views** (`trace_144_after.json`): 0 pixels through a piece (C4).
 - **200 more random views** (`trace_200_after.json`, captured on this kit; `masks_200_after.npz`):
 
-@@TRACE200
+  `trace_200_compare.json` (`make/trace200_compare.py`) sets this against the same views traced at steps 4 and 6:
+
+  | The 200 views | Step 4 | Step 6 | This kit |
+  |---|---|---|---|
+  | Background pixels | 2,712,900 | 2,712,451 | **2,336,373** |
+  | Pinholes | 100 | 100 | 102 |
+  | through a piece | 0 | 0 | **0** |
+  | at a surface edge | 1 | 1 | 1 |
+  | between pieces | 99 | 99 | 101 |
+
+  - Three views' pinholes changed against step 6:
+    - **X142, 1 → 0.** Step 6's 14-pixel pinhole between the roof and P01-S is gone.
+    - **X043, 0 → 1.** A 1-pixel pinhole at the frame's top edge, at (905, 0). Its ray passes 13.4 mm from P01-S, 13.7 m away, where the fin stood taller before, and 10.1 mm from P01-SE beyond.
+    - **X174, 1 → 3.** The bend's west fade lowered the roof over P01-SW. The view's background, 2,350 px, shrank to 562 px. What is left of the gap between P01-ROOF and P01-SW has split into three pinholes, of 15, 2 and 20 px, 6.5–7.8 m away.
+  - The camera check: 39,995 of 40,000 non-background pixels hit a surface.
+  - The pinholes between pieces are carried to step 37, which closes the ceiling at the edges.
 
 **Step 5: smooth shading.**
 - `normal_breaks_after.json`, `all_pass`: 0.635–1.894% of interior edges per piece break above 40° (P01-S 1.860%, P01-ROOF 1.878%), and P01-DRESSING 0%. The limit is 2%.
-- @@C12_C18_C19
+- Step 5's close-ups for facets, C12, C18 and C19 (its acceptance: no facets in them, critic):
+  - C19 is identical before and after (largest difference 0), and C18 differs by at most 4 levels. Both are as step 5 passed them.
+  - C12 looks at P01-S alone, and changed. `closeup_C12.jpg` shows it in colour and clay, before | after. In the clay after, the wall is smooth-shaded, with no facets.
+  - P01-S's shading measures, step 6 → now (`normal_breaks_after.json`):
+    - normal turn along an edge, p50/p90/p99: 2.94/15.18/49.83° → 3.05/16.09/49.49°;
+    - off its creases: p90 10.62° → 11.69°; share above 20°, 2.13% → 2.62%;
+    - breaks above 40° (the acceptance's measure): 1.87% → 1.86%.
+  - The turns grew a little with the squashed shape. No edge off a crease breaks, in either kit (0 above 1°).
 
 **Step 6: P01-N.**
 - P01-N.glb is byte-identical, and its stretch is 1.19997 in `kit.json`.
-- No roof position north of y 7.84 moved (`same_shape.json`), so the bend over P01-N is step 6's. The builder's record of it in this kit gives step 6's figures: 6,146 vertices moved, 40 triangles turned over, none in the room, 0 folded (`roof_bend_record.json` `P01-N`).
-- @@FOLDS_N
+- No roof position north of y 7.84 moved (`same_shape.json`), so the bend over P01-N is step 6's. The builder's record of it in this kit gives step 6's figures: 6,146 vertices moved, 40 triangles turned over, none in the room (`roof_bend_record.json` `P01-N`). By the folded measure this step added, 32 of its triangles are folded, none in the room and none within 0.6 m of the outline.
+- `folds_seen_P01-N.json` runs the same test on P01-N's bend, from the kit before step 6. Its 32 folded triangles (0.23 m², 1–311 cm² each) lie at x 7.3–18.2, y 22.6–25.8, and no view sees one. Nor does any view see one of its 40 turned-over triangles.
 
 ## Side effects, and notes carried forward
 
@@ -374,7 +515,9 @@ The fin is P01-S's east side wall, x 13.71–15.21, from the south wall north to
 7. **The roof's top dips along its south edge, seen from outside** (`aerial_south_edge.jpg`, V_aerial, clay and colour), and behind P01-S's face the roof no longer covers the wall's top (C2c). No walking view sees it. Carried to **step 33**, the step that makes the roof whole.
 8. **P01-ROOF's texel density** 97 → 96 px/m (1.96×, step 1 above). Carried to **step 51**.
 9. **The builder's sky-hole circle moved 1 cm** with the raster it is found on, and the viewer's sky light with it (what else changed). Carried to **step 38**, which moves the opening.
-@@MORE_NOTES
+10. **Lines of sight past the lowered fin**, onto gaps that were already open. They are 481 new background pixels in 11 views, at the room's east corner (x 18.6–18.8, y 5.5–8.3) (C4), and 10 new void pixels from the plate camera, under the roof's cut-back south-east corner. With P01-S taken out of the kit before, every one of these rays gets out there too. The one-pixel pinholes in W06N and X043 are of the same kind. Carried to **step 35**, with the fin (step 14).
+11. **The 200 random views' pinholes**, 100 → 102. All are between pieces and none goes through a piece; X174's gap between the roof and P01-SW shrank and split into three (step 4, above). Carried to **step 37**, which closes the ceiling at the edges.
+12. **10 turned-over roof triangles seen from behind**, where the roof comes down onto P01-SE's back rim (x 19.2–19.8, y 1.2–2.0). Each covers at most 7.3 px on screen (What this step did, 2). Carried to **step 27**, where P01-S and P01-SE are bent to meet.
 
 ## How to check
 
@@ -392,6 +535,9 @@ Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to
 - `python3 $EV/make/roof_bend_record.py $KA out.json`
 - `python3 $EV/make/props7.py $KB $KA kit_before.json outdir`, where `kit_before.json` is `$KB/kit.json`.
 - `python3 $EV/make/plate_render_compare.py $KB/renders $KA/renders out.json out.jpg`
+- `python3 $EV/make/elevation7.py $KB $KA out.jpg out.json`
+- `python3 $EV/make/fin_face_texels.py $KB $KA out.json`
+- `python3 $EV/make/trace200_compare.py DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_004/trace_200_more_views.json DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_006/trace_200_after.json $EV/trace_200_after.json out.json`
 - `python3 $EV/make/carry_notes7.py --dry` prints the notes without writing them.
 
 **Background pixels by piece and the trace:**
@@ -403,6 +549,8 @@ Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to
 - `python3 $EV/make/leaks_same_origins.py $KB $KA out.json`
 - `python3 $EV/make/folds_seen.py $KB $KA P01-S out.json`, and `python3 $EV/make/folds_seen.py KB6 $KA P01-N out.json`, where `KB6` is the kit before step 6 (`git archive ac73f08`, as `../step_006/EVIDENCE.md` gives it).
 - `python3 $EV/make/plate_void_traced.py $KB $KA out.json out.png`
+- `python3 $EV/make/backfaces_in_view.py $KB $KA out.json` (a ray every 2nd pixel of the 144 views, in each kit)
+- `python3 $EV/make/frames_why.py $KB $KA $EV/frames_changed.json out.json`
 - `python3 $EV/make/new_sky_traced.py $KB $KA $EV/masks_144_before.npz $EV/masks_144_after.npz DarkCraft/area2/breakdown/plate01/Road_to_AAA/audit/shots.json $EV/leaks_after.json out.json`
 - `python3 $EV/make/strata_in_view.py $KB $KA CAP_BEFORE_STD CAP_AFTER_STD outdir VIEW ...`, with the 37 south views listed in `make/captures_step7.sh`. It needs the colour captures for its sheets.
 
@@ -421,10 +569,15 @@ Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to
 | `same_shape.json` | What changed in each GLB (`make/same_shape7.py`) |
 | `normals_fit.json` | How well the shading normals of P01-S and P01-ROOF fit their triangles, before and after (`make/normals_fit.py`) |
 | `texel_stretch_P01-S.json` | P01-S's vertical texture stretch, before, after and source |
-| `strata_in_view.json`, `strata_W12S.jpg`, `strata_W16S.jpg`, `strata_W17S.jpg`, @@STRATA_FILES `pieces_changed.jpg` | The stretch where the camera sees P01-S, and which piece each ray sees |
+| `strata_in_view.json`, `strata_W12S.jpg`, `strata_W16S.jpg`, `strata_W17S.jpg`, `strata_C11.jpg`, `strata_C12.jpg`, `strata_C13.jpg`, `strata_C14.jpg`, `pieces_changed.jpg` | The stretch where the camera sees P01-S, and which piece each ray sees |
 | `closeup_W12S.jpg`, `closeup_W16S.jpg`, `closeup_W17S.jpg` | The plan's three views at full size: colour and clay, before and after |
-| `south_colour.jpg`, `south_clay.jpg` | @@SOUTH_SHEET_FILES and V_plate, before and after |
+| `south_colour.jpg`, `south_clay.jpg` | 14 south views (where P01-S fills the most of the frame, and where the fin's top shows most) and V_plate, before and after |
+| `closeup_C12.jpg` | Step 5's close-up C12, which looks at P01-S: colour and clay, before and after |
+| `elevation_P01-S.jpg`, `elevation_P01-S.json` | P01-S's colour drawn flat at 1 cm a pixel, before and after, and the streak measure (`make/elevation7.py`) |
+| `fin_face_texels.json` | Texels per metre across and up on the fin's east face and on the rest of the wall (`make/fin_face_texels.py`) |
 | `frames_changed.json`, `changed_views_colour.jpg` | Per view, the share of the frame that changed |
+| `frames_why.json` | Per view, the share of its rays on P01-S or the moved roof, against the share of its frame that changed (`make/frames_why.py`) |
+| `backfaces_in_view.json` | Where each view sees a triangle from behind, before and after (`make/backfaces_in_view.py`) |
 | `aerial_south_edge.jpg`, `aerial_south_edge.json` | The roof's south edge seen from outside (V_aerial), before and after |
 | `sections.png` | Vertical sections across the south wall, x 8.2 to 22.0 m |
 | `fin_under_roof.json` | The fin's top against the roof over it (`make/fin_under_roof.py`) |
@@ -437,6 +590,7 @@ Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to
 | `new_sky_traced.json` | The background pixels that are new after this step, traced into both kits |
 | `masks_144_before.npz`, `masks_144_after.npz`, `masks_200_after.npz` | The kit-only magenta masks of the captures |
 | `trace_144_before.json`, `trace_144_after.json`, `trace_200_after.json` | The gap trace of every background pixel |
+| `trace_200_compare.json` | The 200 views' trace against the same views at steps 4 and 6 (`make/trace200_compare.py`) |
 | `scorecard_before.json`, `scorecard_after.json` | The road's scorecard |
 | `watertight_before.json`, `watertight_after.json` | Every mesh closed |
 | `collision_report_before.json`, `collision_report_after.json`, `collision_check_after.json` | The collision builder's report and the independent check |

@@ -6,10 +6,13 @@ the kit before this step and after it, the same views in both:
   CAP/before_clay, CAP/after_clay   the 37 views that look at the south wall and its neighbours, and V_plate: every lit material
                                     plain grey under a raking light that travels with the camera (CLAY=1, PNG)
 Writes into OUT:
-  south_colour.jpg, south_clay.jpg   the south views where P01-S fills the most of the frame (SHEET_VIEWS) and V_plate, before |
-                                    after, each frame at half size
+  south_colour.jpg, south_clay.jpg   SHEET_VIEWS and V_plate, before | after, each frame at half size (at step 7: the 12 south views
+                                    where P01-S fills the most of the frame, by strata_in_view.json, and W21S and W23S, where the
+                                    fin's lowered top shows most)
   closeup_W12S.jpg, closeup_W16S.jpg, closeup_W17S.jpg   the plan's three views for this step at full size: colour before | after
                                     on top, clay before | after below
+  closeup_C12.jpg   the same for C12, one of step 5's three close-ups for facets (C12, C18, C19): the one this step changes, as
+                    it looks at P01-S
   frames_changed.json   for every view, colour and clay: the share of the frame whose largest channel difference between before
                         and after is above 8 and above 24 levels (of 255), and the box holding the pixels changed by more than 24;
                         the colour views are JPEG on both sides, so differences of a few levels are the encoder's
@@ -46,7 +49,7 @@ def main():
             for c, tag in enumerate(('before', 'after')):
                 S.paste(load(tag, kind, v).resize((640, 360), Image.LANCZOS), (c * 646, r * 366)); label(S, (c * 646, r * 366), f'{v} {name}, {tag}')
         S.save(os.path.join(OUT, f'south_{name}.jpg'), quality=85)
-    for v in ('W12S', 'W16S', 'W17S'):
+    for v in ('W12S', 'W16S', 'W17S', 'C12'):
         S = Image.new('RGB', (1280 * 2 + 6, 720 * 2 + 6), (255, 255, 255))
         for r, kind in enumerate(('std', 'clay')):
             for c, tag in enumerate(('before', 'after')):

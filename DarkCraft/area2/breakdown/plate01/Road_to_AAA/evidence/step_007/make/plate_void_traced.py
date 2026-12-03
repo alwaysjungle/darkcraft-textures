@@ -4,7 +4,9 @@ plate_camera_void_share is its share of pixels with alpha under 128) is a Cycles
 (Build/Source/data/matched_camera.json, as the builder sets it: 60 m up, its lens and shift, 344 x 192 pixels) with one ray through
 each pixel's centre into every GLB of a kit (a mathutils BVH, no Blender scene), and counts the rays that hit nothing within 500 m.
 Run on the kit before and the kit after; the pixels void in one kit and not the other are listed, with the plan point where each new
-void ray passes over the room's wall line at its height there (the last point along it under any roof).
+void ray leaves the roof's cover (the last point along it with the roof above it), and what each changed pixel's ray hits in the
+other kit (the piece and the point, by piece), and how many of the new void rays hit nothing in the kit before with P01-S taken out:
+such a ray looks through a gap that was already open in the kit before, which P01-S covered from this camera.
     python3 plate_void_traced.py KIT_BEFORE KIT_AFTER OUT.json OUT.png"""
 import json, os, sys
 import numpy as np
@@ -47,17 +49,37 @@ def void(kit):
 
 def main():
     kb, ka, dest, png = sys.argv[1:5]; vb, va = void(kb), void(ka); new, gone = sorted(va - vb), sorted(vb - va)
+    def hits(kit, pxs):   # what each ray hits in a kit: the piece and the point, summarised by piece
+        out = {}
+        for nm in sorted(f[:-4] for f in os.listdir(kit) if f.startswith('P01-') and f.endswith('.glb')):
+            B = load(kit, (nm,))
+            for px, py in pxs:
+                h = B.ray_cast(Vector(C), Vector(ray(px, py)), 500.0)
+                if h[0] is not None and (px, py) not in out or (h[0] is not None and h[3] < out[(px, py)][1]): out[(px, py)] = (nm, h[3], list(h[0]))
+        by = {}
+        for (px, py), (nm, dist, q) in out.items():
+            e = by.setdefault(nm, {'px': 0, 'x': [99, -99], 'y': [99, -99], 'z': [99, -99], 'distance_m': [999, -1]})
+            e['px'] += 1
+            for k_, v_ in zip('xyz', q): e[k_] = [round(min(e[k_][0], v_), 2), round(max(e[k_][1], v_), 2)]
+            e['distance_m'] = [round(min(e['distance_m'][0], dist), 2), round(max(e['distance_m'][1], dist), 2)]
+        return by
+    new_hit_before, gone_hit_after = hits(kb, new), hits(ka, gone)
+    names_b = sorted(f[:-4] for f in os.listdir(kb) if f.startswith('P01-') and f.endswith('.glb'))
+    BBS = load(kb, tuple(n for n in names_b if n != 'P01-S'))
+    new_void_without_S = sum(1 for px, py in new if BBS.ray_cast(Vector(C), Vector(ray(px, py)), 500.0)[0] is None); del BBS
     roof = load(ka, ('P01-ROOF',)); leave = []
     for px, py in new:   # where each new void ray leaves the roof's cover: the last point along it with roof above it
         d = ray(px, py); last = None
-        for t in np.arange(40.0, 120.0, 0.1):
+        for t in np.arange(0.5, 120.0, 0.05):   # from the camera (in the room, 5.65 m up) outward
             p = C + t * d; u = roof.ray_cast(Vector((p[0], p[1], -1.0)), Vector((0, 0, 1)), 60.0)
             if u[0] is not None and u[0].z > p[2]: last = [round(float(v_), 2) for v_ in p] + [round(float(u[0].z), 2)]
         leave.append({'px': [px, py], 'leaves_the_roof_cover_at_x_y_z_and_roof_underside_there': last})
     rep = {'what': __doc__.split('\n    python3')[0].strip(), 'pixels': W * H, 'camera_m': [round(float(v_), 3) for v_ in C],
            'void_before': {'pixels': len(vb), 'share': round(len(vb) / (W * H), 5)}, 'void_after': {'pixels': len(va), 'share': round(len(va) / (W * H), 5)},
            'void_in_both': len(va & vb), 'void_only_after': len(new), 'void_only_before': len(gone),
-           'only_after': leave, 'only_before_px': [list(p) for p in gone]}
+           'only_after': leave, 'only_after_hit_in_the_kit_before_by_piece': new_hit_before,
+           'only_after_void_in_the_kit_before_with_P01-S_taken_out': new_void_without_S,
+           'only_before_px': [list(p) for p in gone], 'only_before_hit_in_the_kit_after_by_piece': gone_hit_after}
     json.dump(rep, open(dest, 'w'), indent=0)
     from PIL import Image
     im = np.full((H, W, 3), 255, np.uint8)
