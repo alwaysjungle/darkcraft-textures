@@ -1,0 +1,1825 @@
+{
+ "version": 3,
+ "assets": "The ten Tripo structural pieces (Map_Pieces/tripo_in/, about 95,000-98,000 triangles each, 8K colour), the Tripo floor (Map_Pieces/floor/), the Tripo husk (Map_Pieces/dressing/), the painting, the plan and the plate dressing already in the level.",
+ "rules": [
+  "Only the assets above. No new generated models and no credits.",
+  "The pieces may be edited, not only turned, scaled and moved: deformed (bent, warped, reshaped), welded, displaced from their own textures, used more than once, and trimmed where a part stands where the plan says nothing stands or is hidden inside other geometry.",
+  "Textures may be recoloured, de-lit and given detail made from the pieces' own maps.",
+  "Props the painting shows and the level lacks (shards, cobwebs, rubble, wax, wires) are modelled here, procedurally, with surfaces sampled from the given textures where they exist.",
+  "Passed steps stay passed: each step's evidence includes the regression checks of the steps before it, and a step that breaks an earlier one fails."
+ ],
+ "decisions": [
+  {
+   "question": "New 3D pieces",
+   "decision": "No new models. The roof, walls, heap and exit tunnel are made from the given pieces: walls back to true proportions with the roof bent down to meet them, the roof warped onto the room outline, the heap reshaped into a mound, the tunnel built from wall pieces. You asked for the road to run on the assets you gave."
+  },
+  {
+   "question": "Wall height",
+   "decision": "Walls go back to true proportions (height-to-width stretch at most 1.2) and the roof's rim descends to meet each wall top, the way the painting's ceiling curves into its walls. The plan's room height holds over the floor: at least 6 m once 1.5 m in from the wall line, 8 m at the dome. Stretching the walls was smearing the strata and lifting the bench and lip off their plan heights."
+  },
+  {
+   "question": "Husk size",
+   "decision": "Match the painting: the painting is the visual target, so the husks take its husk-to-heap proportion."
+  },
+  {
+   "question": "Strata in relief",
+   "decision": "Yes: a displacement pass made from each wall's own strata. It adds triangles (well within a PS5 budget) and changes silhouettes, as the painting's ledges do."
+  },
+  {
+   "question": "Floor plates in relief",
+   "decision": "Real geometry where the plates meet (the soil lines sink, the rims lift) made from the floor's own plate pattern, with chips in the normal map; no shader-only parallax, because geometry reads in any engine and in the walk-through. The walk grid stays within 2 cm."
+  },
+  {
+   "question": "Texture density",
+   "decision": "A detail layer made from each piece's own maps (its fine grain, tiled small and blended over its own colour), plus 4K normal maps baked from the full-density sources. This is how current games reach 512 px/m, and nothing comes from outside your assets."
+  },
+  {
+   "question": "Floor colour",
+   "decision": "Recolour to the painting's white crazed porcelain with dark soil between the plates: done means looking like the painting."
+  }
+ ],
+ "bar": [
+  {
+   "area": "Geometry",
+   "target": "Every piece at its Tripo source's full density (about 97,000 triangles; the kit ships 30,000). Smooth shading with no visible facets at 1 m. No gaps, no stretched pieces, the room on the plan."
+  },
+  {
+   "area": "Texture",
+   "target": "At least 512 px per metre on walls and floor at walking distance (now 68-98 on walls, 118 on the floor). 4K normal maps. Physically plausible colour, roughness and metal values."
+  },
+  {
+   "area": "Light",
+   "target": "Global illumination (baked or real-time), reflection probes, a volumetric shaft with dust, soft shadows from every candle, a filmic grade matched to the painting."
+  },
+  {
+   "area": "Dressing",
+   "target": "Every prop the painting shows, at its size, in its material, resting on what it stands on."
+  },
+  {
+   "area": "Engine",
+   "target": "Collision, three LODs, lightmap UVs, navmesh, a spawn and a working exit. Budgets for a 60 fps PS5-class frame: about 2 million triangles and 400 draw calls in view, textures within 1.5 GB block-compressed."
+  }
+ ],
+ "phases": [
+  {
+   "name": "Foundations",
+   "why": "Under way."
+  },
+  {
+   "name": "Working base",
+   "why": "The full-density pieces, welded and smooth: every later geometry step edits these."
+  },
+  {
+   "name": "Walls true and on the plan",
+   "why": "Walls back to true proportions with the roof bent down to meet them, then every plan feature, seam and joint."
+  },
+  {
+   "name": "Roof",
+   "why": "The roof warped onto the outline, sealed, at plan height, with the painting's sky hole and hollows."
+  },
+  {
+   "name": "Heap and exit",
+   "why": "The heap as a mound, the husks on it, and a real tunnel behind the arch."
+  },
+  {
+   "name": "PS5 geometry",
+   "why": "Relief where the painting has it, clean silhouettes."
+  },
+  {
+   "name": "PS5 surfaces",
+   "why": "Texture density, materials and colour to the painting."
+  },
+  {
+   "name": "Dressing",
+   "why": "Everything the painting shows, made properly."
+  },
+  {
+   "name": "Light",
+   "why": "Lit like the painting, with current-generation features."
+  },
+  {
+   "name": "Engine",
+   "why": "Game-ready once geometry is locked."
+  },
+  {
+   "name": "Sign-off",
+   "why": "Checked whole, against the painting and the bar."
+  }
+ ],
+ "findings": [
+  {
+   "title": "Pinholes",
+   "text": "3,118 tiny holes through the meshes, in 140 of 144 views. Hard to see in a still; they sparkle in motion.",
+   "steps": [
+    4,
+    31
+   ],
+   "step_titles": [
+    "No pinholes",
+    "No see-through joints"
+   ]
+  },
+  {
+   "title": "Sky between walls and roof",
+   "text": "Empty background between wall tops and roof in 68 of 108 walking views; 20.6% of wall faces have no roof over them.",
+   "steps": [
+    35,
+    37,
+    36
+   ],
+   "step_titles": [
+    "Wall tops meet the roof",
+    "Ceiling closed at the edges",
+    "Roof sealed"
+   ]
+  },
+  {
+   "title": "Black bands at the wall feet",
+   "text": "Not holes: the gap test shows geometry there. The lowest 0.3-0.7 m of the walls gets no direct light and the viewer has almost no bounce light, so it renders near-black next to the bright floor (25.07% of the lower half of W04W).",
+   "steps": [
+    84,
+    29
+   ],
+   "step_titles": [
+    "Global illumination and probes",
+    "Wall feet into the floor"
+   ]
+  },
+  {
+   "title": "A wall in the open floor",
+   "text": "P01-S puts a flat slab and a pillar in the plan's open floor; seam disagreement 6.7 m.",
+   "steps": [
+    14,
+    27
+   ],
+   "step_titles": [
+    "Clear the open floor",
+    "S|SE seam"
+   ]
+  },
+  {
+   "title": "A box, not the plan's room",
+   "text": "From above the room is square with pieces cutting in; the exit is a shallow niche that leads nowhere.",
+   "steps": [
+    16,
+    20,
+    45,
+    46
+   ],
+   "step_titles": [
+    "Exit arch on the plan",
+    "Room outline on the plan",
+    "Exit tunnel built",
+    "Exit tunnel closed and walkable"
+   ]
+  },
+  {
+   "title": "Skirts on the floor",
+   "text": "Wall bases lie on the floor as pale, speckled skirts in another texture.",
+   "steps": [
+    29
+   ],
+   "step_titles": [
+    "Wall feet into the floor"
+   ]
+  },
+  {
+   "title": "Soft clay walls",
+   "text": "Walls at 68-98 px/m (PS5 work is about 512), stretched up to 1.94x, with facets showing at 1 m.",
+   "steps": [
+    51,
+    3,
+    5,
+    48,
+    13,
+    50
+   ],
+   "step_titles": [
+    "Texture density for PS5",
+    "Full-density pieces",
+    "Smooth shading",
+    "Strata in relief",
+    "Walls unstretched",
+    "Clean silhouettes"
+   ]
+  },
+  {
+   "title": "Floor unlike the painting",
+   "text": "Flat and beige; the painting's floor is white crazed porcelain with gold and dark soil.",
+   "steps": [
+    57,
+    49,
+    58
+   ],
+   "step_titles": [
+    "Floor like porcelain",
+    "Floor plates in relief",
+    "Crazed rims"
+   ]
+  },
+  {
+   "title": "Heap and husks",
+   "text": "The heap reads as a low ring; the husks are flat grey and about 2.5 m long.",
+   "steps": [
+    42,
+    43,
+    41,
+    44,
+    60,
+    61
+   ],
+   "step_titles": [
+    "Heap at plan size",
+    "Husk size",
+    "Heap reshaped into a mound",
+    "Husks on the heap",
+    "Heap porcelain",
+    "Husk material"
+   ]
+  },
+  {
+   "title": "Props look like stand-ins",
+   "text": "Flat yellow fungus, paper-thin shards, grey untextured roots, tiny black candles, a plain wire fence.",
+   "steps": [
+    71,
+    74,
+    76,
+    77,
+    78,
+    64,
+    63
+   ],
+   "step_titles": [
+    "Shards at wall bases",
+    "Candles as in the painting",
+    "Fungus clusters",
+    "Wire loom",
+    "Roots",
+    "Fungus material",
+    "Candle wax"
+   ]
+  },
+  {
+   "title": "Light",
+   "text": "West and south walls near black, a white disc for a sky, no candle light, no haze or dust.",
+   "steps": [
+    85,
+    87,
+    89,
+    84,
+    91,
+    80
+   ],
+   "step_titles": [
+    "Candle light",
+    "Sky in the opening",
+    "Dark walls lifted",
+    "Global illumination and probes",
+    "Grade, haze and contact shadows",
+    "Dust in the shaft"
+   ]
+  },
+  {
+   "title": "Not game-ready",
+   "text": "Collision in progress; no LODs, lightmap UVs, navmesh, spawn or exit.",
+   "steps": [
+    2,
+    92,
+    93,
+    95,
+    97
+   ],
+   "step_titles": [
+    "Collision",
+    "Collision for the final pieces",
+    "LODs and lightmap UVs",
+    "Navmesh, spawn and exit",
+    "Golden path and performance"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "phase": "Foundations",
+   "title": "Sharper textures",
+   "problem": "Walls and floor blurred at 1 m.",
+   "work": "Every structural piece's colour map at 4096 px from its 8K source; floor at 8192 px; dressing up to 4096 px.",
+   "accept": "Every structural piece's base colour is 4096 px and texel density at least doubles (scorecard).",
+   "needs": "here",
+   "shots": [
+    "C04",
+    "C10",
+    "W13E"
+   ],
+   "v1_step": 1,
+   "status": "passed"
+  },
+  {
+   "n": 2,
+   "phase": "Foundations",
+   "title": "Collision",
+   "problem": "No collision meshes: a game cannot stand on the render meshes.",
+   "work": "A simplified collision mesh per piece (at most 2,500 triangles), welded at texture seams, weighted to keep walking surfaces.",
+   "accept": "95% of render-surface samples within 0.10 m of the collision on every piece. A walk grid from collision matches the render walk grid within 5 cm on 98% of the walkable cells a player can reach from the spawn (the scorecard's reachability rule; grid cells outside the room's walls are reported but not counted).",
+   "needs": "here",
+   "shots": [
+    "W13E",
+    "W19E",
+    "W14E"
+   ],
+   "v1_step": 2,
+   "status": "in progress"
+  },
+  {
+   "n": 3,
+   "phase": "Working base",
+   "title": "Full-density pieces",
+   "problem": "The kit ships 30,000 triangles a piece from sources of about 97,000; curves look polygonal. Every later geometry step needs the full-density meshes.",
+   "work": "Export every piece at its source's full density as LOD0.",
+   "accept": "LOD0 triangles at least 95% of the source's on every piece. Plate view otherwise unchanged (delta-E at most 1).",
+   "needs": "here",
+   "shots": [
+    "C12",
+    "C18",
+    "C19",
+    "P_C3"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 4,
+   "phase": "Working base",
+   "title": "No pinholes",
+   "problem": "3,118 pinholes through the meshes show the empty background as specks, in 140 of 144 views. In motion they sparkle.",
+   "work": "Weld each piece at export: merge vertices that should coincide and close hairline cracks in the full-density meshes. Shapes do not change.",
+   "accept": "Gap test: 0 pinholes (empty-background blobs under 30 px) in all 144 views (now 3,118 in 140).",
+   "needs": "here",
+   "shots": [
+    "M_W04W",
+    "M_W09S",
+    "M_C11",
+    "M_W13E"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 5,
+   "phase": "Working base",
+   "title": "Smooth shading",
+   "problem": "Facets and dark triangle slivers show on walls at 1 m.",
+   "work": "Smooth vertex normals across texture seams; hard edges only on real creases.",
+   "accept": "Interior edges with a normal break above 40\u00b0: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic).",
+   "needs": "here",
+   "shots": [
+    "C12",
+    "C18",
+    "C19",
+    "P_C3"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 6,
+   "phase": "Walls true and on the plan",
+   "title": "P01-N at true proportions",
+   "problem": "P01-N is stretched 1.94x taller than its model to reach the roof; its strata look smeared.",
+   "work": "Rescale P01-N from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
+   "accept": "P01-N: height-to-width stretch at most 1.2 (now 1.94). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-N and overall. Its strata no longer smeared in its close-ups (critic).",
+   "needs": "here",
+   "shots": [
+    "C02",
+    "C03",
+    "W25N"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 7,
+   "phase": "Walls true and on the plan",
+   "title": "P01-S at true proportions",
+   "problem": "P01-S is stretched 1.8x taller than its model to reach the roof; its strata look smeared.",
+   "work": "Rescale P01-S from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
+   "accept": "P01-S: height-to-width stretch at most 1.2 (now 1.8). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-S and overall. Its strata no longer smeared in its close-ups (critic).",
+   "needs": "here",
+   "shots": [
+    "W12S",
+    "W16S",
+    "W17S"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 8,
+   "phase": "Walls true and on the plan",
+   "title": "P01-W at true proportions",
+   "problem": "P01-W is stretched 1.68x taller than its model to reach the roof; its strata look smeared. A slot opens at 4.5-5 m.",
+   "work": "Rescale P01-W from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
+   "accept": "P01-W: height-to-width stretch at most 1.2 (now 1.68). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-W and overall. Its strata no longer smeared in its close-ups (critic).",
+   "needs": "here",
+   "shots": [
+    "C19",
+    "C20"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 9,
+   "phase": "Walls true and on the plan",
+   "title": "P01-NE at true proportions",
+   "problem": "P01-NE is stretched 1.56x taller than its model to reach the roof; its strata look smeared. The stretch also lifts the bench to 0.85 m.",
+   "work": "Rescale P01-NE from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
+   "accept": "P01-NE: height-to-width stretch at most 1.2 (now 1.56). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-NE and overall. Its strata no longer smeared in its close-ups (critic).",
+   "needs": "here",
+   "shots": [
+    "C04",
+    "C05",
+    "W27N"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 10,
+   "phase": "Walls true and on the plan",
+   "title": "P01-NW at true proportions",
+   "problem": "P01-NW is stretched 1.5x taller than its model to reach the roof; its strata look smeared.",
+   "work": "Rescale P01-NW from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
+   "accept": "P01-NW: height-to-width stretch at most 1.2 (now 1.5). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-NW and overall. Its strata no longer smeared in its close-ups (critic).",
+   "needs": "here",
+   "shots": [
+    "C01",
+    "C21"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 11,
+   "phase": "Walls true and on the plan",
+   "title": "P01-E at true proportions",
+   "problem": "P01-E is stretched 1.44x taller than its model to reach the roof; its strata look smeared. The stretch also lifts the R01 lip to 0.55 m.",
+   "work": "Rescale P01-E from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
+   "accept": "P01-E: height-to-width stretch at most 1.2 (now 1.44). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-E and overall. Its strata no longer smeared in its close-ups (critic).",
+   "needs": "here",
+   "shots": [
+    "C08",
+    "W11E"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 12,
+   "phase": "Walls true and on the plan",
+   "title": "P01-SW at true proportions",
+   "problem": "P01-SW is stretched 1.37x taller than its model to reach the roof; its strata look smeared.",
+   "work": "Rescale P01-SW from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
+   "accept": "P01-SW: height-to-width stretch at most 1.2 (now 1.37). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-SW and overall. Its strata no longer smeared in its close-ups (critic).",
+   "needs": "here",
+   "shots": [
+    "C16",
+    "C17"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 13,
+   "phase": "Walls true and on the plan",
+   "title": "Walls unstretched",
+   "problem": "Walls were stretched 1.04-1.94 times taller than their models; strata looked smeared.",
+   "work": "Check the seven rescaled pieces together and fix what only shows when they meet.",
+   "accept": "Every wall piece's height-to-width stretch at most 1.2 (scorecard). Wall faces with no roof over them and sky pixels in the walking views no worse than at the start of the road. Side by side with the painting, the strata read as layers, not smears, in eight walking views (critic).",
+   "needs": "here",
+   "shots": [
+    "C03",
+    "C13",
+    "W02S"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 14,
+   "phase": "Walls true and on the plan",
+   "title": "Clear the open floor",
+   "problem": "A smooth, flat slab and a pillar from P01-S stand in the plan's open floor, south of the heap.",
+   "work": "Re-fit P01-S (turn, move, scale, bend); where its east side wall still stands in the plan's open floor, fold it into the south wall line or trim it there.",
+   "accept": "No wall geometry inside the plan's open floor. P01-S keeps its alcove.",
+   "needs": "here",
+   "shots": [
+    "W12S",
+    "W12W",
+    "W16S",
+    "W17S",
+    "W08W",
+    "V_top_open",
+    "V_plate"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 15,
+   "phase": "Walls true and on the plan",
+   "title": "South alcove on the plan",
+   "problem": "The blind alcove is not at the plan's size and place.",
+   "work": "Fit P01-S's alcove to the plan: 3.4 m wide, 2.6 m high, 1.6 m deep, at its plan place.",
+   "accept": "Alcove width, height and depth each within 0.3 m of the plan; its opening centre within 0.3 m of the plan's.",
+   "needs": "here",
+   "shots": [
+    "C08",
+    "W12S"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 16,
+   "phase": "Walls true and on the plan",
+   "title": "Exit arch on the plan",
+   "problem": "The R01 arch sits about 1 m south of the plan.",
+   "work": "Move or bend P01-E so its arch sits on the plan's R01.",
+   "accept": "Arch centre within 0.3 m of the plan. Seams E|NE and SE|E no worse by more than 0.2 m. Passage still walkable.",
+   "needs": "here",
+   "shots": [
+    "C08",
+    "W10E",
+    "W11E"
+   ],
+   "v1_step": 7,
+   "status": "to do"
+  },
+  {
+   "n": 17,
+   "phase": "Walls true and on the plan",
+   "title": "Exit arch at plan size",
+   "problem": "The R01 arch reads as a small niche.",
+   "work": "Bring the arch opening to the plan's 3.7 m wide by 3.4 m high, reshaping P01-E where scaling alone can't.",
+   "accept": "Arch opening 3.7 +/- 0.3 m wide and 3.4 +/- 0.3 m high, measured on the mesh.",
+   "needs": "here",
+   "shots": [
+    "C08",
+    "W11E",
+    "W16E"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 18,
+   "phase": "Walls true and on the plan",
+   "title": "Bench at plan height",
+   "problem": "The north-east bench top is 0.85 m; the plan says 0.5 m.",
+   "work": "Bring the NE bench top to the plan's +0.5 m by placing and reshaping P01-NE.",
+   "accept": "Bench top 0.5 \u00b1 0.1 m along its run.",
+   "needs": "here",
+   "shots": [
+    "W21N",
+    "W22N",
+    "W23N",
+    "W27N"
+   ],
+   "v1_step": 26,
+   "status": "to do"
+  },
+  {
+   "n": 19,
+   "phase": "Walls true and on the plan",
+   "title": "Exit lip at plan height",
+   "problem": "The R01 lip is 0.55 m; the plan says 0.3 m.",
+   "work": "Bring the R01 lip to the plan's +0.3 m by placing and reshaping P01-E.",
+   "accept": "Lip 0.3 \u00b1 0.05 m; passage still walkable.",
+   "needs": "here",
+   "shots": [
+    "C08",
+    "W14E"
+   ],
+   "v1_step": 27,
+   "status": "to do"
+  },
+  {
+   "n": 20,
+   "phase": "Walls true and on the plan",
+   "title": "Room outline on the plan",
+   "problem": "From above the room is a box with pieces cutting in; the plan is rounded.",
+   "work": "Fit and bend the wall pieces so their inner faces follow the plan's rounded outline.",
+   "accept": "Inner wall faces within 0.5 m of the plan outline on at least 80% of the perimeter (baseline measured at the start).",
+   "needs": "here",
+   "shots": [
+    "V_top_open",
+    "V_air_SE_open",
+    "V_air_NE_open"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 21,
+   "phase": "Walls true and on the plan",
+   "title": "W|NW seam",
+   "problem": "Pieces don't meet: 1.7 m disagreement.",
+   "work": "Bend the meeting ends of P01-W and P01-NW until they meet.",
+   "accept": "Seam at most 0.5 m (now 1.7).",
+   "needs": "here",
+   "shots": [
+    "W20W",
+    "C19"
+   ],
+   "v1_step": 19,
+   "status": "to do"
+  },
+  {
+   "n": 22,
+   "phase": "Walls true and on the plan",
+   "title": "NW|N seam",
+   "problem": "Disagreement 1.6 m.",
+   "work": "Bend the meeting ends of P01-NW and P01-N until they meet.",
+   "accept": "Seam at most 0.5 m (now 1.6).",
+   "needs": "here",
+   "shots": [
+    "C01",
+    "C21"
+   ],
+   "v1_step": 20,
+   "status": "to do"
+  },
+  {
+   "n": 23,
+   "phase": "Walls true and on the plan",
+   "title": "E|NE seam",
+   "problem": "Disagreement 2.2 m.",
+   "work": "Bend the meeting ends of P01-E and P01-NE until they meet.",
+   "accept": "Seam at most 0.5 m (now 2.2).",
+   "needs": "here",
+   "shots": [
+    "C06",
+    "C07"
+   ],
+   "v1_step": 21,
+   "status": "to do"
+  },
+  {
+   "n": 24,
+   "phase": "Walls true and on the plan",
+   "title": "SE|E seam",
+   "problem": "Disagreement 1.8 m.",
+   "work": "Bend the meeting ends of P01-SE and P01-E until they meet.",
+   "accept": "Seam at most 0.5 m (now 1.8).",
+   "needs": "here",
+   "shots": [
+    "C09",
+    "C10"
+   ],
+   "v1_step": 22,
+   "status": "to do"
+  },
+  {
+   "n": 25,
+   "phase": "Walls true and on the plan",
+   "title": "SW|W seam",
+   "problem": "Disagreement 1.4 m.",
+   "work": "Bend the meeting ends of P01-SW and P01-W until they meet.",
+   "accept": "Seam at most 0.5 m (now 1.4).",
+   "needs": "here",
+   "shots": [
+    "C17",
+    "C18"
+   ],
+   "v1_step": 23,
+   "status": "to do"
+  },
+  {
+   "n": 26,
+   "phase": "Walls true and on the plan",
+   "title": "SW|S seam",
+   "problem": "Disagreement 1.3 m.",
+   "work": "Bend the meeting ends of P01-SW and P01-S until they meet.",
+   "accept": "Seam at most 0.5 m (now 1.3).",
+   "needs": "here",
+   "shots": [
+    "C14",
+    "C15"
+   ],
+   "v1_step": 24,
+   "status": "to do"
+  },
+  {
+   "n": 27,
+   "phase": "Walls true and on the plan",
+   "title": "S|SE seam",
+   "problem": "P01-S and P01-SE disagree by 6.7 m along their seam.",
+   "work": "Bend the meeting ends of P01-S and P01-SE until they meet.",
+   "accept": "Seam at most 0.5 m (now 6.7).",
+   "needs": "here",
+   "shots": [
+    "V_top_open",
+    "W16S"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 28,
+   "phase": "Walls true and on the plan",
+   "title": "Seam faces",
+   "problem": "Wall faces step at the joints.",
+   "work": "Blend the joints in shape: no ledges or steps where two pieces meet.",
+   "accept": "No step in a wall face larger than 0.3 m at any seam, in eight walking views (critic).",
+   "needs": "here",
+   "shots": [
+    "C04",
+    "C11"
+   ],
+   "v1_step": 25,
+   "status": "to do"
+  },
+  {
+   "n": 29,
+   "phase": "Walls true and on the plan",
+   "title": "Wall feet into the floor",
+   "problem": "The base of each wall piece lies on the floor as a pale, speckled skirt in another texture.",
+   "work": "Sink each wall piece's skirt under the floor, by placement or by bending the base, keeping its top on the roof.",
+   "accept": "Wall-piece faces facing up between 1 and 30 cm above the floor, inside the room: at most 0.5 m\u00b2 in all (baseline measured at the start). Wall-top gap to the roof no worse.",
+   "needs": "here",
+   "shots": [
+    "W13N",
+    "W14N",
+    "W15N",
+    "W14S",
+    "W15S",
+    "W21W",
+    "W25W",
+    "W26W"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 30,
+   "phase": "Walls true and on the plan",
+   "title": "No light leaks at walking height",
+   "problem": "The west wall has a slot at 4.5-5 m; rays leave the room at walking height.",
+   "work": "Close the west slot and any opening that lets light out at walking height.",
+   "accept": "0 level leak rays (now 225).",
+   "needs": "here",
+   "shots": [
+    "W20W",
+    "W21W",
+    "W19W"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 31,
+   "phase": "Walls true and on the plan",
+   "title": "No see-through joints",
+   "problem": "Slivers of empty background where two pieces meet, in 16 of 21 wall close-ups.",
+   "work": "Overlap or bend the pieces at each joint until no background shows through.",
+   "accept": "Gap test: 0 gaps of 30 px or more in the 21 wall close-ups (now in 16).",
+   "needs": "here",
+   "shots": [
+    "M_C10",
+    "M_C04",
+    "C04",
+    "C10"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 32,
+   "phase": "Roof",
+   "title": "Roof rim on the wall line",
+   "problem": "The roof is a flat slab with a ring; 20.6% of wall faces have no roof over them.",
+   "work": "Warp the roof in plan so its rim follows the room outline and covers every wall top.",
+   "accept": "Wall faces with no roof over them at most 5% (now 20.6%), measured by the roof-seal map.",
+   "needs": "here",
+   "shots": [
+    "V_air_SW",
+    "V_air_NE",
+    "W16S"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 33,
+   "phase": "Roof",
+   "title": "Roof whole",
+   "problem": "The roof model has holes besides the sky hole.",
+   "work": "Close every hole in the roof except the sky hole, from the roof's own surface.",
+   "accept": "One through-hole (the sky hole); no other hole wider than 0.3 m; colour maps at least 4K.",
+   "needs": "here",
+   "shots": [
+    "U1",
+    "U6"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 34,
+   "phase": "Roof",
+   "title": "Ceiling at plan height",
+   "problem": "The ceiling's height over the floor drifts from the plan.",
+   "work": "Shape the roof's underside to the plan's dome: 6 m once in from the walls, 8 m at the dome.",
+   "accept": "Ceiling at least 6 m over 95% of the floor more than 1.5 m from the wall line, 8 +/- 0.5 m under the dome; at least 2.1 m over every walkable cell.",
+   "needs": "here",
+   "shots": [
+    "U2",
+    "U4"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 35,
+   "phase": "Roof",
+   "title": "Wall tops meet the roof",
+   "problem": "Empty background shows between wall tops and the roof in 68 of 108 walking views (45 of them over 500 pixels); 20.6% of wall faces have no roof over them.",
+   "work": "Bend the roof's rim and the wall tops until they meet everywhere.",
+   "accept": "0 empty-background gaps in the upper half of the 108 walking views (now 68). Median wall-top gap at most 0.1 m. Plate-camera void at most 0.1%.",
+   "needs": "here",
+   "shots": [
+    "M_W16S",
+    "M_W21S",
+    "W16S",
+    "W17S",
+    "W22S",
+    "W26S",
+    "W19W"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 36,
+   "phase": "Roof",
+   "title": "Roof sealed",
+   "problem": "Light leaks upward through the roof.",
+   "work": "Close the roof against the walls.",
+   "accept": "Upward leak rays at most 30 of about 33,700 (now 396), none over a wall top.",
+   "needs": "here",
+   "shots": [
+    "U3",
+    "U5"
+   ],
+   "v1_step": 12,
+   "status": "to do"
+  },
+  {
+   "n": 37,
+   "phase": "Roof",
+   "title": "Ceiling closed at the edges",
+   "problem": "Black gaps at the edge of the ceiling.",
+   "work": "Close the ceiling against the walls round the whole room.",
+   "accept": "0 empty-background gaps in the six ceiling views outside the sky hole (now 4.63% of U3 and 12.27% of U5).",
+   "needs": "here",
+   "shots": [
+    "M_U5",
+    "M_U3",
+    "U3",
+    "U5"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 38,
+   "phase": "Roof",
+   "title": "Sky hole like the painting",
+   "problem": "The hole is round and centred; the painting's is ragged and placed high.",
+   "work": "Warp the roof so its opening takes the painting's ragged shape and place.",
+   "accept": "From the plate camera, the opening's centroid within 3% of frame width of the painting's, area within 25%.",
+   "needs": "here",
+   "shots": [
+    "V_plate_art",
+    "U1"
+   ],
+   "v1_step": 13,
+   "status": "to do"
+  },
+  {
+   "n": 39,
+   "phase": "Roof",
+   "title": "Ceiling hollows",
+   "problem": "No hollows or lobes overhead.",
+   "work": "Deepen the roof's underside into hollows and lobes with displacement made from its own surface.",
+   "accept": "At least 6 underside hollows deeper than 0.5 m. Side by side from the plate camera, the ceiling's hollows and lobes read like the painting's (critic).",
+   "needs": "here",
+   "shots": [
+    "V_plate",
+    "U2",
+    "U4"
+   ],
+   "v1_step": 14,
+   "status": "to do"
+  },
+  {
+   "n": 40,
+   "phase": "Roof",
+   "title": "Roots on the new rim",
+   "problem": "Roots hang from the old rim.",
+   "work": "Re-hang every root strand on the new rim.",
+   "accept": "Every strand's top within 5 cm of the rim; no strand passes through the roof.",
+   "needs": "here",
+   "shots": [
+    "P_R1",
+    "U1"
+   ],
+   "v1_step": 15,
+   "status": "to do"
+  },
+  {
+   "n": 41,
+   "phase": "Heap and exit",
+   "title": "Heap reshaped into a mound",
+   "problem": "The heap reads as a ring round a dais; the painting's is a mound of porcelain shards.",
+   "work": "Reshape P01-C into a terraced mound of its own shards.",
+   "accept": "Reads like the painting's heap, not a ring round a dais (critic against the painting).",
+   "needs": "here",
+   "shots": [
+    "V_plate",
+    "W13E",
+    "W22S"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 42,
+   "phase": "Heap and exit",
+   "title": "Heap at plan size",
+   "problem": "The heap top is 0.8 m; the plan says terraces to 1.2 m.",
+   "work": "Scale and shape the heap to its plan footprint and height.",
+   "accept": "Footprint 4.4 +/- 0.3 m; top 1.2 +/- 0.1 m; husks still resting on it.",
+   "needs": "here",
+   "shots": [
+    "W10N",
+    "W11N"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 43,
+   "phase": "Heap and exit",
+   "title": "Husk size",
+   "problem": "The husks are about 2.5 m long and dominate the heap.",
+   "work": "Set the husk scale from the painting's husk-to-heap ratio.",
+   "accept": "Husk length to heap width within 15% of the painting's ratio.",
+   "needs": "here",
+   "shots": [
+    "P_doll_husk_H1",
+    "P_doll_husk_H2",
+    "W10N",
+    "W15E"
+   ],
+   "v1_step": 40,
+   "status": "to do"
+  },
+  {
+   "n": 44,
+   "phase": "Heap and exit",
+   "title": "Husks on the heap",
+   "problem": "Husks lie on the old heap.",
+   "work": "Pose and seat the husks.",
+   "accept": "Bearing contact at most 2 cm; poses follow the slope (critic).",
+   "needs": "here",
+   "shots": [
+    "P_doll_husk_H1",
+    "P_doll_husk_H2"
+   ],
+   "v1_step": 39,
+   "status": "to do"
+  },
+  {
+   "n": 45,
+   "phase": "Heap and exit",
+   "title": "Exit tunnel built",
+   "problem": "R01 is a shallow niche that leads nowhere; the painting shows a dark tunnel.",
+   "work": "Build the first 4 m of the R01 passage behind the arch from the given wall pieces, bent along the passage, roofed with the roof's own surface.",
+   "accept": "Side by side with the painting's right-hand tunnel, it reads as a dark, rough tunnel (critic).",
+   "needs": "here",
+   "shots": [
+    "C08",
+    "W10E",
+    "W16E",
+    "V_plate_art"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 46,
+   "phase": "Heap and exit",
+   "title": "Exit tunnel closed and walkable",
+   "problem": "The passage has no ceiling or walls beyond the arch.",
+   "work": "Close the tunnel and put the exit volume inside it.",
+   "accept": "A walkable passage at least 4 m deep behind the arch, 2.1 m headroom, no leak rays, exit volume inside.",
+   "needs": "here",
+   "shots": [
+    "C08"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 47,
+   "phase": "Heap and exit",
+   "title": "Arrival sightline",
+   "problem": "From the heap the exit is hard to see.",
+   "work": "Clear the line from the heap top to the R01 opening.",
+   "accept": "From the heap top, at least 90% of the R01 opening is visible (sight-line test).",
+   "needs": "here",
+   "shots": [
+    "W14E",
+    "W15E",
+    "W16E"
+   ],
+   "v1_step": 18,
+   "status": "to do"
+  },
+  {
+   "n": 48,
+   "phase": "PS5 geometry",
+   "title": "Strata in relief",
+   "problem": "The strata are painted on smooth walls; the painting's are ledges.",
+   "work": "A displacement pass on each wall made from its own strata.",
+   "accept": "Walls read as layered ledges at 2 m (critic against the painting); at least 5 cm of relief on 30% of the wall area.",
+   "needs": "here",
+   "shots": [
+    "C03",
+    "C10",
+    "W02S"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 49,
+   "phase": "PS5 geometry",
+   "title": "Floor plates in relief",
+   "problem": "The floor is flat; the painting's plates have thickness and chipped edges.",
+   "work": "Floor geometry from its own plate pattern: soil lines sunk, rims lifted; chips in the normal map.",
+   "accept": "Plates show at least 1 cm of relief at their edges in walking views (critic); walk grid unchanged within 2 cm.",
+   "needs": "here",
+   "shots": [
+    "W14S",
+    "W19N",
+    "P_F1"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 50,
+   "phase": "PS5 geometry",
+   "title": "Clean silhouettes",
+   "problem": "Edges of the bench, the arch and the wall tops show straight polygon runs.",
+   "work": "Silhouette edges refined where the full-density mesh still shows corners.",
+   "accept": "No polygon corners on curved silhouettes in the 21 close-ups and 8 walking views (critic).",
+   "needs": "here",
+   "shots": [
+    "C04",
+    "C08",
+    "W27N"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 51,
+   "phase": "PS5 surfaces",
+   "title": "Texture density for PS5",
+   "problem": "Walls 68-98 px/m, floor 118, roof 49: soft clay up close. PS5-class work is about 512.",
+   "work": "A detail layer made from each piece's own maps, tiled small and blended over its own colour; 4K normal maps baked from the full-density sources.",
+   "accept": "Effective texel density at least 512 px/m on walls and floor at walking distance; fine-detail energy in close-ups at least 2x today (screen_detail measure).",
+   "needs": "here",
+   "shots": [
+    "C01",
+    "C10",
+    "C16",
+    "W14N"
+   ],
+   "v1_step": 44,
+   "status": "to do"
+  },
+  {
+   "n": 52,
+   "phase": "PS5 surfaces",
+   "title": "One rock palette",
+   "problem": "Wall pieces differ in colour from each other.",
+   "work": "Colour-match the pieces to one palette taken from the painting's walls.",
+   "accept": "Each wall piece's median albedo within delta-E 5 of the target.",
+   "needs": "here",
+   "shots": [
+    "W09N",
+    "W14N"
+   ],
+   "v1_step": 41,
+   "status": "to do"
+  },
+  {
+   "n": 53,
+   "phase": "PS5 surfaces",
+   "title": "De-lit colour",
+   "problem": "Baked-in highlights and shadows in the colour maps.",
+   "work": "Remove baked light from the colour maps.",
+   "accept": "Albedo brightness versus each mesh's own occlusion: correlation at most 0.2.",
+   "needs": "here",
+   "shots": [
+    "C07",
+    "C12"
+   ],
+   "v1_step": 42,
+   "status": "to do"
+  },
+  {
+   "n": 54,
+   "phase": "PS5 surfaces",
+   "title": "Seam colour",
+   "problem": "Colour jumps at joints.",
+   "work": "Blend colour across joints.",
+   "accept": "Mean delta-E across each seam at most 3.",
+   "needs": "here",
+   "shots": [
+    "C11"
+   ],
+   "v1_step": 43,
+   "status": "to do"
+  },
+  {
+   "n": 55,
+   "phase": "PS5 surfaces",
+   "title": "Strata read",
+   "problem": "Strata read faintly.",
+   "work": "Strata colour and relief tuned to the painting.",
+   "accept": "Side by side with the painting, the walls read as layered strata (critic).",
+   "needs": "here",
+   "shots": [
+    "C05",
+    "C10"
+   ],
+   "v1_step": 45,
+   "status": "to do"
+  },
+  {
+   "n": 56,
+   "phase": "PS5 surfaces",
+   "title": "Gold seams",
+   "problem": "Gold seams are flat painted lines.",
+   "work": "Gold texels made metal with low roughness and a faint glow.",
+   "accept": "Gold texels metallic at least 0.9, roughness at most 0.35, glow visible in dark areas.",
+   "needs": "here",
+   "shots": [
+    "C04",
+    "C06",
+    "C07"
+   ],
+   "v1_step": 46,
+   "status": "to do"
+  },
+  {
+   "n": 57,
+   "phase": "PS5 surfaces",
+   "title": "Floor like porcelain",
+   "problem": "The floor is beige and even; the painting's is white crazed porcelain with dark soil between plates.",
+   "work": "Floor colour and soil between plates to the painting.",
+   "accept": "Floor region within delta-E 6 of the painting (now 13.3).",
+   "needs": "here",
+   "shots": [
+    "V_plate",
+    "V_plate_art",
+    "W19N"
+   ],
+   "v1_step": 47,
+   "status": "to do"
+  },
+  {
+   "n": 58,
+   "phase": "PS5 surfaces",
+   "title": "Crazed rims",
+   "problem": "No crackle on the plate rims.",
+   "work": "Crackle in the floor's colour and normal maps.",
+   "accept": "Crackle visible at walking distance (critic against the painting).",
+   "needs": "here",
+   "shots": [
+    "W19N",
+    "W14S"
+   ],
+   "v1_step": 48,
+   "status": "to do"
+  },
+  {
+   "n": 59,
+   "phase": "PS5 surfaces",
+   "title": "Ceiling material",
+   "problem": "The ceiling is smooth and plain.",
+   "work": "Ceiling material to the painting.",
+   "accept": "Reads like the painting's ceiling (critic).",
+   "needs": "here",
+   "shots": [
+    "U2",
+    "U6"
+   ],
+   "v1_step": 49,
+   "status": "to do"
+  },
+  {
+   "n": 60,
+   "phase": "PS5 surfaces",
+   "title": "Heap porcelain",
+   "problem": "The heap reads as grey rubble.",
+   "work": "Glazed porcelain shards: white, glossy, chipped.",
+   "accept": "Reads like the painting's shards (critic).",
+   "needs": "here",
+   "shots": [
+    "W10N",
+    "W22S"
+   ],
+   "v1_step": 50,
+   "status": "to do"
+  },
+  {
+   "n": 61,
+   "phase": "PS5 surfaces",
+   "title": "Husk material",
+   "problem": "The husks are flat grey.",
+   "work": "Knitted wool material from the painting: grey-brown, fibrous.",
+   "accept": "Reads like the painting's dolls at walking distance (critic).",
+   "needs": "here",
+   "shots": [
+    "P_doll_husk_H1",
+    "P_doll_husk_H2"
+   ],
+   "v1_step": 51,
+   "status": "to do"
+  },
+  {
+   "n": 62,
+   "phase": "PS5 surfaces",
+   "title": "Brass",
+   "problem": "Brass reads as flat colour.",
+   "work": "Brass material on the loom pins and candle holders.",
+   "accept": "Metallic at least 0.9 on brass; reads as brass in the walking views.",
+   "needs": "here",
+   "shots": [
+    "P_W1"
+   ],
+   "v1_step": 52,
+   "status": "to do"
+  },
+  {
+   "n": 63,
+   "phase": "PS5 surfaces",
+   "title": "Candle wax",
+   "problem": "Candles are small and dark.",
+   "work": "White wax that lets light through at the edges; emissive flames.",
+   "accept": "Wax lets light through at the edges, flames emissive (critic).",
+   "needs": "here",
+   "shots": [
+    "P_C1",
+    "P_C2"
+   ],
+   "v1_step": 53,
+   "status": "to do"
+  },
+  {
+   "n": 64,
+   "phase": "PS5 surfaces",
+   "title": "Fungus material",
+   "problem": "Fungus are flat yellow cut-outs.",
+   "work": "Glowing orange shelf fungus from the painting.",
+   "accept": "Colour within delta-E 8 of the painting's fungus; glow visible.",
+   "needs": "here",
+   "shots": [
+    "P_F1",
+    "P_F2"
+   ],
+   "v1_step": 54,
+   "status": "to do"
+  },
+  {
+   "n": 65,
+   "phase": "PS5 surfaces",
+   "title": "Normal maps consistent",
+   "problem": "Some faces light from the wrong side.",
+   "work": "Fix normal map handedness and seams.",
+   "accept": "No lighting inversion on any piece under a moving light.",
+   "needs": "here",
+   "shots": [
+    "C12",
+    "C18"
+   ],
+   "v1_step": 55,
+   "status": "to do"
+  },
+  {
+   "n": 66,
+   "phase": "PS5 surfaces",
+   "title": "Roughness and metal sane",
+   "problem": "Some surfaces shine like plastic.",
+   "work": "Clamp material values to physical ranges.",
+   "accept": "Metallic at most 0.05 on clay, rock and porcelain; roughness within measured ranges.",
+   "needs": "here",
+   "shots": [
+    "C07"
+   ],
+   "v1_step": 56,
+   "status": "to do"
+  },
+  {
+   "n": 67,
+   "phase": "PS5 surfaces",
+   "title": "Grime and wear",
+   "problem": "Surfaces are clean and even: no soot, damp or dust.",
+   "work": "Decals and a dust layer where the painting has them.",
+   "accept": "Soot above candles, damp at wall feet, dust on ledges, present where the painting has them (critic).",
+   "needs": "here",
+   "shots": [
+    "W22N",
+    "W26E"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 68,
+   "phase": "PS5 surfaces",
+   "title": "Texture memory",
+   "problem": "No budget recorded.",
+   "work": "Block-compressed textures with mips, recorded per piece.",
+   "accept": "Total at most 1.5 GB block-compressed with mips, recorded per piece.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 57,
+   "status": "to do"
+  },
+  {
+   "n": 69,
+   "phase": "PS5 surfaces",
+   "title": "Materials engine-ready",
+   "problem": "Material list unchecked.",
+   "work": "One material list: no duplicates, every texture used.",
+   "accept": "Material list complete, no duplicates, every texture used.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 58,
+   "status": "to do"
+  },
+  {
+   "n": 70,
+   "phase": "Dressing",
+   "title": "Shards round the heap",
+   "problem": "Few shards round the heap.",
+   "work": "Scatter porcelain shards from the painting.",
+   "accept": "Density within 25% of the painting's in the plate view.",
+   "needs": "here",
+   "shots": [
+    "V_plate",
+    "W13E"
+   ],
+   "v1_step": 59,
+   "status": "to do"
+  },
+  {
+   "n": 71,
+   "phase": "Dressing",
+   "title": "Shards at wall bases",
+   "problem": "Shards at the walls look like paper scraps.",
+   "work": "Thick porcelain shards with chipped edges.",
+   "accept": "Present where the painting has them; at least 5 mm thick (critic).",
+   "needs": "here",
+   "shots": [
+    "P_C1",
+    "P_C2"
+   ],
+   "v1_step": 60,
+   "status": "to do"
+  },
+  {
+   "n": 72,
+   "phase": "Dressing",
+   "title": "Cobwebs",
+   "problem": "No cobwebs.",
+   "work": "Cobwebs at the painting's places.",
+   "accept": "At least 4 visible in the plate view, at the painting's places.",
+   "needs": "here",
+   "shots": [
+    "V_plate_art"
+   ],
+   "v1_step": 61,
+   "status": "to do"
+  },
+  {
+   "n": 73,
+   "phase": "Dressing",
+   "title": "Rubble and dust",
+   "problem": "Wall feet meet the floor in a clean line.",
+   "work": "Rubble and dust along the wall feet.",
+   "accept": "Wall bases no longer meet the floor in a clean line (critic).",
+   "needs": "here",
+   "shots": [
+    "W09W",
+    "W24E"
+   ],
+   "v1_step": 62,
+   "status": "to do"
+  },
+  {
+   "n": 74,
+   "phase": "Dressing",
+   "title": "Candles as in the painting",
+   "problem": "Candles are tiny and black.",
+   "work": "White candles on bone-hand holders at the painting's places.",
+   "accept": "Every candle the painting shows, within 0.5 m of its traced place, at its size.",
+   "needs": "here",
+   "shots": [
+    "P_C1",
+    "P_C2",
+    "W22N"
+   ],
+   "v1_step": 63,
+   "status": "to do"
+  },
+  {
+   "n": 75,
+   "phase": "Dressing",
+   "title": "Wax drips",
+   "problem": "No drips.",
+   "work": "Drips under every candle.",
+   "accept": "Present under every candle (critic).",
+   "needs": "here",
+   "shots": [
+    "P_C1"
+   ],
+   "v1_step": 64,
+   "status": "to do"
+  },
+  {
+   "n": 76,
+   "phase": "Dressing",
+   "title": "Fungus clusters",
+   "problem": "Flat yellow shapes on floor and wall.",
+   "work": "Shelf fungus clusters in 3D.",
+   "accept": "Cluster sizes within 20% of the painting-derived sizes.",
+   "needs": "here",
+   "shots": [
+    "P_F1",
+    "P_F2"
+   ],
+   "v1_step": 65,
+   "status": "to do"
+  },
+  {
+   "n": 77,
+   "phase": "Dressing",
+   "title": "Wire loom",
+   "problem": "A plain fence of straight lines on two posts.",
+   "work": "Loom of fine wires on brass pins, on the ledge where the painting has it.",
+   "accept": "Strand count and layout match the painting (critic).",
+   "needs": "here",
+   "shots": [
+    "P_W1",
+    "W27E",
+    "W22E"
+   ],
+   "v1_step": 66,
+   "status": "to do"
+  },
+  {
+   "n": 78,
+   "phase": "Dressing",
+   "title": "Roots",
+   "problem": "Roots render as flat grey strips.",
+   "work": "Textured roots with tendrils, hanging from the rim.",
+   "accept": "Strand count and lengths within 25% of the painting's; textured in the walking views.",
+   "needs": "here",
+   "shots": [
+    "P_R1",
+    "V_plate"
+   ],
+   "v1_step": 67,
+   "status": "to do"
+  },
+  {
+   "n": 79,
+   "phase": "Dressing",
+   "title": "Alcove contents",
+   "problem": "The alcove is empty.",
+   "work": "Alcove items from the painting.",
+   "accept": "Matches the painting (critic).",
+   "needs": "here",
+   "shots": [
+    "C08"
+   ],
+   "v1_step": 68,
+   "status": "to do"
+  },
+  {
+   "n": 80,
+   "phase": "Dressing",
+   "title": "Dust in the shaft",
+   "problem": "The shaft is empty.",
+   "work": "Dust motes drifting in the light.",
+   "accept": "Visible in the shaft in the plate view (critic).",
+   "needs": "here",
+   "shots": [
+    "V_plate",
+    "W05N"
+   ],
+   "v1_step": 70,
+   "status": "to do"
+  },
+  {
+   "n": 81,
+   "phase": "Dressing",
+   "title": "Prop sizes and contacts",
+   "problem": "Some props float or sink.",
+   "work": "Sizes from the painting; every prop seated.",
+   "accept": "Every prop within 10% of its painting-derived size; none floating more than 1 cm or sunk more than 3 cm.",
+   "needs": "here",
+   "shots": [
+    "P_C1",
+    "P_F1"
+   ],
+   "v1_step": 71,
+   "status": "to do"
+  },
+  {
+   "n": 82,
+   "phase": "Dressing",
+   "title": "Dressing budget",
+   "problem": "No budget recorded.",
+   "work": "Merge and instance the dressing.",
+   "accept": "Dressing at most 150k triangles and 60 draw calls.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 73,
+   "status": "to do"
+  },
+  {
+   "n": 83,
+   "phase": "Dressing",
+   "title": "Dressing like the painting",
+   "problem": "The room looks bare next to the painting.",
+   "work": "Final dressing pass against the painting.",
+   "accept": "Side by side, the dressing reads like the painting (critic); nothing blocks the walking route.",
+   "needs": "here",
+   "shots": [
+    "V_plate",
+    "V_plate_art"
+   ],
+   "v1_step": 74,
+   "status": "to do"
+  },
+  {
+   "n": 84,
+   "phase": "Light",
+   "title": "Global illumination and probes",
+   "problem": "No bounce light: the lowest 0.3-0.7 m of the walls renders near-black beside the bright floor (not holes: the gap test shows geometry there), and gold and porcelain reflect nothing.",
+   "work": "Baked GI (lightmaps), light probes for props, reflection probes for gold and porcelain.",
+   "accept": "Near-black pixels in the lower half of the walking views at most 0.5% (now 2.17% on average, 25.07% in W04W). Lightmaps on every static piece; at least 4 reflection probes; gold reflects the shaft (critic).",
+   "needs": "here",
+   "shots": [
+    "W04W",
+    "W01E",
+    "W09S",
+    "W04S",
+    "W03S"
+   ],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 85,
+   "phase": "Light",
+   "title": "Candle light",
+   "problem": "Candles cast no visible light.",
+   "work": "Point lights with soft shadows at each candle.",
+   "accept": "Wall brightness near each candle within 6 L of the painting.",
+   "needs": "here",
+   "shots": [
+    "P_C1",
+    "W22N"
+   ],
+   "v1_step": 76,
+   "status": "to do"
+  },
+  {
+   "n": 86,
+   "phase": "Light",
+   "title": "Shaft",
+   "problem": "The shaft is close but soft-edged.",
+   "work": "Shaft angle and strength to the painting; volumetric.",
+   "accept": "Beam region within 6 L of the painting; angle within 5\u00b0.",
+   "needs": "here",
+   "shots": [
+    "V_plate",
+    "W01N"
+   ],
+   "v1_step": 77,
+   "status": "to do"
+  },
+  {
+   "n": 87,
+   "phase": "Light",
+   "title": "Sky in the opening",
+   "problem": "The sky hole is a blown-out white disc.",
+   "work": "A sky image with the roots in silhouette, with bloom.",
+   "accept": "Sky opening region within 8 L of the painting; not clipped white (critic).",
+   "needs": "here",
+   "shots": [
+    "U1",
+    "U6"
+   ],
+   "v1_step": 78,
+   "status": "to do"
+  },
+  {
+   "n": 88,
+   "phase": "Light",
+   "title": "Fungus light",
+   "problem": "No glow from the fungus.",
+   "work": "Small glow lights at each cluster.",
+   "accept": "Pools visible; fungus regions within 8 L of the painting.",
+   "needs": "here",
+   "shots": [
+    "P_F1",
+    "P_F2"
+   ],
+   "v1_step": 79,
+   "status": "to do"
+  },
+  {
+   "n": 89,
+   "phase": "Light",
+   "title": "Dark walls lifted",
+   "problem": "The west and south walls are near black.",
+   "work": "Bounce light and fill so walls read as in the painting.",
+   "accept": "Every wall region within 6 L of the painting (now -6 to -19).",
+   "needs": "here",
+   "shots": [
+    "C13",
+    "C16",
+    "C17",
+    "C19",
+    "C21"
+   ],
+   "v1_step": 80,
+   "status": "to do"
+  },
+  {
+   "n": 90,
+   "phase": "Light",
+   "title": "Floor and heap lit",
+   "problem": "Floor too bright, heap too dark.",
+   "work": "Balance floor and heap light.",
+   "accept": "Floor within 6 L, heap within 5 L of the painting.",
+   "needs": "here",
+   "shots": [
+    "V_plate"
+   ],
+   "v1_step": 81,
+   "status": "to do"
+  },
+  {
+   "n": 91,
+   "phase": "Light",
+   "title": "Grade, haze and contact shadows",
+   "problem": "Flat contrast, no haze.",
+   "work": "Filmic grade, haze and contact shadows matched to the painting.",
+   "accept": "Frame mean colour within delta-E 4; luminance histogram within 10% (earth mover distance on L); visible contact shadows (critic).",
+   "needs": "here",
+   "shots": [
+    "V_plate"
+   ],
+   "v1_step": 83,
+   "status": "to do"
+  },
+  {
+   "n": 92,
+   "phase": "Engine",
+   "title": "Collision for the final pieces",
+   "problem": "Collision made in step 2 is for today's pieces.",
+   "work": "Re-run the step 2 tool on the locked geometry.",
+   "accept": "Same acceptance as step 2, on the final pieces.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": null,
+   "status": "to do"
+  },
+  {
+   "n": 93,
+   "phase": "Engine",
+   "title": "LODs and lightmap UVs",
+   "problem": "No LODs, no lightmap UVs.",
+   "work": "Three LODs per piece with baked normal maps; UV2 for lightmaps.",
+   "accept": "LOD1 deviation at most 2 cm, LOD2 at most 8 cm; UV2 on every piece, 0% overlap, at least 55% of the square used.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 3,
+   "status": "to do"
+  },
+  {
+   "n": 94,
+   "phase": "Engine",
+   "title": "LOD transitions",
+   "problem": "Not tested.",
+   "work": "Set switch distances so LOD changes can't be seen.",
+   "accept": "Fly-through frames show no visible popping (critic); switch distances recorded.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 94,
+   "status": "to do"
+  },
+  {
+   "n": 95,
+   "phase": "Engine",
+   "title": "Navmesh, spawn and exit",
+   "problem": "No navmesh, spawn or exit volume.",
+   "work": "Navmesh from the walk grid; spawn in the south alcove; exit volume in the tunnel.",
+   "accept": "A path joins spawn to exit in at most 25 m; navmesh area within 5% of the reachable walk-grid area; spawn has 2.1 m headroom.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 5,
+   "status": "to do"
+  },
+  {
+   "n": 96,
+   "phase": "Engine",
+   "title": "No invisible walls",
+   "problem": "Not tested.",
+   "work": "Compare collision with what is drawn; walk the golden path for headroom.",
+   "accept": "No collision where nothing is drawn; no drawn walking surface without collision; at least 2.1 m headroom over every walkable cell (now 0.8 m\u00b2 under 2.1 m, lowest 1.48 m under a roof lobe at x 13.9, y 6.4).",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 90,
+   "status": "to do"
+  },
+  {
+   "n": 97,
+   "phase": "Engine",
+   "title": "Golden path and performance",
+   "problem": "Not tested.",
+   "work": "Walk the route; measure the frame.",
+   "accept": "Spawn to exit with no stuck point in at most 20 s; at most 2 million triangles and 400 draw calls in view; glTF valid with 0 errors.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 88,
+   "status": "to do"
+  },
+  {
+   "n": 98,
+   "phase": "Sign-off",
+   "title": "Colour and structure match",
+   "problem": "Region-weighted delta-E 11.3 against the painting.",
+   "work": "Final match pass.",
+   "accept": "Region-weighted delta-E at most 6; edge overlap with the painting at least 0.6.",
+   "needs": "here",
+   "shots": [
+    "V_plate",
+    "V_plate_art"
+   ],
+   "v1_step": 97,
+   "status": "to do"
+  },
+  {
+   "n": 99,
+   "phase": "Sign-off",
+   "title": "Blind panel",
+   "problem": "Not judged.",
+   "work": "Three fresh judges compare the painting, the plate view and the walking views.",
+   "accept": "All three judge it the same scene at PS5 quality.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 99,
+   "status": "to do"
+  },
+  {
+   "n": 100,
+   "phase": "Sign-off",
+   "title": "PS5 sign-off",
+   "problem": "Not judged.",
+   "work": "A fresh critic checks the whole level against the bar at the top of this plan.",
+   "accept": "A fresh critic signs off the walking views, a fly-through and the archive against every line of the PS5 bar.",
+   "needs": "here",
+   "shots": [],
+   "v1_step": 100,
+   "status": "to do"
+  }
+ ],
+ "counts": {
+  "here": 100
+ }
+}
