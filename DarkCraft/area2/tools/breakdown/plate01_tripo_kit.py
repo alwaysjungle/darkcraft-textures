@@ -5,7 +5,8 @@ For each GLB (Map_Pieces/tripo_in): square its footprint to the axes (minimum-ar
 tall geometry best matches the map's walls for its piece, stretch it to the piece's exact footprint (seams butt), put the floor
 at z 0 and the wall tops at 6 m (the roof sits there), and place it in plan coordinates (metres, north up). The roof is fitted
 to the room's outline. Then: renders (fit over the map, aerial, exploded, walking height, the plate camera) and a game kit
-(per-piece GLBs in plan coordinates, decimated to a budget, 2K textures) with a placement record.
+(per-piece GLBs in plan coordinates at their sources' full density as LOD0, 4K colour) with a placement record. --budget N caps
+the triangles per piece as the kit did before road step 3.
 
     python3 plate01_tripo_kit.py  ->  Map_Pieces/kit/{P01-*.glb, kit.json, renders/*.png, Plate01_Tripo_Kit.blend}
 """
@@ -22,7 +23,8 @@ OUT = os.path.join(MPD, 'kit'); RND = os.environ.get('KIT_RND') or os.path.join(
 PIECES = {p['id']: p for p in json.load(open(os.path.join(MPD, 'pieces.json')))['pieces']}
 ID = {'0a5559c5': 'P01-ROOF', '2f8c737a': 'P01-SE', '3b17c9e1': 'P01-E', '889b7ad0': 'P01-SW', '9f3d04af': 'P01-S',
       'abf2b4df': 'P01-NE', 'de545d14': 'P01-C', 'f1bf264e': 'P01-N', 'f785bede': 'P01-NW', 'f8fd0aa9': 'P01-W'}   # identified by eye from the renders
-WALL_TOP, BUDGET, TEX = 6.0, 30000, 2048; ROOF_RISE = 5.5
+WALL_TOP, TEX = 6.0, 2048; ROOF_RISE = 5.5
+BUDGET = int(sys.argv[sys.argv.index('--budget') + 1]) if '--budget' in sys.argv else None   # road step 3: LOD0 ships each source's full density (no cap)
 QUICK = '--quick' in sys.argv; ONLY_PLATE = '--only-plate' in sys.argv; EXPORT_ONLY = '--export-only' in sys.argv   # --export-only: keep the renders on disk, rebuild the GLBs and kit.json
 def feeds_base_color(n, depth=4):
     """True when an image node's colour reaches a shader's Base Color input, directly or through a few mix or colour nodes."""
@@ -536,14 +538,14 @@ for x in MP.XS[1:-1]: d.line([(MP.px(x, 0)[0] * k_, 0), (MP.px(x, 0)[0] * k_, to
 for y in MP.YS[1:-1]: d.line([(0, MP.px(0, y)[1] * k_), (top.size[0], MP.px(0, y)[1] * k_)], fill=(220, 40, 40, 255), width=2)
 base.convert('RGB').save(os.path.join(RND, 'fit_over_map.png'))
 
-# ------------------------------------------------------------------ game kit: per-piece GLBs in plan coordinates, decimated, 2K textures
+# ------------------------------------------------------------------ game kit: per-piece GLBs in plan coordinates, full density (LOD0), 4K colour
 kit = {}
 for pid, o in objs.items():
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
     n0 = sum(len(pg.vertices) - 2 for pg in o.data.polygons)
-    bud_ = 2 * BUDGET if pid == 'P01-ROOF' else BUDGET   # the roof spans the room: at 30k its thin shell decimates to pinholes the leak test sees
-    if n0 > bud_:
+    bud_ = (2 * BUDGET if pid == 'P01-ROOF' else BUDGET) if BUDGET else None   # with a cap, the roof gets twice: it spans the room and its thin shell decimates to pinholes
+    if bud_ and n0 > bud_:
         dm = o.modifiers.new('budget', 'DECIMATE'); dm.ratio = bud_ / n0; bpy.ops.object.modifier_apply(modifier=dm.name)
     for m in o.data.materials:
         for n in (m.node_tree.nodes if m and m.node_tree else []):
@@ -585,9 +587,9 @@ if 'KB' in dir():   # a walk grid for the browser viewer: ground height every 0.
                             d_ = Vector((math.cos(math.radians(a_)), math.sin(math.radians(a_)), 0.0)); h2_ = KB.ray_cast(o_, d_, 6.0)
                             if h2_[0] is not None: n_hit += 1; n_back += h2_[1].dot(d_) > 0
                         if n_hit == 0 or n_back / n_hit < 0.5: g_ = lo_[0].z
-            WG['h'].append(round(g_, 2) if g_ is not None else None)
+            WG['h'].append(round(g_, 3) if g_ is not None else None)   # to the millimetre (the collision check compares against it)
     json.dump(WG, open(os.path.join(OUT, 'walk_grid.json'), 'w'), separators=(',', ':'))
-json.dump({'plate': 1, 'room': 'Shard Fall', 'units': 'metres', 'floor_z': 0.0, 'plan_datum_z': -60.0, 'wall_top_z': WALL_TOP, 'budget_tris_per_piece': BUDGET, 'texture_px': TEX,
+json.dump({'plate': 1, 'room': 'Shard Fall', 'units': 'metres', 'floor_z': 0.0, 'plan_datum_z': -60.0, 'wall_top_z': WALL_TOP, 'budget_tris_per_piece': BUDGET or 'none: each source at full density (LOD0)', 'texture_px': TEX,
            'method': 'adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added',
            'seam_disagreement_m': seam_gap, 'floor_gaps_m2': floor_gaps, 'floor_overlap_m2': overlap,
            'sky_hole': {'x': round(HOLE_X, 2), 'y': round(HOLE_Y, 2), 'r': round(HOLE_R, 2), 'top': round(ROOF_TOP, 2)}, 'heap_centre': {'x': round(HX, 2), 'y': round(HY, 2)}, 'plate_camera_void_share': PLATE_VOID, 'pieces': kit}, open(os.path.join(OUT, 'kit.json'), 'w'), indent=1, default=float)
