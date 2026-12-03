@@ -8,15 +8,15 @@
    "of_them_moved": 11967,
    "area_m2_before_after": [
     1153.81,
-    1188.79
+    1186.61
    ],
    "moved_triangles_area_m2_before_after": [
     125.89,
-    160.87
+    158.69
    ],
    "texel_density_px_per_m_before_after": [
     96.4,
-    94.9
+    95.0
    ]
   },
   "in_the_room_facing_down": {
@@ -56,15 +56,15 @@
    "of_them_moved": 3353,
    "area_m2_before_after": [
     203.01,
-    218.07
+    216.71
    ],
    "moved_triangles_area_m2_before_after": [
     30.05,
-    45.11
+    43.75
    ],
    "texel_density_px_per_m_before_after": [
     99.2,
-    95.7
+    96.0
    ]
   },
   "outside_the_room_facing_up": {
@@ -72,15 +72,15 @@
    "of_them_moved": 4377,
    "area_m2_before_after": [
     215.45,
-    223.06
+    222.24
    ],
    "moved_triangles_area_m2_before_after": [
     34.31,
-    41.93
+    41.1
    ],
    "texel_density_px_per_m_before_after": [
     95.6,
-    94.0
+    94.2
    ]
   }
  },

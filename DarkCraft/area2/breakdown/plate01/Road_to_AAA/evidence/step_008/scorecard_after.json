@@ -1,5 +1,5 @@
 {
- "when": "2026-12-03 22:15 UTC",
+ "when": "2026-12-03 23:06 UTC",
  "structure": {
   "wall_faces_without_roof": 0.2,
   "median_wall_top_gap_m": 0.29,
@@ -133,7 +133,7 @@
   },
   "P01-ROOF": {
    "tris": 94662,
-   "area_m2": 1188.8,
+   "area_m2": 1186.6,
    "texture_px": {
     "base": 4096,
     "normal": 2048,
@@ -234,8 +234,8 @@
     "normal_turn_off_the_creases_deg_p90": 13.4
    },
    "P01-ROOF": {
-    "normal_break_above_40_deg_share": 0.01875,
-    "normal_turn_off_the_creases_deg_p90": 11.38
+    "normal_break_above_40_deg_share": 0.01874,
+    "normal_turn_off_the_creases_deg_p90": 11.42
    },
    "P01-S": {
     "normal_break_above_40_deg_share": 0.0186,

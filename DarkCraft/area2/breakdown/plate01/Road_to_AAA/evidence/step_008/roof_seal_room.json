@@ -1,5 +1,5 @@
 {
- "what": "Road step 8: the leak test's roof seal, cell by cell: which wall cells have no roof over them, before and after, and where they stand\nagainst the room.\n\nThe grid is plate01_kit_leaks.py's, made again from the GLBs as step 7's make/roof_seal_cells.py makes it (0.25 m cells over x 0-24,\ny 0-24, read at each cell's centre; every triangle crossed with the vertical line through the centre, plate01_roof_bend.hits). A cell's\ntop is the highest surface of every GLB but P01-ROOF and P01-DRESSING (its piece is the cell's owner); its roof is the lowest P01-ROOF\nsurface above z = -1. Floor cells have their top under 1.6 m; inner wall cells (the leak test's \"inner face of every wall\") have their top\nabove 3 m and touch a floor cell (3 x 3); a wall cell has no roof over it when no P01-ROOF surface crosses its vertical line.\n\nThe leak test's floor rule takes any cell whose top is under 1.6 m for floor, outside the room as well as in it. So it also counts, as an\ninner wall cell, a wall-top cell beside the bottom of a wall's back face where that face leans out past the kit's edge, below the room's\nfloor. Reported per kit, overall and per piece:\n1. the leak test's counts (inner wall cells, those with no roof over them), made again here, beside the leak test's own (leaks.json);\n2. the same with the floor taken only inside the plan's room outline (plate01_map_pieces.O), or within 0.5 m or 1.0 m of it (the room's\n   wall faces: a wall cell that touches the room's floor);\n3. every inner wall cell whose roof changed between the kits (roof over it in one kit, none in the other): its place, piece, top, roof in\n   each kit, the floor cells it touches (their tops) and their distance from the room outline (negative inside);\n4. the roof over each true-proportion wall's top (P01-N, P01-S, P01-W: every cell of the piece's top above 3 m): cells with a roof\n   surface above the top, cells with roof only below the top (the roof's rim inside the wall's body), and cells with no roof surface.\nA map (OUT.png): the west side of the grid, x 0-6, y 5-20, after this step: inner wall cells by their roof, the floor cells (inside or\noutside the room outline), the room outline, and the cells that changed.",
+ "what": "Road step 8: the leak test's roof seal, cell by cell: which wall cells have no roof over them, before and after, and where they stand\nagainst the room.\n\nThe grid is plate01_kit_leaks.py's, made again from the GLBs as step 7's make/roof_seal_cells.py makes it (0.25 m cells over x 0-24,\ny 0-24, read at each cell's centre; every triangle crossed with the vertical line through the centre, plate01_roof_bend.hits). A cell's\ntop is the highest surface of every GLB but P01-ROOF and P01-DRESSING (its piece is the cell's owner); its roof is the lowest P01-ROOF\nsurface above z = -1. Floor cells have their top under 1.6 m; inner wall cells (the leak test's \"inner face of every wall\") have their top\nabove 3 m and touch a floor cell (3 x 3); a wall cell has no roof over it when no P01-ROOF surface crosses its vertical line.\n\nThe leak test's floor rule takes any cell whose top is under 1.6 m for floor, outside the room as well as in it. So it also counts, as an\ninner wall cell, a wall-top cell beside the bottom of a wall's back face where that face leans out past the kit's edge, below the room's\nfloor. Reported per kit, overall and per piece:\n1. the leak test's counts (inner wall cells, those with no roof over them), made again here, beside the leak test's own (leaks.json);\n2. the same with the floor taken only inside the plan's room outline (plate01_map_pieces.O), or within 0.5 m or 1.0 m of it (the room's\n   wall faces: a wall cell that touches the room's floor);\n3. every inner wall cell whose roof changed between the kits (roof over it in one kit, none in the other): its place, piece, top, roof in\n   each kit, the floor cells it touches (their tops) and their distance from the room outline (negative inside);\n4. the roof over each true-proportion wall's top (P01-N, P01-S, P01-W: every cell of the piece's top above 3 m): cells with a roof\n   surface above the top, cells with roof only below the top (the roof's rim inside the wall's body), and cells with no roof surface.\n5. the leak test's \"floor without roof\" (its floor cells with no P01-ROOF surface over them, in m2), made again here, inside and outside\n   the room outline; and every cell that is floor without roof in one kit and not in the other: its place, piece, top and roof in each\n   kit, and its distance from the room outline.\nA map (OUT.png): the west side of the grid, x 0-6, y 5-20, after this step: inner wall cells by their roof, the floor cells (inside or\noutside the room outline), the room outline, and the cells that changed.",
  "before": {
   "the_leak_test_gives": {
    "inner_wall_cells": 376,
@@ -223,6 +223,13 @@
      2.08
     ]
    }
+  },
+  "floor_without_roof": {
+   "the_leak_test_gives_m2": 24.6,
+   "cells": 394,
+   "m2": 24.62,
+   "cells_inside_the_room_outline": 286,
+   "cells_outside_it": 108
   }
  },
  "after": {
@@ -448,6 +455,13 @@
      2.08
     ]
    }
+  },
+  "floor_without_roof": {
+   "the_leak_test_gives_m2": 24.9,
+   "cells": 398,
+   "m2": 24.88,
+   "cells_inside_the_room_outline": 286,
+   "cells_outside_it": 112
   }
  },
  "inner_wall_cells_whose_roof_changed": {
@@ -495,6 +509,130 @@
   "their_distance_from_the_room_outline_m_min_max": null,
   "their_floor_cells_distance_from_the_outline_m_min": null,
   "their_floor_cells_top_m_min_max": null,
-  "cells_that_gained_a_roof": 0
- }
+  "cells_that_gained_a_roof": 0,
+  "floor_without_roof": {
+   "cells_before_after": [
+    394,
+    398
+   ],
+   "m2_before_after": [
+    24.62,
+    24.88
+   ],
+   "the_leak_test_gives_m2_before_after": [
+    24.6,
+    24.9
+   ],
+   "cells_only_after": 4,
+   "cells_only_before": 0,
+   "only_after_x_y_m": [
+    [
+     0.375,
+     0.375
+    ],
+    [
+     13.375,
+     14.125
+    ]
+   ],
+   "only_after_distance_from_the_room_outline_m_min_max": [
+    2.35,
+    2.36
+   ],
+   "only_after_pieces": [
+    "P01-W"
+   ],
+   "only_before_x_y_m": [
+    null,
+    null
+   ],
+   "only_before_distance_from_the_room_outline_m_min_max": null
+  }
+ },
+ "floor_cells_without_roof_that_changed": [
+  {
+   "x": 0.375,
+   "y": 13.375,
+   "floor_without_roof": {
+    "before": false,
+    "after": true
+   },
+   "piece": {
+    "before": "P01-W",
+    "after": "P01-W"
+   },
+   "top_m": {
+    "before": -1.06,
+    "after": -0.76
+   },
+   "roof_m": {
+    "before": 6.66,
+    "after": null
+   },
+   "distance_from_the_room_outline_m": 2.35
+  },
+  {
+   "x": 0.375,
+   "y": 13.625,
+   "floor_without_roof": {
+    "before": false,
+    "after": true
+   },
+   "piece": {
+    "before": "P01-W",
+    "after": "P01-W"
+   },
+   "top_m": {
+    "before": -1.02,
+    "after": -0.73
+   },
+   "roof_m": {
+    "before": 6.66,
+    "after": null
+   },
+   "distance_from_the_room_outline_m": 2.35
+  },
+  {
+   "x": 0.375,
+   "y": 13.875,
+   "floor_without_roof": {
+    "before": false,
+    "after": true
+   },
+   "piece": {
+    "before": "P01-W",
+    "after": "P01-W"
+   },
+   "top_m": {
+    "before": -1.27,
+    "after": -0.91
+   },
+   "roof_m": {
+    "before": 6.66,
+    "after": null
+   },
+   "distance_from_the_room_outline_m": 2.35
+  },
+  {
+   "x": 0.375,
+   "y": 14.125,
+   "floor_without_roof": {
+    "before": false,
+    "after": true
+   },
+   "piece": {
+    "before": "P01-W",
+    "after": "P01-W"
+   },
+   "top_m": {
+    "before": -1.37,
+    "after": -0.97
+   },
+   "roof_m": {
+    "before": 6.67,
+    "after": null
+   },
+   "distance_from_the_room_outline_m": 2.36
+  }
+ ]
 }

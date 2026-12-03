@@ -47,12 +47,12 @@
    "after": {
     "corners": 283986,
     "angle_deg_p50_p90_p99": [
-     8.0,
-     34.05,
-     73.38
+     7.95,
+     33.97,
+     73.69
     ],
-    "share_over_60_deg": 0.02359,
-    "share_over_90_deg": 0.003162
+    "share_over_60_deg": 0.02387,
+    "share_over_90_deg": 0.003307
    }
   }
  }

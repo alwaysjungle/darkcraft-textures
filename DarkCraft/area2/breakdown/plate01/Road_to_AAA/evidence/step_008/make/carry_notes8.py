@@ -1,115 +1,122 @@
 #!/usr/bin/env python3
-"""Road step 7: what this step changed that later steps will meet, carried to them in road.json's 'carried' list (once; a note already
-there is skipped). The figures are read from the step 7 evidence files.
-    python3 carry_notes7.py
+"""Road step 8: what this step changed that later steps will meet, carried to them in road.json's 'carried' list (once; a note already
+there is skipped). The figures are read from the step 8 evidence files.
+    python3 carry_notes8.py          # add the notes to road.json and the road README
+    python3 carry_notes8.py --dry    # print them, write nothing
 """
 import json, os, sys
 E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REPO = os.path.abspath(os.path.join(E, *(['..'] * 7)))
 sys.path.insert(0, os.path.join(REPO, 'DarkCraft', 'area2', 'tools', 'breakdown')); import plate01_road as R
 J = lambda f: json.load(open(os.path.join(E, f)))
-SB = J('scorecard_before.json'); SA = J('scorecard_after.json'); RS = J('roof_bend_record.json')['P01-S']
-FIN = J('fin_under_roof.json'); FI, FB = FIN['after']['inside_the_plan_outline'], FIN['before']['inside_the_plan_outline']
-FO, FOB = FIN['after']['outside_it'], FIN['before']['outside_it']
-SC = J('roof_seal_cells.json'); SCA, SCB = SC['after'], SC['before']
-HR = J('headroom.json'); HC = HR['changed_and_reachable_after']; RT = J('route.json'); NL = RT['no_longer_reachable_on_the_render_grid']
-new_low = HC['reachable_and_under_2_1_m_after_not_before']
-not_reach = [c for c in HR['after']['under_2_1_m_at_xy'] if c not in HR['before']['under_2_1_m_at_xy'] and not any(abs(c[0] - n['x']) < 0.01 and abs(c[1] - n['y']) < 0.01 for n in new_low)]
-FL = RS['face_line']; SK = RS['skirt']; TB = J('trace_144_before.json')['sky_hole']; TA = J('trace_144_after.json')['sky_hole']
-rim = [s for s in J('leaks_after.json')['rim']['samples'] if s['piece'] == 'P01-S' and s['roof_under'] is not None and s['roof_under'] - s['wall_top'] > 0.15]
-rim.sort(key=lambda s: s['x']); mouth = [s for s in rim if s['x'] < 13.0]; finrim = [s for s in rim if s['x'] >= 13.0]
-fmt = lambda v: f'{v:g}'
-NS = J('new_sky_traced.json'); PV = J('plate_void_traced.json'); T2 = J('trace_200_compare.json'); FS = J('folds_seen.json')['turned_over']
-def leave_ext(piece):   # the extent of the crossing points of the new background pixels that leave past a piece, over all views
-    ex = [v['leave_after_by_sky_by_piece_rule'][piece] for v in NS['views'].values() if piece in v['leave_after_by_sky_by_piece_rule']]
-    return {k: [min(e[k][0] for e in ex), max(e[k][1] for e in ex)] for k in 'xy'}
-LF, LS = leave_ext('P01-FLOOR'), leave_ext('P01-SE')
-span = lambda r: f'{r[0]}' if r[0] == r[1] else f'{r[0]}-{r[1]}'
-and_join = lambda xs: ', '.join(xs[:-1]) + ' and ' + xs[-1] if len(xs) > 1 else ''.join(xs)
-PVx = [o['leaves_the_roof_cover_at_x_y_z_and_roof_underside_there'] for o in PV['only_after']]
-X174 = (json.load(open(os.path.join(E, '..', 'step_006', 'trace_200_after.json')))['views']['X174']['magenta_px'], J('trace_200_after.json')['views']['X174'])
-BC = [e['centroid_x_y_z'] for e in FS['seen_from_behind_each']]
-rng = lambda i: f"{min(c[i] for c in BC):.2f}-{max(c[i] for c in BC):.2f}"
+SB, SA = J('scorecard_before.json'), J('scorecard_after.json'); S0 = json.load(open(os.path.join(E, '..', '..', 'scorecard_baseline.json')))
+RW = J('roof_bend_record.json')['P01-W']; FL, RD, M = RW['face_line'], RW['reach_droop'], RW['measure']
+LB, LA = J('leaks_before.json'), J('leaks_after.json'); SL = J('west_slot.json'); WS = J('west_seal_cells.json'); RS = J('roof_seal_room.json')
+HR = J('headroom.json'); HC = HR['changed_and_reachable_after']; RT = J('route.json'); NL, NR = RT['no_longer_reachable_on_the_render_grid'], RT['newly_reachable_on_the_render_grid']
+TX = J('roof_texels.json')['classes']; WT = J('wall_top_cover.json'); FS = J('folds_seen.json'); T2 = J('trace_200_compare.json')
+f1 = lambda v: f'{v:.1f}'; f2 = lambda v: f'{v:.2f}'
+lv = lambda L, p: L['rays_out_by_piece']['pieces'].get(p, {}).get('level_rays_out', 0)
+seam = lambda S, k: S['structure']['seams_m'][k]
+dens = lambda S, p: S['pieces'][p]['texel_density_px_per_m']
+# the leak test's rim measure along P01-W (plate01_kit_leaks.py: a gap where the roof starts more than 0.15 m above the wall top)
+rimW = lambda L: [s for s in L['rim']['samples'] if s['piece'] == 'P01-W']
+gap = lambda s: s['roof_under'] is not None and s['roof_under'] - s['wall_top'] > 0.15
+RA_ = rimW(LA); RB_ = rimW(LB); bulge = [s for s in RA_ if gap(s) and (s['y'] < 11.05 or 14.9 < s['y'] < 15.5)]; mid = [s for s in RA_ if 11.1 < s['y'] < 14.8]
+gm = [s['roof_under'] - s['wall_top'] for s in mid if s['roof_under'] is not None]
+# the west slot after this step: the open rows west of x 2.75
+op = [r for r in SL['rows_after'] if r['open_band_m'] > 0]; opb = [r for r in SL['rows_before'] if r['open_band_m'] > 0]
+wg = LA['wall_gaps']; wgx = [g['at_m'][0] for g in wg]; wgy = [g['at_m'][1] for g in wg]; wgz = [z for g in wg for z in g['heights_m']]
+# the roof seal's cells outside the room (make/roof_seal_room.py)
+fw = RS['summary']['floor_without_roof']; nrW = RS['after']['the_roof_over_each_true_proportion_walls_top']['P01-W']; nrWb = RS['before']['the_roof_over_each_true_proportion_walls_top']['P01-W']
+lt = RS['after']['made_again_here']['the_leak_test']; inside = RS['after']['made_again_here']['floor_inside_the_room_outline']
+by_nr = sorted(((v[1], p) for p, v in lt['by_piece_inner_cells_and_with_no_roof'].items() if v[1]), reverse=True)
+ft, lg = WS['after']['face top'], WS['after']['ledge']
+TW = lambda S, p: S['P01-W']['all_top_cells'][p]
+FT = FS['turned_over']
 notes = [
-    (7, 14, f"Since step 7 P01-S's east side wall (the fin, x 13.71-15.21, from the south wall north to y 9.5) stops "
-            f"{FI['gap_m_p5_p50_p95'][0]}-{FI['gap_m_p5_p50_p95'][2]} m under the roof over the open floor: its {FI['cells']} cells inside the plan outline "
-            f"(0.1 m grid, y {FI['y_m_min_max'][0]}-{FI['y_m_min_max'][1]}) top out at {FI['fin_top_m_p5_p50_p95'][1]} m (median), under the roof's underside at "
-            f"{FI['roof_underside_m_p5_p50_p95'][1]} m, which covers every one of them (evidence/step_007/fin_under_roof.json; before step 7 the stretched fin met the "
-            f"roof, gap {FB['gap_m_p5_p50_p95'][1]} m at the median). The roof bend does not come down over it: its face line has no face of its own over "
-            f"x {FL['no_face_of_its_own'][0][0]}-{FL['no_face_of_its_own'][0][1]} (the first part of P01-S met there stands more than {FL['no_face_past_m']:g} m in from the plan line), "
-            "so it runs across the fin from the faces on either side. The fin's top shows from the plate camera, right of the light shaft "
-            "(evidence/step_007/plate_render_compare.jpg). Once the fin is folded into the south wall line or trimmed, re-export: the bend should then find P01-S's "
-            "own face there and bring the rim down onto it (check that kit.json's record no longer lists x 13.71-15.21 under face_line.no_face_of_its_own), and "
-            "re-run make/fin_under_roof.py and make/roof_seal_cells.py."),
-    (7, 35, f"The scorecard's median wall-top gap reads {SA['structure']['median_wall_top_gap_m']} m since step 7 ({SB['structure']['median_wall_top_gap_m']} before) "
-            f"because of the fin (step 14): its {SCA['P01-S_the_fin']['inner_wall_cells']} inner wall cells on the leak test's 0.25 m grid have a median gap of "
-            f"{SCA['P01-S_the_fin']['gap_m_p10_p50_p90'][1]} m (evidence/step_007/roof_seal_cells.json, which makes the seal's grid again cell by cell and matches "
-            f"leaks.json). Without them the median is {SCA['all_but_the_fin']['gap_m_p10_p50_p90'][1]} m ({SCB['all_but_the_fin']['gap_m_p10_p50_p90'][1]} before). "
-            f"The fin also makes {len(finrim) * 0.25:.1f} m of the {len(rim) * 0.25:.1f} m of 'gap under the roof' that the leak test's rim measure reads along P01-S. "
-            "Read both again after step 14."),
-    (7, 15, f"Since step 7 P01-S's alcove is lower with the rest of the wall (height scale 0.666). Over the reachable cells whose headroom changed, the lowest is "
-            f"{HC['headroom_after_m_min']} m at x {HC['lowest_at_x_y_before_after_m'][0]}, y {HC['lowest_at_x_y_before_after_m'][1]} in the alcove "
-            f"({HC['lowest_at_x_y_before_after_m'][2]} m before; evidence/step_007/headroom.json), under the plan's 2.6 m. Its back "
-            f"({NL['cells']} cells, {NL['area_m2']} m2, x {NL['x'][0]}-{NL['x'][1]}, y {NL['y'][0]}-{NL['y'][1]}) is no longer reachable on the render walk grid: "
-            f"the ceiling there is now under the grid's 1.8 m of headroom, so the grid reads P01-S's top ({NL['ground_m_min_p50_max'][1]} m) as the ground "
-            f"(route.json). Over the alcove's lip the roof bend holds its face line {FL['held_at_most_m']:g} m in from the plan line "
-            f"(x {FL['held_in_from_the_plan_wall_line'][0][0]}-{FL['held_in_from_the_plan_wall_line'][0][1]}), and the leak test's rim measure reads "
-            f"{min(s['roof_under'] - s['wall_top'] for s in mouth):.2f}-{max(s['roof_under'] - s['wall_top'] for s in mouth):.2f} m of gap at the alcove's mouth "
-            f"(x {mouth[0]['x']:g}-{mouth[-1]['x']:g}). Fitting the alcove to the plan should bring its back onto the walk grid again; re-export after, so the bend's "
-            "face line follows the new lip, and check 2.1 m of headroom where step 95 puts the spawn."),
-    (7, 96, f"Headroom since step 7 (evidence/step_007/headroom.json, make/headroom.py): reachable cells under 2.1 m "
-            f"{HC['reachable_cells_under_2_1_m_before']} -> {HC['reachable_cells_under_2_1_m_after']}. The new one is the fin's foot ledge at x {new_low[0]['x']}, "
-            f"y {new_low[0]['y']} ({new_low[0]['headroom_after_m']} m, under the fin's own overhang), walkable since the fin came down. "
-            + (f"One more walkable cell under 2.1 m is not reachable: x {not_reach[0][0]}, y {not_reach[0][1]} ({not_reach[0][2]} m), a pocket in P01-S's top west of "
-               "the fin. " if not_reach else "")
-            + f"Where P01-S is the lowest surface over a changed reachable cell, headroom after over before is "
-            f"{HC['where_P01-S_is_the_lowest_surface_before_and_after_headroom_after_over_before_p5_p50_p95'][1]}, its height scale; the lowest over those cells is "
-            f"{HC['headroom_after_m_min']} m, in the alcove (step 15). Re-measure after steps 14 and 15, and at each wall step."),
-    (7, 12, f"The roof's rim bend over P01-S (plate01_roof_bend.py) fades out over {RS['fade_m']:g} m past P01-S's west end, x "
-            f"{RS['span_plan_x_m'][0] - RS['fade_m']:.2f}-{RS['span_plan_x_m'][0]:.2f} m, over P01-SW; there the face line also ran onto a neighbour's top for "
-            f"{(FL['onto_the_neighbours_top'][0][1] - FL['onto_the_neighbours_top'][0][0]) * 100:.0f} cm (x {FL['onto_the_neighbours_top'][0][0]}-{FL['onto_the_neighbours_top'][0][1]}). "
-            "When P01-SW comes to true proportions, its own bend takes over that stretch of the rim: check the section at x 8.2 (make/sections.py) and which piece "
-            "each ray sees (make/strata_in_view.py)."),
-    (7, 27, f"Past P01-S's east end the roof bend stays full along P01-SE's south back rim (x {FL['onto_the_neighbours_top'][1][0]}-{FL['onto_the_neighbours_top'][1][1]}, "
-            f"its top {FL['neighbours_top_m_min_max'][0]:.1f}-{FL['neighbours_top_m_min_max'][1]:.1f} m: rule 1 of plate01_roof_bend.py), holds its face line at plan "
-            f"y {FL['face_line_held_past_the_run_onto_the_neighbours_top_at_plan_y_m'][0]} past it (rule 2), fades over x {RS['full_plan_x_m'][1]:.2f}-"
-            f"{RS['full_plan_x_m'][1] + RS['fade_m']:.2f}, and droops the roof's cut-back south-east corner by up to {SK['droop_at_vertices_m_max']} m (the skirt, "
-            f"x {SK['edge_points_plan_x_m'][0]}-{SK['edge_points_plan_x_m'][1]}, {SK['roof_vertices_drooped']:,} vertices). When the meeting ends of P01-S and P01-SE "
-            "are bent to meet, re-export and check these against the new ends (make/sections.py at x 15.8-22.0; evidence/step_007/sections.png)."),
-    (7, 33, "Seen from outside (V_aerial), since step 7 the roof's top also dips along its south edge: the bend moves the rim's whole thickness down behind P01-S "
-            "and along P01-SE's south back rim, and the skirt droops its cut-back south-east corner (evidence/step_007/aerial_south_edge.jpg). Behind P01-S's face "
-            f"the roof no longer covers the wall's top: {FO['cells_with_no_roof_over_them']} of the {FO['cells']} cells of P01-S's east part outside the plan outline "
-            f"have no roof over them ({FOB['cells_with_no_roof_over_them']} before; fin_under_roof.json). No walking view sees it. When the roof is made whole, give "
-            "its top a clean edge there."),
-    (7, 51, f"P01-ROOF's texel density reads {SA['pieces']['P01-ROOF']['texel_density_px_per_m']} px/m after step 7 "
-            f"({SB['pieces']['P01-ROOF']['texel_density_px_per_m']} before): the bend over P01-S adds "
-            f"{SA['pieces']['P01-ROOF']['area_m2'] - SB['pieces']['P01-ROOF']['area_m2']:.1f} m2 of surface ({SB['pieces']['P01-ROOF']['area_m2']} to "
-            f"{SA['pieces']['P01-ROOF']['area_m2']} m2) under the same 4096 px map, so it is 1.96x its 0% value, as P01-W has been since step 3. Each wall step bends "
-            "more of the rim."),
-    (7, 38, f"The builder's sky-hole circle (kit.json sky_hole, find_hole in plate01_tripo_kit.py) is found on a 0.2 m raster of the roof's vertices that starts "
-            f"at the roof's lowest x and y, so a bend that moves the roof's extremes moves the circle: at step 7 it moved from y {TB['kit_json_circle']['y']} to "
-            f"{TA['kit_json_circle']['y']} while the opening stayed the same ({TA['sky_hole_m2']} m2 in both kits by the trace's own count). The viewer places its "
-            "sky light, its card and the beam from that circle, so their shadows moved with it in every view. When the opening is warped to the painting's, find "
-            "it on a fixed grid (or from the trace's lid), so the lights follow the opening and not the raster."),
-    (7, 35, f"Since step 7 the fin's lower top lets the camera see past it onto gaps that were already open. {NS['new_px']} background pixels are new in "
-            f"{NS['views_with_new_px']} audit views (new_sky_traced.json): they leave the room at its east corner, past P01-FLOOR's rim at x "
-            f"{span(LF['x'])}, y {span(LF['y'])}, and past P01-SE's at x {span(LS['x'])}, y {span(LS['y'])}, with a "
-            f"few over the roof (U5) and past P01-E (W06N). The plate camera has {PV['void_only_after']} new void pixels, leaving the roof's cover under its "
-            f"cut-back south-east corner at x {min(o[0] for o in PVx)}-{max(o[0] for o in PVx)}, y {min(o[1] for o in PVx)}-{max(o[1] for o in PVx)} "
-            f"(plate_void_traced.json). With P01-S taken out of the kit before, all of these rays get out too "
-            f"({NS['rays_that_hit_nothing_in_the_kit_before_with_P01-S_taken_out']} and {PV['only_after_void_in_the_kit_before_with_P01-S_taken_out']}). "
-            "The one-pixel pinholes in W06N and in X043 of the 200 views are of the same kind. When the wall tops meet the roof, close these gaps and check "
-            "them again with make/new_sky_traced.py and make/plate_void_traced.py."),
-    (7, 37, f"The 200 random views (step 4's extra_shots.json) have {T2['now']['pinholes']} pinholes after step 7 ({T2['step_6']['pinholes']} at step 6, "
-            f"{T2['step_4']['pinholes']} at step 4): {T2['now']['pinholes_through_a_piece']} through a piece, {T2['now']['pinholes_between_pieces']} between "
-            f"pieces, {T2['now']['pinholes_at_a_surface_edge']} at a surface edge (trace_200_compare.json). In X174 the bend's west fade lowered the roof over "
-            f"P01-SW: the view's background shrank from {X174[0]:,} to {X174[1]['magenta_px']:,} px, and what is left of the gap between P01-ROOF and P01-SW "
-            f"is now {X174[1]['pinholes']} pinholes, of " + and_join([str(q['px']) for q in X174[1]['pinhole_list']]) + " px. When the ceiling is closed at "
-            "the edges, trace these views again and compare with make/trace200_compare.py."),
-    (7, 27, f"Of the {FS['triangles']:,} roof triangles the bend over P01-S turns over, {FS['seen_from_behind_from_any_view']} are seen from behind from some "
-            f"view (folds_seen.json). They lie where the roof comes down onto P01-SE's south back rim (x {rng(0)}, y {rng(1)}, z {rng(2)}), and the viewer, "
-            f"which draws the roof single-sided, does not draw them. Each covers at most {FS['seen_from_behind_area_on_screen_px_max']} px of a 1280 x 720 "
-            "frame (W12S), and a ray through every 2nd pixel of every view meets none of them (backfaces_in_view.json). When P01-S and P01-SE are bent to "
-            "meet, run make/folds_seen.py and make/backfaces_in_view.py there again."),
+    (8, 10, f"Since step 8 the roof's rim bend over P01-W (plate01_roof_bend.py) fades out over y {RW['span_along_m'][1]:.1f}-{RW['span_along_m'][1] + RW['fade_m']:.1f}, "
+            f"over P01-NW, and its face line runs onto P01-NW's top for {(FL['onto_the_neighbours_top'][0][1] - FL['onto_the_neighbours_top'][0][0]) * 100:.0f} cm at "
+            f"y {FL['onto_the_neighbours_top'][0][0]}-{FL['onto_the_neighbours_top'][0][1]} ({f1(FL['neighbours_top_m_min_max'][0])}-{f1(FL['neighbours_top_m_min_max'][1])} m high; "
+            f"kit.json rim_bent_onto['P01-W'].face_line). Next to P01-NW, at y {RD['edge_points_plan_y_m'][0]}-{RD['edge_points_plan_y_m'][1]}, the roof's notched west edge "
+            f"runs short of P01-W's face, and the bend's reach droop (rule 5) lowers the roof there by up to {f2(RD['droop_at_vertices_m_max'])} m. The west slot that the "
+            f"level leak rays leave through is over P01-NW's top: after step 8, {len(op)} rows of 0.25 m at y {op[0]['y']}-{op[-1]['y']} are open west of x 2.75, where "
+            f"P01-NW's top ({f2(min(r['wall_top_max_m'] for r in op))}-{f2(max(r['wall_top_max_m'] for r in op))} m) is {f2(min(r['open_band_m'] for r in op))}-"
+            f"{f2(max(r['open_band_m'] for r in op))} m below the roof's lowest underside (evidence/step_008/west_slot.json). When P01-NW comes down to true "
+            "proportions its own bend takes over the north fade and the slot: export again, then run make/sections.py at y 15.5-18, make/west_slot.py and the "
+            f"leak test (level rays given to P01-NW after step 8: {lv(LA, 'P01-NW')}; step 30)."),
+    (8, 12, f"Since step 8 the roof's rim bend over P01-W fades out over y {RW['span_along_m'][0] - RW['fade_m']:.1f}-{RW['span_along_m'][0]:.1f}, over P01-SW. "
+            f"Where the fade starts, P01-W's face-top cell at x {WS['cells_after'][0]['x']}, y {WS['cells_after'][0]['y']} has the roof's underside "
+            f"{f2(WS['cells_after'][0]['gap_m'])} m above its top (evidence/step_008/west_seal_cells.json). With the roof lowered over P01-SW by the fade, the share of "
+            f"P01-SW's inner wall cells that the roof meets within 0.25 m rose from {LB['roof_seal']['by_piece']['P01-SW']['meets_within_0_25m']} to "
+            f"{LA['roof_seal']['by_piece']['P01-SW']['meets_within_0_25m']} (leaks.json roof_seal.by_piece). When P01-SW comes down to true proportions, its own bend "
+            "takes over this stretch, as it will at P01-S's west fade (the step 7 note): export again, then check the sections at y 8-9 (make/sections.py) and "
+            "P01-W's cells there (make/west_seal_cells.py)."),
+    (8, 21, "The scorecard's seam figure is a plan measure: plate01_tripo_kit.seams counts the metres of the tile line where one side's fitted footprint is wall "
+            "and the other side's is open floor, on the grids the builder fits before it brings a wall to true proportions. So step 8 did not move it: "
+            f"P01-W|P01-NW reads {seam(SB, 'P01-W|P01-NW')} m before and {seam(SA, 'P01-W|P01-NW')} after (scorecard_*.json structure.seams_m). What step 8 did "
+            "change at that seam is the height: P01-W's top came down from 7.59 to 5.41 m, while P01-NW keeps its height until step 10, and the roof's bend over "
+            f"P01-W fades out over P01-NW (y {RW['span_along_m'][1]:.1f}-{RW['span_along_m'][1] + RW['fade_m']:.1f}). Read the seam, and the wall tops on both sides of "
+            "it, after step 10."),
+    (8, 25, f"As for the W|NW seam (step 21): the scorecard's seam measure is made on the plan footprints before the rescale, so P01-SW|P01-W reads "
+            f"{seam(SB, 'P01-SW|P01-W')} m before step 8 and {seam(SA, 'P01-SW|P01-W')} after. At that seam P01-W's top is now 5.41 m (7.59 before), P01-SW keeps "
+            f"its height until step 12, and the roof's bend over P01-W fades out over P01-SW (y {RW['span_along_m'][0] - RW['fade_m']:.1f}-{RW['span_along_m'][0]:.1f}). "
+            "Read the seam, and the wall tops on both sides of it, after step 12."),
+    (8, 30, f"Level leak rays went from {SB['structure']['level_leak_rays']} to {SA['structure']['level_leak_rays']} at step 8 (given to P01-NW {lv(LB, 'P01-NW')} -> "
+            f"{lv(LA, 'P01-NW')}, to P01-W {lv(LB, 'P01-W')} -> {lv(LA, 'P01-W')}). All of them leave through the west slot: they cross the room's outline at x "
+            f"{min(wgx)}-{max(wgx)}, y {min(wgy)}-{max(wgy)}, {min(wgz)}-{max(wgz)} m up (evidence/step_008/leaks_after.json wall_gaps). make/west_slot.py reads the "
+            f"slot row by row west of x 2.75 (west_slot.json): after step 8, {len(op)} rows of 0.25 m at y {op[0]['y']}-{op[-1]['y']} are open ({len(opb)} at y "
+            f"{opb[0]['y']}-{opb[-1]['y']} before), all over P01-NW's top ({f2(min(r['wall_top_max_m'] for r in op))}-{f2(max(r['wall_top_max_m'] for r in op))} m), "
+            f"under the roof's lowest underside ({f2(min(r['roof_underside_min_m'] for r in op))}-{f2(max(r['roof_underside_min_m'] for r in op))} m), open by "
+            f"{f2(min(r['open_band_m'] for r in op))}-{f2(max(r['open_band_m'] for r in op))} m. Step 10 lowers P01-NW's top and bends the roof onto it: run "
+            "make/west_slot.py and the leak test again then."),
+    (8, 32, "The leak test's roof seal (plate01_kit_leaks.py) takes every cell whose top is under 1.6 m for floor, outside the room as well as in it. So it counts "
+            "two cells of P01-W's top at x 0.625, y 14.875 and 15.125 (2 m behind the plan line, beside the foot of the wall's back face) as inner wall cells with "
+            f"no roof over them, before step 8 and after; and since step 8 it counts {fw['cells_only_after']} cells at x {fw['only_after_x_y_m'][0][0]}, y "
+            f"{fw['only_after_x_y_m'][1][0]}-{fw['only_after_x_y_m'][1][1]}, {fw['only_after_distance_from_the_room_outline_m_min_max'][0]} m outside the room at the "
+            f"foot of that back face, as floor without roof ({fw['the_leak_test_gives_m2_before_after'][0]} -> {fw['the_leak_test_gives_m2_before_after'][1]} m2): the "
+            "roof's rim now stops inside P01-W's back face. With the floor taken only inside the plan outline, no inner wall cell has no roof over it "
+            f"({inside['with_no_roof_over_them']} of {inside['inner_wall_cells']}; evidence/step_008/roof_seal_room.json, make/roof_seal_room.py). With the leak "
+            f"test's own rule, {lt['with_no_roof_over_them']} of {lt['inner_wall_cells']} inner wall cells ({LA['roof_seal']['no_roof_over_the_wall']:.3f}) have none "
+            "after step 8: " + ', '.join(f'{p} {n}' for n, p in by_nr) + ". When the seal is the target (at most 5%), say which floor rule it is measured with."),
+    (8, 33, "Since step 8 the roof's west side is bent down behind P01-W's face: the rim goes down the S into the wall's body and is let back out toward the "
+            "wall's back edge, stopping more than 0.1 m inside its back face (rules 6 and 7 of plate01_roof_bend.py). From outside (V_aerial; "
+            f"evidence/step_008/aerial_west_edge.jpg) the roof's top dips along its west edge. Of P01-W's {TW(WT['after'], 'cells')} top cells above 3 m (0.25 m "
+            f"grid), {nrW['no_roof_surface']} have no roof surface over or under them, under the roof's notch at x {f1(nrW['no_roof_surface_x_m'][0])}-"
+            f"{f1(nrW['no_roof_surface_x_m'][1])}, y {f1(nrW['no_roof_surface_y_m'][0])}-{f1(nrW['no_roof_surface_y_m'][1])} ({nrWb['no_roof_surface']} before), and "
+            f"{TW(WT['after'], 'roof_under_the_wall_top')} have the roof only below their top, inside the wall's body ({TW(WT['before'], 'roof_under_the_wall_top')} "
+            f"before; wall_top_cover.json). The bend turns {M['triangles_turned_over']} roof triangles over ({M['triangles_turned_over_in_the_room']} in the room) and "
+            f"folds {M['triangles_folded']}, none in the room; {FT['seen_from_behind_from_any_view']} of the turned-over ones are seen from behind from some view "
+            "(folds_seen.json). When the roof is made whole, give it a clean edge over P01-W's top, and close the notch."),
+    (8, 35, f"The scorecard's median wall-top gap went from {SB['structure']['median_wall_top_gap_m']} to {SA['structure']['median_wall_top_gap_m']} m at step 8. "
+            f"Along P01-W the leak test's rim measure reads a gap under the roof on {sum(map(gap, RA_))} of its {len(RA_)} samples ({sum(map(gap, RB_))} before; "
+            f"rim.by_piece 'P01-W' gap_under_roof_m {LB['rim']['by_piece']['P01-W']['gap_under_roof_m']} -> {LA['rim']['by_piece']['P01-W']['gap_under_roof_m']}). "
+            f"Where the plan line bulges round P01-W's ledges (y 7.98-11.0 and 14.95-15.44), the highest top within 0.6 m of the line is a ledge, "
+            f"{f1(min(s['wall_top'] for s in bulge))}-{f1(max(s['wall_top'] for s in bulge))} m high, under the room's ceiling; at y 11.16-14.75 the roof's "
+            f"underside on the line, or 0.5 m inside it, is {f2(min(gm))}-{f2(max(gm))} m above the face's top, where the S is still coming down. The bend's own "
+            f"measure finds the underside below the wall's top within 25 cm behind the face in all {M['face_columns']} columns. Of P01-W's inner wall cells, "
+            f"{ft['meet']} of the {ft['cells']} on the face's top meet the roof within 0.25 m, and {lg['meet']} of its {lg['cells']} ledge cells do (their gaps "
+            f"{lg['gap_m_p10_p50_p90'][0]}-{lg['gap_m_p10_p50_p90'][2]} m, p10-p90; evidence/step_008/west_seal_cells.json). The ledges are rock steps that stand in "
+            "the plan's room in front of the face, not the wall's top: when the wall tops are made to meet the roof, decide whether they count."),
+    (8, 37, f"The 200 random views (step 4's extra_shots.json) have {T2['now']['pinholes']} pinholes after step 8 ({T2['step_7']['pinholes']} at step 7, "
+            f"{T2['step_4']['pinholes']} at step 4): {T2['now']['pinholes_through_a_piece']} through a piece, {T2['now']['pinholes_between_pieces']} between pieces, "
+            f"{T2['now']['pinholes_at_a_surface_edge']} at a surface edge (evidence/step_008/trace_200_compare.json, make/trace200_compare.py). When the ceiling is "
+            "closed at the edges, trace these views again and compare."),
+    (8, 51, f"P01-ROOF's texel density reads {dens(SA, 'P01-ROOF')} px/m after step 8 ({dens(SB, 'P01-ROOF')} before, "
+            f"{dens(SA, 'P01-ROOF') / dens(S0, 'P01-ROOF'):.2f}x its 0% value): the bend over P01-W adds "
+            f"{TX['whole_roof']['area_m2_before_after'][1] - TX['whole_roof']['area_m2_before_after'][0]:.1f} m2 of surface "
+            f"({TX['whole_roof']['area_m2_before_after'][0]:,.1f} -> {TX['whole_roof']['area_m2_before_after'][1]:,.1f} m2) under the same map. Over the ceiling "
+            f"players see (the room, facing down) the density is {TX['in_the_room_facing_down']['texel_density_px_per_m_before_after'][0]} px/m before and "
+            f"{TX['in_the_room_facing_down']['texel_density_px_per_m_before_after'][1]} after; the added surface is on the roof's top and on its underside outside "
+            f"the room (evidence/step_008/roof_texels.json, make/roof_texels.py). P01-W reads {dens(SA, 'P01-W')} px/m ({dens(SB, 'P01-W')} before, "
+            f"{dens(SA, 'P01-W') / dens(S0, 'P01-W'):.2f}x its 0% value): its surface shrank from {SB['pieces']['P01-W']['area_m2']} to "
+            f"{SA['pieces']['P01-W']['area_m2']} m2 with its height."),
+    (8, 96, f"Headroom since step 8 (evidence/step_008/headroom.json, make/headroom.py): reachable cells under 2.1 m {HC['reachable_cells_under_2_1_m_before']} -> "
+            f"{HC['reachable_cells_under_2_1_m_after']}. Over the {HC['cells']} reachable cells whose headroom changed ({HC['lower_after']} lower), the lowest is "
+            f"{HC['headroom_after_m_min']} m at x {HC['lowest_at_x_y_before_after_m'][0]}, y {HC['lowest_at_x_y_before_after_m'][1]}, under the roof's bent rim "
+            f"({HC['lowest_at_x_y_before_after_m'][2]} m before). On the render walk grid {NL['cells']} cells (x {NL['x'][0]}-{NL['x'][1]}, y {NL['y'][0]}-{NL['y'][1]}) "
+            "are no longer reachable: they lie under an overhang of P01-W's ledge in the south bulge, which came down with the wall to under the walk grid's 1.8 m "
+            f"of headroom, so the grid reads the ledge's top ({NL['ground_m_min_p50_max'][0]}-{NL['ground_m_min_p50_max'][2]} m) as their ground (route.json). "
+            f"{NR['cells']} cells (x {NR['x'][0]}-{NR['x'][1]}, y {NR['y'][0]}-{NR['y'][1]}) became reachable: P01-W's lowest ledges, "
+            f"{NR['ground_m_min_p50_max'][0]}-{NR['ground_m_min_p50_max'][2]} m high. Re-measure at each wall step."),
 ]
 r = R.load(); have = {(c['from_step'], c['for_step'], c['note']) for c in r['carried']}; n = 0
 for f, t, note in notes:

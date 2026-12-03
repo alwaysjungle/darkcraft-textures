@@ -196,8 +196,8 @@
    "wall_top_max_m": 5.4,
    "its_piece": "P01-W",
    "at_x": 2.375,
-   "roof_underside_min_m": 3.89,
-   "open_band_m": -1.51
+   "roof_underside_min_m": 3.91,
+   "open_band_m": -1.49
   },
   {
    "y": 14.875,

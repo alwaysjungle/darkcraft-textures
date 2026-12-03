@@ -8,7 +8,7 @@
   },
   "P01-DRESSING": {
    "sha1_before": "511213132a5c0ab86754b0be5447dfc13bfac72f",
-   "sha1_after": "82fca7485edc27abc541044a3e1e3d04be60f05c",
+   "sha1_after": "1184e8f5e4f1f0a62c4c7cb2a74313515984f077",
    "byte_identical": false,
    "vertices_before_after": [
     53756,
@@ -44,6 +44,9 @@
      "C3 candle stub.001",
      "C3 candle stub.002",
      "C3 candle stub.003",
+     "W1 brass peg",
+     "W1 brass peg.001",
+     "W1 brass peg.002",
      "W1 brass peg.003",
      "W1 brass peg.004",
      "W1 brass peg.005",
@@ -90,7 +93,7 @@
      },
      "TANGENT": {
       "vertices_compared": 28152,
-      "vertices_differing": 8,
+      "vertices_differing": 3,
       "corners_compared": 0,
       "corners_differing": 0,
       "max_abs_difference": 0.0001,
@@ -98,7 +101,7 @@
      },
      "TEXCOORD_0": {
       "vertices_compared": 28152,
-      "vertices_differing": 21,
+      "vertices_differing": 19,
       "corners_compared": 0,
       "corners_differing": 0,
       "max_abs_difference": 5.96e-08,
@@ -122,7 +125,7 @@
      },
      "TEXCOORD_1": {
       "vertices_compared": 230,
-      "vertices_differing": 5,
+      "vertices_differing": 9,
       "corners_compared": 0,
       "corners_differing": 0,
       "max_abs_difference": 5.96e-08,
@@ -138,59 +141,8 @@
   },
   "P01-FLOOR": {
    "sha1_before": "fb31d5fd6ecc10e1e41fd9dec2b08f7251db89a3",
-   "sha1_after": "efdfc3e3a4431dd30387031af0ba45fcb17a1b1e",
-   "byte_identical": false,
-   "vertices_before_after": [
-    55668,
-    55668
-   ],
-   "triangles_before_after": [
-    98518,
-    98518
-   ],
-   "uv_sets_before_after": [
-    [
-     "TEXCOORD_0"
-    ],
-    [
-     "TEXCOORD_0"
-    ]
-   ],
-   "corners_moved_over_0_1_mm": 0,
-   "positions_moved_over_0_1_mm": 0,
-   "moved_m_p50_p99_max": null,
-   "other_data": {
-    "json_apart_from_the_buffer_layout_and_accessors_identical": true,
-    "json_parts_that_differ": [],
-    "images": 3,
-    "images_byte_identical": 3,
-    "attributes": {
-     "NORMAL": {
-      "vertices_compared": 55668,
-      "vertices_differing": 0,
-      "corners_compared": 0,
-      "corners_differing": 0,
-      "max_abs_difference": 0.0,
-      "primitives_not_comparable": 0
-     },
-     "TANGENT": {
-      "vertices_compared": 55668,
-      "vertices_differing": 1,
-      "corners_compared": 0,
-      "corners_differing": 0,
-      "max_abs_difference": 0.0001,
-      "primitives_not_comparable": 0
-     },
-     "TEXCOORD_0": {
-      "vertices_compared": 55668,
-      "vertices_differing": 0,
-      "corners_compared": 0,
-      "corners_differing": 0,
-      "max_abs_difference": 0.0,
-      "primitives_not_comparable": 0
-     }
-    }
-   }
+   "sha1_after": "fb31d5fd6ecc10e1e41fd9dec2b08f7251db89a3",
+   "byte_identical": true
   },
   "P01-N": {
    "sha1_before": "bf9c068432daa82ca6850821aa03668968ed9928",
@@ -209,11 +161,11 @@
   },
   "P01-ROOF": {
    "sha1_before": "65c7df9425c54ddb609657cc737cb30353ad2d60",
-   "sha1_after": "7a8b7a44b3b74f6ebe2f6493b0968296415e7eb0",
+   "sha1_after": "a64e05af659e197a77277e1ef0d679bd394d1178",
    "byte_identical": false,
    "vertices_before_after": [
     54350,
-    54340
+    54345
    ],
    "triangles_before_after": [
     94662,
@@ -231,8 +183,8 @@
    "positions_moved_over_0_1_mm": 5826,
    "moved_m_p50_p99_max": [
     1.176,
-    2.8836,
-    2.9747
+    2.8901,
+    2.9931
    ],
    "moved_plan_extent_m": {
     "x": [
@@ -258,7 +210,7 @@
       "vertices_compared": 0,
       "vertices_differing": 0,
       "corners_compared": 283986,
-      "corners_differing": 44417,
+      "corners_differing": 43539,
       "max_abs_difference": 1.74,
       "primitives_not_comparable": 0
      },
@@ -266,7 +218,7 @@
       "vertices_compared": 0,
       "vertices_differing": 0,
       "corners_compared": 283986,
-      "corners_differing": 44252,
+      "corners_differing": 43369,
       "max_abs_difference": 2.0,
       "primitives_not_comparable": 0
      },
@@ -387,6 +339,7 @@
  "identical": [
   "P01-C",
   "P01-E",
+  "P01-FLOOR",
   "P01-N",
   "P01-NE",
   "P01-NW",
@@ -396,7 +349,6 @@
  ],
  "changed": [
   "P01-DRESSING",
-  "P01-FLOOR",
   "P01-ROOF",
   "P01-W"
  ]

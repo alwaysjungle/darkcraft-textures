@@ -12,11 +12,11 @@
   ]
  ],
  "cells_roofed_before": 33618,
- "cells_roofed_after": 32948,
+ "cells_roofed_after": 32424,
  "cells_roofed_after_not_before": 0,
  "their_farthest_from_the_roof_before_m": 0.0,
- "cells_roofed_before_not_after": 670,
- "their_area_m2": 1.68,
+ "cells_roofed_before_not_after": 1194,
+ "their_area_m2": 2.99,
  "westmost_roofed_x_m_by_1_m_band_of_y": {
   "6_to_7": {
    "before": 0.38,
@@ -32,27 +32,27 @@
   },
   "9_to_10": {
    "before": 0.28,
-   "after": 0.43
+   "after": 0.53
   },
   "10_to_11": {
    "before": 0.23,
-   "after": 0.23
+   "after": 0.53
   },
   "11_to_12": {
    "before": 0.28,
-   "after": 0.28
+   "after": 0.53
   },
   "12_to_13": {
    "before": 0.23,
-   "after": 0.23
+   "after": 0.58
   },
   "13_to_14": {
    "before": 0.18,
-   "after": 0.18
+   "after": 0.58
   },
   "14_to_15": {
    "before": 0.23,
-   "after": 0.23
+   "after": 0.58
   },
   "15_to_16": {
    "before": 1.03,

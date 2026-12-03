@@ -18,6 +18,9 @@ floor. Reported per kit, overall and per piece:
    each kit, the floor cells it touches (their tops) and their distance from the room outline (negative inside);
 4. the roof over each true-proportion wall's top (P01-N, P01-S, P01-W: every cell of the piece's top above 3 m): cells with a roof
    surface above the top, cells with roof only below the top (the roof's rim inside the wall's body), and cells with no roof surface.
+5. the leak test's "floor without roof" (its floor cells with no P01-ROOF surface over them, in m2), made again here, inside and outside
+   the room outline; and every cell that is floor without roof in one kit and not in the other: its place, piece, top and roof in each
+   kit, and its distance from the room outline.
 A map (OUT.png): the west side of the grid, x 0-6, y 5-20, after this step: inner wall cells by their roof, the floor cells (inside or
 outside the room outline), the room outline, and the cells that changed.
     python3 roof_seal_room.py KIT_BEFORE KIT_AFTER LEAKS_BEFORE.json LEAKS_AFTER.json OUT.json OUT.png
@@ -89,6 +92,9 @@ def kit(kit_dir, leaks_path):
                                    'by_piece_inner_cells_and_no_roof_share': {p: [v['inner_wall_cells'], v['no_roof_over_the_wall']] for p, v in L['by_piece'].items()}},
            'made_again_here': {k: counts(sel, UND, OWN) for k, sel in R.items()},
            'the_roof_over_each_true_proportion_walls_top': {p: cover(TOP, UND, RTOP, OWN, p) for p in TRUE_WALLS}}
+    nf = FLO & np.isnan(UND)
+    out['floor_without_roof'] = {'the_leak_test_gives_m2': L['floor_without_roof_m2'], 'cells': int(nf.sum()), 'm2': round(float(nf.sum() * C4 * C4), 2),
+                                 'cells_inside_the_room_outline': int((nf & (DIST <= 0)).sum()), 'cells_outside_it': int((nf & (DIST > 0)).sum())}
     return out, (TOP, UND, OWN, FLO, R)
 
 
@@ -118,6 +124,22 @@ def main():
         'their_floor_cells_top_m_min_max': [min(f[2] for c in gone for f in c['floor_cells_it_touches_x_y_top_distance_from_the_outline']['after']),
                                             max(f[2] for c in gone for f in c['floor_cells_it_touches_x_y_top_distance_from_the_outline']['after'])] if gone else None,
         'cells_that_gained_a_roof': len(rep['inner_wall_cells_whose_roof_changed']['none_before_roof_after'])}
+    NFb, NFa = FLOb & np.isnan(UNDb), FLOa & np.isnan(UNDa); fc = []
+    v_ = lambda A, j, i: None if np.isnan(A[j, i]) else round(float(A[j, i]), 2)
+    for j, i in zip(*np.nonzero(NFb != NFa)):
+        fc.append({'x': float(X[j, i]), 'y': float(Y[j, i]), 'floor_without_roof': {'before': bool(NFb[j, i]), 'after': bool(NFa[j, i])},
+                   'piece': {'before': OWNb[j, i], 'after': OWNa[j, i]}, 'top_m': {'before': v_(TOPb, j, i), 'after': v_(TOPa, j, i)},
+                   'roof_m': {'before': v_(UNDb, j, i), 'after': v_(UNDa, j, i)}, 'distance_from_the_room_outline_m': round(float(DIST[j, i]), 2)})
+    rep['floor_cells_without_roof_that_changed'] = fc
+    new_, old_ = [c for c in fc if c['floor_without_roof']['after']], [c for c in fc if c['floor_without_roof']['before']]
+    ext = lambda L_, k: [min(c[k] for c in L_), max(c[k] for c in L_)] if L_ else None
+    rep['summary']['floor_without_roof'] = {
+        'cells_before_after': [int(NFb.sum()), int(NFa.sum())], 'm2_before_after': [round(float(NFb.sum() * C4 * C4), 2), round(float(NFa.sum() * C4 * C4), 2)],
+        'the_leak_test_gives_m2_before_after': [rb['floor_without_roof']['the_leak_test_gives_m2'], ra['floor_without_roof']['the_leak_test_gives_m2']],
+        'cells_only_after': len(new_), 'cells_only_before': len(old_),
+        'only_after_x_y_m': [ext(new_, 'x'), ext(new_, 'y')], 'only_after_distance_from_the_room_outline_m_min_max': ext(new_, 'distance_from_the_room_outline_m'),
+        'only_after_pieces': sorted({c['piece']['after'] for c in new_}),
+        'only_before_x_y_m': [ext(old_, 'x'), ext(old_, 'y')], 'only_before_distance_from_the_room_outline_m_min_max': ext(old_, 'distance_from_the_room_outline_m')}
     json.dump(rep, open(dest, 'w'), indent=1)
     print(json.dumps(rep['summary'], indent=1))
     for t in ('before', 'after'):

@@ -96,14 +96,14 @@
  "after": {
   "all": {
    "floor_cells": 4898,
-   "with_roof_over_them": 4504,
+   "with_roof_over_them": 4500,
    "ceiling_m_p1_p50": [
-    5.9,
+    6.02,
     6.95
    ],
    "ceiling_m_min": 3.018,
    "under_6_m": {
-    "cells": 48,
+    "cells": 44,
     "x_m": [
      0.375,
      17.125
@@ -124,7 +124,7 @@
     "P01-NW": 3,
     "P01-S": 1,
     "P01-SW": 1,
-    "P01-W": 8
+    "P01-W": 4
    }
   },
   "inside_the_plan_outline": {
@@ -157,14 +157,14 @@
   },
   "outside_it": {
    "floor_cells": 713,
-   "with_roof_over_them": 605,
+   "with_roof_over_them": 601,
    "ceiling_m_p1_p50": [
-    4.78,
-    6.84
+    4.99,
+    6.85
    ],
    "ceiling_m_min": 3.018,
    "under_6_m": {
-    "cells": 35,
+    "cells": 31,
     "x_m": [
      0.375,
      17.125
@@ -184,7 +184,7 @@
     "P01-NE": 6,
     "P01-NW": 3,
     "P01-SW": 1,
-    "P01-W": 8
+    "P01-W": 4
    }
   }
  },
@@ -246,21 +246,21 @@
      -0.02
     ],
     "ceiling_before_m_min": 6.421,
-    "ceiling_after_m_min": 3.824,
+    "ceiling_after_m_min": 5.245,
     "moved_m_min_max": [
-     -2.84,
+     -1.479,
      -0.012
     ],
     "roof_over_them_before_after": [
      35,
-     35
+     31
     ]
    }
   },
   "floor_cells_under_6_m_after_and_not_before": {
    "inside_the_plan_outline": null,
    "outside_it": {
-    "cells": 10,
+    "cells": 6,
     "x_m": [
      0.375,
      2.625
@@ -284,28 +284,12 @@
      -0.1
     ],
     [
-     0.375,
-     13.375,
-     3.933,
-     6.657,
-     -0.756,
-     -2.36
-    ],
-    [
      2.625,
      13.375,
      5.852,
      6.708,
      1.088,
      -0.11
-    ],
-    [
-     0.375,
-     13.625,
-     3.885,
-     6.662,
-     -0.729,
-     -2.36
     ],
     [
      2.625,
@@ -316,28 +300,12 @@
      -0.11
     ],
     [
-     0.375,
-     13.875,
-     3.824,
-     6.664,
-     -0.909,
-     -2.36
-    ],
-    [
      2.625,
      13.875,
      5.696,
      6.758,
      1.16,
      -0.11
-    ],
-    [
-     0.375,
-     14.125,
-     3.88,
-     6.671,
-     -0.975,
-     -2.36
     ],
     [
      0.375,

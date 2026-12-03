@@ -38,7 +38,7 @@
 - **The roof's rim is bent down onto it**, with steps 6 and 7's S (`plate01_roof_bend.py`), and two new rules this wall needed:
   - **the reach droop.** Where the roof's notched edge runs out of underside before the face's drop (y 15.12-15.67), the roof droops the rest of the way down: at most 0.53 m.
   - **the rim let back out.** Behind P01-W's face, the rim that the S pulled in goes back toward where it ended before the bend. P01-W's top runs 2-2.5 m back from its face to the kit's west edge, and the plain bend left the back of it bare. That plain bend was built and measured first and not kept: the builder's seal read 0.232 of wall faces with no roof over them (0.202 before).
-  - **the let-back held inside the wall's back face.** Let back freely, the rim's end came out of P01-W's back face, outside the level: up to 0.2 m past it, 3.7-4.3 m up, along y 10.1-14.2 (0.61 m² of roof in open air behind the wall). That build was not kept. Now every vertex let back stops inside the wall's body. ⟪P:hold_short⟫
+  - **the let-back held inside the wall's back face.** Let back freely, the rim's end came out of P01-W's back face, outside the level: up to 0.2 m past it, 3.7-4.3 m up, along y 10.1-14.2 (0.61 m² of roof in open air behind the wall). That build was not kept. Now a vertex let back that has wall at its height outward stops more than 0.1 m short of where the wall's body ends, and none of the roof stands past the back face: over y 9-15 its westmost point is 0.05-0.15 m inside it (C2d).
   - At P01-W's face the roof comes down 1.62 m (median). In every one of the 148 face columns, the roof's underside reaches at least 0.29 m *below* the wall's top (0.73 m at the median) within 25 cm behind the face.
   - The ceiling 1.5 m or more in from the wall line: its lowest point is 6.24 m before and after (the plan asks for 6 m). Inside the plan outline, the builder's grid has the same 13 floor cells under 6 m before and after (`ceiling_over_floor.json`).
   - 34 roof triangles fold, none in the room and none within 0.6 m of it. ⟪P:folds⟫
@@ -107,15 +107,16 @@
    - **The room height:**
      - The bend begins at most 1.38 m in front of the face (`hinge_in_front_of_face_m_max` 1.377).
      - Over the 10,786 cells 1.5 m or more in from the plan wall line, the ceiling's lowest point is 6.24 m before and after (p1 6.45 both). 1,488 of those cells have no roof over them in both kits: the sky hole and the openings. The plan asks for at least 6 m (`measure.ceiling_1_5_m_or_more_in_from_the_wall_line`).
-     - The builder's own "ceiling over the floor" (`kit.json` `seated_on_walls.after_true_walls`, the kit README's table) reads p1 6.2 → **5.9** m. `make/ceiling_over_floor.py` makes it again and splits it at the plan outline (`ceiling_over_floor.json`):
+     - The builder's own "ceiling over the floor" (`kit.json` `seated_on_walls.after_true_walls`, the kit README's table) reads p1 6.20 → **6.02** m. `make/ceiling_over_floor.py` makes it again and splits it at the plan outline (`ceiling_over_floor.json`):
 
        | Floor cells (0.25 m grid) | Before: cells, ceiling p1/p50 (m) | After | Under 6 m, before → after |
        |---|---|---|---|
        | Inside the plan outline | 4,180; 6.28/6.97 | 4,185; **6.23/6.96** | 13 → **13**, the same cells (x 10.1-13.4, y 3.6-3.9, by P01-S) |
-       | Outside it | 710; 4.99/6.87 | 713; 4.78/6.84 | 25 → 35 |
-       | All (the builder's figure) | 4,890; 6.20/6.96 | 4,898; 5.90/6.95 | 38 → 48 |
+       | Outside it | 710; 4.99/6.87 | 713; 4.99/6.85 | 25 → 31 |
+       | All (the builder's figure) | 4,890; 6.20/6.96 | 4,898; 6.02/6.95 | 38 → 44 |
 
-       - The 10 new cells under 6 m are all outside the outline, 0.10-2.58 m behind the plan line: four at x 2.63 (y 13.1-13.9), on P01-W's lowest ledge between the plan line and the face, at 5.70-5.86 m; six at x 0.38, at the foot of P01-W's back face, below the room's floor (C2).
+       - The 6 new cells under 6 m are all outside the outline, 0.10-2.58 m behind the plan line: four at x 2.63 (y 13.1-13.9), on P01-W's lowest ledge between the plan line and the face, at 5.70-5.86 m; two at x 0.38, y 17.6-17.9, where the highest surface is P01-NW's rock below the room's floor (−1.16 and −1.03 m), at 5.25 and 5.81 m, in the bend's north fade.
+       - Four floor cells outside the outline lost the roof over them (602 → 601 with a roof, of 710 → 713): at x 0.38, y 13.4-14.1, at the foot of P01-W's back face. The rim now stops inside that face (C2, C2d).
        - Inside the outline, 221 floor cells' ceiling moved by more than 1 cm, all down, at x 2.6-5.6, up to 2.58 m in from the line. The lowest is 6.015 m after.
    - **Turned and folded triangles** (the measure's words, above):
      - 12,018 roof triangles moved. 111 of them are turned over, 1 of those in the room (83 and 1 in the first build: rule 7 presses the rim's end into its last 0.1 m inside the wall's body, where the vertices come close together).
@@ -153,7 +154,7 @@
   - Measured as the viewer draws them (in kit space), the shading normals fit the new triangles about as well as the old ones fitted the old.
   - Angle between each corner's normal and its triangle, p50/p90/p99: 13.47/50.66/92.64° before, 14.51/50.50/93.45° after. Corners over 90°: 1.19% and 1.20%; over 60°: 6.69% and 6.35%.
   - The old normals drawn on the new shape: 14.90/50.37/93.49°, over 90° 1.21%. The recompute fits better at the median and the tail, and a little worse at p90.
-  - P01-ROOF: 7.77/33.62/71.38° before, 8.00/34.05/73.38° after.
+  - P01-ROOF: 7.77/33.62/71.38° before, 7.95/33.97/73.69° after.
 
 ### C2. Wall faces with no roof over them (`leaks_before.json`, `leaks_after.json`: `roof_seal`)
 
@@ -175,16 +176,18 @@
 
   | P01-W's inner cells | Before: cells, meet, gap p10/p50/p90 (m) | After |
   |---|---|---|
-  | Face top | 12; 10 meet (2 no roof); −0.83/−0.81/−0.38 | 16; 11 meet (2 no roof); **−1.44/−1.16/0.27** |
+  | Face top | 12; 10 meet (2 no roof); −0.83/−0.81/−0.38 | 16; 11 meet (2 no roof); **−1.45/−1.19/0.27** |
   | Ledge | 11; 2 meet; 0.13/2.56/3.45 | 11; 0 meet; 0.55/2.13/3.42 |
 
   - **New inner cells.** Lowering the wall dropped some of its lowest ledges under the floor rule's 1.6 m, so the cells beside them became inner wall cells: 8 are inner cells only after (5 ledges at y 12.1-12.6, 3 face-top cells at x 2.375, y 12.9-14.1). 4 ledges are inner cells only before.
   - **Three cells met before and not after.** Two ledge cells at x 2.375, y 13.1-13.4: their tops were stretched to 6.59-6.65 m, within 0.10-0.13 m of the flat roof. They are now 4.70-4.74 m, 0.65 m below the face's top beside them, and the roof over them is 0.50-0.55 m higher. One face-top cell, at x 2.625, y 14.125: its gap is 0.267 m, 1.7 cm over the limit.
-  - **On the face's top, the roof comes down lower than before:** its median gap went from −0.81 to −1.16 m. Of the 16 face-top cells, 11 meet, 2 are the back-face cells above, and 3 have gaps of 0.27-0.51 m: at (2.125, 8.125), at the span's south end, where the bend starts to fade (0.51 m; 0.62 m before, as a ledge under the stretched top); and at (2.375, 12.875) and (2.625, 14.125), on the face's front edge, where the S is still coming down (0.28 and 0.27 m). The bend's own measure, at its face line, finds the underside below the wall's top within 25 cm behind the face in all 148 columns (What this step did, 2).
+  - **On the face's top, the roof comes down lower than before:** its median gap went from −0.81 to −1.19 m. Of the 16 face-top cells, 11 meet, 2 are the back-face cells above, and 3 have gaps of 0.27-0.51 m: at (2.125, 8.125), at the span's south end, where the bend starts to fade (0.51 m; 0.62 m before, as a ledge under the stretched top); and at (2.375, 12.875) and (2.625, 14.125), on the face's front edge, where the S is still coming down (0.28 and 0.27 m). The bend's own measure, at its face line, finds the underside below the wall's top within 25 cm behind the face in all 148 columns (What this step did, 2).
   - "Meets within 0.25 m" is not in this step's acceptance. It is the same kind of measure as the scorecard's median wall-top gap, which went from 0.37 to **0.29** m (step 35's).
 - **Other `roof_seal` figures.**
   - Overall, the gap at the walls (p10/p50/p90) went from −0.83/0.37/2.60 m to −0.99/0.29/2.60 m.
-  - The floor without roof is 24.6 m² before and after, and the sky hole 17.3 m² before and after.
+  - The floor without roof went from 24.6 to 24.9 m². The 4 more cells are at x 0.375, y 13.4-14.1, 2.35 m outside the room outline, where the highest surface is the foot of P01-W's back face (−0.73 to −0.97 m, below the room's floor). The flat roof covered them before; the bent rim now stops inside the back face (rule 7), so they have none. No other floor cell gained or lost its roof (`roof_seal_room.json` `floor_cells_without_roof_that_changed`).
+  - The sky hole is 17.3 m² before and after.
+  - The underside's slope, fitted over the inner wall cells, went from −0.024 to +0.023 m per m eastward (−0.034 northward in both): with the rim down over P01-W, the underside at the walls is now lowest on the west. Its tilt is 2.4° in both (`underside_slope_m_per_m_east_north`, `underside_tilt_at_the_walls_deg`).
 - **Maps:** `roof_seal_map_before.png` and `roof_seal_map_after.png`, as the leak tool draws them, and `roof_seal_room.png` (the west side, after, with the room outline).
 
 #### C2b. The rim measure's "gap under the roof", and the dense seal test
@@ -219,7 +222,7 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 - **Over the face's top, x 2 and over, the roof is over every cell**, before and after.
 - Behind it, the S brings the rim down into the wall's body, so more cells have the roof only below their top. Those cells are covered by the wall's own rock; seen from above, the roof's rim stops inside it.
 - **The 15 cells with no roof surface** are at x 0.6-1.4, y 14.9-15.6, under the roof's notch (11 before, the same place). They are 1.18-2.08 m behind the plan line, outside the room.
-- **The roof's plan reach** (`make/roof_reach.py`, a 5 cm raster of the roof seen from above over x −3 to 6, y 5 to 20): no cell is roofed only after; 670 cells (1.68 m²) are roofed only before. The roof's westmost edge moved in only at y 7-10 and 16-17, by at most 0.5 m (at y 8-9, from x 0.33 to 0.83), all behind P01-W's face.
+- **The roof's plan reach** (`make/roof_reach.py`, a 5 cm raster of the roof seen from above over x −3 to 6, y 5 to 20): no cell is roofed only after; 1,194 cells (2.99 m²) are roofed only before. The roof's westmost edge moved in at y 7-15, by 0.15-0.5 m (the most at y 8-9, from x 0.33 to 0.83; at y 9-15 it now ends at x 0.53-0.58, inside P01-W's back face: C2d), and at y 16-17 by 0.05 m. All of it is behind P01-W's face.
 - **Sections** across the west wall (`sections.png`, `make/sections.py`): ⟪P:sections⟫
 
 #### C2d. No roof through P01-W's back face (`roof_behind_west_wall.json`, rule 7)
@@ -230,9 +233,22 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 |---|---|---|
 | Before | 0 | (the roof was a level lid over the wall's top, 6.6-7.7 m up) |
 | The first build (rule 6 unheld, `3411216`; `roof_behind_west_wall_first_build.json`) | 244 with no wall in their line, 21 under rock | x 0.225-0.425, y 10.1-14.2, z 3.71-4.32: out through the back face |
-| After (rule 7) | ⟪P:c2d_after⟫ | ⟪P:c2d_where⟫ |
+| After (rule 7) | **0** with no wall in their line; 8 under rock (0.02 m²), the same 8 as in the first build | None past the back face. The 8 under rock: x 1.33-1.98 at y 8.1-8.2, 9.9 and 15.7, z 4.76-5.92 |
 
-⟪P:c2d_notes⟫
+- **Where the rim's end stops** (`westmost_by_1_m_band_of_y`: per 1 m band of y, the roof's westmost crossing, and P01-W's westmost crossing at that height):
+
+  | y (m) | Before: roof's westmost x (its height) | First build | After | P01-W's westmost x at that height, after |
+  |---|---|---|---|---|
+  | 9-10 | 0.325 (6.6 m) | 0.425 (3.9 m) | **0.575** (3.9-4.2 m) | 0.425 |
+  | 10-11 | 0.275 (6.6 m) | 0.275 (3.7 m) | **0.525** (3.8-4.0 m) | 0.425 |
+  | 11-12 | 0.275 (6.6-6.7 m) | 0.275 (3.8-3.9 m) | **0.525** (3.8-3.9 m) | 0.475 |
+  | 12-13 | 0.225 (6.7 m) | 0.275 (4.0 m) | **0.575** (3.9-4.2 m) | 0.475 |
+  | 13-14 | 0.225 (6.7-6.9 m) | 0.225 (3.9-4.1 m) | **0.575** (3.9-4.2 m) | 0.475 |
+  | 14-15 | 0.225 (6.8 m) | 0.225 (3.8 m) | **0.575** (3.8-4.1 m) | 0.475 |
+
+  - Before the step the roof was a level lid 6.6-6.9 m up, over the wall's top and past its back edge. In the first build the rim's end, 3.7-4.1 m up, came out 0.15-0.25 m past the back face at y 10-15. After, it stops 0.05-0.15 m inside it (the grid is 5 cm). At y 8-9 and 15-16 the westmost crossing is at x 0.825 and 1.075, in both builds.
+- **The 8 cells under rock** are at the same places in the first build, 1.3-2.0 m behind the face line: parts of the S's steep run that pass through hollows with rock above them. Rule 7 moved no position east of x 1.21 (`rule7_moves.json`), so it did not make them.
+- **Over the wall's top** behind the face, 913 cells (2.28 m²) of roof surface lie above every wall crossing in their line, at 4.39-6.80 m: the rim over the top of the wall's back part (975 cells, down to 3.77 m, in the first build).
 
 ### C3. Upward leak rays (`leaks_*.json`, `leaks_same_origins.json`)
 
@@ -300,14 +316,13 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 
 **The GLBs** (`same_shape.json`, `make/same_shape8.py`).
 
-- **Byte-identical:** 8 of the 12 pieces: P01-C, P01-E, P01-N, P01-NE, P01-NW, P01-S, P01-SE, P01-SW.
+- **Byte-identical:** 9 of the 12 pieces: P01-C, P01-E, P01-FLOOR, P01-N, P01-NE, P01-NW, P01-S, P01-SE, P01-SW.
 - **P01-W:** see C1.
 - **P01-ROOF:**
-  - Its 94,662 triangles are kept, with UVs identical at all 283,986 corners and the three images byte-identical. The glTF JSON is the same apart from buffer layout. The export splits its vertices a little differently (54,350 → 54,340), where the new normals differ across a corner.
-  - 5,826 positions moved, by 1.18 m at the median, 2.88 m at p99 and 2.97 m at most, all within x 0.06-5.82 and y 5.28-18.72.
-  - Its normals were made again where it bent: 44,417 corners differ (`normals_fit.json`, C1).
-- **P01-DRESSING:** none of its 67 primitives moved. 39 have the same vertices with their triangles listed in another order by the export; the other 28 are identical.
-- **P01-FLOOR:** no position, normal or UV changed. The tangent of 1 of its 55,668 vertices differs by 0.0001, the exporter's rounding.
+  - Its 94,662 triangles are kept, with UVs identical at all 283,986 corners and the three images byte-identical. The glTF JSON is the same apart from buffer layout. The export splits its vertices a little differently (54,350 → 54,345), where the new normals differ across a corner.
+  - 5,826 positions moved, by 1.18 m at the median, 2.89 m at p99 and 2.99 m at most, all within x 0.06-5.82 and y 5.28-18.72.
+  - Its normals were made again where it bent: 43,539 corners differ (`normals_fit.json`, C1).
+- **P01-DRESSING:** none of its 67 primitives moved. 42 have the same vertices with their triangles listed in another order by the export; the other 25 are identical. A few UVs and tangents differ by the exporter's rounding only (at most 6·10⁻⁸ and 0.0001).
 
 **`kit.json`** records the new `scale_xyz` and `true_proportions` of P01-W and the bend (`roof_bend_record.json`). Its sky-hole circle did not move: (11.76, 11.63), r 2.35, top 9.27, in both kits. ⟪P:skyhole_trace⟫
 
@@ -321,11 +336,11 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 |---|---|---|
 | **In the room, facing down (the ceiling players see)** | 377.25 → 377.45 | **97.8 → 97.8** |
 | In the room, facing up (the roof's top) | 358.11 → 370.20 | 93.6 → 92.0 |
-| Outside the room, facing down | 203.01 → 218.07 | 99.2 → 95.7 |
-| Outside the room, facing up | 215.45 → 223.06 | 95.6 → 94.0 |
-| Whole roof (the scorecard) | 1,153.81 → 1,188.79 | 96.4 → 94.9 (scorecard 96 → 95) |
+| Outside the room, facing down | 203.01 → 216.71 | 99.2 → 96.0 |
+| Outside the room, facing up | 215.45 → 222.24 | 95.6 → 94.2 |
+| Whole roof (the scorecard) | 1,153.81 → 1,186.61 | 96.4 → 95.0 (scorecard 96 → 95) |
 
-- Of the 35.0 m² the bend adds, 0.2 m² is on the ceiling over the room. The rest is on the roof's top (12.1 m² over the room's plan, 7.6 m² outside it) and on its underside outside the room (15.1 m²: the S's steep run behind the face line, and the rim let back out). The ceiling over the room keeps its density.
+- Of the 32.8 m² the bend adds, 0.2 m² is on the ceiling over the room. The rest is on the roof's top (12.1 m² over the room's plan, 6.8 m² outside it) and on its underside outside the room (13.7 m²: the S's steep run behind the face line, and the rim let back out). The ceiling over the room keeps its density.
 
 **The frames** (`frames_changed.json`, `changed_views_colour.jpg`, `pieces_changed.jpg`). The same 144 views and 4 presets were captured before and after.
 
@@ -352,11 +367,14 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 - Every base colour is unchanged: 4096 px, and 8192 for the floor. The changed GLBs' images are byte-identical (`same_shape.json`).
 - Texel density against the 0% scorecard (`../../scorecard_baseline.json`) moved only on the two reshaped pieces:
   - **P01-W:** 84 → 183 px/m (2.18×; 165 = 1.96× before this step). Its surface shrank from 378.7 to 307.8 m².
-  - **P01-ROOF:** 49 → 95 px/m (1.94×; 96 = 1.96× at step 7). The bend adds 35.0 m² of surface (1,153.8 → 1,188.8 m²) under the same map: the drift steps 3, 6 and 7 explained, the same texels over a larger surface. Over the ceiling players see, the density is 97.8 px/m before and after (`roof_texels.json`, above). Carried to step 51, the texel-density step.
+  - **P01-ROOF:** 49 → 95 px/m (1.94×; 96 = 1.96× at step 7). The bend adds 32.8 m² of surface (1,153.8 → 1,186.6 m²) under the same map: the drift steps 3, 6 and 7 explained, the same texels over a larger surface. Over the ceiling players see, the density is 97.8 px/m before and after (`roof_texels.json`, above). Carried to step 51, the texel-density step.
   - **All other pieces:** unchanged since step 7 (1.97-2.30×; the dressing 7.64×).
 
 **Step 2: collision.** The collision check, run on this kit (`collision_check_after.json`, `plate01_collision_check.py`), gives:
-⟪P:collision⟫
+- Every piece is closed and coherently oriented, with at most 2,496 triangles (`all_within_2500`).
+- Each piece has 97.67-100% of its render surface within 0.10 m (the limit is 95%). P01-W is at 98.72% (98.89% at step 7), P01-ROOF at 99.68% (99.79%) and P01-DRESSING at 99.87% (99.87%). The other nine are as at step 7.
+- The walk grid from collision matches the render walk grid within 5 cm on **98.66%** of the 4,914 reachable cells (limit 98%; 98.67% of 4,905 at step 7).
+- P01-W, P01-ROOF and P01-DRESSING were rebuilt (`collision_report_after.json` `rebuilt`). The record's history lists this step's rebuild three times: the plain bend, the first build with rule 6, and this kit. The files are this kit's (the check above runs on them).
 
 **Step 3: full density.** Every piece keeps its triangle count. The changed pieces keep their triangles in file order (`same_shape.json` `triangles_before_after`), so LOD0 is still 100% of each source's triangles.
 
@@ -365,7 +383,7 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 ⟪P:step4⟫
 
 **Step 5: smooth shading.**
-- `normal_breaks_after.json`, `all_pass`: ⟪P:nb_range⟫ P01-W 1.884% (1.887% before this step), P01-ROOF 1.875% (1.878%). The limit is 2%.
+- `normal_breaks_after.json`, `all_pass`: ⟪P:nb_range⟫ P01-W 1.884% (1.887% before this step), P01-ROOF 1.874% (1.878%). The limit is 2%.
 ⟪P:step5⟫
 
 **Step 6: P01-N.**
