@@ -160,7 +160,7 @@ def seams(G_by, cell=0.1):
 
 # ------------------------------------------------------------------ scene
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
-objs, fits, G_by = {}, {}, {}
+objs, fits, G_by, SRC_TEX = {}, {}, {}, {}
 for p in sorted(glob.glob(os.path.join(IN, '*.glb'))):
     key = os.path.splitext(os.path.basename(p))[0][-8:]; pid = ID.get(key)
     if not pid: log('unidentified', p); continue
@@ -172,11 +172,12 @@ for p in sorted(glob.glob(os.path.join(IN, '*.glb'))):
         bpy.ops.object.select_all(action='DESELECT')
         for o in new: o.select_set(True)
         bpy.context.view_layer.objects.active = new[0]; bpy.ops.object.join()
-    o = new[0]; o.name = pid; o.data.name = pid; cap_images([o], 4096, TEX)   # RAM: ship sizes from the start
+    o = new[0]; o.name = pid; o.data.name = pid
+    SRC_TEX[pid] = [list(s_) for _, s_ in sorted({n.image.name: n.image.size[:] for m in o.data.materials if m and m.node_tree for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image}.items())]   # the source's own sizes, recorded before the cap
+    cap_images([o], 4096, TEX)   # RAM: ship sizes from the start
     if pid == 'P01-C' and not os.path.exists(os.path.join(MPD, 'floor', 'P01-FLOOR_tripo.glb')): deferred = (o, p); objs[pid] = o; continue   # with the one floor the heap no longer fills gaps: it keeps its plan size
     info, G, E = fit(o, pid); info['source_glb'] = os.path.relpath(p, MPD); info['tris_in'] = sum(len(pg.vertices) - 2 for pg in o.data.polygons)
-    imgs = sorted({n.image.name: n.image.size[:] for m in o.data.materials if m and m.node_tree for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image}.items())
-    info['textures_in'] = [list(s) for _, s in imgs]; fits[pid] = info; objs[pid] = o; G_by[pid] = G
+    info['textures_in'] = SRC_TEX[pid]; fits[pid] = info; objs[pid] = o; G_by[pid] = G
     log(pid, json.dumps({k: v for k, v in info.items() if k not in ('bounds_m',)}, default=float))
 def open_floor():
     nyy, nxx = int(round((MP.Y1 - MP.Y0) / 0.2)), int(round((MP.X1 - MP.X0) / 0.2)); cov_ = np.zeros((nyy, nxx), bool)
@@ -187,8 +188,7 @@ def open_floor():
 if 'deferred' in dir():
     o, p = deferred; NEED = open_floor(); log('open floor before the heap piece (m2)', round(float(NEED.sum() * 0.04), 2))
     info, G, E = fit(o, 'P01-C'); info['source_glb'] = os.path.relpath(p, MPD); info['tris_in'] = sum(len(pg.vertices) - 2 for pg in o.data.polygons); info['placed_last'] = 'covers its piece and the open floor round it'
-    imgs = sorted({n.image.name: n.image.size[:] for m in o.data.materials if m and m.node_tree for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image}.items())
-    info['textures_in'] = [list(s_) for _, s_ in imgs]; fits['P01-C'] = info; log('P01-C', json.dumps({k: v for k, v in info.items() if k not in ('bounds_m', 'textures_in', 'source_glb')}, default=float))
+    info['textures_in'] = SRC_TEX['P01-C']; fits['P01-C'] = info; log('P01-C', json.dumps({k: v for k, v in info.items() if k not in ('bounds_m', 'textures_in', 'source_glb')}, default=float))
 def footprint_tall(pid, b, cell=0.1):
     (x0, x1), (y0, y1) = b['x'], b['y']; nx, ny = int(round((x1 - x0) / cell)), int(round((y1 - y0) / cell)); V = mesh_arrays(objs[pid])[0]
     ii = ((V[:, 0] - x0) / cell).astype(int); jj = ((V[:, 1] - y0) / cell).astype(int); ok = (ii >= 0) & (ii < nx) & (jj >= 0) & (jj < ny)
