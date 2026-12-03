@@ -21,10 +21,30 @@
    "from_step": 1,
    "for_step": null,
    "note": "Evidence notes must state the image region they measured (screen_detail.json did not)."
+  },
+  {
+   "from_step": 2,
+   "for_step": 3,
+   "note": "walk_grid.json is stale against the shipped render GLBs (only 95.3% of reachable cells agree within 1 cm). Regenerate it from the pieces when they are next exported."
+  },
+  {
+   "from_step": 2,
+   "for_step": 18,
+   "note": "On the collision grid the scorecard's bench_NE zone median reads 0.50 m against 0.85 m on the render grid: an artefact of the median of a two-height zone (2 cells differ). Measure plan heights on the render meshes, not on collision."
+  },
+  {
+   "from_step": 2,
+   "for_step": 92,
+   "note": "The walk-grid margin is thin (79 cells off where 103 are allowed). 38 cells are reachable only on the collision grid, mostly collision ledges at 0.7-1.5 m on wall feet where the render reads a wall top (near x 14.1 y 9.0, x 21.7 y 10.1, x 22.1 y 16.4); counting them would give 97.8-98.0%. 14 reachable render cells are blocked on collision (e.g. x 13.6-14.1, y 3.4-6.6). When the collision is rebuilt, check the cells reachable on the collision grid as well (and again at step 96)."
+  },
+  {
+   "from_step": 2,
+   "for_step": 92,
+   "note": "The collision GLBs are in world space with no node transform, while the render GLBs carry a node translation: engine import must not parent a collision mesh under its render piece's transform. Give both the same transform, or say so plainly in the kit README."
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
- "percent": 1,
+ "percent": 2,
  "steps": [
   {
    "id": 1,
@@ -56,13 +76,19 @@
    "work": "A simplified collision mesh per piece (at most 2,500 triangles), welded at texture seams, weighted to keep walking surfaces.",
    "accept": "95% of render-surface samples within 0.10 m of the collision on every piece. A walk grid from collision matches the render walk grid within 5 cm on 98% of the walkable cells a player can reach from the spawn (the scorecard's reachability rule; grid cells outside the room's walls are reported but not counted).",
    "needs": "here",
-   "status": "failed",
+   "status": "passed",
    "attempts": [
     {
      "when": "2026-12-03 01:09 UTC",
      "verdict": "FAIL",
      "file": "verdicts/step_002_try_1.json",
      "summary": "The 11 structural collision meshes are good: they fit within 0.10 m on 97.4% to 100% of their render surface, stay within budget, share their vertices, and the walk grid matches on 98.57% of reachable cells. P01-DRESSING is one of the kit's pieces, and only 80.6% of its render surface is within 0.10 m of its collision. The builder passes it only by measuring its own chosen subset of 'blocking' props, and that subset leaves out a waist-high brass wire frame standing on reachable floor."
+    },
+    {
+     "when": "2026-12-03 02:32 UTC",
+     "verdict": "PASS",
+     "file": "verdicts/step_002_try_2.json",
+     "summary": "My own measurements confirm both criteria. Every piece, the whole 67-object dressing included, has at least 97.85% of its render surface within 0.10 m of a closed, welded collision mesh of at most 2,496 triangles. The collision walk grid matches the render walk grid within 5 cm on 98.47% of the 5,177 reachable cells (98.61% against a render grid recomputed from the shipped GLBs)."
     }
    ]
   },

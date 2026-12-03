@@ -1,12 +1,12 @@
 # Plate 01 · the road to triple-A
 
-**1%** `░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+**2%** `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 0% is the level as it stood at the audit, not AAA. 100% is full AAA quality. Each step is 1%: one real fix with an acceptance test.
 
 A step counts only when a **blind critic** passes it. The critic is a fresh reviewer for every step: it sees the goal, the acceptance test and the evidence, but never how the work was done or what the builder thinks of it. If it fails the step, the road stays at that percent until the fix is real. See `CRITIC.md`.
 
-**Next:** step 2, Collision.
+**Next:** step 3, Full-density pieces.
 
 The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you gave, and the decisions are recorded there.
 
@@ -29,13 +29,17 @@ The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you 
 - **For step 68** (from step 1): Uncompressed GPU texture memory doubled to about 2.2 GB, and the floor colour map is 8K (low-end GPUs and three.js r128 downscale it). The texture budget must allow for both.
 - **For step 100** (from step 1): The archived Level Kit ZIP under DarkCraft/complete levels/ still holds the 0% GLBs; refresh it at sign-off (or sooner).
 - (from step 1) Evidence notes must state the image region they measured (screen_detail.json did not).
+- **For step 3** (from step 2): walk_grid.json is stale against the shipped render GLBs (only 95.3% of reachable cells agree within 1 cm). Regenerate it from the pieces when they are next exported.
+- **For step 18** (from step 2): On the collision grid the scorecard's bench_NE zone median reads 0.50 m against 0.85 m on the render grid: an artefact of the median of a two-height zone (2 cells differ). Measure plan heights on the render meshes, not on collision.
+- **For step 92** (from step 2): The walk-grid margin is thin (79 cells off where 103 are allowed). 38 cells are reachable only on the collision grid, mostly collision ledges at 0.7-1.5 m on wall feet where the render reads a wall top (near x 14.1 y 9.0, x 21.7 y 10.1, x 22.1 y 16.4); counting them would give 97.8-98.0%. 14 reachable render cells are blocked on collision (e.g. x 13.6-14.1, y 3.4-6.6). When the collision is rebuilt, check the cells reachable on the collision grid as well (and again at step 96).
+- **For step 92** (from step 2): The collision GLBs are in world space with no node transform, while the render GLBs carry a node translation: engine import must not parent a collision mesh under its render piece's transform. Give both the same transform, or say so plainly in the kit README.
 
 ## Foundations
 
 | % | Step | Acceptance | Needs | Status |
 |---|---|---|---|---|
 | 1 | **Sharper textures**: Every structural piece's colour map at 4096 px from its 8K source; floor at 8192 px; dressing up to 4096 px. | Every structural piece's base colour is 4096 px and texel density at least doubles (scorecard). | here | passed |
-| 2 | **Collision**: A simplified collision mesh per piece (at most 2,500 triangles), welded at texture seams, weighted to keep walking surfaces. | 95% of render-surface samples within 0.10 m of the collision on every piece. A walk grid from collision matches the render walk grid within 5 cm on 98% of the walkable cells a player can reach from the spawn (the scorecard's reachability rule; grid cells outside the room's walls are reported but not counted). | here | failed (1 tries) |
+| 2 | **Collision**: A simplified collision mesh per piece (at most 2,500 triangles), welded at texture seams, weighted to keep walking surfaces. | 95% of render-surface samples within 0.10 m of the collision on every piece. A walk grid from collision matches the render walk grid within 5 cm on 98% of the walkable cells a player can reach from the spawn (the scorecard's reachability rule; grid cells outside the room's walls are reported but not counted). | here | passed |
 
 ## Working base
 
