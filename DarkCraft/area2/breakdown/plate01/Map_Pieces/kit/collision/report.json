@@ -62,23 +62,23 @@
   },
   "P01-N": {
    "render_tris": 94782,
-   "collision_tris": 2474,
-   "method": "rest_first",
+   "collision_tris": 2458,
+   "method": "weighted",
    "topology": {
-    "triangles": 2474,
+    "triangles": 2458,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "edges_used_twice_in_one_direction": 0,
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9972,
+   "within_0_10_m": 0.9987,
    "distance_m_p50_p95_max": [
-    0.005,
-    0.04,
-    0.229
+    0.004,
+    0.036,
+    0.191
    ],
-   "file_vertices": 1239
+   "file_vertices": 1232
   },
   "P01-NE": {
    "render_tris": 94726,
@@ -122,23 +122,23 @@
   },
   "P01-ROOF": {
    "render_tris": 94662,
-   "collision_tris": 2470,
+   "collision_tris": 2468,
    "method": "rest_first",
    "topology": {
-    "triangles": 2470,
+    "triangles": 2468,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "edges_used_twice_in_one_direction": 0,
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9988,
+   "within_0_10_m": 0.9986,
    "distance_m_p50_p95_max": [
-    0.01,
-    0.041,
-    0.229
+    0.011,
+    0.044,
+    0.241
    ],
-   "file_vertices": 1235
+   "file_vertices": 1234
   },
   "P01-S": {
    "render_tris": 97452,
@@ -221,75 +221,75 @@
    "file_vertices": 1236
   },
   "P01-DRESSING": {
-   "render_tris": 71958,
-   "collision_tris": 2414,
-   "file_vertices": 1247,
+   "render_tris": 83582,
+   "collision_tris": 2428,
+   "file_vertices": 1257,
    "method": "per kind (see by_kind)",
-   "within_0_10_m": 1.0,
+   "within_0_10_m": 0.9986,
    "distance_m_p50_p95_max": [
-    0.007,
-    0.036,
-    0.098
+    0.009,
+    0.048,
+    0.112
    ],
    "covers": "every object of the dressing (67); the fit is measured on the whole piece",
    "by_kind": {
     "candle": {
      "objects": 24,
-     "render_tris": 2400,
-     "area_share": 0.0341,
+     "render_tris": 4752,
+     "area_share": 0.0345,
      "collision_tris": 144,
-     "samples": 675,
+     "samples": 682,
      "within_0_10_m": 1.0,
      "shape": "an upright box per stub, taking in its flame"
     },
     "clay post": {
      "objects": 2,
-     "render_tris": 24,
-     "area_share": 0.1963,
-     "collision_tris": 24,
-     "samples": 3940,
+     "render_tris": 376,
+     "area_share": 0.1958,
+     "collision_tris": 376,
+     "samples": 3913,
      "within_0_10_m": 1.0,
      "shape": "its own box"
     },
     "fungus": {
      "objects": 10,
-     "render_tris": 1560,
-     "area_share": 0.0912,
+     "render_tris": 8800,
+     "area_share": 0.0756,
      "collision_tris": 320,
-     "samples": 1880,
+     "samples": 1539,
      "within_0_10_m": 1.0,
      "shape": "a convex hull per cap, simplified to 32 triangles"
     },
     "husk": {
      "objects": 2,
      "render_tris": 57016,
-     "area_share": 0.5545,
-     "collision_tris": 1014,
-     "samples": 11028,
-     "within_0_10_m": 1.0,
+     "area_share": 0.5674,
+     "collision_tris": 676,
+     "samples": 11301,
+     "within_0_10_m": 0.9974,
      "shape": "simplified like the pieces, sealed"
     },
     "roots": {
      "objects": 1,
      "render_tris": 10286,
-     "area_share": 0.0562,
+     "area_share": 0.0575,
      "collision_tris": 900,
-     "samples": 1136,
+     "samples": 1187,
      "within_0_10_m": 1.0,
      "shape": "a closed skin 4 cm outside the strands, simplified to 900 triangles"
     },
     "wire frame": {
      "objects": 28,
-     "render_tris": 672,
-     "area_share": 0.0678,
+     "render_tris": 2352,
+     "area_share": 0.0692,
      "collision_tris": 12,
-     "samples": 1341,
+     "samples": 1378,
      "within_0_10_m": 1.0,
      "shape": "one blocking slab, floor to top strand, strands and pegs inside"
     }
    },
    "topology": {
-    "triangles": 2414,
+    "triangles": 2428,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "edges_used_twice_in_one_direction": 0,
@@ -299,18 +299,18 @@
   }
  },
  "walking": {
-  "reachable_cells": 5177,
-  "reachable_within_5_cm": 0.9845,
-  "reachable_cells_off": 80,
-  "walkable_cells": 5230,
+  "reachable_cells": 4897,
+  "reachable_within_5_cm": 0.9863,
+  "reachable_cells_off": 67,
+  "walkable_cells": 5232,
   "within_5_cm": 0.9763,
   "height_diff_m_p50_p98_max": [
    0.003,
-   0.06,
+   0.059,
    7.487
   ],
   "cells_walkable_on_render_but_not_on_collision": 27,
-  "cells_walkable_on_collision_but_not_on_render": 45
+  "cells_walkable_on_collision_but_not_on_render": 44
  },
  "rule": {
   "max_tris": 2500,
@@ -321,8 +321,45 @@
  "all_within_budget": true,
  "surface_fit_pass": true,
  "walking_pass": true,
- "measured_again": {
-  "collision_built": "road step 2, from the pieces as exported then (about 30,000 triangles each)",
-  "measured_against": "the render pieces as they are now (kit/P01-*.glb)"
- }
+ "rebuilt": {
+  "pieces": [
+   "P01-N",
+   "P01-ROOF",
+   "P01-DRESSING"
+  ],
+  "from": "the render pieces as they are now (kit/P01-*.glb, full density)",
+  "kept_as_they_were_and_measured_again": [
+   "P01-C",
+   "P01-E",
+   "P01-FLOOR",
+   "P01-NE",
+   "P01-NW",
+   "P01-S",
+   "P01-SE",
+   "P01-SW",
+   "P01-W"
+  ],
+  "the_kept_were_built": "road step 2, from the pieces as exported then (about 30,000 triangles each)",
+  "earlier_rebuilds": []
+ },
+ "rebuilt_history": [
+  {
+   "pieces": [
+    "P01-N",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-NE",
+    "P01-NW",
+    "P01-S",
+    "P01-SE",
+    "P01-SW",
+    "P01-W"
+   ]
+  }
+ ]
 }

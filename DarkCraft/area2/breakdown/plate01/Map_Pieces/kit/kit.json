@@ -7,7 +7,10 @@
  "wall_top_z": 6.0,
  "budget_tris_per_piece": "none: each source at full density (LOD0)",
  "texture_px": 2048,
- "method": "adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added",
+ "method": "adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added. Road step 6 on: the walls in KIT_TRUE_WALLS back at a height-to-width stretch of at most 1.2 and the roof's rim bent down onto their tops (plate01_roof_bend.py)",
+ "true_walls": [
+  "P01-N"
+ ],
  "seam_disagreement_m": {
   "P01-NW|P01-N": 1.6,
   "P01-N|P01-NE": 0.4,
@@ -34,7 +37,7 @@
   "x": 12.0,
   "y": 12.16
  },
- "plate_camera_void_share": 0.003,
+ "plate_camera_void_share": 0.0029,
  "shading_normals": {
   "P01-E": {
    "positions": 49024,
@@ -84,44 +87,44 @@
   "P01-ROOF": {
    "positions": 47331,
    "vertices": 52191,
-   "wedges": 49483,
+   "wedges": 49500,
    "passes": 2,
    "creases": {
     "interior_edges": 141993,
-    "candidate_edges_above_40_deg": 11875,
-    "crease_lines": 781,
-    "crease_edges": 6754,
-    "crease_edge_share": 0.0476,
-    "crease_length_m": 949.9,
+    "candidate_edges_above_40_deg": 12064,
+    "crease_lines": 823,
+    "crease_edges": 6856,
+    "crease_edge_share": 0.0483,
+    "crease_length_m": 1003.6,
     "crease_line_length_m_p50_max": [
-     0.81,
-     8.96
+     0.8,
+     10.27
     ],
     "hard_share_limit": 0.019,
     "hard_edges": 2697,
     "hard_edge_share": 0.019,
     "hard_dihedral_deg_p10_p50": [
-     51.7,
-     87.2
+     51.1,
+     87.6
     ],
-    "soft_edges": 4057,
+    "soft_edges": 4159,
     "soft_dihedral_deg_p50_p90": [
      63.1,
-     103.9
+     103.6
     ],
-    "positions_split": 2055,
-    "crease_shading_error_removed_share": 0.633
+    "positions_split": 2054,
+    "crease_shading_error_removed_share": 0.637
    },
    "normal_turn_along_a_triangle_side_deg_p50_p99": [
-    4.05,
-    62.4
+    4.32,
+    62.62
    ],
    "corners_facing_away_share": {
-    "unsmoothed": 0.00115,
-    "smoothed": 0.00241,
-    "exported": 0.00241
+    "unsmoothed": 0.00129,
+    "smoothed": 0.00257,
+    "exported": 0.00257
    },
-   "wedges_with_a_corner_facing_away": 499,
+   "wedges_with_a_corner_facing_away": 525,
    "guard": "off",
    "wedges_moved_by_the_guard": 0,
    "wedges_no_single_normal_can_face_all_their_triangles": 0
@@ -129,44 +132,44 @@
   "P01-N": {
    "positions": 47317,
    "vertices": 56196,
-   "wedges": 49551,
+   "wedges": 49565,
    "passes": 2,
    "creases": {
     "interior_edges": 142173,
-    "candidate_edges_above_40_deg": 17723,
-    "crease_lines": 447,
-    "crease_edges": 5145,
-    "crease_edge_share": 0.0362,
-    "crease_length_m": 353.8,
+    "candidate_edges_above_40_deg": 17938,
+    "crease_lines": 378,
+    "crease_edges": 4733,
+    "crease_edge_share": 0.0333,
+    "crease_length_m": 285.7,
     "crease_line_length_m_p50_max": [
-     0.63,
-     7.83
+     0.62,
+     5.01
     ],
     "hard_share_limit": 0.019,
     "hard_edges": 2701,
     "hard_edge_share": 0.019,
     "hard_dihedral_deg_p10_p50": [
-     52.7,
-     79.3
+     53.1,
+     77.4
     ],
-    "soft_edges": 2444,
+    "soft_edges": 2032,
     "soft_dihedral_deg_p50_p90": [
-     74.4,
-     101.5
+     71.8,
+     93.0
     ],
-    "positions_split": 2169,
-    "crease_shading_error_removed_share": 0.758
+    "positions_split": 2235,
+    "crease_shading_error_removed_share": 0.801
    },
    "normal_turn_along_a_triangle_side_deg_p50_p99": [
-    3.5,
-    62.35
+    3.39,
+    57.96
    ],
    "corners_facing_away_share": {
-    "unsmoothed": 0.00231,
-    "smoothed": 0.00411,
-    "exported": 0.00411
+    "unsmoothed": 0.0024,
+    "smoothed": 0.00408,
+    "exported": 0.00408
    },
-   "wedges_with_a_corner_facing_away": 695,
+   "wedges_with_a_corner_facing_away": 696,
    "guard": "off",
    "wedges_moved_by_the_guard": 0,
    "wedges_no_single_normal_can_face_all_their_triangles": 0
@@ -609,14 +612,14 @@
        "contact": {
         "object": "F2 amber fungus cap.003",
         "rests_on": "rock",
-        "gap_mm_before": 52.48,
-        "gap_mm_after_the_change": 66.96,
-        "gap_mm_after_the_move": 52.48,
-        "moved_mm": 14.48,
+        "gap_mm_before": 35.46,
+        "gap_mm_after_the_change": 36.23,
+        "gap_mm_after_the_move": 35.46,
+        "moved_mm": 0.78,
         "moved_m_xyz": [
-         0.0111,
-         0.0006,
-         0.0093
+         0.0008,
+         0.0001,
+         0.0
         ],
         "moves": 1
        }
@@ -634,13 +637,13 @@
         "object": "F2 amber fungus cap.002",
         "rests_on": "rock",
         "gap_mm_before": 6.67,
-        "gap_mm_after_the_change": 12.76,
+        "gap_mm_after_the_change": 12.42,
         "gap_mm_after_the_move": 6.67,
-        "moved_mm": 6.09,
+        "moved_mm": 5.75,
         "moved_m_xyz": [
-         0.0057,
-         0.0017,
-         0.0013
+         0.0048,
+         0.0013,
+         -0.0028
         ],
         "moves": 1
        }
@@ -658,13 +661,13 @@
         "object": "F2 amber fungus cap.001",
         "rests_on": "rock",
         "gap_mm_before": 0.44,
-        "gap_mm_after_the_change": 13.16,
+        "gap_mm_after_the_change": 14.54,
         "gap_mm_after_the_move": 0.44,
-        "moved_mm": 12.72,
+        "moved_mm": 14.1,
         "moved_m_xyz": [
-         0.0104,
-         -0.0025,
-         -0.0069
+         0.0085,
+         -0.0011,
+         -0.0112
         ],
         "moves": 1
        }
@@ -682,15 +685,15 @@
         "object": "F2 amber fungus cap",
         "rests_on": "rock",
         "gap_mm_before": 0.0,
-        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_change": 8.09,
         "gap_mm_after_the_move": 0.0,
-        "moved_mm": 0.0,
+        "moved_mm": 8.09,
         "moved_m_xyz": [
-         0.0,
-         0.0,
-         0.0
+         0.0068,
+         0.0014,
+         -0.0041
         ],
-        "moves": 0
+        "moves": 1
        }
       },
       {
@@ -1482,7 +1485,7 @@
   },
   "P01-ROOF": {
    "primitives_with_tangents": 1,
-   "vertices": 54323,
+   "vertices": 54347,
    "not_perpendicular": 1,
    "of_them_on_triangles_all_with_zero_uv_area": 1,
    "near_parallel": 0,
@@ -1491,11 +1494,11 @@
   },
   "P01-N": {
    "primitives_with_tangents": 1,
-   "vertices": 58293,
+   "vertices": 58270,
    "not_perpendicular": 15,
    "of_them_on_triangles_all_with_zero_uv_area": 15,
    "near_parallel": 0,
-   "max_abs_dot_before": 0.6246,
+   "max_abs_dot_before": 0.72001,
    "max_abs_dot_after": 0.00013
   },
   "P01-SW": {
@@ -1761,6 +1764,100 @@
       6.28,
       6.97
      ]
+    },
+    "after_true_walls": {
+     "gap_m_p25_p50_p75": [
+      0.0,
+      0.09,
+      0.96
+     ],
+     "no_roof_over_wall_faces": 0.203,
+     "ceiling_over_floor_m_p1_p50": [
+      6.23,
+      6.96
+     ]
+    }
+   },
+   "rim_bent_onto": {
+    "P01-N": {
+     "wall": "P01-N",
+     "outward": [
+      0.0,
+      1.0
+     ],
+     "span_along_m": [
+      10.0,
+      15.65
+     ],
+     "fade_m": 3.0,
+     "S": {
+      "arc_down_radius_m": 1.2,
+      "arc_back_radius_m": 1.6,
+      "angle_deg": 80.0,
+      "tuck_m": 0.3
+     },
+     "wall_top_m_p5_p50_p95": [
+      4.62,
+      4.628,
+      4.644
+     ],
+     "drop_at_face_m_p5_p50_p95": [
+      2.701,
+      2.728,
+      2.733
+     ],
+     "hinge_in_front_of_face_m_max": 1.493,
+     "roof_vertices_moved": 6146,
+     "roof_vertices": 52191,
+     "roof_thickness_in_bend_m_p99_max": [
+      1.126,
+      1.158
+     ],
+     "measure": {
+      "ceiling_1_5_m_or_more_in_from_the_wall_line": {
+       "what": "grid cells over open floor (every piece top under 1.6 m) at least 1.5 m inside the plan wall line, every other cell of the grid",
+       "before": {
+        "cells": 11255,
+        "roof_underside_m_min_p1": [
+         6.24,
+         6.53
+        ],
+        "no_roof_cells": 1240
+       },
+       "after": {
+        "cells": 11255,
+        "roof_underside_m_min_p1": [
+         6.24,
+         6.53
+        ],
+        "no_roof_cells": 1240
+       }
+      },
+      "roof_underside_at_the_face_minus_wall_top_m_p5_p50_p95_max": [
+       -0.981,
+       -0.888,
+       -0.384,
+       -0.308
+      ],
+      "face_columns": 113,
+      "what": "the roof before and after the bend, where it is in the room: over the plan outline widened 0.6 m and above every piece top there",
+      "underside_edges_moved_in_the_room": 6906,
+      "their_length_after_over_before_p1_p50_p99_max": [
+       0.893,
+       0.998,
+       1.09,
+       1.186
+      ],
+      "underside_edges_moved_anywhere_length_ratio_p1_p50_p99": [
+       0.777,
+       1.005,
+       3.009
+      ],
+      "triangles_moved": 11762,
+      "triangles_turned_over": 40,
+      "triangles_turned_over_in_the_room": 0
+     },
+     "roof_vertices_written": 6146
     }
    }
   },
@@ -1774,7 +1871,7 @@
    "scale_xyz": [
     7.457,
     8.948,
-    15.877
+    9.802
    ],
    "stretch_xy": 1.2,
    "offset_from_piece_centre_m": [
@@ -1811,7 +1908,17 @@
      4096
     ]
    ],
-   "raised_to_the_roof": 1.244
+   "raised_to_the_roof": 1.244,
+   "true_proportions": {
+    "height_scale_before": 15.877,
+    "height_scale": 9.802,
+    "stretch_before": 1.944,
+    "stretch": 1.2,
+    "height_scaled_by": 0.6174,
+    "about": "the floor (z 0), as the raise was",
+    "replaces": "raised_to_the_roof",
+    "rule": "the height scale at most 1.2 times the mean of the two plan scales (road plan v3, steps 6-12)"
+   }
   },
   "P01-SW": {
    "glb": "kit/P01-SW.glb",
@@ -2246,6 +2353,47 @@
       0.0,
       0.0
      ]
+    }
+   },
+   "props_kept_on_the_rock_of_true_walls": {
+    "F2 amber fungus cap.002": {
+     "gap_mm_to_the_rock_as_it_was": 6.67,
+     "gap_mm_before": 6.67,
+     "gap_mm_after_the_change": 8.58,
+     "gap_mm_after_the_move": 6.67,
+     "moved_mm": 1.9,
+     "moved_m_xyz": [
+      0.0017,
+      0.0005,
+      -0.0008
+     ],
+     "moves": 1
+    },
+    "F2 amber fungus cap.001": {
+     "gap_mm_to_the_rock_as_it_was": 0.44,
+     "gap_mm_before": 0.44,
+     "gap_mm_after_the_change": 39.03,
+     "gap_mm_after_the_move": 0.44,
+     "moved_mm": 38.6,
+     "moved_m_xyz": [
+      0.0244,
+      -0.0047,
+      -0.0295
+     ],
+     "moves": 1
+    },
+    "F2 amber fungus cap": {
+     "gap_mm_to_the_rock_as_it_was": 0.0,
+     "gap_mm_before": 0.0,
+     "gap_mm_after_the_change": 5.29,
+     "gap_mm_after_the_move": 0.0,
+     "moved_mm": 5.29,
+     "moved_m_xyz": [
+      0.0044,
+      0.001,
+      -0.0027
+     ],
+     "moves": 1
     }
    },
    "lights": [

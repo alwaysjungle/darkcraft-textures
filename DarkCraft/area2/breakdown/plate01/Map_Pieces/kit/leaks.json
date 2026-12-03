@@ -1,15 +1,15 @@
 {
  "what": "rays from walkable points inside the room that hit nothing: level rays find gaps in the walls, upward rays gaps in the roof (the sky hole excluded)",
- "origins": 117,
- "level_rays": 63180,
- "upward_rays": 33696,
+ "origins": 120,
+ "level_rays": 64800,
+ "upward_rays": 34560,
  "wall_gaps": [
   {
    "at_m": [
     2.5,
     16.4
    ],
-   "rays": 142,
+   "rays": 149,
    "heights_m": [
     4.51,
     4.52,
@@ -26,8 +26,12 @@
     4.76,
     4.8,
     4.82,
+    4.84,
     5.05,
-    5.11
+    5.11,
+    5.12,
+    5.13,
+    5.16
    ]
   },
   {
@@ -58,13 +62,14 @@
     2.9,
     17.1
    ],
-   "rays": 20,
+   "rays": 21,
    "heights_m": [
     4.51,
     4.52,
     4.53,
     4.54,
-    5.05
+    4.84,
+    5.16
    ]
   },
   {
@@ -87,14 +92,15 @@
   },
   {
    "at_m": [
-    3.1,
+    3.0,
     17.4
    ],
-   "rays": 4,
+   "rays": 5,
    "heights_m": [
     4.52,
     4.53,
-    4.54
+    4.54,
+    5.13
    ]
   }
  ],
@@ -1034,11 +1040,11 @@
    "P01-N": {
     "rim_m": 5.25,
     "wall_top_m_p10_p50_p90": [
-     7.48,
-     7.5,
-     7.53
+     4.62,
+     4.63,
+     4.65
     ],
-    "gap_under_roof_m": 0.0,
+    "gap_under_roof_m": 5.25,
     "no_roof_above_m": 0.0
    },
    "P01-NE": {
@@ -1206,7 +1212,7 @@
     "y": 21.03,
     "wall_top": 7.5,
     "piece": "P01-NW",
-    "roof_under": 7.56
+    "roof_under": 7.57
    },
    {
     "x": 7.39,
@@ -1283,238 +1289,238 @@
     "y": 20.38,
     "wall_top": 7.53,
     "piece": "P01-NW",
-    "roof_under": 7.11
+    "roof_under": 7.06
    },
    {
     "x": 9.72,
     "y": 20.59,
     "wall_top": 7.53,
     "piece": "P01-NW",
-    "roof_under": 7.08
+    "roof_under": 6.9
    },
    {
     "x": 9.84,
     "y": 20.8,
     "wall_top": 7.53,
     "piece": "P01-NW",
-    "roof_under": 7.04
+    "roof_under": 6.74
    },
    {
     "x": 10.0,
     "y": 20.99,
     "wall_top": 7.52,
     "piece": "P01-NW",
-    "roof_under": 6.99
+    "roof_under": 6.46
    },
    {
     "x": 10.2,
     "y": 21.14,
     "wall_top": 7.52,
     "piece": "P01-NW",
-    "roof_under": 6.96
+    "roof_under": 6.3
    },
    {
     "x": 10.44,
     "y": 21.23,
-    "wall_top": 7.53,
+    "wall_top": 4.65,
     "piece": "P01-N",
-    "roof_under": 6.99
+    "roof_under": 6.0
    },
    {
     "x": 10.68,
     "y": 21.26,
-    "wall_top": 7.48,
+    "wall_top": 4.62,
     "piece": "P01-N",
-    "roof_under": 6.95
+    "roof_under": 6.04
    },
    {
     "x": 10.93,
     "y": 21.27,
-    "wall_top": 7.47,
+    "wall_top": 4.61,
     "piece": "P01-N",
-    "roof_under": 6.97
+    "roof_under": 6.11
    },
    {
     "x": 11.18,
     "y": 21.27,
-    "wall_top": 7.48,
+    "wall_top": 4.62,
     "piece": "P01-N",
-    "roof_under": 6.99
+    "roof_under": 6.1
    },
    {
     "x": 11.43,
     "y": 21.27,
-    "wall_top": 7.48,
+    "wall_top": 4.62,
     "piece": "P01-N",
-    "roof_under": 7.0
+    "roof_under": 6.03
    },
    {
     "x": 11.68,
     "y": 21.27,
-    "wall_top": 7.48,
+    "wall_top": 4.62,
     "piece": "P01-N",
-    "roof_under": 7.01
+    "roof_under": 6.01
    },
    {
     "x": 11.93,
     "y": 21.27,
-    "wall_top": 7.48,
+    "wall_top": 4.62,
     "piece": "P01-N",
-    "roof_under": 7.0
+    "roof_under": 6.02
    },
    {
     "x": 12.18,
     "y": 21.27,
-    "wall_top": 7.48,
+    "wall_top": 4.62,
     "piece": "P01-N",
-    "roof_under": 6.98
+    "roof_under": 6.12
    },
    {
     "x": 12.43,
     "y": 21.27,
-    "wall_top": 7.49,
+    "wall_top": 4.62,
     "piece": "P01-N",
-    "roof_under": 6.95
+    "roof_under": 6.13
    },
    {
     "x": 12.68,
     "y": 21.27,
-    "wall_top": 7.49,
+    "wall_top": 4.62,
     "piece": "P01-N",
-    "roof_under": 6.89
+    "roof_under": 6.12
    },
    {
     "x": 12.93,
     "y": 21.27,
-    "wall_top": 7.49,
+    "wall_top": 4.63,
     "piece": "P01-N",
-    "roof_under": 6.84
+    "roof_under": 6.04
    },
    {
     "x": 13.18,
     "y": 21.27,
-    "wall_top": 7.51,
+    "wall_top": 4.63,
     "piece": "P01-N",
-    "roof_under": 6.81
+    "roof_under": 5.01
    },
    {
     "x": 13.43,
     "y": 21.27,
-    "wall_top": 7.5,
+    "wall_top": 4.63,
     "piece": "P01-N",
-    "roof_under": 6.8
+    "roof_under": 5.14
    },
    {
     "x": 13.68,
     "y": 21.27,
-    "wall_top": 7.52,
+    "wall_top": 4.64,
     "piece": "P01-N",
-    "roof_under": 6.81
+    "roof_under": 5.24
    },
    {
     "x": 13.93,
     "y": 21.27,
-    "wall_top": 7.54,
+    "wall_top": 4.65,
     "piece": "P01-N",
-    "roof_under": 6.82
+    "roof_under": 5.99
    },
    {
     "x": 14.18,
     "y": 21.27,
-    "wall_top": 7.53,
+    "wall_top": 4.65,
     "piece": "P01-N",
-    "roof_under": 6.75
+    "roof_under": 6.11
    },
    {
     "x": 14.43,
     "y": 21.27,
-    "wall_top": 7.5,
+    "wall_top": 4.63,
     "piece": "P01-N",
-    "roof_under": 6.74
+    "roof_under": 6.14
    },
    {
     "x": 14.68,
     "y": 21.27,
-    "wall_top": 7.5,
+    "wall_top": 4.63,
     "piece": "P01-N",
-    "roof_under": 6.75
+    "roof_under": 6.23
    },
    {
     "x": 14.93,
     "y": 21.27,
-    "wall_top": 7.52,
+    "wall_top": 4.64,
     "piece": "P01-N",
-    "roof_under": 6.78
+    "roof_under": 6.29
    },
    {
     "x": 15.18,
     "y": 21.27,
-    "wall_top": 7.5,
+    "wall_top": 4.63,
     "piece": "P01-N",
-    "roof_under": 6.79
+    "roof_under": 6.38
    },
    {
     "x": 15.43,
     "y": 21.27,
-    "wall_top": 7.5,
+    "wall_top": 4.63,
     "piece": "P01-N",
-    "roof_under": 6.79
+    "roof_under": 6.45
    },
    {
     "x": 15.68,
     "y": 21.27,
     "wall_top": 1.6,
     "piece": "P01-NE",
-    "roof_under": 6.77
+    "roof_under": 6.49
    },
    {
     "x": 15.93,
     "y": 21.27,
     "wall_top": 4.56,
     "piece": "P01-NE",
-    "roof_under": 6.76
+    "roof_under": 6.53
    },
    {
     "x": 16.18,
     "y": 21.27,
     "wall_top": 4.57,
     "piece": "P01-NE",
-    "roof_under": 6.74
+    "roof_under": 6.57
    },
    {
     "x": 16.43,
     "y": 21.26,
     "wall_top": 1.56,
     "piece": "P01-NE",
-    "roof_under": 6.72
+    "roof_under": 6.61
    },
    {
     "x": 16.68,
     "y": 21.26,
     "wall_top": 1.6,
     "piece": "P01-NE",
-    "roof_under": 6.69
+    "roof_under": 6.61
    },
    {
     "x": 16.93,
     "y": 21.26,
     "wall_top": 4.52,
     "piece": "P01-NE",
-    "roof_under": 6.67
+    "roof_under": 6.61
    },
    {
     "x": 17.18,
     "y": 21.26,
     "wall_top": 1.57,
     "piece": "P01-NE",
-    "roof_under": 6.66
+    "roof_under": 6.63
    },
    {
     "x": 17.43,
     "y": 21.26,
     "wall_top": 1.56,
     "piece": "P01-NE",
-    "roof_under": 6.65
+    "roof_under": 6.63
    },
    {
     "x": 17.68,
@@ -1528,7 +1534,7 @@
     "y": 21.26,
     "wall_top": 1.56,
     "piece": "P01-NE",
-    "roof_under": 6.65
+    "roof_under": 6.67
    },
    {
     "x": 18.18,
@@ -3249,36 +3255,197 @@
  },
  "roof_seal": {
   "what": "at the inner face of every wall (grid 0.25 m): does the roof come down to the wall top? gap = roof underside minus wall top",
-  "inner_wall_cells": 369,
-  "meets_within_0_25m": 0.466,
-  "meets_full_height_walls": 0.597,
-  "no_roof_over_the_wall": 0.206,
+  "inner_wall_cells": 374,
+  "meets_within_0_25m": 0.487,
+  "meets_full_height_walls": 0.585,
+  "no_roof_over_the_wall": 0.203,
   "gap_m_p10_p50_p90": [
-   -0.61,
-   0.1,
+   -0.81,
+   0.09,
    2.47
   ],
   "wall_top_m_p10_p50_p90": [
-   4.43,
-   7.0,
-   7.5
+   4.14,
+   6.95,
+   7.49
   ],
   "roof_underside_over_the_floor_m_p5_p50": [
-   6.43,
-   6.97
+   6.39,
+   6.96
   ],
   "floor_without_roof_m2": 24.6,
   "sky_hole_m2": 17.3,
-  "underside_tilt_at_the_walls_deg": 1.0,
+  "underside_tilt_at_the_walls_deg": 4.5,
   "underside_slope_m_per_m_east_north": [
-   0.005,
-   -0.016
-  ]
+   -0.013,
+   -0.078
+  ],
+  "by_piece": {
+   "P01-E": {
+    "inner_wall_cells": 44,
+    "no_roof_over_the_wall": 0.386,
+    "meets_within_0_25m": 0.114,
+    "gap_m_p10_p50_p90": [
+     0.13,
+     2.14,
+     3.07
+    ],
+    "wall_top_m_p10_p50_p90": [
+     4.4,
+     6.71,
+     7.53
+    ]
+   },
+   "P01-N": {
+    "inner_wall_cells": 30,
+    "no_roof_over_the_wall": 0.0,
+    "meets_within_0_25m": 0.767,
+    "gap_m_p10_p50_p90": [
+     -1.01,
+     -0.05,
+     0.62
+    ],
+    "wall_top_m_p10_p50_p90": [
+     3.77,
+     4.23,
+     4.63
+    ]
+   },
+   "P01-NE": {
+    "inner_wall_cells": 53,
+    "no_roof_over_the_wall": 0.472,
+    "meets_within_0_25m": 0.434,
+    "gap_m_p10_p50_p90": [
+     -1.4,
+     -0.6,
+     0.57
+    ],
+    "wall_top_m_p10_p50_p90": [
+     4.59,
+     6.69,
+     7.16
+    ]
+   },
+   "P01-NW": {
+    "inner_wall_cells": 92,
+    "no_roof_over_the_wall": 0.174,
+    "meets_within_0_25m": 0.391,
+    "gap_m_p10_p50_p90": [
+     -1.42,
+     0.29,
+     2.82
+    ],
+    "wall_top_m_p10_p50_p90": [
+     4.11,
+     6.99,
+     7.52
+    ]
+   },
+   "P01-S": {
+    "inner_wall_cells": 88,
+    "no_roof_over_the_wall": 0.102,
+    "meets_within_0_25m": 0.773,
+    "gap_m_p10_p50_p90": [
+     -0.25,
+     -0.02,
+     0.52
+    ],
+    "wall_top_m_p10_p50_p90": [
+     6.86,
+     7.31,
+     7.37
+    ]
+   },
+   "P01-SE": {
+    "inner_wall_cells": 1,
+    "no_roof_over_the_wall": 0.0,
+    "meets_within_0_25m": 0.0,
+    "gap_m_p10_p50_p90": [
+     3.77,
+     3.77,
+     3.77
+    ],
+    "wall_top_m_p10_p50_p90": [
+     3.45,
+     3.45,
+     3.45
+    ]
+   },
+   "P01-SW": {
+    "inner_wall_cells": 43,
+    "no_roof_over_the_wall": 0.163,
+    "meets_within_0_25m": 0.349,
+    "gap_m_p10_p50_p90": [
+     -0.45,
+     0.4,
+     2.71
+    ],
+    "wall_top_m_p10_p50_p90": [
+     4.2,
+     6.59,
+     7.48
+    ]
+   },
+   "P01-W": {
+    "inner_wall_cells": 23,
+    "no_roof_over_the_wall": 0.087,
+    "meets_within_0_25m": 0.522,
+    "gap_m_p10_p50_p90": [
+     -0.82,
+     0.1,
+     3.42
+    ],
+    "wall_top_m_p10_p50_p90": [
+     3.47,
+     7.1,
+     7.48
+    ]
+   }
+  }
+ },
+ "rays_out_by_piece": {
+  "what": "each ray that hits nothing (the sky hole excluded) given to the wall piece whose rim sample is nearest to where it crosses the room outline in plan; an upward ray that leaves through the roof inside the outline is given to P01-ROOF",
+  "pieces": {
+   "P01-E": {
+    "level_rays_out": 0,
+    "upward_rays_out": 106
+   },
+   "P01-FLOOR": {
+    "level_rays_out": 0,
+    "upward_rays_out": 95
+   },
+   "P01-NE": {
+    "level_rays_out": 0,
+    "upward_rays_out": 19
+   },
+   "P01-NW": {
+    "level_rays_out": 179,
+    "upward_rays_out": 26
+   },
+   "P01-ROOF": {
+    "level_rays_out": 0,
+    "upward_rays_out": 72
+   },
+   "P01-SE": {
+    "level_rays_out": 0,
+    "upward_rays_out": 55
+   },
+   "P01-SW": {
+    "level_rays_out": 0,
+    "upward_rays_out": 8
+   },
+   "P01-W": {
+    "level_rays_out": 53,
+    "upward_rays_out": 13
+   }
+  },
+  "level_rays_out": 232,
+  "upward_rays_out": 394
  },
  "contacts": {
   "C1": {
    "lowest_z": 0.037,
-   "gap_to_surface_m": 0.003,
+   "gap_to_surface_m": 0.002,
    "note": "rests on the kit"
   },
   "C2": {
@@ -3292,13 +3459,13 @@
    "note": "rests on the kit"
   },
   "F1": {
-   "lowest_z": 0.143,
-   "gap_to_surface_m": -0.003,
+   "lowest_z": 0.145,
+   "gap_to_surface_m": 0.004,
    "note": "rests on the kit"
   },
   "F2": {
    "lowest_z": 0.04,
-   "gap_to_surface_m": 0.004,
+   "gap_to_surface_m": 0.005,
    "note": "rests on the kit"
   },
   "R1": {
@@ -3308,7 +3475,7 @@
   },
   "W1": {
    "lowest_z": -0.005,
-   "gap_to_surface_m": 0.003,
+   "gap_to_surface_m": -0.014,
    "note": "rests on the kit"
   },
   "doll husk H1": {

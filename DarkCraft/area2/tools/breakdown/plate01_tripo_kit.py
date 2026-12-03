@@ -405,13 +405,15 @@ if rf is not None and '--keep-roof' not in sys.argv:
 # scale, about the floor (z 0) as the raise was, and the roof's rim is bent down onto its top: an S-bend that keeps the roof underside's
 # length where it shows (plate01_roof_bend.py). --raised-walls keeps the raise (the kit as it was before road step 6).
 TRUE_WALLS = [w_ for w_ in os.environ.get('KIT_TRUE_WALLS', 'P01-N').split(',') if w_ in objs]
+OLD_WALLS, RIDE_ = {}, {}   # the true walls before their rescale; the props moved back onto their rock (in the dressing below)
 if rf is not None and TRUE_WALLS and '--keep-roof' not in sys.argv and '--keep-walls' not in sys.argv and '--raised-walls' not in sys.argv:
     import plate01_roof_bend as RBEND
     def world_vf(o_):   # world positions (float64) and the polygons fan-triangulated, as indices of the mesh's own vertices
         F_ = np.array([(pg.vertices[0], pg.vertices[k], pg.vertices[k + 1]) for pg in o_.data.polygons for k in range(1, len(pg.vertices) - 1)], np.int64)
         return mesh_arrays(o_)[0].astype(np.float64), F_
     for pid_ in TRUE_WALLS:
-        o_ = objs[pid_]; s_rec = list(fits[pid_]['scale_xyz']); s_act = [float(v_) for v_ in np.linalg.norm(np.array(o_.matrix_world)[:3, :3], axis=1)]   # the world scale per axis as built (kit.json keeps 3 decimals)
+        o_ = objs[pid_]; OLD_WALLS[pid_] = o_.copy(); OLD_WALLS[pid_].data = o_.data.copy()   # the wall as it was (not in the scene): the rock its props stood on
+        s_rec = list(fits[pid_]['scale_xyz']); s_act = [float(v_) for v_ in np.linalg.norm(np.array(o_.matrix_world)[:3, :3], axis=1)]   # the world scale per axis as built (kit.json keeps 3 decimals)
         assert max(abs(a_ - b_) for a_, b_ in zip(s_act, s_rec)) < 0.002, (pid_, s_act, s_rec)
         sz_ = min(RBEND.true_z_scale(s_rec), RBEND.true_z_scale(s_act)); k_ = sz_ / s_act[2]
         o_.matrix_world = Matrix.Diagonal((1.0, 1.0, k_, 1.0)) @ o_.matrix_world; fits[pid_]['scale_xyz'][2] = round(sz_, 3)
@@ -521,6 +523,16 @@ if os.path.exists(BUILD_BLEND) and '--no-dressing' not in sys.argv:
     rock_ = lambda o: PS.RESTS_ON[PS.prop_kind(o.name)] == 'rock'
     on_ = lambda o: [] if rock_(o) else [p for p in pro_ if PS.prop_kind(p.name) in PS.RESTS_ON[PS.prop_kind(o.name)]]
     wire_ = lambda o: PS.prop_kind(o.name) == 'brass wire'   # held at both ends: each end keeps its own contact
+    if OLD_WALLS:   # road step 6: a prop that stood on a wall now back at true proportions (the rock under it lowered) is moved back to the gap it had
+        ROCK_OLD_ = PS.Rock([OLD_WALLS.get(p_, o_) for p_, o_ in objs.items()]); kept_ = [o for o in pro_ if PS.prop_kind(o.name) in PS.RESTS_ON]
+        on_old_ = {o.name: PS.gap(o, None, on_(o)) for o in kept_ if not rock_(o) and not wire_(o)}   # a flame's gap to its candle, before its candle moves
+        for o in [o for o in kept_ if rock_(o)]:
+            g_old_ = PS.gap(o, ROCK_OLD_); g_new_ = PS.gap(o, ROCK_)
+            if g_new_[0] > g_old_[0] + 5e-4: RIDE_[o.name] = {'gap_mm_to_the_rock_as_it_was': round(g_old_[0] * 1000, 2), **PS.keep_contact(o, g_old_, ROCK_)}
+        for o in [o for o in kept_ if o.name in on_old_]:
+            g_ = PS.gap(o, None, on_(o))
+            if g_[0] > on_old_[o.name][0] + 5e-4: RIDE_[o.name] = {'follows': 'what it rests on', **PS.keep_contact(o, on_old_[o.name], None, on_(o))}
+        if RIDE_: log('props kept on the rock of the walls at true proportions', RIDE_)
     g0_ = {o.name: PS.end_gaps(o, on_(o)) if wire_(o) else PS.gap(o, ROCK_ if rock_(o) else None, on_(o)) for o in pro_ if PS.prop_kind(o.name) in PS.RESTS_ON}   # each gap before anything is rounded
     for o in pro_: PROPS_SHADED[o.name] = PS.shade_prop(o)
     for o in pro_:   # then each is moved back by what the rounding added to its gap (what it rests on is rounded too)
@@ -714,6 +726,7 @@ if dm_objs:   # the dressing as one GLB, placed (the candle and fungus lights ar
     bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_apply=True, export_tangents=True)
     tan_['P01-DRESSING'] = GT.fix(path)
     kit['P01-DRESSING'] = {'glb': os.path.relpath(path, MPD), 'mb': round(os.path.getsize(path) / 1e6, 2), 'groups': dress_log,
+                           **({'props_kept_on_the_rock_of_true_walls': RIDE_} if RIDE_ else {}),
                            'lights': [{'name': o.name, 'type': o.data.type, 'energy_w': round(o.data.energy, 1), 'at': [round(v, 2) for v in o.location]} for obs in DRESS.values() for o in obs if o.type == 'LIGHT']}
 if 'KB' in dir():   # a walk grid for the browser viewer: ground height every 0.25 m (the roof left out); above 1.6 m is wall
     WG = {'x0': 0.0, 'y0': 0.0, 'cell': 0.25, 'nx': 97, 'ny': 97, 'note': 'ground z per cell, row-major from (x0, y0) going east then north; null = no ground; above 1.6 m = wall (under an overhang the ground below counts when it faces up with 1.8 m headroom and the sides round it face in, not away as inside a wall shell)', 'h': []}
