@@ -79,7 +79,7 @@ Steps whose work or acceptance changed after plan v3 was written. The old text i
 |---|---|---|---|---|
 | 3 | **Full-density pieces**: Export every piece at its source's full density as LOD0. | LOD0 triangles at least 95% of the source's on every piece. Plate view otherwise unchanged (delta-E at most 1). | here | passed |
 | 4 | **No pinholes**: Weld each piece at export: merge vertices that should coincide and close hairline cracks, so every piece leaves the exporter as one closed, consistently wound surface, checked on every export. Shapes do not change. Trace every speck of background left in the views to its cause. | Every structural piece and the husk mesh closed and consistently wound: 0 open edges, 0 non-manifold edges, 0 winding flips, no two distinct vertex positions within 0.1 mm; the exporter checks this on every export. 0 pinholes through a piece: every empty-background pixel in the 144 views and in 200 more random views is traced by ray, and none crosses a piece. Background seen between pieces (the 9 pinhole-sized specks left after step 3 among it) is counted at step 37. | here | passed |
-| 5 | **Smooth shading**: Smooth vertex normals across texture seams; hard edges only on real creases. | Interior edges with a normal break above 40°: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic). | here |  |
+| 5 | **Smooth shading**: Smooth vertex normals across texture seams; hard edges only on real creases. | Interior edges with a normal break above 40°: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic). | here | failed (1 tries) |
 
 ## Walls true and on the plan
 

@@ -249,8 +249,15 @@
    "work": "Smooth vertex normals across texture seams; hard edges only on real creases.",
    "accept": "Interior edges with a normal break above 40\u00b0: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic).",
    "needs": "here",
-   "status": "pending",
-   "attempts": []
+   "status": "failed",
+   "attempts": [
+    {
+     "when": "2026-12-03 10:54 UTC",
+     "verdict": "FAIL",
+     "file": "verdicts/step_005_try_1.json",
+     "summary": "The rock pieces and the husk are now smooth-shaded: their 40\u00b0 measure checks out exactly, and the facets are gone from C12, C18 and C19. But P01-DRESSING, one of the kit's pieces, has 2.88% of its interior edges broken over 40\u00b0. Its coded props (candles, fungus caps, brass pegs and wires) are still flat-shaded, and the builder's measuring tool leaves them out."
+    }
+   ]
   },
   {
    "id": 6,
