@@ -174,6 +174,13 @@ def readme(r=None):
               f"| Collision, LODs, lightmap UVs, navmesh | {'none' if not any(b0['engine'][k] for k in ('collision', 'lods', 'uv2_on_every_piece', 'navmesh')) else 'partial'} | all |", '']
     if r.get('carried'):   # notes a critic left for later steps
         L += ['## Carried forward from critics', ''] + [f"- **For step {c['for_step']}** (from step {c['from_step']}): {c['note']}" if c['for_step'] else f"- (from step {c['from_step']}) {c['note']}" for c in r['carried']] + ['']
+    revs = [(s, rv) for s in r['steps'] for rv in s.get('revisions', [])]
+    if revs:   # acceptance tests changed after the plan was written: the old text stays on record, with the reason
+        L += ['## Plan revisions', '', 'Steps whose work or acceptance changed after plan v3 was written. The old text is kept here, and the evidence for the step that made the change shows it to that step\'s critic.', '']
+        for s, rv in revs:
+            L += [f"- **Step {s['id']}, {s['title']}** (changed at step {rv['at_step']}, {rv['when']}). {rv['why']}",
+                  f"  - Work was: {rv['was']['work']}", f"  - Acceptance was: {rv['was']['accept']}"]
+        L.append('')
     for ph in dict.fromkeys(s['phase'] for s in r['steps']):
         L += [f'## {ph}', '', '| % | Step | Acceptance | Needs | Status |', '|---|---|---|---|---|']
         for s in [x for x in r['steps'] if x['phase'] == ph]:

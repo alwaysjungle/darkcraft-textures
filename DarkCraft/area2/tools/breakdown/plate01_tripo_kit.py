@@ -6,9 +6,11 @@ tall geometry best matches the map's walls for its piece, stretch it to the piec
 at z 0 and the wall tops at 6 m (the roof sits there), and place it in plan coordinates (metres, north up). The roof is fitted
 to the room's outline. Then: renders (fit over the map, aerial, exploded, walking height, the plate camera) and a game kit
 (per-piece GLBs in plan coordinates at their sources' full density as LOD0, 4K colour) with a placement record. --budget N caps
-the triangles per piece as the kit did before road step 3.
+the triangles per piece as the kit did before road step 3 (welding each mesh first, road step 4). After the export every piece is
+checked to be one closed, consistently wound surface (plate01_kit_watertight.py, written to kit/watertight.json); the build stops
+if one is not.
 
-    python3 plate01_tripo_kit.py  ->  Map_Pieces/kit/{P01-*.glb, kit.json, renders/*.png, Plate01_Tripo_Kit.blend}
+    python3 plate01_tripo_kit.py  ->  Map_Pieces/kit/{P01-*.glb, kit.json, watertight.json, renders/*.png, Plate01_Tripo_Kit.blend}
 """
 import json, math, os, sys, glob
 import numpy as np, cv2
@@ -546,6 +548,9 @@ for pid, o in objs.items():
     n0 = sum(len(pg.vertices) - 2 for pg in o.data.polygons)
     bud_ = (2 * BUDGET if pid == 'P01-ROOF' else BUDGET) if BUDGET else None   # with a cap, the roof gets twice: it spans the room and its thin shell decimates to pinholes
     if bud_ and n0 > bud_:
+        # road step 4: weld first. The imported mesh is split along its UV seams (the copies share bit-identical positions);
+        # decimated split, each side of a seam collapses on its own and the seam opens into cracks (the 30k kit's 3,118 pinholes).
+        bm_ = bmesh.new(); bm_.from_mesh(o.data); bmesh.ops.remove_doubles(bm_, verts=bm_.verts, dist=1e-6); bm_.to_mesh(o.data); bm_.free(); o.data.update()
         dm = o.modifiers.new('budget', 'DECIMATE'); dm.ratio = bud_ / n0; bpy.ops.object.modifier_apply(modifier=dm.name)
     for m in o.data.materials:
         for n in (m.node_tree.nodes if m and m.node_tree else []):
@@ -594,4 +599,7 @@ json.dump({'plate': 1, 'room': 'Shard Fall', 'units': 'metres', 'floor_z': 0.0, 
            'seam_disagreement_m': seam_gap, 'floor_gaps_m2': floor_gaps, 'floor_overlap_m2': overlap,
            'sky_hole': {'x': round(HOLE_X, 2), 'y': round(HOLE_Y, 2), 'r': round(HOLE_R, 2), 'top': round(ROOF_TOP, 2)}, 'heap_centre': {'x': round(HX, 2), 'y': round(HY, 2)}, 'plate_camera_void_share': PLATE_VOID, 'pieces': kit}, open(os.path.join(OUT, 'kit.json'), 'w'), indent=1, default=float)
 if '--blend' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'Plate01_Tripo_Kit.blend'), compress=True)   # ~100 MB with the packed 8K maps: local only
-log('done', {k: (v.get('tris'), v['mb'], v.get('fit_score'), v.get('scale_xyz')) for k, v in kit.items()})
+import plate01_kit_watertight as WT   # road step 4: every structural piece (and the husk) leaves the exporter closed and consistently wound
+wt_ = WT.check(OUT); json.dump(wt_, open(os.path.join(OUT, 'watertight.json'), 'w'), indent=1)
+if not wt_['all_closed']: log('NOT WATERTIGHT: the export is not usable', wt_['failures']); sys.exit(1)
+log('done', {k: (v.get('tris'), v['mb'], v.get('fit_score'), v.get('scale_xyz')) for k, v in kit.items()}, 'watertight: every piece closed')
