@@ -37,16 +37,16 @@ What's left is where the roof model doesn't reach the walls at all, and where a 
 
 | Piece | Source GLB | Turn | Scale x × y × z | Stretch | Offset (m) | Raised to the roof | Tris | MB |
 |---|---|---|---|---|---|---|---|---|
-| P01-NW | `…-1679f785bede.glb` | 270° | 10.31 × 9.48 × 14.87 | 1.09 | +0.0, +0.6 | 1.25× | 30,000 | 1.5 |
-| P01-N | `…-3b0cf1bf264e.glb` | 270° | 7.46 × 8.95 × 15.88 | 1.20 | +0.0, +0.6 | 1.24× | 30,000 | 1.46 |
-| P01-NE | `…-5216abf2b4df.glb` | 180° | 9.73 × 8.92 × 14.54 | 1.09 | +0.0, +0.0 | 1.19× | 30,000 | 1.51 |
-| P01-W | `…-b501f8fd0aa9.glb` | 269° | 9.53 × 8.00 × 14.69 | 1.19 | -0.9, -0.3 | 1.25× | 29,999 | 1.7 |
-| P01-C | `…-83dede545d14.glb` | 0° | 5.33 × 5.61 × 5.47 | 1.05 | +0.0, +0.0 | – | 29,999 | 1.83 |
-| P01-E | `…-dc063b17c9e1.glb` | 180° | 9.61 × 8.07 × 12.69 | 1.19 | +0.3, +0.3 | 1.25× | 30,000 | 1.43 |
-| P01-SW | `…-9adb889b7ad0.glb` | 0° | 9.82 × 9.82 × 13.40 | 1.00 | +0.0, +0.0 | 1.25× | 29,999 | 1.47 |
-| P01-S | `…-48b99f3d04af.glb` | 90° | 8.54 × 9.32 × 16.07 | 1.09 | +0.0, -0.3 | 1.22× | 29,999 | 1.72 |
-| P01-SE | `…-54352f8c737a.glb` | 90° | 9.78 × 10.21 × 10.42 | 1.04 | -0.3, +0.0 | – | 29,999 | 1.41 |
-| P01-ROOF | `…-f6340a5559c5.glb` | 123° | 25.51 × 28.06 × 11.90 | 1.10 | +0.3, +1.5 | seated, see above | 59,999 | 1.99 |
+| P01-NW | `…-1679f785bede.glb` | 270° | 10.31 × 9.48 × 14.87 | 1.09 | +0.0, +0.6 | 1.25× | 30,000 | 1.97 |
+| P01-N | `…-3b0cf1bf264e.glb` | 270° | 7.46 × 8.95 × 15.88 | 1.20 | +0.0, +0.6 | 1.24× | 30,000 | 1.91 |
+| P01-NE | `…-5216abf2b4df.glb` | 180° | 9.73 × 8.92 × 14.54 | 1.09 | +0.0, +0.0 | 1.19× | 30,000 | 2.05 |
+| P01-W | `…-b501f8fd0aa9.glb` | 269° | 9.53 × 8.00 × 14.69 | 1.19 | -0.9, -0.3 | 1.25× | 29,999 | 2.31 |
+| P01-C | `…-83dede545d14.glb` | 0° | 5.33 × 5.61 × 5.47 | 1.05 | +0.0, +0.0 | – | 29,999 | 2.66 |
+| P01-E | `…-dc063b17c9e1.glb` | 180° | 9.61 × 8.07 × 12.69 | 1.19 | +0.3, +0.3 | 1.25× | 30,000 | 1.86 |
+| P01-SW | `…-9adb889b7ad0.glb` | 0° | 9.82 × 9.82 × 13.40 | 1.00 | +0.0, +0.0 | 1.25× | 29,999 | 1.98 |
+| P01-S | `…-48b99f3d04af.glb` | 90° | 8.54 × 9.32 × 16.07 | 1.09 | +0.0, -0.3 | 1.22× | 29,999 | 2.24 |
+| P01-SE | `…-54352f8c737a.glb` | 90° | 9.78 × 10.21 × 10.42 | 1.04 | -0.3, +0.0 | – | 29,999 | 1.88 |
+| P01-ROOF | `…-f6340a5559c5.glb` | 123° | 25.51 × 28.06 × 11.90 | 1.10 | +0.3, +1.5 | seated, see above | 59,999 | 2.43 |
 
 **Floor:** pieces alone leave 8.87 m² of the room's floor open, and the one floor covers it. Floor covered twice by pieces: 67.17 m² (overlaps).
 
@@ -61,7 +61,7 @@ Red circles on the map are wall gaps and blue squares are roof gaps. `renders/ro
 
 ## Dressing and light
 
-`P01-DRESSING.glb` (5.84 MB) holds the plate's props at their plan marks, each dropped onto the kit:
+`P01-DRESSING.glb` (15.59 MB) holds the plate's props at their plan marks, each dropped onto the kit:
 - candles C1–C3;
 - amber fungus F1 and F2;
 - the brass wire frame W1;
@@ -72,7 +72,8 @@ The light follows the painting: daylight down the sky hole, a visible shaft onto
 
 ## Using the kit
 
-- **The files.** Each `P01-*.glb` is decimated to 30,000 triangles with 2048 px textures and is already placed. The roof keeps 60,000 triangles and the floor keeps 4096 px, because each spans the whole room. Import them all into Blender or an engine and the plate assembles itself.
+- **The files.** Each `P01-*.glb` is decimated to 30,000 triangles and is already placed. The roof keeps 60,000 triangles because it spans the whole room. Colour maps are 4096 px (the floor's 8192 px, its full source), normal and roughness maps 2048 px. Import them all into Blender or an engine and the plate assembles itself.
+- **Collision.** `collision/P01-*_COL.glb` holds one collision mesh per piece, at most 2,500 triangles each: positions only, with shared vertices, already placed like the pieces. The dressing's covers the 30 props that block (the two husks, the clay posts, candle stubs and brass pegs). The flames, fungus caps, hanging roots and the thin brass wire have no collision, which is usual for such decor. `collision/report.json` holds the fit to the render meshes and the walking check.
 - **Coordinates.** Units are metres. x is east and y is north in the plan, the floor is at 0 (the plan datum is −60), and glTF is Y-up.
 - **The record.** `kit.json` records every transform, the fit scores, the roof seat and the seam and coverage checks. `walk_grid.json` holds the ground height every 0.25 m for walking.
 - **The views.** `renders/` holds the plate camera, two walking-height views, the aerial and exploded views, the fit on the map and the seal and leak maps.
@@ -86,5 +87,7 @@ python3 DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py --quick          # 
 python3 DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py --export-only    # GLBs and kit.json only, renders kept
 python3 DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py --keep-roof      # the roof as fitted, not seated (--keep-walls: no wall raise)
 python3 DarkCraft/area2/tools/breakdown/plate01_kit_leaks.py                  # leak test and roof seal map on the exported GLBs
+python3 DarkCraft/area2/tools/breakdown/plate01_collision.py                  # collision meshes and their report (Blender as a Python module)
+python3 DarkCraft/area2/tools/breakdown/plate01_collision_check.py OUT_DIR    # the same checks, independently, without Blender
 python3 DarkCraft/area2/tools/breakdown/plate01_kit_report.py                 # this README and the sheet
 ```

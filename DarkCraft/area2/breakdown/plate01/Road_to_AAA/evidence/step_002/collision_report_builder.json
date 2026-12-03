@@ -1,0 +1,173 @@
+{
+ "pieces": {
+  "P01-C": {
+   "render_tris": 29999,
+   "collision_tris": 2426,
+   "method": "weighted",
+   "within_0_10_m": 1.0,
+   "distance_m_p50_p95_max": [
+    0.005,
+    0.027,
+    0.086
+   ],
+   "file_vertices": 1197
+  },
+  "P01-E": {
+   "render_tris": 30000,
+   "collision_tris": 2471,
+   "method": "rest_first",
+   "within_0_10_m": 0.9775,
+   "distance_m_p50_p95_max": [
+    0.007,
+    0.072,
+    0.232
+   ],
+   "file_vertices": 1237
+  },
+  "P01-FLOOR": {
+   "render_tris": 29999,
+   "collision_tris": 2466,
+   "method": "weighted",
+   "within_0_10_m": 1.0,
+   "distance_m_p50_p95_max": [
+    0.001,
+    0.009,
+    0.038
+   ],
+   "file_vertices": 1235
+  },
+  "P01-N": {
+   "render_tris": 30000,
+   "collision_tris": 2466,
+   "method": "rest_first",
+   "within_0_10_m": 0.9977,
+   "distance_m_p50_p95_max": [
+    0.005,
+    0.039,
+    0.192
+   ],
+   "file_vertices": 1237
+  },
+  "P01-NE": {
+   "render_tris": 30000,
+   "collision_tris": 2480,
+   "method": "rest_first",
+   "within_0_10_m": 0.998,
+   "distance_m_p50_p95_max": [
+    0.005,
+    0.043,
+    0.167
+   ],
+   "file_vertices": 1248
+  },
+  "P01-NW": {
+   "render_tris": 30000,
+   "collision_tris": 2500,
+   "method": "weighted",
+   "within_0_10_m": 0.9878,
+   "distance_m_p50_p95_max": [
+    0.007,
+    0.062,
+    0.182
+   ],
+   "file_vertices": 1253
+  },
+  "P01-ROOF": {
+   "render_tris": 59999,
+   "collision_tris": 2470,
+   "method": "rest_first",
+   "within_0_10_m": 0.999,
+   "distance_m_p50_p95_max": [
+    0.01,
+    0.041,
+    0.199
+   ],
+   "file_vertices": 1235
+  },
+  "P01-S": {
+   "render_tris": 29999,
+   "collision_tris": 2463,
+   "method": "rest_first",
+   "within_0_10_m": 0.9941,
+   "distance_m_p50_p95_max": [
+    0.007,
+    0.049,
+    0.261
+   ],
+   "file_vertices": 1260
+  },
+  "P01-SE": {
+   "render_tris": 29999,
+   "collision_tris": 2490,
+   "method": "weighted",
+   "within_0_10_m": 0.9869,
+   "distance_m_p50_p95_max": [
+    0.004,
+    0.061,
+    0.247
+   ],
+   "file_vertices": 1249
+  },
+  "P01-SW": {
+   "render_tris": 29999,
+   "collision_tris": 2486,
+   "method": "rest_first",
+   "within_0_10_m": 0.9724,
+   "distance_m_p50_p95_max": [
+    0.007,
+    0.08,
+    0.288
+   ],
+   "file_vertices": 1250
+  },
+  "P01-W": {
+   "render_tris": 29999,
+   "collision_tris": 2475,
+   "method": "rest_first",
+   "within_0_10_m": 0.9905,
+   "distance_m_p50_p95_max": [
+    0.006,
+    0.056,
+    0.28
+   ],
+   "file_vertices": 1249
+  },
+  "P01-DRESSING": {
+   "render_tris": 58152,
+   "collision_tris": 2412,
+   "file_vertices": 1272,
+   "method": "weighted",
+   "within_0_10_m": 1.0,
+   "distance_m_p50_p95_max": [
+    0.003,
+    0.032,
+    0.089
+   ],
+   "covers": "30 props that block: doll husk, clay post, candle stub, brass peg (render_tris counts these only)",
+   "no_collision_by_design": "flame, amber fungus, hanging roots, brass wire"
+  }
+ },
+ "walking": {
+  "reachable_cells": 5177,
+  "reachable_within_5_cm": 0.9857,
+  "reachable_cells_off": 74,
+  "walkable_cells": 5230,
+  "within_5_cm": 0.9778,
+  "height_diff_m_p50_p98_max": [
+   0.004,
+   0.051,
+   7.483
+  ],
+  "cells_walkable_on_render_but_not_on_collision": 24,
+  "cells_walkable_on_collision_but_not_on_render": 49
+ },
+ "rule": {
+  "max_tris": 2500,
+  "surface_fit_m": 0.1,
+  "walk_m": 0.05,
+  "method": "render mesh welded at texture seams (15 mm), holes of up to 30 edges closed, then MeshLab quadric edge collapse with up-facing surfaces from the floor to 2 m weighted 60x and wall feet below 2.2 m 4x; then null, collapsed and fin triangles removed and the small holes closed; positions only, shared vertices, no normals, UVs or materials"
+ },
+ "all_within_budget": true,
+ "surface_fit_pass": true,
+ "walking_pass": true
+}
