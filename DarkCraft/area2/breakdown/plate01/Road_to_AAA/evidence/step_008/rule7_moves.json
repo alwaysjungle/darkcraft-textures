@@ -1,0 +1,42 @@
+{
+ "what": "Road step 8: what rule 7 (the let-back held inside P01-W's back face) changed, against the step's first build. The roof GLBs of the two\nbuilds (the first, commit 3411216, and the kit as kept) are read with every primitive at its node transform, in kit space (Z up), and\ntheir distinct vertex positions (rounded to 1 micrometre) are matched: a position of one build with no position of the other within\n0.1 mm is one that moved. Reported for each build: how many, and their x, y and z extent; and for each moved position of the kit as kept,\nits x less the x of the first build's moved position nearest to it in y and z (how far east, into the wall, rule 7 put it).",
+ "distinct_positions": [
+  47331,
+  47331
+ ],
+ "moved_first_build": {
+  "positions": 487,
+  "x": [
+   0.186,
+   1.185
+  ],
+  "y": [
+   8.065,
+   14.654
+  ],
+  "z": [
+   3.709,
+   4.925
+  ]
+ },
+ "moved_kept": {
+  "positions": 487,
+  "x": [
+   0.513,
+   1.208
+  ],
+  "y": [
+   8.065,
+   14.654
+  ],
+  "z": [
+   3.709,
+   4.925
+  ]
+ },
+ "kept_x_less_first_build_x_m_p5_p50_max": [
+  0.004,
+  0.137,
+  0.375
+ ]
+}

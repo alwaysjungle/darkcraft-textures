@@ -10,7 +10,7 @@
 **The kits compared.**
 - **Before:** the kit as step 7 passed it (`5b9eabf`). Its SHA-1 list `kit_sha1_before.txt` is the same as `../step_007/kit_sha1_after.txt`. The repository held it from `5b9eabf` up to `1679300`. To rebuild it:
   `mkdir KB && git archive 1679300 DarkCraft/area2/breakdown/plate01/Map_Pieces/kit | tar -x -C KB --strip-components=6`
-- **After:** this step's kit, committed at ⟪P:commit_after⟫, with SHA-1 list `kit_sha1_after.txt`. The repository's `Map_Pieces/kit` still holds these files. (The step's first build, committed at `3411216`, was not kept: its let-back carried the rim out through P01-W's back face. What this step did, 2.)
+- **After:** this step's kit, committed at `27744e4`, with SHA-1 list `kit_sha1_after.txt`. The repository's `Map_Pieces/kit` still holds these files. (The step's first build, committed at `3411216`, was not kept: its let-back carried the rim out through P01-W's back face. What this step did, 2.)
 - Every check below was run on these two sets of files.
   - The captures of the kit after were checked against `kit_sha1_after.txt` before and after capturing (`logs/cap_kit_check_after.txt`).
   - The captures of the kit before are step 7's own captures of its kit after (`../step_007/logs/captures_after.log`), and this step's clay set of that kit, checked against `../step_007/kit_sha1_after.txt` (`logs/cap_kit_check_before.txt`).
@@ -96,6 +96,7 @@
      - So a vertex let back that has wall at its height outward of where the S put it goes back at most to its *room*: 0.1 m short of the far edge of the outermost cell of P01-W's 5 cm height field whose top is at least 0.05 m above the vertex.
      - A let-back that would leave the vertex less than 0.1 m of its room, or go past it, is pressed into the last 0.1 m before it: the vertex goes back by its room less 0.1·e^(t−1) m, t being the room it would have left, in tenths of a metre. So the vertices keep their order outward, and none reaches the back face. A vertex with no wall at its height outward of it is over the wall's top, and is not held.
      - 530 roof vertices were held. 396 of them would have gone past their room; the other 134 would have come within 0.1 m of it (`rim_let_back_out.held_inside_the_back_face`).
+     - Against the first build, rule 7 moved 487 of the roof's 47,331 distinct positions, all at y 8.07-14.65 and z 3.71-4.93: from x 0.19-1.19 to x 0.51-1.21, east into the wall by 0.14 m at the median and 0.38 m at most. No other position differs (`rule7_moves.json`, `make/rule7_moves.py`).
      - Two other forms were tried on a scratch copy of the tool (not in the repository) and not kept. A hard stop at the room (each vertex at the least of its let-back and its room) turned 145 roof triangles over, against 83 unheld. A stop shared along the wall (per column, the least share any of its vertices allows, smoothed over 0.5-1.5 m) left 1-6 more of P01-W's back-face cells of the leak test with no roof (C2).
    - **The first build with rule 6, not kept** (`3411216`). Its let-back carried the rim's end out through P01-W's back face. `roof_behind_west_wall_first_build.json` (`make/roof_behind_west_wall.py` on that kit) finds 244 cells of 5 cm (0.61 m²) of roof surface in open air with no wall in their line, at x 0.225-0.425 (the back face is at x 0.43-0.48 there), y 10.1-14.2, z 3.71-4.32, and none before the step. It was out of sight from the room, but it was roof through rock. That build's log is `logs/builder_export_rule6_unheld_not_kept.log`; its evidence run was stopped and none of its figures are used here.
    - **The plain bend, not kept.** The kit was first built with the S and step 7's rules alone. The builder's seal (`roof seal after the true walls`) read 0.232 of wall faces with no roof over them, against 0.202 before; the leak test counts the bare back of P01-W's top as inner wall cells (C2). That build's log is `logs/builder_export_plain_bend_not_kept.log`. Rules 5 and 6 were written for that, then rule 7 for the first build with them (above). The kit as kept was built with all three: the builder's seal reads 0.200, with the gap at the walls 0.0/0.29/2.27 m (p25/p50/p75) and the ceiling over the floor 6.02/6.95 m (p1/p50) (`logs/builder_export.log`).
@@ -397,6 +398,7 @@ Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to
 - `python3 $EV/make/roof_seal_room.py $KB $KA $EV/leaks_before.json $EV/leaks_after.json out.json out.png`
 - `python3 $EV/make/west_seal_cells.py $KB $KA out.json`
 - `python3 $EV/make/west_slot.py $KB $KA out.json`
+- `python3 $EV/make/rule7_moves.py first_build_roof.glb $KA/P01-ROOF.glb out.json`, with the first build's roof from `git show 3411216:DarkCraft/area2/breakdown/plate01/Map_Pieces/kit/P01-ROOF.glb > first_build_roof.glb`
 - `python3 $EV/make/roof_behind_west_wall.py $KB $KA out.json` (with the kit of `3411216` as `KA`, it gives `roof_behind_west_wall_first_build.json`'s figures)
 - `python3 $EV/make/wall_top_cover.py $KB $KA out.json`
 - `python3 $EV/make/roof_reach.py $KB $KA out.json out.png`
@@ -453,6 +455,7 @@ Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to
 | `roof_seal_room.json`, `roof_seal_room.png` | The leak test's roof seal made again cell by cell, and with the floor taken only inside the room (`make/roof_seal_room.py`) |
 | `west_seal_cells.json` | P01-W's inner wall cells, before and after, face top and ledge (`make/west_seal_cells.py`) |
 | `west_slot.json` | The west slot row by row, y 14.5-19 m: the highest wall top and the lowest roof underside west of x 2.75, before and after (`make/west_slot.py`) |
+| `rule7_moves.json` | The roof positions rule 7 moved, against the step's first build (`make/rule7_moves.py`) |
 | `roof_behind_west_wall.json`, `roof_behind_west_wall_first_build.json` | The roof's surface in open air behind P01-W's face, before and after; the second file's "after" is the first build, not kept (`make/roof_behind_west_wall.py`, C2d) |
 | `wall_top_cover.json` | The roof over every cell of P01-W's top (`make/wall_top_cover.py`) |
 | `roof_reach.json`, `roof_reach.png` | The roof's plan reach over the west side, before and after (`make/roof_reach.py`) |
