@@ -302,7 +302,7 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 
 **Where the camera sees it** (`make/strata_in_view.py`, `strata_in_view.json`).
 - One ray goes through every 4th pixel of each view, the viewer's camera at 1280 × 720 (57,600 rays). Each ray that first hits a wall face of P01-W takes that triangle's stretch.
-- It was run on the ⟪P:nviews⟫ views that look at P01-W (`west_views.json`: at least 1% of a view's rays see P01-W first, in either kit).
+- It was run on the 50 views that look at P01-W (`west_views.json`: at least 1% of a view's rays see P01-W first, in either kit).
 
 ⟪P:c5_table⟫
 
@@ -319,7 +319,7 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 
 **The stretch sheets** (`strata_C19.jpg`, `strata_C20.jpg`). They tint every P01-W wall pixel by its stretch: blue under 1.1, green 1.1-1.4, yellow 1.4-1.7, red over 1.7. The tint is drawn from the rays, so it also covers the viewer's mini-map in the lower right.
 
-**The other west views:** `west_colour.jpg` and `west_clay.jpg` show ⟪P:sheet_views⟫ and V_plate, before | after at half size.
+**The other west views:** `west_colour.jpg` and `west_clay.jpg` show 14 views and V_plate, before | after at half size. The 14 are the west views where P01-W fills the most of the frame, in either kit (`west_views.json`): W13W, C19, W14W, C18, W09W, W18W, W18S, W13S, W19W, C20, W13N, W03N, W10W and W15W.
 
 ## What else changed, and what did not
 
