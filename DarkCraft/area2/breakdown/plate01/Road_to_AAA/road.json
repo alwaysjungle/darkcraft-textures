@@ -224,7 +224,7 @@
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
- "percent": 5,
+ "percent": 6,
  "steps": [
   {
    "id": 1,
@@ -347,8 +347,15 @@
    "work": "Rescale P01-N from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
    "accept": "P01-N: height-to-width stretch at most 1.2 (now 1.94). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-N and overall. Its strata no longer smeared in its close-ups (critic).",
    "needs": "here",
-   "status": "pending",
-   "attempts": []
+   "status": "passed",
+   "attempts": [
+    {
+     "when": "2026-12-03 16:39 UTC",
+     "verdict": "PASS",
+     "file": "verdicts/step_006_try_1.json",
+     "summary": "P01-N is now the full-density source mesh scaled to a height-to-width stretch of 1.19999, and the bent roof rim overlaps its top in every column. The seal, the upward leak rays and the walking-view sky pixels reproduce identically before and after in my own ray tests, and the close-ups show horizontal strata instead of smear. The roof moved only at y 20.03 and north, so the ceiling 1.5 m or more in from the wall line is untouched, as the plan requires."
+    }
+   ]
   },
   {
    "id": 7,
