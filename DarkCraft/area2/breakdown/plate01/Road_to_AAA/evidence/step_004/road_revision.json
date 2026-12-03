@@ -1,0 +1,24 @@
+{
+ "step_4": {
+  "was": {
+   "work": "Weld each piece at export: merge vertices that should coincide and close hairline cracks in the full-density meshes. Shapes do not change.",
+   "accept": "Gap test: 0 pinholes (empty-background blobs under 30 px) in all 144 views (now 3,118 in 140)."
+  },
+  "now": {
+   "work": "Weld each piece at export: merge vertices that should coincide and close hairline cracks, so every piece leaves the exporter as one closed, consistently wound surface, checked on every export. Shapes do not change. Trace every speck of background left in the views to its cause.",
+   "accept": "Every structural piece and the husk mesh closed and consistently wound: 0 open edges, 0 non-manifold edges, 0 winding flips, no two distinct vertex positions within 0.1 mm; the exporter checks this on every export. 0 pinholes through a piece: every empty-background pixel in the 144 views and in 200 more random views is traced by ray, and none crosses a piece. Background seen between pieces (the 9 pinhole-sized specks left after step 3 among it) is counted at step 37."
+  },
+  "why": "After step 3 every full-density piece was already closed, so there was nothing left to weld. The 9 specks left (49 px in 9 of the 144 views) were traced by ray: each leaves the room between two pieces, at the thin end of a gap where a wall top or joint does not meet the roof or the next wall. Only the sealing steps (31 to 37) close those gaps, after steps 6 to 12 reshape the walls. Closing them now would be undone. So this step keeps what welding delivers (no hole in any piece, checked on every export, and no background seen through a piece in any view), and the specks between pieces move to step 37, which is made stricter."
+ },
+ "step_37": {
+  "was": {
+   "work": "Close the ceiling against the walls round the whole room.",
+   "accept": "0 empty-background gaps in the six ceiling views outside the sky hole (now 4.63% of U3 and 12.27% of U5)."
+  },
+  "now": {
+   "work": "Close the ceiling against the walls round the whole room.",
+   "accept": "0 empty-background gaps in the six ceiling views outside the sky hole (now 4.63% of U3 and 12.27% of U5). As the last sealing step: 0 pixels of empty background outside the sky hole in all 144 views, blobs of any size, counted by ray on captures that show only the kit (plate01_view_capture.js KIT_ONLY=1, plate01_pinhole_trace.py --kit-only: a background pixel whose ray hits nothing and does not pass through the sky hole, judged by the hole's lid, the roof slice where rock rings the hole). After step 3: 577,900 px in 59 views, the 9 pinhole-sized specks from step 4 among them."
+  },
+  "why": "Takes over the 9 pinhole-sized specks between pieces from step 4. The sealing steps before it count only gaps of 30 px and over in some of the views. This step, the last of them, must leave no empty background outside the sky hole in any of the 144 views, whatever its size. Count it on captures with the viewer's sky meshes and mini-map hidden (plate01_view_capture.js KIT_ONLY=1) or by ray (plate01_pinhole_trace.py): in the standard captures the sky card, the light-shaft cones and the mini-map hide some of it."
+ }
+}

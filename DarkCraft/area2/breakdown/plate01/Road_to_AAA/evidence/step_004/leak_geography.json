@@ -1,0 +1,446 @@
+{
+ "what": "Road step 4: where the empty background outside the sky hole leaves the kit, for step 37's count and for step 30.\nEvery background pixel of the 144 kit-only captures whose ray hits nothing and does not pass through the sky hole (the lid rule of\nplate01_pinhole_trace.py) is traced again here, and the ray is followed to where it leaves the kit's bounding box (all GLBs' triangles):\nthrough its top, or through a side (east, west, north, south) below or above 4 m. Rays that leave sideways below 4 m are listed per\nside; those leaving west are also located where they cross the planes x = 3.0 m and x = 2.5 m (the west wall's line), to compare with\nplan v3's west slot (leaks.json: wall gaps at x 2.5-3.2, y 15.2-17.4). Region: the whole 1280 x 720 frame of every view.",
+ "kit_bounding_box_m": {
+  "min": [
+   0.06,
+   0.167,
+   -2.281
+  ],
+  "max": [
+   24.013,
+   26.428,
+   9.321
+  ]
+ },
+ "sky_hole_lid_m": 7.58,
+ "total": {
+  "views_with_background_outside_sky_hole": 59,
+  "outside_px": 577900,
+  "leaves_by": {
+   "east at 4 m or above": 211473,
+   "south at 4 m or above": 151161,
+   "top": 99113,
+   "west at 4 m or above": 114118,
+   "west below 4 m": 2035
+  }
+ },
+ "west_below_4m": {
+  "views": [
+   "W16W",
+   "W17W",
+   "W19W",
+   "W20W",
+   "W21W",
+   "W22W",
+   "W23W",
+   "W26W",
+   "W27W"
+  ],
+  "px": 2035,
+  "at_x_3.0": {
+   "y_m": [
+    15.45,
+    16.38
+   ],
+   "z_m": [
+    2.77,
+    3.61
+   ]
+  },
+  "at_x_2.5": {
+   "y_m": [
+    15.56,
+    16.27
+   ],
+   "z_m": [
+    2.91,
+    3.67
+   ]
+  }
+ },
+ "views": {
+  "C10": {
+   "outside_px": 5030,
+   "leaves_by": {
+    "east at 4 m or above": 4312,
+    "south at 4 m or above": 718
+   }
+  },
+  "C11": {
+   "outside_px": 125,
+   "leaves_by": {
+    "south at 4 m or above": 125
+   }
+  },
+  "U3": {
+   "outside_px": 42601,
+   "leaves_by": {
+    "east at 4 m or above": 11275,
+    "top": 31326
+   }
+  },
+  "U4": {
+   "outside_px": 2103,
+   "leaves_by": {
+    "top": 2103
+   }
+  },
+  "U5": {
+   "outside_px": 123505,
+   "leaves_by": {
+    "east at 4 m or above": 52332,
+    "south at 4 m or above": 10447,
+    "top": 60726
+   }
+  },
+  "U6": {
+   "outside_px": 267,
+   "leaves_by": {
+    "east at 4 m or above": 1,
+    "top": 266
+   }
+  },
+  "W01E": {
+   "outside_px": 312,
+   "leaves_by": {
+    "east at 4 m or above": 312
+   }
+  },
+  "W02N": {
+   "outside_px": 243,
+   "leaves_by": {
+    "west at 4 m or above": 243
+   }
+  },
+  "W03E": {
+   "outside_px": 241,
+   "leaves_by": {
+    "east at 4 m or above": 241
+   }
+  },
+  "W04E": {
+   "outside_px": 783,
+   "leaves_by": {
+    "east at 4 m or above": 783
+   }
+  },
+  "W05E": {
+   "outside_px": 2227,
+   "leaves_by": {
+    "east at 4 m or above": 2227
+   }
+  },
+  "W05N": {
+   "outside_px": 1144,
+   "leaves_by": {
+    "east at 4 m or above": 1037,
+    "west at 4 m or above": 107
+   }
+  },
+  "W06N": {
+   "outside_px": 2322,
+   "leaves_by": {
+    "west at 4 m or above": 2322
+   }
+  },
+  "W06W": {
+   "outside_px": 2188,
+   "leaves_by": {
+    "west at 4 m or above": 2188
+   }
+  },
+  "W07N": {
+   "outside_px": 3136,
+   "leaves_by": {
+    "east at 4 m or above": 1907,
+    "top": 1229
+   }
+  },
+  "W08N": {
+   "outside_px": 12,
+   "leaves_by": {
+    "top": 12
+   }
+  },
+  "W09E": {
+   "outside_px": 590,
+   "leaves_by": {
+    "east at 4 m or above": 590
+   }
+  },
+  "W10E": {
+   "outside_px": 1928,
+   "leaves_by": {
+    "east at 4 m or above": 1928
+   }
+  },
+  "W10N": {
+   "outside_px": 1414,
+   "leaves_by": {
+    "west at 4 m or above": 1414
+   }
+  },
+  "W10W": {
+   "outside_px": 4328,
+   "leaves_by": {
+    "west at 4 m or above": 4328
+   }
+  },
+  "W11E": {
+   "outside_px": 808,
+   "leaves_by": {
+    "east at 4 m or above": 808
+   }
+  },
+  "W11N": {
+   "outside_px": 56,
+   "leaves_by": {
+    "east at 4 m or above": 56
+   }
+  },
+  "W11W": {
+   "outside_px": 4753,
+   "leaves_by": {
+    "west at 4 m or above": 4753
+   }
+  },
+  "W12N": {
+   "outside_px": 1176,
+   "leaves_by": {
+    "east at 4 m or above": 1176
+   }
+  },
+  "W12S": {
+   "outside_px": 4847,
+   "leaves_by": {
+    "south at 4 m or above": 4847
+   }
+  },
+  "W12W": {
+   "outside_px": 3899,
+   "leaves_by": {
+    "west at 4 m or above": 3899
+   }
+  },
+  "W13E": {
+   "outside_px": 754,
+   "leaves_by": {
+    "east at 4 m or above": 754
+   }
+  },
+  "W14E": {
+   "outside_px": 2165,
+   "leaves_by": {
+    "east at 4 m or above": 2165
+   }
+  },
+  "W14W": {
+   "outside_px": 1241,
+   "leaves_by": {
+    "west at 4 m or above": 1241
+   }
+  },
+  "W15E": {
+   "outside_px": 7927,
+   "leaves_by": {
+    "east at 4 m or above": 7927
+   }
+  },
+  "W15W": {
+   "outside_px": 10799,
+   "leaves_by": {
+    "west at 4 m or above": 10799
+   }
+  },
+  "W16S": {
+   "outside_px": 33527,
+   "leaves_by": {
+    "east at 4 m or above": 3980,
+    "south at 4 m or above": 29547
+   }
+  },
+  "W16W": {
+   "outside_px": 5278,
+   "leaves_by": {
+    "west at 4 m or above": 5223,
+    "west below 4 m": 55
+   }
+  },
+  "W17S": {
+   "outside_px": 27730,
+   "leaves_by": {
+    "south at 4 m or above": 27730
+   }
+  },
+  "W17W": {
+   "outside_px": 3831,
+   "leaves_by": {
+    "west at 4 m or above": 3765,
+    "west below 4 m": 66
+   }
+  },
+  "W18E": {
+   "outside_px": 2549,
+   "leaves_by": {
+    "east at 4 m or above": 2549
+   }
+  },
+  "W19E": {
+   "outside_px": 6681,
+   "leaves_by": {
+    "east at 4 m or above": 6681
+   }
+  },
+  "W19W": {
+   "outside_px": 11142,
+   "leaves_by": {
+    "west at 4 m or above": 10543,
+    "west below 4 m": 599
+   }
+  },
+  "W20E": {
+   "outside_px": 21963,
+   "leaves_by": {
+    "east at 4 m or above": 20330,
+    "south at 4 m or above": 1633
+   }
+  },
+  "W20S": {
+   "outside_px": 10188,
+   "leaves_by": {
+    "east at 4 m or above": 8871,
+    "south at 4 m or above": 1317
+   }
+  },
+  "W20W": {
+   "outside_px": 17981,
+   "leaves_by": {
+    "west at 4 m or above": 17464,
+    "west below 4 m": 517
+   }
+  },
+  "W21E": {
+   "outside_px": 8874,
+   "leaves_by": {
+    "east at 4 m or above": 8874
+   }
+  },
+  "W21S": {
+   "outside_px": 30134,
+   "leaves_by": {
+    "east at 4 m or above": 16444,
+    "south at 4 m or above": 13047,
+    "top": 643
+   }
+  },
+  "W21W": {
+   "outside_px": 10196,
+   "leaves_by": {
+    "west at 4 m or above": 9886,
+    "west below 4 m": 310
+   }
+  },
+  "W22S": {
+   "outside_px": 30703,
+   "leaves_by": {
+    "east at 4 m or above": 7174,
+    "south at 4 m or above": 21325,
+    "top": 2204
+   }
+  },
+  "W22W": {
+   "outside_px": 6477,
+   "leaves_by": {
+    "west at 4 m or above": 6270,
+    "west below 4 m": 207
+   }
+  },
+  "W23S": {
+   "outside_px": 15119,
+   "leaves_by": {
+    "south at 4 m or above": 14704,
+    "top": 415
+   }
+  },
+  "W23W": {
+   "outside_px": 4469,
+   "leaves_by": {
+    "west at 4 m or above": 4322,
+    "west below 4 m": 147
+   }
+  },
+  "W24E": {
+   "outside_px": 12238,
+   "leaves_by": {
+    "east at 4 m or above": 11806,
+    "south at 4 m or above": 432
+   }
+  },
+  "W24S": {
+   "outside_px": 6876,
+   "leaves_by": {
+    "east at 4 m or above": 6503,
+    "south at 4 m or above": 373
+   }
+  },
+  "W24W": {
+   "outside_px": 1181,
+   "leaves_by": {
+    "west at 4 m or above": 1181
+   }
+  },
+  "W25E": {
+   "outside_px": 7964,
+   "leaves_by": {
+    "east at 4 m or above": 7964
+   }
+  },
+  "W25S": {
+   "outside_px": 18526,
+   "leaves_by": {
+    "east at 4 m or above": 12576,
+    "south at 4 m or above": 5950
+   }
+  },
+  "W25W": {
+   "outside_px": 12224,
+   "leaves_by": {
+    "west at 4 m or above": 12224
+   }
+  },
+  "W26E": {
+   "outside_px": 632,
+   "leaves_by": {
+    "east at 4 m or above": 632
+   }
+  },
+  "W26S": {
+   "outside_px": 18126,
+   "leaves_by": {
+    "east at 4 m or above": 7258,
+    "south at 4 m or above": 10679,
+    "top": 189
+   }
+  },
+  "W26W": {
+   "outside_px": 8111,
+   "leaves_by": {
+    "west at 4 m or above": 8057,
+    "west below 4 m": 54
+   }
+  },
+  "W27S": {
+   "outside_px": 8287,
+   "leaves_by": {
+    "south at 4 m or above": 8287
+   }
+  },
+  "W27W": {
+   "outside_px": 3969,
+   "leaves_by": {
+    "west at 4 m or above": 3889,
+    "west below 4 m": 80
+   }
+  }
+ }
+}

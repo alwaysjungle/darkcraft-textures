@@ -16,8 +16,8 @@ E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REPO = os.path.
 sys.path.insert(0, os.path.join(REPO, 'DarkCraft', 'area2', 'tools', 'breakdown')); import plate01_road as R
 T144 = json.load(open(os.path.join(E, 'trace_144_after_step3.json'))); t144 = T144['total']     # the step 3 gap-test captures: the specks
 K144 = json.load(open(os.path.join(E, 'trace_144_kit_only.json'))); k144 = K144['total']          # kit-only captures: every background pixel
-out_px = k144['magenta_px'] - k144['between_through_sky_hole']                                    # background outside the sky hole
-out_views = sum(1 for v in K144['views'].values() if v['magenta_px'] - v['between_through_sky_hole_px'] > 0)
+out_px = k144['between'] - k144['between_through_sky_hole']                                       # rays that hit nothing and miss the sky hole
+out_views = sum(1 for v in K144['views'].values() if v.get('between_px', 0) - v.get('between_through_sky_hole_px', 0) > 0)
 r = R.load(); s4, s37 = r['steps'][3], r['steps'][36]; assert s4['id'] == 4 and s37['id'] == 37
 if any(rv['at_step'] == 4 for rv in s4.get('revisions', [])): sys.exit('already revised')
 when = datetime.date.today().isoformat()
@@ -32,12 +32,15 @@ why4 = (f"After step 3 every full-density piece was already closed, so there was
         'gap where a wall top or joint does not meet the roof or the next wall. Only the sealing steps (31 to 37) close those gaps, after steps 6 to 12 '
         'reshape the walls. Closing them now would be undone. So this step keeps what welding delivers (no hole in any piece, checked on every export, '
         'and no background seen through a piece in any view), and the specks between pieces move to step 37, which is made stricter.')
-new37 = s37['accept'] + (f" As the last sealing step: 0 empty-background pixels outside the sky hole in all 144 views, blobs of any size (after step 3: "
-                         f"{out_px:,} px in {out_views} views, counted on kit-only captures, the {t144['pinholes']} pinhole-sized specks from step 4 among them).")
+new37 = s37['accept'] + (f" As the last sealing step: 0 pixels of empty background outside the sky hole in all 144 views, blobs of any size, counted by ray "
+                         "on captures that show only the kit (plate01_view_capture.js KIT_ONLY=1, plate01_pinhole_trace.py --kit-only: a background pixel whose "
+                         "ray hits nothing and does not pass through the sky hole, judged by the hole's lid, the roof slice where rock rings the hole). "
+                         f"After step 3: {out_px:,} px in {out_views} views, the {t144['pinholes']} "
+                         "pinhole-sized specks from step 4 among them.")
 why37 = (f"Takes over the {t144['pinholes']} pinhole-sized specks between pieces from step 4. The sealing steps before it count only gaps of 30 px and over "
          'in some of the views. This step, the last of them, must leave no empty background outside the sky hole in any of the 144 views, whatever its size. '
          "Count it on captures with the viewer's sky meshes and mini-map hidden (plate01_view_capture.js KIT_ONLY=1) or by ray (plate01_pinhole_trace.py): "
-         'in the standard captures the sky card and the mini-map hide some of it.')
+         'in the standard captures the sky card, the light-shaft cones and the mini-map hide some of it.')
 s4.setdefault('revisions', []).append({'at_step': 4, 'when': when, 'was': {'work': s4['work'], 'accept': s4['accept']}, 'why': why4})
 s37.setdefault('revisions', []).append({'at_step': 4, 'when': when, 'was': {'work': s37['work'], 'accept': s37['accept']}, 'why': why37})
 s4.update(new4); s37['accept'] = new37

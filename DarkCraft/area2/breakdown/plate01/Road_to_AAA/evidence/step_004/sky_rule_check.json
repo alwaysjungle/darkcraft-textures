@@ -1,0 +1,439 @@
+{
+ "what": "Road step 4: the sky-hole rule of plate01_pinhole_trace.py checked against a plan-only rule, on the eight views where they matter\nmost (looking up through the hole: U1, U4, U6; corners and edges of the ceiling: U3, U5; the speck in W08N; two wall views, W16W and\nW20E), on both capture sets: the kit-only masks, and the standard gap-test masks of step 3, in which the viewer's sky card covers the\nhole, so a background pixel there that a rule calls sky is one the rule gets wrong (or one the card misses).\n  lid rule (the tool's)   a ray that hits nothing is sky when it crosses the lid's height (the roof slice whose rock rings the hole\n                          most thickly) inside the ring;\n  plan-only rule          a ray that hits nothing is sky when it rises and, 5 cm above the roof's highest point, is inside the roof's\n                          outline seen from above (the rule tried first, and dropped).\nWhere they differ, the rays are listed by what they pass: each one's two nearest pieces and its clearance (plate01_pinhole_trace.clearance).\nRegion: every background pixel of the whole 1280 x 720 frame of each view.",
+ "lid": {
+  "height_m": 7.58,
+  "rock_ring_at_least_m": 3.38,
+  "m2": 29.45
+ },
+ "kit_only": {
+  "U1": {
+   "camera": [
+    12,
+    12,
+    2.47
+   ],
+   "between_px": 151125,
+   "sky_by_lid": 151125,
+   "sky_by_plan_only": 151125,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  },
+  "U3": {
+   "camera": [
+    17,
+    18,
+    1.68
+   ],
+   "between_px": 42601,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 6469,
+   "sky_by_plan_only_not_by_lid": 6469,
+   "sky_by_lid_not_by_plan_only": 0,
+   "plan_only_not_lid_examples": [
+    {
+     "px": [
+      1113,
+      106
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       3.9,
+       6.15
+      ]
+     ]
+    },
+    {
+     "px": [
+      1226,
+      125
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       20.2,
+       6.98
+      ]
+     ]
+    },
+    {
+     "px": [
+      1198,
+      134
+     ],
+     "nearest_pieces_mm_at_m": []
+    },
+    {
+     "px": [
+      1070,
+      144
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       19.1,
+       5.88
+      ]
+     ]
+    }
+   ]
+  },
+  "U4": {
+   "camera": [
+    6,
+    7,
+    1.69
+   ],
+   "between_px": 24894,
+   "sky_by_lid": 22791,
+   "sky_by_plan_only": 22791,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  },
+  "U5": {
+   "camera": [
+    17,
+    6,
+    1.69
+   ],
+   "between_px": 124245,
+   "sky_by_lid": 740,
+   "sky_by_plan_only": 740,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  },
+  "U6": {
+   "camera": [
+    12,
+    16.5,
+    1.69
+   ],
+   "between_px": 38004,
+   "sky_by_lid": 37737,
+   "sky_by_plan_only": 37737,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  },
+  "W08N": {
+   "camera": [
+    18.5,
+    6.5,
+    1.66
+   ],
+   "between_px": 12,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 12,
+   "sky_by_plan_only_not_by_lid": 12,
+   "sky_by_lid_not_by_plan_only": 0,
+   "plan_only_not_lid_examples": [
+    {
+     "px": [
+      764,
+      0
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       11.5,
+       11.77
+      ],
+      [
+       "P01-E",
+       46.1,
+       9.32
+      ]
+     ]
+    },
+    {
+     "px": [
+      767,
+      0
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-E",
+       9.0,
+       9.31
+      ],
+      [
+       "P01-ROOF",
+       42.7,
+       11.82
+      ]
+     ]
+    },
+    {
+     "px": [
+      767,
+      1
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-E",
+       12.3,
+       9.3
+      ],
+      [
+       "P01-ROOF",
+       32.2,
+       11.84
+      ]
+     ]
+    },
+    {
+     "px": [
+      767,
+      3
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       11.6,
+       11.86
+      ],
+      [
+       "P01-E",
+       18.8,
+       9.28
+      ]
+     ]
+    }
+   ]
+  },
+  "W16W": {
+   "camera": [
+    15.5,
+    12.5,
+    1.68
+   ],
+   "between_px": 5278,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 0,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  },
+  "W20E": {
+   "camera": [
+    9.5,
+    15.5,
+    1.87
+   ],
+   "between_px": 21963,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 0,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  }
+ },
+ "standard": {
+  "U1": {
+   "between_px": 0
+  },
+  "U3": {
+   "camera": [
+    17,
+    18,
+    1.68
+   ],
+   "between_px": 42560,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 6469,
+   "sky_by_plan_only_not_by_lid": 6469,
+   "sky_by_lid_not_by_plan_only": 0,
+   "plan_only_not_lid_examples": [
+    {
+     "px": [
+      1113,
+      106
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       3.9,
+       6.15
+      ]
+     ]
+    },
+    {
+     "px": [
+      1226,
+      125
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       20.2,
+       6.98
+      ]
+     ]
+    },
+    {
+     "px": [
+      1198,
+      134
+     ],
+     "nearest_pieces_mm_at_m": []
+    },
+    {
+     "px": [
+      1070,
+      144
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       19.1,
+       5.88
+      ]
+     ]
+    }
+   ]
+  },
+  "U4": {
+   "camera": [
+    6,
+    7,
+    1.69
+   ],
+   "between_px": 2103,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 0,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  },
+  "U5": {
+   "camera": [
+    17,
+    6,
+    1.69
+   ],
+   "between_px": 113008,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 0,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  },
+  "U6": {
+   "camera": [
+    12,
+    16.5,
+    1.69
+   ],
+   "between_px": 1,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 0,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  },
+  "W08N": {
+   "camera": [
+    18.5,
+    6.5,
+    1.66
+   ],
+   "between_px": 12,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 12,
+   "sky_by_plan_only_not_by_lid": 12,
+   "sky_by_lid_not_by_plan_only": 0,
+   "plan_only_not_lid_examples": [
+    {
+     "px": [
+      764,
+      0
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       11.5,
+       11.77
+      ],
+      [
+       "P01-E",
+       46.1,
+       9.32
+      ]
+     ]
+    },
+    {
+     "px": [
+      767,
+      0
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-E",
+       9.0,
+       9.31
+      ],
+      [
+       "P01-ROOF",
+       42.7,
+       11.82
+      ]
+     ]
+    },
+    {
+     "px": [
+      767,
+      1
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-E",
+       12.3,
+       9.3
+      ],
+      [
+       "P01-ROOF",
+       32.2,
+       11.84
+      ]
+     ]
+    },
+    {
+     "px": [
+      767,
+      3
+     ],
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       11.6,
+       11.86
+      ],
+      [
+       "P01-E",
+       18.8,
+       9.28
+      ]
+     ]
+    }
+   ]
+  },
+  "W16W": {
+   "camera": [
+    15.5,
+    12.5,
+    1.68
+   ],
+   "between_px": 5335,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 0,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  },
+  "W20E": {
+   "camera": [
+    9.5,
+    15.5,
+    1.87
+   ],
+   "between_px": 8267,
+   "sky_by_lid": 0,
+   "sky_by_plan_only": 0,
+   "sky_by_plan_only_not_by_lid": 0,
+   "sky_by_lid_not_by_plan_only": 0
+  }
+ }
+}

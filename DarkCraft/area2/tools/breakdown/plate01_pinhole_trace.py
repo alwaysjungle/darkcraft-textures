@@ -12,13 +12,29 @@ transforms). Each pixel is then one of:
   back faces only   the ray hits only the backs of single-sided triangles (it looks out from inside a piece);
   between pieces    the ray hits no triangle at all: it leaves the room past the pieces, through a gap between them (or the sky hole).
 
-A 'between pieces' ray that rises through the sky hole (it crosses the roof-top plane inside the hole's circle from kit.json) is
-counted apart, as sky. For pinhole-sized blobs it also reports how close the ray passes to the nearest pieces (the clearance, in mm,
+A 'through' pixel is tested once more, because an exact test through the pixel's centre and a rasterizer (fixed-point vertices, fill
+rules) can each decide either way about a pixel that straddles a surface's edge. Eight more rays go through points half a pixel from
+the centre, evenly round it. If any of them hits no facing surface, the surface ends within half a pixel of the centre and the pixel
+is counted as 'at a surface edge' (a silhouette, or a strand thinner than a pixel), not 'through a piece'. A real crack or a
+T-junction dropout lies inside a surface, where all eight rays hit, so it stays 'through a piece'. --check runs the same test on the
+sampled pixels that do show a surface, to show how many of them it finds inside a surface rather than at an edge.
+
+A 'between pieces' ray that leaves through the sky hole is counted apart, as sky. Seen from straight below, the roof (drawn on a
+2 cm grid, its outline filled in) has one opening, at kit.json's sky-hole centre; kit.json's circle is only a stand-in, the opening
+reaches beyond it. Which rays went through it is settled in the roof's rock, not in plan, because the hole's rim is jagged and
+overhangs. The roof is a closed mesh, so a point is in rock when a vertical line up from it crosses the roof's surface an odd
+number of times. Every 2 cm cell centre is tested so for horizontal slices 2 cm apart, over the heights of the rim. In a slice,
+the open region holding the sky-hole centre is a ring's inside when rock surrounds it, and the slice kept is the one whose rock
+ring is thickest at its thinnest point. Its inside is a lid for the hole whose edge is buried in rock. A ray that hits nothing
+can cross that height only in open air, so it went through the hole exactly when it crosses that height inside the ring (taken
+4 cm wider, far less than the ring is thick). A ray that slips past a wall top or the roof's outer edge, or through a gap
+anywhere else, crosses that height outside the ring, so it is not sky. For pinhole-sized blobs it also reports how close the ray passes to the nearest pieces (the clearance, in mm,
 and where along the ray). Things the viewer draws itself (the sky card, the light shaft, the haze) are not in the GLBs and are not
 traced. --check N tests the camera the other way: N pixels per view that are not magenta, outside the mini-map box (x 1040-1279,
 y 360-719), should almost all have a ray that hits a facing surface (the rest show the viewer's own sky card or light shaft, or sit
 on a silhouette). With --kit-only (captures made with KIT_ONLY=1: the viewer's sky meshes and mini-map hidden) the check takes
-pixels from the whole frame.
+pixels from the whole frame. Each sampled pixel without a surface is listed (up to 20 a view) with how far, in pixels, its ray
+passes from the nearest triangle edges: under a pixel means a silhouette, where the exact test and the rasterizer can disagree.
 
 The camera is the viewer's (Map_Pieces/kit/viewer/index.html): window.shardFall.look(pos, at) puts the camera at pos looking at
 at with world up, keeps the horizontal field of view the page set at load (the plate view's, 97.139 degrees), with no lens shift,
@@ -42,7 +58,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import plate01_collision_check as C
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(HERE))))   # the repository root (HERE is DarkCraft/area2/tools/breakdown)
 KIT = os.path.join(REPO, 'DarkCraft', 'area2', 'breakdown', 'plate01', 'Map_Pieces', 'kit')
-W, H, HFOV, NEAR, PIN = 1280, 720, 97.139, 0.05, 30
+W, H, HFOV, NEAR, PIN, EDGE = 1280, 720, 97.139, 0.05, 30, 0.5
 
 # ------------------------------------------------------------------ the kit, as the viewer draws it
 def _glb(path):
@@ -56,9 +72,9 @@ def _acc(J, BIN, i):
     return np.lib.stride_tricks.as_strided(raw, (a['count'], dt.itemsize * k), (stride, 1)).copy().view(dt).reshape(a['count'], k)
 
 def load_kit(kit=KIT):
-    """Every triangle of every P01-*.glb in kit space (Z up): A, B, C (m, 3), and per triangle its piece, whether its material is
-    double-sided, and the sign of its node transform's determinant (a mirrored node flips which side is the front)."""
-    As, Bs, Cs, piece, dbl, sgn, names = [], [], [], [], [], [], []
+    """Every triangle of every P01-*.glb in kit space (Z up): A, B, C (m, 3), and per triangle its piece, its mesh (node), whether its
+    material is double-sided, and the sign of its node transform's determinant (a mirrored node flips which side is the front)."""
+    As, Bs, Cs, piece, dbl, sgn, names, mesh, mesh_names = [], [], [], [], [], [], [], [], []
     for p in sorted(glob.glob(os.path.join(kit, 'P01-*.glb'))):
         J, BIN = _glb(p); pid = os.path.basename(p)[:-4]; names.append(pid)
         def walk(ni, parent):
@@ -72,11 +88,12 @@ def load_kit(kit=KIT):
                     mat = J['materials'][pr['material']] if 'material' in pr else {}
                     As.append(P[I[:, 0]]); Bs.append(P[I[:, 1]]); Cs.append(P[I[:, 2]]); n = len(I)
                     piece.append(np.full(n, len(names) - 1, np.int16)); dbl.append(np.full(n, bool(mat.get('doubleSided', False))))
+                    mesh.append(np.full(n, len(mesh_names), np.int32)); mesh_names.append(pid + ': ' + nd.get('name', '?'))
                     sgn.append(np.full(n, 1.0 if np.linalg.det(M[:3, :3]) > 0 else -1.0))
             for c in nd.get('children', []): walk(c, M)
         for ni in J['scenes'][J.get('scene', 0)]['nodes']: walk(ni, np.eye(4))
     return {'A': np.vstack(As), 'B': np.vstack(Bs), 'C': np.vstack(Cs), 'piece': np.concatenate(piece), 'double': np.concatenate(dbl),
-            'sign': np.concatenate(sgn), 'names': names}
+            'sign': np.concatenate(sgn), 'names': names, 'mesh': np.concatenate(mesh), 'mesh_names': mesh_names}
 
 # ------------------------------------------------------------------ the viewer's camera
 def camera(pos, at):
@@ -131,12 +148,13 @@ def candidate_pairs(cam, K, qmask, margin=0.0):
         q = qid[yy, xx]; keep = q >= 0; P.append(q[keep]); T.append(tri[keep]); s = e
     return (np.concatenate(P) if P else np.zeros(0, np.int64)), (np.concatenate(T) if T else np.zeros(0, np.int64)), qx, qy, int((cross & ok).sum())
 
-def hit_pairs(o, D, K, pix, tri):
-    """Exact ray-triangle tests for pairs; returns t (inf where no hit) and whether the hit face is a front (or double-sided) face."""
+def hit_pairs(o, D, K, pix, tri, f):
+    """Exact ray-triangle tests for pairs; returns t (inf where no hit) and whether the hit face is a front (or double-sided) face.
+    A hit counts only beyond the near plane (depth along the view axis f at least NEAR), as the rasterizer draws it."""
     A, B, Cc = K['A'][tri], K['B'][tri], K['C'][tri]; d = D[pix]; e1, e2 = B - A, Cc - A
     p = np.cross(d, e2); det = (e1 * p).sum(1); ok = np.abs(det) > 1e-18; inv = np.where(ok, 1.0 / np.where(ok, det, 1.0), 0.0)
     s = o - A; u = (s * p).sum(1) * inv; q = np.cross(s, e1); v = (q * d).sum(1) * inv; t = (e2 * q).sum(1) * inv
-    hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1e-6)
+    hit = ok & (u >= 0) & (v >= 0) & (u + v <= 1) & (t * (d @ f) >= NEAR)
     facing = K['double'][tri] | ((np.cross(e1, e2) * d).sum(1) * K['sign'][tri] < 0)
     return np.where(hit, t, np.inf), facing
 
@@ -145,7 +163,7 @@ def classify(cam, K, qmask):
     pix, tri, qx, qy, ncross = candidate_pairs(cam, K, qmask); D = rays(cam, qx, qy); n = len(qx)
     tf, tb = np.full(n, np.inf), np.full(n, np.inf); tp = np.full(n, -1, np.int64)
     for s in range(0, len(pix), 3_000_000):
-        p_, t_ = pix[s:s + 3_000_000], tri[s:s + 3_000_000]; t, fc = hit_pairs(cam['pos'], D, K, p_, t_)
+        p_, t_ = pix[s:s + 3_000_000], tri[s:s + 3_000_000]; t, fc = hit_pairs(cam['pos'], D, K, p_, t_, cam['f'])
         m = np.isfinite(t) & fc
         if m.any():
             o = np.lexsort((t[m], p_[m])); pp, tt, tri_ = p_[m][o], t[m][o], t_[m][o]; first = np.r_[True, pp[1:] != pp[:-1]]
@@ -154,6 +172,18 @@ def classify(cam, K, qmask):
         if m.any(): np.minimum.at(tb, p_[m], t[m])
     cls = np.where(np.isfinite(tf), 'through', np.where(np.isfinite(tb), 'back', 'between'))
     return qx, qy, cls, tf, tp, len(pix), ncross
+
+def edge_test(cam, K, xs, ys, r=EDGE, n=8):
+    """For pixels whose centre ray hits a facing surface: per pixel, how many of n rays through points r pixels from its centre (evenly
+    round a circle) hit no facing surface. Any at all means a surface ends within r pixels of the centre: the pixel straddles an
+    edge, where an exact test and a rasterizer (fixed-point vertices, fill rules) can each decide either way. Returns {(x, y): count}."""
+    q = np.zeros((H, W), bool); q[np.asarray(ys), np.asarray(xs)] = True; pix, tri, qx, qy, _ = candidate_pairs(cam, K, q, margin=r + 0.5)
+    a = np.arange(n) * 2 * np.pi / n; D = rays(cam, (qx[:, None] + r * np.cos(a)).ravel(), (qy[:, None] + r * np.sin(a)).ravel())
+    hit = np.zeros(len(qx) * n, bool)
+    for s0 in range(0, len(pix), 400_000):
+        P = (pix[s0:s0 + 400_000, None] * n + np.arange(n)).ravel(); Tt = np.repeat(tri[s0:s0 + 400_000], n)
+        t, fc = hit_pairs(cam['pos'], D, K, P, Tt, cam['f']); np.logical_or.at(hit, P, np.isfinite(t) & fc)
+    miss = (~hit).reshape(-1, n).sum(1); return {(int(x), int(y)): int(k) for x, y, k in zip(qx, qy, miss)}
 
 def clearance(cam, K, px, py, margin=4.0):
     """For one pixel whose ray hits nothing: the nearest pieces, as (piece, clearance in mm, distance along the ray in m)."""
@@ -185,10 +215,63 @@ def blobs(m):
     lab, n = ndimage.label(m, structure=np.ones((3, 3))); sz = ndimage.sum(m, lab, range(1, n + 1)) if n else np.zeros(0)
     return m, lab, sz
 
-def sky_share(cam, qx, qy, hole):
-    """Which rays rise through the sky hole: they cross z = hole top above the camera, inside the hole's circle."""
-    D = rays(cam, qx, qy); up = D[:, 2] > 1e-9; t = np.where(up, (hole['top'] - cam['pos'][2]) / np.where(up, D[:, 2], 1), -1)
-    X = cam['pos'][None] + t[:, None] * D; return up & (t > 0) & (np.hypot(X[:, 0] - hole['x'], X[:, 1] - hole['y']) <= hole['r'])
+def roof_openings(K, hole, cell=0.02):
+    """The roof on a cell-sized grid in plan, and the sky hole two ways.
+    From above: where the roof's triangles lie (drawn with PIL), its outline filled in, and the uncovered regions inside the outline:
+    the roof's openings. The one at kit.json's sky-hole centre is the sky hole as seen from straight below (area, and how far it reaches).
+    Sliced: the roof is a closed mesh, so a point is inside its rock when a vertical line from the point upwards crosses the roof's
+    surface an odd number of times. That is tested at every cell centre for horizontal slices 2 cm apart, from the lowest to the
+    highest roof vertex near the opening. In a slice, the open region that holds the sky-hole centre is the ring's inside when rock
+    surrounds it (it does not reach the grid's edge). The slice kept is the one whose rock ring is thickest at its thinnest point:
+    a horizontal disc there, the open region E, is the lid of the hole (its edge is buried in rock)."""
+    from PIL import ImageDraw
+    sel = K['piece'] == K['names'].index('P01-ROOF'); A, B, Cc = K['A'][sel], K['B'][sel], K['C'][sel]; P = np.vstack([A, B, Cc])
+    x0, y0 = np.floor(P[:, :2].min(0)) - 1; x1, y1 = np.ceil(P[:, :2].max(0)) + 1; nx, ny = int(round((x1 - x0) / cell)), int(round((y1 - y0) / cell))
+    img = Image.new('1', (nx, ny), 0); d = ImageDraw.Draw(img)
+    for a, b, c in zip(A, B, Cc): d.polygon([((a[0] - x0) / cell, (a[1] - y0) / cell), ((b[0] - x0) / cell, (b[1] - y0) / cell), ((c[0] - x0) / cell, (c[1] - y0) / cell)], fill=1, outline=1)
+    cov = np.asarray(img, bool); F = ndimage.binary_fill_holes(cov); lab, n = ndimage.label(F & ~cov)
+    areas = [round(float(a) * cell * cell, 3) for a in ndimage.sum(F & ~cov, lab, range(1, n + 1))] if n else []
+    hc = (int((hole['y'] - y0) / cell), int((hole['x'] - x0) / cell)); sky = int(lab[hc]); R = lab == sky if sky else np.zeros_like(cov)
+    reach = None
+    if sky: jj, ii = np.nonzero(R); reach = float(np.hypot(x0 + (ii + 0.5) * cell - hole['x'], y0 + (jj + 0.5) * cell - hole['y']).max())
+    out = {'x0': float(x0), 'y0': float(y0), 'cell': cell, 'F': F, 'R': R, 'top': float(P[:, 2].max()), 'openings_m2': areas,
+           'sky_hole_m2': areas[sky - 1] if sky else None, 'sky_hole_reach_m': reach, 'lid_z': None}
+    if not sky: return out
+    # the heights where a vertical line through each cell centre crosses the roof's surface
+    lo = (np.minimum(np.minimum(A[:, :2], B[:, :2]), Cc[:, :2]) - [x0, y0]) / cell - 0.5; hi = (np.maximum(np.maximum(A[:, :2], B[:, :2]), Cc[:, :2]) - [x0, y0]) / cell - 0.5
+    i0, j0, i1, j1 = np.ceil(lo[:, 0]).astype(np.int64), np.ceil(lo[:, 1]).astype(np.int64), np.floor(hi[:, 0]).astype(np.int64), np.floor(hi[:, 1]).astype(np.int64)
+    w, h = np.maximum(i1 - i0 + 1, 0), np.maximum(j1 - j0 + 1, 0); m = w * h; k = np.arange(m.sum()) - np.repeat(np.cumsum(m) - m, m)
+    tri = np.repeat(np.arange(len(A)), m); jj = np.repeat(j0, m) + k // np.repeat(np.maximum(w, 1), m); ii = np.repeat(i0, m) + k % np.repeat(np.maximum(w, 1), m)
+    a, b, c = A[tri], B[tri], Cc[tri]; v0, v1 = b[:, :2] - a[:, :2], c[:, :2] - a[:, :2]; v2 = np.stack([x0 + (ii + 0.5) * cell, y0 + (jj + 0.5) * cell], 1) - a[:, :2]
+    den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]; ok = np.abs(den) > 1e-14; den = np.where(ok, den, 1)
+    u = (v2[:, 0] * v1[:, 1] - v1[:, 0] * v2[:, 1]) / den; v = (v0[:, 0] * v2[:, 1] - v2[:, 0] * v0[:, 1]) / den; ins = ok & (u >= 0) & (v >= 0) & (u + v <= 1)
+    zc = (a[:, 2] + u * (b[:, 2] - a[:, 2]) + v * (c[:, 2] - a[:, 2]))[ins]; cid = (jj * nx + ii)[ins]; del a, b, c, v0, v1, v2, u, v, tri, jj, ii
+    odd = int((np.bincount(cid, minlength=nx * ny) % 2).sum())   # 0 for a closed mesh
+    dist = ndimage.distance_transform_edt(~R) * cell; pi = np.clip(((P[:, 0] - x0) / cell).astype(int), 0, nx - 1); pj = np.clip(((P[:, 1] - y0) / cell).astype(int), 0, ny - 1)
+    zr = P[dist[pj, pi] <= 0.10, 2]; best = None
+    for z in np.arange(np.floor(zr.min() * 50) / 50, zr.max() + 0.02, 0.02):
+        rock = (np.bincount(cid, weights=zc > z, minlength=nx * ny) % 2 == 1).reshape(ny, nx); lab, _ = ndimage.label(~rock, structure=np.ones((3, 3)))
+        if lab[hc] == 0: continue
+        E = lab == lab[hc]
+        if E[0].any() or E[-1].any() or E[:, 0].any() or E[:, -1].any(): continue   # open to the rest of the slice: not a ring
+        O = ~rock & ~E; ring = float(ndimage.distance_transform_edt(~O)[ndimage.binary_dilation(E) & ~E].min() * cell)
+        if best is None or ring > best[1]: best = (float(z), ring, E)
+    if best:
+        out.update({'lid_z': round(best[0], 2), 'lid_ring_m': best[1], 'lid_m2': float(best[2].sum() * cell * cell),
+                    'E': ndimage.binary_dilation(best[2], iterations=2), 'odd_columns': odd})
+    return out
+
+def sky_share(cam, qx, qy, S):
+    """Which rays (that hit nothing) leave through the sky hole: those that cross the lid's height inside the lid, E (taken 2 cells,
+    4 cm, wider: a ray that hits nothing is in open air there, and the rock ring is far thicker than that). A ray that rises past the
+    roof's outer edge, or through a gap anywhere else, crosses that height outside the ring."""
+    D = rays(cam, qx, qy); out = np.zeros(len(D), bool)
+    if S['lid_z'] is None: return out
+    o = cam['pos']; dz = D[:, 2]; t = (S['lid_z'] - o[2]) / np.where(np.abs(dz) > 1e-12, dz, np.inf); ok = t > 0
+    i = np.floor((o[0] + t * D[:, 0] - S['x0']) / S['cell']); j = np.floor((o[1] + t * D[:, 1] - S['y0']) / S['cell']); H_, W_ = S['E'].shape
+    ok &= (i >= 0) & (j >= 0) & (i < W_) & (j < H_); i, j = np.where(ok, i, 0).astype(np.int64), np.where(ok, j, 0).astype(np.int64)
+    out[ok] = S['E'][j[ok], i[ok]]
+    return out
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('captures'); ap.add_argument('shots'); ap.add_argument('out')
@@ -198,11 +281,14 @@ def main():
     if a.pack:   # the magenta masks only, one packed bit array per view (a 1280 x 720 mask is 115,200 bytes before compression)
         M = masks(a.captures, sorted(shots)); np.savez_compressed(a.out, **{v: np.packbits(m.ravel()) for v, m in M.items()})
         print('packed', len(M), 'views,', sum(int(m.sum()) for m in M.values()), 'magenta px ->', a.out, os.path.getsize(a.out), 'bytes'); return
-    K = load_kit(a.kit); hole = json.load(open(os.path.join(a.kit, 'kit.json')))['sky_hole']
+    K = load_kit(a.kit); hole = json.load(open(os.path.join(a.kit, 'kit.json')))['sky_hole']; S = roof_openings(K, hole)
     rep = {'what': __doc__.split('\n\n')[1].replace('\n', ' '), 'kit': os.path.relpath(a.kit, REPO), 'triangles': int(len(K['A'])), 'pieces': K['names'],
-           'camera': {'hfov_deg': HFOV, 'size': [W, H], 'near_m': NEAR, 'up': 'kit +Z'}, 'pinhole_px_under': PIN, 'sky_hole': hole, 'captures_kit_only': a.kit_only, 'views': {}}
-    tot = {'views': 0, 'views_with_magenta': 0, 'magenta_px': 0, 'traced_px': 0, 'through': 0, 'back': 0, 'between': 0, 'between_through_sky_hole': 0, 'pinholes': 0, 'pinhole_px': 0,
-           'pinholes_through_a_piece': 0, 'pinholes_back_faces_only': 0, 'pinholes_between_pieces': 0, 'check_px': 0, 'check_px_hitting_a_surface': 0}
+           'camera': {'hfov_deg': HFOV, 'size': [W, H], 'near_m': NEAR, 'up': 'kit +Z'}, 'pinhole_px_under': PIN, 'sky_hole': {'kit_json_circle': hole, 'roof_openings_m2': S['openings_m2'], 'sky_hole_m2': S['sky_hole_m2'], 'sky_hole_reach_from_kit_json_centre_m': round(S['sky_hole_reach_m'], 2) if S['sky_hole_reach_m'] else None,
+           'roof_top_m': round(S['top'], 3), 'lid_height_m': S['lid_z'], 'lid_rock_ring_at_least_m': round(S['lid_ring_m'], 2) if S['lid_z'] else None,
+           'lid_m2': round(S['lid_m2'], 2) if S['lid_z'] else None, 'roof_columns_crossing_its_surface_an_odd_number_of_times': S.get('odd_columns'),
+           'how': "the roof sliced horizontally every 2 cm (a point is in rock when a vertical line from it crosses the roof's surface an odd number of times, tested at 2 cm cell centres); the slice whose rock rings the sky hole's centre most thickly is the lid. A ray that hits nothing is sky when it crosses the lid's height inside the ring"}, 'captures_kit_only': a.kit_only, 'views': {}}
+    tot = {'views': 0, 'views_with_magenta': 0, 'magenta_px': 0, 'traced_px': 0, 'through': 0, 'edge': 0, 'back': 0, 'between': 0, 'between_through_sky_hole': 0, 'pinholes': 0, 'pinhole_px': 0,
+           'pinholes_through_a_piece': 0, 'pinholes_at_a_surface_edge': 0, 'pinholes_back_faces_only': 0, 'pinholes_between_pieces': 0, 'check_px': 0, 'check_px_hitting_a_surface': 0, 'check_px_inside_a_surface': 0}
     rng = np.random.default_rng(1)
     M = masks(a.captures, sorted(shots)); rep['captures'] = os.path.basename(a.captures.rstrip('/'))
     for vid in sorted(M):
@@ -211,27 +297,41 @@ def main():
         v = {'magenta_px': int(m.sum()), 'blobs': int(len(sz)), 'pinholes': len(small)}; cam = camera(shots[vid]['pos'], shots[vid]['at'])
         if a.check:   # the camera the other way round: pixels that show something should have a surface on their ray
             cy, cx = np.nonzero(~m); keep = ~((cx >= 1040) & (cy >= 360)) | a.kit_only; cy, cx = cy[keep], cx[keep]; pick = rng.choice(len(cx), min(a.check, len(cx)), replace=False)
-            cm = np.zeros((H, W), bool); cm[cy[pick], cx[pick]] = True; _, _, ccls, _, _, _, _ = classify(cam, K, cm)
+            cm = np.zeros((H, W), bool); cm[cy[pick], cx[pick]] = True; cqx, cqy, ccls, _, _, _, _ = classify(cam, K, cm)
             v['check_px'] = int(len(ccls)); v['check_px_hitting_a_surface'] = int((ccls == 'through').sum()); tot['check_px'] += v['check_px']; tot['check_px_hitting_a_surface'] += v['check_px_hitting_a_surface']
+            hs = np.nonzero(ccls == 'through')[0]   # the same edge test on them: how many lie inside a surface, as a crack would
+            et = edge_test(cam, K, cqx[hs], cqy[hs]) if len(hs) else {}; v['check_px_inside_a_surface'] = sum(1 for k in et.values() if k == 0); tot['check_px_inside_a_surface'] += v['check_px_inside_a_surface']
+            fpx = W / 2 / cam['th']   # pixels per radian at the centre of the frame
+            miss = [(int(x), int(y), str(c)) for x, y, c in zip(cqx, cqy, ccls) if c != 'through'][:20]   # what a sampled pixel without a surface sits next to
+            v['check_misses'] = [{'px': [x, y], 'ray': c, 'nearest_edges_px': [(nm, round(mm / 1000 / max(dm, 1e-6) * fpx, 2)) for nm, mm, dm in clearance(cam, K, x, y)]} for x, y, c in miss]
         if q.any():
-            qx, qy, cls, tf, tp, npairs, ncross = classify(cam, K, q)
-            for c in ('through', 'back', 'between'): tot[c] += int((cls == c).sum()); v[c + '_px'] = int((cls == c).sum())
-            sky = sky_share(cam, qx, qy, hole) & (cls == 'between'); v['between_through_sky_hole_px'] = int(sky.sum()); tot['between_through_sky_hole'] += int(sky.sum())
+            qx, qy, cls, tf, tp, npairs, ncross = classify(cam, K, q); cls = cls.astype('<U8'); edge_ex = []
+            th_ = np.nonzero(cls == 'through')[0]
+            if len(th_):   # a facing hit at the centre: inside the surface, or at its edge?
+                et = edge_test(cam, K, qx[th_], qy[th_])
+                for i in th_:
+                    k = et[(int(qx[i]), int(qy[i]))]
+                    if k:
+                        cls[i] = 'edge'
+                        if len(edge_ex) < 20: edge_ex.append({'px': [int(qx[i]), int(qy[i])], 'hit_m': round(float(tf[i]), 3), 'mesh': K['mesh_names'][K['mesh'][tp[i]]], 'rays_half_a_pixel_out_hitting_nothing': f'{k} of 8'})
+            if edge_ex: v['edge_examples'] = edge_ex
+            for c in ('through', 'edge', 'back', 'between'): tot[c] += int((cls == c).sum()); v[c + '_px'] = int((cls == c).sum())
+            sky = sky_share(cam, qx, qy, S) & (cls == 'between'); v['between_through_sky_hole_px'] = int(sky.sum()); tot['between_through_sky_hole'] += int(sky.sum())
             tot['traced_px'] += int(len(qx)); v['pairs_tested'] = int(npairs); v['triangles_crossing_near_plane'] = ncross
             look = {(int(x), int(y)): c for x, y, c in zip(qx, qy, cls)}; pl = []
             for b in small:
                 ys, xs = np.nonzero(lab == b); cs = [look[(int(x), int(y))] for x, y in zip(xs, ys)]
-                kind = 'through a piece' if 'through' in cs else ('back faces only' if 'back' in cs else 'between pieces')
+                kind = 'through a piece' if 'through' in cs else ('back faces only' if 'back' in cs else ('at a surface edge' if 'edge' in cs else 'between pieces'))
                 mid = len(xs) // 2; pl.append({'px': int(len(xs)), 'at': [int(xs.mean().round()), int(ys.mean().round())],
                                                'touches_frame_edge': bool(xs.min() == 0 or ys.min() == 0 or xs.max() == W - 1 or ys.max() == H - 1),
                                                'pixels': {c: cs.count(c) for c in set(cs)}, 'kind': kind,
                                                'nearest_pieces_mm_at_m': clearance(cam, K, int(xs[mid]), int(ys[mid])) if kind == 'between pieces' else None})
                 tot['pinholes'] += 1; tot['pinhole_px'] += int(len(xs)); tot['pinholes_' + kind.replace(' ', '_')] += 1
             v['pinhole_list'] = pl
-            if (cls != 'between').any():
-                bad = np.nonzero(cls != 'between')[0][:20]; v['not_between_examples'] = [[int(qx[i]), int(qy[i]), str(cls[i]), round(float(tf[i]), 3), K['names'][K['piece'][tp[i]]] if tp[i] >= 0 else None] for i in bad]
+            if ((cls == 'through') | (cls == 'back')).any():
+                bad = np.nonzero((cls == 'through') | (cls == 'back'))[0][:20]; v['not_between_examples'] = [[int(qx[i]), int(qy[i]), str(cls[i]), round(float(tf[i]), 3), K['names'][K['piece'][tp[i]]] if tp[i] >= 0 else None] for i in bad]
         rep['views'][vid] = v
-        if v.get('pinholes') or v.get('through_px') or v.get('back_px'): print(vid, {k: x for k, x in v.items() if k != 'pinhole_list'}, [(b['px'], b['at'], b['kind'], b['nearest_pieces_mm_at_m']) for b in v.get('pinhole_list', [])], flush=True)
+        if v.get('pinholes') or v.get('through_px') or v.get('edge_px') or v.get('back_px'): print(vid, {k: x for k, x in v.items() if k != 'pinhole_list'}, [(b['px'], b['at'], b['kind'], b['nearest_pieces_mm_at_m']) for b in v.get('pinhole_list', [])], flush=True)
     rep['total'] = tot; json.dump(rep, open(a.out, 'w'), indent=1); print(json.dumps(tot))
 
 if __name__ == '__main__':
