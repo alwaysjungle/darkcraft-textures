@@ -41,10 +41,40 @@
    "from_step": 2,
    "for_step": 92,
    "note": "The collision GLBs are in world space with no node transform, while the render GLBs carry a node translation: engine import must not parent a collision mesh under its render piece's transform. Give both the same transform, or say so plainly in the kit README."
+  },
+  {
+   "from_step": 3,
+   "for_step": 4,
+   "note": "After step 3 the gap test finds 9 pinholes in 9 of the 144 views (C11, U5, U6, W08N, W10W, W11E, W11N, W18E, W26E), down from 3,118 in 140. Several sit on the frame's top or bottom row, so some may be blobs the frame cuts off; find each crack by casting a ray through its pixel."
+  },
+  {
+   "from_step": 3,
+   "for_step": 5,
+   "note": "The exported normals are not the sources' own: they differ from the source GLBs' normals by 1.5-3.5 deg at the median and 20-48 deg at p99 (critic, step 3)."
+  },
+  {
+   "from_step": 3,
+   "for_step": 51,
+   "note": "Texel density is now measured on the full-density surfaces, which are up to 2.4% larger than the 30k ones (the relief came back). Against the 0% scorecard, 7 pieces read 1.96-1.99x and the scorecard walls dropped 1-3 px/m with the textures unchanged. Measure the 512 px/m target on the full-density meshes."
+  },
+  {
+   "from_step": 3,
+   "for_step": 35,
+   "note": "The median wall-top gap reads 0.10 m on the full-density pieces (0.08 m on the 30k pieces), so 'at most 0.1 m' is met only at the limit today."
+  },
+  {
+   "from_step": 3,
+   "for_step": 57,
+   "note": "The scorecard's art_match reads the Blender render renders/plate_camera.png from c29ff89, made before step 1, so it has not shown any change since. Re-render the plate camera (or measure the viewer's plate capture) before any colour step is judged: the 'now' figures in steps 57, 64, 91 and 98 come from that old render."
+  },
+  {
+   "from_step": 3,
+   "for_step": null,
+   "note": "Criteria that say 'unchanged' or set a delta-E must name the measure (per pixel, by plan surface, or frame mean) and the region. At step 3 the plate view moved 1.90 per pixel but 0.26 by plan surface; the critic judged on the plan-surface measure."
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
- "percent": 2,
+ "percent": 3,
  "steps": [
   {
    "id": 1,
@@ -99,8 +129,15 @@
    "work": "Export every piece at its source's full density as LOD0.",
    "accept": "LOD0 triangles at least 95% of the source's on every piece. Plate view otherwise unchanged (delta-E at most 1).",
    "needs": "here",
-   "status": "pending",
-   "attempts": []
+   "status": "passed",
+   "attempts": [
+    {
+     "when": "2026-12-03 04:42 UTC",
+     "verdict": "PASS",
+     "file": "verdicts/step_003_try_1.json",
+     "summary": "Every structural piece now ships its own source mesh (100% of its triangles, the same triangles and UVs), and both husks ship their full model. Nothing but mesh data changed. Measured by plan surface, the plate view's colours moved by at most 0.77 delta-E (0.26 weighted). Per pixel the mean difference is 1.90, all of it where the old facets were replaced."
+    }
+   ]
   },
   {
    "id": 4,

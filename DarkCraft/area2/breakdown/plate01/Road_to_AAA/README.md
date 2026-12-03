@@ -1,12 +1,12 @@
 # Plate 01 · the road to triple-A
 
-**2%** `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+**3%** `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 0% is the level as it stood at the audit, not AAA. 100% is full AAA quality. Each step is 1%: one real fix with an acceptance test.
 
 A step counts only when a **blind critic** passes it. The critic is a fresh reviewer for every step: it sees the goal, the acceptance test and the evidence, but never how the work was done or what the builder thinks of it. If it fails the step, the road stays at that percent until the fix is real. See `CRITIC.md`.
 
-**Next:** step 3, Full-density pieces.
+**Next:** step 4, No pinholes.
 
 The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you gave, and the decisions are recorded there.
 
@@ -33,6 +33,12 @@ The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you 
 - **For step 18** (from step 2): On the collision grid the scorecard's bench_NE zone median reads 0.50 m against 0.85 m on the render grid: an artefact of the median of a two-height zone (2 cells differ). Measure plan heights on the render meshes, not on collision.
 - **For step 92** (from step 2): The walk-grid margin is thin (79 cells off where 103 are allowed). 38 cells are reachable only on the collision grid, mostly collision ledges at 0.7-1.5 m on wall feet where the render reads a wall top (near x 14.1 y 9.0, x 21.7 y 10.1, x 22.1 y 16.4); counting them would give 97.8-98.0%. 14 reachable render cells are blocked on collision (e.g. x 13.6-14.1, y 3.4-6.6). When the collision is rebuilt, check the cells reachable on the collision grid as well (and again at step 96).
 - **For step 92** (from step 2): The collision GLBs are in world space with no node transform, while the render GLBs carry a node translation: engine import must not parent a collision mesh under its render piece's transform. Give both the same transform, or say so plainly in the kit README.
+- **For step 4** (from step 3): After step 3 the gap test finds 9 pinholes in 9 of the 144 views (C11, U5, U6, W08N, W10W, W11E, W11N, W18E, W26E), down from 3,118 in 140. Several sit on the frame's top or bottom row, so some may be blobs the frame cuts off; find each crack by casting a ray through its pixel.
+- **For step 5** (from step 3): The exported normals are not the sources' own: they differ from the source GLBs' normals by 1.5-3.5 deg at the median and 20-48 deg at p99 (critic, step 3).
+- **For step 51** (from step 3): Texel density is now measured on the full-density surfaces, which are up to 2.4% larger than the 30k ones (the relief came back). Against the 0% scorecard, 7 pieces read 1.96-1.99x and the scorecard walls dropped 1-3 px/m with the textures unchanged. Measure the 512 px/m target on the full-density meshes.
+- **For step 35** (from step 3): The median wall-top gap reads 0.10 m on the full-density pieces (0.08 m on the 30k pieces), so 'at most 0.1 m' is met only at the limit today.
+- **For step 57** (from step 3): The scorecard's art_match reads the Blender render renders/plate_camera.png from c29ff89, made before step 1, so it has not shown any change since. Re-render the plate camera (or measure the viewer's plate capture) before any colour step is judged: the 'now' figures in steps 57, 64, 91 and 98 come from that old render.
+- (from step 3) Criteria that say 'unchanged' or set a delta-E must name the measure (per pixel, by plan surface, or frame mean) and the region. At step 3 the plate view moved 1.90 per pixel but 0.26 by plan surface; the critic judged on the plan-surface measure.
 
 ## Foundations
 
@@ -45,7 +51,7 @@ The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you 
 
 | % | Step | Acceptance | Needs | Status |
 |---|---|---|---|---|
-| 3 | **Full-density pieces**: Export every piece at its source's full density as LOD0. | LOD0 triangles at least 95% of the source's on every piece. Plate view otherwise unchanged (delta-E at most 1). | here |  |
+| 3 | **Full-density pieces**: Export every piece at its source's full density as LOD0. | LOD0 triangles at least 95% of the source's on every piece. Plate view otherwise unchanged (delta-E at most 1). | here | passed |
 | 4 | **No pinholes**: Weld each piece at export: merge vertices that should coincide and close hairline cracks in the full-density meshes. Shapes do not change. | Gap test: 0 pinholes (empty-background blobs under 30 px) in all 144 views (now 3,118 in 140). | here |  |
 | 5 | **Smooth shading**: Smooth vertex normals across texture seams; hard edges only on real creases. | Interior edges with a normal break above 40°: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic). | here |  |
 
