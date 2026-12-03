@@ -1,0 +1,361 @@
+{
+ "what": "Road step 8: the builder's \"ceiling over the floor\" (kit.json seated_on_walls, after_true_walls: ceiling_over_floor_m_p1_p50; the\nkit README's table), made again with numpy and split by where the cells are. The builder's grid (plate01_tripo_kit.py, seal_grids) is\n0.25 m cells over x and y 0-24 m. A cell is floor when the highest surface of every piece but the roof there is under 1.6 m, and its\nceiling is the roof's lowest surface above z = -1 (made again here as make/wall_top_cover.py does, with plate01_roof_bend's rasteriser\nat the cell centres; the dressing is left out, as the leak test leaves it out). Per kit: the floor cells inside the plan's outline\n(plate01_map_pieces.O) and outside it, the 1st and 50th percentiles of the ceiling over each, and the cells under 6 m: how many,\nwhere (x and y extent), the piece whose top the cell is, and the signed distance from the plan wall line (+ inside the outline).\nBetween the kits: the cells that are floor in one kit only, and the floor cells whose ceiling moved by more than 1 cm, with the same\nsplit.",
+ "before": {
+  "all": {
+   "floor_cells": 4890,
+   "with_roof_over_them": 4496,
+   "ceiling_m_p1_p50": [
+    6.2,
+    6.96
+   ],
+   "ceiling_m_min": 3.018,
+   "under_6_m": {
+    "cells": 38,
+    "x_m": [
+     8.125,
+     17.125
+    ],
+    "y_m": [
+     2.625,
+     22.625
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.2,
+     1.49
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-FLOOR": 13,
+    "P01-N": 16,
+    "P01-NE": 6,
+    "P01-NW": 1,
+    "P01-S": 1,
+    "P01-SW": 1
+   }
+  },
+  "inside_the_plan_outline": {
+   "floor_cells": 4180,
+   "with_roof_over_them": 3894,
+   "ceiling_m_p1_p50": [
+    6.28,
+    6.97
+   ],
+   "ceiling_m_min": 3.98,
+   "under_6_m": {
+    "cells": 13,
+    "x_m": [
+     10.125,
+     13.375
+    ],
+    "y_m": [
+     3.625,
+     3.875
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     0.11,
+     1.49
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-FLOOR": 12,
+    "P01-S": 1
+   }
+  },
+  "outside_it": {
+   "floor_cells": 710,
+   "with_roof_over_them": 602,
+   "ceiling_m_p1_p50": [
+    4.99,
+    6.87
+   ],
+   "ceiling_m_min": 3.018,
+   "under_6_m": {
+    "cells": 25,
+    "x_m": [
+     8.125,
+     17.125
+    ],
+    "y_m": [
+     2.625,
+     22.625
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.2,
+     -0.07
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-FLOOR": 1,
+    "P01-N": 16,
+    "P01-NE": 6,
+    "P01-NW": 1,
+    "P01-SW": 1
+   }
+  }
+ },
+ "after": {
+  "all": {
+   "floor_cells": 4898,
+   "with_roof_over_them": 4504,
+   "ceiling_m_p1_p50": [
+    5.9,
+    6.95
+   ],
+   "ceiling_m_min": 3.018,
+   "under_6_m": {
+    "cells": 48,
+    "x_m": [
+     0.375,
+     17.125
+    ],
+    "y_m": [
+     2.625,
+     22.625
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.58,
+     1.49
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-FLOOR": 13,
+    "P01-N": 16,
+    "P01-NE": 6,
+    "P01-NW": 3,
+    "P01-S": 1,
+    "P01-SW": 1,
+    "P01-W": 8
+   }
+  },
+  "inside_the_plan_outline": {
+   "floor_cells": 4185,
+   "with_roof_over_them": 3899,
+   "ceiling_m_p1_p50": [
+    6.23,
+    6.96
+   ],
+   "ceiling_m_min": 3.98,
+   "under_6_m": {
+    "cells": 13,
+    "x_m": [
+     10.125,
+     13.375
+    ],
+    "y_m": [
+     3.625,
+     3.875
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     0.11,
+     1.49
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-FLOOR": 12,
+    "P01-S": 1
+   }
+  },
+  "outside_it": {
+   "floor_cells": 713,
+   "with_roof_over_them": 605,
+   "ceiling_m_p1_p50": [
+    4.78,
+    6.84
+   ],
+   "ceiling_m_min": 3.018,
+   "under_6_m": {
+    "cells": 35,
+    "x_m": [
+     0.375,
+     17.125
+    ],
+    "y_m": [
+     2.625,
+     22.625
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.58,
+     -0.07
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-FLOOR": 1,
+    "P01-N": 16,
+    "P01-NE": 6,
+    "P01-NW": 3,
+    "P01-SW": 1,
+    "P01-W": 8
+   }
+  }
+ },
+ "between_the_kits": {
+  "floor_in_the_kit_before_only": null,
+  "floor_in_the_kit_after_only": {
+   "cells": 8,
+   "x_m": [
+    2.625,
+    3.375
+   ],
+   "y_m": [
+    12.375,
+    13.875
+   ],
+   "in_from_the_plan_wall_line_m_min_max": [
+    -0.11,
+    0.64
+   ]
+  },
+  "floor_in_both_ceiling_moved_over_1_cm": {
+   "inside_the_plan_outline": {
+    "cells": 221,
+    "x_m": [
+     2.625,
+     5.625
+    ],
+    "y_m": [
+     6.625,
+     18.125
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     0.01,
+     2.58
+    ],
+    "ceiling_before_m_min": 6.234,
+    "ceiling_after_m_min": 6.015,
+    "moved_m_min_max": [
+     -0.806,
+     -0.01
+    ],
+    "roof_over_them_before_after": [
+     221,
+     221
+    ]
+   },
+   "outside_it": {
+    "cells": 35,
+    "x_m": [
+     0.375,
+     3.875
+    ],
+    "y_m": [
+     5.875,
+     18.375
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.58,
+     -0.02
+    ],
+    "ceiling_before_m_min": 6.421,
+    "ceiling_after_m_min": 3.824,
+    "moved_m_min_max": [
+     -2.84,
+     -0.012
+    ],
+    "roof_over_them_before_after": [
+     35,
+     35
+    ]
+   }
+  },
+  "floor_cells_under_6_m_after_and_not_before": {
+   "inside_the_plan_outline": null,
+   "outside_it": {
+    "cells": 10,
+    "x_m": [
+     0.375,
+     2.625
+    ],
+    "y_m": [
+     13.125,
+     17.875
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.58,
+     -0.1
+    ]
+   },
+   "list_x_y_ceiling_after_before_top_after_in_from_the_line": [
+    [
+     2.625,
+     13.125,
+     5.863,
+     6.676,
+     1.439,
+     -0.1
+    ],
+    [
+     0.375,
+     13.375,
+     3.933,
+     6.657,
+     -0.756,
+     -2.36
+    ],
+    [
+     2.625,
+     13.375,
+     5.852,
+     6.708,
+     1.088,
+     -0.11
+    ],
+    [
+     0.375,
+     13.625,
+     3.885,
+     6.662,
+     -0.729,
+     -2.36
+    ],
+    [
+     2.625,
+     13.625,
+     5.795,
+     6.731,
+     1.151,
+     -0.11
+    ],
+    [
+     0.375,
+     13.875,
+     3.824,
+     6.664,
+     -0.909,
+     -2.36
+    ],
+    [
+     2.625,
+     13.875,
+     5.696,
+     6.758,
+     1.16,
+     -0.11
+    ],
+    [
+     0.375,
+     14.125,
+     3.88,
+     6.671,
+     -0.975,
+     -2.36
+    ],
+    [
+     0.375,
+     17.625,
+     5.245,
+     6.724,
+     -1.161,
+     -2.46
+    ],
+    [
+     0.375,
+     17.875,
+     5.811,
+     6.739,
+     -1.029,
+     -2.58
+    ]
+   ]
+  }
+ }
+}

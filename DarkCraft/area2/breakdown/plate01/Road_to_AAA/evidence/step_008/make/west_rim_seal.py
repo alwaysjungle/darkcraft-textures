@@ -12,8 +12,10 @@ neighbour's top), and its fade (fade_m) past each end of that run.
    triangle of every GLB of the kit (a mathutils BVH, no Blender scene); a ray that hits nothing within 60 m leaves the room. Reported
    per kit: rays cast, rays out, by run (the span, the full run past it, the fades), and for each ray out its origin, its elevation,
    and the height at which it crosses the plan's wall line.
-2. The roof over the wall top, column by column. For every plan y in P01-W's span every 0.05 m and, with the neighbour in P01-W's
-   place, along each run where the bend stays full onto a neighbour's top (P01-SW south of y 9.33, P01-NW north of y 15.0), and every
+2. The roof over the wall top, column by column. For every plan y over P01-W's whole top every 0.05 m (from the southmost to the
+   northmost of its vertices above 3 m, in either kit: this runs past the span's ends into the fades, where the bend is no longer
+   full), and, with the neighbour in P01-W's place, along each run where the bend stays full onto a neighbour's top (P01-SW south of
+   y 9.33, P01-NW north of y 15.0), and every
    0.02 m of x from 10.0 m down to 0.0 m (from the room toward the west): the top of the wall there (the first surface of that piece
    from above) and the lowest P01-ROOF surface above 0.5 m (the first roof surface going up from 0.5 m; the roof alone, so the rock
    does not stop the ray). Per column: whether the roof comes down to or below the wall top somewhere along it (they overlap), by how
@@ -40,6 +42,17 @@ def line_x(y):
     """Where the horizontal line y crosses the plan's wall line on its west side (the smallest x)."""
     xs = [p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]) for p, q in zip(O, np.roll(O, -1, 0)) if (p[1] - y) * (q[1] - y) <= 0 and p[1] != q[1]]
     return min(xs) if xs else None
+
+
+def top_y_extent(kit_dir, piece, z=3.0):
+    """The plan y extent of a piece's vertices above z (m)."""
+    J, BIN = WT._glb(os.path.join(kit_dir, piece + '.glb')); Ms = NB.world_matrices(J); ys = []
+    for ni, nd in enumerate(J['nodes']):
+        if 'mesh' not in nd: continue
+        for pr in J['meshes'][nd['mesh']]['primitives']:
+            P = WT._acc(J, BIN, pr['attributes']['POSITION']).astype(np.float64); M = Ms[ni]; P = P @ M[:3, :3].T + M[:3, 3]
+            ys.append(-P[P[:, 1] > z, 2])
+    ys = np.concatenate(ys); return float(ys.min()), float(ys.max())
 
 
 def load(kit_dir, only=None):
@@ -116,11 +129,17 @@ def main():
             'full_north_of_the_span': [span[1], full[1]], 'fade_north': [full[1], round(full[1] + fade, 2)]}
     rep = {'what': __doc__.split('\n    python3')[0].strip(), 'runs_plan_y_m': runs}
     onto = [r for r in (rec.get('face_line') or {}).get('onto_the_neighbours_top', []) if r[1] - r[0] > 0.3]
+    ext = [top_y_extent(kd, 'P01-W') for kd in (kb, ka)]; y_lo, y_hi = min(e[0] for e in ext), max(e[1] for e in ext)
+    ys_w = np.round(np.arange(math.floor(y_lo / 0.05) * 0.05, y_hi + 1e-9, 0.05), 3)
+    rep['P01-W_top_above_3_m_plan_y_m'] = {'before': [round(v, 3) for v in ext[0]], 'after': [round(v, 3) for v in ext[1]], 'columns_from_to': [float(ys_w[0]), float(ys_w[-1])]}
     for tag, kd in (('before', kb), ('after', ka)):
         bvh = load(kd); rep.setdefault('ray_fans', {})[tag] = fans(bvh, runs); del bvh
         print(tag, json.dumps({k: v for k, v in rep['ray_fans'][tag].items() if k not in ('rays_out_by_y', 'rays_out_first_20', 'origins_skipped')}), flush=True)
         br = load(kd, 'P01-ROOF')
-        rep.setdefault('roof_over_the_wall_top', {})[tag] = columns(load(kd, 'P01-W'), br, np.round(np.arange(span[0], span[1] + 1e-9, 0.05), 3))
+        rep.setdefault('roof_over_the_wall_top', {})[tag] = columns(load(kd, 'P01-W'), br, ys_w)
+        rows = rep['roof_over_the_wall_top'][tag]
+        rows['columns_past_the_span_south_and_north'] = [int(np.sum(ys_w < span[0] - 1e-6)), int(np.sum(ys_w > span[1] + 1e-6))]
+        rows['of_them_where_the_roof_does_not_reach_the_wall_top'] = [y for y in rows['columns_where_the_roof_does_not_reach_the_wall_top'] if y < span[0] - 1e-6 or y > span[1] + 1e-6]
         print(tag, 'roof_over_the_wall_top', json.dumps({k2: v for k2, v in rep['roof_over_the_wall_top'][tag].items() if k2 != 'by_column_every_0_25_m'}), flush=True)
         for a, b in onto:   # the runs where the bend stays full onto a neighbour's top
             nb = 'P01-SW' if b <= TILE_SPLIT[0] + 1e-6 else 'P01-NW' if a >= TILE_SPLIT[1] - 1e-6 else None
