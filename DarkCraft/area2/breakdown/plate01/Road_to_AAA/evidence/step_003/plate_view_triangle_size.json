@@ -1,0 +1,16 @@
+{
+ "what": "sqrt(screen area) of the structural pieces' triangles in the viewer plate view, 1280 x 720, pixels",
+ "before_rev": "9f57f0e",
+ "before": {
+  "triangles_in_view": 218025,
+  "median_px": 2.4,
+  "area_weighted_median_px": 8.5,
+  "area_weighted_p90_px": 33.8
+ },
+ "after": {
+  "triangles_in_view": 634710,
+  "median_px": 1.4,
+  "area_weighted_median_px": 5.0,
+  "area_weighted_p90_px": 16.9
+ }
+}

@@ -4,8 +4,10 @@
 Region measured: the whole frame minus the viewer's mini-map box (x 1040-1280, y 360-720 of a 1280 x 720 viewer shot), unless --full.
 Reports mean, p50, p95 and p99 delta-E, the share of pixels above 2, 5 and 10, the mean Lab shift, and the fine-detail RMS
 (image minus its 5 px Gaussian blur, on luminance) of each image. With --sheet, writes before | after | delta-E heat map.
+With --scales, also the delta-E with the finest detail taken out (Gaussian blur of 1-8 px, 8-32 px tile means) and the delta-E
+of the region's mean colour: at what size on screen the difference lives.
 
-    python3 plate01_view_compare.py BEFORE AFTER [--full] [--sheet OUT.jpg] [--json OUT.json]
+    python3 plate01_view_compare.py BEFORE AFTER [--full] [--scales] [--sheet OUT.jpg] [--json OUT.json]
 """
 import argparse, json, sys
 import numpy as np
@@ -34,10 +36,26 @@ def compare(p0, p1, full=False):
            'fine_detail_rms_before_after': [round(detail(A, mask), 3), round(detail(B, mask), 3)]}
     return out, A, B, dE, mask
 
+def by_scale(A, B, mask, sigmas=(1, 2, 4, 8), tiles=(8, 16, 32)):
+    """Delta-E with the finest detail taken out: both images blurred (Gaussian, sigma in px) or averaged over square tiles (Lab mean per
+    tile; a tile counts only if all its pixels are in the region). Says at what size on screen the difference lives."""
+    out = {'blur_sigma_px_mean_p95': {}, 'tile_px_mean_p95': {}}
+    for s in sigmas:
+        d = np.linalg.norm(lab(np.asarray(A.filter(ImageFilter.GaussianBlur(s)))) - lab(np.asarray(B.filter(ImageFilter.GaussianBlur(s)))), axis=2)[mask]
+        out['blur_sigma_px_mean_p95'][s] = [round(float(d.mean()), 3), round(float(np.percentile(d, 95)), 2)]
+    la, lb = lab(np.asarray(A)), lab(np.asarray(B)); h, w = la.shape[:2]
+    for t in tiles:
+        H, W = h // t, w // t; ta, tb = (x[:H * t, :W * t].reshape(H, t, W, t, 3).mean((1, 3)) for x in (la, lb)); keep = mask[:H * t, :W * t].reshape(H, t, W, t).all((1, 3))
+        d = np.linalg.norm(ta - tb, axis=2)[keep]; out['tile_px_mean_p95'][t] = [round(float(d.mean()), 3), round(float(np.percentile(d, 95)), 2)]
+    out['frame_mean_colour_delta_e'] = round(float(np.linalg.norm(la[mask].mean(0) - lb[mask].mean(0))), 3)
+    return out
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('before'); ap.add_argument('after'); ap.add_argument('--full', action='store_true')
-    ap.add_argument('--sheet'); ap.add_argument('--json'); a = ap.parse_args()
-    out, A, B, dE, mask = compare(a.before, a.after, a.full); print(json.dumps(out))
+    ap.add_argument('--sheet'); ap.add_argument('--json'); ap.add_argument('--scales', action='store_true', help='also delta-E with the finest detail taken out (by_scale)'); a = ap.parse_args()
+    out, A, B, dE, mask = compare(a.before, a.after, a.full)
+    if a.scales: out['by_scale'] = by_scale(A, B, mask)
+    print(json.dumps(out))
     if a.json: json.dump(out, open(a.json, 'w'), indent=1)
     if a.sheet:
         heat = np.clip(dE / 10.0, 0, 1); hm = (np.stack([heat, heat * 0.35, 1 - heat], -1) * 255 * np.where(mask, 1, 0.3)[..., None]).astype(np.uint8)
