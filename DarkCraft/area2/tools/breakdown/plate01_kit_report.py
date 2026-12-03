@@ -10,6 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); AREA = os.path.dirname(os.pat
 B = os.path.join(AREA, 'breakdown', 'plate01'); KIT = os.path.join(B, 'Map_Pieces', 'kit'); RND = os.path.join(KIT, 'renders')
 kit = json.load(open(os.path.join(KIT, 'kit.json'))); P = kit['pieces']
 leaks = json.load(open(os.path.join(KIT, 'leaks.json'))) if os.path.exists(os.path.join(KIT, 'leaks.json')) else None
+COLREP = json.load(open(os.path.join(KIT, 'collision', 'report.json'))) if os.path.exists(os.path.join(KIT, 'collision', 'report.json')) else {}
 VOID_AS_FITTED = 0.0697   # measured: plate01_tripo_kit.py --only-plate --quick --keep-roof --keep-walls (the roof as fitted, tonight's light)
 
 # ---------------------------------------------------------------- the sheet: the art beside the plate camera, then the other views
@@ -106,7 +107,8 @@ if dr:
 lines += ['', '## Using the kit', '',
     f"- **The files.** Each `P01-*.glb` ships its source's full density as LOD0 ({min(v['tris'] for k, v in P.items() if v.get('tris')):,} to {max(v['tris'] for k, v in P.items() if v.get('tris')):,} triangles a piece) and is already placed."
     " Colour maps are 4096 px (the floor's 8192 px, its full source), normal and roughness maps 2048 px. Import them all into Blender or an engine and the plate assembles itself.",
-    "- **Collision.** `collision/P01-*_COL.glb` holds one collision mesh per piece, at most 2,500 triangles each: positions only, with shared vertices, in plan coordinates with no node transform: place each file as it is, not under its render piece's node (which carries a translation). Each is closed and wound consistently. The dressing's covers all 67 of its objects: the two husks simplified, a box per clay post, an upright box per candle stub taking in its flame, one slab for the brass wire frame from the floor to its top strand, a convex hull per fungus cap, and a closed skin 4 cm around the hanging roots. `collision/report.json` holds the fit to the render meshes (by kind for the dressing) and the walking check.",
+    "- **Collision.** `collision/P01-*_COL.glb` holds one collision mesh per piece, at most 2,500 triangles each: positions only, with shared vertices, in plan coordinates with no node transform: place each file as it is, not under its render piece's node (which carries a translation). Each is closed and wound consistently. The dressing's covers all 67 of its objects: the two husks simplified, a box per clay post, an upright box per candle stub taking in its flame, one slab for the brass wire frame from the floor to its top strand, a convex hull per fungus cap, and a closed skin 4 cm around the hanging roots. `collision/report.json` holds the fit to the render meshes (by kind for the dressing) and the walking check."
+    + (' They were simplified at road step 2 from the pieces as exported then (about 30,000 triangles each) and measured again against these full-density pieces (`measured_again` in the report).' if COLREP.get('measured_again') else ''),
     "- **Coordinates.** Units are metres. x is east and y is north in the plan, the floor is at 0 (the plan datum is −60), and glTF is Y-up.",
     "- **The record.** `kit.json` records every transform, the fit scores, the roof seat and the seam and coverage checks. `walk_grid.json` holds the ground height every 0.25 m for walking.",
     "- **The views.** `renders/` holds the plate camera, two walking-height views, the aerial and exploded views, the fit on the map and the seal and leak maps.",

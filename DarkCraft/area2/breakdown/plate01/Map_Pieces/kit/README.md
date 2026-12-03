@@ -37,16 +37,16 @@ What's left is where the roof model doesn't reach the walls at all, and where a 
 
 | Piece | Source GLB | Turn | Scale x × y × z | Stretch | Offset (m) | Raised to the roof | Tris | MB |
 |---|---|---|---|---|---|---|---|---|
-| P01-NW | `…-1679f785bede.glb` | 270° | 10.31 × 9.48 × 14.87 | 1.09 | +0.0, +0.6 | 1.25× | 30,000 | 1.97 |
-| P01-N | `…-3b0cf1bf264e.glb` | 270° | 7.46 × 8.95 × 15.88 | 1.20 | +0.0, +0.6 | 1.24× | 30,000 | 1.91 |
-| P01-NE | `…-5216abf2b4df.glb` | 180° | 9.73 × 8.92 × 14.54 | 1.09 | +0.0, +0.0 | 1.19× | 30,000 | 2.05 |
-| P01-W | `…-b501f8fd0aa9.glb` | 269° | 9.53 × 8.00 × 14.69 | 1.19 | -0.9, -0.3 | 1.25× | 29,999 | 2.31 |
-| P01-C | `…-83dede545d14.glb` | 0° | 5.33 × 5.61 × 5.47 | 1.05 | +0.0, +0.0 | – | 29,999 | 2.66 |
-| P01-E | `…-dc063b17c9e1.glb` | 180° | 9.61 × 8.07 × 12.69 | 1.19 | +0.3, +0.3 | 1.25× | 30,000 | 1.86 |
-| P01-SW | `…-9adb889b7ad0.glb` | 0° | 9.82 × 9.82 × 13.40 | 1.00 | +0.0, +0.0 | 1.25× | 29,999 | 1.98 |
-| P01-S | `…-48b99f3d04af.glb` | 90° | 8.54 × 9.32 × 16.07 | 1.09 | +0.0, -0.3 | 1.22× | 29,999 | 2.24 |
-| P01-SE | `…-54352f8c737a.glb` | 90° | 9.78 × 10.21 × 10.42 | 1.04 | -0.3, +0.0 | – | 29,999 | 1.88 |
-| P01-ROOF | `…-f6340a5559c5.glb` | 123° | 25.51 × 28.06 × 11.90 | 1.10 | +0.3, +1.5 | seated, see above | 59,999 | 2.43 |
+| P01-NW | `…-1679f785bede.glb` | 270° | 10.31 × 9.48 × 14.87 | 1.09 | +0.0, +0.6 | 1.25× | 95,634 | 3.43 |
+| P01-N | `…-3b0cf1bf264e.glb` | 270° | 7.46 × 8.95 × 15.88 | 1.20 | +0.0, +0.6 | 1.24× | 94,782 | 3.35 |
+| P01-NE | `…-5216abf2b4df.glb` | 180° | 9.73 × 8.92 × 14.54 | 1.09 | +0.0, +0.0 | 1.19× | 94,726 | 3.5 |
+| P01-W | `…-b501f8fd0aa9.glb` | 269° | 9.53 × 8.00 × 14.69 | 1.19 | -0.9, -0.3 | 1.25× | 95,948 | 3.79 |
+| P01-C | `…-83dede545d14.glb` | 0° | 5.33 × 5.61 × 5.47 | 1.05 | +0.0, +0.0 | – | 96,996 | 4.18 |
+| P01-E | `…-dc063b17c9e1.glb` | 180° | 9.61 × 8.07 × 12.69 | 1.19 | +0.3, +0.3 | 1.25× | 98,184 | 3.38 |
+| P01-SW | `…-9adb889b7ad0.glb` | 0° | 9.82 × 9.82 × 13.40 | 1.00 | +0.0, +0.0 | 1.25× | 98,768 | 3.52 |
+| P01-S | `…-48b99f3d04af.glb` | 90° | 8.54 × 9.32 × 16.07 | 1.09 | +0.0, -0.3 | 1.22× | 97,452 | 3.75 |
+| P01-SE | `…-54352f8c737a.glb` | 90° | 9.78 × 10.21 × 10.42 | 1.04 | -0.3, +0.0 | – | 96,690 | 3.37 |
+| P01-ROOF | `…-f6340a5559c5.glb` | 123° | 25.51 × 28.06 × 11.90 | 1.10 | +0.3, +1.5 | seated, see above | 94,662 | 3.19 |
 
 **Floor:** pieces alone leave 8.87 m² of the room's floor open, and the one floor covers it. Floor covered twice by pieces: 67.17 m² (overlaps).
 
@@ -54,10 +54,10 @@ What's left is where the roof model doesn't reach the walls at all, and where a 
 
 ## Leak test
 
-`leaks.json` and `renders/leaks_over_map.png` come from `plate01_kit_leaks.py`. From 117 walkable points it casts 63,180 level rays (1, 2.5 and 4.5 m up) and 33,696 upward rays. Of these, **225 level rays and 396 upward rays leave the room** other than through the sky hole.
+`leaks.json` and `renders/leaks_over_map.png` come from `plate01_kit_leaks.py`. From 117 walkable points it casts 63,180 level rays (1, 2.5 and 4.5 m up) and 33,696 upward rays. Of these, **223 level rays and 394 upward rays leave the room** other than through the sky hole.
 Red circles on the map are wall gaps and blue squares are roof gaps. `renders/roof_seal_map.png` shows where the roof meets each wall.
 
-**Contacts.** For each dressing group, the gap between its lowest point and the kit beneath it: C1 +0.00 m, C2 +0.00 m, C3 +0.00 m, F1 -0.00 m, F2 +0.00 m, W1 +0.00 m, doll husk H1 +0.01 m, doll husk H2 +0.00 m. The roots hang from the sky hole by design. Nothing floats.
+**Contacts.** For each dressing group, the gap between its lowest point and the kit beneath it: C1 +0.00 m, C2 +0.00 m, C3 +0.00 m, F1 -0.00 m, F2 +0.00 m, W1 +0.00 m, doll husk H1 +0.00 m, doll husk H2 +0.01 m. The roots hang from the sky hole by design. Nothing floats.
 
 ## Dressing and light
 
@@ -72,8 +72,8 @@ The light follows the painting: daylight down the sky hole, a visible shaft onto
 
 ## Using the kit
 
-- **The files.** Each `P01-*.glb` is decimated to 30,000 triangles and is already placed. The roof keeps 60,000 triangles because it spans the whole room. Colour maps are 4096 px (the floor's 8192 px, its full source), normal and roughness maps 2048 px. Import them all into Blender or an engine and the plate assembles itself.
-- **Collision.** `collision/P01-*_COL.glb` holds one collision mesh per piece, at most 2,500 triangles each: positions only, with shared vertices, already placed like the pieces. Each is closed and wound consistently. The dressing's covers all 67 of its objects: the two husks simplified, a box per clay post, an upright box per candle stub taking in its flame, one slab for the brass wire frame from the floor to its top strand, a convex hull per fungus cap, and a closed skin 4 cm around the hanging roots. `collision/report.json` holds the fit to the render meshes (by kind for the dressing) and the walking check.
+- **The files.** Each `P01-*.glb` ships its source's full density as LOD0 (94,662 to 98,768 triangles a piece) and is already placed. Colour maps are 4096 px (the floor's 8192 px, its full source), normal and roughness maps 2048 px. Import them all into Blender or an engine and the plate assembles itself.
+- **Collision.** `collision/P01-*_COL.glb` holds one collision mesh per piece, at most 2,500 triangles each: positions only, with shared vertices, in plan coordinates with no node transform: place each file as it is, not under its render piece's node (which carries a translation). Each is closed and wound consistently. The dressing's covers all 67 of its objects: the two husks simplified, a box per clay post, an upright box per candle stub taking in its flame, one slab for the brass wire frame from the floor to its top strand, a convex hull per fungus cap, and a closed skin 4 cm around the hanging roots. `collision/report.json` holds the fit to the render meshes (by kind for the dressing) and the walking check. They were simplified at road step 2 from the pieces as exported then (about 30,000 triangles each) and measured again against these full-density pieces (`measured_again` in the report).
 - **Coordinates.** Units are metres. x is east and y is north in the plan, the floor is at 0 (the plan datum is −60), and glTF is Y-up.
 - **The record.** `kit.json` records every transform, the fit scores, the roof seat and the seam and coverage checks. `walk_grid.json` holds the ground height every 0.25 m for walking.
 - **The views.** `renders/` holds the plate camera, two walking-height views, the aerial and exploded views, the fit on the map and the seal and leak maps.

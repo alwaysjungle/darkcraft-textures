@@ -1,7 +1,7 @@
 {
  "pieces": {
   "P01-C": {
-   "render_tris": 29999,
+   "render_tris": 96996,
    "collision_tris": 2492,
    "method": "weighted",
    "topology": {
@@ -15,13 +15,13 @@
    "within_0_10_m": 1.0,
    "distance_m_p50_p95_max": [
     0.005,
-    0.027,
-    0.114
+    0.028,
+    0.103
    ],
    "file_vertices": 1211
   },
   "P01-E": {
-   "render_tris": 30000,
+   "render_tris": 98184,
    "collision_tris": 2480,
    "method": "rest_first",
    "topology": {
@@ -32,16 +32,16 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9775,
+   "within_0_10_m": 0.9764,
    "distance_m_p50_p95_max": [
-    0.007,
-    0.072,
-    0.232
+    0.008,
+    0.075,
+    0.237
    ],
    "file_vertices": 1238
   },
   "P01-FLOOR": {
-   "render_tris": 29999,
+   "render_tris": 98518,
    "collision_tris": 2466,
    "method": "weighted",
    "topology": {
@@ -56,12 +56,12 @@
    "distance_m_p50_p95_max": [
     0.001,
     0.009,
-    0.038
+    0.037
    ],
    "file_vertices": 1235
   },
   "P01-N": {
-   "render_tris": 30000,
+   "render_tris": 94782,
    "collision_tris": 2474,
    "method": "rest_first",
    "topology": {
@@ -72,16 +72,16 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9977,
+   "within_0_10_m": 0.9972,
    "distance_m_p50_p95_max": [
     0.005,
-    0.039,
-    0.192
+    0.04,
+    0.229
    ],
    "file_vertices": 1239
   },
   "P01-NE": {
-   "render_tris": 30000,
+   "render_tris": 94726,
    "collision_tris": 2496,
    "method": "rest_first",
    "topology": {
@@ -92,16 +92,16 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.998,
+   "within_0_10_m": 0.9976,
    "distance_m_p50_p95_max": [
-    0.005,
-    0.043,
-    0.167
+    0.006,
+    0.045,
+    0.182
    ],
    "file_vertices": 1252
   },
   "P01-NW": {
-   "render_tris": 30000,
+   "render_tris": 95634,
    "collision_tris": 2474,
    "method": "weighted",
    "topology": {
@@ -112,16 +112,16 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.986,
+   "within_0_10_m": 0.9866,
    "distance_m_p50_p95_max": [
-    0.007,
-    0.064,
-    0.198
+    0.008,
+    0.067,
+    0.204
    ],
    "file_vertices": 1235
   },
   "P01-ROOF": {
-   "render_tris": 59999,
+   "render_tris": 94662,
    "collision_tris": 2470,
    "method": "rest_first",
    "topology": {
@@ -132,16 +132,16 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.999,
+   "within_0_10_m": 0.9988,
    "distance_m_p50_p95_max": [
     0.01,
     0.041,
-    0.199
+    0.229
    ],
    "file_vertices": 1235
   },
   "P01-S": {
-   "render_tris": 29999,
+   "render_tris": 97452,
    "collision_tris": 2462,
    "method": "rest_first",
    "topology": {
@@ -152,16 +152,16 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9916,
+   "within_0_10_m": 0.9887,
    "distance_m_p50_p95_max": [
     0.007,
-    0.053,
-    0.261
+    0.056,
+    0.278
    ],
    "file_vertices": 1214
   },
   "P01-SE": {
-   "render_tris": 29999,
+   "render_tris": 96690,
    "collision_tris": 2480,
    "method": "weighted",
    "topology": {
@@ -172,16 +172,16 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9855,
+   "within_0_10_m": 0.986,
    "distance_m_p50_p95_max": [
-    0.004,
-    0.062,
-    0.247
+    0.005,
+    0.064,
+    0.259
    ],
    "file_vertices": 1239
   },
   "P01-SW": {
-   "render_tris": 29999,
+   "render_tris": 98768,
    "collision_tris": 2480,
    "method": "weighted",
    "topology": {
@@ -192,16 +192,16 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9916,
+   "within_0_10_m": 0.9897,
    "distance_m_p50_p95_max": [
-    0.006,
-    0.059,
-    0.202
+    0.007,
+    0.06,
+    0.221
    ],
    "file_vertices": 1236
   },
   "P01-W": {
-   "render_tris": 29999,
+   "render_tris": 95948,
    "collision_tris": 2474,
    "method": "rest_first",
    "topology": {
@@ -212,11 +212,11 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9895,
+   "within_0_10_m": 0.9877,
    "distance_m_p50_p95_max": [
     0.007,
-    0.058,
-    0.281
+    0.061,
+    0.276
    ],
    "file_vertices": 1236
   },
@@ -300,14 +300,14 @@
  },
  "walking": {
   "reachable_cells": 5177,
-  "reachable_within_5_cm": 0.9847,
-  "reachable_cells_off": 79,
+  "reachable_within_5_cm": 0.9845,
+  "reachable_cells_off": 80,
   "walkable_cells": 5230,
-  "within_5_cm": 0.9765,
+  "within_5_cm": 0.9763,
   "height_diff_m_p50_p98_max": [
-   0.004,
-   0.058,
-   7.484
+   0.003,
+   0.06,
+   7.487
   ],
   "cells_walkable_on_render_but_not_on_collision": 27,
   "cells_walkable_on_collision_but_not_on_render": 45
@@ -320,5 +320,9 @@
  },
  "all_within_budget": true,
  "surface_fit_pass": true,
- "walking_pass": true
+ "walking_pass": true,
+ "measured_again": {
+  "collision_built": "road step 2, from the pieces as exported then (about 30,000 triangles each)",
+  "measured_against": "the render pieces as they are now (kit/P01-*.glb)"
+ }
 }

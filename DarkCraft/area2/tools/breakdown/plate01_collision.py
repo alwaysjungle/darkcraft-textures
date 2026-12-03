@@ -17,7 +17,9 @@ closed skin 4 cm outside them, simplified. Then two checks:
   1. surface fit: 20,000 area-weighted samples on each render mesh, distance to its collision mesh (share within 0.10 m);
   2. walking: a walk grid computed from the collision meshes, compared with the render walk grid (kit/walk_grid.json) on the cells
      a player can reach from the spawn (the scorecard's rule), share within 5 cm; every grid cell under 1.6 m is reported as well.
-Writes kit/collision/report.json and walk_grid_from_collision.npy. Run it under the RAM cap:
+Writes kit/collision/report.json and walk_grid_from_collision.npy. With --measure-only the collision files are kept as they are and only
+measured again against the render pieces as they are now (road step 3: the pieces went to full density), and report.json says so.
+Run it under the RAM cap:
 
     python3 DarkCraft/area2/tools/memcap.py -- python3 DarkCraft/area2/tools/breakdown/plate01_collision.py
 """
@@ -34,6 +36,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); AREA = os.path.dirname(os.pat
 KIT = os.path.join(AREA, 'breakdown', 'plate01', 'Map_Pieces', 'kit'); OUT = os.path.join(KIT, 'collision'); os.makedirs(OUT, exist_ok=True)
 MAX_TRIS, FIT_M, WALK_M = 2500, 0.10, 0.05
 ROOTS_TRIS = int(os.environ.get('COL_ROOTS', '900')); FIT_KEEP = 0.97
+MEASURE_ONLY = '--measure-only' in sys.argv   # keep the collision files as they are and measure them again against the current render pieces
+OLD = json.load(open(os.path.join(OUT, 'report.json'))) if MEASURE_ONLY else None
 
 def world_arrays(o):
     me = o.data; n = len(me.vertices); V = np.zeros(n * 3, np.float32); me.vertices.foreach_get('co', V); V = V.reshape(-1, 3)
@@ -79,14 +83,15 @@ for p in sorted(glob.glob(os.path.join(KIT, 'P01-*.glb'))):
     area = 0.5 * np.linalg.norm(np.cross(B_ - A_, C_ - A_), axis=1); rng = np.random.default_rng(1); ns = 20000
     k = rng.choice(len(tri), ns, p=area / area.sum()); u, v = rng.random(ns), rng.random(ns); f = u + v > 1; u[f], v[f] = 1 - u[f], 1 - v[f]
     S = A_[k] + (B_[k] - A_[k]) * u[:, None] + (C_[k] - A_[k]) * v[:, None]
-    modes = ['rest_first', 'weighted'] if MODE == 'auto' else [MODE]
+    modes = [OLD['pieces'][pid]['method']] if MEASURE_ONLY else (['rest_first', 'weighted'] if MODE == 'auto' else [MODE])
     for mi, mode in enumerate(modes):
         V2, F2, tgt = V0, F0, MAX_TRIS - 30
-        for _ in range(4):   # the clean-up closes holes, which adds triangles: aim lower until the piece is within budget
+        for _ in range(0 if MEASURE_ONLY else 4):   # the clean-up closes holes, which adds triangles: aim lower until the piece is within budget
             if len(F0) <= MAX_TRIS: break
             V2, F2 = fresh('decimate', V0, F0, target=tgt, floor_piece=pid == 'P01-FLOOR', mode=mode)
             if len(F2) <= MAX_TRIS: break
             tgt -= len(F2) - MAX_TRIS + 20
+        if MEASURE_ONLY: V2, F2 = read_glb(os.path.join(OUT, pid + '_COL.glb'))[:2]   # the file as it is
         me = bpy.data.meshes.new(pid + '_COL'); me.from_pydata([tuple(v) for v in V2], [], [tuple(int(i) for i in f) for f in F2]); me.update()
         c = bpy.data.objects.new(pid + '_COL', me); CB = bvh([c])
         d = np.array([CB.find_nearest(Vector(s_))[3] for s_ in S])
@@ -98,8 +103,8 @@ for p in sorted(glob.glob(os.path.join(KIT, 'P01-*.glb'))):
                              'distance_m_p50_p95_max': [round(float(np.percentile(d, 50)), 3), round(float(np.percentile(d, 95)), 3), round(float(d.max()), 3)]}
     print('[collision]', pid, report['pieces'][pid], flush=True)
     bpy.ops.object.select_all(action='DESELECT'); c.select_set(True); bpy.context.view_layer.objects.active = c
-    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, pid + '_COL.glb'), use_selection=True, export_format='GLB', export_materials='NONE',
-                              export_texcoords=False, export_normals=False, export_apply=True)   # positions only: the file shares its vertices
+    if not MEASURE_ONLY: bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, pid + '_COL.glb'), use_selection=True, export_format='GLB', export_materials='NONE',
+                                  export_texcoords=False, export_normals=False, export_apply=True)   # positions only: the file shares its vertices
     Vf, Ff, _ = read_glb(os.path.join(OUT, pid + '_COL.glb')); report['pieces'][pid].update({'collision_tris': int(len(Ff)), 'file_vertices': int(len(Vf))})   # what the file holds
     assert len(Ff) == len(F2), f'{pid}: the file holds {len(Ff)} triangles, the mesh built has {len(F2)}'
 # 1b. the dressing: one collision mesh that covers every object in it (the whole piece is measured), each kind with the shape that suits it
@@ -111,26 +116,30 @@ DR = {o.name: tris_of(o) for o in bpy.data.objects if o not in before and o.type
 KIND = {n: next((k for k, words in DRESSING_KINDS.items() if any(w in n for w in words)), 'other') for n in DR}
 of = lambda k: [n for n in sorted(DR) if KIND[n] == k]
 parts = defaultdict(list)
-for n in of('clay post'):   # their own boxes, their texture-seam splits joined
-    V, F = DR[n]; _, i_, inv_ = np.unique(np.round(V / 1e-5).astype(np.int64), axis=0, return_index=True, return_inverse=True); parts['clay post'].append(seal(V[i_], inv_.ravel()[F])[:2])
-if of('wire frame'):   # one slab: the strands and pegs block as the fence they are, from the floor (the posts' foot) up
-    floor = min([DR[n][0][:, 2].min() for n in of('clay post')] or [FLOOR_TOP - 0.03])
-    parts['wire frame'].append(frame_slab(np.vstack([DR[n][0] for n in of('wire frame')]), floor))
-stubs = [n for n in of('candle') if 'flame' not in n]; flames = [n for n in of('candle') if 'flame' in n]
-for n in stubs:   # each stub's box takes in the flame standing on it (the flame nearest to the stub in plan)
-    mine = [f for f in flames if min(stubs, key=lambda t: np.linalg.norm(DR[f][0][:, :2].mean(0) - DR[t][0][:, :2].mean(0))) == n]
-    parts['candle'].append(upright_box(np.vstack([DR[n][0]] + [DR[f][0] for f in mine])))
-for n in of('fungus'): parts['fungus'].append(hull(DR[n][0], 32))
-nfix = sum(len(F) for k in parts for _, F in parts[k]); r_t = ROOTS_TRIS if of('roots') else 0
-nh = max(len(of('husk')) + len(of('other')), 1); h_t = (MAX_TRIS - 30 - nfix - r_t) // nh
-for _ in range(5):   # the husks take what the budget leaves; the seal can add a few triangles, so aim lower until all is within budget
-    flex = {'roots': [fresh('skin', *joined([DR[n] for n in of('roots')]), target=r_t)] if r_t else [],
-            'husk': [fresh('decimate', *DR[n], target=h_t, mode='weighted') for n in of('husk')], 'other': [fresh('decimate', *DR[n], target=h_t, mode='weighted') for n in of('other')]}
-    total = nfix + sum(len(F) for k in flex for _, F in flex[k])
-    if total <= MAX_TRIS: break
-    h_t -= (total - MAX_TRIS + 10) // nh + 1
-for k, v in flex.items(): parts[k] += v
-V2, F2 = joined([vf for k in parts for vf in parts[k]])   # each part is closed and faces out on its own; parts may overlap (the slab runs into the posts)
+if not MEASURE_ONLY:
+    for n in of('clay post'):   # their own boxes, their texture-seam splits joined
+        V, F = DR[n]; _, i_, inv_ = np.unique(np.round(V / 1e-5).astype(np.int64), axis=0, return_index=True, return_inverse=True); parts['clay post'].append(seal(V[i_], inv_.ravel()[F])[:2])
+    if of('wire frame'):   # one slab: the strands and pegs block as the fence they are, from the floor (the posts' foot) up
+        floor = min([DR[n][0][:, 2].min() for n in of('clay post')] or [FLOOR_TOP - 0.03])
+        parts['wire frame'].append(frame_slab(np.vstack([DR[n][0] for n in of('wire frame')]), floor))
+    stubs = [n for n in of('candle') if 'flame' not in n]; flames = [n for n in of('candle') if 'flame' in n]
+    for n in stubs:   # each stub's box takes in the flame standing on it (the flame nearest to the stub in plan)
+        mine = [f for f in flames if min(stubs, key=lambda t: np.linalg.norm(DR[f][0][:, :2].mean(0) - DR[t][0][:, :2].mean(0))) == n]
+        parts['candle'].append(upright_box(np.vstack([DR[n][0]] + [DR[f][0] for f in mine])))
+    for n in of('fungus'): parts['fungus'].append(hull(DR[n][0], 32))
+    nfix = sum(len(F) for k in parts for _, F in parts[k]); r_t = ROOTS_TRIS if of('roots') else 0
+    nh = max(len(of('husk')) + len(of('other')), 1); h_t = (MAX_TRIS - 30 - nfix - r_t) // nh
+    for _ in range(5):   # the husks take what the budget leaves; the seal can add a few triangles, so aim lower until all is within budget
+        flex = {'roots': [fresh('skin', *joined([DR[n] for n in of('roots')]), target=r_t)] if r_t else [],
+                'husk': [fresh('decimate', *DR[n], target=h_t, mode='weighted') for n in of('husk')], 'other': [fresh('decimate', *DR[n], target=h_t, mode='weighted') for n in of('other')]}
+        total = nfix + sum(len(F) for k in flex for _, F in flex[k])
+        if total <= MAX_TRIS: break
+        h_t -= (total - MAX_TRIS + 10) // nh + 1
+    for k, v in flex.items(): parts[k] += v
+    V2, F2 = joined([vf for k in parts for vf in parts[k]])   # each part is closed and faces out on its own; parts may overlap (the slab runs into the posts)
+else:   # the file as it is
+    V2, F2 = read_glb(os.path.join(OUT, 'P01-DRESSING_COL.glb'))[:2]
+r_t = ROOTS_TRIS if of('roots') else 0
 me = bpy.data.meshes.new('P01-DRESSING_COL'); me.from_pydata([tuple(v) for v in V2], [], [tuple(int(i) for i in f) for f in F2]); me.update()
 c = bpy.data.objects.new('P01-DRESSING_COL', me); bpy.context.scene.collection.objects.link(c); CB = bvh([c])
 # fit on the whole dressing: 20,000 samples over every object's surface (area-weighted), and the share within 10 cm for each kind
@@ -142,12 +151,12 @@ by_kind = {}
 for kd in sorted(set(KIND.values())):
     m_ = ks == kd; objs_ = of(kd)
     by_kind[kd] = {'objects': len(objs_), 'render_tris': int(sum(len(DR[n][1]) for n in objs_)), 'area_share': round(float(area[fk == kd].sum() / area.sum()), 4),
-                   'collision_tris': int(sum(len(F) for _, F in parts[kd])), 'samples': int(m_.sum()), 'within_0_10_m': round(float((d[m_] <= FIT_M).mean()), 4) if m_.any() else None,
+                   'collision_tris': OLD['pieces']['P01-DRESSING']['by_kind'][kd]['collision_tris'] if MEASURE_ONLY else int(sum(len(F) for _, F in parts[kd])), 'samples': int(m_.sum()), 'within_0_10_m': round(float((d[m_] <= FIT_M).mean()), 4) if m_.any() else None,
                    'shape': {'husk': 'simplified like the pieces, sealed', 'clay post': 'its own box', 'wire frame': 'one blocking slab, floor to top strand, strands and pegs inside',
                              'candle': 'an upright box per stub, taking in its flame', 'fungus': 'a convex hull per cap, simplified to 32 triangles',
                              'roots': f'a closed skin 4 cm outside the strands, simplified to {r_t} triangles', 'other': 'simplified like the pieces'}.get(kd, '')}
 bpy.ops.object.select_all(action='DESELECT'); c.select_set(True); bpy.context.view_layer.objects.active = c
-bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'P01-DRESSING_COL.glb'), use_selection=True, export_format='GLB', export_materials='NONE', export_texcoords=False, export_normals=False, export_apply=True)
+if not MEASURE_ONLY: bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'P01-DRESSING_COL.glb'), use_selection=True, export_format='GLB', export_materials='NONE', export_texcoords=False, export_normals=False, export_apply=True)
 Vf, Ff, _ = read_glb(os.path.join(OUT, 'P01-DRESSING_COL.glb')); assert len(Ff) == len(F2), f'P01-DRESSING: the file holds {len(Ff)} triangles, the mesh built has {len(F2)}'
 report['pieces']['P01-DRESSING'] = {'render_tris': int(len(F0)), 'collision_tris': int(len(Ff)), 'file_vertices': int(len(Vf)), 'method': 'per kind (see by_kind)',
                                     'within_0_10_m': round(float((d <= FIT_M).mean()), 4), 'distance_m_p50_p95_max': [round(float(np.percentile(d, 50)), 3), round(float(np.percentile(d, 95)), 3), round(float(d.max()), 3)],
@@ -174,6 +183,7 @@ report['rule'] = {'max_tris': MAX_TRIS, 'surface_fit_m': FIT_M, 'walk_m': WALK_M
 report['all_within_budget'] = all(v['collision_tris'] <= MAX_TRIS for v in report['pieces'].values())
 report['surface_fit_pass'] = all(v['within_0_10_m'] >= 0.95 for v in report['pieces'].values())
 report['walking_pass'] = report['walking']['reachable_within_5_cm'] >= 0.98   # on the cells a player can reach; all grid cells under 1.6 m are reported too
+if MEASURE_ONLY: report['measured_again'] = {'collision_built': OLD.get('measured_again', {}).get('collision_built') or 'road step 2, from the pieces as exported then (about 30,000 triangles each)', 'measured_against': 'the render pieces as they are now (kit/P01-*.glb)'}
 json.dump(report, open(os.path.join(OUT, 'report.json'), 'w'), indent=1)
 np.save(os.path.join(OUT, 'walk_grid_from_collision.npy'), HC)
 print('[collision] walking', report['walking'], '| budget', report['all_within_budget'], '| fit', report['surface_fit_pass'], '| walk', report['walking_pass'])
