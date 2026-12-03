@@ -12,6 +12,9 @@ and measures, with its own code and its own random samples:
   4. sealing: horizontal rays at 0.5, 1.0, 1.5 and 2.0 m from every reachable metre of floor, 32 directions each. Where the render
      surface stops a ray, the collision must stop it too: a leak is a ray that runs on 1 m or more past the render surface (a hole
      in the collision), and the share stopped within 0.25 m of the render surface is reported as well.
+For the dressing, the fit is on the whole piece (every object), with a breakdown by kind, and the brass wire frame must block: horizontal
+rays across it from both sides, every 5 cm along it and every 5 cm of height, must be stopped before they cross the strands.
+Each collision file's topology is reported too: welded or not, open and non-manifold edges, and whether the faces agree across every edge.
 Writes a JSON report and a map of the walking comparison (PNG).
 
     python3 DarkCraft/area2/tools/breakdown/plate01_collision_check.py OUT_DIR [--samples 20000] [--seed 7]
@@ -38,10 +41,10 @@ def node_matrix(nd):
     M = np.eye(4); R = quat_mat(nd.get('rotation', [0, 0, 0, 1])); S = np.diag(nd.get('scale', [1, 1, 1]))
     M[:3, :3] = R @ S; M[:3, 3] = nd.get('translation', [0, 0, 0]); return M
 
-# the dressing props that block a player and so get collision; the rest of the dressing is decor that should not
-# (candle flames, amber fungus caps, the hanging root strands, the thin brass wire): games leave such decor without collision
-BLOCKING_PROPS = ('doll husk', 'clay post', 'candle stub', 'brass peg')
-NON_BLOCKING_DECOR = ('flame', 'amber fungus', 'hanging roots', 'brass wire')
+# the kinds of object in the dressing, by words in their names. Every object of the dressing has collision and its fit is measured on the
+# whole piece; the kinds give the breakdown (and the wire frame, its strands and pegs, gets its own blocking test)
+DRESSING_KINDS = {'husk': ('doll husk',), 'clay post': ('clay post',), 'wire frame': ('brass wire', 'brass peg'), 'candle': ('candle stub', 'flame'),
+                  'fungus': ('amber fungus',), 'roots': ('hanging roots',)}
 
 def read_glb(path, only=None):
     """All triangles of a GLB in kit space (Z-up): V (n, 3) float64, F (m, 3) int64. only: words a node name must contain for its mesh (and those under it) to count."""
@@ -101,8 +104,10 @@ def topology(V, F, weld=1e-5):
     key = np.round(V / weld).astype(np.int64); _, inv = np.unique(key, axis=0, return_inverse=True); inv = inv.ravel(); Fw = inv[F]
     E = np.sort(np.concatenate([Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]), 1); _, cnt = np.unique(E, axis=0, return_counts=True)
     _, A = tri_normals(V, F)
+    H = np.concatenate([Fw[:, [0, 1]], Fw[:, [1, 2]], Fw[:, [2, 0]]]); _, hc = np.unique(H, axis=0, return_counts=True)   # directed edges: two faces using one the same way disagree
     return {'triangles': int(len(F)), 'vertices_in_file': int(len(V)), 'distinct_positions': int(inv.max() + 1),
             'shares_vertices': bool(len(V) <= 1.05 * (inv.max() + 1)), 'open_edges': int((cnt == 1).sum()), 'non_manifold_edges': int((cnt > 2).sum()),
+            'edges_used_twice_in_one_direction': int((hc > 1).sum()), 'closed_and_coherently_oriented': bool((cnt == 2).all() and (hc == 1).all()),
             'triangles_under_1_cm2': int((A < 1e-4).sum()), 'collapsed_triangles': int(((Fw[:, 0] == Fw[:, 1]) | (Fw[:, 1] == Fw[:, 2]) | (Fw[:, 2] == Fw[:, 0])).sum())}
 
 # ---------------------------------------------------------------- the kit's walk grid rule
@@ -224,6 +229,23 @@ def sealing(rend, cols, H, seen, cell, x0=0.0, y0=0.0, heights=(0.5, 1.0, 1.5, 2
     res['leaks_from_x_y_z_to_render_hit_x_y_render_m_collision_m'] = where
     return res
 
+# ---------------------------------------------------------------- the wire frame must block
+def frame_blocking(Vc, Fc, Pw, step=0.05, reach=0.6):
+    """Horizontal rays across the brass wire frame from both sides: every 5 cm along it (between the strands' ends) and every 5 cm of
+    height from 5 cm to the top strand. A ray is blocked when the collision stops it before it has crossed the strands' plane by 2 cm."""
+    c = Pw.mean(0); X = Pw - c; n = np.linalg.svd(X, full_matrices=False)[2][2]; n = np.array([n[0], n[1], 0.0]); n /= np.linalg.norm(n)
+    u = np.cross([0.0, 0.0, 1.0], n); s_ = X @ u; zs = np.arange(0.05, Pw[:, 2].max() + 1e-9, step); ss = np.arange(s_.min() + 0.01, s_.max() - 0.01 + 1e-9, step)
+    cast = Caster(Vc, Fc, 0.0, 0.0, 1.0, 1, 1); total = blocked = 0; gaps = []
+    for side in (1.0, -1.0):
+        for sv in ss:
+            for z in zs:
+                o = c + u * sv + n * side * reach; o[2] = z; h = cast.ray(o, -side * n, reach + 1.0); total += 1
+                if h is not None and h[0] <= reach + 0.02: blocked += 1
+                elif len(gaps) < 50: gaps.append([round(float(o[0]), 2), round(float(o[1]), 2), round(float(z), 2), None if h is None else round(float(h[0]), 2)])
+    return {'rays': total, 'blocked': blocked, 'share_blocked': round(blocked / max(total, 1), 4), 'along_frame_m': round(float(ss.max() - ss.min()), 2),
+            'heights_m': [round(float(zs.min()), 2), round(float(zs.max()), 2)], 'strand_plane_normal_xy': [round(float(n[0]), 3), round(float(n[1]), 3)],
+            'unblocked_rays_x_y_z_hit_m': gaps}
+
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--samples', type=int, default=20000); ap.add_argument('--seed', type=int, default=7)
@@ -233,7 +255,7 @@ def main():
     rep = {'tool': 'plate01_collision_check.py (numpy; no Blender)', 'samples_per_piece': a.samples, 'seed': a.seed, 'pieces': {}}
     cols, rends = {}, {}
     for cp in sorted(glob.glob(os.path.join(KIT, 'collision', 'P01-*_COL.glb'))):
-        pid = os.path.basename(cp)[:-8]; Vc, Fc, _ = read_glb(cp); Vr, Fr, _ = read_glb(os.path.join(KIT, pid + '.glb'), BLOCKING_PROPS if pid == 'P01-DRESSING' else None)
+        pid = os.path.basename(cp)[:-8]; Vc, Fc, _ = read_glb(cp); Vr, Fr, _ = read_glb(os.path.join(KIT, pid + '.glb'))   # the whole piece, every object in it
         cols[pid] = (Vc, Fc); rends[pid] = (Vr, Fr)
         P, Nr = sample_surface(Vr, Fr, a.samples, rng); d, k = point_tri_dist(P, Vc[Fc[:, 0]], Vc[Fc[:, 1]], Vc[Fc[:, 2]])
         Nc, Ac = tri_normals(Vc, Fc)
@@ -243,10 +265,17 @@ def main():
         rep['pieces'][pid] = {'render_triangles': int(len(Fr)), **topology(Vc, Fc), 'within_0_10_m': round(float((d <= 0.10).mean()), 4),
                               'distance_m_p50_p95_p99_max': [round(float(np.percentile(d, q)), 3) for q in (50, 95, 99)] + [round(float(d.max()), 3)],
                               'collision_area_facing_like_render': round(facing, 4)}
-        if pid == 'P01-DRESSING':   # the fit above is on the props that block; for the record, the same on the whole dressing (decor included)
-            Va, Fa, _ = read_glb(os.path.join(KIT, pid + '.glb')); Pa, _ = sample_surface(Va, Fa, a.samples, rng); da, _ = point_tri_dist(Pa, Vc[Fc[:, 0]], Vc[Fc[:, 1]], Vc[Fc[:, 2]])
-            rep['pieces'][pid].update({'fit_measured_on': 'the props that block: ' + ', '.join(BLOCKING_PROPS), 'no_collision_by_design': ', '.join(NON_BLOCKING_DECOR),
-                                       'whole_dressing_within_0_10_m': round(float((da <= 0.10).mean()), 4)})
+        if pid == 'P01-DRESSING':   # the fit above is on the whole dressing; here the same for each kind of object (its own samples), and the wire frame test
+            by = {}; _, Ar = tri_normals(Vr, Fr)
+            for kd, words in DRESSING_KINDS.items():
+                try: Vk, Fk, _ = read_glb(os.path.join(KIT, pid + '.glb'), words)
+                except ValueError: continue
+                Pk, _ = sample_surface(Vk, Fk, max(2000, a.samples // 5), rng); dk, _ = point_tri_dist(Pk, Vc[Fc[:, 0]], Vc[Fc[:, 1]], Vc[Fc[:, 2]])
+                by[kd] = {'render_triangles': int(len(Fk)), 'area_share': round(float(tri_normals(Vk, Fk)[1].sum() / Ar.sum()), 4), 'samples': int(len(Pk)),
+                          'within_0_10_m': round(float((dk <= 0.10).mean()), 4), 'distance_m_p95_max': [round(float(np.percentile(dk, 95)), 3), round(float(dk.max()), 3)],
+                          'lowest_point_m': round(float(Vk[:, 2].min()), 2)}
+            Vw, Fw_, _ = read_glb(os.path.join(KIT, pid + '.glb'), DRESSING_KINDS['wire frame'])
+            rep['pieces'][pid].update({'fit_measured_on': 'the whole dressing: every object in it', 'by_kind': by, 'wire_frame_blocking': frame_blocking(Vc, Fc, Vw)})
         np.save(os.path.join(a.out, pid + '_fit_samples.npy'), np.hstack([P, d[:, None]]).astype(np.float32))
         print(pid, rep['pieces'][pid], f'{time.time() - t0:.0f}s', flush=True)
     rep['all_within_2500'] = all(v['triangles'] <= 2500 for v in rep['pieces'].values())
