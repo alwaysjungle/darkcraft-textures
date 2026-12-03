@@ -89,15 +89,15 @@
   "P01-ROOF": {
    "positions": 47331,
    "vertices": 52191,
-   "wedges": 49492,
+   "wedges": 49500,
    "passes": 2,
    "creases": {
     "interior_edges": 141993,
-    "candidate_edges_above_40_deg": 12472,
-    "crease_lines": 905,
-    "crease_edges": 7159,
-    "crease_edge_share": 0.0504,
-    "crease_length_m": 1122.2,
+    "candidate_edges_above_40_deg": 12416,
+    "crease_lines": 897,
+    "crease_edges": 7068,
+    "crease_edge_share": 0.0498,
+    "crease_length_m": 1106.1,
     "crease_line_length_m_p50_max": [
      0.82,
      10.69
@@ -107,26 +107,26 @@
     "hard_edge_share": 0.019,
     "hard_dihedral_deg_p10_p50": [
      51.1,
-     90.1
+     89.7
     ],
-    "soft_edges": 4462,
+    "soft_edges": 4371,
     "soft_dihedral_deg_p50_p90": [
      63.7,
-     107.7
+     108.0
     ],
-    "positions_split": 2033,
-    "crease_shading_error_removed_share": 0.629
+    "positions_split": 2040,
+    "crease_shading_error_removed_share": 0.632
    },
    "normal_turn_along_a_triangle_side_deg_p50_p99": [
-    4.82,
-    63.87
+    4.81,
+    63.78
    ],
    "corners_facing_away_share": {
-    "unsmoothed": 0.00158,
-    "smoothed": 0.00316,
-    "exported": 0.00316
+    "unsmoothed": 0.00163,
+    "smoothed": 0.00331,
+    "exported": 0.00331
    },
-   "wedges_with_a_corner_facing_away": 637,
+   "wedges_with_a_corner_facing_away": 657,
    "guard": "off",
    "wedges_moved_by_the_guard": 0,
    "wedges_no_single_normal_can_face_all_their_triangles": 0
@@ -1487,7 +1487,7 @@
   },
   "P01-ROOF": {
    "primitives_with_tangents": 1,
-   "vertices": 54340,
+   "vertices": 54345,
    "not_perpendicular": 0,
    "of_them_on_triangles_all_with_zero_uv_area": 0,
    "near_parallel": 0,
@@ -1775,7 +1775,7 @@
      ],
      "no_roof_over_wall_faces": 0.2,
      "ceiling_over_floor_m_p1_p50": [
-      5.9,
+      6.02,
       6.95
      ]
     }
@@ -2176,9 +2176,16 @@
        0.8
       ],
       "roof_vertices_let_back": 3293,
-      "of_them_all_the_way_back": 1898,
+      "of_them_all_the_way_back": 1601,
       "pull_in_m_max": 1.684,
-      "let_back_m_max": 1.651
+      "let_back_m_max": 1.533,
+      "held_inside_the_back_face": {
+       "back_in_m": 0.1,
+       "top_margin_m": 0.05,
+       "soft_m": 0.1,
+       "vertices_held": 530,
+       "of_them_that_would_have_passed_their_room": 396
+      }
      },
      "reach_droop": {
       "what": "over the span, the droop where an edge behind the face line still runs out of underside before the face (the docstring)",
@@ -2196,8 +2203,8 @@
      "fade": {
       "kept": "smoothstep",
       "triangles_folded_by_fade": {
-       "smoothstep": 32,
-       "smoothstep squared": 35
+       "smoothstep": 34,
+       "smoothstep squared": 37
       },
       "rule": "of the fades in FADES, the one whose bend folds fewer roof triangles"
      },
@@ -2237,14 +2244,14 @@
        1.481
       ],
       "underside_edges_moved_anywhere_length_ratio_p1_p50_p99": [
-       0.816,
-       1.015,
-       2.917
+       0.697,
+       1.012,
+       2.86
       ],
       "triangles_moved": 12018,
-      "triangles_turned_over": 83,
+      "triangles_turned_over": 111,
       "triangles_turned_over_in_the_room": 1,
-      "triangles_folded": 32,
+      "triangles_folded": 34,
       "triangles_folded_in_the_room": 0,
       "triangles_folded_within_0_6_m_of_the_outline_or_inside": 0,
       "folded_what": "a moved triangle whose normal after points against its normal before turned by the S at the triangle (about the wall axis)"

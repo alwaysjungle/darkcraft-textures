@@ -41,7 +41,7 @@
   - **the let-back held inside the wall's back face.** Let back freely, the rim's end came out of P01-W's back face, outside the level: up to 0.2 m past it, 3.7-4.3 m up, along y 10.1-14.2 (0.61 m² of roof in open air behind the wall). That build was not kept. Now every vertex let back stops inside the wall's body. ⟪P:hold_short⟫
   - At P01-W's face the roof comes down 1.62 m (median). In every one of the 148 face columns, the roof's underside reaches at least 0.29 m *below* the wall's top (0.73 m at the median) within 25 cm behind the face.
   - The ceiling 1.5 m or more in from the wall line: its lowest point is 6.24 m before and after (the plan asks for 6 m). Inside the plan outline, the builder's grid has the same 13 floor cells under 6 m before and after (`ceiling_over_floor.json`).
-  - 32 roof triangles fold, none in the room and none within 0.6 m of it. ⟪P:folds⟫
+  - 34 roof triangles fold, none in the room and none within 0.6 m of it. ⟪P:folds⟫
 - **Wall faces with no roof over them:** 0.202 → **0.200** overall (the same 76 cells, of 376 and 380). Over P01-W: 0.087 → **0.074** (the same 2 cells, of 23 and 27). No cell lost or gained a roof.
 - **Upward leak rays:** 297 → **261** overall. Over P01-W: 13 → **2**. ⟪P:same_origins⟫
 - **Level leak rays** (the west slot, step 30): 232 → **54**: P01-NW 179 → 30, P01-W 53 → 24.
@@ -79,7 +79,7 @@
      - The face line (held near the plan line): P01-W's face stands within 1.25 m of the plan line along the whole span, so no column is held, and none has no face of its own (`face_line.held_in_from_the_plan_wall_line` and `no_face_of_its_own` are empty).
      - Rule 1, the run: the face line runs onto a neighbour's top only at y 17.1-17.25, in the north fade (P01-NW's top, 5.0-5.3 m). That run does not start at the span's end, so the bend stays full over the span alone.
      - Rule 2, the hold: nothing to hold.
-     - Rule 3, the fade: the smoothstep, which folds 32 roof triangles against 35 for its square.
+     - Rule 3, the fade: the smoothstep, which folds 34 roof triangles against 37 for its square.
      - Rule 4, the skirt: no edge point (the roof's edge reaches the face line everywhere along the span).
    - **Rule 5, the reach droop (new).** Over P01-W's north end the roof's west edge is notched in, to x 1.3 at y 15.3. There the roof runs past the face line, but not far enough for the S: it runs out of underside 0.3-0.5 m short of the face's drop, and the roof would end at or above the wall's top.
      - Over the span, each such edge point carries the drop it still needs and lends it along the wall through a smoothstep that falls to nothing 3 m away. A column droops by the most any edge point lends it.
@@ -89,16 +89,16 @@
      - So, over P01-W, each roof vertex that the S pulled in and left behind the face line goes back toward its own plan place before the bend, by a smoothstep share of its pull-in. That share grows with how far behind the face line the S put the vertex.
      - Only its distance outward changes. It keeps its place along the wall and its height from the S, and it never passes its own place before the bend. A vertex the S pushed outward stays where the S put it.
      - The share reaches 1 at the span: per column, 1.2 times how far behind the face line the S leaves the rim's end, held to 0.3-0.8 m and smoothed along the wall over 0.5 m.
-     - ⟪P:letback_counts⟫ (`rim_let_back_out`).
+     - 3,293 roof vertices were let back, 1,601 of them all the way. The largest pull-in was 1.684 m and the largest let-back 1.533 m; the span was 0.3/0.697/0.8 m (min/median/max) (`rim_let_back_out`).
      - The vertices it moves are behind the face line, in the wall's body or over its top, out of sight from the room.
      - P01-N's and P01-S's rims are not let back out: their bends are as at steps 6 and 7.
    - **Rule 7, the let-back held inside the wall's back face (new).** Behind P01-W's face the S leaves the rim inside the wall's body, below its top (3.7-4.3 m up, where the top is at 5.3-5.4 m). Let back freely, its end went on out through the body's back face (the first build, below).
      - So a vertex let back that has wall at its height outward of where the S put it goes back at most to its *room*: 0.1 m short of the far edge of the outermost cell of P01-W's 5 cm height field whose top is at least 0.05 m above the vertex.
      - A let-back that would leave the vertex less than 0.1 m of its room, or go past it, is pressed into the last 0.1 m before it: the vertex goes back by its room less 0.1·e^(t−1) m, t being the room it would have left, in tenths of a metre. So the vertices keep their order outward, and none reaches the back face. A vertex with no wall at its height outward of it is over the wall's top, and is not held.
-     - ⟪P:hold_counts⟫ (`rim_let_back_out.held_inside_the_back_face`).
+     - 530 roof vertices were held. 396 of them would have gone past their room; the other 134 would have come within 0.1 m of it (`rim_let_back_out.held_inside_the_back_face`).
      - Two other forms were tried on a scratch copy of the tool (not in the repository) and not kept. A hard stop at the room (each vertex at the least of its let-back and its room) turned 145 roof triangles over, against 83 unheld. A stop shared along the wall (per column, the least share any of its vertices allows, smoothed over 0.5-1.5 m) left 1-6 more of P01-W's back-face cells of the leak test with no roof (C2).
    - **The first build with rule 6, not kept** (`3411216`). Its let-back carried the rim's end out through P01-W's back face. `roof_behind_west_wall_first_build.json` (`make/roof_behind_west_wall.py` on that kit) finds 244 cells of 5 cm (0.61 m²) of roof surface in open air with no wall in their line, at x 0.225-0.425 (the back face is at x 0.43-0.48 there), y 10.1-14.2, z 3.71-4.32, and none before the step. It was out of sight from the room, but it was roof through rock. That build's log is `logs/builder_export_rule6_unheld_not_kept.log`; its evidence run was stopped and none of its figures are used here.
-   - **The plain bend, not kept.** The kit was first built with the S and step 7's rules alone. The builder's seal (`roof seal after the true walls`) read 0.232 of wall faces with no roof over them, against 0.202 before; the leak test counts the bare back of P01-W's top as inner wall cells (C2). That build's log is `logs/builder_export_plain_bend_not_kept.log`. Rules 5 and 6 were written for that, then rule 7 for the first build with them (above). The kit as kept was built with all three: ⟪P:seal_builder⟫ (`logs/builder_export.log`).
+   - **The plain bend, not kept.** The kit was first built with the S and step 7's rules alone. The builder's seal (`roof seal after the true walls`) read 0.232 of wall faces with no roof over them, against 0.202 before; the leak test counts the bare back of P01-W's top as inner wall cells (C2). That build's log is `logs/builder_export_plain_bend_not_kept.log`. Rules 5 and 6 were written for that, then rule 7 for the first build with them (above). The kit as kept was built with all three: the builder's seal reads 0.200, with the gap at the walls 0.0/0.29/2.27 m (p25/p50/p75) and the ceiling over the floor 6.02/6.95 m (p1/p50) (`logs/builder_export.log`).
    - **What moved.** 6,565 of the roof's 52,191 vertices (the builder's mesh). `same_shape.json` counts 5,826 distinct positions moved by more than 0.1 mm, all within x 0.06-5.82 and y 5.28-18.72: the roof's west side only.
    - **At P01-W's face:**
      - The roof comes down 1.31-1.90 m (p5-p95; median 1.62 m).
@@ -117,8 +117,8 @@
        - The 10 new cells under 6 m are all outside the outline, 0.10-2.58 m behind the plan line: four at x 2.63 (y 13.1-13.9), on P01-W's lowest ledge between the plan line and the face, at 5.70-5.86 m; six at x 0.38, at the foot of P01-W's back face, below the room's floor (C2).
        - Inside the outline, 221 floor cells' ceiling moved by more than 1 cm, all down, at x 2.6-5.6, up to 2.58 m in from the line. The lowest is 6.015 m after.
    - **Turned and folded triangles** (the measure's words, above):
-     - 12,018 roof triangles moved. 83 of them are turned over, 1 of those in the room.
-     - **32 are folded, none in the room**, and none within 0.6 m of the outline. ⟪P:folds_detail⟫
+     - 12,018 roof triangles moved. 111 of them are turned over, 1 of those in the room (83 and 1 in the first build: rule 7 presses the rim's end into its last 0.1 m inside the wall's body, where the vertices come close together).
+     - **34 are folded, none in the room**, and none within 0.6 m of the outline (32 in the first build). ⟪P:folds_detail⟫
      - The underside's edges in the room keep their length within 0.85-1.18× (p1-p99; 1.48× at most).
    - **P01-N's and P01-S's bends are unchanged.** No roof position east of x 5.82 moved (`same_shape.json`), so neither bend's roof moved. The builder's records of them in this kit give steps 6 and 7's figures, with the new `reach_droop` record empty (0 edge points) in both (`roof_bend_record.json`).
 3. **Props.** No prop rests on P01-W. No prop moved: every dressing primitive's vertices are where they were (`same_shape.json`, `props_moves.json`).

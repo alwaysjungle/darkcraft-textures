@@ -2891,11 +2891,11 @@
    6.35,
    6.95
   ],
-  "floor_without_roof_m2": 24.6,
+  "floor_without_roof_m2": 24.9,
   "sky_hole_m2": 17.3,
   "underside_tilt_at_the_walls_deg": 2.4,
   "underside_slope_m_per_m_east_north": [
-   0.022,
+   0.023,
    -0.034
   ],
   "by_piece": {
