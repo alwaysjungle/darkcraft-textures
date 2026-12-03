@@ -14,7 +14,7 @@ cm = lambda v: ' · '.join(f'{100 * x:.1f}' for x in v)
 print('### T1 criterion 1\n\n| Piece | Source GLB | Source triangles | LOD0 triangles (now) | Share of the source | Before this step |\n|---|---|---|---|---|---|')
 for p in ORDER:
     r = km['pieces'][p]
-    if 'source_tris' in r: print(f"| {p} | `{os.path.basename(r['source'])[-17:]}` | {r['source_tris']:,} | {r['tris_before_after'][1]:,} | **{pct(r['after_share_of_source'])}** | {r['tris_before_after'][0]:,} ({pct(r['before_share_of_source'])}) |")
+    if 'source_tris' in r: print(f"| {p} | `{r['source']}` | {r['source_tris']:,} | {r['tris_before_after'][1]:,} | **{pct(r['after_share_of_source'])}** | {r['tris_before_after'][0]:,} ({pct(r['before_share_of_source'])}) |")
     else:
         print(f"| {p} | no single source: 67 objects (below) | | {r['tris_before_after'][1]:,} | | {r['tris_before_after'][0]:,} ({'identical file' if r['bytes_identical'] else 'changed'}) |")
         for g, m in r.get('models_in_piece', {}).items():
