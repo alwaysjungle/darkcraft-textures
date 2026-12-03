@@ -19,7 +19,8 @@ import plate01_road_plan_v2 as v2
 V2 = {s[1]: s for s in v2.STEPS}
 
 ASSETS = ('The ten Tripo structural pieces (Map_Pieces/tripo_in/, about 95,000-98,000 triangles each, 8K colour), the Tripo floor '
-          '(Map_Pieces/floor/), the Tripo husk (Map_Pieces/dressing/), the painting, the plan and the plate dressing already in the level.')
+          '(Map_Pieces/floor/), the Tripo husk (Map_Pieces/dressing/), the doll you gave for the husks (Map_Pieces/dressing/doll/Doll_v1_3_Stuffed_Only_5.fbx: '
+          'a 1 m stuffed doll, 43,571 triangles with a 4K colour map, and 16 stuffing meshes inside its body parts), the painting, the plan and the plate dressing already in the level.')
 
 RULES = [
     'Only the assets above. No new generated models and no credits.',
@@ -27,6 +28,7 @@ RULES = [
     'used more than once, and trimmed where a part stands where the plan says nothing stands or is hidden inside other geometry.',
     'Textures may be recoloured, de-lit and given detail made from the pieces\' own maps.',
     'Props the painting shows and the level lacks (shards, cobwebs, rubble, wax, wires) are modelled here, procedurally, with surfaces sampled from the given textures where they exist.',
+    'The doll may be changed in any way (you said so): torn, cut, bent, limbs pulled off, stuffing pulled out, grimed.',
     'Passed steps stay passed: each step\'s evidence includes the regression checks of the steps before it, and a step that breaks an earlier one fails.',
 ]
 
@@ -36,6 +38,8 @@ DECISIONS = [
     ('Wall height', 'Walls go back to true proportions (height-to-width stretch at most 1.2) and the roof\'s rim descends to meet each wall top, the way the painting\'s ceiling curves into its walls. '
      'The plan\'s room height holds over the floor: at least 6 m once 1.5 m in from the wall line, 8 m at the dome. Stretching the walls was smearing the strata and lifting the bench and lip off their plan heights.'),
     ('Husk size', 'Match the painting: the painting is the visual target, so the husks take its husk-to-heap proportion.'),
+    ('The husks', 'Both husks become the doll you gave, each damaged its own way: torn open with its own stuffing spilling out, limbs bent or missing, grimed. '
+     'Done at steps 43 (swap and size), 44 (damage, pose and seat) and 61 (material), in road order.'),
     ('Strata in relief', 'Yes: a displacement pass made from each wall\'s own strata. It adds triangles (well within a PS5 budget) and changes silhouettes, as the painting\'s ledges do.'),
     ('Floor plates in relief', 'Real geometry where the plates meet (the soil lines sink, the rims lift) made from the floor\'s own plate pattern, with chips in the normal map; '
      'no shader-only parallax, because geometry reads in any engine and in the walk-through. The walk grid stays within 2 cm.'),
@@ -125,8 +129,10 @@ STEPS = [
       'Reshape P01-C into a terraced mound of its own shards.', 'Reads like the painting\'s heap, not a ring round a dais (critic against the painting).', ['V_plate', 'W13E', 'W22S']),
     N(HX, 'Heap at plan size', 'The heap top is 0.8 m; the plan says terraces to 1.2 m.', 'Scale and shape the heap to its plan footprint and height.',
       'Footprint 4.4 +/- 0.3 m; top 1.2 +/- 0.1 m; husks still resting on it.', ['W10N', 'W11N']),
-    S('Husk size', HX),
-    S('Husks on the new heap', HX, title='Husks on the heap'),
+    S('Husk size', HX, work="Replace both Tripo husks with the doll you gave (dressing/doll/Doll_v1_3_Stuffed_Only_5.fbx) and set its scale from the painting's husk-to-heap ratio.",
+      accept="Both husks are the given doll. Husk length to heap width within 15% of the painting's ratio."),
+    S('Husks on the new heap', HX, title='Husks on the heap', work='Damage, pose and seat the two dolls: each torn open its own way with its stuffing spilling out, limbs bent or missing, lying along the heap\'s slope.',
+      accept='Bearing contact at most 2 cm; poses follow the slope; the two dolls are damaged differently and the stuffing reads as stuffing (critic).'),
     N(HX, 'Exit tunnel built', 'R01 is a shallow niche that leads nowhere; the painting shows a dark tunnel.',
       'Build the first 4 m of the R01 passage behind the arch from the given wall pieces, bent along the passage, roofed with the roof\'s own surface.',
       'Side by side with the painting\'s right-hand tunnel, it reads as a dark, rough tunnel (critic).', ['C08', 'W10E', 'W16E', 'V_plate_art']),
@@ -141,7 +147,7 @@ STEPS = [
     S('Texture density for PS5', 'PS5 surfaces', work='A detail layer made from each piece\'s own maps, tiled small and blended over its own colour; 4K normal maps baked from the full-density sources.'),
     S('One rock palette', 'PS5 surfaces'), S('De-lit colour', 'PS5 surfaces'), S('Seam colour', 'PS5 surfaces'),
     S('Strata read', 'PS5 surfaces'), S('Gold seams', 'PS5 surfaces'), S('Floor like porcelain', 'PS5 surfaces'), S('Crazed rims', 'PS5 surfaces'),
-    S('Ceiling material', 'PS5 surfaces'), S('Heap porcelain', 'PS5 surfaces'), S('Husk material', 'PS5 surfaces'), S('Brass', 'PS5 surfaces'),
+    S('Ceiling material', 'PS5 surfaces'), S('Heap porcelain', 'PS5 surfaces'), S('Husk material', 'PS5 surfaces', work="The doll's own colour map aged toward the painting's husks: grey-brown, grimy and fibrous, the stuffing soiled where it spills."), S('Brass', 'PS5 surfaces'),
     S('Candle wax', 'PS5 surfaces'), S('Fungus material', 'PS5 surfaces'), S('Normal maps consistent', 'PS5 surfaces'), S('Roughness and metal sane', 'PS5 surfaces'),
     S('Grime and wear', 'PS5 surfaces'), S('Texture memory', 'PS5 surfaces'), S('Materials engine-ready', 'PS5 surfaces'),
     # ---- 70-83 Dressing

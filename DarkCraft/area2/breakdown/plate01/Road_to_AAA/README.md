@@ -96,8 +96,8 @@ The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you 
 |---|---|---|---|---|
 | 41 | **Heap reshaped into a mound**: Reshape P01-C into a terraced mound of its own shards. | Reads like the painting's heap, not a ring round a dais (critic against the painting). | here |  |
 | 42 | **Heap at plan size**: Scale and shape the heap to its plan footprint and height. | Footprint 4.4 +/- 0.3 m; top 1.2 +/- 0.1 m; husks still resting on it. | here |  |
-| 43 | **Husk size**: Set the husk scale from the painting's husk-to-heap ratio. | Husk length to heap width within 15% of the painting's ratio. | here |  |
-| 44 | **Husks on the heap**: Pose and seat the husks. | Bearing contact at most 2 cm; poses follow the slope (critic). | here |  |
+| 43 | **Husk size**: Replace both Tripo husks with the doll you gave (dressing/doll/Doll_v1_3_Stuffed_Only_5.fbx) and set its scale from the painting's husk-to-heap ratio. | Both husks are the given doll. Husk length to heap width within 15% of the painting's ratio. | here |  |
+| 44 | **Husks on the heap**: Damage, pose and seat the two dolls: each torn open its own way with its stuffing spilling out, limbs bent or missing, lying along the heap's slope. | Bearing contact at most 2 cm; poses follow the slope; the two dolls are damaged differently and the stuffing reads as stuffing (critic). | here |  |
 | 45 | **Exit tunnel built**: Build the first 4 m of the R01 passage behind the arch from the given wall pieces, bent along the passage, roofed with the roof's own surface. | Side by side with the painting's right-hand tunnel, it reads as a dark, rough tunnel (critic). | here |  |
 | 46 | **Exit tunnel closed and walkable**: Close the tunnel and put the exit volume inside it. | A walkable passage at least 4 m deep behind the arch, 2.1 m headroom, no leak rays, exit volume inside. | here |  |
 | 47 | **Arrival sightline**: Clear the line from the heap top to the R01 opening. | From the heap top, at least 90% of the R01 opening is visible (sight-line test). | here |  |
@@ -124,7 +124,7 @@ The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you 
 | 58 | **Crazed rims**: Crackle in the floor's colour and normal maps. | Crackle visible at walking distance (critic against the painting). | here |  |
 | 59 | **Ceiling material**: Ceiling material to the painting. | Reads like the painting's ceiling (critic). | here |  |
 | 60 | **Heap porcelain**: Glazed porcelain shards: white, glossy, chipped. | Reads like the painting's shards (critic). | here |  |
-| 61 | **Husk material**: Knitted wool material from the painting: grey-brown, fibrous. | Reads like the painting's dolls at walking distance (critic). | here |  |
+| 61 | **Husk material**: The doll's own colour map aged toward the painting's husks: grey-brown, grimy and fibrous, the stuffing soiled where it spills. | Reads like the painting's dolls at walking distance (critic). | here |  |
 | 62 | **Brass**: Brass material on the loom pins and candle holders. | Metallic at least 0.9 on brass; reads as brass in the walking views. | here |  |
 | 63 | **Candle wax**: White wax that lets light through at the edges; emissive flames. | Wax lets light through at the edges, flames emissive (critic). | here |  |
 | 64 | **Fungus material**: Glowing orange shelf fungus from the painting. | Colour within delta-E 8 of the painting's fungus; glow visible. | here |  |

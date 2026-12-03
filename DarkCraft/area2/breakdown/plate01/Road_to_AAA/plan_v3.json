@@ -1,11 +1,12 @@
 {
  "version": 3,
- "assets": "The ten Tripo structural pieces (Map_Pieces/tripo_in/, about 95,000-98,000 triangles each, 8K colour), the Tripo floor (Map_Pieces/floor/), the Tripo husk (Map_Pieces/dressing/), the painting, the plan and the plate dressing already in the level.",
+ "assets": "The ten Tripo structural pieces (Map_Pieces/tripo_in/, about 95,000-98,000 triangles each, 8K colour), the Tripo floor (Map_Pieces/floor/), the Tripo husk (Map_Pieces/dressing/), the doll you gave for the husks (Map_Pieces/dressing/doll/Doll_v1_3_Stuffed_Only_5.fbx: a 1 m stuffed doll, 43,571 triangles with a 4K colour map, and 16 stuffing meshes inside its body parts), the painting, the plan and the plate dressing already in the level.",
  "rules": [
   "Only the assets above. No new generated models and no credits.",
   "The pieces may be edited, not only turned, scaled and moved: deformed (bent, warped, reshaped), welded, displaced from their own textures, used more than once, and trimmed where a part stands where the plan says nothing stands or is hidden inside other geometry.",
   "Textures may be recoloured, de-lit and given detail made from the pieces' own maps.",
   "Props the painting shows and the level lacks (shards, cobwebs, rubble, wax, wires) are modelled here, procedurally, with surfaces sampled from the given textures where they exist.",
+  "The doll may be changed in any way (you said so): torn, cut, bent, limbs pulled off, stuffing pulled out, grimed.",
   "Passed steps stay passed: each step's evidence includes the regression checks of the steps before it, and a step that breaks an earlier one fails."
  ],
  "decisions": [
@@ -20,6 +21,10 @@
   {
    "question": "Husk size",
    "decision": "Match the painting: the painting is the visual target, so the husks take its husk-to-heap proportion."
+  },
+  {
+   "question": "The husks",
+   "decision": "Both husks become the doll you gave, each damaged its own way: torn open with its own stuffing spilling out, limbs bent or missing, grimed. Done at steps 43 (swap and size), 44 (damage, pose and seat) and 61 (material), in road order."
   },
   {
    "question": "Strata in relief",
@@ -975,8 +980,8 @@
    "phase": "Heap and exit",
    "title": "Husk size",
    "problem": "The husks are about 2.5 m long and dominate the heap.",
-   "work": "Set the husk scale from the painting's husk-to-heap ratio.",
-   "accept": "Husk length to heap width within 15% of the painting's ratio.",
+   "work": "Replace both Tripo husks with the doll you gave (dressing/doll/Doll_v1_3_Stuffed_Only_5.fbx) and set its scale from the painting's husk-to-heap ratio.",
+   "accept": "Both husks are the given doll. Husk length to heap width within 15% of the painting's ratio.",
    "needs": "here",
    "shots": [
     "P_doll_husk_H1",
@@ -992,8 +997,8 @@
    "phase": "Heap and exit",
    "title": "Husks on the heap",
    "problem": "Husks lie on the old heap.",
-   "work": "Pose and seat the husks.",
-   "accept": "Bearing contact at most 2 cm; poses follow the slope (critic).",
+   "work": "Damage, pose and seat the two dolls: each torn open its own way with its stuffing spilling out, limbs bent or missing, lying along the heap's slope.",
+   "accept": "Bearing contact at most 2 cm; poses follow the slope; the two dolls are damaged differently and the stuffing reads as stuffing (critic).",
    "needs": "here",
    "shots": [
     "P_doll_husk_H1",
@@ -1255,7 +1260,7 @@
    "phase": "PS5 surfaces",
    "title": "Husk material",
    "problem": "The husks are flat grey.",
-   "work": "Knitted wool material from the painting: grey-brown, fibrous.",
+   "work": "The doll's own colour map aged toward the painting's husks: grey-brown, grimy and fibrous, the stuffing soiled where it spills.",
    "accept": "Reads like the painting's dolls at walking distance (critic).",
    "needs": "here",
    "shots": [

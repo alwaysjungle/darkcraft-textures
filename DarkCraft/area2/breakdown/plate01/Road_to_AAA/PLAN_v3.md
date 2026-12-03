@@ -2,7 +2,7 @@
 
 You asked for the road to run on the assets you gave, with every decision mine. All 100 steps are done here. Plan v2 (`PLAN_v2.md`) is the audit version it came from.
 
-**Assets.** The ten Tripo structural pieces (Map_Pieces/tripo_in/, about 95,000-98,000 triangles each, 8K colour), the Tripo floor (Map_Pieces/floor/), the Tripo husk (Map_Pieces/dressing/), the painting, the plan and the plate dressing already in the level.
+**Assets.** The ten Tripo structural pieces (Map_Pieces/tripo_in/, about 95,000-98,000 triangles each, 8K colour), the Tripo floor (Map_Pieces/floor/), the Tripo husk (Map_Pieces/dressing/), the doll you gave for the husks (Map_Pieces/dressing/doll/Doll_v1_3_Stuffed_Only_5.fbx: a 1 m stuffed doll, 43,571 triangles with a 4K colour map, and 16 stuffing meshes inside its body parts), the painting, the plan and the plate dressing already in the level.
 
 ## Rules
 
@@ -10,6 +10,7 @@ You asked for the road to run on the assets you gave, with every decision mine. 
 - The pieces may be edited, not only turned, scaled and moved: deformed (bent, warped, reshaped), welded, displaced from their own textures, used more than once, and trimmed where a part stands where the plan says nothing stands or is hidden inside other geometry.
 - Textures may be recoloured, de-lit and given detail made from the pieces' own maps.
 - Props the painting shows and the level lacks (shards, cobwebs, rubble, wax, wires) are modelled here, procedurally, with surfaces sampled from the given textures where they exist.
+- The doll may be changed in any way (you said so): torn, cut, bent, limbs pulled off, stuffing pulled out, grimed.
 - Passed steps stay passed: each step's evidence includes the regression checks of the steps before it, and a step that breaks an earlier one fails.
 
 ## Decisions
@@ -17,6 +18,7 @@ You asked for the road to run on the assets you gave, with every decision mine. 
 - **New 3D pieces.** No new models. The roof, walls, heap and exit tunnel are made from the given pieces: walls back to true proportions with the roof bent down to meet them, the roof warped onto the room outline, the heap reshaped into a mound, the tunnel built from wall pieces. You asked for the road to run on the assets you gave.
 - **Wall height.** Walls go back to true proportions (height-to-width stretch at most 1.2) and the roof's rim descends to meet each wall top, the way the painting's ceiling curves into its walls. The plan's room height holds over the floor: at least 6 m once 1.5 m in from the wall line, 8 m at the dome. Stretching the walls was smearing the strata and lifting the bench and lip off their plan heights.
 - **Husk size.** Match the painting: the painting is the visual target, so the husks take its husk-to-heap proportion.
+- **The husks.** Both husks become the doll you gave, each damaged its own way: torn open with its own stuffing spilling out, limbs bent or missing, grimed. Done at steps 43 (swap and size), 44 (damage, pose and seat) and 61 (material), in road order.
 - **Strata in relief.** Yes: a displacement pass made from each wall's own strata. It adds triangles (well within a PS5 budget) and changes silhouettes, as the painting's ledges do.
 - **Floor plates in relief.** Real geometry where the plates meet (the soil lines sink, the rims lift) made from the floor's own plate pattern, with chips in the normal map; no shader-only parallax, because geometry reads in any engine and in the walk-through. The walk grid stays within 2 cm.
 - **Texture density.** A detail layer made from each piece's own maps (its fine grain, tiled small and blended over its own colour), plus 4K normal maps baked from the full-density sources. This is how current games reach 512 px/m, and nothing comes from outside your assets.
@@ -114,8 +116,8 @@ You asked for the road to run on the assets you gave, with every decision mine. 
 |---|---|---|---|---|
 | 41 | Heap reshaped into a mound | The heap reads as a ring round a dais; the painting's is a mound of porcelain shards. (V_plate, W13E, W22S) | Reshape P01-C into a terraced mound of its own shards. | Reads like the painting's heap, not a ring round a dais (critic against the painting). |
 | 42 | Heap at plan size | The heap top is 0.8 m; the plan says terraces to 1.2 m. (W10N, W11N) | Scale and shape the heap to its plan footprint and height. | Footprint 4.4 +/- 0.3 m; top 1.2 +/- 0.1 m; husks still resting on it. |
-| 43 | Husk size | The husks are about 2.5 m long and dominate the heap. (P_doll_husk_H1, P_doll_husk_H2, W10N, W15E) | Set the husk scale from the painting's husk-to-heap ratio. | Husk length to heap width within 15% of the painting's ratio. |
-| 44 | Husks on the heap | Husks lie on the old heap. (P_doll_husk_H1, P_doll_husk_H2) | Pose and seat the husks. | Bearing contact at most 2 cm; poses follow the slope (critic). |
+| 43 | Husk size | The husks are about 2.5 m long and dominate the heap. (P_doll_husk_H1, P_doll_husk_H2, W10N, W15E) | Replace both Tripo husks with the doll you gave (dressing/doll/Doll_v1_3_Stuffed_Only_5.fbx) and set its scale from the painting's husk-to-heap ratio. | Both husks are the given doll. Husk length to heap width within 15% of the painting's ratio. |
+| 44 | Husks on the heap | Husks lie on the old heap. (P_doll_husk_H1, P_doll_husk_H2) | Damage, pose and seat the two dolls: each torn open its own way with its stuffing spilling out, limbs bent or missing, lying along the heap's slope. | Bearing contact at most 2 cm; poses follow the slope; the two dolls are damaged differently and the stuffing reads as stuffing (critic). |
 | 45 | Exit tunnel built | R01 is a shallow niche that leads nowhere; the painting shows a dark tunnel. (C08, W10E, W16E, V_plate_art) | Build the first 4 m of the R01 passage behind the arch from the given wall pieces, bent along the passage, roofed with the roof's own surface. | Side by side with the painting's right-hand tunnel, it reads as a dark, rough tunnel (critic). |
 | 46 | Exit tunnel closed and walkable | The passage has no ceiling or walls beyond the arch. (C08) | Close the tunnel and put the exit volume inside it. | A walkable passage at least 4 m deep behind the arch, 2.1 m headroom, no leak rays, exit volume inside. |
 | 47 | Arrival sightline | From the heap the exit is hard to see. (W14E, W15E, W16E) | Clear the line from the heap top to the R01 opening. | From the heap top, at least 90% of the R01 opening is visible (sight-line test). |
@@ -142,7 +144,7 @@ You asked for the road to run on the assets you gave, with every decision mine. 
 | 58 | Crazed rims | No crackle on the plate rims. (W19N, W14S) | Crackle in the floor's colour and normal maps. | Crackle visible at walking distance (critic against the painting). |
 | 59 | Ceiling material | The ceiling is smooth and plain. (U2, U6) | Ceiling material to the painting. | Reads like the painting's ceiling (critic). |
 | 60 | Heap porcelain | The heap reads as grey rubble. (W10N, W22S) | Glazed porcelain shards: white, glossy, chipped. | Reads like the painting's shards (critic). |
-| 61 | Husk material | The husks are flat grey. (P_doll_husk_H1, P_doll_husk_H2) | Knitted wool material from the painting: grey-brown, fibrous. | Reads like the painting's dolls at walking distance (critic). |
+| 61 | Husk material | The husks are flat grey. (P_doll_husk_H1, P_doll_husk_H2) | The doll's own colour map aged toward the painting's husks: grey-brown, grimy and fibrous, the stuffing soiled where it spills. | Reads like the painting's dolls at walking distance (critic). |
 | 62 | Brass | Brass reads as flat colour. (P_W1) | Brass material on the loom pins and candle holders. | Metallic at least 0.9 on brass; reads as brass in the walking views. |
 | 63 | Candle wax | Candles are small and dark. (P_C1, P_C2) | White wax that lets light through at the edges; emissive flames. | Wax lets light through at the edges, flames emissive (critic). |
 | 64 | Fungus material | Fungus are flat yellow cut-outs. (P_F1, P_F2) | Glowing orange shelf fungus from the painting. | Colour within delta-E 8 of the painting's fungus; glow visible. |
