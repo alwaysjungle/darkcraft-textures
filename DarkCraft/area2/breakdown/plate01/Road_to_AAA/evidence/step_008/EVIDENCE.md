@@ -51,7 +51,7 @@
   - ⟪P:strata_in_view⟫
   - P01-W's colour drawn flat at 1 cm a pixel (`elevation_P01-W.jpg`, C5) shows its strata as level bands, drawn 0.71 times as tall as before. The streak measure G_h/G_v went from 1.17 to 0.89.
   - ⟪P:closeups⟫
-- **Side effects, each carried to the step that owns it:** ⟪P:side⟫
+- **Side effects, each carried to the step that owns it:** the bend's fades over P01-NW and P01-SW (steps 10 and 12); the west slot and its 54 level rays (step 30); the leak test's floor rule outside the room (step 32); the roof's west edge from outside, its notch and its turned-over triangles (step 33); the rim measure's gaps at the ledges (step 35); the 200 random views' pinholes (step 37); the roof's texel density, 96 → 95 px/m (step 51); and headroom (step 96). The scorecard's seam figures are made before a wall is brought to true proportions, so they read the same (steps 21 and 25). ⟪P:side_more⟫
 
 ## The criteria
 
@@ -197,11 +197,15 @@
 - It counts a gap where that underside is more than 0.15 m above the wall top.
 
 **Why it reads 9.75 m along P01-W after (5.25 m before).** It has 40 samples along P01-W in both kits (`leaks_*.json` `rim.samples`); 21 read a gap before, and 39 after:
-- **Before: 21 samples (5.25 m), at y 7.98-11.0 (17) and y 14.95-15.44 (4).** There the plan line runs in front of P01-W's face, round the two bulges (to x 4.35 at y 10.2, and to x 3.31 at y 15.2), and the highest top within 0.6 m of it is one of P01-W's ledges: 2.5-6.0 m before, 1.8-4.3 m after. The roof over the line there is the room's ceiling, 6.1-7.1 m. These 21 samples read a gap in both kits. ⟪P:rim_face⟫
+- **Before: 21 samples (5.25 m), at y 7.98-11.0 (17) and y 14.95-15.44 (4).** There the plan line runs in front of P01-W's face, round the two bulges (to x 4.35 at y 10.2, and to x 3.31 at y 15.2), and the highest top within 0.6 m of it is one of P01-W's ledges: 2.54-6.10 m before, 1.81-4.35 m after. The roof over the line there is the room's ceiling, 6.26-7.06 m before and 6.12-7.00 m after. These 21 samples read a gap in both kits. ⟪P:rim_face⟫
 - **After, 18 more: 15 at y 11.16-14.75, and 3 at y 15.58-15.89.**
   - **At y 11.16-14.75 the line is at x 2.73-3.19,** and the highest top within 0.6 m of it is the face's top, 5.02-5.40 m. The roof's underside on the line, or 0.5 m inside it, is 5.48-6.01 m: gaps of 0.14-0.97 m (15 of the 16 samples over 0.15 m). Before, the stretched wall's top (7.04-7.58 m) stood above the flat roof's underside there (6.32-6.78 m), so none of them had a gap. ⟪P:rim_s⟫
   - **At y 15.58-15.89,** where the reach droop and the north fade meet, the top is P01-W's (4.82-5.07 m) and the roof on the line 5.65-6.16 m. Before, the stretched top (6.76-7.10 m) met it. ⟪P:rim_n⟫
-- ⟪P:rim_more⟫
+- **The other pieces** (the 306 samples round the whole outline; 248 are identical in both kits):
+  - **P01-SW reads 14.0 → 13.75 m**, one sample fewer: at (2.75, 7.49) the roof's underside came down 0.13 m (6.94 → 6.81 m), to within 0.15 m of P01-SW's top there (6.79 m). Its other 6 samples that changed, at y 6.24-7.74, have the roof 0.02-0.15 m lower and read as before. This is the bend's south fade over P01-SW (step 12).
+  - **P01-NW reads 4.25 m in both.** Its 9 samples at y 16.1-17.85 have the roof 0.12-1.15 m lower, most at the south end (the north fade, 6.78 → 5.63 m at y 16.1). All 9 read a gap in both kits: P01-NW's top there is 3.71-5.93 m.
+  - The 2 floor samples at y 18.06-18.26 have the roof 0.03-0.07 m lower.
+  - Summed over the pieces, the measure reads 55.25 → 59.5 m (`rim.by_piece` `gap_under_roof_m`).
 
 **The question it stands for is answered directly by `make/west_rim_seal.py`** (`west_rim_seal.json`). Can anything get out between P01-W's top and the roof?
 
@@ -389,7 +393,14 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 
 **Step 5: smooth shading.**
 - `normal_breaks_after.json`, `all_pass`: 0.635-1.894% of interior edges per piece break above 40° (P01-W 1.884%, 1.887% before this step; P01-ROOF 1.874%, 1.878% before), and P01-DRESSING 0%. The other nine pieces are as at step 7. The limit is 2%.
-⟪P:step5⟫
+- Step 5's close-ups for facets, C12, C18 and C19 (its acceptance: no facets in them, critic):
+  - ⟪P:s5_frames⟫
+  - C19 looks at P01-W, and changed. `closeup_C19.jpg` shows it in colour and clay, before | after. ⟪P:s5_c19⟫
+  - P01-W's shading measures, step 7 → now (`../step_007/normal_breaks_after.json`, `normal_breaks_after.json`):
+    - normal turn along an edge, p50/p90/p99: 3.88/20.19/55.69° → 4.11/20.27/56.34°;
+    - off its creases: p90 14.17° → 14.19°; share above 20°, 4.80% → 4.57%;
+    - breaks above 40° (the acceptance's measure): 1.887% → 1.884%.
+  - The turns along an edge grew a little with the squashed shape, and those off the creases held. No edge off a crease breaks, in either kit (0 above 1°).
 
 **Step 6: P01-N.**
 - P01-N.glb is byte-identical, and its stretch is 1.19997 in `kit.json`.
@@ -406,7 +417,18 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 
 `make/carry_notes8.py` adds each of these to `road.json` `carried`, for the step named.
 
-⟪P:carried⟫
+1. **The bend's north fade over P01-NW** (y 15.7-18.7). Its face line runs onto P01-NW's top for 15 cm (y 17.1-17.25, 5.0-5.3 m high), and beside it the reach droop lowers the roof by up to 0.53 m (y 15.12-15.67). The west slot is over P01-NW's top there: 4 rows of 0.25 m at y 15.875-16.625 are open west of x 2.75, with P01-NW's top 0.07-1.40 m under the roof's lowest underside (`west_slot.json`, C3). Carried to **step 10**, P01-NW's true proportions, whose own bend takes over the fade and the slot.
+2. **The bend's south fade over P01-SW** (y 5.3-8.3). Where it starts, P01-W's face-top cell at x 2.125, y 8.125 has the roof's underside 0.51 m above its top (`west_seal_cells.json`). The fade lowered the roof over P01-SW, and the share of P01-SW's inner wall cells the roof meets within 0.25 m rose from 0.349 to 0.419. Carried to **step 12**, P01-SW's true proportions.
+3. **The W|NW seam reads 1.7 m in both kits.** The scorecard measures it on the plan footprints the builder fits before it brings a wall to true proportions, so this step could not move it. What changed at the seam is the height: P01-W's top is 5.41 m, and P01-NW keeps its height until step 10. Carried to **step 21**, to be read after step 10.
+4. **The SW|W seam reads 1.4 m in both kits**, for the same reason. Carried to **step 25**, to be read after step 12.
+5. **Level leak rays 232 → 54**, all through the west slot, crossing the room's outline at x 2.4-3.2, y 15.3-16.2, 4.51-4.68 m up (C3). Carried to **step 30**, with `make/west_slot.py` to run again after step 10.
+6. **The leak test counts floor outside the room.** Its roof seal takes every cell whose top is under 1.6 m for floor, inside the room or not. So its floor without roof reads 24.6 → 24.9 m²: 4 cells at x 0.375, y 13.375-14.125, 2.35 m outside the room at the foot of P01-W's back face, where the roof's rim now stops inside the wall (C2). With the floor taken only inside the plan outline, no inner wall cell has no roof over it (0 of 132; `roof_seal_room.json`). Carried to **step 32**, whose target is the seal at 5%: it should say which floor rule it is measured with.
+7. **The roof's west edge, seen from outside** (`aerial_west_edge.jpg`, V_aerial). The roof's top dips along its west edge. Of P01-W's 250 top cells above 3 m, 15 have no roof surface over or under them, under the notch (11 before), and 99 have the roof only below their top, inside the wall's body (57 before; C2c). The bend turns 111 roof triangles over (1 in the room) and folds 34, none in the room; ⟪P:carried_folds⟫. Carried to **step 33**, the step that makes the roof whole: give it a clean edge over P01-W's top, and close the notch.
+8. **The rim measure along P01-W reads 9.75 m** (5.25 before), and the scorecard's median wall-top gap 0.37 → 0.29 m (C2b). The samples with a gap are at the ledges in front of the face, and on the plan line in front of the face's top where the S is still coming down; the dense seal test answers what that measure stands for (C2b). Carried to **step 35**, which should decide whether the ledges count as wall tops.
+9. **The 200 random views' pinholes**: ⟪P:carried_pinholes⟫ (step 4, above). Carried to **step 37**, which closes the ceiling at the edges.
+10. **P01-ROOF's texel density** 96 → 95 px/m (1.94×; step 1, above). The ceiling over the room keeps 97.8 px/m. Carried to **step 51**.
+11. **Headroom.** Reachable cells under 2.1 m: 73 → 73. 2 cells under the south bulge's overhang are no longer reachable, and 11 cells on P01-W's lowest ledges became reachable (Walking, above). Carried to **step 96**, to re-measure at each wall step.
+⟪P:carried_more⟫
 
 ## How to check
 

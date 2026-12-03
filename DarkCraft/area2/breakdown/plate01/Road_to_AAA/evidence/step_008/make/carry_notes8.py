@@ -90,7 +90,7 @@ notes = [
             f"Along P01-W the leak test's rim measure reads a gap under the roof on {sum(map(gap, RA_))} of its {len(RA_)} samples ({sum(map(gap, RB_))} before; "
             f"rim.by_piece 'P01-W' gap_under_roof_m {LB['rim']['by_piece']['P01-W']['gap_under_roof_m']} -> {LA['rim']['by_piece']['P01-W']['gap_under_roof_m']}). "
             f"Where the plan line bulges round P01-W's ledges (y 7.98-11.0 and 14.95-15.44), the highest top within 0.6 m of the line is a ledge, "
-            f"{f1(min(s['wall_top'] for s in bulge))}-{f1(max(s['wall_top'] for s in bulge))} m high, under the room's ceiling; at y 11.16-14.75 the roof's "
+            f"{f2(min(s['wall_top'] for s in bulge))}-{f2(max(s['wall_top'] for s in bulge))} m high, under the room's ceiling; at y 11.16-14.75 the roof's "
             f"underside on the line, or 0.5 m inside it, is {f2(min(gm))}-{f2(max(gm))} m above the face's top, where the S is still coming down. The bend's own "
             f"measure finds the underside below the wall's top within 25 cm behind the face in all {M['face_columns']} columns. Of P01-W's inner wall cells, "
             f"{ft['meet']} of the {ft['cells']} on the face's top meet the roof within 0.25 m, and {lg['meet']} of its {lg['cells']} ledge cells do (their gaps "
