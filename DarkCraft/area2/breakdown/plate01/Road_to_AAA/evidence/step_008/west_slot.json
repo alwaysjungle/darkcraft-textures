@@ -1,0 +1,339 @@
+{
+ "what": "Road step 8: the west slot, row by row, before and after. The plan's row for this step says \"A slot opens at 4.5-5 m\": the leak\ntest's level rays leave the room there (plate01_kit_leaks.py; step 30, \"No light leaks at walking height\", owns them). It is where\nP01-W's north end meets P01-NW's low south end, under the roof's west edge.\n\nOn the leak test's grid (0.25 m cells, read at each cell's centre; make/roof_seal_room.py's grid: a cell's top is the highest surface of\nevery GLB but P01-ROOF and P01-DRESSING, its roof the lowest P01-ROOF surface above z = -1), for every row of cells from y 14.5 to 19 m,\nover the cells west of x 2.75 (behind the plan's wall line there, which runs at x 2.37-3.81 over these rows): the highest wall top in the\nrow (its piece and x) and the lowest roof underside in the row. Where the lowest roof underside is above the highest wall top, the row\nhas an open band of that height: a line of sight from the room can pass west over every wall top in the row and under the whole roof,\nout past the kit's west edge (x 0). Where it is below, the roof comes down at least to the wall's highest top somewhere in the row.\nIt is a coarse test (the highest top and the lowest underside need not stand at the same x); the leak test's level rays and\nmake/west_rim_seal.py's ray fans are the direct ones.",
+ "before": {
+  "rows_open": 9,
+  "open_rows_y_m": [
+   15.875,
+   17.875
+  ],
+  "open_band_m_min_max": [
+   0.28,
+   3.39
+  ],
+  "their_wall_top_m_min_max": [
+   3.31,
+   6.45
+  ],
+  "their_roof_underside_m_min_max": [
+   6.7,
+   6.73
+  ],
+  "their_pieces": [
+   "P01-NW"
+  ]
+ },
+ "after": {
+  "rows_open": 4,
+  "open_rows_y_m": [
+   15.875,
+   16.625
+  ],
+  "open_band_m_min_max": [
+   0.07,
+   1.4
+  ],
+  "their_wall_top_m_min_max": [
+   3.31,
+   4.27
+  ],
+  "their_roof_underside_m_min_max": [
+   4.34,
+   4.71
+  ],
+  "their_pieces": [
+   "P01-NW"
+  ]
+ },
+ "rows_before": [
+  {
+   "y": 14.625,
+   "wall_top_max_m": 7.57,
+   "its_piece": "P01-W",
+   "at_x": 2.375,
+   "roof_underside_min_m": 6.68,
+   "open_band_m": -0.89
+  },
+  {
+   "y": 14.875,
+   "wall_top_max_m": 7.55,
+   "its_piece": "P01-W",
+   "at_x": 2.125,
+   "roof_underside_min_m": 6.69,
+   "open_band_m": -0.86
+  },
+  {
+   "y": 15.125,
+   "wall_top_max_m": 7.53,
+   "its_piece": "P01-W",
+   "at_x": 1.875,
+   "roof_underside_min_m": 6.69,
+   "open_band_m": -0.84
+  },
+  {
+   "y": 15.375,
+   "wall_top_max_m": 7.53,
+   "its_piece": "P01-W",
+   "at_x": 1.875,
+   "roof_underside_min_m": 6.7,
+   "open_band_m": -0.83
+  },
+  {
+   "y": 15.625,
+   "wall_top_max_m": 7.5,
+   "its_piece": "P01-W",
+   "at_x": 1.625,
+   "roof_underside_min_m": 6.7,
+   "open_band_m": -0.8
+  },
+  {
+   "y": 15.875,
+   "wall_top_max_m": 3.31,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 6.7,
+   "open_band_m": 3.39
+  },
+  {
+   "y": 16.125,
+   "wall_top_max_m": 3.89,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 6.71,
+   "open_band_m": 2.81
+  },
+  {
+   "y": 16.375,
+   "wall_top_max_m": 4.04,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 6.71,
+   "open_band_m": 2.67
+  },
+  {
+   "y": 16.625,
+   "wall_top_max_m": 4.27,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 6.71,
+   "open_band_m": 2.44
+  },
+  {
+   "y": 16.875,
+   "wall_top_max_m": 4.47,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 6.72,
+   "open_band_m": 2.25
+  },
+  {
+   "y": 17.125,
+   "wall_top_max_m": 4.74,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 6.72,
+   "open_band_m": 1.98
+  },
+  {
+   "y": 17.375,
+   "wall_top_max_m": 5.52,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 6.72,
+   "open_band_m": 1.2
+  },
+  {
+   "y": 17.625,
+   "wall_top_max_m": 6.02,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 6.72,
+   "open_band_m": 0.7
+  },
+  {
+   "y": 17.875,
+   "wall_top_max_m": 6.45,
+   "its_piece": "P01-NW",
+   "at_x": 1.875,
+   "roof_underside_min_m": 6.73,
+   "open_band_m": 0.28
+  },
+  {
+   "y": 18.125,
+   "wall_top_max_m": 6.89,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 6.73,
+   "open_band_m": -0.15
+  },
+  {
+   "y": 18.375,
+   "wall_top_max_m": 7.17,
+   "its_piece": "P01-NW",
+   "at_x": 1.875,
+   "roof_underside_min_m": 6.74,
+   "open_band_m": -0.43
+  },
+  {
+   "y": 18.625,
+   "wall_top_max_m": 7.45,
+   "its_piece": "P01-NW",
+   "at_x": 1.375,
+   "roof_underside_min_m": 6.75,
+   "open_band_m": -0.7
+  },
+  {
+   "y": 18.875,
+   "wall_top_max_m": 7.53,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 6.75,
+   "open_band_m": -0.78
+  }
+ ],
+ "rows_after": [
+  {
+   "y": 14.625,
+   "wall_top_max_m": 5.4,
+   "its_piece": "P01-W",
+   "at_x": 2.375,
+   "roof_underside_min_m": 3.89,
+   "open_band_m": -1.51
+  },
+  {
+   "y": 14.875,
+   "wall_top_max_m": 5.38,
+   "its_piece": "P01-W",
+   "at_x": 2.125,
+   "roof_underside_min_m": 4.22,
+   "open_band_m": -1.16
+  },
+  {
+   "y": 15.125,
+   "wall_top_max_m": 5.37,
+   "its_piece": "P01-W",
+   "at_x": 1.875,
+   "roof_underside_min_m": 4.67,
+   "open_band_m": -0.7
+  },
+  {
+   "y": 15.375,
+   "wall_top_max_m": 5.37,
+   "its_piece": "P01-W",
+   "at_x": 1.875,
+   "roof_underside_min_m": 4.72,
+   "open_band_m": -0.64
+  },
+  {
+   "y": 15.625,
+   "wall_top_max_m": 5.35,
+   "its_piece": "P01-W",
+   "at_x": 1.625,
+   "roof_underside_min_m": 4.83,
+   "open_band_m": -0.53
+  },
+  {
+   "y": 15.875,
+   "wall_top_max_m": 3.31,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 4.71,
+   "open_band_m": 1.4
+  },
+  {
+   "y": 16.125,
+   "wall_top_max_m": 3.89,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 4.6,
+   "open_band_m": 0.71
+  },
+  {
+   "y": 16.375,
+   "wall_top_max_m": 4.04,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 4.46,
+   "open_band_m": 0.42
+  },
+  {
+   "y": 16.625,
+   "wall_top_max_m": 4.27,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 4.34,
+   "open_band_m": 0.07
+  },
+  {
+   "y": 16.875,
+   "wall_top_max_m": 4.47,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 4.38,
+   "open_band_m": -0.09
+  },
+  {
+   "y": 17.125,
+   "wall_top_max_m": 4.74,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 4.5,
+   "open_band_m": -0.24
+  },
+  {
+   "y": 17.375,
+   "wall_top_max_m": 5.52,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 4.66,
+   "open_band_m": -0.86
+  },
+  {
+   "y": 17.625,
+   "wall_top_max_m": 6.02,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 5.18,
+   "open_band_m": -0.84
+  },
+  {
+   "y": 17.875,
+   "wall_top_max_m": 6.45,
+   "its_piece": "P01-NW",
+   "at_x": 1.875,
+   "roof_underside_min_m": 5.81,
+   "open_band_m": -0.65
+  },
+  {
+   "y": 18.125,
+   "wall_top_max_m": 6.89,
+   "its_piece": "P01-NW",
+   "at_x": 1.625,
+   "roof_underside_min_m": 6.3,
+   "open_band_m": -0.59
+  },
+  {
+   "y": 18.375,
+   "wall_top_max_m": 7.17,
+   "its_piece": "P01-NW",
+   "at_x": 1.875,
+   "roof_underside_min_m": 6.61,
+   "open_band_m": -0.56
+  },
+  {
+   "y": 18.625,
+   "wall_top_max_m": 7.45,
+   "its_piece": "P01-NW",
+   "at_x": 1.375,
+   "roof_underside_min_m": 6.74,
+   "open_band_m": -0.7
+  },
+  {
+   "y": 18.875,
+   "wall_top_max_m": 7.53,
+   "its_piece": "P01-NW",
+   "at_x": 1.125,
+   "roof_underside_min_m": 6.75,
+   "open_band_m": -0.78
+  }
+ ]
+}

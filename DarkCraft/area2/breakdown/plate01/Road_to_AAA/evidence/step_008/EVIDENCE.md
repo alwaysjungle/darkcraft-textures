@@ -1,0 +1,455 @@
+# Step 8 evidence: P01-W at true proportions
+
+**The step, as `road.json` gives it.**
+- **Work:** Rescale P01-W from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.
+- **Acceptance:** P01-W: height-to-width stretch at most 1.2 (now 1.68). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-W and overall. Its strata no longer smeared in its close-ups (critic).
+- **The plan's views for this step** (`../../PLAN_v3.md`, step 8's row): C19, C20. The row's problem column also says "A slot opens at 4.5-5 m". That slot is the west slot the leak test's level rays leave through. It is step 30's subject (0 level leak rays), and C3 gives its rays here.
+- **The plan's rule for the wall steps** (`PLAN_v3.md`, Decisions, "Wall height"): walls go back to true proportions and the roof's rim descends to meet each wall top. The room height holds over the floor: at least 6 m once 1.5 m in from the wall line.
+- No note was carried to this step from an earlier one (`road.json` `carried` has none for step 8).
+
+**The kits compared.**
+- **Before:** the kit as step 7 passed it (`5b9eabf`). Its SHA-1 list `kit_sha1_before.txt` is the same as `../step_007/kit_sha1_after.txt`. The repository held it from `5b9eabf` up to `1679300`. To rebuild it:
+  `mkdir KB && git archive 1679300 DarkCraft/area2/breakdown/plate01/Map_Pieces/kit | tar -x -C KB --strip-components=6`
+- **After:** this step's kit, committed at `3411216`, with SHA-1 list `kit_sha1_after.txt`. The repository's `Map_Pieces/kit` still holds these files.
+- Every check below was run on these two sets of files.
+  - The captures of the kit after were checked against `kit_sha1_after.txt` before and after capturing (`logs/cap_kit_check_after.txt`).
+  - The captures of the kit before are step 7's own captures of its kit after (`../step_007/logs/captures_after.log`), and this step's clay set of that kit, checked against `../step_007/kit_sha1_after.txt` (`logs/cap_kit_check_before.txt`).
+
+**Words used in this note.**
+- **Height-to-width stretch** (the acceptance's measure; the scorecard's `height_to_width_scale`): the piece's height scale over the geometric mean of its two plan scales, s_z / √(s_x·s_y), from `kit.json` `scale_xyz`. The source model is 1 in every direction, so 1.68 means the wall was drawn 1.68 times as tall as its model.
+- **Vertical texture stretch** (`make/texel_stretch.py`): per wall triangle (normal within 30° of level), the texture's scale along the face's horizontal over its scale along the face's vertical, in UV units per metre. It is 1 where a texel is drawn as tall as it is wide, and 2 where it is drawn twice as tall, which is when the strata look smeared.
+- **Wall faces with no roof over them** (`leaks.json` `roof_seal.no_roof_over_the_wall`, which the scorecard reads as `wall_faces_without_roof`): the share of the wall cells at the inner face of every wall (0.25 m grid: wall top above 3 m, next to a floor cell, whose top is under 1.6 m) with no roof surface above them. By piece, each cell is given to the piece whose top it is.
+- **Upward leak rays** (`leaks.json`; the scorecard's `upward_leak_rays`): rays cast from 1.6 m above every walkable point of a 1.5 m grid in the room, 4 × 72 of them at 25-85° up, that hit nothing and do not leave through the sky hole. By piece, a ray is given to the wall piece whose rim sample is nearest to where it crosses the room's outline, or to P01-ROOF when it leaves through the roof inside the outline.
+- **Sky pixels in the walking views** (`make/sky_by_piece.py`): the empty-background pixels of kit-only captures, in the 108 walking views W01N-W27W of `audit/shots.json`. The captures use `KIT_ONLY=1 MAGENTA=1`, so every pixel the kit's GLBs do not cover is magenta. Each pixel is traced by ray into the kit, and given to a piece the same way as a leak ray.
+- **Plan wall line:** the room's outline in the plan (`plate01_map_pieces.O`). Along P01-W it runs north at x 2.74 from y 4.0 to 7.4. It then bulges east into the room to x 4.35 at y 10.1-10.2 and comes back to x 2.73 by y 12.2. It runs at x 2.73 to y 14.1, bulges to x 3.31 at y 15.2, and is back at x 2.37 by y 16.0. North of that it runs north-east to x 3.81 at y 18.7, along P01-NW.
+- **P01-W's face** stands behind the plan line over most of its span: at x 2.2-2.6 where the line is at x 2.73, and well behind the two bulges. In front of the face, P01-W has ledges: lower steps of its rock, 1.8-4.7 m high after this step, that stand in the plan's room. The biggest is under the south bulge (y 8-11).
+- **The span:** the plan y over which the bend is full, y 8.3-15.7 (`kit.json` `pieces.P01-ROOF.rim_bent_onto['P01-W'].span_along_m`). It fades out over 3 m past each end: y 5.3-8.3 over P01-SW, and y 15.7-18.7 over P01-NW.
+- **The S:** the shape the bend gives the roof's rim, as at steps 6 and 7. The rim turns down on a 1.2 m radius to 80°, turns back on a 1.6 m radius behind the face, and is tucked 0.3 m under the wall top. The underside keeps its length through the S, so the rim's end is pulled in toward the room.
+- **The notch:** over P01-W's north end the roof's own west edge is cut in, to x 1.3 at y 15.3, so there the roof runs only a little way past the face line.
+- **Folded and turned-over triangles** (`plate01_roof_bend.measure`, recorded in `kit.json` and `roof_bend_record.json`). A roof triangle the bend moved is *turned over* when its normal after points against its normal before (more than 90° apart). It is *folded* when its normal after points against its normal before turned by the S's own turn at the triangle, about the wall's axis: it lies back over its neighbours. The viewer draws the roof single-sided, so a folded triangle would show as a see-through sliver.
+- **Clay:** a viewer capture with every lit material plain grey, under one more light that travels with the camera from its upper left (`CLAY=1`). It shows the shape without the colour maps.
+
+## In short
+
+- **P01-W is at true proportions.**
+  - Its height-to-width stretch is **1.20** (1.19991), down from 1.68. `kit.json` `scale_xyz` went from [9.525, 8.001, 14.69] to [9.525, 8.001, 10.475].
+  - Its top came down from 7.59 m to 5.41 m.
+  - Its UVs and images are untouched. Its mesh is the same full-density mesh, drawn 0.7131 times as tall.
+- **The roof's rim is bent down onto it**, with steps 6 and 7's S (`plate01_roof_bend.py`), and two new rules this wall needed:
+  - **the reach droop.** Where the roof's notched edge runs out of underside before the face's drop (y 15.12-15.67), the roof droops the rest of the way down: at most 0.53 m.
+  - **the rim let back out.** Behind P01-W's face, the rim that the S pulled in (by up to 1.68 m) goes back toward where it ended before the bend (by up to 1.65 m). P01-W's top runs 2-2.5 m back from its face to the kit's west edge, and the plain bend left the back of it bare. That plain bend was built and measured first and not kept: the builder's seal read 0.232 of wall faces with no roof over them (0.202 before).
+  - At P01-W's face the roof comes down 1.62 m (median). In every one of the 148 face columns, the roof's underside reaches at least 0.29 m *below* the wall's top (0.73 m at the median) within 25 cm behind the face.
+  - The ceiling 1.5 m or more in from the wall line: its lowest point is 6.24 m before and after (the plan asks for 6 m). Inside the plan outline, the builder's grid has the same 13 floor cells under 6 m before and after (`ceiling_over_floor.json`).
+  - 32 roof triangles fold, none in the room and none within 0.6 m of it. ⟪P:folds⟫
+- **Wall faces with no roof over them:** 0.202 → **0.200** overall (the same 76 cells, of 376 and 380). Over P01-W: 0.087 → **0.074** (the same 2 cells, of 23 and 27). No cell lost or gained a roof.
+- **Upward leak rays:** 297 → **261** overall. Over P01-W: 13 → **2**. ⟪P:same_origins⟫
+- **Level leak rays** (the west slot, step 30): 232 → **54**: P01-NW 179 → 30, P01-W 53 → 24.
+- **Sky pixels in the 108 walking views:** ⟪P:sky⟫
+- **The strata.**
+  - The vertical texture stretch on P01-W's wall faces (area-weighted median) went from 1.644 to **1.192**. The source model's own is 0.965.
+  - ⟪P:strata_in_view⟫
+  - P01-W's colour drawn flat at 1 cm a pixel (`elevation_P01-W.jpg`, C5) shows its strata as level bands, drawn 0.71 times as tall as before. The streak measure G_h/G_v went from 1.17 to 0.89.
+  - ⟪P:closeups⟫
+- **Side effects, each carried to the step that owns it:** ⟪P:side⟫
+
+## The criteria
+
+| # | Criterion | Measure and file | Before | After | Met |
+|---|---|---|---|---|---|
+| 1 | P01-W: height-to-width stretch at most 1.2 | s_z/√(s_x·s_y) from `kit.json` `pieces.P01-W.scale_xyz`. The scorecard's `pieces.P01-W.height_to_width_scale` (`scorecard_*.json`) | 1.683 (scorecard 1.68) | **1.19991** (scorecard 1.2) | yes |
+| 2 | Wall faces with no roof over them: no worse, over P01-W and overall | `leaks_*.json` `roof_seal.no_roof_over_the_wall` and `roof_seal.by_piece['P01-W']`. The scorecard's `structure.wall_faces_without_roof` | 0.202 of 376 cells; P01-W 0.087 of 23 | **0.200** of 380 cells; P01-W **0.074** of 27 (the same 76 and 2 cells) | yes |
+| 3 | Upward leak rays: no worse, over P01-W and overall | `leaks_*.json` `rays_out_by_piece`. The scorecard's `structure.upward_leak_rays`. Same points in both kits: `leaks_same_origins.json` | 297; P01-W 13 | **261**; P01-W **2** | yes |
+| 4 | Sky pixels in the walking views: no worse, over P01-W and overall | `sky_144_*.json` `walking_views` (`magenta_px`, `outside_by_piece`) | ⟪P:c4b⟫ | ⟪P:c4a⟫ | ⟪P:c4m⟫ |
+| 5 | Its strata no longer smeared in its close-ups (critic) | `closeup_C19.jpg`, `closeup_C20.jpg` (colour and clay, before and after); `strata_C19.jpg`, `strata_C20.jpg`; `texel_stretch_P01-W.json`; `strata_in_view.json` (per view, the median over its rays); `elevation_P01-W.jpg` (the colour drawn flat) | stretch median 1.644; ⟪P:c5b⟫ | stretch median **1.192**; ⟪P:c5a⟫ | for the critic |
+
+## What this step did
+
+1. **P01-W is rescaled to true proportions.**
+   - The code is step 6's, in `plate01_tripo_kit.py`: the walls listed in `KIT_TRUE_WALLS`, now `P01-N,P01-S,P01-W` (its default since `3411216`). The record is in `kit.json` `pieces.P01-W.true_proportions`, copied into `roof_bend_record.json`.
+   - For P01-W the builder scales the height by 0.7131 about the floor (z 0) instead of raising it to the roof. Its height scale becomes 1.2 times the geometric mean of its plan scales: 14.69 → 10.475.
+   - The mesh is the same full-density mesh (step 3), with the same UVs and images.
+   - The export applies the object's scale, so the GLB's positions are the old ones with their height scaled by 0.7131 about the floor. The P01-W node's translation came down with them (its height, −2.281 → −1.626 m). The glTF JSON differs nowhere else.
+   - The builder shades every piece on its shape in kit space (step 5), so P01-W's normals were made again for the new shape (`normals_fit.json`).
+   - Its top went from 7.59 m to 5.41 m.
+2. **The roof's rim is bent down onto it.**
+   - The code is `plate01_roof_bend.py`, run by the builder; this step added two rules to it (its docstring gives each). The record is in `kit.json` `pieces.P01-ROOF.rim_bent_onto['P01-W']`, copied into `roof_bend_record.json`.
+   - **The S** is steps 6 and 7's. Over P01-W's span, y 8.3-15.7, it is full; it fades out over y 5.3-8.3 and y 15.7-18.7.
+   - **Step 7's rules over P01-W.**
+     - The face line (held near the plan line): P01-W's face stands within 1.25 m of the plan line along the whole span, so no column is held, and none has no face of its own (`face_line.held_in_from_the_plan_wall_line` and `no_face_of_its_own` are empty).
+     - Rule 1, the run: the face line runs onto a neighbour's top only at y 17.1-17.25, in the north fade (P01-NW's top, 5.0-5.3 m). That run does not start at the span's end, so the bend stays full over the span alone.
+     - Rule 2, the hold: nothing to hold.
+     - Rule 3, the fade: the smoothstep, which folds 32 roof triangles against 35 for its square.
+     - Rule 4, the skirt: no edge point (the roof's edge reaches the face line everywhere along the span).
+   - **Rule 5, the reach droop (new).** Over P01-W's north end the roof's west edge is notched in, to x 1.3 at y 15.3. There the roof runs past the face line, but not far enough for the S: it runs out of underside 0.3-0.5 m short of the face's drop, and the roof would end at or above the wall's top.
+     - Over the span, each such edge point carries the drop it still needs and lends it along the wall through a smoothstep that falls to nothing 3 m away. A column droops by the most any edge point lends it.
+     - The droop is held across the S, from the hinge outward, so it adds no length to the S's steep run, and it falls to nothing 2 m in front of the hinge, where the ceiling only tilts.
+     - 12 edge points, at y 15.12-15.67, needed up to 0.526 m. 4,034 roof vertices droop, by at most 0.526 m (`reach_droop`).
+   - **Rule 6, the rim let back out (new).** Behind the face line the S pulls the roof's rim in, because the underside keeps its length through the S: the rim ends up to 1.7 m short of where it ended before. P01-W's top runs 2-2.5 m back from its face to the kit's west edge, so that left the back of the wall's top with no roof over it.
+     - So, over P01-W, each roof vertex that the S pulled in and left behind the face line goes back toward its own plan place before the bend, by a smoothstep share of its pull-in. That share grows with how far behind the face line the S put the vertex.
+     - Only its distance outward changes. It keeps its place along the wall and its height from the S, and it never passes its own place before the bend. A vertex the S pushed outward stays where the S put it.
+     - The share reaches 1 at the span: per column, 1.2 times how far behind the face line the S leaves the rim's end, held to 0.3-0.8 m and smoothed along the wall over 0.5 m.
+     - 3,293 roof vertices were let back, 1,898 of them all the way. The largest pull-in was 1.684 m and the largest let-back 1.651 m; the span was 0.3/0.697/0.8 m (min/median/max) (`rim_let_back_out`).
+     - The vertices it moves are behind the face line, in the wall's body or over its top, out of sight from the room.
+     - P01-N's and P01-S's rims are not let back out: their bends are as at steps 6 and 7.
+   - **The plain bend, not kept.** The kit was first built with the S and step 7's rules alone. The builder's seal (`roof seal after the true walls`) read 0.232 of wall faces with no roof over them, against 0.202 before; the leak test counts the bare back of P01-W's top as inner wall cells (C2). That build's log is `logs/builder_export_plain_bend_not_kept.log`. Rules 5 and 6 were written for that, and the kit was built again with them: the seal reads 0.200 (`logs/builder_export.log`).
+   - **What moved.** 6,565 of the roof's 52,191 vertices (the builder's mesh). `same_shape.json` counts 5,826 distinct positions moved by more than 0.1 mm, all within x 0.06-5.82 and y 5.28-18.72: the roof's west side only.
+   - **At P01-W's face:**
+     - The roof comes down 1.31-1.90 m (p5-p95; median 1.62 m).
+     - In every one of the 148 face columns, the lowest roof underside from 5 cm in front of the face to 25 cm behind it is below the wall's top. The difference is −1.07/−0.73/−0.47 m at p5/p50/p95, and −0.285 m at its highest (`roof_underside_at_the_face_minus_wall_top_m_p5_p50_p95_max`).
+   - **The room height:**
+     - The bend begins at most 1.38 m in front of the face (`hinge_in_front_of_face_m_max` 1.377).
+     - Over the 10,786 cells 1.5 m or more in from the plan wall line, the ceiling's lowest point is 6.24 m before and after (p1 6.45 both). 1,488 of those cells have no roof over them in both kits: the sky hole and the openings. The plan asks for at least 6 m (`measure.ceiling_1_5_m_or_more_in_from_the_wall_line`).
+     - The builder's own "ceiling over the floor" (`kit.json` `seated_on_walls.after_true_walls`, the kit README's table) reads p1 6.2 → **5.9** m. `make/ceiling_over_floor.py` makes it again and splits it at the plan outline (`ceiling_over_floor.json`):
+
+       | Floor cells (0.25 m grid) | Before: cells, ceiling p1/p50 (m) | After | Under 6 m, before → after |
+       |---|---|---|---|
+       | Inside the plan outline | 4,180; 6.28/6.97 | 4,185; **6.23/6.96** | 13 → **13**, the same cells (x 10.1-13.4, y 3.6-3.9, by P01-S) |
+       | Outside it | 710; 4.99/6.87 | 713; 4.78/6.84 | 25 → 35 |
+       | All (the builder's figure) | 4,890; 6.20/6.96 | 4,898; 5.90/6.95 | 38 → 48 |
+
+       - The 10 new cells under 6 m are all outside the outline, 0.10-2.58 m behind the plan line: four at x 2.63 (y 13.1-13.9), on P01-W's lowest ledge between the plan line and the face, at 5.70-5.86 m; six at x 0.38, at the foot of P01-W's back face, below the room's floor (C2).
+       - Inside the outline, 221 floor cells' ceiling moved by more than 1 cm, all down, at x 2.6-5.6, up to 2.58 m in from the line. The lowest is 6.015 m after.
+   - **Turned and folded triangles** (the measure's words, above):
+     - 12,018 roof triangles moved. 83 of them are turned over, 1 of those in the room.
+     - **32 are folded, none in the room**, and none within 0.6 m of the outline. ⟪P:folds_detail⟫
+     - The underside's edges in the room keep their length within 0.85-1.18× (p1-p99; 1.48× at most).
+   - **P01-N's and P01-S's bends are unchanged.** No roof position east of x 5.82 moved (`same_shape.json`), so neither bend's roof moved. The builder's records of them in this kit give steps 6 and 7's figures, with the new `reach_droop` record empty (0 edge points) in both (`roof_bend_record.json`).
+3. **Props.** No prop rests on P01-W. No prop moved: every dressing primitive's vertices are where they were (`same_shape.json`, `props_moves.json`).
+   - The builder's record of the props it keeps on the rock of true walls lists P01-N's three F2 caps again. Their moves are recomputed on every build; their positions are the same as at steps 6 and 7.
+   - `props_contact.json` (step 5's exact measure, on both kits): no prop's gap changed, and none came loose.
+4. **The builder's outputs were rebuilt for the new kit:**
+   - the collision of P01-W, P01-ROOF and P01-DRESSING, with step 2's method (`plate01_collision.py` with `COL_ONLY`); the other nine were kept and measured again;
+   - the walk grid, `watertight.json` and the leak test;
+   - the plate camera render;
+   - the kit README and sheet (`plate01_kit_report.py`), which now names P01-W's road step.
+5. **Tools.**
+   - `plate01_roof_bend.py` gained rules 5 and 6 (above). Run on P01-N's and P01-S's bends, it gives steps 6 and 7's roof.
+   - `plate01_tripo_kit.py`: `KIT_TRUE_WALLS` defaults to `P01-N,P01-S,P01-W`.
+   - `plate01_kit_report.py`: the README's note on the bend names rules 5 and 6.
+
+## Checks
+
+### C1. The stretch (`kit.json`, `scorecard_*.json`, `same_shape.json`)
+
+- **From `kit.json` `scale_xyz`:**
+  - Before: 14.69 / √(9.525 × 8.001) = 14.69 / 8.7298 = **1.68274**.
+  - After: 10.475 / 8.7298 = **1.19991**.
+  - The scorecard reads 1.68 → 1.2.
+- **Measured from the GLBs** (`same_shape.json` `pieces.P01-W`):
+  - The triangle corners after (kit space, node transforms applied) are the corners before with their height scaled about z 0. The fitted factor is 0.713077; the recorded one is 0.7131.
+  - They agree within 0.18 mm, and no plan position moved (`largest_xy_difference_m` 0.0).
+  - The highest point went from 7.592 m to 5.413 m.
+  - The 95,948 triangles and their file order are kept. The UVs are identical at all 287,844 corners. The three images are byte-identical. The export splits 3 more vertices (60,360 → 60,363), where the new normals differ across a corner.
+  - In the glTF JSON, the only part that differs is node P01-W: its translation's height went from −2.2808 m to −1.6264 m (×0.7131). The node has no scale; the export bakes the scale into the positions.
+- **The normals changed because the shape did** (`normals_fit.json`):
+  - Measured as the viewer draws them (in kit space), the shading normals fit the new triangles about as well as the old ones fitted the old.
+  - Angle between each corner's normal and its triangle, p50/p90/p99: 13.47/50.66/92.64° before, 14.51/50.50/93.45° after. Corners over 90°: 1.19% and 1.20%; over 60°: 6.69% and 6.35%.
+  - The old normals drawn on the new shape: 14.90/50.37/93.49°, over 90° 1.21%. The recompute fits better at the median and the tail, and a little worse at p90.
+  - P01-ROOF: 7.77/33.62/71.38° before, 8.00/34.05/73.38° after.
+
+### C2. Wall faces with no roof over them (`leaks_before.json`, `leaks_after.json`: `roof_seal`)
+
+| Piece | Inner wall cells | No roof over the wall | Roof meets within 0.25 m |
+|---|---|---|---|
+| **P01-W** | 23 → 27 | **0.087 → 0.074** (2 → 2 cells) | 0.522 → 0.407 |
+| P01-N | 30 → 30 | 0.0 → 0.0 | 0.767 → 0.767 |
+| P01-NW | 92 → 92 | 0.174 → 0.174 | 0.391 → 0.457 |
+| P01-NE | 53 → 53 | 0.472 → 0.472 | 0.434 → 0.434 |
+| P01-E | 44 → 44 | 0.386 → 0.386 | 0.114 → 0.114 |
+| P01-S | 90 → 90 | 0.1 → 0.1 | 0.267 → 0.267 |
+| P01-SW | 43 → 43 | 0.163 → 0.163 | 0.349 → 0.419 |
+| P01-SE | 1 → 1 | 0.0 → 0.0 | 0.0 → 0.0 |
+| **All** | 376 → 380 | **0.202 → 0.200** (76 → 76 cells) | 0.367 → 0.384 |
+
+- **The cells with no roof over them are the same 76 in both kits.** `make/roof_seal_room.py` makes the seal's grid again from the GLBs, cell by cell (`roof_seal_room.json`, `roof_seal_room.png`). Its counts equal the leak test's for every piece, in both kits. No inner wall cell lost its roof, and none gained one.
+- **P01-W's two cells with no roof** are at x 0.625, y 14.875 and 15.125, 2 m behind the plan line, in both kits. They are not at the room's wall: they are cells of P01-W's top beside the foot of its *back* face, which leans out past the kit's west edge to below the room's floor (−0.3 to −1.4 m). The leak test takes any cell under 1.6 m for floor, outside the room as well as in it, so it counts these as inner wall cells. With the floor taken only inside the plan outline, no wall cell has no roof over it, in either kit (0 of 131 → 0 of 132). Within 0.5 m of the outline 4 → 4, and within 1.0 m 8 → 8, all P01-E's and P01-SW's.
+- **Where P01-W's count of inner cells rose, and its "meets" share fell.** `make/west_seal_cells.py` lists every one of P01-W's inner cells in both kits, by class: *face top* when its top is within 0.6 m of P01-W's highest top in its row, else *ledge*, a lower step in front of the face (`west_seal_cells.json`):
+
+  | P01-W's inner cells | Before: cells, meet, gap p10/p50/p90 (m) | After |
+  |---|---|---|
+  | Face top | 12; 10 meet (2 no roof); −0.83/−0.81/−0.38 | 16; 11 meet (2 no roof); **−1.44/−1.16/0.27** |
+  | Ledge | 11; 2 meet; 0.13/2.56/3.45 | 11; 0 meet; 0.55/2.13/3.42 |
+
+  - **New inner cells.** Lowering the wall dropped some of its lowest ledges under the floor rule's 1.6 m, so the cells beside them became inner wall cells: 8 are inner cells only after (5 ledges at y 12.1-12.6, 3 face-top cells at x 2.375, y 12.9-14.1). 4 ledges are inner cells only before.
+  - **Three cells met before and not after.** Two ledge cells at x 2.375, y 13.1-13.4: their tops were stretched to 6.59-6.65 m, within 0.10-0.13 m of the flat roof. They are now 4.70-4.74 m, 0.65 m below the face's top beside them, and the roof over them is 0.50-0.55 m higher. One face-top cell, at x 2.625, y 14.125: its gap is 0.267 m, 1.7 cm over the limit.
+  - **On the face's top, the roof comes down lower than before:** its median gap went from −0.81 to −1.16 m. Of the 16 face-top cells, 11 meet, 2 are the back-face cells above, and 3 have gaps of 0.27-0.51 m: at (2.125, 8.125), at the span's south end, where the bend starts to fade (0.51 m; 0.62 m before, as a ledge under the stretched top); and at (2.375, 12.875) and (2.625, 14.125), on the face's front edge, where the S is still coming down (0.28 and 0.27 m). The bend's own measure, at its face line, finds the underside below the wall's top within 25 cm behind the face in all 148 columns (What this step did, 2).
+  - "Meets within 0.25 m" is not in this step's acceptance. It is the same kind of measure as the scorecard's median wall-top gap, which went from 0.37 to **0.29** m (step 35's).
+- **Other `roof_seal` figures.**
+  - Overall, the gap at the walls (p10/p50/p90) went from −0.83/0.37/2.60 m to −0.99/0.29/2.60 m.
+  - The floor without roof is 24.6 m² before and after, and the sky hole 17.3 m² before and after.
+- **Maps:** `roof_seal_map_before.png` and `roof_seal_map_after.png`, as the leak tool draws them, and `roof_seal_room.png` (the west side, after, with the room outline).
+
+#### C2b. The rim measure's "gap under the roof", and the dense seal test
+
+**What the rim measure does** (`plate01_kit_leaks.py`, the `rim` block).
+- Every 0.25 m along the plan wall line, it takes the highest wall top within −0.6 to +0.8 m of the line, and the roof's underside on the line and 0.5 m inside it, whichever is lower.
+- It counts a gap where that underside is more than 0.15 m above the wall top.
+
+**Why it reads 9.75 m along P01-W after (5.25 m before).** It has 40 samples along P01-W in both kits (`leaks_*.json` `rim.samples`); 21 read a gap before, and 39 after:
+- **Before: 21 samples (5.25 m), at y 7.98-11.0 (17) and y 14.95-15.44 (4).** There the plan line runs in front of P01-W's face, round the two bulges (to x 4.35 at y 10.2, and to x 3.31 at y 15.2), and the highest top within 0.6 m of it is one of P01-W's ledges: 2.5-6.0 m before, 1.8-4.3 m after. The roof over the line there is the room's ceiling, 6.1-7.1 m. These 21 samples read a gap in both kits. ⟪P:rim_face⟫
+- **After, 18 more: 15 at y 11.16-14.75, and 3 at y 15.58-15.89.**
+  - **At y 11.16-14.75 the line is at x 2.73-3.19,** and the highest top within 0.6 m of it is the face's top, 5.02-5.40 m. The roof's underside on the line, or 0.5 m inside it, is 5.48-6.01 m: gaps of 0.14-0.97 m (15 of the 16 samples over 0.15 m). Before, the stretched wall's top (7.04-7.58 m) stood above the flat roof's underside there (6.32-6.78 m), so none of them had a gap. ⟪P:rim_s⟫
+  - **At y 15.58-15.89,** where the reach droop and the north fade meet, the top is P01-W's (4.82-5.07 m) and the roof on the line 5.65-6.16 m. Before, the stretched top (6.76-7.10 m) met it. ⟪P:rim_n⟫
+- ⟪P:rim_more⟫
+
+**The question it stands for is answered directly by `make/west_rim_seal.py`** (`west_rim_seal.json`). Can anything get out between P01-W's top and the roof?
+
+⟪P:west_rim_seal⟫
+
+#### C2c. The back of P01-W's top (`wall_top_cover.json`, `roof_reach.json`, `roof_reach.png`, `sections.png`)
+
+Rule 6 is about the part of P01-W's top that no one in the room sees: from its face back 2-2.5 m to the kit's west edge. `make/wall_top_cover.py` takes every cell of P01-W's top above 3 m (0.25 m grid) and finds the roof over it:
+
+| P01-W's top cells above 3 m | Cells | Roof above the top | Roof only below the top (the rim inside the wall's body) | No roof surface |
+|---|---|---|---|---|
+| Before, all | 303 | 235 | 57 | 11 |
+| After, all | 250 | 136 | 99 | **15** |
+| After, x 2 and over (the face's top) | 112 (128 before) | **112** (128) | 0 | 0 |
+| After, x 1-2 | 92 (123) | 24 (102) | 61 (18) | 7 (3) |
+| After, x under 1 (the back edge) | 46 (52) | 0 (5) | 38 (39) | 8 (8) |
+
+- **Over the face's top, x 2 and over, the roof is over every cell**, before and after.
+- Behind it, the S brings the rim down into the wall's body, so more cells have the roof only below their top. Those cells are covered by the wall's own rock; seen from above, the roof's rim stops inside it.
+- **The 15 cells with no roof surface** are at x 0.6-1.4, y 14.9-15.6, under the roof's notch (11 before, the same place). They are 1.18-2.08 m behind the plan line, outside the room.
+- **The roof's plan reach** (`make/roof_reach.py`, a 5 cm raster of the roof seen from above over x −3 to 6, y 5 to 20): no cell is roofed only after; 670 cells (1.68 m²) are roofed only before. The roof's westmost edge moved in only at y 7-10 and 16-17, by at most 0.5 m (at y 8-9, from x 0.33 to 0.83), all behind P01-W's face.
+- **Sections** across the west wall (`sections.png`, `make/sections.py`): ⟪P:sections⟫
+
+### C3. Upward leak rays (`leaks_*.json`, `leaks_same_origins.json`)
+
+**Totals.**
+- Upward rays out: **297 → 261** (scorecard `upward_leak_rays` 297 → 261).
+- By piece:
+
+  | Piece | Upward rays out, before → after | Level rays out, before → after |
+  |---|---|---|
+  | P01-E | 86 → 86 | 0 → 0 |
+  | P01-ROOF | 73 → 73 | 0 → 0 |
+  | P01-FLOOR | 57 → 57 | 0 → 0 |
+  | P01-NW | 26 → **1** | 179 → **30** |
+  | P01-NE | 19 → 19 | 0 → 0 |
+  | P01-SE | 19 → 19 | 0 → 0 |
+  | **P01-W** | **13 → 2** | 53 → **24** |
+  | P01-SW | 4 → 4 | 0 → 0 |
+  | P01-S, P01-N | none (0) → none (0) | 0 → 0 |
+
+⟪P:c3_same⟫
+
+**Level rays** (not in this step's acceptance; the plan's "slot at 4.5-5 m", step 30): **232 → 54**, all still through the west slot (P01-NW 30, P01-W 24). ⟪P:c3_level⟫
+
+**Maps:** `leaks_over_map_before.png` and `leaks_over_map_after.png`.
+
+### C4. Sky pixels in the walking views (`sky_144_before.json`, `sky_144_after.json`; captures `masks_144_*.npz`)
+
+⟪P:c4⟫
+
+### C5. The strata (`texel_stretch_P01-W.json`, `strata_in_view.json`, the close-ups)
+
+**On the mesh** (`make/texel_stretch.py`). Vertical texture stretch on P01-W's wall faces, area-weighted p25/p50/p75:
+
+| Mesh | Wall faces | Wall area (m²) | p25 | p50 | p75 |
+|---|---|---|---|---|---|
+| Before | 59,510 | 237.3 | 1.407 | 1.644 | 1.832 |
+| After | 53,086 | 158.5 | 1.029 | **1.192** | 1.318 |
+| Source model (`tripo_in` GLB) | 49,200 | (1.70 at its own size) | 0.872 | 0.965 | 1.065 |
+
+- The kit's median over the source's went from 1.704 to 1.235.
+- Fewer faces count as wall faces after (normal within 30° of level): squashing the height turns some steep faces flatter than that.
+
+**Where the camera sees it** (`make/strata_in_view.py`, `strata_in_view.json`).
+- One ray goes through every 4th pixel of each view, the viewer's camera at 1280 × 720 (57,600 rays). Each ray that first hits a wall face of P01-W takes that triangle's stretch.
+- It was run on the ⟪P:nviews⟫ views that look at P01-W (`west_views.json`: at least 1% of a view's rays see P01-W first, in either kit).
+
+⟪P:c5_table⟫
+
+**The close-ups** (`closeup_C19.jpg`, `closeup_C20.jpg`, the plan's two views for this step). Each sheet shows colour before | after on top and clay before | after below, at full size.
+
+⟪P:c5_closeups⟫
+
+**P01-W's colour drawn flat** (`elevation_P01-W.jpg`, `elevation_P01-W.json`, `make/elevation8.py`). An orthographic view of P01-W alone, seen from the room (looking west, north on the right), at 1 cm a pixel. Each pixel takes the base colour image's texel at the first surface along its ray, with no light. The panels run before | after, with z 0 marked.
+- The face's strata are level bands, drawn 0.71 times as tall as before. ⟪P:elev_look⟫
+- **The streak measure.** On each panel, G_h is the mean luminance step between neighbouring pixels along the horizontal, and G_v along the vertical. Level bands make G_v the larger; drawing them 1.4 times as tall lowers G_v by about that much.
+  - Before: G_h 2.245, G_v 1.916, G_h/G_v **1.172** (75.2 m² of face covered, top at 7.59 m).
+  - After: G_h 2.243, G_v 2.517, G_h/G_v **0.891** (53.6 m², top at 5.41 m).
+  - G_h is the same, so the change is all along the vertical: G_v rose by 1.31×, near the 1.40× the height came down by.
+
+**The stretch sheets** (`strata_C19.jpg`, `strata_C20.jpg`). They tint every P01-W wall pixel by its stretch: blue under 1.1, green 1.1-1.4, yellow 1.4-1.7, red over 1.7. The tint is drawn from the rays, so it also covers the viewer's mini-map in the lower right.
+
+**The other west views:** `west_colour.jpg` and `west_clay.jpg` show ⟪P:sheet_views⟫ and V_plate, before | after at half size.
+
+## What else changed, and what did not
+
+**The GLBs** (`same_shape.json`, `make/same_shape8.py`).
+
+- **Byte-identical:** 8 of the 12 pieces: P01-C, P01-E, P01-N, P01-NE, P01-NW, P01-S, P01-SE, P01-SW.
+- **P01-W:** see C1.
+- **P01-ROOF:**
+  - Its 94,662 triangles are kept, with UVs identical at all 283,986 corners and the three images byte-identical. The glTF JSON is the same apart from buffer layout. The export splits its vertices a little differently (54,350 → 54,340), where the new normals differ across a corner.
+  - 5,826 positions moved, by 1.18 m at the median, 2.88 m at p99 and 2.97 m at most, all within x 0.06-5.82 and y 5.28-18.72.
+  - Its normals were made again where it bent: 44,417 corners differ (`normals_fit.json`, C1).
+- **P01-DRESSING:** none of its 67 primitives moved. 39 have the same vertices with their triangles listed in another order by the export; the other 28 are identical.
+- **P01-FLOOR:** no position, normal or UV changed. The tangent of 1 of its 55,668 vertices differs by 0.0001, the exporter's rounding.
+
+**`kit.json`** records the new `scale_xyz` and `true_proportions` of P01-W and the bend (`roof_bend_record.json`). Its sky-hole circle did not move: (11.76, 11.63), r 2.35, top 9.27, in both kits. ⟪P:skyhole_trace⟫
+
+**The props' contacts** (`props_contact.json`; step 5's exact measure, run on both kits).
+- No prop came loose (`came_loose` is empty), and no gap changed, on the rock or on another prop (`gap_grew_by_mm_max` and `gap_shrank_by_mm_max` 0.0 for every kind).
+- No prop rests on P01-W. The builder's record of the props it keeps on the rock of true walls lists P01-N's three F2 caps again; their positions are the same as at steps 6 and 7 (`props_moves.json`: no prop moved between the GLBs).
+
+**The roof's texel density** (`roof_texels.json`, `make/roof_texels.py`). The scorecard's density of a piece is √(UV area × base colour pixels / surface area) over the whole piece. The bend adds surface under the same map, so it lowers that figure even where nothing on show changed. `make/roof_texels.py` splits P01-ROOF's triangles by where they are (the centroid inside the plan outline widened 0.6 m, or outside it) and which way they face (down, the underside, or up):
+
+| P01-ROOF's triangles | Area before → after (m²) | Density before → after (px/m) |
+|---|---|---|
+| **In the room, facing down (the ceiling players see)** | 377.25 → 377.45 | **97.8 → 97.8** |
+| In the room, facing up (the roof's top) | 358.11 → 370.20 | 93.6 → 92.0 |
+| Outside the room, facing down | 203.01 → 218.07 | 99.2 → 95.7 |
+| Outside the room, facing up | 215.45 → 223.06 | 95.6 → 94.0 |
+| Whole roof (the scorecard) | 1,153.81 → 1,188.79 | 96.4 → 94.9 (scorecard 96 → 95) |
+
+- Of the 35.0 m² the bend adds, 0.2 m² is on the ceiling over the room. The rest is on the roof's top (12.1 m² over the room's plan, 7.6 m² outside it) and on its underside outside the room (15.1 m²: the S's steep run behind the face line, and the rim let back out). The ceiling over the room keeps its density.
+
+**The frames** (`frames_changed.json`, `changed_views_colour.jpg`, `pieces_changed.jpg`). The same 144 views and 4 presets were captured before and after.
+
+⟪P:frames⟫
+
+**The plate camera** (`plate_render_compare.json` and `.jpg`). Blender renders by today's builder: the kit before (its own render, made at step 7's export) against the kit after.
+- Art match against the painting: 9.28 → 9.28 weighted ΔE, the same on every surface. This camera looks north across the room; the west wall is at the left edge of its frame, and the change map (right) shows render noise only.
+- Pixel change: mean ΔE 0.1; no pixel changed by more than 5.
+- Void share: 0.0018 → **0.0018**. ⟪P:plate_void⟫
+
+**Walking** (`route.json`, `route_change.png`, `headroom.json`).
+- On the render walk grid, walkable 327.5 → 327.9 m² and reachable from the heap 306.6 → 307.1 m².
+- 11 cells (0.69 m², x 2.5-3.5, y 12.25-14.0) became reachable: ground at 0.73-1.53 m, P01-W's lowest ledges at the foot of its face, by the plan line. They are 0.71 times as high as before, so the walk grid now reaches them.
+- 2 cells (0.12 m², at x 3.1, y 8.4 and x 3.9, y 10.1) are no longer reachable. They lie under an overhang of P01-W's ledge in the south bulge. Before, the floor under it was their ground (0.07 and 0.15 m). The overhang came down with the wall to under the walk grid's 1.8 m of headroom, so the grid now reads the ledge's top (1.98 and 1.71 m) as their ground. Carried to step 96, the headroom step.
+- The ground moved by more than 1 cm on 424 cells (26.5 m², x 0.25-7.0, y 8.0-15.75), 391 of them on P01-W.
+- On the collision grid: reachable 5,203 → 5,213 cells (325.2 → 325.8 m²).
+- **Headroom** (`make/headroom.py`: the lowest surface of any GLB over each walkable cell, the dressing too):
+  - Over the 284 reachable cells whose headroom changed (237 of them lower), the lowest is 4.76 m, at x 2.62, y 13.38 (5.18 m before), under the roof's bent rim. No changed cell is under 3 m.
+  - Reachable cells under 2.1 m: 73 → 73, the same cells.
+
+## The earlier steps, checked again on this kit
+
+**Step 1: "Every structural piece's base colour is 4096 px and texel density at least doubles (scorecard)".**
+- Every base colour is unchanged: 4096 px, and 8192 for the floor. The changed GLBs' images are byte-identical (`same_shape.json`).
+- Texel density against the 0% scorecard (`../../scorecard_baseline.json`) moved only on the two reshaped pieces:
+  - **P01-W:** 84 → 183 px/m (2.18×; 165 = 1.96× before this step). Its surface shrank from 378.7 to 307.8 m².
+  - **P01-ROOF:** 49 → 95 px/m (1.94×; 96 = 1.96× at step 7). The bend adds 35.0 m² of surface (1,153.8 → 1,188.8 m²) under the same map: the drift steps 3, 6 and 7 explained, the same texels over a larger surface. Over the ceiling players see, the density is 97.8 px/m before and after (`roof_texels.json`, above). Carried to step 51, the texel-density step.
+  - **All other pieces:** unchanged since step 7 (1.97-2.30×; the dressing 7.64×).
+
+**Step 2: collision.** The collision check, run on this kit (`collision_check_after.json`, `plate01_collision_check.py`), gives:
+⟪P:collision⟫
+
+**Step 3: full density.** Every piece keeps its triangle count. The changed pieces keep their triangles in file order (`same_shape.json` `triangles_before_after`), so LOD0 is still 100% of each source's triangles.
+
+**Step 4: no pinholes.**
+- `watertight_after.json`: every structural piece and every dressing mesh is closed (`all_closed`), with no failures.
+⟪P:step4⟫
+
+**Step 5: smooth shading.**
+- `normal_breaks_after.json`, `all_pass`: ⟪P:nb_range⟫ P01-W 1.884% (1.887% before this step), P01-ROOF 1.875% (1.878%). The limit is 2%.
+⟪P:step5⟫
+
+**Step 6: P01-N.**
+- P01-N.glb is byte-identical, and its stretch is 1.19997 in `kit.json`.
+- No roof position east of x 5.82 moved (`same_shape.json`), so the bend over P01-N is step 6's. The builder's record of it in this kit gives step 6's figures, with an empty `reach_droop` (`roof_bend_record.json` `P01-N`).
+⟪P:step6⟫
+
+**Step 7: P01-S.**
+- P01-S.glb is byte-identical, and its stretch is 1.19990 in `kit.json`.
+- No roof position east of x 5.82 moved, so the bend over P01-S is step 7's, with an empty `reach_droop` (`roof_bend_record.json` `P01-S`).
+- The step 7 critic's note (carried to step 12): P01-S's westmost 0.4 m (x 8.8-9.2), in that bend's west fade, does not touch the roof. This step moved no roof position there, so it is as step 7 left it.
+⟪P:step7⟫
+
+## Side effects, and notes carried forward
+
+`make/carry_notes8.py` adds each of these to `road.json` `carried`, for the step named.
+
+⟪P:carried⟫
+
+## How to check
+
+Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_008`, `KB` the kit before (above) and `KA=DarkCraft/area2/breakdown/plate01/Map_Pieces/kit`. Each script's own docstring says what it measures.
+
+**Pure numpy, seconds to a minute each:**
+- `python3 $EV/make/texel_stretch.py $KB P01-W` and `python3 $EV/make/texel_stretch.py $KA P01-W` print the stretch. For a `KB` outside `Map_Pieces/`, give the source model as a third argument: `DarkCraft/area2/breakdown/plate01/Map_Pieces/tripo_in/tripo_convert_53cc6803-ea36-4d9a-9042-b501f8fd0aa9.glb`.
+- `python3 $EV/make/same_shape8.py $KB $KA out.json`
+- `python3 $EV/make/normals_fit.py $KB $KA out.json`
+- `python3 $EV/make/headroom.py $KB $KA out.json`
+- `python3 $EV/make/route_change.py $KB $KA outdir`
+- `python3 $EV/make/roof_seal_room.py $KB $KA $EV/leaks_before.json $EV/leaks_after.json out.json out.png`
+- `python3 $EV/make/west_seal_cells.py $KB $KA out.json`
+- `python3 $EV/make/wall_top_cover.py $KB $KA out.json`
+- `python3 $EV/make/roof_reach.py $KB $KA out.json out.png`
+- `python3 $EV/make/ceiling_over_floor.py $KB $KA out.json`
+- `python3 $EV/make/roof_texels.py $KB $KA out.json`
+- `python3 $EV/make/sections.py $KB $KA out.png 8.0 9.0 10.0 11.0 12.0 13.0 14.0 15.0 15.5 16.25 17.0 18.0`
+- `python3 $EV/make/roof_bend_record.py $KA out.json`
+- `python3 $EV/make/props8.py $KB $KA kit_before.json outdir`, where `kit_before.json` is `$KB/kit.json`.
+- `python3 $EV/make/plate_render_compare.py $KB/renders $KA/renders out.json out.jpg`
+- `python3 $EV/make/elevation8.py $KB $KA out.jpg out.json`
+- `python3 $EV/make/trace200_compare.py DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_004/trace_200_more_views.json DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_007/trace_200_after.json $EV/trace_200_after.json out.json`
+- `python3 $EV/make/carry_notes8.py --dry` prints the notes without writing them.
+
+**Background pixels by piece and the trace:**
+- `python3 $EV/make/sky_by_piece.py $EV/masks_144_after.npz DarkCraft/area2/breakdown/plate01/Road_to_AAA/audit/shots.json $EV/leaks_after.json $KA out.json`. With the before masks, leaks and kit, it gives the before figures.
+- The traces: `python3 DarkCraft/area2/tools/breakdown/plate01_pinhole_trace.py $EV/masks_144_after.npz DarkCraft/area2/breakdown/plate01/Road_to_AAA/audit/shots.json out.json --all-pixels --check 400 --kit-only --kit $KA`, and for the 200 views `... $EV/masks_200_after.npz DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_004/extra_shots.json out.json --all-pixels --check 200 --kit-only --kit $KA`. The masks are in the repository; the captures are not.
+
+**Ray tests with mathutils** (the bpy module, no Blender scene or window; one at a time):
+- `python3 $EV/make/west_views.py $KB $KA out.json`
+- `python3 $EV/make/west_rim_seal.py $KB $KA out.json`
+- `python3 $EV/make/leaks_same_origins.py $KB $KA out.json`
+- `python3 $EV/make/folds_seen.py $KB $KA P01-W out.json`; `python3 $EV/make/folds_seen.py KB6 $KA P01-N out.json` and `python3 $EV/make/folds_seen.py KB7 $KA P01-S out.json`, where `KB6` and `KB7` are the kits before steps 6 and 7 (`git archive ac73f08` and `git archive 6f6ec5b`, as `../step_006/EVIDENCE.md` and `../step_007/EVIDENCE.md` give them).
+- `python3 $EV/make/plate_void_traced.py $KB $KA out.json out.png`
+- `python3 $EV/make/backfaces_in_view.py $KB $KA out.json` (a ray every 2nd pixel of the 144 views, in each kit)
+- `python3 $EV/make/frames_why.py $KB $KA $EV/frames_changed.json out.json`
+- `python3 $EV/make/new_sky_traced.py $KB $KA $EV/masks_144_before.npz $EV/masks_144_after.npz DarkCraft/area2/breakdown/plate01/Road_to_AAA/audit/shots.json $EV/leaks_after.json out.json`
+- `python3 $EV/make/strata_in_view.py $KB $KA CAP_BEFORE_STD CAP_AFTER_STD outdir VIEW ...`, with the views of `west_views.json` `views_taken`. It needs the colour captures for its sheets.
+
+**The scorecard:** `python3 DarkCraft/area2/tools/breakdown/plate01_road.py scorecard out.json`, on the repository's kit. `scorecard_before.json` is step 7's own scorecard, byte-identical to `../step_007/scorecard_after.json`.
+
+**The leak test:** `python3 DarkCraft/area2/tools/breakdown/plate01_kit_leaks.py`. It writes `Map_Pieces/kit/leaks.json` for the repository's kit (a bpy script, about 2 minutes). `leaks_before.json` is step 7's `leaks_after.json` (byte-identical); `leaks_after.json` is this kit's own `leaks.json`.
+
+**Captures:** `make/captures_step8.sh` (the viewer, `plate01_view_capture.js`, in Chromium). The log is `logs/captures_after.log`; the before captures are step 7's (`../step_007/logs/captures_after.log`) and this step's clay set (`logs/captures_before.log`). `make/sheets8.py` and `make/aerial_west_edge.py` make the picture sheets from them.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `kit_sha1_before.txt`, `kit_sha1_after.txt` | The two kits' SHA-1 lists |
+| `roof_bend_record.json` | The builder's record of the rescale, the bends and the props kept on the rock (from `kit.json`) |
+| `same_shape.json` | What changed in each GLB (`make/same_shape8.py`) |
+| `normals_fit.json` | How well the shading normals of P01-W and P01-ROOF fit their triangles, before and after (`make/normals_fit.py`) |
+| `texel_stretch_P01-W.json` | P01-W's vertical texture stretch, before, after and source |
+| `strata_in_view.json`, `strata_C19.jpg`, `strata_C20.jpg`, `pieces_changed.jpg` | The stretch where the camera sees P01-W, and which piece each ray sees |
+| `closeup_C19.jpg`, `closeup_C20.jpg` | The plan's two views at full size: colour and clay, before and after |
+| `west_colour.jpg`, `west_clay.jpg` | 14 west views (where P01-W fills the most of the frame) and V_plate, before and after |
+| `elevation_P01-W.jpg`, `elevation_P01-W.json` | P01-W's colour drawn flat at 1 cm a pixel, before and after, and the streak measure (`make/elevation8.py`) |
+| `west_views.json` | Which views look at P01-W (`make/west_views.py`) |
+| `frames_changed.json`, `changed_views_colour.jpg` | Per view, the share of the frame that changed |
+| `frames_why.json` | Per view, the share of its rays on P01-W or the moved roof, against the share of its frame that changed (`make/frames_why.py`) |
+| `backfaces_in_view.json` | Where each view sees a triangle from behind, before and after (`make/backfaces_in_view.py`) |
+| `aerial_west_edge.jpg`, `aerial_west_edge.json` | The roof's west edge seen from outside (V_aerial), before and after |
+| `sections.png` | Vertical sections across the west wall, y 8 to 18 m |
+| `roof_seal_room.json`, `roof_seal_room.png` | The leak test's roof seal made again cell by cell, and with the floor taken only inside the room (`make/roof_seal_room.py`) |
+| `west_seal_cells.json` | P01-W's inner wall cells, before and after, face top and ledge (`make/west_seal_cells.py`) |
+| `wall_top_cover.json` | The roof over every cell of P01-W's top (`make/wall_top_cover.py`) |
+| `roof_reach.json`, `roof_reach.png` | The roof's plan reach over the west side, before and after (`make/roof_reach.py`) |
+| `ceiling_over_floor.json` | The builder's ceiling over the floor, made again and split at the plan outline (`make/ceiling_over_floor.py`) |
+| `roof_texels.json` | The roof's texel density by where its triangles are and which way they face (`make/roof_texels.py`) |
+| `west_rim_seal.json` | The dense seal test along P01-W's top (`make/west_rim_seal.py`) |
+| `folds_seen.json`, `folds_seen_P01-N.json`, `folds_seen_P01-S.json` | Whether any view sees a folded or turned-over roof triangle of each bend (`make/folds_seen.py`) |
+| `leaks_before.json`, `leaks_after.json`, `leaks_over_map_*.png`, `roof_seal_map_*.png` | The leak test on each kit |
+| `leaks_same_origins.json` | The leak rays from the same points in both kits |
+| `sky_144_before.json`, `sky_144_after.json` | Background pixels by piece in the 144 views |
+| `new_sky_traced.json` | The background pixels that are new after this step, traced into both kits |
+| `masks_144_before.npz`, `masks_144_after.npz`, `masks_200_after.npz` | The kit-only magenta masks of the captures |
+| `trace_144_before.json`, `trace_144_after.json`, `trace_200_after.json` | The gap trace of every background pixel |
+| `trace_200_compare.json` | The 200 views' trace against the same views at steps 4 and 7 (`make/trace200_compare.py`) |
+| `scorecard_before.json`, `scorecard_after.json` | The road's scorecard |
+| `watertight_before.json`, `watertight_after.json` | Every mesh closed |
+| `collision_report_before.json`, `collision_report_after.json`, `collision_check_after.json` | The collision builder's report and the independent check |
+| `normal_breaks_after.json` | Step 5's shading measure on this kit |
+| `props_contact.json`, `props_moves.json` | The props' contacts, and why each moved prop moved |
+| `route.json`, `route_change.png`, `headroom.json` | Walking and headroom, before and after |
+| `plate_render_compare.json`, `plate_render_compare.jpg` | The plate camera, before and after, by the same builder |
+| `plate_void_traced.json`, `plate_void_traced.png` | The plate camera's void, traced pixel by pixel in both kits (`make/plate_void_traced.py`) |
+| `logs/` | The builder's exports (this kit's, and the plain bend that was not kept), the leak test, collision, captures and every script's run |
