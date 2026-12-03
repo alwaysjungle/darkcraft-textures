@@ -35,7 +35,7 @@ The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you 
 | % | Step | Acceptance | Needs | Status |
 |---|---|---|---|---|
 | 1 | **Sharper textures**: Every structural piece's colour map at 4096 px from its 8K source; floor at 8192 px; dressing up to 4096 px. | Every structural piece's base colour is 4096 px and texel density at least doubles (scorecard). | here | passed |
-| 2 | **Collision**: A simplified collision mesh per piece (at most 2,500 triangles), welded at texture seams, weighted to keep walking surfaces. | 95% of render-surface samples within 0.10 m of the collision on every piece. A walk grid from collision matches the render walk grid within 5 cm on 98% of the walkable cells a player can reach from the spawn (the scorecard's reachability rule; grid cells outside the room's walls are reported but not counted). | here |  |
+| 2 | **Collision**: A simplified collision mesh per piece (at most 2,500 triangles), welded at texture seams, weighted to keep walking surfaces. | 95% of render-surface samples within 0.10 m of the collision on every piece. A walk grid from collision matches the render walk grid within 5 cm on 98% of the walkable cells a player can reach from the spawn (the scorecard's reachability rule; grid cells outside the room's walls are reported but not counted). | here | failed (1 tries) |
 
 ## Working base
 

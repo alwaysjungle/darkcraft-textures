@@ -56,8 +56,15 @@
    "work": "A simplified collision mesh per piece (at most 2,500 triangles), welded at texture seams, weighted to keep walking surfaces.",
    "accept": "95% of render-surface samples within 0.10 m of the collision on every piece. A walk grid from collision matches the render walk grid within 5 cm on 98% of the walkable cells a player can reach from the spawn (the scorecard's reachability rule; grid cells outside the room's walls are reported but not counted).",
    "needs": "here",
-   "status": "pending",
-   "attempts": []
+   "status": "failed",
+   "attempts": [
+    {
+     "when": "2026-12-03 01:09 UTC",
+     "verdict": "FAIL",
+     "file": "verdicts/step_002_try_1.json",
+     "summary": "The 11 structural collision meshes are good: they fit within 0.10 m on 97.4% to 100% of their render surface, stay within budget, share their vertices, and the walk grid matches on 98.57% of reachable cells. P01-DRESSING is one of the kit's pieces, and only 80.6% of its render surface is within 0.10 m of its collision. The builder passes it only by measuring its own chosen subset of 'blocking' props, and that subset leaves out a waist-high brass wire frame standing on reachable floor."
+    }
+   ]
   },
   {
    "id": 3,
