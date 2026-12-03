@@ -4,6 +4,9 @@
 From walkable points inside the room, rays go out level at three heights (1, 2.5 and 4.5 m) and up at four angles. A level ray
 that hits nothing has found a gap in the walls (usually a seam where two pieces' walls do not meet). An upward ray that hits
 nothing is fine if it leaves through the sky hole; otherwise it has found a gap in the roof or between the roof and the wall tops.
+By piece (road step 6 on, for the walls put back at true proportions): each ray that leaves the room is given to the wall piece whose
+rim sample (below) is nearest to where it crosses the room's outline in plan, an upward ray that leaves through the roof inside the
+outline to P01-ROOF; and the roof seal is given per wall piece, each wall cell to the piece whose top it is.
 
     python3 plate01_kit_leaks.py  ->  Map_Pieces/kit/leaks.json, Map_Pieces/kit/renders/{leaks_over_map, roof_seal_map}.png
 """
@@ -44,7 +47,7 @@ for x in np.arange(3.0, 21.01, 1.5):
     for y in np.arange(3.0, 22.01, 1.5):
         g = ground(x, y)
         if g is not None and g < 0.7 and inside(x, y): origins.append((x, y, g))
-level, up = [], []
+level, up, level_exit, up_exit = [], [], [], []   # *_exit: where each ray crosses the room outline (plan x, y and its height)
 for (x, y, g) in origins:
     for h in (1.0, 2.5, 4.5):
         o = Vector((x, y, g + h))
@@ -53,7 +56,7 @@ for (x, y, g) in origins:
             if ALL.ray_cast(o, d, 80.0)[0] is None:
                 t = 0.0   # where the ray leaves the room outline: the gap
                 while t < 40 and inside(o.x + d.x * t, o.y + d.y * t): t += 0.05
-                level.append((round(o.x + d.x * t, 2), round(o.y + d.y * t, 2), round(o.z, 2)))
+                level.append((round(o.x + d.x * t, 2), round(o.y + d.y * t, 2), round(o.z, 2))); level_exit.append((o.x + d.x * t, o.y + d.y * t, o.z))
     o = Vector((x, y, g + 1.6))
     for el in (25, 45, 65, 85):
         for a in range(0, 360, 5):
@@ -63,6 +66,9 @@ for (x, y, g) in origins:
             if math.hypot(hx - H['x'], hy - H['y']) < H['r'] + 0.6: continue   # out through the sky hole: as it should be
             t6 = (6.0 - o.z) / d.z; x6, y6 = o.x + d.x * t6, o.y + d.y * t6
             up.append((round(x6, 2), round(y6, 2), 'over a wall top' if not inside(x6, y6) else 'through the roof'))
+            t = 0.0
+            while t < 80 and inside(o.x + d.x * t, o.y + d.y * t): t += 0.05
+            up_exit.append((o.x + d.x * t, o.y + d.y * t, o.z + d.z * t, up[-1][2]))
 
 def clusters(pts, cell=1.0):
     bins = {}
@@ -93,6 +99,8 @@ for x, y, top, pid, under in rim:
     d_['n'] += 1; d_['tops'].append(top)
     if under is None: d_['open'] += 1
     elif under - top > 0.15: d_['gap'] += 1
+RIMXY = np.array([(x, y) for x, y, *_ in rim]); RIMP = [p_ for _, _, _, p_, _ in rim]
+rim_piece = lambda x, y: RIMP[int(np.argmin(np.hypot(RIMXY[:, 0] - x, RIMXY[:, 1] - y)))]   # the wall piece whose rim sample is nearest
 rim_summary = {pid: {'rim_m': d_['n'] * 0.25, 'wall_top_m_p10_p50_p90': [round(float(np.percentile(d_['tops'], q_)), 2) for q_ in (10, 50, 90)],
                      'gap_under_roof_m': d_['gap'] * 0.25, 'no_roof_above_m': d_['open'] * 0.25} for pid, d_ in sorted(per.items())}
 res = {'what': 'rays from walkable points inside the room that hit nothing: level rays find gaps in the walls, upward rays gaps in the roof (the sky hole excluded)',
@@ -102,11 +110,11 @@ res = {'what': 'rays from walkable points inside the room that hit nothing: leve
                        'a gap is where the roof starts more than 0.15 m above the wall top', 'by_piece': rim_summary,
                'samples': [{'x': x, 'y': y, 'wall_top': t, 'piece': p_, 'roof_under': u} for x, y, t, p_, u in rim]}}
 # the roof seal: over a 0.25 m grid, the wall tops (everything but the roof, seen from above) against the roof's underside (seen from below)
-c4 = 0.25; n4 = int(24 / c4); TOP = np.full((n4, n4), np.nan); UND = np.full((n4, n4), np.nan)
+c4 = 0.25; n4 = int(24 / c4); TOP = np.full((n4, n4), np.nan); UND = np.full((n4, n4), np.nan); OWN = np.full((n4, n4), '', object)   # OWN: whose top
 for j in range(n4):
     for i in range(n4):
         x, y = (i + 0.5) * c4, (j + 0.5) * c4; h_ = WALLS.ray_cast(Vector((x, y, 30.0)), Vector((0, 0, -1)), 60.0); u_ = ROOF.ray_cast(Vector((x, y, -1.0)), Vector((0, 0, 1)), 60.0)
-        if h_[0] is not None: TOP[j, i] = h_[0].z
+        if h_[0] is not None: TOP[j, i] = h_[0].z; OWN[j, i] = owner(h_[2])
         if u_[0] is not None: UND[j, i] = u_[0].z
 FLO = (TOP < 1.6) & ~np.isnan(TOP); INNER = (TOP > 3.0) & (cv2.dilate(FLO.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0); FULL = INNER & (TOP > 5.5)
 G4 = UND - TOP; meets = (G4 <= 0.25) & ~np.isnan(G4)
@@ -119,6 +127,16 @@ res['roof_seal'] = {'what': 'at the inner face of every wall (grid 0.25 m): does
     'roof_underside_over_the_floor_m_p5_p50': [round(float(v), 2) for v in np.nanpercentile(UND[FLO], [5, 50])],
     'floor_without_roof_m2': round(float(np.isnan(UND[FLO]).sum() * c4 * c4), 1), 'sky_hole_m2': round(math.pi * H['r'] ** 2, 1),
     'underside_tilt_at_the_walls_deg': round(math.degrees(math.atan(math.hypot(sa, sb))), 1), 'underside_slope_m_per_m_east_north': [round(float(sa), 3), round(float(sb), 3)]}
+res['roof_seal']['by_piece'] = {pid: {'inner_wall_cells': int((INNER & (OWN == pid)).sum()),
+    'no_roof_over_the_wall': round(float(np.isnan(UND[INNER & (OWN == pid)]).mean()), 3), 'meets_within_0_25m': round(float(meets[INNER & (OWN == pid)].mean()), 3),
+    'gap_m_p10_p50_p90': [round(float(v), 2) for v in np.nanpercentile(G4[INNER & (OWN == pid)], [10, 50, 90])] if (INNER & (OWN == pid) & ~np.isnan(UND)).any() else None,
+    'wall_top_m_p10_p50_p90': [round(float(v), 2) for v in np.nanpercentile(TOP[INNER & (OWN == pid)], [10, 50, 90])]} for pid in sorted(set(OWN[INNER]))}
+by_piece = {}
+for x, y, z in level_exit: by_piece.setdefault(rim_piece(x, y), {'level_rays_out': 0, 'upward_rays_out': 0})['level_rays_out'] += 1
+for x, y, z, kind_ in up_exit: by_piece.setdefault('P01-ROOF' if kind_ == 'through the roof' else rim_piece(x, y), {'level_rays_out': 0, 'upward_rays_out': 0})['upward_rays_out'] += 1
+res['rays_out_by_piece'] = {'what': 'each ray that hits nothing (the sky hole excluded) given to the wall piece whose rim sample is nearest to where it crosses the room outline in plan; '
+                                    'an upward ray that leaves through the roof inside the outline is given to P01-ROOF', 'pieces': dict(sorted(by_piece.items())),
+                            'level_rays_out': len(level), 'upward_rays_out': len(up)}
 # contacts: each dressing group's lowest point against the kit surface under it (roof left out); the roots hang by design
 DG = os.path.join(KIT, 'P01-DRESSING.glb'); contacts = {}
 if os.path.exists(DG):
@@ -165,5 +183,7 @@ print('[leaks] origins', len(origins), '| wall gaps', len(level), 'rays in', len
 for c in res['wall_gaps'][:12]: print('  wall', c)
 for c in res['roof_gaps'][:12]: print('  roof', c)
 for pid, v in rim_summary.items(): print('  rim', pid, v)
+for pid, v in res['rays_out_by_piece']['pieces'].items(): print('  rays out', pid, v)
+for pid, v in res['roof_seal']['by_piece'].items(): print('  seal', pid, v)
 print('  roof seal', json.dumps(res['roof_seal']))
 for k_, v_ in res['contacts'].items(): print('  contact', k_, v_)

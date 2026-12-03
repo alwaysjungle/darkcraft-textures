@@ -22,8 +22,8 @@ it has the roof come down onto its own face.
 
 Everything is computed on height fields (CELL metres) in a frame where the wall faces the room's -y side (its outward direction is +y):
 each piece's top (the highest surface over a cell centre), and the roof's underside (the lowest roof surface above 0.5 m), smoothed
-(SMOOTH_UNDERSIDE) as the bend's reference. numpy only, so the same code runs in the kit builder (plate01_tripo_kit.py, in Blender) and
-outside it, on the exported GLBs:
+(SMOOTH_UNDERSIDE) as the bend's reference. numpy, scipy and OpenCV (no Blender), so the same code runs in the kit builder
+(plate01_tripo_kit.py, KIT_TRUE_WALLS) and outside it, on the exported GLBs:
     python3 plate01_roof_bend.py KIT_DIR P01-N OUT.json       (the bend that P01-N at true proportions would get, measured; no file changed)
 """
 import json, math, os, sys
