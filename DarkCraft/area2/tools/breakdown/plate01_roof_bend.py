@@ -18,7 +18,16 @@ cove's whole visible part stays within 1.5 m of the face, so the plan's room hei
 Along the wall the bend is full over the wall's own span (where the wall is the first thing met going outward from the room), and fades
 to nothing over TAPER metres past each end (a smoothstep). Past an end, the bend follows the wall's face line extended or the neighbour's
 face, whichever is farther out: a neighbour that stands in front of the wall's line hides the fade in its body; one that stands behind
-it has the roof come down onto its own face.
+it has the roof come down onto its own face, and onto its own top where that top is lower than the roof's underside there by more than
+TUCK (else the fade would leave the roof hanging over it).
+
+The face line is held near the plan's wall line (road step 7, P01-S). The cove reaches 1.5 m in front of the face, so a face standing
+more than IN_MAX in from the plan's wall line would bring the roof down over the open floor, where the plan keeps the room 6 m high.
+Where the first part of the wall met stands IN_MAX to IN_FAR in from the line (an overhang, a ledge), the face is taken at the first part
+of the wall over the band at IN_MAX in from the line or farther out. Where it stands farther in than IN_FAR, it is not the room's wall but a
+part standing in the open floor (P01-S's east side wall, which road step 14 folds into the wall line), and the face line runs across it
+from the faces on either side: the wall's own, or past an end of its span the face line there (so at P01-S's east end the roof comes
+down along the side wall's top onto P01-SE, not over the open yard between them).
 
 Everything is computed on height fields (CELL metres) in a frame where the wall faces the room's -y side (its outward direction is +y):
 each piece's top (the highest surface over a cell centre), and the roof's underside (the lowest roof surface above 0.5 m), smoothed
@@ -37,6 +46,8 @@ TAPER = 3.0            # the fade past each end of the wall's span, m
 SMOOTH_UNDERSIDE = 0.6 # the reference underside: Gaussian sigma, m
 SMOOTH_LINE = 0.6      # the face line and the wall top along the wall: Gaussian sigma, m (less turns roof triangles over where the line steps)
 BAND = 0.6             # the wall's face is where it rises past its top less this (the face near the top, where the roof meets it)
+IN_MAX = 1.25          # the face line at most this far in from the plan's wall line, m (the cove's 1.5 m less the 0.25 m the 80 deg run gains to 6 m)
+IN_FAR = 2.0           # a first face farther in from the plan's wall line than this stands in the open floor: no face of the room's wall there, m
 OUTWARD = {'P01-N': (0.0, 1.0), 'P01-S': (0.0, -1.0), 'P01-W': (-1.0, 0.0), 'P01-E': (1.0, 0.0)}   # wall pieces with one wall: outward direction
 
 
@@ -125,15 +136,36 @@ def _frame(outward):
     c, s = math.cos(a), math.sin(a); Rm = np.array([[c, -s], [s, c]]); return Rm, Rm.T
 
 
-def _room_inside(xy):
-    """Signed distance into the room from the plan's wall line, m (plate01_map_pieces outline)."""
-    import cv2
+def _outline():
+    """The plan's wall line: the room's outline polygon (plate01_map_pieces.O), plan metres."""
     HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
     argv = sys.argv; sys.argv = sys.argv[:1]
     try: import plate01_map_pieces as MP
     finally: sys.argv = argv
-    poly = (np.array(MP.O) * 100).astype(np.float32)
+    return np.array(MP.O, float)
+
+
+def _room_inside(xy):
+    """Signed distance into the room from the plan's wall line, m (plate01_map_pieces outline)."""
+    import cv2
+    poly = (_outline() * 100).astype(np.float32)
     return np.array([cv2.pointPolygonTest(poly, (float(x * 100), float(y * 100)), True) / 100 for x, y in xy])
+
+
+def _plan_line(xs, Rm, y_body):
+    """Per column x of the frame, the y where the plan's wall line crosses it, the crossing nearest y_body (the wall's body); nan where
+    the line does not cross the column."""
+    O = _outline() @ Rm.T; a, b = O, np.roll(O, -1, 0); out = np.full(len(xs), np.nan)
+    for i, x in enumerate(xs):
+        c = [p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]) for p, q in zip(a, b) if (p[0] - x) * (q[0] - x) <= 0 and p[0] != q[0]]
+        if c: out[i] = min(c, key=lambda v: abs(v - y_body))
+    return out
+
+
+def _turn(w, phi, L):
+    """The S's turn down from level (radians) at distance w outward from the hinge along the underside."""
+    A1, A2 = R1 * phi, R2 * phi
+    return np.where(w <= 0, 0.0, np.where(w <= A1, w / R1, np.where(w <= A1 + L, phi, np.where(w <= A1 + L + A2, phi - (w - A1 - L) / R2, 0.0))))
 
 
 # ------------------------------------------------------------------ the bend
@@ -160,6 +192,15 @@ def bend_roof(RV, RF, pieces, wall, outward=None):
     for i in range(nx):
         j = np.where((ys > y_start) & (TOP[:, i] > band))[0]
         if j.size: first_y[i] = ys[j[0]]; first_own[i] = owner[j[0], i]
+    # held near the plan's wall line: a face IN_MAX to IN_FAR in from it is taken at IN_MAX in or farther out; one farther in has no face
+    line_y = _plan_line(xs, Rm, float(np.median(W[W[:, 2] > band, 1]))); held = np.zeros(nx, bool); no_face = np.zeros(nx, bool)
+    for i in range(nx):
+        if np.isnan(first_y[i]) or np.isnan(line_y[i]): continue
+        depth = line_y[i] - first_y[i]   # how far into the room from the plan's wall line the first face stands
+        if depth > IN_FAR: no_face[i] = True
+        elif depth > IN_MAX:
+            j = np.where((ys >= line_y[i] - IN_MAX) & (TOP[:, i] > band))[0]
+            if j.size: first_y[i] = ys[j[0]]; first_own[i] = owner[j[0], i]; held[i] = True
     own = first_own == wi
     if not own.any(): raise ValueError(f'{wall}: no column where it is the first wall met')
     runs, i = [], 0   # the wall's span: its longest run of columns
@@ -171,16 +212,28 @@ def bend_roof(RV, RF, pieces, wall, outward=None):
         else: i += 1
     i0, i1 = max(runs, key=lambda r: r[1] - r[0]); span = (float(xs[i0] - CELL / 2), float(xs[i1] + CELL / 2))
     # the face line: the wall's own face over its span; past its ends, its line extended or the neighbour's face, whichever is farther out
-    line = np.where(own, first_y, np.nan); line[:i0] = np.nan; line[i1 + 1:] = np.nan
-    end0, end1 = float(np.nanmedian(line[i0:i0 + int(0.5 / CELL)])), float(np.nanmedian(line[max(i0, i1 - int(0.5 / CELL)):i1 + 1]))
+    # (the span's columns with no face of their own are left open here: the interpolation below fills them from the faces on either side,
+    # past an end of the span from the face line there)
+    face = own & ~no_face; face[:i0] = False; face[i1 + 1:] = False; fi = np.where(face)[0]
+    if not fi.size: raise ValueError(f'{wall}: no column of its span has a face of its own')
+    line = np.where(face, first_y, np.nan)
+    end0 = float(np.median(line[fi[fi < fi[0] + int(0.5 / CELL)]])); end1 = float(np.median(line[fi[fi >= max(fi[0], fi[-1] - int(0.5 / CELL))]]))   # its face's first and last 0.5 m
     yw = line.copy(); yw[:i0] = np.fmax(end0, np.where(np.isnan(first_y[:i0]), end0, first_y[:i0])); yw[i1 + 1:] = np.fmax(end1, np.where(np.isnan(first_y[i1 + 1:]), end1, first_y[i1 + 1:]))
+    nb_top = np.full(nx, np.nan)   # past the ends, where the neighbour's face is the face line: the neighbour's top near its face
+    for i in list(range(0, i0)) + list(range(i1 + 1, nx)):
+        if not np.isnan(first_y[i]) and abs(first_y[i] - yw[i]) < 1e-9 and first_own[i] != wi:
+            col = TOP[(ys >= yw[i]) & (ys <= yw[i] + BAND), i]
+            if np.any(~np.isnan(col)): nb_top[i] = np.nanmax(col)
     good = ~np.isnan(yw); yw = np.interp(xs, xs[good], yw[good]); yw = _gauss(yw, SMOOTH_LINE / CELL, axis=0)
-    # the wall's top near its face (over its span; held past the ends), and the fade
+    # the wall's top near its face (over its span; held past the ends, or the neighbour's top where it is under the roof), and the fade
     T = np.full(nx, np.nan); Tw = tops[wall]
     for i in range(i0, i1 + 1):
         m = (ys >= yw[i]) & (ys <= yw[i] + BAND)
         if np.any(~np.isnan(Tw[m, i])): T[i] = np.nanmax(Tw[m, i])
-    good = ~np.isnan(T); T = _gauss(np.interp(xs, xs[good], T[good]), SMOOTH_LINE / CELL, axis=0)
+    good = ~np.isnan(T); T = np.interp(xs, xs[good], T[good])
+    z_face = np.array([np.interp(yw[i], ys, Us[:, i]) for i in range(nx)])
+    under = ~np.isnan(nb_top) & (nb_top < z_face - TUCK); T = np.where(under, np.fmax(T, nb_top), T)
+    T = _gauss(T, SMOOTH_LINE / CELL, axis=0)
     ss = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
     a = np.where(xs < span[0], ss((xs - (span[0] - TAPER)) / TAPER), np.where(xs > span[1], 1 - ss((xs - span[1]) / TAPER), 1.0))
     yh = yw - 1.5
@@ -197,6 +250,7 @@ def bend_roof(RV, RF, pieces, wall, outward=None):
     w = R[:, 1] - yh_v; act = inx & (a_v > 1e-6) & (w > 0); n = R[:, 2] - zref
     h, v = s_bend(w[act], n[act], phi_v[act], L_v[act], (zref - ze_v)[act])
     R2_ = R.copy(); R2_[act, 1] = yh_v[act] + h; R2_[act, 2] = zh_v[act] + v
+    theta = np.zeros(len(R)); theta[act] = _turn(w[act], phi_v[act], L_v[act])   # the S's turn at each vertex, about the wall's axis
     new = back(R2_)
     # the report: the bend along the wall; the roof's surfaces in the room before and after
     on = (xs >= span[0]) & (xs <= span[1])
@@ -206,7 +260,25 @@ def bend_roof(RV, RF, pieces, wall, outward=None):
            'drop_at_face_m_p5_p50_p95': [round(float(v_), 3) for v_ in np.percentile(Df[on], [5, 50, 95])],
            'hinge_in_front_of_face_m_max': round(float(uh.max()), 3), 'roof_vertices_moved': int(act.sum()), 'roof_vertices': int(len(RV)),
            'roof_thickness_in_bend_m_p99_max': [round(float(np.percentile(n[act], 99)), 3), round(float(n[act].max()), 3)] if act.any() else None}
-    return new, rep, {'xs': xs, 'ys': ys, 'yw': yw, 'yh': yh, 'T': T, 'Df': Df, 'a': a, 'TOP': TOP, 'U': U, 'frame': (Rm, Rb), 'act': act, 'grid': (xlo, ylo, nx, ny), 'span': span}
+    # along the wall in plan coordinates: span_along_m is in this frame (x along the wall); the plan axis it runs on, and the runs of columns
+    axv = np.array([1.0, 0.0]) @ Rb.T; k_ax = int(np.argmax(np.abs(axv))); sg = float(np.sign(axv[k_ax])); ax_name = 'xy'[k_ax]
+    def runs_plan(m_):
+        out, i_ = [], 0
+        while i_ < nx:
+            if m_[i_]:
+                k2 = i_
+                while k2 + 1 < nx and m_[k2 + 1]: k2 += 1
+                out.append(sorted([round(sg * float(xs[i_] - CELL / 2), 2), round(sg * float(xs[k2] + CELL / 2), 2)])); i_ = k2 + 1
+            else: i_ += 1
+        return sorted(out)
+    rep['span_plan_' + ax_name + '_m'] = sorted([round(sg * span[0], 2), round(sg * span[1], 2)])
+    rep['face_line'] = {'what': f'runs of columns along the wall, as plan {ax_name} (m)',
+                        'held_in_from_the_plan_wall_line': runs_plan(held), 'held_at_most_m': IN_MAX,
+                        'no_face_of_its_own': runs_plan(no_face), 'no_face_past_m': IN_FAR,
+                        'onto_the_neighbours_top': runs_plan(under),
+                        'neighbours_top_m_min_max': [round(float(nb_top[under].min()), 3), round(float(nb_top[under].max()), 3)] if under.any() else None}
+    return new, rep, {'xs': xs, 'ys': ys, 'yw': yw, 'yh': yh, 'T': T, 'Df': Df, 'a': a, 'TOP': TOP, 'U': U, 'frame': (Rm, Rb), 'act': act, 'theta': theta,
+                      'grid': (xlo, ylo, nx, ny), 'span': span, 'line_y': line_y, 'held': held, 'no_face': no_face, 'under': under}
 
 
 def measure(RV0, RV1, RF, pieces, wall, aux):
@@ -228,6 +300,14 @@ def measure(RV0, RV1, RF, pieces, wall, aux):
     sel = (down & moved)[tri3]; vis = sel & in_room[E[:, 0]] & in_room[E[:, 1]]
     r = np.linalg.norm(RV1[E[:, 0]] - RV1[E[:, 1]], axis=1) / np.maximum(np.linalg.norm(RV0[E[:, 0]] - RV0[E[:, 1]], axis=1), 1e-12)
     flip = moved & (cosf < 0); flip_vis = flip & in_room[RF].all(1)
+    # folded: the normal after disagrees with the normal before turned by the S's own turn at the triangle, about the wall's axis. The S
+    # turns the surface down through 80 degrees, so 'turned over' (the normal after against the normal before) also counts triangles that
+    # only turned with the surface; a folded one lies back over its neighbours
+    P0, P1 = rot(RV0), rot(RV1); m0 = np.cross(P0[RF[:, 1]] - P0[RF[:, 0]], P0[RF[:, 2]] - P0[RF[:, 0]]); m1 = np.cross(P1[RF[:, 1]] - P1[RF[:, 0]], P1[RF[:, 2]] - P1[RF[:, 0]])
+    tt = aux['theta'][RF].mean(1); c_, s_ = np.cos(tt), np.sin(tt); m0r = np.c_[m0[:, 0], c_ * m0[:, 1] + s_ * m0[:, 2], -s_ * m0[:, 1] + c_ * m0[:, 2]]
+    cosr = (m0r * m1).sum(1) / np.maximum(np.linalg.norm(m0r, axis=1) * np.linalg.norm(m1, axis=1), 1e-12)
+    fold = moved & (cosr < 0); fold_vis = fold & in_room[RF].all(1)
+    fold_near = int((_room_inside(RV1[RF[fold]].mean(1)[:, :2]) > -0.6).sum()) if fold.any() else 0
     pct = lambda x, q: [round(float(v_), 3) for v_ in np.percentile(x, q)] if len(x) else None
     # the roof's underside after the bend (the lowest roof surface above 0.5 m) on the grid: the ceiling over the room, and at the face
     xs, ys = aux['xs'], aux['ys']; R1v = rot(RV1); U0, U1 = aux['U'], first_above(hits(R1v, RF, xlo, ylo, CELL, nx, ny), ny, nx, 0.5)
@@ -244,7 +324,9 @@ def measure(RV0, RV1, RF, pieces, wall, aux):
             'what': 'the roof before and after the bend, where it is in the room: over the plan outline widened 0.6 m and above every piece top there',
             'underside_edges_moved_in_the_room': int(vis.sum()), 'their_length_after_over_before_p1_p50_p99_max': pct(r[vis], [1, 50, 99, 100]),
             'underside_edges_moved_anywhere_length_ratio_p1_p50_p99': pct(r[sel], [1, 50, 99]),
-            'triangles_moved': int(moved.sum()), 'triangles_turned_over': int(flip.sum()), 'triangles_turned_over_in_the_room': int(flip_vis.sum())}
+            'triangles_moved': int(moved.sum()), 'triangles_turned_over': int(flip.sum()), 'triangles_turned_over_in_the_room': int(flip_vis.sum()),
+            'triangles_folded': int(fold.sum()), 'triangles_folded_in_the_room': int(fold_vis.sum()), 'triangles_folded_within_0_6_m_of_the_outline_or_inside': fold_near,
+            'folded_what': 'a moved triangle whose normal after points against its normal before turned by the S at the triangle (about the wall axis)'}
 
 
 if __name__ == '__main__':
