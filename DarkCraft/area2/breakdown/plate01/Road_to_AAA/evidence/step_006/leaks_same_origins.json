@@ -1,0 +1,151 @@
+{
+ "what": "Road step 6: the leak test's rays from the same points in the kit before and after this step.\n\nThe leak test (plate01_kit_leaks.py) casts its rays from the walkable points of the kit it is run on: every point of a 1.5 m grid\ninside the room outline whose ground (the first surface below 5.5 m) is under 0.7 m. This step lowers P01-N's rock, so the ground on\nits lip drops under 0.7 m at a few grid points, and the after run casts from more points than the before run. This script casts the\nleak test's rays exactly as it does (the same kit GLBs, the dressing left out; level rays at 1, 2.5 and 4.5 m over the ground every\n2 degrees; upward rays from 1.6 m at 25, 45, 65 and 85 degrees every 5 degrees, those that leave through the sky hole not counted;\n80 m of range; where each ray leaves the room outline) and counts the rays that hit nothing:\n  - from the before kit's points, in the before kit (it must give the before run's counts) and in the after kit (the same points);\n  - from the after kit's points, in the after kit (it must give the after run's counts);\n  - from the points the after kit has and the before kit does not: their rays out, and where they leave the outline.",
+ "before_points_in_the_before_kit": {
+  "points": 117,
+  "level_rays": 63180,
+  "level_rays_out": 223,
+  "upward_rays": 33696,
+  "upward_rays_out": 394
+ },
+ "before_points_in_the_after_kit": {
+  "points": 117,
+  "level_rays": 63180,
+  "level_rays_out": 223,
+  "upward_rays": 33696,
+  "upward_rays_out": 394
+ },
+ "after_points_in_the_after_kit": {
+  "points": 120,
+  "level_rays": 64800,
+  "level_rays_out": 232,
+  "upward_rays": 34560,
+  "upward_rays_out": 394
+ },
+ "points_only_in_the_after_kit": [
+  {
+   "x": 15.0,
+   "y": 16.5,
+   "ground_m_after": 0.622
+  },
+  {
+   "x": 15.0,
+   "y": 18.0,
+   "ground_m_after": 0.655
+  },
+  {
+   "x": 15.0,
+   "y": 19.5,
+   "ground_m_after": 0.627
+  }
+ ],
+ "points_only_in_the_before_kit": [],
+ "rays_out_from_the_new_points": {
+  "level": [
+   {
+    "from": [
+     15.0,
+     16.5,
+     5.12
+    ],
+    "leaves_at": [
+     2.76,
+     16.93
+    ]
+   },
+   {
+    "from": [
+     15.0,
+     16.5,
+     5.12
+    ],
+    "leaves_at": [
+     2.55,
+     16.5
+    ]
+   },
+   {
+    "from": [
+     15.0,
+     16.5,
+     5.12
+    ],
+    "leaves_at": [
+     2.36,
+     16.06
+    ]
+   },
+   {
+    "from": [
+     15.0,
+     18.0,
+     5.16
+    ],
+    "leaves_at": [
+     2.88,
+     17.15
+    ]
+   },
+   {
+    "from": [
+     15.0,
+     18.0,
+     5.16
+    ],
+    "leaves_at": [
+     2.67,
+     16.7
+    ]
+   },
+   {
+    "from": [
+     15.0,
+     18.0,
+     5.16
+    ],
+    "leaves_at": [
+     2.42,
+     16.23
+    ]
+   },
+   {
+    "from": [
+     15.0,
+     19.5,
+     5.13
+    ],
+    "leaves_at": [
+     3.03,
+     17.39
+    ]
+   },
+   {
+    "from": [
+     15.0,
+     19.5,
+     5.13
+    ],
+    "leaves_at": [
+     2.72,
+     16.89
+    ]
+   },
+   {
+    "from": [
+     15.0,
+     19.5,
+     5.13
+    ],
+    "leaves_at": [
+     2.48,
+     16.38
+    ]
+   }
+  ],
+  "upward": []
+ },
+ "ground_moved_at_the_before_points_m_max": 0.2094,
+ "before_points_level_rays_out_only_before": [],
+ "before_points_level_rays_out_only_after": [],
+ "before_points_upward_rays_out_only_before": [],
+ "before_points_upward_rays_out_only_after": []
+}

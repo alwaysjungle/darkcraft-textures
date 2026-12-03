@@ -1,0 +1,63 @@
+# Viewer captures for step 6 (make/captures_step6.sh). Times are UTC.
+# before: PHASE=before, on the repository's kit while it was step 5's (SHA-1 list ../step_005/kit_sha1_after.txt).
+# The before_std run stopped after its first 130 of 144 views (13:27-13:40); the missing 14 (P_C2,P_C3,P_doll_husk_H1,P_doll_husk_H2,P_F1,P_F2,P_R1,P_W1,U1..U6) were taken at 13:51 with ONLY=<those 14>, on the same kit.
+
+== before_kitonly 13:11:43
+kit only: sky meshes hidden: 3 ; mini-map hidden
+shots 144 in 952 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5729 MB of 9000 MB
+148
+== before_std 13:27:36
+== before_std 13:51:12
+loaded in 28 s
+shots 14 in 99 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5737 MB of 9000 MB
+144
+== before_clay 13:52:52
+clay: 66 materials grey, a raking light on the camera
+shots 21 in 179 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5764 MB of 9000 MB
+25
+CAPDONE 13:55:52
+kit = step_005/kit_sha1_after.txt at 13:11:43
+kit = step_005/kit_sha1_after.txt at 13:51:12 (resumed)
+kit = step_005/kit_sha1_after.txt at 13:55:52 (resumed)
+
+# after: PHASE=after, on this step's kit (SHA-1 list kit_sha1_after.txt).
+# The last block ('before presets', 15:37): the four preset views V_aerial, V_in, V_out and V_plate of the kit before, taken with the
+# server on a copy of Map_Pieces whose kit/ holds step 5's files (their SHA-1s are those of kit_sha1_before.txt, which matches
+# ../step_005/kit_sha1_after.txt), since the before_std set had been taken without them. The two 'kit =' lines check the repository's
+# kit, which that run did not read.
+
+== after_kitonly 14:46:03
+kit only: sky meshes hidden: 3 ; mini-map hidden
+shots 144 in 877 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5793 MB of 9000 MB
+148
+== after_std 15:00:41
+loaded in 27 s
+shots 144 in 884 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5745 MB of 9000 MB
+148
+== after_clay 15:15:25
+clay: 66 materials grey, a raking light on the camera
+shots 21 in 172 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5745 MB of 9000 MB
+25
+== after_kitonly_200 15:18:18
+kit only: sky meshes hidden: 3 ; mini-map hidden
+shots 200 in 1141 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5753 MB of 9000 MB
+204
+CAPDONE 15:37:20
+kit = step_006/kit_sha1_after.txt at 14:46:03
+kit = step_006/kit_sha1_after.txt at 15:37:20
+== before presets 15:37:20
+loaded in 25 s
+shots 0 in 66 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5817 MB of 9000 MB
+V_aerial.png
+V_in.png
+V_out.png
+V_plate.png
+ALLDONE 15:38:27

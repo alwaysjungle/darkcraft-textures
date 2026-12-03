@@ -1,0 +1,849 @@
+{
+ "what": "Road step 6: is P01-N's top sealed against the roof? A dense ray test along the wall, before and after.\n\nWhy it is asked. The leak test's rim measure (leaks.json, rim.by_piece['P01-N'].gap_under_roof_m) reads 0 m before this step and\n5.25 m after it. Every 0.25 m along the plan's wall line it takes the highest wall top within -0.6 to +0.8 m of the line and the\nroof's underside on the line and 0.5 m inside it (the lower of the two), and calls it a gap where the underside is more than 0.15 m\nabove the top. Before, the raised wall's top (7.5 m) stood above the roof's underside there. After, P01-N's top is at 4.6 m and its\nface stands north of the plan's line (sections.png: the face at y 21.5-21.9, the line at y 21.27), and the bent rim comes down to the\nwall top at the face, so on the line and 0.5 m inside it the roof is still 0.4-1.8 m above the wall top. This test asks the question\nthe gap stands for: can anything get out between the top of the wall and the roof?\n\n1. Ray fans. For every plan x from 7.0 to 18.65 m every 0.05 m (P01-N's span, x 10.0-15.65, and the bend's 3 m fades on either\n   side), rays in the vertical plane x = const (no x component) from origins in the room in front of the wall (y 16.0, 17.5, 19.0\n   and 20.5 m, z 1.6, 3.0 and 4.5 m), toward the north at every 0.25 deg of elevation from -10 to +85 deg. An origin is used when it\n   is in open air: the first surface straight below it faces up and the first surface straight above it faces down. Each ray is\n   cast against every triangle of every GLB of the kit (a mathutils BVH, no Blender scene); a ray that hits nothing within 60 m\n   leaves the room. Reported per kit: rays cast, rays out, and for each ray out its origin, its elevation, and where it crosses the\n   plan's wall line (y 21.27) and z 4.63 m (the wall top after).\n2. The roof over the wall top, column by column. For every plan x from 10.0 to 15.65 m every 0.05 m, and every 0.02 m of y from\n   20.8 to 23.2 m: the top of P01-N there (the first P01-N surface from above) and the lowest P01-ROOF surface above 0.5 m (the first\n   roof surface going up from 0.5 m; the roof alone, so the rock does not stop the ray). Per column: whether the roof comes down to\n   or below the wall top somewhere along it (they overlap), by how much at most, and the y where the wall's top first reaches 0.3 m\n   under its highest point (the top of the wall's face) against the first y where the roof reaches the wall top.",
+ "ray_fans": {
+  "before": {
+   "columns": 234,
+   "origins_used": 2725,
+   "origins_skipped_not_in_open_air": 83,
+   "rays": 1038225,
+   "rays_out": 0,
+   "rays_out_over_P01-N_x_10_0_15_65": 0,
+   "rays_out_x_7_0_10_0": 0,
+   "rays_out_x_15_65_18_65": 0,
+   "rays_out_by_x": {},
+   "rays_out_first_20": [],
+   "origins_skipped": [
+    [
+     7.7,
+     20.5,
+     4.5
+    ],
+    [
+     7.75,
+     20.5,
+     4.5
+    ],
+    [
+     7.8,
+     20.5,
+     4.5
+    ],
+    [
+     7.85,
+     20.5,
+     4.5
+    ],
+    [
+     7.9,
+     20.5,
+     4.5
+    ],
+    [
+     7.95,
+     20.5,
+     4.5
+    ],
+    [
+     8.0,
+     20.5,
+     3.0
+    ],
+    [
+     8.0,
+     20.5,
+     4.5
+    ],
+    [
+     8.05,
+     20.5,
+     3.0
+    ],
+    [
+     8.05,
+     20.5,
+     4.5
+    ],
+    [
+     8.1,
+     20.5,
+     3.0
+    ],
+    [
+     8.1,
+     20.5,
+     4.5
+    ],
+    [
+     8.15,
+     20.5,
+     3.0
+    ],
+    [
+     8.15,
+     20.5,
+     4.5
+    ],
+    [
+     8.2,
+     20.5,
+     3.0
+    ],
+    [
+     8.2,
+     20.5,
+     4.5
+    ],
+    [
+     8.25,
+     20.5,
+     3.0
+    ],
+    [
+     8.25,
+     20.5,
+     4.5
+    ],
+    [
+     8.3,
+     20.5,
+     3.0
+    ],
+    [
+     8.3,
+     20.5,
+     4.5
+    ],
+    [
+     8.35,
+     20.5,
+     3.0
+    ],
+    [
+     8.35,
+     20.5,
+     4.5
+    ],
+    [
+     8.4,
+     20.5,
+     3.0
+    ],
+    [
+     8.4,
+     20.5,
+     4.5
+    ],
+    [
+     8.45,
+     20.5,
+     3.0
+    ],
+    [
+     8.45,
+     20.5,
+     4.5
+    ],
+    [
+     8.5,
+     20.5,
+     3.0
+    ],
+    [
+     8.5,
+     20.5,
+     4.5
+    ],
+    [
+     8.55,
+     20.5,
+     3.0
+    ],
+    [
+     8.55,
+     20.5,
+     4.5
+    ],
+    [
+     8.6,
+     20.5,
+     3.0
+    ],
+    [
+     8.6,
+     20.5,
+     4.5
+    ],
+    [
+     8.65,
+     20.5,
+     3.0
+    ],
+    [
+     8.65,
+     20.5,
+     4.5
+    ],
+    [
+     8.7,
+     20.5,
+     3.0
+    ],
+    [
+     8.7,
+     20.5,
+     4.5
+    ],
+    [
+     8.75,
+     20.5,
+     3.0
+    ],
+    [
+     8.75,
+     20.5,
+     4.5
+    ],
+    [
+     8.8,
+     20.5,
+     3.0
+    ],
+    [
+     8.8,
+     20.5,
+     4.5
+    ]
+   ]
+  },
+  "after": {
+   "columns": 234,
+   "origins_used": 2725,
+   "origins_skipped_not_in_open_air": 83,
+   "rays": 1038225,
+   "rays_out": 0,
+   "rays_out_over_P01-N_x_10_0_15_65": 0,
+   "rays_out_x_7_0_10_0": 0,
+   "rays_out_x_15_65_18_65": 0,
+   "rays_out_by_x": {},
+   "rays_out_first_20": [],
+   "origins_skipped": [
+    [
+     7.7,
+     20.5,
+     4.5
+    ],
+    [
+     7.75,
+     20.5,
+     4.5
+    ],
+    [
+     7.8,
+     20.5,
+     4.5
+    ],
+    [
+     7.85,
+     20.5,
+     4.5
+    ],
+    [
+     7.9,
+     20.5,
+     4.5
+    ],
+    [
+     7.95,
+     20.5,
+     4.5
+    ],
+    [
+     8.0,
+     20.5,
+     3.0
+    ],
+    [
+     8.0,
+     20.5,
+     4.5
+    ],
+    [
+     8.05,
+     20.5,
+     3.0
+    ],
+    [
+     8.05,
+     20.5,
+     4.5
+    ],
+    [
+     8.1,
+     20.5,
+     3.0
+    ],
+    [
+     8.1,
+     20.5,
+     4.5
+    ],
+    [
+     8.15,
+     20.5,
+     3.0
+    ],
+    [
+     8.15,
+     20.5,
+     4.5
+    ],
+    [
+     8.2,
+     20.5,
+     3.0
+    ],
+    [
+     8.2,
+     20.5,
+     4.5
+    ],
+    [
+     8.25,
+     20.5,
+     3.0
+    ],
+    [
+     8.25,
+     20.5,
+     4.5
+    ],
+    [
+     8.3,
+     20.5,
+     3.0
+    ],
+    [
+     8.3,
+     20.5,
+     4.5
+    ],
+    [
+     8.35,
+     20.5,
+     3.0
+    ],
+    [
+     8.35,
+     20.5,
+     4.5
+    ],
+    [
+     8.4,
+     20.5,
+     3.0
+    ],
+    [
+     8.4,
+     20.5,
+     4.5
+    ],
+    [
+     8.45,
+     20.5,
+     3.0
+    ],
+    [
+     8.45,
+     20.5,
+     4.5
+    ],
+    [
+     8.5,
+     20.5,
+     3.0
+    ],
+    [
+     8.5,
+     20.5,
+     4.5
+    ],
+    [
+     8.55,
+     20.5,
+     3.0
+    ],
+    [
+     8.55,
+     20.5,
+     4.5
+    ],
+    [
+     8.6,
+     20.5,
+     3.0
+    ],
+    [
+     8.6,
+     20.5,
+     4.5
+    ],
+    [
+     8.65,
+     20.5,
+     3.0
+    ],
+    [
+     8.65,
+     20.5,
+     4.5
+    ],
+    [
+     8.7,
+     20.5,
+     3.0
+    ],
+    [
+     8.7,
+     20.5,
+     4.5
+    ],
+    [
+     8.75,
+     20.5,
+     3.0
+    ],
+    [
+     8.75,
+     20.5,
+     4.5
+    ],
+    [
+     8.8,
+     20.5,
+     3.0
+    ],
+    [
+     8.8,
+     20.5,
+     4.5
+    ]
+   ]
+  }
+ },
+ "roof_over_the_wall_top": {
+  "before": {
+   "columns": 114,
+   "columns_with_both_surfaces": 113,
+   "columns_where_the_roof_reaches_the_wall_top": 113,
+   "overlap_m_min_p50_max": [
+    0.574,
+    0.969,
+    1.305
+   ],
+   "columns_with_no_P01-N_top_between_y_20_8_and_23_2": [
+    15.65
+   ],
+   "top_of_the_face_y_min_max": [
+    21.38,
+    21.8
+   ],
+   "roof_reaches_the_wall_top_from_y_min_max": [
+    21.38,
+    21.76
+   ],
+   "by_column_every_0_25_m": [
+    {
+     "x": 10.0,
+     "wall_top_m": 7.49,
+     "top_of_the_face_y": 21.52,
+     "roof_reaches_the_wall_top_from_y": 21.52,
+     "overlap_m_max": 0.574,
+     "roof_underside_on_the_plan_wall_line_m": 6.979
+    },
+    {
+     "x": 10.25,
+     "wall_top_m": 7.544,
+     "top_of_the_face_y": 21.44,
+     "roof_reaches_the_wall_top_from_y": 21.44,
+     "overlap_m_max": 0.591,
+     "roof_underside_on_the_plan_wall_line_m": 6.948
+    },
+    {
+     "x": 10.5,
+     "wall_top_m": 7.498,
+     "top_of_the_face_y": 21.58,
+     "roof_reaches_the_wall_top_from_y": 21.58,
+     "overlap_m_max": 0.599,
+     "roof_underside_on_the_plan_wall_line_m": 7.004
+    },
+    {
+     "x": 10.75,
+     "wall_top_m": 7.478,
+     "top_of_the_face_y": 21.7,
+     "roof_reaches_the_wall_top_from_y": 21.7,
+     "overlap_m_max": 0.597,
+     "roof_underside_on_the_plan_wall_line_m": 6.958
+    },
+    {
+     "x": 11.0,
+     "wall_top_m": 7.477,
+     "top_of_the_face_y": 21.74,
+     "roof_reaches_the_wall_top_from_y": 21.74,
+     "overlap_m_max": 0.579,
+     "roof_underside_on_the_plan_wall_line_m": 6.98
+    },
+    {
+     "x": 11.25,
+     "wall_top_m": 7.478,
+     "top_of_the_face_y": 21.74,
+     "roof_reaches_the_wall_top_from_y": 21.68,
+     "overlap_m_max": 0.581,
+     "roof_underside_on_the_plan_wall_line_m": 6.993
+    },
+    {
+     "x": 11.5,
+     "wall_top_m": 7.479,
+     "top_of_the_face_y": 21.7,
+     "roof_reaches_the_wall_top_from_y": 21.62,
+     "overlap_m_max": 0.599,
+     "roof_underside_on_the_plan_wall_line_m": 7.008
+    },
+    {
+     "x": 11.75,
+     "wall_top_m": 7.482,
+     "top_of_the_face_y": 21.68,
+     "roof_reaches_the_wall_top_from_y": 21.58,
+     "overlap_m_max": 0.622,
+     "roof_underside_on_the_plan_wall_line_m": 7.009
+    },
+    {
+     "x": 12.0,
+     "wall_top_m": 7.484,
+     "top_of_the_face_y": 21.68,
+     "roof_reaches_the_wall_top_from_y": 21.58,
+     "overlap_m_max": 0.663,
+     "roof_underside_on_the_plan_wall_line_m": 6.993
+    },
+    {
+     "x": 12.25,
+     "wall_top_m": 7.486,
+     "top_of_the_face_y": 21.72,
+     "roof_reaches_the_wall_top_from_y": 21.6,
+     "overlap_m_max": 0.733,
+     "roof_underside_on_the_plan_wall_line_m": 6.975
+    },
+    {
+     "x": 12.5,
+     "wall_top_m": 7.488,
+     "top_of_the_face_y": 21.72,
+     "roof_reaches_the_wall_top_from_y": 21.64,
+     "overlap_m_max": 0.842,
+     "roof_underside_on_the_plan_wall_line_m": 6.936
+    },
+    {
+     "x": 12.75,
+     "wall_top_m": 7.494,
+     "top_of_the_face_y": 21.72,
+     "roof_reaches_the_wall_top_from_y": 21.7,
+     "overlap_m_max": 0.945,
+     "roof_underside_on_the_plan_wall_line_m": 6.911
+    },
+    {
+     "x": 13.0,
+     "wall_top_m": 7.495,
+     "top_of_the_face_y": 21.7,
+     "roof_reaches_the_wall_top_from_y": 21.7,
+     "overlap_m_max": 1.064,
+     "roof_underside_on_the_plan_wall_line_m": 6.833
+    },
+    {
+     "x": 13.25,
+     "wall_top_m": 7.498,
+     "top_of_the_face_y": 21.54,
+     "roof_reaches_the_wall_top_from_y": 21.54,
+     "overlap_m_max": 1.258,
+     "roof_underside_on_the_plan_wall_line_m": 6.81
+    },
+    {
+     "x": 13.5,
+     "wall_top_m": 7.539,
+     "top_of_the_face_y": 21.38,
+     "roof_reaches_the_wall_top_from_y": 21.38,
+     "overlap_m_max": 1.283,
+     "roof_underside_on_the_plan_wall_line_m": 6.808
+    },
+    {
+     "x": 13.75,
+     "wall_top_m": 7.535,
+     "top_of_the_face_y": 21.5,
+     "roof_reaches_the_wall_top_from_y": 21.5,
+     "overlap_m_max": 1.305,
+     "roof_underside_on_the_plan_wall_line_m": 6.814
+    },
+    {
+     "x": 14.0,
+     "wall_top_m": 7.539,
+     "top_of_the_face_y": 21.66,
+     "roof_reaches_the_wall_top_from_y": 21.66,
+     "overlap_m_max": 1.204,
+     "roof_underside_on_the_plan_wall_line_m": 6.817
+    },
+    {
+     "x": 14.25,
+     "wall_top_m": 7.541,
+     "top_of_the_face_y": 21.76,
+     "roof_reaches_the_wall_top_from_y": 21.7,
+     "overlap_m_max": 1.172,
+     "roof_underside_on_the_plan_wall_line_m": 6.751
+    },
+    {
+     "x": 14.5,
+     "wall_top_m": 7.525,
+     "top_of_the_face_y": 21.76,
+     "roof_reaches_the_wall_top_from_y": 21.68,
+     "overlap_m_max": 1.155,
+     "roof_underside_on_the_plan_wall_line_m": 6.748
+    },
+    {
+     "x": 14.75,
+     "wall_top_m": 7.51,
+     "top_of_the_face_y": 21.76,
+     "roof_reaches_the_wall_top_from_y": 21.64,
+     "overlap_m_max": 1.127,
+     "roof_underside_on_the_plan_wall_line_m": 6.762
+    },
+    {
+     "x": 15.0,
+     "wall_top_m": 7.533,
+     "top_of_the_face_y": 21.7,
+     "roof_reaches_the_wall_top_from_y": 21.6,
+     "overlap_m_max": 1.109,
+     "roof_underside_on_the_plan_wall_line_m": 6.783
+    },
+    {
+     "x": 15.25,
+     "wall_top_m": 7.504,
+     "top_of_the_face_y": 21.68,
+     "roof_reaches_the_wall_top_from_y": 21.6,
+     "overlap_m_max": 1.071,
+     "roof_underside_on_the_plan_wall_line_m": 6.792
+    },
+    {
+     "x": 15.5,
+     "wall_top_m": 7.499,
+     "top_of_the_face_y": 21.72,
+     "roof_reaches_the_wall_top_from_y": 21.54,
+     "overlap_m_max": 1.038,
+     "roof_underside_on_the_plan_wall_line_m": 6.784
+    }
+   ]
+  },
+  "after": {
+   "columns": 114,
+   "columns_with_both_surfaces": 113,
+   "columns_where_the_roof_reaches_the_wall_top": 113,
+   "overlap_m_min_p50_max": [
+    0.165,
+    1.513,
+    1.598
+   ],
+   "columns_with_no_P01-N_top_between_y_20_8_and_23_2": [
+    15.65
+   ],
+   "top_of_the_face_y_min_max": [
+    21.38,
+    21.8
+   ],
+   "roof_reaches_the_wall_top_from_y_min_max": [
+    21.48,
+    21.8
+   ],
+   "by_column_every_0_25_m": [
+    {
+     "x": 10.0,
+     "wall_top_m": 4.624,
+     "top_of_the_face_y": 21.52,
+     "roof_reaches_the_wall_top_from_y": 21.52,
+     "overlap_m_max": 1.594,
+     "roof_underside_on_the_plan_wall_line_m": 5.626
+    },
+    {
+     "x": 10.25,
+     "wall_top_m": 4.657,
+     "top_of_the_face_y": 21.44,
+     "roof_reaches_the_wall_top_from_y": 21.48,
+     "overlap_m_max": 1.597,
+     "roof_underside_on_the_plan_wall_line_m": 5.739
+    },
+    {
+     "x": 10.5,
+     "wall_top_m": 4.629,
+     "top_of_the_face_y": 21.58,
+     "roof_reaches_the_wall_top_from_y": 21.58,
+     "overlap_m_max": 1.586,
+     "roof_underside_on_the_plan_wall_line_m": 5.906
+    },
+    {
+     "x": 10.75,
+     "wall_top_m": 4.616,
+     "top_of_the_face_y": 21.7,
+     "roof_reaches_the_wall_top_from_y": 21.66,
+     "overlap_m_max": 1.56,
+     "roof_underside_on_the_plan_wall_line_m": 6.091
+    },
+    {
+     "x": 11.0,
+     "wall_top_m": 4.616,
+     "top_of_the_face_y": 21.74,
+     "roof_reaches_the_wall_top_from_y": 21.66,
+     "overlap_m_max": 1.547,
+     "roof_underside_on_the_plan_wall_line_m": 6.166
+    },
+    {
+     "x": 11.25,
+     "wall_top_m": 4.617,
+     "top_of_the_face_y": 21.68,
+     "roof_reaches_the_wall_top_from_y": 21.62,
+     "overlap_m_max": 1.547,
+     "roof_underside_on_the_plan_wall_line_m": 6.139
+    },
+    {
+     "x": 11.5,
+     "wall_top_m": 4.617,
+     "top_of_the_face_y": 21.62,
+     "roof_reaches_the_wall_top_from_y": 21.6,
+     "overlap_m_max": 1.557,
+     "roof_underside_on_the_plan_wall_line_m": 6.077
+    },
+    {
+     "x": 11.75,
+     "wall_top_m": 4.619,
+     "top_of_the_face_y": 21.58,
+     "roof_reaches_the_wall_top_from_y": 21.62,
+     "overlap_m_max": 1.53,
+     "roof_underside_on_the_plan_wall_line_m": 6.061
+    },
+    {
+     "x": 12.0,
+     "wall_top_m": 4.62,
+     "top_of_the_face_y": 21.6,
+     "roof_reaches_the_wall_top_from_y": 21.62,
+     "overlap_m_max": 1.532,
+     "roof_underside_on_the_plan_wall_line_m": 6.101
+    },
+    {
+     "x": 12.25,
+     "wall_top_m": 4.622,
+     "top_of_the_face_y": 21.66,
+     "roof_reaches_the_wall_top_from_y": 21.62,
+     "overlap_m_max": 1.517,
+     "roof_underside_on_the_plan_wall_line_m": 6.232
+    },
+    {
+     "x": 12.5,
+     "wall_top_m": 4.623,
+     "top_of_the_face_y": 21.7,
+     "roof_reaches_the_wall_top_from_y": 21.64,
+     "overlap_m_max": 1.526,
+     "roof_underside_on_the_plan_wall_line_m": 6.188
+    },
+    {
+     "x": 12.75,
+     "wall_top_m": 4.627,
+     "top_of_the_face_y": 21.72,
+     "roof_reaches_the_wall_top_from_y": 21.64,
+     "overlap_m_max": 1.516,
+     "roof_underside_on_the_plan_wall_line_m": 6.257
+    },
+    {
+     "x": 13.0,
+     "wall_top_m": 4.627,
+     "top_of_the_face_y": 21.7,
+     "roof_reaches_the_wall_top_from_y": 21.7,
+     "overlap_m_max": 1.482,
+     "roof_underside_on_the_plan_wall_line_m": 6.108
+    },
+    {
+     "x": 13.25,
+     "wall_top_m": 4.629,
+     "top_of_the_face_y": 21.54,
+     "roof_reaches_the_wall_top_from_y": 21.54,
+     "overlap_m_max": 1.399,
+     "roof_underside_on_the_plan_wall_line_m": 5.053
+    },
+    {
+     "x": 13.5,
+     "wall_top_m": 4.654,
+     "top_of_the_face_y": 21.38,
+     "roof_reaches_the_wall_top_from_y": 21.48,
+     "overlap_m_max": 1.266,
+     "roof_underside_on_the_plan_wall_line_m": 5.209
+    },
+    {
+     "x": 13.75,
+     "wall_top_m": 4.652,
+     "top_of_the_face_y": 21.5,
+     "roof_reaches_the_wall_top_from_y": 21.52,
+     "overlap_m_max": 0.998,
+     "roof_underside_on_the_plan_wall_line_m": 5.276
+    },
+    {
+     "x": 14.0,
+     "wall_top_m": 4.654,
+     "top_of_the_face_y": 21.66,
+     "roof_reaches_the_wall_top_from_y": 21.66,
+     "overlap_m_max": 0.58,
+     "roof_underside_on_the_plan_wall_line_m": 6.101
+    },
+    {
+     "x": 14.25,
+     "wall_top_m": 4.655,
+     "top_of_the_face_y": 21.76,
+     "roof_reaches_the_wall_top_from_y": 21.76,
+     "overlap_m_max": 0.212,
+     "roof_underside_on_the_plan_wall_line_m": 6.15
+    },
+    {
+     "x": 14.5,
+     "wall_top_m": 4.646,
+     "top_of_the_face_y": 21.76,
+     "roof_reaches_the_wall_top_from_y": 21.76,
+     "overlap_m_max": 0.33,
+     "roof_underside_on_the_plan_wall_line_m": 6.181
+    },
+    {
+     "x": 14.75,
+     "wall_top_m": 4.636,
+     "top_of_the_face_y": 21.76,
+     "roof_reaches_the_wall_top_from_y": 21.66,
+     "overlap_m_max": 0.476,
+     "roof_underside_on_the_plan_wall_line_m": 6.281
+    },
+    {
+     "x": 15.0,
+     "wall_top_m": 4.65,
+     "top_of_the_face_y": 21.7,
+     "roof_reaches_the_wall_top_from_y": 21.64,
+     "overlap_m_max": 0.7,
+     "roof_underside_on_the_plan_wall_line_m": 6.342
+    },
+    {
+     "x": 15.25,
+     "wall_top_m": 4.633,
+     "top_of_the_face_y": 21.68,
+     "roof_reaches_the_wall_top_from_y": 21.66,
+     "overlap_m_max": 0.79,
+     "roof_underside_on_the_plan_wall_line_m": 6.423
+    },
+    {
+     "x": 15.5,
+     "wall_top_m": 4.63,
+     "top_of_the_face_y": 21.72,
+     "roof_reaches_the_wall_top_from_y": 21.7,
+     "overlap_m_max": 0.856,
+     "roof_underside_on_the_plan_wall_line_m": 6.465
+    }
+   ]
+  }
+ }
+}

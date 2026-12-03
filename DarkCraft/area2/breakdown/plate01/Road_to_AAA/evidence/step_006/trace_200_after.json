@@ -1,0 +1,9225 @@
+{
+ "what": "The gap test (plate01_views_report.py) counts magenta pixels in captures made with MAGENTA=1 (the viewer's empty background turned magenta: R > 200, G < 70, B > 200), as 8-connected blobs: under 30 px a pinhole, 30 px and over a gap. This tool traces each magenta pixel back into the kit. A float64 ray goes through the pixel's centre, with the viewer's camera for that view, and is tested exactly (Moller-Trumbore) against every triangle of every kit GLB (the eleven structural pieces and the dressing, at their node transforms). Each pixel is then one of:",
+ "kit": "DarkCraft/area2/breakdown/plate01/Map_Pieces/kit",
+ "triangles": 1145942,
+ "pieces": [
+  "P01-C",
+  "P01-DRESSING",
+  "P01-E",
+  "P01-FLOOR",
+  "P01-N",
+  "P01-NE",
+  "P01-NW",
+  "P01-ROOF",
+  "P01-S",
+  "P01-SE",
+  "P01-SW",
+  "P01-W"
+ ],
+ "camera": {
+  "hfov_deg": 97.139,
+  "size": [
+   1280,
+   720
+  ],
+  "near_m": 0.05,
+  "up": "kit +Z"
+ },
+ "pinhole_px_under": 30,
+ "sky_hole": {
+  "kit_json_circle": {
+   "x": 11.76,
+   "y": 11.62,
+   "r": 2.35,
+   "top": 9.27
+  },
+  "roof_openings_m2": [
+   17.606
+  ],
+  "sky_hole_m2": 17.606,
+  "sky_hole_reach_from_kit_json_centre_m": 2.99,
+  "roof_top_m": 9.321,
+  "lid_height_m": 7.58,
+  "lid_rock_ring_at_least_m": 3.38,
+  "lid_m2": 29.45,
+  "roof_columns_crossing_its_surface_an_odd_number_of_times": 0,
+  "how": "the roof sliced horizontally every 2 cm (a point is in rock when a vertical line from it crosses the roof's surface an odd number of times, tested at 2 cm cell centres); the slice whose rock rings the sky hole's centre most thickly is the lid. A ray that hits nothing is sky when it crosses the lid's height inside the ring"
+ },
+ "captures_kit_only": true,
+ "views": {
+  "X001": {
+   "magenta_px": 2162,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 2162,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4847,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X002": {
+   "magenta_px": 26541,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 26541,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 58259,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X003": {
+   "magenta_px": 45896,
+   "blobs": 11,
+   "pinholes": 9,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      250,
+      443
+     ],
+     "hit_m": 10.325,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      252,
+      444
+     ],
+     "hit_m": 10.35,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      231,
+      480
+     ],
+     "hit_m": 10.018,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      279,
+      500
+     ],
+     "hit_m": 10.632,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      209,
+      504
+     ],
+     "hit_m": 9.743,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      206,
+      507
+     ],
+     "hit_m": 9.709,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      209,
+      511
+     ],
+     "hit_m": 9.738,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      226,
+      512
+     ],
+     "hit_m": 9.915,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      210,
+      516
+     ],
+     "hit_m": 9.747,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      191,
+      520
+     ],
+     "hit_m": 9.549,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      174,
+      527
+     ],
+     "hit_m": 9.387,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      264,
+      529
+     ],
+     "hit_m": 10.409,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      307,
+      530
+     ],
+     "hit_m": 11.094,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      213,
+      540
+     ],
+     "hit_m": 9.772,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      217,
+      543
+     ],
+     "hit_m": 9.816,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      217,
+      544
+     ],
+     "hit_m": 9.816,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      218,
+      546
+     ],
+     "hit_m": 9.827,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      272,
+      553
+     ],
+     "hit_m": 10.52,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      323,
+      555
+     ],
+     "hit_m": 11.385,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      218,
+      560
+     ],
+     "hit_m": 9.829,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "2 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 27,
+   "back_px": 0,
+   "between_px": 45869,
+   "between_through_sky_hole_px": 45869,
+   "pairs_tested": 28245,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 5,
+     "at": [
+      223,
+      507
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 5
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       6.3,
+       9.9
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      224,
+      510
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       3.7,
+       9.9
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      222,
+      513
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.5,
+       9.9
+      ]
+     ]
+    },
+    {
+     "px": 3,
+     "at": [
+      206,
+      527
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       9.0,
+       9.69
+      ]
+     ]
+    },
+    {
+     "px": 6,
+     "at": [
+      204,
+      532
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 6
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.5,
+       9.66
+      ]
+     ]
+    },
+    {
+     "px": 3,
+     "at": [
+      201,
+      536
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.0,
+       9.62
+      ]
+     ]
+    },
+    {
+     "px": 21,
+     "at": [
+      190,
+      540
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 21
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       17.2,
+       9.55
+      ],
+      [
+       "P01-ROOF",
+       65.6,
+       14.55
+      ]
+     ]
+    },
+    {
+     "px": 11,
+     "at": [
+      202,
+      541
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 11
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.3,
+       9.63
+      ],
+      [
+       "P01-ROOF",
+       175.7,
+       14.61
+      ]
+     ]
+    },
+    {
+     "px": 10,
+     "at": [
+      200,
+      549
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 10
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       9.1,
+       9.63
+      ],
+      [
+       "P01-ROOF",
+       43.8,
+       14.64
+      ]
+     ]
+    }
+   ]
+  },
+  "X004": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X005": {
+   "magenta_px": 27476,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 27476,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 41077,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X006": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X007": {
+   "magenta_px": 5644,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 5644,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 14909,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X008": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X009": {
+   "magenta_px": 63702,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 63702,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 49089,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X010": {
+   "magenta_px": 33521,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 33521,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 11166,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X011": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X012": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X013": {
+   "magenta_px": 38626,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 38626,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 43472,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 26,
+     "at": [
+      778,
+      33
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 26
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       5.9,
+       5.26
+      ],
+      [
+       "P01-E",
+       10.1,
+       6.03
+      ]
+     ]
+    }
+   ]
+  },
+  "X014": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X015": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X016": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X017": {
+   "magenta_px": 55427,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      772,
+      311
+     ],
+     "hit_m": 6.519,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 1,
+   "back_px": 0,
+   "between_px": 55426,
+   "between_through_sky_hole_px": 54468,
+   "pairs_tested": 28535,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X018": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X019": {
+   "magenta_px": 4822,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      824,
+      181
+     ],
+     "hit_m": 12.077,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 1,
+   "back_px": 0,
+   "between_px": 4821,
+   "between_through_sky_hole_px": 1751,
+   "pairs_tested": 6628,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X020": {
+   "magenta_px": 14274,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 14274,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2992,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X021": {
+   "magenta_px": 127,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 127,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1660,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      1250,
+      153
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       6.1,
+       16.06
+      ],
+      [
+       "P01-NE",
+       9.8,
+       18.28
+      ]
+     ]
+    }
+   ]
+  },
+  "X022": {
+   "magenta_px": 3714,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      901,
+      508
+     ],
+     "hit_m": 12.162,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      864,
+      515
+     ],
+     "hit_m": 11.359,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      896,
+      520
+     ],
+     "hit_m": 11.826,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      872,
+      529
+     ],
+     "hit_m": 11.245,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      870,
+      530
+     ],
+     "hit_m": 11.195,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      893,
+      530
+     ],
+     "hit_m": 11.585,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      860,
+      533
+     ],
+     "hit_m": 10.985,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      872,
+      534
+     ],
+     "hit_m": 11.16,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      887,
+      535
+     ],
+     "hit_m": 11.392,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      861,
+      536
+     ],
+     "hit_m": 10.952,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      873,
+      536
+     ],
+     "hit_m": 11.143,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      883,
+      536
+     ],
+     "hit_m": 11.332,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      886,
+      537
+     ],
+     "hit_m": 11.341,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 13,
+   "back_px": 0,
+   "between_px": 3701,
+   "between_through_sky_hole_px": 3701,
+   "pairs_tested": 7976,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      867,
+      520
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.6,
+       11.35
+      ],
+      [
+       "P01-ROOF",
+       85.5,
+       8.99
+      ]
+     ]
+    }
+   ]
+  },
+  "X023": {
+   "magenta_px": 9185,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 9185,
+   "between_through_sky_hole_px": 5169,
+   "pairs_tested": 57156,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X024": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X025": {
+   "magenta_px": 9780,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 9780,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 7017,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X026": {
+   "magenta_px": 17939,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 17939,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 30309,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X027": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X028": {
+   "magenta_px": 107284,
+   "blobs": 14,
+   "pinholes": 11,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 199,
+   "check_px_inside_a_surface": 198,
+   "check_misses": [
+    {
+     "px": [
+      1144,
+      356
+     ],
+     "ray": "between",
+     "nearest_edges_px": [
+      [
+       "P01-DRESSING",
+       0.01
+      ]
+     ]
+    }
+   ],
+   "edge_examples": [
+    {
+     "px": [
+      1125,
+      322
+     ],
+     "hit_m": 9.082,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1084,
+      325
+     ],
+     "hit_m": 8.903,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1169,
+      325
+     ],
+     "hit_m": 9.143,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1071,
+      326
+     ],
+     "hit_m": 8.848,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1170,
+      327
+     ],
+     "hit_m": 9.101,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1084,
+      328
+     ],
+     "hit_m": 8.835,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1182,
+      328
+     ],
+     "hit_m": 9.116,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      1081,
+      329
+     ],
+     "hit_m": 8.804,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1140,
+      329
+     ],
+     "hit_m": 8.966,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1146,
+      329
+     ],
+     "hit_m": 8.984,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1067,
+      330
+     ],
+     "hit_m": 8.747,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1129,
+      330
+     ],
+     "hit_m": 8.912,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1171,
+      331
+     ],
+     "hit_m": 9.016,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1194,
+      335
+     ],
+     "hit_m": 9.003,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      1110,
+      339
+     ],
+     "hit_m": 8.664,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1188,
+      339
+     ],
+     "hit_m": 8.9,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1087,
+      340
+     ],
+     "hit_m": 8.58,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1155,
+      340
+     ],
+     "hit_m": 8.775,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1156,
+      340
+     ],
+     "hit_m": 8.778,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1132,
+      348
+     ],
+     "hit_m": 8.543,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 63,
+   "back_px": 0,
+   "between_px": 107221,
+   "between_through_sky_hole_px": 105001,
+   "pairs_tested": 54014,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 7,
+     "at": [
+      1170,
+      346
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 7
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.0,
+       8.7
+      ]
+     ]
+    },
+    {
+     "px": 3,
+     "at": [
+      917,
+      385
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.8,
+       7.34
+      ]
+     ]
+    },
+    {
+     "px": 3,
+     "at": [
+      922,
+      385
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.6,
+       7.35
+      ]
+     ]
+    },
+    {
+     "px": 24,
+     "at": [
+      921,
+      389
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 24
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       11.1,
+       7.33
+      ]
+     ]
+    },
+    {
+     "px": 8,
+     "at": [
+      933,
+      403
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 8
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.6,
+       7.07
+      ]
+     ]
+    },
+    {
+     "px": 3,
+     "at": [
+      938,
+      408
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       0.6,
+       7.04
+      ]
+     ]
+    },
+    {
+     "px": 9,
+     "at": [
+      945,
+      409
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 9
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.0,
+       7.05
+      ]
+     ]
+    },
+    {
+     "px": 24,
+     "at": [
+      936,
+      418
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 24
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       9.3,
+       6.86
+      ]
+     ]
+    },
+    {
+     "px": 12,
+     "at": [
+      944,
+      423
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 12
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       3.0,
+       6.84
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      951,
+      427
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       0.1,
+       6.8
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      266,
+      671
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       5.3,
+       10.68
+      ],
+      [
+       "P01-NE",
+       10.6,
+       12.29
+      ]
+     ]
+    }
+   ]
+  },
+  "X029": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X030": {
+   "magenta_px": 57923,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 57923,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 31090,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X031": {
+   "magenta_px": 6444,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 6444,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 23718,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X032": {
+   "magenta_px": 7739,
+   "blobs": 7,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      124,
+      0
+     ],
+     "hit_m": 7.519,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      155,
+      0
+     ],
+     "hit_m": 7.55,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      121,
+      3
+     ],
+     "hit_m": 7.494,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      99,
+      9
+     ],
+     "hit_m": 7.434,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      94,
+      16
+     ],
+     "hit_m": 7.381,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      123,
+      19
+     ],
+     "hit_m": 7.376,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      93,
+      21
+     ],
+     "hit_m": 7.345,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      148,
+      32
+     ],
+     "hit_m": 7.298,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 8,
+   "back_px": 0,
+   "between_px": 7731,
+   "between_through_sky_hole_px": 7731,
+   "pairs_tested": 9299,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X033": {
+   "magenta_px": 3030,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 3030,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 6128,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X034": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X035": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X036": {
+   "magenta_px": 13888,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 13888,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 13379,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X037": {
+   "magenta_px": 13090,
+   "blobs": 3,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 13090,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 14768,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X038": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X039": {
+   "magenta_px": 26447,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 26447,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 7141,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X040": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X041": {
+   "magenta_px": 5517,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 5517,
+   "between_through_sky_hole_px": 1844,
+   "pairs_tested": 16333,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X042": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X043": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X044": {
+   "magenta_px": 716,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 716,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2128,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X045": {
+   "magenta_px": 25843,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      130,
+      172
+     ],
+     "hit_m": 9.283,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      11,
+      178
+     ],
+     "hit_m": 9.058,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      152,
+      192
+     ],
+     "hit_m": 9.103,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      112,
+      201
+     ],
+     "hit_m": 8.94,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 4,
+   "back_px": 0,
+   "between_px": 25839,
+   "between_through_sky_hole_px": 21544,
+   "pairs_tested": 30095,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X046": {
+   "magenta_px": 53213,
+   "blobs": 3,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      209,
+      326
+     ],
+     "hit_m": 11.292,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      246,
+      369
+     ],
+     "hit_m": 10.862,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      313,
+      371
+     ],
+     "hit_m": 10.998,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      314,
+      372
+     ],
+     "hit_m": 10.989,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      287,
+      399
+     ],
+     "hit_m": 10.633,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      390,
+      405
+     ],
+     "hit_m": 10.923,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      335,
+      408
+     ],
+     "hit_m": 10.671,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      370,
+      409
+     ],
+     "hit_m": 10.79,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      395,
+      410
+     ],
+     "hit_m": 10.894,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      406,
+      411
+     ],
+     "hit_m": 10.94,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      387,
+      416
+     ],
+     "hit_m": 10.792,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      401,
+      418
+     ],
+     "hit_m": 10.839,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      402,
+      420
+     ],
+     "hit_m": 10.824,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      396,
+      423
+     ],
+     "hit_m": 10.763,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      398,
+      426
+     ],
+     "hit_m": 10.743,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      384,
+      427
+     ],
+     "hit_m": 10.668,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      363,
+      428
+     ],
+     "hit_m": 10.574,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      395,
+      429
+     ],
+     "hit_m": 10.699,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      368,
+      430
+     ],
+     "hit_m": 10.574,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      405,
+      431
+     ],
+     "hit_m": 10.728,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 31,
+   "back_px": 0,
+   "between_px": 53182,
+   "between_through_sky_hole_px": 43924,
+   "pairs_tested": 29069,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 3,
+     "at": [
+      386,
+      440
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       9.2,
+       10.56
+      ]
+     ]
+    }
+   ]
+  },
+  "X047": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X048": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X049": {
+   "magenta_px": 112714,
+   "blobs": 7,
+   "pinholes": 3,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      61,
+      138
+     ],
+     "hit_m": 9.724,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      72,
+      164
+     ],
+     "hit_m": 9.279,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      163,
+      171
+     ],
+     "hit_m": 9.21,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      136,
+      191
+     ],
+     "hit_m": 8.859,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      213,
+      194
+     ],
+     "hit_m": 8.862,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      100,
+      212
+     ],
+     "hit_m": 8.542,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      160,
+      216
+     ],
+     "hit_m": 8.481,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      276,
+      238
+     ],
+     "hit_m": 8.222,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      321,
+      252
+     ],
+     "hit_m": 8.072,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      276,
+      257
+     ],
+     "hit_m": 7.943,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      284,
+      259
+     ],
+     "hit_m": 7.922,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      279,
+      264
+     ],
+     "hit_m": 7.848,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      338,
+      267
+     ],
+     "hit_m": 7.876,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      352,
+      269
+     ],
+     "hit_m": 7.873,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      259,
+      271
+     ],
+     "hit_m": 7.742,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      333,
+      271
+     ],
+     "hit_m": 7.812,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      337,
+      275
+     ],
+     "hit_m": 7.762,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      298,
+      277
+     ],
+     "hit_m": 7.687,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      370,
+      277
+     ],
+     "hit_m": 7.793,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      325,
+      278
+     ],
+     "hit_m": 7.704,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 35,
+   "back_px": 0,
+   "between_px": 112679,
+   "between_through_sky_hole_px": 108371,
+   "pairs_tested": 62954,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 5,
+     "at": [
+      311,
+      272
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 5
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       7.5,
+       7.75
+      ]
+     ]
+    },
+    {
+     "px": 20,
+     "at": [
+      317,
+      340
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 20
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.8,
+       6.97
+      ]
+     ]
+    },
+    {
+     "px": 23,
+     "at": [
+      292,
+      345
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 23
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       21.8,
+       6.92
+      ],
+      [
+       "P01-ROOF",
+       43.1,
+       11.92
+      ]
+     ]
+    }
+   ]
+  },
+  "X050": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X051": {
+   "magenta_px": 31,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 31,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 253,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X052": {
+   "magenta_px": 5833,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 5833,
+   "between_through_sky_hole_px": 3637,
+   "pairs_tested": 5938,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X053": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X054": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X055": {
+   "magenta_px": 1187,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 1187,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 8897,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      1070,
+      224
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-NE",
+       6.7,
+       13.33
+      ],
+      [
+       "P01-ROOF",
+       10.6,
+       11.61
+      ]
+     ]
+    }
+   ]
+  },
+  "X056": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X057": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X058": {
+   "magenta_px": 11938,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      708,
+      453
+     ],
+     "hit_m": 10.232,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 1,
+   "back_px": 0,
+   "between_px": 11937,
+   "between_through_sky_hole_px": 11441,
+   "pairs_tested": 13281,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X059": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X060": {
+   "magenta_px": 37704,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 37704,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 15301,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X061": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X062": {
+   "magenta_px": 10029,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 10029,
+   "between_through_sky_hole_px": 9513,
+   "pairs_tested": 8378,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X063": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X064": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X065": {
+   "magenta_px": 18809,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      181,
+      422
+     ],
+     "hit_m": 9.164,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      208,
+      422
+     ],
+     "hit_m": 9.486,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      208,
+      423
+     ],
+     "hit_m": 9.486,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      171,
+      431
+     ],
+     "hit_m": 9.054,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      172,
+      440
+     ],
+     "hit_m": 9.066,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      195,
+      440
+     ],
+     "hit_m": 9.325,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      195,
+      442
+     ],
+     "hit_m": 9.325,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      170,
+      443
+     ],
+     "hit_m": 9.045,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      187,
+      443
+     ],
+     "hit_m": 9.232,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      188,
+      444
+     ],
+     "hit_m": 9.243,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      175,
+      445
+     ],
+     "hit_m": 9.099,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      199,
+      446
+     ],
+     "hit_m": 9.374,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      204,
+      449
+     ],
+     "hit_m": 9.437,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      201,
+      451
+     ],
+     "hit_m": 9.4,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      227,
+      456
+     ],
+     "hit_m": 9.746,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      198,
+      462
+     ],
+     "hit_m": 9.368,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      254,
+      463
+     ],
+     "hit_m": 10.162,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      179,
+      464
+     ],
+     "hit_m": 9.149,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      226,
+      465
+     ],
+     "hit_m": 9.736,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      201,
+      470
+     ],
+     "hit_m": 9.409,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 24,
+   "back_px": 0,
+   "between_px": 18785,
+   "between_through_sky_hole_px": 18785,
+   "pairs_tested": 19673,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 8,
+     "at": [
+      175,
+      463
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 8
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       9.6,
+       9.09
+      ],
+      [
+       "P01-ROOF",
+       41.6,
+       12.17
+      ]
+     ]
+    }
+   ]
+  },
+  "X066": {
+   "magenta_px": 1083,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 1083,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2841,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X067": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X068": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X069": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X070": {
+   "magenta_px": 44160,
+   "blobs": 4,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      654,
+      123
+     ],
+     "hit_m": 9.616,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      660,
+      133
+     ],
+     "hit_m": 9.432,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      673,
+      133
+     ],
+     "hit_m": 9.291,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      674,
+      133
+     ],
+     "hit_m": 9.28,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      627,
+      134
+     ],
+     "hit_m": 9.821,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      649,
+      134
+     ],
+     "hit_m": 9.548,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      677,
+      135
+     ],
+     "hit_m": 9.227,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      650,
+      137
+     ],
+     "hit_m": 9.502,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      662,
+      137
+     ],
+     "hit_m": 9.366,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      662,
+      139
+     ],
+     "hit_m": 9.344,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      662,
+      141
+     ],
+     "hit_m": 9.322,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      630,
+      142
+     ],
+     "hit_m": 9.689,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      629,
+      143
+     ],
+     "hit_m": 9.69,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      647,
+      144
+     ],
+     "hit_m": 9.459,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      645,
+      146
+     ],
+     "hit_m": 9.46,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      671,
+      146
+     ],
+     "hit_m": 9.172,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      555,
+      147
+     ],
+     "hit_m": 10.749,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      622,
+      149
+     ],
+     "hit_m": 9.711,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      594,
+      151
+     ],
+     "hit_m": 10.074,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      619,
+      151
+     ],
+     "hit_m": 9.728,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 41,
+   "back_px": 0,
+   "between_px": 44119,
+   "between_through_sky_hole_px": 43418,
+   "pairs_tested": 23058,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      537,
+      175
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.1,
+       10.72
+      ],
+      [
+       "P01-ROOF",
+       11.4,
+       13.11
+      ]
+     ]
+    }
+   ]
+  },
+  "X071": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X072": {
+   "magenta_px": 395,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 395,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 784,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X073": {
+   "magenta_px": 3208,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 3208,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3090,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X074": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X075": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X076": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X077": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X078": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X079": {
+   "magenta_px": 4321,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 4321,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3124,
+   "triangles_crossing_near_plane": 2,
+   "pinhole_list": []
+  },
+  "X080": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X081": {
+   "magenta_px": 19392,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 19392,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 8299,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X082": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X083": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X084": {
+   "magenta_px": 9881,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 9881,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 10175,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X085": {
+   "magenta_px": 74,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 74,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1359,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X086": {
+   "magenta_px": 41932,
+   "blobs": 5,
+   "pinholes": 3,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      29,
+      45
+     ],
+     "hit_m": 11.542,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      30,
+      46
+     ],
+     "hit_m": 11.54,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      55,
+      104
+     ],
+     "hit_m": 11.27,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      68,
+      105
+     ],
+     "hit_m": 11.333,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      86,
+      106
+     ],
+     "hit_m": 11.429,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      81,
+      120
+     ],
+     "hit_m": 11.304,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      57,
+      121
+     ],
+     "hit_m": 11.169,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      111,
+      121
+     ],
+     "hit_m": 11.477,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      84,
+      124
+     ],
+     "hit_m": 11.294,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      41,
+      127
+     ],
+     "hit_m": 11.054,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      92,
+      128
+     ],
+     "hit_m": 11.313,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      46,
+      131
+     ],
+     "hit_m": 11.053,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      105,
+      132
+     ],
+     "hit_m": 11.364,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      98,
+      140
+     ],
+     "hit_m": 11.269,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      95,
+      141
+     ],
+     "hit_m": 11.245,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      116,
+      145
+     ],
+     "hit_m": 11.343,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      121,
+      153
+     ],
+     "hit_m": 11.321,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      119,
+      155
+     ],
+     "hit_m": 11.295,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      107,
+      159
+     ],
+     "hit_m": 11.198,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 19,
+   "back_px": 0,
+   "between_px": 41913,
+   "between_through_sky_hole_px": 35598,
+   "pairs_tested": 30643,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      1043,
+      196
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-NW",
+       2.7,
+       4.5
+      ],
+      [
+       "P01-W",
+       4.6,
+       6.95
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      1044,
+      199
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-NW",
+       2.4,
+       4.5
+      ],
+      [
+       "P01-W",
+       4.2,
+       6.93
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      1045,
+      202
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-NW",
+       2.2,
+       4.5
+      ],
+      [
+       "P01-W",
+       3.3,
+       6.9
+      ]
+     ]
+    }
+   ]
+  },
+  "X087": {
+   "magenta_px": 35900,
+   "blobs": 9,
+   "pinholes": 5,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      622,
+      9
+     ],
+     "hit_m": 5.872,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      585,
+      12
+     ],
+     "hit_m": 6.36,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      655,
+      14
+     ],
+     "hit_m": 5.411,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      679,
+      14
+     ],
+     "hit_m": 5.167,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      592,
+      18
+     ],
+     "hit_m": 6.155,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      679,
+      20
+     ],
+     "hit_m": 5.097,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      590,
+      21
+     ],
+     "hit_m": 6.138,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      580,
+      24
+     ],
+     "hit_m": 6.243,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      581,
+      24
+     ],
+     "hit_m": 6.228,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      589,
+      41
+     ],
+     "hit_m": 5.853,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      605,
+      51
+     ],
+     "hit_m": 5.508,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      607,
+      65
+     ],
+     "hit_m": 5.308,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 12,
+   "back_px": 0,
+   "between_px": 35888,
+   "between_through_sky_hole_px": 27120,
+   "pairs_tested": 27988,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 2,
+     "at": [
+      602,
+      2
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.9,
+       6.28
+      ]
+     ]
+    },
+    {
+     "px": 4,
+     "at": [
+      598,
+      4
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 4
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       6.4,
+       6.32
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      602,
+      4
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       3.4,
+       6.22
+      ]
+     ]
+    },
+    {
+     "px": 24,
+     "at": [
+      590,
+      46
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 24
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       7.7,
+       5.74
+      ],
+      [
+       "P01-ROOF",
+       77.2,
+       8.69
+      ]
+     ]
+    },
+    {
+     "px": 9,
+     "at": [
+      592,
+      51
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 9
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.4,
+       5.66
+      ],
+      [
+       "P01-ROOF",
+       51.2,
+       8.72
+      ]
+     ]
+    }
+   ]
+  },
+  "X088": {
+   "magenta_px": 7733,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 7733,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 5198,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X089": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X090": {
+   "magenta_px": 4807,
+   "blobs": 4,
+   "pinholes": 2,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 4807,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 9369,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 2,
+     "at": [
+      450,
+      281
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       6.7,
+       6.4
+      ],
+      [
+       "P01-SW",
+       8.0,
+       7.37
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      453,
+      282
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-SW",
+       5.5,
+       7.37
+      ],
+      [
+       "P01-ROOF",
+       6.9,
+       6.4
+      ]
+     ]
+    }
+   ]
+  },
+  "X091": {
+   "magenta_px": 1482,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 1482,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2754,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X092": {
+   "magenta_px": 6649,
+   "blobs": 4,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      804,
+      5
+     ],
+     "hit_m": 7.192,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      804,
+      6
+     ],
+     "hit_m": 7.186,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      851,
+      8
+     ],
+     "hit_m": 6.045,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      802,
+      13
+     ],
+     "hit_m": 7.203,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      819,
+      13
+     ],
+     "hit_m": 6.735,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      845,
+      14
+     ],
+     "hit_m": 6.101,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      754,
+      26
+     ],
+     "hit_m": 8.942,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      756,
+      27
+     ],
+     "hit_m": 8.838,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      792,
+      38
+     ],
+     "hit_m": 7.357,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 9,
+   "back_px": 0,
+   "between_px": 6640,
+   "between_through_sky_hole_px": 6317,
+   "pairs_tested": 10005,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      794,
+      26
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.9,
+       7.38
+      ]
+     ]
+    }
+   ]
+  },
+  "X093": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X094": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X095": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X096": {
+   "magenta_px": 22330,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 22330,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4546,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X097": {
+   "magenta_px": 754,
+   "blobs": 3,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 754,
+   "between_through_sky_hole_px": 92,
+   "pairs_tested": 2019,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X098": {
+   "magenta_px": 13575,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 13575,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4616,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 5,
+     "at": [
+      7,
+      120
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 5
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-W",
+       2.6,
+       4.5
+      ],
+      [
+       "P01-NW",
+       5.5,
+       6.18
+      ]
+     ]
+    }
+   ]
+  },
+  "X099": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X100": {
+   "magenta_px": 15584,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 15584,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 9104,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X101": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X102": {
+   "magenta_px": 10987,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 10987,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3944,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X103": {
+   "magenta_px": 40696,
+   "blobs": 5,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 40696,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 15100,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X104": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X105": {
+   "magenta_px": 31842,
+   "blobs": 3,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      216,
+      8
+     ],
+     "hit_m": 9.125,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      356,
+      12
+     ],
+     "hit_m": 9.242,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      372,
+      26
+     ],
+     "hit_m": 9.117,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      282,
+      37
+     ],
+     "hit_m": 8.867,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      442,
+      38
+     ],
+     "hit_m": 9.183,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      353,
+      43
+     ],
+     "hit_m": 8.891,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      358,
+      44
+     ],
+     "hit_m": 8.889,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      397,
+      51
+     ],
+     "hit_m": 8.942,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      311,
+      52
+     ],
+     "hit_m": 8.742,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      401,
+      58
+     ],
+     "hit_m": 8.83,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      396,
+      59
+     ],
+     "hit_m": 8.807,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 11,
+   "back_px": 0,
+   "between_px": 31831,
+   "between_through_sky_hole_px": 14364,
+   "pairs_tested": 29537,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X106": {
+   "magenta_px": 35675,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      833,
+      0
+     ],
+     "hit_m": 5.679,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      790,
+      1
+     ],
+     "hit_m": 7.869,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      813,
+      3
+     ],
+     "hit_m": 6.502,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      808,
+      9
+     ],
+     "hit_m": 6.735,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      788,
+      10
+     ],
+     "hit_m": 8.102,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      784,
+      15
+     ],
+     "hit_m": 8.282,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      789,
+      17
+     ],
+     "hit_m": 7.889,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      784,
+      31
+     ],
+     "hit_m": 8.237,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      828,
+      31
+     ],
+     "hit_m": 5.776,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      782,
+      32
+     ],
+     "hit_m": 8.394,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      814,
+      35
+     ],
+     "hit_m": 6.363,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      782,
+      38
+     ],
+     "hit_m": 8.375,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      782,
+      39
+     ],
+     "hit_m": 8.372,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      811,
+      39
+     ],
+     "hit_m": 6.494,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      784,
+      41
+     ],
+     "hit_m": 8.2,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      797,
+      43
+     ],
+     "hit_m": 7.265,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      797,
+      44
+     ],
+     "hit_m": 7.262,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      792,
+      46
+     ],
+     "hit_m": 7.586,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      810,
+      52
+     ],
+     "hit_m": 6.508,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      810,
+      53
+     ],
+     "hit_m": 6.506,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 30,
+   "back_px": 0,
+   "between_px": 35645,
+   "between_through_sky_hole_px": 18049,
+   "pairs_tested": 23746,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X107": {
+   "magenta_px": 272,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 272,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 901,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X108": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X109": {
+   "magenta_px": 29,
+   "blobs": 1,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 29,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 258,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 29,
+     "at": [
+      2,
+      526
+     ],
+     "touches_frame_edge": true,
+     "pixels": {
+      "between": 29
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-NW",
+       23.8,
+       20.16
+      ],
+      [
+       "P01-ROOF",
+       40.6,
+       22.0
+      ]
+     ]
+    }
+   ]
+  },
+  "X110": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X111": {
+   "magenta_px": 154,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 154,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 571,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X112": {
+   "magenta_px": 1930,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 1930,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4184,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      733,
+      225
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       16.5,
+       16.26
+      ],
+      [
+       "P01-NE",
+       17.1,
+       18.79
+      ]
+     ]
+    }
+   ]
+  },
+  "X113": {
+   "magenta_px": 58783,
+   "blobs": 14,
+   "pinholes": 13,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      479,
+      485
+     ],
+     "hit_m": 7.38,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      477,
+      494
+     ],
+     "hit_m": 7.307,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      477,
+      498
+     ],
+     "hit_m": 7.31,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      482,
+      503
+     ],
+     "hit_m": 7.387,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      493,
+      504
+     ],
+     "hit_m": 7.818,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      479,
+      507
+     ],
+     "hit_m": 7.369,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      477,
+      510
+     ],
+     "hit_m": 7.304,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      454,
+      511
+     ],
+     "hit_m": 6.661,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      454,
+      512
+     ],
+     "hit_m": 6.661,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      451,
+      518
+     ],
+     "hit_m": 6.587,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      456,
+      518
+     ],
+     "hit_m": 6.712,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      460,
+      525
+     ],
+     "hit_m": 6.816,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      444,
+      532
+     ],
+     "hit_m": 6.426,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      505,
+      532
+     ],
+     "hit_m": 8.297,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      443,
+      534
+     ],
+     "hit_m": 6.404,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      506,
+      535
+     ],
+     "hit_m": 8.345,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      457,
+      536
+     ],
+     "hit_m": 6.74,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      476,
+      537
+     ],
+     "hit_m": 7.271,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      430,
+      547
+     ],
+     "hit_m": 6.134,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      470,
+      555
+     ],
+     "hit_m": 7.059,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 51,
+   "back_px": 0,
+   "between_px": 58732,
+   "between_through_sky_hole_px": 58732,
+   "pairs_tested": 34928,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      479,
+      501
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.1,
+       7.38
+      ]
+     ]
+    },
+    {
+     "px": 16,
+     "at": [
+      454,
+      532
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 16
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.0,
+       6.61
+      ]
+     ]
+    },
+    {
+     "px": 3,
+     "at": [
+      454,
+      539
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.6,
+       6.68
+      ]
+     ]
+    },
+    {
+     "px": 19,
+     "at": [
+      450,
+      545
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 19
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.4,
+       6.5
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      456,
+      541
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.2,
+       6.7
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      468,
+      544
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.0,
+       7.04
+      ]
+     ]
+    },
+    {
+     "px": 12,
+     "at": [
+      445,
+      557
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 12
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       0.6,
+       6.49
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      452,
+      555
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.6,
+       6.62
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      452,
+      559
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.3,
+       6.61
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      452,
+      564
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.9,
+       6.64
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      443,
+      565
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       3.6,
+       6.43
+      ]
+     ]
+    },
+    {
+     "px": 3,
+     "at": [
+      443,
+      568
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.4,
+       6.44
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      451,
+      568
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.5,
+       6.6
+      ]
+     ]
+    }
+   ]
+  },
+  "X114": {
+   "magenta_px": 70564,
+   "blobs": 4,
+   "pinholes": 3,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      1279,
+      353
+     ],
+     "hit_m": 10.824,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1236,
+      355
+     ],
+     "hit_m": 10.872,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1274,
+      359
+     ],
+     "hit_m": 10.768,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      1279,
+      359
+     ],
+     "hit_m": 10.762,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1262,
+      364
+     ],
+     "hit_m": 10.734,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1263,
+      364
+     ],
+     "hit_m": 10.732,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1267,
+      364
+     ],
+     "hit_m": 10.727,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "3 of 8"
+    },
+    {
+     "px": [
+      1159,
+      368
+     ],
+     "hit_m": 10.899,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      1160,
+      368
+     ],
+     "hit_m": 10.897,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1259,
+      374
+     ],
+     "hit_m": 10.634,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1231,
+      376
+     ],
+     "hit_m": 10.658,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      1131,
+      397
+     ],
+     "hit_m": 10.652,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1200,
+      405
+     ],
+     "hit_m": 10.421,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      1165,
+      437
+     ],
+     "hit_m": 10.186,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1147,
+      438
+     ],
+     "hit_m": 10.211,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1079,
+      449
+     ],
+     "hit_m": 10.277,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1101,
+      467
+     ],
+     "hit_m": 10.059,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1076,
+      471
+     ],
+     "hit_m": 10.089,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1068,
+      497
+     ],
+     "hit_m": 9.901,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 19,
+   "back_px": 0,
+   "between_px": 70545,
+   "between_through_sky_hole_px": 70545,
+   "pairs_tested": 38141,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 7,
+     "at": [
+      1069,
+      485
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 7
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       14.8,
+       10.0
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      1074,
+      484
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       6.0,
+       9.98
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      1076,
+      486
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       7.4,
+       9.96
+      ]
+     ]
+    }
+   ]
+  },
+  "X115": {
+   "magenta_px": 10811,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 10811,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3152,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X116": {
+   "magenta_px": 2567,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 2567,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 5292,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X117": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X118": {
+   "magenta_px": 9087,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 9087,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 8455,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X119": {
+   "magenta_px": 75571,
+   "blobs": 8,
+   "pinholes": 5,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      154,
+      143
+     ],
+     "hit_m": 9.928,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      121,
+      182
+     ],
+     "hit_m": 9.421,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      115,
+      204
+     ],
+     "hit_m": 9.23,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      117,
+      204
+     ],
+     "hit_m": 9.238,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      181,
+      207
+     ],
+     "hit_m": 9.529,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      125,
+      216
+     ],
+     "hit_m": 9.187,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      126,
+      217
+     ],
+     "hit_m": 9.183,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      216,
+      220
+     ],
+     "hit_m": 9.633,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      217,
+      221
+     ],
+     "hit_m": 9.631,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      276,
+      233
+     ],
+     "hit_m": 9.959,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      150,
+      236
+     ],
+     "hit_m": 9.155,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      240,
+      257
+     ],
+     "hit_m": 9.49,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      319,
+      263
+     ],
+     "hit_m": 10.069,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      326,
+      279
+     ],
+     "hit_m": 9.993,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      330,
+      281
+     ],
+     "hit_m": 10.014,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      350,
+      289
+     ],
+     "hit_m": 10.148,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      321,
+      311
+     ],
+     "hit_m": 9.686,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      322,
+      311
+     ],
+     "hit_m": 9.694,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      357,
+      311
+     ],
+     "hit_m": 10.031,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      324,
+      314
+     ],
+     "hit_m": 9.689,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 30,
+   "back_px": 0,
+   "between_px": 75541,
+   "between_through_sky_hole_px": 74030,
+   "pairs_tested": 47900,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 9,
+     "at": [
+      140,
+      208
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 9
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       11.1,
+       9.3
+      ]
+     ]
+    },
+    {
+     "px": 4,
+     "at": [
+      145,
+      212
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 4
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.2,
+       9.3
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      144,
+      214
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       6.6,
+       9.29
+      ],
+      [
+       "P01-ROOF",
+       355.9,
+       13.14
+      ]
+     ]
+    },
+    {
+     "px": 9,
+     "at": [
+      132,
+      228
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 9
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       10.6,
+       9.14
+      ],
+      [
+       "P01-ROOF",
+       27.3,
+       13.07
+      ]
+     ]
+    },
+    {
+     "px": 4,
+     "at": [
+      346,
+      330
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 4
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       11.4,
+       9.76
+      ]
+     ]
+    }
+   ]
+  },
+  "X120": {
+   "magenta_px": 87200,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 87200,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 46119,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X121": {
+   "magenta_px": 109986,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 199,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [
+    {
+     "px": [
+      1086,
+      565
+     ],
+     "ray": "between",
+     "nearest_edges_px": [
+      [
+       "P01-SE",
+       0.03
+      ]
+     ]
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 109986,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 58727,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X122": {
+   "magenta_px": 796,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 796,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2411,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X123": {
+   "magenta_px": 4985,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 4985,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3373,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X124": {
+   "magenta_px": 27640,
+   "blobs": 3,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 27640,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 26235,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X125": {
+   "magenta_px": 2938,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 2938,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 5961,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X126": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X127": {
+   "magenta_px": 77,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 77,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 709,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X128": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X129": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X130": {
+   "magenta_px": 4455,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      38,
+      404
+     ],
+     "hit_m": 10.134,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 1,
+   "back_px": 0,
+   "between_px": 4454,
+   "between_through_sky_hole_px": 4454,
+   "pairs_tested": 5990,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X131": {
+   "magenta_px": 1887,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 1887,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1651,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X132": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X133": {
+   "magenta_px": 2846,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 2846,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 6309,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 3,
+     "at": [
+      781,
+      6
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       5.4,
+       10.03
+      ],
+      [
+       "P01-E",
+       12.3,
+       12.05
+      ]
+     ]
+    }
+   ]
+  },
+  "X134": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X135": {
+   "magenta_px": 9508,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 9508,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 9126,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X136": {
+   "magenta_px": 33753,
+   "blobs": 4,
+   "pinholes": 2,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      682,
+      2
+     ],
+     "hit_m": 6.119,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      769,
+      3
+     ],
+     "hit_m": 8.523,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      748,
+      4
+     ],
+     "hit_m": 7.767,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      763,
+      4
+     ],
+     "hit_m": 8.284,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      754,
+      5
+     ],
+     "hit_m": 7.955,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      768,
+      5
+     ],
+     "hit_m": 8.459,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      769,
+      5
+     ],
+     "hit_m": 8.498,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      764,
+      7
+     ],
+     "hit_m": 8.284,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      769,
+      8
+     ],
+     "hit_m": 8.46,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      765,
+      9
+     ],
+     "hit_m": 8.297,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      775,
+      9
+     ],
+     "hit_m": 8.684,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      775,
+      12
+     ],
+     "hit_m": 8.646,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      778,
+      18
+     ],
+     "hit_m": 8.69,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      717,
+      19
+     ],
+     "hit_m": 6.743,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      753,
+      19
+     ],
+     "hit_m": 7.764,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      773,
+      20
+     ],
+     "hit_m": 8.465,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      751,
+      21
+     ],
+     "hit_m": 7.677,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      773,
+      23
+     ],
+     "hit_m": 8.428,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      778,
+      25
+     ],
+     "hit_m": 8.6,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      778,
+      26
+     ],
+     "hit_m": 8.588,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 26,
+   "back_px": 0,
+   "between_px": 33727,
+   "between_through_sky_hole_px": 10111,
+   "pairs_tested": 22460,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      767,
+      22
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.5,
+       8.23
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      730,
+      48
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.2,
+       6.84
+      ],
+      [
+       "P01-ROOF",
+       9.0,
+       11.19
+      ]
+     ]
+    }
+   ]
+  },
+  "X137": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X138": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X139": {
+   "magenta_px": 90524,
+   "blobs": 7,
+   "pinholes": 4,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      444,
+      226
+     ],
+     "hit_m": 6.596,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      422,
+      229
+     ],
+     "hit_m": 7.18,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      433,
+      229
+     ],
+     "hit_m": 6.809,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      432,
+      230
+     ],
+     "hit_m": 6.795,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      428,
+      231
+     ],
+     "hit_m": 6.88,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      427,
+      236
+     ],
+     "hit_m": 6.682,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      426,
+      237
+     ],
+     "hit_m": 6.669,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      411,
+      240
+     ],
+     "hit_m": 7.025,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      405,
+      243
+     ],
+     "hit_m": 7.088,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      411,
+      243
+     ],
+     "hit_m": 6.882,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      409,
+      244
+     ],
+     "hit_m": 6.902,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      401,
+      245
+     ],
+     "hit_m": 7.13,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      407,
+      246
+     ],
+     "hit_m": 6.869,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      415,
+      246
+     ],
+     "hit_m": 6.617,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      414,
+      247
+     ],
+     "hit_m": 6.604,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      416,
+      247
+     ],
+     "hit_m": 6.543,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      387,
+      248
+     ],
+     "hit_m": 7.497,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      413,
+      248
+     ],
+     "hit_m": 6.592,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      373,
+      249
+     ],
+     "hit_m": 8.023,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      410,
+      249
+     ],
+     "hit_m": 6.642,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "3 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 92,
+   "back_px": 0,
+   "between_px": 90432,
+   "between_through_sky_hole_px": 88330,
+   "pairs_tested": 52151,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      405,
+      258
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.6,
+       6.41
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      394,
+      288
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.2,
+       5.66
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      377,
+      293
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.5,
+       5.89
+      ]
+     ]
+    },
+    {
+     "px": 4,
+     "at": [
+      344,
+      304
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 4
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       3.0,
+       6.25
+      ]
+     ]
+    }
+   ]
+  },
+  "X140": {
+   "magenta_px": 4963,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 4963,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4683,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X141": {
+   "magenta_px": 25925,
+   "blobs": 4,
+   "pinholes": 2,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      519,
+      496
+     ],
+     "hit_m": 9.564,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      486,
+      508
+     ],
+     "hit_m": 10.002,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      549,
+      508
+     ],
+     "hit_m": 8.842,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      549,
+      509
+     ],
+     "hit_m": 8.827,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      516,
+      511
+     ],
+     "hit_m": 9.357,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      514,
+      512
+     ],
+     "hit_m": 9.377,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      549,
+      525
+     ],
+     "hit_m": 8.599,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      545,
+      527
+     ],
+     "hit_m": 8.631,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      549,
+      528
+     ],
+     "hit_m": 8.558,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      555,
+      531
+     ],
+     "hit_m": 8.432,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      552,
+      535
+     ],
+     "hit_m": 8.423,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      487,
+      538
+     ],
+     "hit_m": 9.448,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      473,
+      540
+     ],
+     "hit_m": 9.685,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      536,
+      542
+     ],
+     "hit_m": 8.566,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      482,
+      544
+     ],
+     "hit_m": 9.445,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      483,
+      544
+     ],
+     "hit_m": 9.426,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      456,
+      546
+     ],
+     "hit_m": 9.928,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      478,
+      546
+     ],
+     "hit_m": 9.489,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      511,
+      546
+     ],
+     "hit_m": 8.904,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      477,
+      547
+     ],
+     "hit_m": 9.492,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 21,
+   "back_px": 0,
+   "between_px": 25904,
+   "between_through_sky_hole_px": 18911,
+   "pairs_tested": 31196,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 2,
+     "at": [
+      546,
+      520
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       5.0,
+       8.77
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      541,
+      541
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       3.3,
+       8.54
+      ],
+      [
+       "P01-ROOF",
+       10.1,
+       12.06
+      ]
+     ]
+    }
+   ]
+  },
+  "X142": {
+   "magenta_px": 109287,
+   "blobs": 4,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 109287,
+   "between_through_sky_hole_px": 98192,
+   "pairs_tested": 51826,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 14,
+     "at": [
+      1050,
+      718
+     ],
+     "touches_frame_edge": true,
+     "pixels": {
+      "between": 14
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       7.8,
+       14.34
+      ],
+      [
+       "P01-S",
+       34.8,
+       4.94
+      ]
+     ]
+    }
+   ]
+  },
+  "X143": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X144": {
+   "magenta_px": 223,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 223,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 1137,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X145": {
+   "magenta_px": 19753,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 19753,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 12635,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X146": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X147": {
+   "magenta_px": 28464,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 28464,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4803,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X148": {
+   "magenta_px": 3556,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      348,
+      319
+     ],
+     "hit_m": 11.155,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      356,
+      328
+     ],
+     "hit_m": 11.085,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 2,
+   "back_px": 0,
+   "between_px": 3554,
+   "between_through_sky_hole_px": 3260,
+   "pairs_tested": 5752,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X149": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X150": {
+   "magenta_px": 54571,
+   "blobs": 3,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      911,
+      28
+     ],
+     "hit_m": 7.45,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      861,
+      40
+     ],
+     "hit_m": 7.613,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      858,
+      43
+     ],
+     "hit_m": 7.616,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      888,
+      45
+     ],
+     "hit_m": 7.365,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      846,
+      50
+     ],
+     "hit_m": 7.581,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      875,
+      55
+     ],
+     "hit_m": 7.315,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      888,
+      55
+     ],
+     "hit_m": 7.235,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      892,
+      73
+     ],
+     "hit_m": 6.991,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      742,
+      90
+     ],
+     "hit_m": 7.906,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      869,
+      102
+     ],
+     "hit_m": 6.776,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      813,
+      105
+     ],
+     "hit_m": 7.081,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      804,
+      115
+     ],
+     "hit_m": 7.018,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      718,
+      126
+     ],
+     "hit_m": 7.609,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      718,
+      136
+     ],
+     "hit_m": 7.465,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      719,
+      136
+     ],
+     "hit_m": 7.455,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      674,
+      157
+     ],
+     "hit_m": 7.64,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      675,
+      157
+     ],
+     "hit_m": 7.628,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      679,
+      158
+     ],
+     "hit_m": 7.568,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      715,
+      159
+     ],
+     "hit_m": 7.182,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      788,
+      160
+     ],
+     "hit_m": 6.6,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 35,
+   "back_px": 0,
+   "between_px": 54536,
+   "between_through_sky_hole_px": 51239,
+   "pairs_tested": 27072,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 4,
+     "at": [
+      684,
+      178
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 4
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       3.1,
+       7.23
+      ]
+     ]
+    }
+   ]
+  },
+  "X151": {
+   "magenta_px": 7767,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 7767,
+   "between_through_sky_hole_px": 7767,
+   "pairs_tested": 12040,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X152": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X153": {
+   "magenta_px": 90091,
+   "blobs": 8,
+   "pinholes": 5,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      480,
+      344
+     ],
+     "hit_m": 7.089,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      472,
+      345
+     ],
+     "hit_m": 7.187,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      487,
+      346
+     ],
+     "hit_m": 6.909,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      504,
+      346
+     ],
+     "hit_m": 6.655,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      498,
+      347
+     ],
+     "hit_m": 6.711,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      503,
+      347
+     ],
+     "hit_m": 6.639,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      479,
+      350
+     ],
+     "hit_m": 6.903,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      482,
+      350
+     ],
+     "hit_m": 6.856,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      481,
+      353
+     ],
+     "hit_m": 6.775,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      441,
+      354
+     ],
+     "hit_m": 7.404,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      469,
+      354
+     ],
+     "hit_m": 6.929,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      445,
+      355
+     ],
+     "hit_m": 7.296,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      465,
+      358
+     ],
+     "hit_m": 6.861,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      486,
+      358
+     ],
+     "hit_m": 6.55,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      470,
+      361
+     ],
+     "hit_m": 6.692,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      438,
+      363
+     ],
+     "hit_m": 7.138,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      395,
+      365
+     ],
+     "hit_m": 7.867,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      482,
+      365
+     ],
+     "hit_m": 6.405,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      433,
+      367
+     ],
+     "hit_m": 7.087,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      465,
+      367
+     ],
+     "hit_m": 6.587,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 78,
+   "back_px": 0,
+   "between_px": 90013,
+   "between_through_sky_hole_px": 89910,
+   "pairs_tested": 47491,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 9,
+     "at": [
+      482,
+      402
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 8,
+      "edge": 1
+     },
+     "kind": "at a surface edge",
+     "nearest_pieces_mm_at_m": null
+    },
+    {
+     "px": 1,
+     "at": [
+      463,
+      401
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.7,
+       5.74
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      415,
+      416
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       0.5,
+       5.93
+      ]
+     ]
+    },
+    {
+     "px": 4,
+     "at": [
+      412,
+      418
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 4
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.4,
+       5.92
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      369,
+      452
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.9,
+       5.81
+      ]
+     ]
+    }
+   ]
+  },
+  "X154": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X155": {
+   "magenta_px": 7875,
+   "blobs": 3,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      1021,
+      232
+     ],
+     "hit_m": 11.521,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      942,
+      243
+     ],
+     "hit_m": 10.646,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      916,
+      244
+     ],
+     "hit_m": 10.429,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "2 of 8"
+    },
+    {
+     "px": [
+      938,
+      247
+     ],
+     "hit_m": 10.555,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      941,
+      247
+     ],
+     "hit_m": 10.579,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      903,
+      252
+     ],
+     "hit_m": 10.218,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      903,
+      254
+     ],
+     "hit_m": 10.19,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      918,
+      255
+     ],
+     "hit_m": 10.285,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      907,
+      258
+     ],
+     "hit_m": 10.163,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      918,
+      258
+     ],
+     "hit_m": 10.243,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      950,
+      259
+     ],
+     "hit_m": 10.478,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      925,
+      261
+     ],
+     "hit_m": 10.255,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      920,
+      262
+     ],
+     "hit_m": 10.203,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      898,
+      263
+     ],
+     "hit_m": 10.03,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 14,
+   "back_px": 0,
+   "between_px": 7861,
+   "between_through_sky_hole_px": 7729,
+   "pairs_tested": 13440,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      935,
+      264
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       4.5,
+       10.29
+      ],
+      [
+       "P01-ROOF",
+       9.0,
+       13.17
+      ]
+     ]
+    }
+   ]
+  },
+  "X156": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X157": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X158": {
+   "magenta_px": 18661,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 18661,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 11642,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X159": {
+   "magenta_px": 2799,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 2799,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2857,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X160": {
+   "magenta_px": 12303,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 12303,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 6693,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X161": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X162": {
+   "magenta_px": 4091,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 4091,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2940,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X163": {
+   "magenta_px": 19250,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 19250,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3500,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X164": {
+   "magenta_px": 3536,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 3536,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4527,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X165": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X166": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X167": {
+   "magenta_px": 2054,
+   "blobs": 3,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 2054,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 3854,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      615,
+      229
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-ROOF",
+       7.1,
+       6.94
+      ],
+      [
+       "P01-SW",
+       7.6,
+       7.95
+      ]
+     ]
+    }
+   ]
+  },
+  "X168": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X169": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X170": {
+   "magenta_px": 623,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 623,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 818,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X171": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X172": {
+   "magenta_px": 16144,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 16144,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4980,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X173": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X174": {
+   "magenta_px": 2350,
+   "blobs": 3,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 2350,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 14430,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      118,
+      98
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-SW",
+       2.9,
+       7.63
+      ],
+      [
+       "P01-ROOF",
+       4.3,
+       6.66
+      ]
+     ]
+    }
+   ]
+  },
+  "X175": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X176": {
+   "magenta_px": 246,
+   "blobs": 2,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 246,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 2806,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      938,
+      44
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-NE",
+       7.4,
+       15.64
+      ],
+      [
+       "P01-ROOF",
+       11.1,
+       13.64
+      ]
+     ]
+    }
+   ]
+  },
+  "X177": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X178": {
+   "magenta_px": 149353,
+   "blobs": 8,
+   "pinholes": 7,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      568,
+      2
+     ],
+     "hit_m": 5.376,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      516,
+      5
+     ],
+     "hit_m": 3.437,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      549,
+      5
+     ],
+     "hit_m": 4.571,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      556,
+      6
+     ],
+     "hit_m": 4.919,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      556,
+      7
+     ],
+     "hit_m": 4.922,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      554,
+      17
+     ],
+     "hit_m": 4.845,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      543,
+      27
+     ],
+     "hit_m": 4.355,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      543,
+      28
+     ],
+     "hit_m": 4.357,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      567,
+      28
+     ],
+     "hit_m": 5.689,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      556,
+      29
+     ],
+     "hit_m": 4.991,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      567,
+      29
+     ],
+     "hit_m": 5.694,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      552,
+      35
+     ],
+     "hit_m": 4.795,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      535,
+      36
+     ],
+     "hit_m": 4.057,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      535,
+      37
+     ],
+     "hit_m": 4.059,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      480,
+      46
+     ],
+     "hit_m": 2.674,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      564,
+      48
+     ],
+     "hit_m": 5.57,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      563,
+      52
+     ],
+     "hit_m": 5.512,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      552,
+      54
+     ],
+     "hit_m": 4.854,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      548,
+      59
+     ],
+     "hit_m": 4.663,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      549,
+      65
+     ],
+     "hit_m": 4.732,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 91,
+   "back_px": 0,
+   "between_px": 149262,
+   "between_through_sky_hole_px": 149262,
+   "pairs_tested": 58994,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 10,
+     "at": [
+      556,
+      25
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 10
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.6,
+       4.99
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      548,
+      35
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.2,
+       4.6
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      527,
+      361
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.0,
+       4.9
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      529,
+      382
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.3,
+       5.42
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      532,
+      382
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.3,
+       5.67
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      531,
+      387
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       0.8,
+       5.62
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      509,
+      400
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       0.9,
+       4.37
+      ]
+     ]
+    }
+   ]
+  },
+  "X179": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X180": {
+   "magenta_px": 16944,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 16944,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 13839,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X181": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X182": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X183": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X184": {
+   "magenta_px": 15055,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 15055,
+   "between_through_sky_hole_px": 3394,
+   "pairs_tested": 8507,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X185": {
+   "magenta_px": 256,
+   "blobs": 3,
+   "pinholes": 1,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 256,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 646,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      539,
+      2
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-NE",
+       7.7,
+       16.66
+      ],
+      [
+       "P01-ROOF",
+       10.1,
+       14.62
+      ]
+     ]
+    }
+   ]
+  },
+  "X186": {
+   "magenta_px": 91877,
+   "blobs": 3,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 199,
+   "check_px_inside_a_surface": 198,
+   "check_misses": [
+    {
+     "px": [
+      883,
+      648
+     ],
+     "ray": "between",
+     "nearest_edges_px": [
+      [
+       "P01-SE",
+       0.01
+      ]
+     ]
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 91877,
+   "between_through_sky_hole_px": 32846,
+   "pairs_tested": 103216,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X187": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X188": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X189": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X190": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X191": {
+   "magenta_px": 11641,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 11641,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 4550,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X192": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X193": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X194": {
+   "magenta_px": 53641,
+   "blobs": 6,
+   "pinholes": 4,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      130,
+      78
+     ],
+     "hit_m": 9.628,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      115,
+      83
+     ],
+     "hit_m": 9.144,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      103,
+      106
+     ],
+     "hit_m": 9.038,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      124,
+      119
+     ],
+     "hit_m": 10.036,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      75,
+      133
+     ],
+     "hit_m": 8.502,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      120,
+      133
+     ],
+     "hit_m": 10.011,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      97,
+      134
+     ],
+     "hit_m": 9.142,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      68,
+      141
+     ],
+     "hit_m": 8.397,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      92,
+      145
+     ],
+     "hit_m": 9.196,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      83,
+      148
+     ],
+     "hit_m": 8.875,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      139,
+      149
+     ],
+     "hit_m": 11.398,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      73,
+      150
+     ],
+     "hit_m": 8.649,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      84,
+      151
+     ],
+     "hit_m": 9.008,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      92,
+      151
+     ],
+     "hit_m": 9.283,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      89,
+      153
+     ],
+     "hit_m": 9.206,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      89,
+      154
+     ],
+     "hit_m": 9.221,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      99,
+      154
+     ],
+     "hit_m": 9.589,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      56,
+      155
+     ],
+     "hit_m": 8.23,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      80,
+      157
+     ],
+     "hit_m": 8.854,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      53,
+      159
+     ],
+     "hit_m": 8.196,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 39,
+   "back_px": 0,
+   "between_px": 53602,
+   "between_through_sky_hole_px": 49426,
+   "pairs_tested": 35580,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 3,
+     "at": [
+      127,
+      93
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 3
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.8,
+       9.65
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      104,
+      120
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.4,
+       9.28
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      94,
+      131
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       0.3,
+       9.07
+      ]
+     ]
+    },
+    {
+     "px": 2,
+     "at": [
+      84,
+      142
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 2
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.1,
+       8.89
+      ]
+     ]
+    }
+   ]
+  },
+  "X195": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X196": {
+   "magenta_px": 26953,
+   "blobs": 5,
+   "pinholes": 3,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 199,
+   "check_px_inside_a_surface": 199,
+   "check_misses": [
+    {
+     "px": [
+      1048,
+      109
+     ],
+     "ray": "between",
+     "nearest_edges_px": [
+      [
+       "P01-ROOF",
+       0.25
+      ]
+     ]
+    }
+   ],
+   "edge_examples": [
+    {
+     "px": [
+      1182,
+      0
+     ],
+     "hit_m": 8.758,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1151,
+      2
+     ],
+     "hit_m": 9.841,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1178,
+      4
+     ],
+     "hit_m": 8.902,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      1164,
+      5
+     ],
+     "hit_m": 9.373,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1152,
+      8
+     ],
+     "hit_m": 9.846,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      1164,
+      8
+     ],
+     "hit_m": 9.393,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1149,
+      9
+     ],
+     "hit_m": 9.975,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      1152,
+      9
+     ],
+     "hit_m": 9.853,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1179,
+      9
+     ],
+     "hit_m": 8.899,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1152,
+      10
+     ],
+     "hit_m": 9.861,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1190,
+      10
+     ],
+     "hit_m": 8.576,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1152,
+      11
+     ],
+     "hit_m": 9.868,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1157,
+      14
+     ],
+     "hit_m": 9.694,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1189,
+      15
+     ],
+     "hit_m": 8.542,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1187,
+      16
+     ],
+     "hit_m": 8.694,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      1203,
+      16
+     ],
+     "hit_m": 8.253,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "8 of 8"
+    },
+    {
+     "px": [
+      1157,
+      18
+     ],
+     "hit_m": 9.723,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1161,
+      18
+     ],
+     "hit_m": 9.57,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      1202,
+      20
+     ],
+     "hit_m": 8.297,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      1175,
+      29
+     ],
+     "hit_m": 9.148,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 48,
+   "back_px": 0,
+   "between_px": 26905,
+   "between_through_sky_hole_px": 26905,
+   "pairs_tested": 30553,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": [
+    {
+     "px": 1,
+     "at": [
+      1169,
+      0
+     ],
+     "touches_frame_edge": true,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       2.1,
+       9.18
+      ]
+     ]
+    },
+    {
+     "px": 7,
+     "at": [
+      1183,
+      16
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 7
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       3.1,
+       8.79
+      ]
+     ]
+    },
+    {
+     "px": 1,
+     "at": [
+      1174,
+      20
+     ],
+     "touches_frame_edge": false,
+     "pixels": {
+      "between": 1
+     },
+     "kind": "between pieces",
+     "nearest_pieces_mm_at_m": [
+      [
+       "P01-DRESSING",
+       1.4,
+       9.05
+      ]
+     ]
+    }
+   ]
+  },
+  "X197": {
+   "magenta_px": 54267,
+   "blobs": 2,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "edge_examples": [
+    {
+     "px": [
+      68,
+      112
+     ],
+     "hit_m": 12.185,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      136,
+      151
+     ],
+     "hit_m": 12.055,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      118,
+      156
+     ],
+     "hit_m": 11.95,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      121,
+      167
+     ],
+     "hit_m": 11.869,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      198,
+      177
+     ],
+     "hit_m": 12.067,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "7 of 8"
+    },
+    {
+     "px": [
+      205,
+      179
+     ],
+     "hit_m": 12.08,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      228,
+      220
+     ],
+     "hit_m": 11.826,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      260,
+      224
+     ],
+     "hit_m": 11.952,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      265,
+      224
+     ],
+     "hit_m": 11.979,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      302,
+      229
+     ],
+     "hit_m": 12.163,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "4 of 8"
+    },
+    {
+     "px": [
+      275,
+      235
+     ],
+     "hit_m": 11.94,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      268,
+      237
+     ],
+     "hit_m": 11.884,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      259,
+      244
+     ],
+     "hit_m": 11.778,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      282,
+      245
+     ],
+     "hit_m": 11.895,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    },
+    {
+     "px": [
+      294,
+      245
+     ],
+     "hit_m": 11.968,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "5 of 8"
+    },
+    {
+     "px": [
+      308,
+      245
+     ],
+     "hit_m": 12.059,
+     "mesh": "P01-DRESSING: R1 hanging roots (traced strands)",
+     "rays_half_a_pixel_out_hitting_nothing": "6 of 8"
+    }
+   ],
+   "through_px": 0,
+   "edge_px": 16,
+   "back_px": 0,
+   "between_px": 54251,
+   "between_through_sky_hole_px": 48555,
+   "pairs_tested": 45119,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X198": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  },
+  "X199": {
+   "magenta_px": 20894,
+   "blobs": 1,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": [],
+   "through_px": 0,
+   "edge_px": 0,
+   "back_px": 0,
+   "between_px": 20894,
+   "between_through_sky_hole_px": 0,
+   "pairs_tested": 11358,
+   "triangles_crossing_near_plane": 0,
+   "pinhole_list": []
+  },
+  "X200": {
+   "magenta_px": 0,
+   "blobs": 0,
+   "pinholes": 0,
+   "check_px": 200,
+   "check_px_hitting_a_surface": 200,
+   "check_px_inside_a_surface": 200,
+   "check_misses": []
+  }
+ },
+ "captures": "masks_200_after.npz",
+ "total": {
+  "views": 200,
+  "views_with_magenta": 113,
+  "magenta_px": 2712451,
+  "traced_px": 2712451,
+  "through": 0,
+  "edge": 893,
+  "back": 0,
+  "between": 2711558,
+  "between_through_sky_hole": 1481305,
+  "pinholes": 100,
+  "pinhole_px": 522,
+  "pinholes_through_a_piece": 0,
+  "pinholes_at_a_surface_edge": 1,
+  "pinholes_back_faces_only": 0,
+  "pinholes_between_pieces": 99,
+  "check_px": 40000,
+  "check_px_hitting_a_surface": 39996,
+  "check_px_inside_a_surface": 39981
+ }
+}

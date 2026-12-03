@@ -1,0 +1,8 @@
+amber fungus cap {'objects': 10, 'gap_mm_before_max': 358.11, 'gap_mm_after_max': 358.11, 'gap_grew_by_mm_max': 0.0, 'gap_shrank_by_mm_max': 17.02, 'touching_before': 3, 'touching_after': 3, 'came_loose': []}
+candle stub {'objects': 12, 'gap_mm_before_max': 5.8, 'gap_mm_after_max': 5.8, 'gap_grew_by_mm_max': 0.0, 'gap_shrank_by_mm_max': 0.0, 'touching_before': 0, 'touching_after': 0, 'came_loose': []}
+clay post {'objects': 2, 'gap_mm_before_max': 0.0, 'gap_mm_after_max': 0.0, 'gap_grew_by_mm_max': 0.0, 'gap_shrank_by_mm_max': 0.0, 'touching_before': 2, 'touching_after': 2, 'came_loose': []}
+on other props: flame {'objects': 12, 'rests_on': 'candle stub', 'contacts': 12, 'gap_mm_before_max': 0.0, 'gap_mm_after_max': 0.0, 'gap_grew_by_mm_max': 0.0, 'touching_before': 12, 'touching_after': 12}
+on other props: brass peg {'objects': 14, 'rests_on': 'clay post', 'contacts': 14, 'gap_mm_before_max': 8.0, 'gap_mm_after_max': 8.0, 'gap_grew_by_mm_max': 0.0, 'touching_before': 0, 'touching_after': 0}
+on other props: brass wire {'objects': 14, 'rests_on': 'brass peg', 'contacts': 28, 'gap_mm_before_max': 0.0, 'gap_mm_after_max': 0.0, 'gap_grew_by_mm_max': 0.0, 'touching_before': 28, 'touching_after': 28}
+came loose: []
+[memcap] peak 544 MB of 6000 MB

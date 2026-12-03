@@ -1,0 +1,21 @@
+P01-C: breaks >40 924 (0.635%), >1 934, seam edges 10125 (broken 934); turn p50/p90/p99 [7.34, 25.69, 51.82], >20 16.88%; facing away 2.30%; tangents yes; creases 934 edges, turn off them [7.15, 24.73, 48.4], across them [59.65, 96.36] (dihedral [61.03, 91.34])
+P01-DRESSING (whole: 67 instances of 66 meshes): breaks >40 0 of 122652 (0.000%); each mesh once 0 of 79890 (0.000%); turn p50/p90/p99 [10.75, 38.47, 66.96]
+    amber fungus cap: 10 x, breaks >40 0 of 13200 (max 0.0 deg), turn p50/p90/p99 [9.5, 39.06, 53.84]
+    brass peg: 14 x, breaks >40 0 of 2016 (max 0.0 deg), turn p50/p90/p99 [43.55, 57.98, 58.41]
+    brass wire: 14 x, breaks >40 0 of 1512 (max 0.0 deg), turn p50/p90/p99 [43.29, 66.96, 67.67]
+    candle stub: 12 x, breaks >40 0 of 4608 (max 0.0 deg), turn p50/p90/p99 [25.72, 33.19, 36.31]
+    clay post: 2 x, breaks >40 0 of 564 (max 0.0 deg), turn p50/p90/p99 [29.66, 39.53, 41.15]
+    flame: 12 x, breaks >40 0 of 2520 (max 0.0 deg), turn p50/p90/p99 [35.27, 37.17, 51.26]
+    hanging roots: 1 x, breaks >40 0 of 12708 (max 0.0 deg), turn p50/p90/p99 [26.84, 56.06, 70.78]
+    husk: 2 x, breaks >40 0 of 85524 (max 0.0 deg), turn p50/p90/p99 [9.13, 27.9, 67.47]
+P01-E: breaks >40 2772 (1.882%), >1 2798, seam edges 9947 (broken 2798); turn p50/p90/p99 [4.79, 22.24, 66.34], >20 11.79%; facing away 0.51%; tangents yes; creases 4644 edges, turn off them [4.07, 15.99, 30.54], across them [63.05, 111.75] (dihedral [74.91, 106.29])
+P01-FLOOR: breaks >40 2773 (1.876%), >1 2807, seam edges 6635 (broken 2807); turn p50/p90/p99 [2.94, 17.08, 61.09], >20 8.22%; facing away 0.77%; tangents yes; creases 3746 edges, turn off them [2.38, 11.04, 25.21], across them [68.72, 117.92] (dihedral [73.5, 119.55])
+P01-N: breaks >40 2693 (1.894%), >1 2701, seam edges 12807 (broken 2701); turn p50/p90/p99 [3.42, 20.43, 58.26], >20 10.25%; facing away 0.41%; tangents yes; creases 4733 edges, turn off them [2.78, 13.81, 28.46], across them [58.18, 93.7] (dihedral [74.94, 99.19])
+P01-NE: breaks >40 2652 (1.866%), >1 2699, seam edges 11192 (broken 2699); turn p50/p90/p99 [4.31, 24.27, 59.71], >20 12.97%; facing away 1.16%; tangents yes; creases 5218 edges, turn off them [3.38, 14.94, 34.22], across them [47.07, 90.97] (dihedral [66.41, 101.15])
+P01-NW: breaks >40 2686 (1.872%), >1 2725, seam edges 11248 (broken 2725); turn p50/p90/p99 [4.22, 20.49, 56.24], >20 10.33%; facing away 0.80%; tangents yes; creases 4411 edges, turn off them [3.42, 13.4, 26.81], across them [61.99, 97.17] (dihedral [72.29, 106.64])
+P01-ROOF: breaks >40 2668 (1.879%), >1 2697, seam edges 7935 (broken 2697); turn p50/p90/p99 [4.34, 22.34, 63.26], >20 11.19%; facing away 0.26%; tangents yes; creases 6856 edges, turn off them [3.47, 10.96, 23.16], across them [53.87, 113.16] (dihedral [70.68, 122.62])
+P01-S: breaks >40 2734 (1.870%), >1 2777, seam edges 15642 (broken 2777); turn p50/p90/p99 [2.94, 15.18, 49.83], >20 6.71%; facing away 1.25%; tangents yes; creases 3636 edges, turn off them [2.49, 10.62, 24.29], across them [63.94, 102.83] (dihedral [74.93, 114.4])
+P01-SE: breaks >40 2720 (1.875%), >1 2755, seam edges 10748 (broken 2755); turn p50/p90/p99 [3.1, 22.31, 62.55], >20 11.18%; facing away 0.99%; tangents yes; creases 5268 edges, turn off them [2.3, 10.97, 25.65], across them [58.81, 99.27] (dihedral [74.2, 112.66])
+P01-SW: breaks >40 2772 (1.871%), >1 2814, seam edges 9942 (broken 2814); turn p50/p90/p99 [3.99, 22.1, 60.25], >20 11.28%; facing away 0.60%; tangents yes; creases 5539 edges, turn off them [3.15, 11.97, 26.3], across them [54.88, 95.91] (dihedral [68.57, 115.69])
+P01-W: breaks >40 2716 (1.887%), >1 2734, seam edges 14202 (broken 2734); turn p50/p90/p99 [3.88, 20.19, 55.69], >20 10.13%; facing away 1.19%; tangents yes; creases 3852 edges, turn off them [3.3, 14.17, 31.94], across them [70.69, 110.9] (dihedral [75.39, 115.74])
+all pass: True

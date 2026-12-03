@@ -1,0 +1,43 @@
+before C01 {'rays': 57600, 'rays_on_P01-N': 0, 'rays_on_its_wall_faces': 0, 'vertical_stretch_p25_p50_p75': None, 'share_over_1_4': None, 'share_over_1_7': None}
+before C02 {'rays': 57600, 'rays_on_P01-N': 5823, 'rays_on_its_wall_faces': 4157, 'vertical_stretch_p25_p50_p75': [1.497, 1.74, 2.009], 'share_over_1_4': 0.834, 'share_over_1_7': 0.55}
+before C03 {'rays': 57600, 'rays_on_P01-N': 39714, 'rays_on_its_wall_faces': 35005, 'vertical_stretch_p25_p50_p75': [1.736, 1.935, 2.154], 'share_over_1_4': 0.934, 'share_over_1_7': 0.781}
+before C04 {'rays': 57600, 'rays_on_P01-N': 4437, 'rays_on_its_wall_faces': 3828, 'vertical_stretch_p25_p50_p75': [1.477, 1.694, 1.996], 'share_over_1_4': 0.821, 'share_over_1_7': 0.497}
+before C05 {'rays': 57600, 'rays_on_P01-N': 0, 'rays_on_its_wall_faces': 0, 'vertical_stretch_p25_p50_p75': None, 'share_over_1_4': None, 'share_over_1_7': None}
+before W05N {'rays': 57600, 'rays_on_P01-N': 3604, 'rays_on_its_wall_faces': 2988, 'vertical_stretch_p25_p50_p75': [1.67, 1.9, 2.129], 'share_over_1_4': 0.923, 'share_over_1_7': 0.725}
+before W06N {'rays': 57600, 'rays_on_P01-N': 3561, 'rays_on_its_wall_faces': 2993, 'vertical_stretch_p25_p50_p75': [1.678, 1.916, 2.175], 'share_over_1_4': 0.931, 'share_over_1_7': 0.733}
+before W07N {'rays': 57600, 'rays_on_P01-N': 1191, 'rays_on_its_wall_faces': 962, 'vertical_stretch_p25_p50_p75': [1.742, 1.998, 2.324], 'share_over_1_4': 0.929, 'share_over_1_7': 0.781}
+before W10N {'rays': 57600, 'rays_on_P01-N': 6370, 'rays_on_its_wall_faces': 5159, 'vertical_stretch_p25_p50_p75': [1.619, 1.868, 2.098], 'share_over_1_4': 0.913, 'share_over_1_7': 0.683}
+before W11N {'rays': 57600, 'rays_on_P01-N': 6273, 'rays_on_its_wall_faces': 5228, 'vertical_stretch_p25_p50_p75': [1.666, 1.916, 2.182], 'share_over_1_4': 0.929, 'share_over_1_7': 0.723}
+before W12N {'rays': 57600, 'rays_on_P01-N': 6011, 'rays_on_its_wall_faces': 4901, 'vertical_stretch_p25_p50_p75': [1.7, 1.934, 2.208], 'share_over_1_4': 0.929, 'share_over_1_7': 0.75}
+before W15N {'rays': 57600, 'rays_on_P01-N': 12239, 'rays_on_its_wall_faces': 9947, 'vertical_stretch_p25_p50_p75': [1.587, 1.827, 2.056], 'share_over_1_4': 0.896, 'share_over_1_7': 0.641}
+before W16N {'rays': 57600, 'rays_on_P01-N': 12103, 'rays_on_its_wall_faces': 9423, 'vertical_stretch_p25_p50_p75': [1.73, 1.978, 2.304], 'share_over_1_4': 0.936, 'share_over_1_7': 0.77}
+before W20N {'rays': 57600, 'rays_on_P01-N': 18374, 'rays_on_its_wall_faces': 14292, 'vertical_stretch_p25_p50_p75': [1.587, 1.824, 2.067], 'share_over_1_4': 0.891, 'share_over_1_7': 0.643}
+before W21N {'rays': 57600, 'rays_on_P01-N': 24723, 'rays_on_its_wall_faces': 18985, 'vertical_stretch_p25_p50_p75': [1.562, 1.773, 2.01], 'share_over_1_4': 0.885, 'share_over_1_7': 0.588}
+before W22N {'rays': 57600, 'rays_on_P01-N': 23997, 'rays_on_its_wall_faces': 11436, 'vertical_stretch_p25_p50_p75': [1.611, 1.849, 2.088], 'share_over_1_4': 0.907, 'share_over_1_7': 0.672}
+before W25N {'rays': 57600, 'rays_on_P01-N': 23253, 'rays_on_its_wall_faces': 18273, 'vertical_stretch_p25_p50_p75': [1.68, 1.903, 2.14], 'share_over_1_4': 0.913, 'share_over_1_7': 0.736}
+before W26N {'rays': 57600, 'rays_on_P01-N': 45519, 'rays_on_its_wall_faces': 37387, 'vertical_stretch_p25_p50_p75': [1.607, 1.837, 2.09], 'share_over_1_4': 0.902, 'share_over_1_7': 0.668}
+before P_F2 {'rays': 57600, 'rays_on_P01-N': 40003, 'rays_on_its_wall_faces': 31449, 'vertical_stretch_p25_p50_p75': [1.495, 1.738, 1.968], 'share_over_1_4': 0.859, 'share_over_1_7': 0.565}
+before U2 {'rays': 57600, 'rays_on_P01-N': 0, 'rays_on_its_wall_faces': 0, 'vertical_stretch_p25_p50_p75': None, 'share_over_1_4': None, 'share_over_1_7': None}
+before U6 {'rays': 57600, 'rays_on_P01-N': 5581, 'rays_on_its_wall_faces': 4991, 'vertical_stretch_p25_p50_p75': [1.732, 1.909, 2.082], 'share_over_1_4': 0.955, 'share_over_1_7': 0.776}
+after C01 {'rays': 57600, 'rays_on_P01-N': 0, 'rays_on_its_wall_faces': 0, 'vertical_stretch_p25_p50_p75': None, 'share_over_1_4': None, 'share_over_1_7': None}
+after C02 {'rays': 57600, 'rays_on_P01-N': 4151, 'rays_on_its_wall_faces': 2571, 'vertical_stretch_p25_p50_p75': [0.966, 1.13, 1.314], 'share_over_1_4': 0.161, 'share_over_1_7': 0.051}
+after C03 {'rays': 57600, 'rays_on_P01-N': 39752, 'rays_on_its_wall_faces': 24236, 'vertical_stretch_p25_p50_p75': [1.09, 1.223, 1.356], 'share_over_1_4': 0.195, 'share_over_1_7': 0.038}
+after C04 {'rays': 57600, 'rays_on_P01-N': 4435, 'rays_on_its_wall_faces': 3653, 'vertical_stretch_p25_p50_p75': [1.033, 1.139, 1.327], 'share_over_1_4': 0.187, 'share_over_1_7': 0.058}
+after C05 {'rays': 57600, 'rays_on_P01-N': 0, 'rays_on_its_wall_faces': 0, 'vertical_stretch_p25_p50_p75': None, 'share_over_1_4': None, 'share_over_1_7': None}
+after W05N {'rays': 57600, 'rays_on_P01-N': 2055, 'rays_on_its_wall_faces': 1379, 'vertical_stretch_p25_p50_p75': [1.091, 1.221, 1.372], 'share_over_1_4': 0.219, 'share_over_1_7': 0.047}
+after W06N {'rays': 57600, 'rays_on_P01-N': 2047, 'rays_on_its_wall_faces': 1382, 'vertical_stretch_p25_p50_p75': [1.094, 1.231, 1.388], 'share_over_1_4': 0.235, 'share_over_1_7': 0.055}
+after W07N {'rays': 57600, 'rays_on_P01-N': 701, 'rays_on_its_wall_faces': 429, 'vertical_stretch_p25_p50_p75': [1.149, 1.29, 1.486], 'share_over_1_4': 0.361, 'share_over_1_7': 0.075}
+after W10N {'rays': 57600, 'rays_on_P01-N': 3646, 'rays_on_its_wall_faces': 2354, 'vertical_stretch_p25_p50_p75': [1.06, 1.196, 1.333], 'share_over_1_4': 0.169, 'share_over_1_7': 0.033}
+after W11N {'rays': 57600, 'rays_on_P01-N': 3788, 'rays_on_its_wall_faces': 2525, 'vertical_stretch_p25_p50_p75': [1.096, 1.24, 1.414], 'share_over_1_4': 0.261, 'share_over_1_7': 0.059}
+after W12N {'rays': 57600, 'rays_on_P01-N': 3636, 'rays_on_its_wall_faces': 2380, 'vertical_stretch_p25_p50_p75': [1.115, 1.25, 1.426], 'share_over_1_4': 0.282, 'share_over_1_7': 0.06}
+after W15N {'rays': 57600, 'rays_on_P01-N': 7212, 'rays_on_its_wall_faces': 4674, 'vertical_stretch_p25_p50_p75': [1.046, 1.186, 1.324], 'share_over_1_4': 0.161, 'share_over_1_7': 0.034}
+after W16N {'rays': 57600, 'rays_on_P01-N': 7558, 'rays_on_its_wall_faces': 4698, 'vertical_stretch_p25_p50_p75': [1.137, 1.285, 1.476], 'share_over_1_4': 0.342, 'share_over_1_7': 0.081}
+after W20N {'rays': 57600, 'rays_on_P01-N': 13311, 'rays_on_its_wall_faces': 8907, 'vertical_stretch_p25_p50_p75': [1.062, 1.203, 1.34], 'share_over_1_4': 0.177, 'share_over_1_7': 0.039}
+after W21N {'rays': 57600, 'rays_on_P01-N': 18245, 'rays_on_its_wall_faces': 10869, 'vertical_stretch_p25_p50_p75': [1.039, 1.183, 1.321], 'share_over_1_4': 0.156, 'share_over_1_7': 0.033}
+after W22N {'rays': 57600, 'rays_on_P01-N': 18308, 'rays_on_its_wall_faces': 7942, 'vertical_stretch_p25_p50_p75': [1.088, 1.218, 1.352], 'share_over_1_4': 0.19, 'share_over_1_7': 0.038}
+after W25N {'rays': 57600, 'rays_on_P01-N': 22568, 'rays_on_its_wall_faces': 13739, 'vertical_stretch_p25_p50_p75': [1.084, 1.211, 1.351], 'share_over_1_4': 0.187, 'share_over_1_7': 0.037}
+after W26N {'rays': 57600, 'rays_on_P01-N': 42164, 'rays_on_its_wall_faces': 25778, 'vertical_stretch_p25_p50_p75': [1.053, 1.196, 1.338], 'share_over_1_4': 0.172, 'share_over_1_7': 0.042}
+after P_F2 {'rays': 57600, 'rays_on_P01-N': 28907, 'rays_on_its_wall_faces': 14432, 'vertical_stretch_p25_p50_p75': [1.007, 1.176, 1.282], 'share_over_1_4': 0.12, 'share_over_1_7': 0.025}
+after U2 {'rays': 57600, 'rays_on_P01-N': 0, 'rays_on_its_wall_faces': 0, 'vertical_stretch_p25_p50_p75': None, 'share_over_1_4': None, 'share_over_1_7': None}
+after U6 {'rays': 57600, 'rays_on_P01-N': 0, 'rays_on_its_wall_faces': 0, 'vertical_stretch_p25_p50_p75': None, 'share_over_1_4': None, 'share_over_1_7': None}
+[memcap] peak 1116 MB of 6000 MB

@@ -1,0 +1,6 @@
+before {"columns": 234, "origins_used": 2725, "origins_skipped_not_in_open_air": 83, "rays": 1038225, "rays_out": 0, "rays_out_over_P01-N_x_10_0_15_65": 0, "rays_out_x_7_0_10_0": 0, "rays_out_x_15_65_18_65": 0}
+before {"columns": 114, "columns_with_both_surfaces": 113, "columns_where_the_roof_reaches_the_wall_top": 113, "overlap_m_min_p50_max": [0.574, 0.969, 1.305], "columns_with_no_P01-N_top_between_y_20_8_and_23_2": [15.65], "top_of_the_face_y_min_max": [21.38, 21.8], "roof_reaches_the_wall_top_from_y_min_max": [21.38, 21.76]}
+after {"columns": 234, "origins_used": 2725, "origins_skipped_not_in_open_air": 83, "rays": 1038225, "rays_out": 0, "rays_out_over_P01-N_x_10_0_15_65": 0, "rays_out_x_7_0_10_0": 0, "rays_out_x_15_65_18_65": 0}
+after {"columns": 114, "columns_with_both_surfaces": 113, "columns_where_the_roof_reaches_the_wall_top": 113, "overlap_m_min_p50_max": [0.165, 1.513, 1.598], "columns_with_no_P01-N_top_between_y_20_8_and_23_2": [15.65], "top_of_the_face_y_min_max": [21.38, 21.8], "roof_reaches_the_wall_top_from_y_min_max": [21.48, 21.8]}
+[memcap] peak 890 MB of 9000 MB
+EXIT 0

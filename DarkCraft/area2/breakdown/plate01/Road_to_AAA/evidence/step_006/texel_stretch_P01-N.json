@@ -1,0 +1,59 @@
+{
+ "what": "make/texel_stretch.py on P01-N: the kit before this step and after it, each against its source model (tripo_in GLB): vertical texture stretch on the wall faces, area-weighted p25/p50/p75",
+ "before": {
+  "piece": "P01-N",
+  "scale_xyz": [
+   7.457,
+   8.948,
+   15.877
+  ],
+  "kit": {
+   "wall_faces": 58905,
+   "wall_area_m2": 165.88,
+   "vertical_stretch_area_weighted_p25_p50_p75": [
+    1.689,
+    1.965,
+    2.172
+   ]
+  },
+  "source": {
+   "wall_faces": 49872,
+   "wall_area_m2": 1.2,
+   "vertical_stretch_area_weighted_p25_p50_p75": [
+    0.892,
+    0.984,
+    1.065
+   ]
+  },
+  "source_glb": "DarkCraft/area2/breakdown/plate01/Map_Pieces/tripo_in/tripo_convert_3b0506f3-070a-4d14-8bcd-3b0cf1bf264e.glb",
+  "kit_over_source_p50": 1.997
+ },
+ "after": {
+  "piece": "P01-N",
+  "scale_xyz": [
+   7.457,
+   8.948,
+   9.802
+  ],
+  "kit": {
+   "wall_faces": 52095,
+   "wall_area_m2": 95.1,
+   "vertical_stretch_area_weighted_p25_p50_p75": [
+    1.075,
+    1.238,
+    1.354
+   ]
+  },
+  "source": {
+   "wall_faces": 49872,
+   "wall_area_m2": 1.2,
+   "vertical_stretch_area_weighted_p25_p50_p75": [
+    0.892,
+    0.984,
+    1.065
+   ]
+  },
+  "source_glb": "DarkCraft/area2/breakdown/plate01/Map_Pieces/tripo_in/tripo_convert_3b0506f3-070a-4d14-8bcd-3b0cf1bf264e.glb",
+  "kit_over_source_p50": 1.258
+ }
+}

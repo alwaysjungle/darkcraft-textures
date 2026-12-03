@@ -1,0 +1,68 @@
+13:56:52 | INFO: Data are loaded, start creating Blender stuff
+13:56:52 | INFO: Blender create Mesh node tripo_mesh_2a5d81bd-5f99-4b1f-a422-dc063b17c9e1
+13:56:52 | INFO: glTF import finished in 0.24s
+[kit] P01-E {"quarter_turns": 1, "rotation_deg": 179.9, "scale_xyz": [9.608, 8.07, 10.152], "stretch_xy": 1.19, "offset_from_piece_centre_m": [0.3, 0.3], "fit_score": 1.357, "floor_lift_m": 0.012, "floor_model_z": 0.0671, "top_model_z": 0.6581, "source_glb": "tripo_in/tripo_convert_2a5d81bd-5f99-4b1f-a422-dc063b17c9e1.glb", "tris_in": 98184, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+13:57:03 | INFO: Data are loaded, start creating Blender stuff
+13:57:03 | INFO: Blender create Mesh node tripo_mesh_3a6854a6-5403-4494-93fb-f6340a5559c5
+13:57:03 | INFO: glTF import finished in 0.23s
+[kit] P01-ROOF {"quarter_turns": 1, "rotation_deg": 123.12, "scale_xyz": [25.508, 28.059, 11.896], "stretch_xy": 1.1, "offset_from_piece_centre_m": [0.3, 1.5], "fit_score": 0.799, "floor_lift_m": 0.0, "floor_model_z": 0.0, "top_model_z": 0.4623, "source_glb": "tripo_in/tripo_convert_3a6854a6-5403-4494-93fb-f6340a5559c5.glb", "tris_in": 94662, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+13:57:11 | INFO: Data are loaded, start creating Blender stuff
+13:57:11 | INFO: Blender create Mesh node tripo_mesh_3b0506f3-070a-4d14-8bcd-3b0cf1bf264e
+13:57:12 | INFO: glTF import finished in 0.26s
+[kit] P01-N {"quarter_turns": 3, "rotation_deg": 270.0, "scale_xyz": [7.457, 8.948, 12.767], "stretch_xy": 1.2, "offset_from_piece_centre_m": [0.0, 0.6], "fit_score": 1.255, "floor_lift_m": 0.012, "floor_model_z": 0.0667, "top_model_z": 0.5367, "source_glb": "tripo_in/tripo_convert_3b0506f3-070a-4d14-8bcd-3b0cf1bf264e.glb", "tris_in": 94782, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+13:57:24 | INFO: Data are loaded, start creating Blender stuff
+13:57:24 | INFO: Blender create Mesh node tripo_mesh_45c1ac0e-faf0-48a4-9d8e-9adb889b7ad0
+13:57:24 | INFO: glTF import finished in 0.23s
+[kit] P01-SW {"quarter_turns": 3, "rotation_deg": 359.98, "scale_xyz": [9.816, 9.816, 10.719], "stretch_xy": 1.0, "offset_from_piece_centre_m": [0.0, 0.0], "fit_score": 1.456, "floor_lift_m": 0.0, "floor_model_z": 0.119, "top_model_z": 0.6788, "source_glb": "tripo_in/tripo_convert_45c1ac0e-faf0-48a4-9d8e-9adb889b7ad0.glb", "tris_in": 98768, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+13:57:35 | INFO: Data are loaded, start creating Blender stuff
+13:57:35 | INFO: Blender create Mesh node tripo_mesh_53cc6803-ea36-4d9a-9042-b501f8fd0aa9
+13:57:35 | INFO: glTF import finished in 0.19s
+[kit] P01-W {"quarter_turns": 2, "rotation_deg": 269.28, "scale_xyz": [9.525, 8.001, 11.752], "stretch_xy": 1.19, "offset_from_piece_centre_m": [-0.9, -0.3], "fit_score": 1.408, "floor_lift_m": 0.012, "floor_model_z": 0.1563, "top_model_z": 0.6668, "source_glb": "tripo_in/tripo_convert_53cc6803-ea36-4d9a-9042-b501f8fd0aa9.glb", "tris_in": 95948, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+13:57:46 | INFO: Data are loaded, start creating Blender stuff
+13:57:46 | INFO: Blender create Mesh node tripo_mesh_81df0e5e-5d3c-402d-8df6-83dede545d14
+13:57:46 | INFO: glTF import finished in 0.22s
+[kit] P01-C {"quarter_turns": 0, "rotation_deg": 0.01, "scale_xyz": [5.328, 5.608, 5.466], "stretch_xy": 1.053, "offset_from_piece_centre_m": [0.0, 0.0], "fit_score": 0.8, "floor_lift_m": 0.0, "floor_model_z": 0.126, "top_model_z": 0.2724, "source_glb": "tripo_in/tripo_convert_81df0e5e-5d3c-402d-8df6-83dede545d14.glb", "tris_in": 96996, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+13:57:56 | INFO: Data are loaded, start creating Blender stuff
+13:57:56 | INFO: Blender create Mesh node tripo_mesh_93c4a39c-de0e-4d89-b5f3-5216abf2b4df
+13:57:56 | INFO: glTF import finished in 0.18s
+[kit] P01-NE {"quarter_turns": 2, "rotation_deg": 180.06, "scale_xyz": [9.735, 8.924, 12.207], "stretch_xy": 1.091, "offset_from_piece_centre_m": [0.0, 0.0], "fit_score": 1.306, "floor_lift_m": 0.0, "floor_model_z": 0.0896, "top_model_z": 0.5811, "source_glb": "tripo_in/tripo_convert_93c4a39c-de0e-4d89-b5f3-5216abf2b4df.glb", "tris_in": 94726, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+13:58:06 | INFO: Data are loaded, start creating Blender stuff
+13:58:06 | INFO: Blender create Mesh node tripo_mesh_9a632cfd-dd67-495d-bc1e-48b99f3d04af
+13:58:06 | INFO: glTF import finished in 0.17s
+[kit] P01-S {"quarter_turns": 1, "rotation_deg": 90.03, "scale_xyz": [8.542, 9.318, 13.164], "stretch_xy": 1.091, "offset_from_piece_centre_m": [0.0, -0.3], "fit_score": 1.361, "floor_lift_m": 0.012, "floor_model_z": 0.1373, "top_model_z": 0.5931, "source_glb": "tripo_in/tripo_convert_9a632cfd-dd67-495d-bc1e-48b99f3d04af.glb", "tris_in": 97452, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+13:58:16 | INFO: Data are loaded, start creating Blender stuff
+13:58:16 | INFO: Blender create Mesh node tripo_mesh_b7117171-1cc2-4093-bc5d-1679f785bede
+13:58:16 | INFO: glTF import finished in 0.17s
+[kit] P01-NW {"quarter_turns": 3, "rotation_deg": 270.24, "scale_xyz": [10.307, 9.483, 11.893], "stretch_xy": 1.087, "offset_from_piece_centre_m": [0.0, 0.6], "fit_score": 1.526, "floor_lift_m": 0.0, "floor_model_z": 0.1488, "top_model_z": 0.6533, "source_glb": "tripo_in/tripo_convert_b7117171-1cc2-4093-bc5d-1679f785bede.glb", "tris_in": 95634, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+13:58:27 | INFO: Data are loaded, start creating Blender stuff
+13:58:27 | INFO: Blender create Mesh node tripo_mesh_d6535241-8f4d-49fa-b8e8-54352f8c737a
+13:58:27 | INFO: glTF import finished in 0.16s
+[kit] P01-SE {"quarter_turns": 0, "rotation_deg": 89.94, "scale_xyz": [9.78, 10.206, 10.419], "stretch_xy": 1.043, "offset_from_piece_centre_m": [-0.3, 0.0], "fit_score": 1.343, "floor_lift_m": 0.0, "floor_model_z": 0.0602, "top_model_z": 0.6361, "source_glb": "tripo_in/tripo_convert_d6535241-8f4d-49fa-b8e8-54352f8c737a.glb", "tris_in": 96690, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+[kit] seams (m of disagreement) {'P01-NW|P01-N': 1.6, 'P01-N|P01-NE': 0.4, 'P01-W|P01-C': 0.0, 'P01-C|P01-E': 0.0, 'P01-SW|P01-S': 1.3, 'P01-S|P01-SE': 6.7, 'P01-SW|P01-W': 1.4, 'P01-W|P01-NW': 1.7, 'P01-S|P01-C': 0.6, 'P01-C|P01-N': 0.0, 'P01-SE|P01-E': 1.8, 'P01-E|P01-NE': 2.2}
+[kit] floor not covered by any piece (m2) 8.87 | floor covered twice (m2) 67.17 | room floor (m2) 276.3
+13:58:39 | INFO: Data are loaded, start creating Blender stuff
+13:58:39 | INFO: Blender create Mesh node meshes[0]
+13:58:39 | INFO: glTF import finished in 0.17s
+[kit] single floor {"source_glb": "floor/P01-FLOOR_tripo.glb", "tris_in": 98518, "scale_xyz": [19.19499969482422, 19.18199920654297, 3.964], "size_m": [19.0, 19.0, 0.3], "centre_m": [10.5, 11.82], "top_z": 0.03, "what": "one floor for the whole room (P01-SE style); its top sits 3 cm over the pieces own floors, walls, bench, lip and heap rise through it"}
+[kit] roof seated on the walls {"quarter_turn_deg": 0, "levelled_deg": 11.6, "grown_xy": 1.1, "lowered_m": 1.25, "before": {"gap_m_p25_p50_p75": [1.51, 3.44, 4.73], "no_roof_over_wall_faces": 0.304, "ceiling_over_floor_m_p1_p50": [6.5, 8.32]}, "after": {"gap_m_p25_p50_p75": [1.15, 1.42, 2.42], "no_roof_over_wall_faces": 0.194, "ceiling_over_floor_m_p1_p50": [6.28, 6.97]}, "turns_tried": {"0": {"score": 2.65, "gap_median_m": 1.41, "no_roof_over_wall_faces": 0.207, "plate_camera_sees_hole": 1.0, "hole_in_frame": true, "hole_frame_y": 0.674}, "90": {"score": 2.365, "gap_median_m": 1.11, "no_roof_over_wall_faces": 0.21, "plate_camera_sees_hole": 1.0, "hole_in_frame": true, "hole_frame_y": 0.649}, "180": {"score": 2.561, "gap_median_m": 0.91, "no_roof_over_wall_faces": 0.276, "plate_camera_sees_hole": 0.77, "hole_in_frame": true, "hole_frame_y": 0.61}, "270": {"score": 2.218, "gap_median_m": 1.12, "no_roof_over_wall_faces": 0.184, "plate_camera_sees_hole": 0.54, "hole_in_frame": true, "hole_frame_y": 0.63}}, "rule": "each quarter turn about the sky hole, its underside levelled at the walls, grown at most 1.1x and lowered until the gap to the wall tops (plus six times the share of wall faces with no roof: the wall raise closes gaps, not missing roof) is least; the fitted orientation stays unless another turn covers 3 points more wall and keeps 70% of the opening of the hole in the sight and frame of the plate camera, while the plate camera keeps 0.45 m under the ceiling and the room 5.9 m"}
+[kit] walls raised to meet the roof {'P01-E': 1.25, 'P01-N': 1.244, 'P01-SW': 1.25, 'P01-W': 1.25, 'P01-NE': 1.192, 'P01-S': 1.221, 'P01-NW': 1.25} {'gap_m_p25_p50_p75': [0.0, 0.1, 1.3], 'no_roof_over_wall_faces': 0.206, 'ceiling_over_floor_m_p1_p50': [6.28, 6.97]}
+13:59:08 | INFO: Data are loaded, start creating Blender stuff
+13:59:08 | INFO: Blender create Mesh node tripo_mesh_9d425f0d-5f66-4302-9577-3dc2e7edb190
+13:59:08 | INFO: glTF import finished in 0.05s
+[kit] dressing {'W1': {'objects': 30, 'dropped_m': -0.402, 'moved_xy_m': [0.0, 0.0], 'settled_m': -0.045}, 'R1 hanging roots': {'objects': 1, 'note': 'hangs from the sky hole, kept at its plan height'}, 'F2': {'objects': 6, 'dropped_m': 0.006, 'moved_xy_m': [0.0, 0.0]}, 'F1': {'objects': 6, 'dropped_m': 0.168, 'moved_xy_m': [0.0, 0.0]}, 'doll husk H2': {'model': 'dressing/husk_tripo.glb', 'length_m': 2.5, 'yaw_deg': 157.6, 'slope_deg': 20.4}, 'doll husk H1': {'model': 'dressing/husk_tripo.glb', 'length_m': 2.5, 'yaw_deg': 313.0, 'slope_deg': 21.5}, 'C3': {'objects': 9, 'dropped_m': 0.033, 'moved_xy_m': [0.0, 0.0]}, 'C2': {'objects': 9, 'dropped_m': 0.038, 'moved_xy_m': [0.0, 0.0]}, 'C1': {'objects': 9, 'dropped_m': -0.392, 'moved_xy_m': [0.0, 0.0]}}
+/home/user/darkcraft-textures/DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py:541: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('World'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']
+[kit] sky hole in the fitted roof {'centre': [11.76, 11.62], 'radius_m': 2.35, 'rim_top_z': 9.27}
+/home/user/darkcraft-textures/DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py:582: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  skc = bpy.data.objects.new('Sky card (daylight seen up the hole)', skc_me); sc.collection.objects.link(skc); skm = bpy.data.materials.new('Sky'); skm.use_nodes = True
+/home/user/darkcraft-textures/DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py:591: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  hz = bpy.data.objects.new('Room haze', hz_me); sc.collection.objects.link(hz); hm_ = bpy.data.materials.new('Haze'); hm_.use_nodes = True; nt_ = hm_.node_tree; nt_.nodes.remove(nt_.nodes['Principled BSDF'])
+/home/user/darkcraft-textures/DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py:595: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  bmat = bpy.data.materials.new('Shaft haze'); bmat.use_nodes = True; nt3 = bmat.node_tree; nt3.nodes.remove(nt3.nodes['Principled BSDF']); pv3 = nt3.nodes.new('ShaderNodeVolumePrincipled'); pv3.inputs['Anisotropy'].default_value = 0.3
+07:52.603  render           | Saved: '/tmp/claude-0/-home-user-darkcraft-textures/8232184d-4148-5bed-b014-1f22b620416c/scratchpad/st/step6/rnd_before/plate_camera.png'
+[kit] rendered ../../../../../../../../tmp/claude-0/-home-user-darkcraft-textures/8232184d-4148-5bed-b014-1f22b620416c/scratchpad/st/step6/rnd_before/plate_camera.png (1376, 768) 96
+07:55.656  render           | Saved: '/tmp/claude-0/-home-user-darkcraft-textures/8232184d-4148-5bed-b014-1f22b620416c/scratchpad/st/step6/rnd_before/plate_camera_void.png'
+[kit] plate camera: share of the frame that sees out of the room 0.0029
+[kit] plate camera only: done
+[memcap] peak 5214 MB of 14000 MB
+BUILDDONE 0

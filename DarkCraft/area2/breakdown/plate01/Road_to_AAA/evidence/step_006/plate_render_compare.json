@@ -1,0 +1,114 @@
+{
+ "what": "Road step 6: the plate camera's Blender render before and after, both made by today's builder (plate01_tripo_kit.py), the before\none with --raised-walls (the kit as it was before this step), the after one as the kit is now built. Reports the scorecard's art match\n(plate01_road.art_match: region colour difference against the painting, by plan surface) for both, the per-pixel colour change\nbetween them (CIE76 delta-E on the full frame: mean, and the share of pixels that changed by more than 5), the share of the frame that\nsees out of the room (the builder's void render: alpha under 128) for both, and writes a sheet: before, after, and the change (white\nwhere delta-E is 10 or more).",
+ "size_px": [
+  1376,
+  768
+ ],
+ "art_match_before": {
+  "weighted_dE": 9.54,
+  "weighted_abs_dL": 6.78,
+  "frame_dL": 0.4,
+  "by_surface": {
+   "bench": {
+    "dL": 7.2,
+    "dE": 17.0
+   },
+   "floor": {
+    "dL": 12.3,
+    "dE": 18.3
+   },
+   "heap (N01)": {
+    "dL": 1.6,
+    "dE": 4.5
+   },
+   "east wall": {
+    "dL": -6.8,
+    "dE": 6.9
+   },
+   "roof": {
+    "dL": -2.9,
+    "dE": 5.9
+   },
+   "R01 opening": {
+    "dL": -1.0,
+    "dE": 5.0
+   },
+   "outcrop": {
+    "dL": 4.5,
+    "dE": 5.1
+   },
+   "sky hole": {
+    "dL": -1.3,
+    "dE": 4.3
+   },
+   "north wall": {
+    "dL": -9.2,
+    "dE": 13.0
+   },
+   "south wall": {
+    "dL": -10.5,
+    "dE": 10.5
+   },
+   "alcove": {
+    "dL": 12.1,
+    "dE": 16.8
+   }
+  }
+ },
+ "art_match_after": {
+  "weighted_dE": 9.25,
+  "weighted_abs_dL": 6.42,
+  "frame_dL": 0.6,
+  "by_surface": {
+   "bench": {
+    "dL": 8.0,
+    "dE": 18.0
+   },
+   "floor": {
+    "dL": 11.9,
+    "dE": 18.6
+   },
+   "heap (N01)": {
+    "dL": 1.6,
+    "dE": 4.5
+   },
+   "east wall": {
+    "dL": -5.9,
+    "dE": 5.9
+   },
+   "roof": {
+    "dL": -2.8,
+    "dE": 6.0
+   },
+   "R01 opening": {
+    "dL": -1.0,
+    "dE": 4.9
+   },
+   "outcrop": {
+    "dL": 4.5,
+    "dE": 5.1
+   },
+   "sky hole": {
+    "dL": -1.3,
+    "dE": 4.3
+   },
+   "north wall": {
+    "dL": -7.7,
+    "dE": 10.2
+   },
+   "south wall": {
+    "dL": -10.5,
+    "dE": 10.5
+   },
+   "alcove": {
+    "dL": 12.1,
+    "dE": 16.8
+   }
+  }
+ },
+ "pixel_dE_mean": 1.11,
+ "pixel_dE_over_5_share": 0.0577,
+ "pixel_dE_over_10_share": 0.0359,
+ "void_share_before": 0.0029,
+ "void_share_after": 0.0029
+}

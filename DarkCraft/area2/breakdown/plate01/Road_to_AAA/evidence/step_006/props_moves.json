@@ -1,0 +1,217 @@
+{
+ "what": "2. props_moves.json: why each prop moved, from the builder's records in kit.json, against the move measured between the two GLBs\n   (same_shape.json, which make/same_shape6.py writes). The builder (plate01_tripo_kit.py) places the dressing as before, then\n   (a) moves each prop that stood on P01-N back to the gap it had to P01-N's rock before the rescale, when the rescale opened that\n   gap by more than 0.5 mm (kit.json pieces.P01-DRESSING.props_kept_on_the_rock_of_true_walls), then (b) remakes each fungus cap\n   with a rounded rim and moves it back toward the rock by what the remake added to its gap (kit.json\n   shading_normals.props.kinds['amber fungus cap'].remade[].contact, as at step 5). (b) is along the line to the nearest rock point,\n   so it differs between the two kits where the rock under a cap moved. The move between the kits is then (a) + (b, this kit) -\n   (b, the kit before); each is a translation (no turn), so the vectors add.\n",
+ "props": {
+  "F2 amber fungus cap": {
+   "a_moved_back_onto_P01-N_after_its_rescale_mm_xyz": [
+    4.4,
+    1.0,
+    -2.7
+   ],
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     6.8,
+     1.4,
+     -4.1
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": 0.0,
+    "after": 0.0
+   },
+   "the_remake_added_mm": {
+    "before": 0.0,
+    "after": 8.09
+   },
+   "a_plus_b_after_minus_b_before_mm_xyz": [
+    11.2,
+    2.4,
+    -6.8
+   ],
+   "its_length_mm": 13.3,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 13.4,
+    "move_mm_xyz_at_the_largest": [
+     11.2,
+     2.4,
+     -6.9
+    ],
+    "vertices_moved": 531,
+    "of": 531,
+    "mean_move_mm_xyz": [
+     11.22,
+     2.41,
+     -6.86
+    ],
+    "mean_move_mm": 13.37,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "F2 amber fungus cap.001": {
+   "a_moved_back_onto_P01-N_after_its_rescale_mm_xyz": [
+    24.4,
+    -4.7,
+    -29.5
+   ],
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     10.4,
+     -2.5,
+     -6.9
+    ],
+    "after": [
+     8.5,
+     -1.1,
+     -11.2
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": 0.44,
+    "after": 0.44
+   },
+   "the_remake_added_mm": {
+    "before": 12.72,
+    "after": 14.1
+   },
+   "a_plus_b_after_minus_b_before_mm_xyz": [
+    22.5,
+    -3.3,
+    -33.8
+   ],
+   "its_length_mm": 40.7,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 40.8,
+    "move_mm_xyz_at_the_largest": [
+     22.6,
+     -3.3,
+     -33.8
+    ],
+    "vertices_moved": 531,
+    "of": 531,
+    "mean_move_mm_xyz": [
+     22.58,
+     -3.32,
+     -33.76
+    ],
+    "mean_move_mm": 40.75,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "F2 amber fungus cap.002": {
+   "a_moved_back_onto_P01-N_after_its_rescale_mm_xyz": [
+    1.7,
+    0.5,
+    -0.8
+   ],
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     5.7,
+     1.7,
+     1.3
+    ],
+    "after": [
+     4.8,
+     1.3,
+     -2.8
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": 6.67,
+    "after": 6.67
+   },
+   "the_remake_added_mm": {
+    "before": 6.09,
+    "after": 5.75
+   },
+   "a_plus_b_after_minus_b_before_mm_xyz": [
+    0.8,
+    0.1,
+    -4.9
+   ],
+   "its_length_mm": 5.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 5.0,
+    "move_mm_xyz_at_the_largest": [
+     0.8,
+     0.0,
+     -4.9
+    ],
+    "vertices_moved": 531,
+    "of": 531,
+    "mean_move_mm_xyz": [
+     0.8,
+     0.05,
+     -4.94
+    ],
+    "mean_move_mm": 5.01,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "F2 amber fungus cap.003": {
+   "a_moved_back_onto_P01-N_after_its_rescale_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     11.1,
+     0.6,
+     9.3
+    ],
+    "after": [
+     0.8,
+     0.1,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": 52.48,
+    "after": 35.46
+   },
+   "the_remake_added_mm": {
+    "before": 14.48,
+    "after": 0.77
+   },
+   "a_plus_b_after_minus_b_before_mm_xyz": [
+    -10.3,
+    -0.5,
+    -9.3
+   ],
+   "its_length_mm": 13.9,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 13.9,
+    "move_mm_xyz_at_the_largest": [
+     -10.3,
+     -0.6,
+     -9.3
+    ],
+    "vertices_moved": 531,
+    "of": 531,
+    "mean_move_mm_xyz": [
+     -10.29,
+     -0.56,
+     -9.31
+    ],
+    "mean_move_mm": 13.89,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  }
+ },
+ "props_moved_between_the_GLBs": [
+  "F2 amber fungus cap",
+  "F2 amber fungus cap.001",
+  "F2 amber fungus cap.002",
+  "F2 amber fungus cap.003"
+ ],
+ "largest_difference_mm_between_the_records_and_the_measured_move_per_axis": 0.1,
+ "note": "measured: the move of the vertex that moved most (same_shape.json), and the mean move of all its vertices, the largest departure of any vertex from that mean and the turn of the best-fitting rotation (a translation: departure about 0, turn 0)"
+}
