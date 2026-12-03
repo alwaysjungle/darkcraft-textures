@@ -49,13 +49,14 @@ json.dump({'x0': MP.X0, 'x1': MP.X1, 'y0': MP.Y0, 'y1': MP.Y1, 'px_per_m': 20}, 
 
 # ---------------------------------------------------------------- the README
 order = ['P01-NW', 'P01-N', 'P01-NE', 'P01-W', 'P01-C', 'P01-E', 'P01-SW', 'P01-S', 'P01-SE', 'P01-ROOF']
+ROAD_STEP = {'P01-N': 6, 'P01-S': 7, 'P01-W': 8, 'P01-NE': 9, 'P01-NW': 10, 'P01-E': 11, 'P01-SW': 12}   # the road plan v3 step that takes each wall to true proportions
 rows = []
 for pid in order:
     v = P.get(pid)
     if not v: continue
     sx, sy, sz = v['scale_xyz']; off = v.get('offset_from_piece_centre_m', [0, 0]); src = os.path.basename(v.get('source_glb', ''))
     raised = v.get('raised_to_the_roof'); tp_ = v.get('true_proportions')
-    extra = (f"no: true proportions (road step 6), the roof bent onto it" if tp_ else f"{raised:.2f}×" if raised else ('seated, see above' if pid == 'P01-ROOF' else '–'))
+    extra = (f"no: true proportions (road step {ROAD_STEP.get(pid, '6-12')}), the roof bent onto it" if tp_ else f"{raised:.2f}×" if raised else ('seated, see above' if pid == 'P01-ROOF' else '–'))
     hs_ = '–' if pid == 'P01-ROOF' else f"{sz / (sx * sy) ** 0.5:.2f}"   # the roof is a shell: its height scale is not a wall's
     rows.append(f"| {pid} | `…{src[-17:]}` | {round(v.get('rotation_deg', 0)) % 360}° | {sx:.2f} × {sy:.2f} × {sz:.2f} | {v.get('stretch_xy', 1):.2f} | {hs_} | {off[0]:+.1f}, {off[1]:+.1f} | {extra} | {v['tris']:,} | {v['mb']} |")
 TRUE = [w_ for w_ in kit.get('true_walls', []) if P.get(w_, {}).get('true_proportions')]
@@ -89,7 +90,8 @@ if seat:
         f"- lowers it {seat['lowered_m']} m, as far as the plate camera (0.45 m under the ceiling) and a 5.9 m room allow;",
         f"- then raises the wall pieces ({', '.join(f'{k} {v}×' for k, v in seat.get('walls_raised_by', {}).items())})" + (';' if TRUE else '.'),
         *([f"- since road step 6, takes {', '.join(TRUE)} back to true proportions and bends the roof's rim down over {'its' if len(TRUE) == 1 else 'their'} top: an S-bend that keeps the "
-           "underside's length where it shows (`plate01_roof_bend.py`; `true_proportions` and `rim_bent_onto` in `kit.json`)."] if TRUE else []), '',
+           "underside's length where it shows, carried on along a neighbour's top where the wall's face line runs onto it, and drooped where the "
+           "roof's edge stops short of the wall line (since road step 7; `plate01_roof_bend.py`; `true_proportions` and `rim_bent_onto` in `kit.json`)."] if TRUE else []), '',
         *(["All four quarter turns of the roof about its hole were tried (`turns_tried` in `kit.json`). " +
            ("The fitted one stays: the others cover the walls no better by 3 points, or hide the sky hole from the plate camera." if not seat.get('quarter_turn_deg') else
             "The chosen one covers the walls clearly better and keeps the sky hole in the plate camera's view."), ''] if seat.get('turns_tried') else []),

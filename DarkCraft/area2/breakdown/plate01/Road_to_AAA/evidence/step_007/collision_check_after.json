@@ -1,0 +1,1168 @@
+{
+ "tool": "plate01_collision_check.py (numpy; no Blender)",
+ "samples_per_piece": 20000,
+ "seed": 7,
+ "pieces": {
+  "P01-C": {
+   "render_triangles": 96996,
+   "triangles": 2492,
+   "vertices_in_file": 1211,
+   "distinct_positions": 1211,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 9,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9998,
+   "distance_m_p50_p95_p99_max": [
+    0.005,
+    0.028,
+    0.044,
+    0.111
+   ],
+   "collision_area_facing_like_render": 0.9878
+  },
+  "P01-DRESSING": {
+   "render_triangles": 83582,
+   "triangles": 2428,
+   "vertices_in_file": 1257,
+   "distinct_positions": 1257,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 208,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9987,
+   "distance_m_p50_p95_p99_max": [
+    0.008,
+    0.048,
+    0.075,
+    0.114
+   ],
+   "collision_area_facing_like_render": 0.9025,
+   "fit_measured_on": "the whole dressing: every object in it",
+   "by_kind": {
+    "husk": {
+     "render_triangles": 57016,
+     "area_share": 0.5674,
+     "samples": 4000,
+     "within_0_10_m": 0.9975,
+     "distance_m_p95_max": [
+      0.058,
+      0.115
+     ],
+     "lowest_point_m": 0.04
+    },
+    "clay post": {
+     "render_triangles": 376,
+     "area_share": 0.1958,
+     "samples": 4000,
+     "within_0_10_m": 1.0,
+     "distance_m_p95_max": [
+      0.0,
+      0.0
+     ],
+     "lowest_point_m": -0.01
+    },
+    "wire frame": {
+     "render_triangles": 2352,
+     "area_share": 0.0692,
+     "samples": 4000,
+     "within_0_10_m": 1.0,
+     "distance_m_p95_max": [
+      0.027,
+      0.027
+     ],
+     "lowest_point_m": 0.3
+    },
+    "candle": {
+     "render_triangles": 4752,
+     "area_share": 0.0345,
+     "samples": 4000,
+     "within_0_10_m": 1.0,
+     "distance_m_p95_max": [
+      0.027,
+      0.044
+     ],
+     "lowest_point_m": 0.03
+    },
+    "fungus": {
+     "render_triangles": 8800,
+     "area_share": 0.0756,
+     "samples": 4000,
+     "within_0_10_m": 1.0,
+     "distance_m_p95_max": [
+      0.018,
+      0.032
+     ],
+     "lowest_point_m": 0.04
+    },
+    "roots": {
+     "render_triangles": 10286,
+     "area_share": 0.0575,
+     "samples": 4000,
+     "within_0_10_m": 1.0,
+     "distance_m_p95_max": [
+      0.036,
+      0.077
+     ],
+     "lowest_point_m": 4.78
+    }
+   },
+   "wire_frame_blocking": {
+    "rays": 3654,
+    "blocked": 3654,
+    "share_blocked": 1.0,
+    "along_frame_m": 3.1,
+    "heights_m": [
+     0.05,
+     1.45
+    ],
+    "strand_plane_normal_xy": [
+     0.905,
+     -0.425
+    ],
+    "unblocked_rays_x_y_z_hit_m": []
+   }
+  },
+  "P01-E": {
+   "render_triangles": 98184,
+   "triangles": 2480,
+   "vertices_in_file": 1238,
+   "distinct_positions": 1238,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 1,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9767,
+   "distance_m_p50_p95_p99_max": [
+    0.007,
+    0.073,
+    0.13,
+    0.247
+   ],
+   "collision_area_facing_like_render": 0.9983
+  },
+  "P01-FLOOR": {
+   "render_triangles": 98518,
+   "triangles": 2466,
+   "vertices_in_file": 1235,
+   "distinct_positions": 1235,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 0,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 1.0,
+   "distance_m_p50_p95_p99_max": [
+    0.001,
+    0.009,
+    0.016,
+    0.033
+   ],
+   "collision_area_facing_like_render": 0.9993
+  },
+  "P01-NE": {
+   "render_triangles": 94726,
+   "triangles": 2496,
+   "vertices_in_file": 1252,
+   "distinct_positions": 1252,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 0,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9977,
+   "distance_m_p50_p95_p99_max": [
+    0.006,
+    0.044,
+    0.074,
+    0.192
+   ],
+   "collision_area_facing_like_render": 0.9987
+  },
+  "P01-NW": {
+   "render_triangles": 95634,
+   "triangles": 2474,
+   "vertices_in_file": 1235,
+   "distinct_positions": 1235,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 0,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9841,
+   "distance_m_p50_p95_p99_max": [
+    0.008,
+    0.067,
+    0.111,
+    0.212
+   ],
+   "collision_area_facing_like_render": 0.998
+  },
+  "P01-N": {
+   "render_triangles": 94782,
+   "triangles": 2458,
+   "vertices_in_file": 1232,
+   "distinct_positions": 1232,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 0,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9984,
+   "distance_m_p50_p95_p99_max": [
+    0.004,
+    0.036,
+    0.065,
+    0.299
+   ],
+   "collision_area_facing_like_render": 0.9983
+  },
+  "P01-ROOF": {
+   "render_triangles": 94662,
+   "triangles": 2470,
+   "vertices_in_file": 1235,
+   "distinct_positions": 1235,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 0,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9979,
+   "distance_m_p50_p95_p99_max": [
+    0.012,
+    0.046,
+    0.073,
+    0.234
+   ],
+   "collision_area_facing_like_render": 0.9984
+  },
+  "P01-SE": {
+   "render_triangles": 96690,
+   "triangles": 2480,
+   "vertices_in_file": 1239,
+   "distinct_positions": 1239,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 1,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9868,
+   "distance_m_p50_p95_p99_max": [
+    0.005,
+    0.061,
+    0.109,
+    0.223
+   ],
+   "collision_area_facing_like_render": 0.9968
+  },
+  "P01-SW": {
+   "render_triangles": 98768,
+   "triangles": 2480,
+   "vertices_in_file": 1236,
+   "distinct_positions": 1236,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 0,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9901,
+   "distance_m_p50_p95_p99_max": [
+    0.007,
+    0.06,
+    0.1,
+    0.213
+   ],
+   "collision_area_facing_like_render": 0.9979
+  },
+  "P01-S": {
+   "render_triangles": 97452,
+   "triangles": 2460,
+   "vertices_in_file": 1232,
+   "distinct_positions": 1232,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 0,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9951,
+   "distance_m_p50_p95_p99_max": [
+    0.005,
+    0.048,
+    0.085,
+    0.187
+   ],
+   "collision_area_facing_like_render": 0.9984
+  },
+  "P01-W": {
+   "render_triangles": 95948,
+   "triangles": 2474,
+   "vertices_in_file": 1236,
+   "distinct_positions": 1236,
+   "shares_vertices": true,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "edges_used_twice_in_one_direction": 0,
+   "closed_and_coherently_oriented": true,
+   "triangles_under_1_cm2": 0,
+   "collapsed_triangles": 0,
+   "within_0_10_m": 0.9889,
+   "distance_m_p50_p95_p99_max": [
+    0.007,
+    0.06,
+    0.103,
+    0.273
+   ],
+   "collision_area_facing_like_render": 0.9955
+  }
+ },
+ "all_within_2500": true,
+ "fit_pass": true,
+ "walking_collision_vs_walk_grid_json": {
+  "reachable_cells": 4905,
+  "reachable_within_5_cm": 0.9867,
+  "reachable_cells_off": 65,
+  "walkable_cells": 5240,
+  "within_5_cm": 0.9769,
+  "cells_off": 121
+ },
+ "walking_pass": true,
+ "collision_grid_numpy_vs_tool": {
+  "cells_same_within_1_mm": 1.0,
+  "cells_nan_differs": 0
+ },
+ "walk_grid_json_vs_render_now": {
+  "cells_same_within_1_cm": 1.0,
+  "cells_nan_differs": 0,
+  "reachable_cells_same_within_1_cm": 1.0
+ },
+ "walking_collision_vs_render_now": {
+  "reachable_cells": 4905,
+  "reachable_within_5_cm": 0.9867,
+  "reachable_cells_off": 65,
+  "walkable_cells": 5240,
+  "within_5_cm": 0.9769,
+  "cells_off": 121,
+  "note": "the render walk grid computed here from the shipped render GLBs at full precision (walk_grid.json rounds to 1 cm)"
+ },
+ "sealing": {
+  "rays": 37568,
+  "render_stops_on_walls": 32840,
+  "leaks_1m": 87,
+  "within_0_25_m": 32515,
+  "collision_stops_0_25_m_early": 85,
+  "render_stops_on_slopes": 4728,
+  "slope_rays_running_on_1m": 38,
+  "leak_share": 0.00265,
+  "within_0_25_m_share": 0.9901,
+  "leaks_from_x_y_z_to_render_hit_x_y_render_m_collision_m": [
+   [
+    5.12,
+    4.12,
+    0.5,
+    6.18,
+    4.33,
+    1.07,
+    2.84
+   ],
+   [
+    10.12,
+    4.12,
+    0.5,
+    9.8,
+    4.91,
+    0.85,
+    18.43
+   ],
+   [
+    18.12,
+    8.12,
+    0.5,
+    11.73,
+    10.77,
+    6.92,
+    16.24
+   ],
+   [
+    4.12,
+    9.12,
+    0.5,
+    12.23,
+    10.74,
+    8.27,
+    14.68
+   ],
+   [
+    17.12,
+    9.12,
+    0.5,
+    14.21,
+    16.15,
+    7.61,
+    13.49
+   ],
+   [
+    17.12,
+    10.12,
+    0.5,
+    18.35,
+    9.62,
+    1.32,
+    2.83
+   ],
+   [
+    8.12,
+    13.12,
+    0.5,
+    11.19,
+    11.08,
+    3.68,
+    7.2
+   ],
+   [
+    5.12,
+    15.12,
+    0.5,
+    11.2,
+    11.06,
+    7.31,
+    10.8
+   ],
+   [
+    10.12,
+    15.12,
+    0.5,
+    18.33,
+    9.64,
+    9.87,
+    14.48
+   ],
+   [
+    6.12,
+    16.12,
+    0.5,
+    12.31,
+    13.56,
+    6.7,
+    13.26
+   ],
+   [
+    7.12,
+    17.12,
+    0.5,
+    18.34,
+    9.63,
+    13.48,
+    18.09
+   ],
+   [
+    4.12,
+    19.12,
+    0.5,
+    18.34,
+    9.63,
+    17.1,
+    21.69
+   ],
+   [
+    18.12,
+    6.12,
+    1.0,
+    20.68,
+    18.99,
+    13.12,
+    14.14
+   ],
+   [
+    18.12,
+    6.12,
+    1.0,
+    19.85,
+    5.78,
+    1.76,
+    2.81
+   ],
+   [
+    20.12,
+    6.12,
+    1.0,
+    18.6,
+    5.49,
+    1.65,
+    5.34
+   ],
+   [
+    8.12,
+    7.12,
+    1.0,
+    6.18,
+    4.21,
+    3.5,
+    6.43
+   ],
+   [
+    18.12,
+    9.12,
+    1.0,
+    19.63,
+    9.75,
+    1.63,
+    5.16
+   ],
+   [
+    10.12,
+    10.12,
+    1.0,
+    6.17,
+    4.21,
+    7.11,
+    10.04
+   ],
+   [
+    13.12,
+    10.12,
+    1.0,
+    15.16,
+    9.28,
+    2.2,
+    9.59
+   ],
+   [
+    19.12,
+    11.12,
+    1.0,
+    19.64,
+    12.36,
+    1.34,
+    4.46
+   ],
+   [
+    19.12,
+    11.12,
+    1.0,
+    20.69,
+    18.99,
+    8.02,
+    9.03
+   ],
+   [
+    20.12,
+    11.12,
+    1.0,
+    19.74,
+    12.06,
+    1.02,
+    10.41
+   ],
+   [
+    21.12,
+    11.12,
+    1.0,
+    19.71,
+    12.07,
+    1.7,
+    18.74
+   ],
+   [
+    12.12,
+    13.12,
+    1.0,
+    6.16,
+    4.2,
+    10.73,
+    13.65
+   ],
+   [
+    19.12,
+    15.12,
+    1.0,
+    19.66,
+    12.43,
+    2.75,
+    5.36
+   ],
+   [
+    14.12,
+    16.12,
+    1.0,
+    6.16,
+    4.2,
+    14.34,
+    17.26
+   ],
+   [
+    16.12,
+    19.12,
+    1.0,
+    6.15,
+    4.19,
+    17.96,
+    20.87
+   ],
+   [
+    18.12,
+    20.12,
+    1.0,
+    19.66,
+    12.43,
+    7.85,
+    10.46
+   ],
+   [
+    7.12,
+    21.12,
+    1.0,
+    7.47,
+    20.98,
+    0.37,
+    14.81
+   ],
+   [
+    13.12,
+    21.12,
+    1.0,
+    6.03,
+    4.0,
+    18.54,
+    20.86
+   ],
+   [
+    10.12,
+    4.12,
+    1.5,
+    9.77,
+    4.66,
+    0.64,
+    13.02
+   ],
+   [
+    13.12,
+    4.12,
+    1.5,
+    9.67,
+    4.81,
+    3.52,
+    11.24
+   ],
+   [
+    9.12,
+    5.12,
+    1.5,
+    9.59,
+    4.81,
+    0.56,
+    5.5
+   ],
+   [
+    14.12,
+    5.12,
+    1.5,
+    13.65,
+    2.72,
+    2.45,
+    3.74
+   ],
+   [
+    6.12,
+    7.12,
+    1.5,
+    9.59,
+    4.81,
+    4.17,
+    9.1
+   ],
+   [
+    8.12,
+    7.12,
+    1.5,
+    6.26,
+    4.33,
+    3.36,
+    6.39
+   ],
+   [
+    8.12,
+    7.12,
+    1.5,
+    9.67,
+    4.81,
+    2.78,
+    7.3
+   ],
+   [
+    13.12,
+    7.12,
+    1.5,
+    6.5,
+    4.38,
+    7.17,
+    11.86
+   ],
+   [
+    14.12,
+    9.12,
+    1.5,
+    14.44,
+    9.25,
+    0.34,
+    7.36
+   ],
+   [
+    6.12,
+    10.12,
+    1.5,
+    9.76,
+    4.69,
+    6.54,
+    10.91
+   ],
+   [
+    10.12,
+    10.12,
+    1.5,
+    6.25,
+    4.32,
+    6.98,
+    9.99
+   ],
+   [
+    20.12,
+    10.12,
+    1.5,
+    4.59,
+    20.5,
+    18.68,
+    19.92
+   ],
+   [
+    17.12,
+    12.12,
+    1.5,
+    4.58,
+    20.51,
+    15.09,
+    16.32
+   ],
+   [
+    12.12,
+    13.12,
+    1.5,
+    6.24,
+    4.31,
+    10.6,
+    13.6
+   ],
+   [
+    14.12,
+    14.12,
+    1.5,
+    4.57,
+    20.51,
+    11.49,
+    12.71
+   ],
+   [
+    11.12,
+    16.12,
+    1.5,
+    4.56,
+    20.51,
+    7.89,
+    9.11
+   ],
+   [
+    14.12,
+    16.12,
+    1.5,
+    6.23,
+    4.31,
+    14.21,
+    17.21
+   ],
+   [
+    15.12,
+    16.12,
+    1.5,
+    4.51,
+    20.52,
+    11.49,
+    12.98
+   ],
+   [
+    5.12,
+    18.12,
+    1.5,
+    19.77,
+    12.06,
+    15.85,
+    19.35
+   ],
+   [
+    8.12,
+    18.12,
+    1.5,
+    4.55,
+    20.51,
+    4.3,
+    5.51
+   ],
+   [
+    18.12,
+    18.12,
+    1.5,
+    14.45,
+    9.26,
+    9.6,
+    18.24
+   ],
+   [
+    3.12,
+    19.12,
+    1.5,
+    2.63,
+    18.39,
+    0.89,
+    2.25
+   ],
+   [
+    4.12,
+    19.12,
+    1.5,
+    5.17,
+    20.69,
+    1.88,
+    3.02
+   ],
+   [
+    5.12,
+    19.12,
+    1.5,
+    3.6,
+    11.48,
+    7.8,
+    15.41
+   ],
+   [
+    16.12,
+    19.12,
+    1.5,
+    6.22,
+    4.3,
+    17.83,
+    20.82
+   ],
+   [
+    5.12,
+    20.12,
+    1.5,
+    8.26,
+    20.75,
+    3.2,
+    4.57
+   ],
+   [
+    5.12,
+    20.12,
+    1.5,
+    4.54,
+    20.51,
+    0.7,
+    1.91
+   ],
+   [
+    10.12,
+    21.12,
+    1.5,
+    3.55,
+    11.29,
+    11.83,
+    13.83
+   ],
+   [
+    5.12,
+    4.12,
+    2.0,
+    3.59,
+    11.86,
+    7.89,
+    10.7
+   ],
+   [
+    10.12,
+    5.12,
+    2.0,
+    21.35,
+    16.35,
+    15.88,
+    17.51
+   ],
+   [
+    11.12,
+    6.12,
+    2.0,
+    21.35,
+    16.35,
+    14.47,
+    16.09
+   ],
+   [
+    12.12,
+    7.12,
+    2.0,
+    21.35,
+    16.35,
+    13.05,
+    14.68
+   ],
+   [
+    13.12,
+    8.12,
+    2.0,
+    21.35,
+    16.35,
+    11.64,
+    13.26
+   ],
+   [
+    4.12,
+    9.12,
+    2.0,
+    3.58,
+    11.85,
+    2.77,
+    5.6
+   ],
+   [
+    14.12,
+    9.12,
+    2.0,
+    21.35,
+    16.35,
+    10.22,
+    11.85
+   ],
+   [
+    20.12,
+    9.12,
+    2.0,
+    20.3,
+    8.69,
+    0.47,
+    2.74
+   ],
+   [
+    15.12,
+    10.12,
+    2.0,
+    21.35,
+    16.35,
+    8.81,
+    10.43
+   ],
+   [
+    18.12,
+    10.12,
+    2.0,
+    20.3,
+    8.67,
+    2.62,
+    3.72
+   ],
+   [
+    16.12,
+    11.12,
+    2.0,
+    21.35,
+    16.35,
+    7.39,
+    9.02
+   ],
+   [
+    22.12,
+    11.12,
+    2.0,
+    19.93,
+    12.03,
+    2.37,
+    20.93
+   ],
+   [
+    15.12,
+    12.12,
+    2.0,
+    20.3,
+    8.66,
+    6.23,
+    7.32
+   ],
+   [
+    17.12,
+    12.12,
+    2.0,
+    21.35,
+    16.35,
+    5.98,
+    7.61
+   ],
+   [
+    3.12,
+    13.12,
+    2.0,
+    3.6,
+    11.97,
+    1.25,
+    9.51
+   ],
+   [
+    4.12,
+    13.12,
+    2.0,
+    3.2,
+    15.35,
+    2.41,
+    3.97
+   ],
+   [
+    18.12,
+    13.12,
+    2.0,
+    21.35,
+    16.35,
+    4.57,
+    6.19
+   ],
+   [
+    3.12,
+    14.12,
+    2.0,
+    3.55,
+    11.98,
+    2.19,
+    12.44
+   ],
+   [
+    7.12,
+    14.12,
+    2.0,
+    20.3,
+    8.67,
+    14.26,
+    15.27
+   ],
+   [
+    12.12,
+    14.12,
+    2.0,
+    20.31,
+    8.66,
+    9.84,
+    10.93
+   ],
+   [
+    19.12,
+    14.12,
+    2.0,
+    21.35,
+    16.35,
+    3.15,
+    4.78
+   ],
+   [
+    20.12,
+    15.12,
+    2.0,
+    21.35,
+    16.35,
+    1.74,
+    3.36
+   ],
+   [
+    9.12,
+    16.12,
+    2.0,
+    20.32,
+    8.65,
+    13.46,
+    14.54
+   ],
+   [
+    4.12,
+    18.12,
+    2.0,
+    5.29,
+    20.95,
+    3.05,
+    4.63
+   ],
+   [
+    5.12,
+    18.12,
+    2.0,
+    9.78,
+    20.05,
+    5.04,
+    8.97
+   ],
+   [
+    6.12,
+    18.12,
+    2.0,
+    20.33,
+    8.63,
+    17.08,
+    18.15
+   ],
+   [
+    3.12,
+    20.12,
+    2.0,
+    20.36,
+    8.61,
+    20.73,
+    21.75
+   ],
+   [
+    8.12,
+    20.12,
+    2.0,
+    3.61,
+    9.22,
+    11.8,
+    15.55
+   ],
+   [
+    12.12,
+    20.12,
+    2.0,
+    15.6,
+    21.56,
+    3.76,
+    4.98
+   ]
+  ]
+ }
+}

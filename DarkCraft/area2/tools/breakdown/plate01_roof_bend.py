@@ -19,7 +19,24 @@ Along the wall the bend is full over the wall's own span (where the wall is the 
 to nothing over TAPER metres past each end (a smoothstep). Past an end, the bend follows the wall's face line extended or the neighbour's
 face, whichever is farther out: a neighbour that stands in front of the wall's line hides the fade in its body; one that stands behind
 it has the roof come down onto its own face, and onto its own top where that top is lower than the roof's underside there by more than
-TUCK (else the fade would leave the roof hanging over it).
+TUCK (else the fade would leave the roof hanging over it). Where that run onto the neighbour's top starts at the span's end (within NEXT
+cells), the bend stays full along the run and fades past its end (P01-S's rim comes down along P01-SE's south back rim, x 15.2-19.7, at
+full strength); a run that reaches the grid's end goes on past it (the grid is widened EXTEND m there, at most EXTEND_MAX, and the bend done
+again). Past the end of that run the face line holds the run's own line (the neighbour's face over the run's last 0.5 m) where the line
+there would step back in toward the room: a step across the columns shears the S and folds the roof (road step 7).
+
+The fade is a smoothstep, or its square (which falls off faster from the full bend and slower to nothing): of the two, the one whose bend
+folds fewer roof triangles (P01-N, step 6: the smoothstep, 32 against 80; P01-S, step 7: its square). Both bends are made and counted.
+
+Where the roof's own outer edge stops short of the face line (P01-S's east end: the roof's south-east corner is cut back on a diagonal,
+x 20.5-22.4, so past P01-SE's run there is no roof out to the face line), the S brings that edge down only as far as it has turned by
+there, and the rest of the face's drop is a droop straight down, the skirt (road step 7). Each such edge point (a roof cell with no roof
+outward of it or to either side, SKIRT_MARGIN to SKIRT_WINDOW in from the face line, where the bend is not faded out) carries the drop
+it still needs and lends it to the roof around it through a smoothstep cone that falls to nothing SKIRT_ZONE away; a vertex droops by
+the most any cone lends it. A maximum of cones is no steeper than its steepest cone (drop times 1.5 over SKIRT_ZONE: at most 1.14 here),
+however the drop changes from one edge point to the next, so the droop runs smoothly along an edge that cuts across the wall's axis (a
+drop per column of the grid would step there and fold the roof), and a droop straight down keeps every point's plan place, so it cannot
+turn the roof's shell inside out.
 
 The face line is held near the plan's wall line (road step 7, P01-S). The cove reaches 1.5 m in front of the face, so a face standing
 more than IN_MAX in from the plan's wall line would bring the roof down over the open floor, where the plan keeps the room 6 m high.
@@ -48,6 +65,12 @@ SMOOTH_LINE = 0.6      # the face line and the wall top along the wall: Gaussian
 BAND = 0.6             # the wall's face is where it rises past its top less this (the face near the top, where the roof meets it)
 IN_MAX = 1.25          # the face line at most this far in from the plan's wall line, m (the cove's 1.5 m less the 0.25 m the 80 deg run gains to 6 m)
 IN_FAR = 2.0           # a first face farther in from the plan's wall line than this stands in the open floor: no face of the room's wall there, m
+NEXT = 10              # past an end, a run onto the neighbour's top that starts within this many cells of the span's end carries the full bend on
+EXTEND, EXTEND_MAX = 6.0, 12.0   # the grid widened past an end where that run reaches the grid's end, m; at most
+FADES = ('smoothstep', 'smoothstep squared')   # the fade past the full bend: the one that folds fewer roof triangles is kept
+SKIRT_ZONE = 2.0       # the skirt (a droop where the roof's edge stops short of the face line): its width in from the edge, m
+SKIRT_WINDOW = 5.0     # the roof's edge is short of the face line from SKIRT_MARGIN to this far in from it, m
+SKIRT_MARGIN = 0.05
 OUTWARD = {'P01-N': (0.0, 1.0), 'P01-S': (0.0, -1.0), 'P01-W': (-1.0, 0.0), 'P01-E': (1.0, 0.0)}   # wall pieces with one wall: outward direction
 
 
@@ -171,12 +194,35 @@ def _turn(w, phi, L):
 # ------------------------------------------------------------------ the bend
 def bend_roof(RV, RF, pieces, wall, outward=None):
     """RV, RF: the roof's world vertices (plan metres, z up) and triangles. pieces: {pid: (V, F)} of the other pieces in world space,
-    the wall already at its true proportions. Returns (new RV, report). The wall's outward direction defaults to OUTWARD[wall]."""
-    outward = outward or OUTWARD[wall]; Rm, Rb = _frame(outward)
+    the wall already at its true proportions. Returns (new RV, report, aux). The wall's outward direction defaults to OUTWARD[wall].
+    The bend is made with each fade in FADES; the one that folds fewer roof triangles is returned (the first on a tie)."""
+    outward = outward or OUTWARD[wall]; best, counts = None, {}
+    for fade in FADES:
+        new, rep, aux = _bend(RV, RF, pieces, wall, outward, fade)
+        counts[fade] = int(_folded(RV, new, RF, aux['act'], aux['theta'], aux['frame'][0]).sum())
+        if best is None or counts[fade] < counts[best[0]]: best = (fade, new, rep, aux)
+    fade, new, rep, aux = best
+    rep['fade'] = {'kept': fade, 'triangles_folded_by_fade': counts, 'rule': 'of the fades in FADES, the one whose bend folds fewer roof triangles'}
+    return new, rep, aux
+
+
+def _folded(P0, P1, RF, act, theta, Rm):
+    """Per triangle: moved by the bend and folded: its normal after against its normal before turned by the S at the triangle (about the
+    wall's axis), in the wall's frame."""
+    rot = lambda V: np.c_[V[:, :2] @ Rm.T, V[:, 2]]; Q0, Q1 = rot(P0), rot(P1)
+    m0 = np.cross(Q0[RF[:, 1]] - Q0[RF[:, 0]], Q0[RF[:, 2]] - Q0[RF[:, 0]]); m1 = np.cross(Q1[RF[:, 1]] - Q1[RF[:, 0]], Q1[RF[:, 2]] - Q1[RF[:, 0]])
+    tt = theta[RF].mean(1); c_, s_ = np.cos(tt), np.sin(tt); m0r = np.c_[m0[:, 0], c_ * m0[:, 1] + s_ * m0[:, 2], -s_ * m0[:, 1] + c_ * m0[:, 2]]
+    cosr = (m0r * m1).sum(1) / np.maximum(np.linalg.norm(m0r, axis=1) * np.linalg.norm(m1, axis=1), 1e-12)
+    return act[RF].any(1) & (cosr < 0)
+
+
+def _bend(RV, RF, pieces, wall, outward, fade, extend=(0.0, 0.0)):
+    """The bend with one fade (FADES); extend: the grid widened past each end, m."""
+    Rm, Rb = _frame(outward)
     rot = lambda V: np.c_[V[:, :2] @ Rm.T, V[:, 2]]; back = lambda V: np.c_[V[:, :2] @ Rb.T, V[:, 2]]
     WV, WF = pieces[wall]; W = rot(WV); R = rot(RV)
     # the grid: the wall's extent along it, plus the fades; across it, from 5 m in front of the wall's body to 5 m behind it
-    xlo, xhi = W[:, 0].min() - TAPER - 1.0, W[:, 0].max() + TAPER + 1.0; ylo, yhi = W[:, 1].min() - 5.0, W[:, 1].max() + 5.0
+    xlo, xhi = W[:, 0].min() - TAPER - 1.0 - extend[0], W[:, 0].max() + TAPER + 1.0 + extend[1]; ylo, yhi = W[:, 1].min() - 5.0, W[:, 1].max() + 5.0
     nx, ny = int((xhi - xlo) / CELL), int((yhi - ylo) / CELL); xs = xlo + (np.arange(nx) + 0.5) * CELL; ys = ylo + (np.arange(ny) + 0.5) * CELL
     tops = {}
     for pid, (V, F) in pieces.items():
@@ -224,6 +270,7 @@ def bend_roof(RV, RF, pieces, wall, outward=None):
         if not np.isnan(first_y[i]) and abs(first_y[i] - yw[i]) < 1e-9 and first_own[i] != wi:
             col = TOP[(ys >= yw[i]) & (ys <= yw[i] + BAND), i]
             if np.any(~np.isnan(col)): nb_top[i] = np.nanmax(col)
+    yw_raw = yw.copy()
     good = ~np.isnan(yw); yw = np.interp(xs, xs[good], yw[good]); yw = _gauss(yw, SMOOTH_LINE / CELL, axis=0)
     # the wall's top near its face (over its span; held past the ends, or the neighbour's top where it is under the roof), and the fade
     T = np.full(nx, np.nan); Tw = tops[wall]
@@ -233,9 +280,32 @@ def bend_roof(RV, RF, pieces, wall, outward=None):
     good = ~np.isnan(T); T = np.interp(xs, xs[good], T[good])
     z_face = np.array([np.interp(yw[i], ys, Us[:, i]) for i in range(nx)])
     under = ~np.isnan(nb_top) & (nb_top < z_face - TUCK); T = np.where(under, np.fmax(T, nb_top), T)
+    # past an end, where the rim comes down onto the neighbour's top from the span's end on, the bend stays full along that run and fades
+    # past it; a run that reaches the grid's end goes on past it, so the grid is widened there and the bend done again
+    k0, k1 = i0, i1
+    if under[max(i0 - NEXT, 0):i0].any():
+        k0 = int(np.where(under[max(i0 - NEXT, 0):i0])[0].max()) + max(i0 - NEXT, 0)
+        while k0 - 1 >= 0 and under[k0 - 1]: k0 -= 1
+    if under[i1 + 1:i1 + 1 + NEXT].any():
+        k1 = int(np.where(under[i1 + 1:i1 + 1 + NEXT])[0].min()) + i1 + 1
+        while k1 + 1 < nx and under[k1 + 1]: k1 += 1
+    more = (EXTEND if k0 == 0 and k0 < i0 else 0.0, EXTEND if k1 == nx - 1 and k1 > i1 else 0.0)
+    if (more[0] or more[1]) and max(extend) + EXTEND <= EXTEND_MAX:
+        return _bend(RV, RF, pieces, wall, outward, fade, (extend[0] + more[0], extend[1] + more[1]))
+    full = (float(xs[k0] - CELL / 2), float(xs[k1] + CELL / 2))
+    # past the end of that run the face line holds the run's own line (the neighbour's face over the run's last 0.5 m) where the line
+    # there would step back in toward the room (to the wall's own line extended): a step across the columns shears the S and folds it
+    hold = [None, None]
+    if k1 > i1:
+        h1 = float(np.nanmedian(yw_raw[max(k1 - int(0.5 / CELL), i1 + 1):k1 + 1])); yw_raw[k1 + 1:] = np.fmax(yw_raw[k1 + 1:], h1); hold[1] = h1
+    if k0 < i0:
+        h0 = float(np.nanmedian(yw_raw[k0:min(k0 + int(0.5 / CELL), i0 - 1) + 1])); yw_raw[:k0] = np.fmax(yw_raw[:k0], h0); hold[0] = h0
+    if hold[0] is not None or hold[1] is not None:
+        good = ~np.isnan(yw_raw); yw = _gauss(np.interp(xs, xs[good], yw_raw[good]), SMOOTH_LINE / CELL, axis=0)
     T = _gauss(T, SMOOTH_LINE / CELL, axis=0)
     ss = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
-    a = np.where(xs < span[0], ss((xs - (span[0] - TAPER)) / TAPER), np.where(xs > span[1], 1 - ss((xs - span[1]) / TAPER), 1.0))
+    a = np.where(xs < full[0], ss((xs - (full[0] - TAPER)) / TAPER), np.where(xs > full[1], 1 - ss((xs - full[1]) / TAPER), 1.0))
+    if fade == FADES[1]: a = a ** 2
     yh = yw - 1.5
     for _ in range(5):   # the hinge's underside height and the hinge, from the drop (each moves the other a little)
         zh = np.array([np.interp(yh[i], ys, Us[:, i]) for i in range(nx)]); Df = a * np.clip(zh - (T - TUCK), 0, None); phi, L, uh = curve(Df); yh = yw - uh
@@ -250,6 +320,21 @@ def bend_roof(RV, RF, pieces, wall, outward=None):
     w = R[:, 1] - yh_v; act = inx & (a_v > 1e-6) & (w > 0); n = R[:, 2] - zref
     h, v = s_bend(w[act], n[act], phi_v[act], L_v[act], (zref - ze_v)[act])
     R2_ = R.copy(); R2_[act, 1] = yh_v[act] + h; R2_[act, 2] = zh_v[act] + v
+    # the skirt (the docstring): a droop straight down where the roof's outer edge stops short of the face line
+    from scipy import ndimage
+    from scipy.spatial import cKDTree
+    cov = ndimage.binary_fill_holes(~np.isnan(U)); pad = np.pad(cov, 1, constant_values=True)
+    jj, ii = np.where(cov & (~pad[2:, 1:-1] | ~pad[1:-1, :-2] | ~pad[1:-1, 2:]))   # roof cells with no roof outward of them (+y) or to a side
+    ey = ys[jj]; short_e = (ey < yw[ii] - SKIRT_MARGIN) & (ey >= yw[ii] - SKIRT_WINDOW) & (a[ii] > 1e-3)
+    ii, ey = ii[short_e], ey[short_e]
+    we = ey - yh[ii]; ve = np.where(we > 0, s_bend(np.clip(we, 0, None), 0.0, phi[ii], L[ii])[1], 0.0)   # the S's own drop at the edge
+    t_e = np.clip(Df[ii] + ve, 0, None); keep = t_e > 1e-3; E_xy = np.stack([xs[ii][keep], ey[keep]], 1); t_e = t_e[keep]
+    sk = np.zeros(len(R))
+    if len(E_xy):
+        near = cKDTree(E_xy).query_ball_point(R[:, :2], SKIRT_ZONE)
+        for vi, lst in enumerate(near):
+            if lst: sk[vi] = float(np.max(t_e[lst] * (1 - ss(np.hypot(*(E_xy[lst] - R[vi, :2]).T) / SKIRT_ZONE))))
+    R2_[:, 2] -= sk; act = act | (sk > 1e-6)
     theta = np.zeros(len(R)); theta[act] = _turn(w[act], phi_v[act], L_v[act])   # the S's turn at each vertex, about the wall's axis
     new = back(R2_)
     # the report: the bend along the wall; the roof's surfaces in the room before and after
@@ -262,6 +347,7 @@ def bend_roof(RV, RF, pieces, wall, outward=None):
            'roof_thickness_in_bend_m_p99_max': [round(float(np.percentile(n[act], 99)), 3), round(float(n[act].max()), 3)] if act.any() else None}
     # along the wall in plan coordinates: span_along_m is in this frame (x along the wall); the plan axis it runs on, and the runs of columns
     axv = np.array([1.0, 0.0]) @ Rb.T; k_ax = int(np.argmax(np.abs(axv))); sg = float(np.sign(axv[k_ax])); ax_name = 'xy'[k_ax]
+    acv = np.array([0.0, 1.0]) @ Rb.T; k_ac = int(np.argmax(np.abs(acv))); sg_ac = float(np.sign(acv[k_ac])); ac_name = 'xy'[k_ac]   # across it, outward
     def runs_plan(m_):
         out, i_ = [], 0
         while i_ < nx:
@@ -276,9 +362,15 @@ def bend_roof(RV, RF, pieces, wall, outward=None):
                         'held_in_from_the_plan_wall_line': runs_plan(held), 'held_at_most_m': IN_MAX,
                         'no_face_of_its_own': runs_plan(no_face), 'no_face_past_m': IN_FAR,
                         'onto_the_neighbours_top': runs_plan(under),
-                        'neighbours_top_m_min_max': [round(float(nb_top[under].min()), 3), round(float(nb_top[under].max()), 3)] if under.any() else None}
+                        'neighbours_top_m_min_max': [round(float(nb_top[under].min()), 3), round(float(nb_top[under].max()), 3)] if under.any() else None,
+                        'face_line_held_past_the_run_onto_the_neighbours_top_at_plan_' + ac_name + '_m': [None if h_ is None else round(sg_ac * float(h_), 2) for h_ in hold]}
+    rep['full_plan_' + ax_name + '_m'] = sorted([round(sg * full[0], 2), round(sg * full[1], 2)]); rep['grid_widened_m'] = list(extend)
+    rep['skirt'] = {'what': 'the droop where the roof edge stops short of the face line (the docstring)', 'edge_points': int(len(E_xy)),
+                    'edge_points_plan_' + ax_name + '_m': sorted([round(sg * float(E_xy[:, 0].min()), 2), round(sg * float(E_xy[:, 0].max()), 2)]) if len(E_xy) else None,
+                    'drop_still_needed_at_the_edge_m_max': round(float(t_e.max()), 3) if len(E_xy) else 0.0, 'width_m': SKIRT_ZONE,
+                    'roof_vertices_drooped': int((sk > 1e-6).sum()), 'droop_at_vertices_m_max': round(float(sk.max()), 3)}
     return new, rep, {'xs': xs, 'ys': ys, 'yw': yw, 'yh': yh, 'T': T, 'Df': Df, 'a': a, 'TOP': TOP, 'U': U, 'frame': (Rm, Rb), 'act': act, 'theta': theta,
-                      'grid': (xlo, ylo, nx, ny), 'span': span, 'line_y': line_y, 'held': held, 'no_face': no_face, 'under': under}
+                      'grid': (xlo, ylo, nx, ny), 'span': span, 'full': full, 'line_y': line_y, 'held': held, 'no_face': no_face, 'under': under, 'skirt': sk}
 
 
 def measure(RV0, RV1, RF, pieces, wall, aux):

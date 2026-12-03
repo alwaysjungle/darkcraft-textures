@@ -5,9 +5,12 @@ Each panel is the kit cut by a vertical plane x = const (plan metres, looking ea
 from the GLBs' triangles (every triangle that crosses the plane gives one segment, at its node transform, turned to kit space, Z up).
 The before kit is drawn in grey under the after kit in colour (P01-S red, P01-SW and P01-SE orange, P01-C purple, P01-ROOF blue, the
 floor green). Marked: the plan's wall line where the section crosses it on the south side (dashed), the line 1.5 m inside it, and 6 m
-(dotted), the room height the plan asks for from 1.5 m in. Sections in each fade past P01-S's ends (over P01-SW, x 6.71-9.71, and over
-P01-SE, x 15.21-18.21), in P01-S's span (x 9.71-15.21): its west part, its alcove, the bay's east side, and its east side wall (the part
-standing in the open floor, x 13.71-15.21), and over the yard between that side wall and P01-SE.
+(dotted), the room height the plan asks for from 1.5 m in. Where the plane crosses the outline only north of the panel (x 20.2 and 20.8:
+the outline turns north at x 18.76) or not at all (east of x 20.9), the panel says so instead. The default sections: in the fade past P01-S's west end (over P01-SW, x
+6.71-9.71); in P01-S's span (x 9.71-15.21): its west part, its alcove, the bay's east side, and its east side wall (the part standing in
+the open floor, x 13.71-15.21); along the run where the bend stays full onto P01-SE's south back rim (x 15.21-19.71); in the fade past
+it (x 19.71-22.71); and across the roof's cut-back south-east corner, where the roof's edge stops short of the face line and droops
+(the skirt, edge points x 20.54-22.39).
 
     python3 sections.py KIT_BEFORE KIT_AFTER OUT.png [x ...]
 """
@@ -55,7 +58,7 @@ def wall_line_y(x):
 
 
 def main():
-    kb, ka, dest = sys.argv[1:4]; xs = [float(v) for v in sys.argv[4:]] or [8.2, 10.4, 11.6, 12.8, 13.7, 14.4, 15.0, 15.4, 15.8, 16.8]
+    kb, ka, dest = sys.argv[1:4]; xs = [float(v) for v in sys.argv[4:]] or [8.2, 10.4, 11.6, 12.8, 13.7, 14.4, 15.0, 15.8, 17.5, 19.2, 20.2, 20.8, 21.4, 22.0]
     B = {p: tris(os.path.join(kb, p + '.glb')) for p in PIECES}; A = {p: tris(os.path.join(ka, p + '.glb')) for p in PIECES}
     nr = (len(xs) + 1) // 2; fig, axs = plt.subplots(nr, 2, figsize=(14, 5.2 * nr), dpi=100); axs = np.atleast_1d(axs).ravel()
     for ax in axs[len(xs):]: ax.axis('off')
@@ -65,9 +68,12 @@ def main():
         for p, c in PIECES.items():
             for s in cut(A[p], x): ax.plot([s[0], s[2]], [s[1], s[3]], color=c, lw=0.8)
         yw = wall_line_y(x)
-        if yw is not None:
+        if yw is not None and yw + 1.5 < 11:
             ax.axvline(yw, color='k', ls='--', lw=0.8); ax.axvline(yw + 1.5, color='k', ls=':', lw=0.8)
             ax.text(yw - 1.6, 0.3, 'plan wall line', fontsize=8); ax.text(yw + 1.55, 0.3, '1.5 m in', fontsize=8)
+        else:   # the plane does not cross the room's south outline in the panel: say where it does cross the outline, if anywhere
+            ax.text(-1.3, 9.9, 'no plan wall line in this panel: the plan outline crosses x = %g only at y %s' % (x, f'{yw:.2f} and north' if yw is not None else '(nowhere)') if yw is not None
+                    else 'no plan wall line: x = %g is east of the plan outline (outside the room)' % x, fontsize=7.5)
         ax.axhline(6.0, color='k', ls=':', lw=0.8); ax.text(-1.4, 6.08, '6 m', fontsize=8)
         ax.set_xlim(-1.5, 11); ax.set_ylim(-0.5, 10.5); ax.set_aspect('equal'); ax.set_title(f'section at x = {x:g} m (looking east; south to the left)', fontsize=10)
         ax.set_xlabel('y (m, plan north)', fontsize=8); ax.set_ylabel('z (m)', fontsize=8); ax.tick_params(labelsize=8)

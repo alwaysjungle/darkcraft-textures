@@ -1,0 +1,323 @@
+{
+ "what": "Road step 7: P01-S's east side wall (the 'fin', x 13.71-15.21, running north from the south wall to y 9.5, the part of P01-S that\nstands in the plan's open floor, step 14's subject) under the roof, before and after this step.\n\nThe leak test's roof seal (leaks_*.json roof_seal.by_piece['P01-S']) finds P01-S's inner wall cells (wall top above 3 m, next to the\nfloor) and asks whether the roof comes down to within 0.25 m of each one's top. Its share fell from 0.773 to 0.267 and the gap's\nmedian over P01-S's cells rose from -0.02 to 2.24 m; roof_seal_map_after.png draws the fin's two sides red. This script measures the\nfin directly from the GLBs: on a 0.1 m grid over x 13.0-16.0, y 0-10.5 (vertical lines through the cell centres, every triangle of\neach GLB at its node transform, in kit space), P01-S's top (its highest surface) and the roof's underside (the lowest P01-ROOF surface\nabove 0.5 m). The fin's cells are those where P01-S's top is above 3 m between x 13.6 and 15.3. Each is placed against the plan's\noutline (plate01_roof_bend._room_inside: metres into the room from the wall line; negative is outside). Reported per kit: the fin's\ncells inside and outside the outline; their top, the roof's underside over them and the gap between (p5/p50/p95); and, every 1 m of\ny, the fin's highest top, the roof's lowest underside over it and the cells with no roof over them.",
+ "before": {
+  "inside_the_plan_outline": {
+   "cells": 509,
+   "y_m_min_max": [
+    4.25,
+    9.25
+   ],
+   "fin_top_m_p5_p50_p95": [
+    6.95,
+    7.33,
+    7.37
+   ],
+   "roof_underside_m_p5_p50_p95": [
+    7.05,
+    7.24,
+    7.43
+   ],
+   "gap_m_p5_p50_p95": [
+    -0.27,
+    -0.09,
+    0.23
+   ],
+   "cells_with_no_roof_over_them": 0
+  },
+  "outside_it": {
+   "cells": 736,
+   "y_m_min_max": [
+    0.45,
+    5.15
+   ],
+   "fin_top_m_p5_p50_p95": [
+    7.3,
+    7.31,
+    7.37
+   ],
+   "roof_underside_m_p5_p50_p95": [
+    7.16,
+    7.32,
+    7.57
+   ],
+   "gap_m_p5_p50_p95": [
+    -0.16,
+    -0.01,
+    0.38
+   ],
+   "cells_with_no_roof_over_them": 61
+  },
+  "every_1_m_of_y": [
+   {
+    "y_m": [
+     0,
+     1
+    ],
+    "cells": 96,
+    "fin_top_m_max": 7.34,
+    "roof_underside_m_min": 7.5,
+    "cells_with_no_roof": 61,
+    "inside_the_outline_cells": 0
+   },
+   {
+    "y_m": [
+     1,
+     2
+    ],
+    "cells": 160,
+    "fin_top_m_max": 7.35,
+    "roof_underside_m_min": 7.12,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 0
+   },
+   {
+    "y_m": [
+     2,
+     3
+    ],
+    "cells": 160,
+    "fin_top_m_max": 7.32,
+    "roof_underside_m_min": 7.12,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 0
+   },
+   {
+    "y_m": [
+     3,
+     4
+    ],
+    "cells": 160,
+    "fin_top_m_max": 7.35,
+    "roof_underside_m_min": 7.2,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 0
+   },
+   {
+    "y_m": [
+     4,
+     5
+    ],
+    "cells": 143,
+    "fin_top_m_max": 7.39,
+    "roof_underside_m_min": 7.31,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 4
+   },
+   {
+    "y_m": [
+     5,
+     6
+    ],
+    "cells": 129,
+    "fin_top_m_max": 7.39,
+    "roof_underside_m_min": 7.19,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 108
+   },
+   {
+    "y_m": [
+     6,
+     7
+    ],
+    "cells": 144,
+    "fin_top_m_max": 7.38,
+    "roof_underside_m_min": 7.14,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 144
+   },
+   {
+    "y_m": [
+     7,
+     8
+    ],
+    "cells": 115,
+    "fin_top_m_max": 7.37,
+    "roof_underside_m_min": 7.08,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 115
+   },
+   {
+    "y_m": [
+     8,
+     9
+    ],
+    "cells": 105,
+    "fin_top_m_max": 7.37,
+    "roof_underside_m_min": 7.04,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 105
+   },
+   {
+    "y_m": [
+     9,
+     10
+    ],
+    "cells": 33,
+    "fin_top_m_max": 7.35,
+    "roof_underside_m_min": 7.04,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 33
+   }
+  ]
+ },
+ "after": {
+  "inside_the_plan_outline": {
+   "cells": 509,
+   "y_m_min_max": [
+    4.25,
+    9.25
+   ],
+   "fin_top_m_p5_p50_p95": [
+    4.63,
+    4.88,
+    4.91
+   ],
+   "roof_underside_m_p5_p50_p95": [
+    7.05,
+    7.24,
+    7.42
+   ],
+   "gap_m_p5_p50_p95": [
+    2.18,
+    2.36,
+    2.59
+   ],
+   "cells_with_no_roof_over_them": 0
+  },
+  "outside_it": {
+   "cells": 736,
+   "y_m_min_max": [
+    0.45,
+    5.15
+   ],
+   "fin_top_m_p5_p50_p95": [
+    4.86,
+    4.87,
+    4.91
+   ],
+   "roof_underside_m_p5_p50_p95": [
+    3.94,
+    6.79,
+    7.35
+   ],
+   "gap_m_p5_p50_p95": [
+    -0.93,
+    1.93,
+    2.48
+   ],
+   "cells_with_no_roof_over_them": 342
+  },
+  "every_1_m_of_y": [
+   {
+    "y_m": [
+     0,
+     1
+    ],
+    "cells": 96,
+    "fin_top_m_max": 4.89,
+    "roof_underside_m_min": null,
+    "cells_with_no_roof": 96,
+    "inside_the_outline_cells": 0
+   },
+   {
+    "y_m": [
+     1,
+     2
+    ],
+    "cells": 160,
+    "fin_top_m_max": 4.89,
+    "roof_underside_m_min": 5.43,
+    "cells_with_no_roof": 159,
+    "inside_the_outline_cells": 0
+   },
+   {
+    "y_m": [
+     2,
+     3
+    ],
+    "cells": 160,
+    "fin_top_m_max": 4.88,
+    "roof_underside_m_min": 4.12,
+    "cells_with_no_roof": 87,
+    "inside_the_outline_cells": 0
+   },
+   {
+    "y_m": [
+     3,
+     4
+    ],
+    "cells": 160,
+    "fin_top_m_max": 4.89,
+    "roof_underside_m_min": 3.86,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 0
+   },
+   {
+    "y_m": [
+     4,
+     5
+    ],
+    "cells": 143,
+    "fin_top_m_max": 4.92,
+    "roof_underside_m_min": 5.93,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 4
+   },
+   {
+    "y_m": [
+     5,
+     6
+    ],
+    "cells": 129,
+    "fin_top_m_max": 4.92,
+    "roof_underside_m_min": 7.19,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 108
+   },
+   {
+    "y_m": [
+     6,
+     7
+    ],
+    "cells": 144,
+    "fin_top_m_max": 4.92,
+    "roof_underside_m_min": 7.14,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 144
+   },
+   {
+    "y_m": [
+     7,
+     8
+    ],
+    "cells": 115,
+    "fin_top_m_max": 4.91,
+    "roof_underside_m_min": 7.08,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 115
+   },
+   {
+    "y_m": [
+     8,
+     9
+    ],
+    "cells": 105,
+    "fin_top_m_max": 4.91,
+    "roof_underside_m_min": 7.04,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 105
+   },
+   {
+    "y_m": [
+     9,
+     10
+    ],
+    "cells": 33,
+    "fin_top_m_max": 4.89,
+    "roof_underside_m_min": 7.04,
+    "cells_with_no_roof": 0,
+    "inside_the_outline_cells": 33
+   }
+  ]
+ }
+}

@@ -2,15 +2,19 @@
 """Road step 7: is P01-S's top sealed against the roof? A dense ray test along the wall, before and after (step 6's
 north_rim_seal.py, turned to the south wall).
 
-1. Ray fans. For every plan x from 6.7 to 18.2 m every 0.05 m (P01-S's span, x 9.71-15.21, and the bend's 3 m fades on either side),
-   rays in the vertical plane x = const (no x component) from origins in the room in front of the wall (0.75, 2.25, 3.75 and 5.25 m
+1. Ray fans. For every plan x from 6.7 to 19.7 m every 0.05 m (the bend's 3 m fade past P01-S's west end, x 6.71-9.71; P01-S's span,
+   x 9.71-15.21; and the run where the bend stays full along P01-SE's south back rim, x 15.21-19.71), rays in the vertical plane x = const (no x component) from origins in the room in front of the wall (0.75, 2.25, 3.75 and 5.25 m
    north of the plan's wall line at that x, at z 1.6, 3.0 and 4.5 m), toward the south at every 0.25 deg of elevation from -10 to
    +85 deg. An origin is used when it is in open air: the first surface straight below it faces up and the first surface straight
    above it faces down. Each ray is cast against every triangle of every GLB of the kit (a mathutils BVH, no Blender scene); a ray
    that hits nothing within 60 m leaves the room. Reported per kit: rays cast, rays out, and for each ray out its origin, its
-   elevation, and the height at which it crosses the plan's wall line.
-2. The roof over the wall top, column by column. For every plan x from 9.7 to 15.2 m every 0.05 m (P01-S's span), and every 0.02 m of
-   y from 10.0 m down to 0.0 m (from the room toward the south): the top of P01-S there (the first P01-S surface from above) and the
+   elevation, and the height at which it crosses the plan's wall line. East of x 19.71 (the fade over P01-SE and the skirt at the roof's
+   cut-back south-east corner) a plane x = const no longer crosses the room's south side (the outline turns north at x 18.76 and runs
+   at y 8.9 to x 19.7), so no fan stands there: the leak test's upward rays, cast from every walkable point in 72 directions, and the
+   captures cover it.
+2. The roof over the wall top, column by column. For every plan x from 9.7 to 15.2 m every 0.05 m (P01-S's span) and, with P01-SE in
+   P01-S's place, from 15.25 to 19.7 m (the run along P01-SE's south back rim), and every 0.02 m of y from 10.0 m down to 0.0 m (from
+   the room toward the south): the top of the wall there (the first surface of that piece from above) and the
    lowest P01-ROOF surface above 0.5 m (the first roof surface going up from 0.5 m; the roof alone, so the rock does not stop the ray).
    Per column: whether the roof comes down to or below the wall top somewhere along it (they overlap), by how much at most, and the y
    where the wall's top first reaches 0.3 m under its highest point coming from the room (the top of the wall's face) against the
@@ -53,10 +57,11 @@ def load(kit_dir, only=None):
 
 
 def fans(bvh):
-    xs = np.round(np.arange(6.7, 18.2 + 1e-9, 0.05), 3); els = np.arange(-10.0, 85.0 + 1e-9, 0.25); out = []; cast = 0; used = 0; skipped = []
+    xs = np.round(np.arange(6.7, 19.7 + 1e-9, 0.05), 3); els = np.arange(-10.0, 85.0 + 1e-9, 0.25); out = []; cast = 0; used = 0; skipped = []
     dirs = [Vector((0.0, -math.cos(math.radians(e)), math.sin(math.radians(e)))) for e in els]
     for x in xs:
         ly = line_y(float(x))
+        assert ly is not None and ly < 10.0, (x, ly)   # the plane crosses the room's south side
         for dy in (0.75, 2.25, 3.75, 5.25):
             y0 = round(ly + dy, 3)
             for z0 in (1.6, 3.0, 4.5):
@@ -72,12 +77,12 @@ def fans(bvh):
     for r in out: by_x.setdefault(r['from'][0], 0); by_x[r['from'][0]] += 1
     span = lambda a, b: sum(n for x, n in by_x.items() if a - 1e-6 <= x <= b + 1e-6)
     return {'columns': len(xs), 'origins_used': used, 'origins_skipped_not_in_open_air': len(skipped), 'rays': cast, 'rays_out': len(out),
-            'rays_out_over_P01-S_x_9_71_15_21': span(9.71, 15.21), 'rays_out_x_6_7_9_71': span(6.7, 9.709), 'rays_out_x_15_21_18_2': span(15.211, 18.2),
+            'rays_out_over_P01-S_x_9_71_15_21': span(9.71, 15.21), 'rays_out_x_6_7_9_71': span(6.7, 9.709), 'rays_out_along_P01-SE_x_15_21_19_7': span(15.211, 19.7),
             'rays_out_by_x': {f'{x:g}': n for x, n in sorted(by_x.items())}, 'rays_out_first_20': out[:20], 'origins_skipped': skipped[:40]}
 
 
-def columns(bs, br):
-    xs = np.round(np.arange(9.7, 15.2 + 1e-9, 0.05), 3); ys = np.round(np.arange(10.0, -1e-9, -0.02), 3); rows = []
+def columns(bs, br, xs):
+    ys = np.round(np.arange(10.0, -1e-9, -0.02), 3); rows = []
     for x in xs:
         zw, zr = [], []
         for y in ys:
@@ -97,7 +102,7 @@ def columns(bs, br):
     return {'columns': len(rows), 'columns_with_both_surfaces': int(np.isfinite(ovs).sum()), 'columns_where_the_roof_reaches_the_wall_top': int(np.sum(ovs >= 0)),
             'overlap_m_min_p50_max': [round(float(np.nanmin(ovs)), 3), round(float(np.nanmedian(ovs)), 3), round(float(np.nanmax(ovs)), 3)],
             'columns_where_the_roof_does_not_reach_the_wall_top': [r['x'] for r in rows if not (r['overlap_m_max'] is not None and r['overlap_m_max'] >= 0)],
-            'columns_with_no_P01-S_top_between_y_0_and_10': [r['x'] for r in rows if r['top_of_the_face_y'] is None],
+            'columns_with_no_top_of_the_piece_between_y_0_and_10': [r['x'] for r in rows if r['top_of_the_face_y'] is None],
             'top_of_the_face_y_min_max': [min(fy), max(fy)] if fy else None, 'roof_reaches_the_wall_top_from_y_min_max': [min(my), max(my)] if my else None,
             'by_column_every_0_25_m': rows[::5]}
 
@@ -107,8 +112,11 @@ def main():
     for tag, kd in (('before', kb), ('after', ka)):
         bvh = load(kd); rep.setdefault('ray_fans', {})[tag] = fans(bvh); del bvh
         print(tag, json.dumps({k: v for k, v in rep['ray_fans'][tag].items() if k not in ('rays_out_by_x', 'rays_out_first_20', 'origins_skipped')}), flush=True)
-        rep.setdefault('roof_over_the_wall_top', {})[tag] = columns(load(kd, 'P01-S'), load(kd, 'P01-ROOF'))
-        print(tag, json.dumps({k: v for k, v in rep['roof_over_the_wall_top'][tag].items() if k != 'by_column_every_0_25_m'}), flush=True)
+        br = load(kd, 'P01-ROOF')
+        rep.setdefault('roof_over_the_wall_top', {})[tag] = columns(load(kd, 'P01-S'), br, np.round(np.arange(9.7, 15.2 + 1e-9, 0.05), 3))
+        rep.setdefault('roof_over_P01-SE_south_back_rim_along_the_run', {})[tag] = columns(load(kd, 'P01-SE'), br, np.round(np.arange(15.25, 19.7 + 1e-9, 0.05), 3))
+        for k in ('roof_over_the_wall_top', 'roof_over_P01-SE_south_back_rim_along_the_run'):
+            print(tag, k, json.dumps({k2: v for k2, v in rep[k][tag].items() if k2 != 'by_column_every_0_25_m'}), flush=True)
     json.dump(rep, open(dest, 'w'), indent=1)
 
 

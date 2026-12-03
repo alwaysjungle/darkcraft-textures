@@ -50,14 +50,17 @@ def summary(R, walk, c):
 def main():
     kb, ka, dest = sys.argv[1:4]; Rb, wb, c, Wb = headroom(kb); Ra, wa, _, Wa = headroom(ka)
     both = wb & wa; d = np.where(both, Ra - Rb, 0.0); ch = both & (np.abs(d) > 0.01); jj, ii = np.nonzero(ch); o = np.argsort(d[ch])
-    reach = RC.flood(RC.grid(ka))[1]; cr = ch & reach; jr, ir = np.nonzero(cr); lo = int(np.argmin(Ra[cr])) if cr.any() else None
+    reach = RC.flood(RC.grid(ka))[1]; reach_b = RC.flood(RC.grid(kb))[1]; cr = ch & reach; jr, ir = np.nonzero(cr); lo = int(np.argmin(Ra[cr])) if cr.any() else None
     pieces = lambda W: {str(k): int(v) for k, v in zip(*np.unique(W[cr], return_counts=True))}
     reach_rep = {'cells': int(cr.sum()), 'lower_after': int((d[cr] < 0).sum()), 'headroom_after_m_min': round(float(Ra[cr].min()), 2) if cr.any() else None,
                  'lowest_at_x_y_before_after_m': [round((ir[lo] + 0.5) * c, 2), round((jr[lo] + 0.5) * c, 2), round(float(Rb[jr[lo], ir[lo]]), 2), round(float(Ra[jr[lo], ir[lo]]), 2)] if cr.any() else None,
                  'lowest_surface_is_a_surface_of': {'before': pieces(Wb), 'after': pieces(Wa)},
                  'where_P01-S_is_the_lowest_surface_before_and_after_headroom_after_over_before_p5_p50_p95': np.round(np.percentile(np.divide(Ra, Rb, out=np.full_like(Ra, np.nan), where=np.isfinite(Rb) & (Rb > 0))[cr & (Wa == 'P01-S') & (Wb == 'P01-S')], [5, 50, 95]), 3).tolist() if (cr & (Wa == 'P01-S') & (Wb == 'P01-S')).any() else None,
                  **under_rock(cr & (Wa != 'P01-DRESSING') & (Wa != 'none'), Ra, Rb, Wa, c),
-                 'reachable_cells_under_2_1_m_after': int((reach & wa & (Ra < 2.1)).sum()), 'reachable_cells_under_2_1_m_before': int((RC.flood(RC.grid(kb))[1] & wb & (Rb < 2.1)).sum())}
+                 'reachable_cells_under_2_1_m_after': int((reach & wa & (Ra < 2.1)).sum()), 'reachable_cells_under_2_1_m_before': int((reach_b & wb & (Rb < 2.1)).sum()),
+                 'reachable_and_under_2_1_m_after_not_before': [{'x': round((i_ + 0.5) * c, 2), 'y': round((j_ + 0.5) * c, 2), 'headroom_after_m': round(float(Ra[j_, i_]), 2),
+                     'headroom_before_m': None if not wb[j_, i_] else round(float(Rb[j_, i_]), 2), 'walkable_before': bool(wb[j_, i_]), 'reachable_before': bool(reach_b[j_, i_]),
+                     'under_after': str(Wa[j_, i_]), 'under_before': str(Wb[j_, i_])} for j_, i_ in zip(*np.nonzero(reach & wa & (Ra < 2.1) & ~(reach_b & wb & (Rb < 2.1))))]}
     rep = {'what': __doc__.split('\n    python3')[0].strip(), 'before': summary(Rb, wb, c), 'after': summary(Ra, wa, c),
            'cells_walkable_in_both': int(both.sum()), 'cells_whose_headroom_changed_over_1_cm': int(ch.sum()),
            'changed_lower_count': int((d[ch] < 0).sum()), 'changed_higher_count': int((d[ch] > 0).sum()),
