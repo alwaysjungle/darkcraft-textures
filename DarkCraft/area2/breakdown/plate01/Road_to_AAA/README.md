@@ -1,12 +1,12 @@
 # Plate 01 · the road to triple-A
 
-**3%** `█░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+**4%** `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 0% is the level as it stood at the audit, not AAA. 100% is full AAA quality. Each step is 1%: one real fix with an acceptance test.
 
 A step counts only when a **blind critic** passes it. The critic is a fresh reviewer for every step: it sees the goal, the acceptance test and the evidence, but never how the work was done or what the builder thinks of it. If it fails the step, the road stays at that percent until the fix is real. See `CRITIC.md`.
 
-**Next:** step 4, No pinholes.
+**Next:** step 5, Smooth shading.
 
 The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you gave, and the decisions are recorded there.
 
@@ -46,6 +46,9 @@ The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you 
 - **For step 30** (from step 4): The west slot shows empty background in 9 west-facing audit views (W16W, W17W, W19W, W20W, W21W, W22W, W23W, W26W, W27W): 2,035 background px have rays that leave the kit westward below 4 m (leak_geography.json). They cross x = 3.0 m at y 15.45-16.38 m, 2.77-3.61 m up, and x = 2.5 m at y 15.56-16.27 m, 2.91-3.67 m up: lower than the 4.5-5.1 m where leaks.json's level rays (cast at 1, 2.5 and 4.5 m only) met the slot. Close it over its full height, and check it with these views as well as the level rays.
 - **For step 78** (from step 4): The hanging-root strands are thinner than a pixel at walking distance: in step 4's 200 random views, 895 background pixels have a ray that hits a strand within half a pixel of its edge. They will shimmer; give the strands a minimum on-screen width, or cards with coverage.
 - **For step 93** (from step 4): Decimate only welded meshes (the builder's --budget path welds first since step 4) and run plate01_kit_watertight.py on every LOD: decimating P01-N's source split at its UV seams left 10,069 open edges, welded first 0.
+- **For step 37** (from step 4): Count step 4's 200 random views too (evidence/step_004: extra_shots.json, kit-only masks masks_200_more_views.npz), not only the 144 audit views: after step 4 they show 18 pinhole-sized blobs (92 px) of empty background outside the sky hole in 15 views (X013, X021, X028, X055, X086, X090, X098, X109, X112, X133, X142, X167, X174, X176, X185), e.g. X086 and X098, which the step 4 critic placed at the W|NW joint (after_critic_pinholes_outside_sky_hole_200_views.json).
+- **For step 34** (from step 4): The sky-hole test finds the lid as the horizontal slice where the roof's rock rings the hole most thickly (7.58 m after step 3, ring at least 3.38 m wide). Reshaping the dome round the hole (this step, and steps 33 to 38) can remove every such slice; plate01_pinhole_trace.py then finds no lid and counts all sky as gaps. After each roof change, check that sky_hole.lid_height_m in its report is set and the ring is still closed.
+- **For step 50** (from step 4): P01-E, NE, S, SW and W each carry one or two extra closed micro-shells from their sources (4 to 8 triangles, a few mm to 6.5 cm across, nearly zero volume), so they are not strictly one surface (step 4 critic). Remove them.
 
 ## Plan revisions
 
@@ -70,7 +73,7 @@ Steps whose work or acceptance changed after plan v3 was written. The old text i
 | % | Step | Acceptance | Needs | Status |
 |---|---|---|---|---|
 | 3 | **Full-density pieces**: Export every piece at its source's full density as LOD0. | LOD0 triangles at least 95% of the source's on every piece. Plate view otherwise unchanged (delta-E at most 1). | here | passed |
-| 4 | **No pinholes**: Weld each piece at export: merge vertices that should coincide and close hairline cracks, so every piece leaves the exporter as one closed, consistently wound surface, checked on every export. Shapes do not change. Trace every speck of background left in the views to its cause. | Every structural piece and the husk mesh closed and consistently wound: 0 open edges, 0 non-manifold edges, 0 winding flips, no two distinct vertex positions within 0.1 mm; the exporter checks this on every export. 0 pinholes through a piece: every empty-background pixel in the 144 views and in 200 more random views is traced by ray, and none crosses a piece. Background seen between pieces (the 9 pinhole-sized specks left after step 3 among it) is counted at step 37. | here |  |
+| 4 | **No pinholes**: Weld each piece at export: merge vertices that should coincide and close hairline cracks, so every piece leaves the exporter as one closed, consistently wound surface, checked on every export. Shapes do not change. Trace every speck of background left in the views to its cause. | Every structural piece and the husk mesh closed and consistently wound: 0 open edges, 0 non-manifold edges, 0 winding flips, no two distinct vertex positions within 0.1 mm; the exporter checks this on every export. 0 pinholes through a piece: every empty-background pixel in the 144 views and in 200 more random views is traced by ray, and none crosses a piece. Background seen between pieces (the 9 pinhole-sized specks left after step 3 among it) is counted at step 37. | here | passed |
 | 5 | **Smooth shading**: Smooth vertex normals across texture seams; hard edges only on real creases. | Interior edges with a normal break above 40°: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic). | here |  |
 
 ## Walls true and on the plan

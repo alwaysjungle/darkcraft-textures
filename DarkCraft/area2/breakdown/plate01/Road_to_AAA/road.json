@@ -106,10 +106,25 @@
    "from_step": 4,
    "for_step": 93,
    "note": "Decimate only welded meshes (the builder's --budget path welds first since step 4) and run plate01_kit_watertight.py on every LOD: decimating P01-N's source split at its UV seams left 10,069 open edges, welded first 0."
+  },
+  {
+   "from_step": 4,
+   "for_step": 37,
+   "note": "Count step 4's 200 random views too (evidence/step_004: extra_shots.json, kit-only masks masks_200_more_views.npz), not only the 144 audit views: after step 4 they show 18 pinhole-sized blobs (92 px) of empty background outside the sky hole in 15 views (X013, X021, X028, X055, X086, X090, X098, X109, X112, X133, X142, X167, X174, X176, X185), e.g. X086 and X098, which the step 4 critic placed at the W|NW joint (after_critic_pinholes_outside_sky_hole_200_views.json)."
+  },
+  {
+   "from_step": 4,
+   "for_step": 34,
+   "note": "The sky-hole test finds the lid as the horizontal slice where the roof's rock rings the hole most thickly (7.58 m after step 3, ring at least 3.38 m wide). Reshaping the dome round the hole (this step, and steps 33 to 38) can remove every such slice; plate01_pinhole_trace.py then finds no lid and counts all sky as gaps. After each roof change, check that sky_hole.lid_height_m in its report is set and the ring is still closed."
+  },
+  {
+   "from_step": 4,
+   "for_step": 50,
+   "note": "P01-E, NE, S, SW and W each carry one or two extra closed micro-shells from their sources (4 to 8 triangles, a few mm to 6.5 cm across, nearly zero volume), so they are not strictly one surface (step 4 critic). Remove them."
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
- "percent": 3,
+ "percent": 4,
  "steps": [
   {
    "id": 1,
@@ -181,8 +196,15 @@
    "work": "Weld each piece at export: merge vertices that should coincide and close hairline cracks, so every piece leaves the exporter as one closed, consistently wound surface, checked on every export. Shapes do not change. Trace every speck of background left in the views to its cause.",
    "accept": "Every structural piece and the husk mesh closed and consistently wound: 0 open edges, 0 non-manifold edges, 0 winding flips, no two distinct vertex positions within 0.1 mm; the exporter checks this on every export. 0 pinholes through a piece: every empty-background pixel in the 144 views and in 200 more random views is traced by ray, and none crosses a piece. Background seen between pieces (the 9 pinhole-sized specks left after step 3 among it) is counted at step 37.",
    "needs": "here",
-   "status": "pending",
-   "attempts": [],
+   "status": "passed",
+   "attempts": [
+    {
+     "when": "2026-12-03 06:56 UTC",
+     "verdict": "PASS",
+     "file": "verdicts/step_004_try_1.json",
+     "summary": "Every structural piece and the husk is closed, consistently wound and free of near misses, and the exporter enforces this on every export. Two independent ray checks over all 488 captured views find no background pixel inside any surface. The revision moves the 9 specks between pieces to a much stricter step 37 test that counts them, and is sound."
+    }
+   ],
    "revisions": [
     {
      "at_step": 4,
