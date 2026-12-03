@@ -59,6 +59,14 @@ COVER_SPAN and smoothed along the wall: a running minimum over COVER_ALONG eithe
 neighbours') and then a Gaussian of COVER_ALONG (a span that stepped from column to column would shear the rim). P01-N's and P01-S's rims
 are not let back out: their bends are as at steps 6 and 7.
 
+The let-back is held inside the wall's back face (road step 8). Behind P01-W's face the rim runs inside the wall's body, below its top,
+and letting it back out carried its end through the body's back face, outside the level: up to 0.2 m past it, 3.7-4.3 m up, along 4 m
+of the wall. So a vertex let back that has wall at its height outward of where the S put it (a cell of the wall's 0.05 m height field
+whose top is at least BACK_TOP above the vertex) goes back at most to BACK_IN short of the far edge of the outermost such cell: its room.
+A let-back that would leave it less than BACK_SOFT of that room, or go past it, is pressed into the last BACK_SOFT before it (room less
+BACK_SOFT e^(t - 1), t being the room it would leave, in BACK_SOFTs): it keeps its order with the vertices behind it, and none reaches
+the back face. A vertex with no wall at its height outward of it is over the wall's top, and is not held.
+
 The face line is held near the plan's wall line (road step 7, P01-S). The cove reaches 1.5 m in front of the face, so a face standing
 more than IN_MAX in from the plan's wall line would bring the roof down over the open floor, where the plan keeps the room 6 m high.
 Where the first part of the wall met stands IN_MAX to IN_FAR in from the line (an overhang, a ledge), the face is taken at the first part
@@ -98,6 +106,9 @@ COVER_WALLS = ('P01-W',)   # the walls whose rim is let back out behind the face
 COVER_SHARE = 1.2      # the span over which a vertex goes back: this times how far behind the face line the S leaves the rim's end
 COVER_SPAN = (0.3, 0.8)  # held between these, m (and to the S's arc back in plan, R2 sin phi)
 COVER_ALONG = 0.5      # and smoothed along the wall: a running minimum over this either side, then a Gaussian of this sigma, m
+BACK_IN = 0.10         # the let-back held at least this far short of where the wall's body ends at the vertex's height, m
+BACK_TOP = 0.05        # wall at a vertex's height: a cell of the wall's height field whose top is at least this above it, m
+BACK_SOFT = 0.10       # a let-back that would come within this of its room, or pass it, is pressed into the last BACK_SOFT, m
 OUTWARD = {'P01-N': (0.0, 1.0), 'P01-S': (0.0, -1.0), 'P01-W': (-1.0, 0.0), 'P01-E': (1.0, 0.0)}   # wall pieces with one wall: outward direction
 
 
@@ -382,13 +393,24 @@ def _bend(RV, RF, pieces, wall, outward, fade, extend=(0.0, 0.0)):
         np.maximum.at(u_end, col[back_], u_[back_])   # per column: how far behind the face line the S leaves the rim's end
         span_c = np.clip(np.where(np.isfinite(u_end), COVER_SHARE * u_end, np.inf), COVER_SPAN[0], np.minimum(R2 * np.sin(phi) + 1e-6, COVER_SPAN[1]))
         span_c = np.maximum(_gauss(minimum_filter1d(span_c, size=2 * int(round(COVER_ALONG / CELL)) + 1), COVER_ALONG / CELL, axis=0), COVER_SPAN[0])
-        back_ &= u_ > 0; g_ = ss(u_[back_] / lerp(span_c)[back_]); R2_[back_, 1] += pull[back_] * g_
+        back_ &= u_ > 0; g_ = ss(u_[back_] / lerp(span_c)[back_]); d_ = pull[back_] * g_
+        # held inside the wall's back face (the docstring): a vertex with wall at its height outward of it goes back at most to its room
+        Tw = tops[wall]; vb = np.nonzero(back_)[0]; yS = R2_[vb, 1]; zb = R2_[vb, 2]
+        jb = np.clip(np.floor((yS - ylo) / CELL).astype(int), 0, ny - 1); held = np.zeros(len(vb), bool); passed = np.zeros(len(vb), bool)
+        for k in range(len(vb)):
+            jj = np.nonzero(Tw[jb[k]:, col[vb[k]]] >= zb[k] + BACK_TOP)[0]
+            if not jj.size: continue   # no wall at its height outward of it: over the wall's top
+            room = max(ylo + (jb[k] + int(jj[-1]) + 1) * CELL - BACK_IN - yS[k], 0.0); t_ = (room - d_[k]) / BACK_SOFT
+            if t_ < 1: passed[k] = d_[k] > room; held[k] = True; d_[k] = max(room - BACK_SOFT * math.exp(t_ - 1), 0.0)
+        g_ = d_ / pull[back_]; R2_[back_, 1] += d_
         on_ = a > 1e-3
         cvr = {'what': 'behind the face line, each roof vertex the S pulled in goes back toward its own plan place before the bend (the docstring)',
                'share': COVER_SHARE, 'span_limits_m': list(COVER_SPAN), 'along_m': COVER_ALONG,
                'span_m_min_p50_max': [round(float(v_), 3) for v_ in np.percentile(span_c[on_], [0, 50, 100])] if on_.any() else None,
                'roof_vertices_let_back': int(back_.sum()), 'of_them_all_the_way_back': int((g_ >= 1 - 1e-9).sum()),
-               'pull_in_m_max': round(float(pull[back_].max()), 3) if back_.any() else 0.0, 'let_back_m_max': round(float((pull[back_] * g_).max()), 3) if back_.any() else 0.0}
+               'pull_in_m_max': round(float(pull[back_].max()), 3) if back_.any() else 0.0, 'let_back_m_max': round(float((pull[back_] * g_).max()), 3) if back_.any() else 0.0,
+               'held_inside_the_back_face': {'back_in_m': BACK_IN, 'top_margin_m': BACK_TOP, 'soft_m': BACK_SOFT, 'vertices_held': int(held.sum()),
+                                             'of_them_that_would_have_passed_their_room': int(passed.sum())}}
     theta = np.zeros(len(R)); theta[act] = _turn(w[act], phi_v[act], L_v[act])   # the S's turn at each vertex, about the wall's axis
     new = back(R2_)
     # the report: the bend along the wall; the roof's surfaces in the room before and after

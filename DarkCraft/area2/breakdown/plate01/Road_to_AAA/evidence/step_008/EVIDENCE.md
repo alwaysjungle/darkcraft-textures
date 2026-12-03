@@ -10,7 +10,7 @@
 **The kits compared.**
 - **Before:** the kit as step 7 passed it (`5b9eabf`). Its SHA-1 list `kit_sha1_before.txt` is the same as `../step_007/kit_sha1_after.txt`. The repository held it from `5b9eabf` up to `1679300`. To rebuild it:
   `mkdir KB && git archive 1679300 DarkCraft/area2/breakdown/plate01/Map_Pieces/kit | tar -x -C KB --strip-components=6`
-- **After:** this step's kit, committed at `3411216`, with SHA-1 list `kit_sha1_after.txt`. The repository's `Map_Pieces/kit` still holds these files.
+- **After:** this step's kit, committed at ⟪P:commit_after⟫, with SHA-1 list `kit_sha1_after.txt`. The repository's `Map_Pieces/kit` still holds these files. (The step's first build, committed at `3411216`, was not kept: its let-back carried the rim out through P01-W's back face. What this step did, 2.)
 - Every check below was run on these two sets of files.
   - The captures of the kit after were checked against `kit_sha1_after.txt` before and after capturing (`logs/cap_kit_check_after.txt`).
   - The captures of the kit before are step 7's own captures of its kit after (`../step_007/logs/captures_after.log`), and this step's clay set of that kit, checked against `../step_007/kit_sha1_after.txt` (`logs/cap_kit_check_before.txt`).
@@ -37,7 +37,8 @@
   - Its UVs and images are untouched. Its mesh is the same full-density mesh, drawn 0.7131 times as tall.
 - **The roof's rim is bent down onto it**, with steps 6 and 7's S (`plate01_roof_bend.py`), and two new rules this wall needed:
   - **the reach droop.** Where the roof's notched edge runs out of underside before the face's drop (y 15.12-15.67), the roof droops the rest of the way down: at most 0.53 m.
-  - **the rim let back out.** Behind P01-W's face, the rim that the S pulled in (by up to 1.68 m) goes back toward where it ended before the bend (by up to 1.65 m). P01-W's top runs 2-2.5 m back from its face to the kit's west edge, and the plain bend left the back of it bare. That plain bend was built and measured first and not kept: the builder's seal read 0.232 of wall faces with no roof over them (0.202 before).
+  - **the rim let back out.** Behind P01-W's face, the rim that the S pulled in goes back toward where it ended before the bend. P01-W's top runs 2-2.5 m back from its face to the kit's west edge, and the plain bend left the back of it bare. That plain bend was built and measured first and not kept: the builder's seal read 0.232 of wall faces with no roof over them (0.202 before).
+  - **the let-back held inside the wall's back face.** Let back freely, the rim's end came out of P01-W's back face, outside the level: up to 0.2 m past it, 3.7-4.3 m up, along y 10.1-14.2 (0.61 m² of roof in open air behind the wall). That build was not kept. Now every vertex let back stops inside the wall's body. ⟪P:hold_short⟫
   - At P01-W's face the roof comes down 1.62 m (median). In every one of the 148 face columns, the roof's underside reaches at least 0.29 m *below* the wall's top (0.73 m at the median) within 25 cm behind the face.
   - The ceiling 1.5 m or more in from the wall line: its lowest point is 6.24 m before and after (the plan asks for 6 m). Inside the plan outline, the builder's grid has the same 13 floor cells under 6 m before and after (`ceiling_over_floor.json`).
   - 32 roof triangles fold, none in the room and none within 0.6 m of it. ⟪P:folds⟫
@@ -88,10 +89,16 @@
      - So, over P01-W, each roof vertex that the S pulled in and left behind the face line goes back toward its own plan place before the bend, by a smoothstep share of its pull-in. That share grows with how far behind the face line the S put the vertex.
      - Only its distance outward changes. It keeps its place along the wall and its height from the S, and it never passes its own place before the bend. A vertex the S pushed outward stays where the S put it.
      - The share reaches 1 at the span: per column, 1.2 times how far behind the face line the S leaves the rim's end, held to 0.3-0.8 m and smoothed along the wall over 0.5 m.
-     - 3,293 roof vertices were let back, 1,898 of them all the way. The largest pull-in was 1.684 m and the largest let-back 1.651 m; the span was 0.3/0.697/0.8 m (min/median/max) (`rim_let_back_out`).
+     - ⟪P:letback_counts⟫ (`rim_let_back_out`).
      - The vertices it moves are behind the face line, in the wall's body or over its top, out of sight from the room.
      - P01-N's and P01-S's rims are not let back out: their bends are as at steps 6 and 7.
-   - **The plain bend, not kept.** The kit was first built with the S and step 7's rules alone. The builder's seal (`roof seal after the true walls`) read 0.232 of wall faces with no roof over them, against 0.202 before; the leak test counts the bare back of P01-W's top as inner wall cells (C2). That build's log is `logs/builder_export_plain_bend_not_kept.log`. Rules 5 and 6 were written for that, and the kit was built again with them: the seal reads 0.200 (`logs/builder_export.log`).
+   - **Rule 7, the let-back held inside the wall's back face (new).** Behind P01-W's face the S leaves the rim inside the wall's body, below its top (3.7-4.3 m up, where the top is at 5.3-5.4 m). Let back freely, its end went on out through the body's back face (the first build, below).
+     - So a vertex let back that has wall at its height outward of where the S put it goes back at most to its *room*: 0.1 m short of the far edge of the outermost cell of P01-W's 5 cm height field whose top is at least 0.05 m above the vertex.
+     - A let-back that would leave the vertex less than 0.1 m of its room, or go past it, is pressed into the last 0.1 m before it: the vertex goes back by its room less 0.1·e^(t−1) m, t being the room it would have left, in tenths of a metre. So the vertices keep their order outward, and none reaches the back face. A vertex with no wall at its height outward of it is over the wall's top, and is not held.
+     - ⟪P:hold_counts⟫ (`rim_let_back_out.held_inside_the_back_face`).
+     - Two other forms were tried on a scratch copy of the tool (not in the repository) and not kept. A hard stop at the room (each vertex at the least of its let-back and its room) turned 145 roof triangles over, against 83 unheld. A stop shared along the wall (per column, the least share any of its vertices allows, smoothed over 0.5-1.5 m) left 1-6 more of P01-W's back-face cells of the leak test with no roof (C2).
+   - **The first build with rule 6, not kept** (`3411216`). Its let-back carried the rim's end out through P01-W's back face. `roof_behind_west_wall_first_build.json` (`make/roof_behind_west_wall.py` on that kit) finds 244 cells of 5 cm (0.61 m²) of roof surface in open air with no wall in their line, at x 0.225-0.425 (the back face is at x 0.43-0.48 there), y 10.1-14.2, z 3.71-4.32, and none before the step. It was out of sight from the room, but it was roof through rock. That build's log is `logs/builder_export_rule6_unheld_not_kept.log`; its evidence run was stopped and none of its figures are used here.
+   - **The plain bend, not kept.** The kit was first built with the S and step 7's rules alone. The builder's seal (`roof seal after the true walls`) read 0.232 of wall faces with no roof over them, against 0.202 before; the leak test counts the bare back of P01-W's top as inner wall cells (C2). That build's log is `logs/builder_export_plain_bend_not_kept.log`. Rules 5 and 6 were written for that, then rule 7 for the first build with them (above). The kit as kept was built with all three: ⟪P:seal_builder⟫ (`logs/builder_export.log`).
    - **What moved.** 6,565 of the roof's 52,191 vertices (the builder's mesh). `same_shape.json` counts 5,826 distinct positions moved by more than 0.1 mm, all within x 0.06-5.82 and y 5.28-18.72: the roof's west side only.
    - **At P01-W's face:**
      - The roof comes down 1.31-1.90 m (p5-p95; median 1.62 m).
@@ -123,9 +130,9 @@
    - the plate camera render;
    - the kit README and sheet (`plate01_kit_report.py`), which now names P01-W's road step.
 5. **Tools.**
-   - `plate01_roof_bend.py` gained rules 5 and 6 (above). Run on P01-N's and P01-S's bends, it gives steps 6 and 7's roof.
+   - `plate01_roof_bend.py` gained rules 5, 6 and 7 (above). Run on P01-N's and P01-S's bends, it gives steps 6 and 7's roof.
    - `plate01_tripo_kit.py`: `KIT_TRUE_WALLS` defaults to `P01-N,P01-S,P01-W`.
-   - `plate01_kit_report.py`: the README's note on the bend names rules 5 and 6.
+   - `plate01_kit_report.py`: the README's note on the bend names rules 5, 6 and 7.
 
 ## Checks
 
@@ -213,6 +220,18 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 - **The 15 cells with no roof surface** are at x 0.6-1.4, y 14.9-15.6, under the roof's notch (11 before, the same place). They are 1.18-2.08 m behind the plan line, outside the room.
 - **The roof's plan reach** (`make/roof_reach.py`, a 5 cm raster of the roof seen from above over x −3 to 6, y 5 to 20): no cell is roofed only after; 670 cells (1.68 m²) are roofed only before. The roof's westmost edge moved in only at y 7-10 and 16-17, by at most 0.5 m (at y 8-9, from x 0.33 to 0.83), all behind P01-W's face.
 - **Sections** across the west wall (`sections.png`, `make/sections.py`): ⟪P:sections⟫
+
+#### C2d. No roof through P01-W's back face (`roof_behind_west_wall.json`, rule 7)
+
+`make/roof_behind_west_wall.py` follows the roof's surface behind P01-W's face. On a 5 cm grid over x −0.5 to 3.0 and y 7.5 to 16.5, every crossing of a roof triangle with a cell's vertical line, west of x 2.0 (behind the face's top all along the span) and below 6 m, is tested against P01-W, P01-SW and P01-NW, each on its own (the pieces overlap): it is in rock when an odd number of that piece's crossings in the line lie above it. A crossing in rock in none of them is in open air: either with no wall in its line at all (past the wall's back face, or where no piece stands), or with wall rock above it (under an overhang).
+
+| Roof surface in open air behind the face, below 6 m | Cells (5 cm) | Where |
+|---|---|---|
+| Before | 0 | (the roof was a level lid over the wall's top, 6.6-7.7 m up) |
+| The first build (rule 6 unheld, `3411216`; `roof_behind_west_wall_first_build.json`) | 244 with no wall in their line, 21 under rock | x 0.225-0.425, y 10.1-14.2, z 3.71-4.32: out through the back face |
+| After (rule 7) | ⟪P:c2d_after⟫ | ⟪P:c2d_where⟫ |
+
+⟪P:c2d_notes⟫
 
 ### C3. Upward leak rays (`leaks_*.json`, `leaks_same_origins.json`)
 
@@ -377,6 +396,8 @@ Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to
 - `python3 $EV/make/route_change.py $KB $KA outdir`
 - `python3 $EV/make/roof_seal_room.py $KB $KA $EV/leaks_before.json $EV/leaks_after.json out.json out.png`
 - `python3 $EV/make/west_seal_cells.py $KB $KA out.json`
+- `python3 $EV/make/west_slot.py $KB $KA out.json`
+- `python3 $EV/make/roof_behind_west_wall.py $KB $KA out.json` (with the kit of `3411216` as `KA`, it gives `roof_behind_west_wall_first_build.json`'s figures)
 - `python3 $EV/make/wall_top_cover.py $KB $KA out.json`
 - `python3 $EV/make/roof_reach.py $KB $KA out.json out.png`
 - `python3 $EV/make/ceiling_over_floor.py $KB $KA out.json`
@@ -431,6 +452,8 @@ Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to
 | `sections.png` | Vertical sections across the west wall, y 8 to 18 m |
 | `roof_seal_room.json`, `roof_seal_room.png` | The leak test's roof seal made again cell by cell, and with the floor taken only inside the room (`make/roof_seal_room.py`) |
 | `west_seal_cells.json` | P01-W's inner wall cells, before and after, face top and ledge (`make/west_seal_cells.py`) |
+| `west_slot.json` | The west slot row by row, y 14.5-19 m: the highest wall top and the lowest roof underside west of x 2.75, before and after (`make/west_slot.py`) |
+| `roof_behind_west_wall.json`, `roof_behind_west_wall_first_build.json` | The roof's surface in open air behind P01-W's face, before and after; the second file's "after" is the first build, not kept (`make/roof_behind_west_wall.py`, C2d) |
 | `wall_top_cover.json` | The roof over every cell of P01-W's top (`make/wall_top_cover.py`) |
 | `roof_reach.json`, `roof_reach.png` | The roof's plan reach over the west side, before and after (`make/roof_reach.py`) |
 | `ceiling_over_floor.json` | The builder's ceiling over the floor, made again and split at the plan outline (`make/ceiling_over_floor.py`) |
@@ -452,4 +475,4 @@ Run from the repository root, with `EV=DarkCraft/area2/breakdown/plate01/Road_to
 | `route.json`, `route_change.png`, `headroom.json` | Walking and headroom, before and after |
 | `plate_render_compare.json`, `plate_render_compare.jpg` | The plate camera, before and after, by the same builder |
 | `plate_void_traced.json`, `plate_void_traced.png` | The plate camera's void, traced pixel by pixel in both kits (`make/plate_void_traced.py`) |
-| `logs/` | The builder's exports (this kit's, and the plain bend that was not kept), the leak test, collision, captures and every script's run |
+| `logs/` | The builder's exports (this kit's; the plain bend and the first build with rule 6, neither kept), the leak test, collision, captures and every script's run |
