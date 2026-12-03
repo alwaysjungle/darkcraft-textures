@@ -1,27 +1,59 @@
-# Step 5 evidence: smooth shading (try 1)
+# Step 5 evidence: smooth shading (try 2)
 
 **The step, as `road.json` gives it.**
 - **Work:** Smooth vertex normals across texture seams; hard edges only on real creases.
 - **Acceptance:** Interior edges with a normal break above 40°: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic).
 - **Carried to this step from step 3:** "The exported normals are not the sources' own: they differ from the source GLBs' normals by 1.5-3.5 deg at the median and 20-48 deg at p99 (critic, step 3)." It is answered in [its own section](#the-note-carried-from-step-3).
 
+## Try 1 failed: what the critic found, and what try 2 changed
+
+**The verdict** (`../../verdicts/step_005_try_1.json`): FAIL.
+- **Criterion 1 not met.** P01-DRESSING is one of the kit's 12 pieces. Measured whole, with its node transforms applied, it had 1,822 of its 62,454 interior edges with a break above 40°: 2.92%, over the 2% limit.
+  - The excess was the dressing's **coded props**, which were flat-shaded: candles, fungus caps, brass pegs and wires, and clay posts.
+  - Try 1's tool, `plate01_normal_breaks.py`, measured only the husk mesh of the dressing, and try 1's evidence said the props "keep their normals".
+- **The work not done on the dressing.** The props' flat sides were hard edges that are not real creases: facets.
+- **Criterion 2 met.** The critic found no facets in C12, C18 and C19. It noted, without blocking:
+  - the hard crease runs are short: median 0.28–0.56 m, and 8–32% of the hard edges are in runs under 0.4 m;
+  - dark specks in two of C19's crevices;
+  - faint polygonal tonal contours on the large near triangles under C18's boulder;
+  - the evidence's after `V_plate.png` was captured before the kit's last export.
+- **What to fix:** "Give the dressing's coded props smooth shading … Then measure the whole P01-DRESSING (all 66 meshes, node transforms applied) in plate01_normal_breaks.py and the scorecard, and bring it to at most 2%."
+  - The critic also counted that keeping hard only the props' edges over 80° would still leave the piece at 2.14%.
+
+**What try 2 changed.**
+1. **The coded props are rounded and smooth-shaded** by the builder: `plate01_prop_shading.py` (new). There are no hard edges on them at all ([the coded props](#the-coded-props-try-2)).
+2. **Every prop keeps its contact.** Whatever rests on something is moved back to the exact gap it had (`plate01_mesh_gap.py`, new).
+3. **The measure takes the whole dressing.** `plate01_normal_breaks.py` and the scorecard measure P01-DRESSING whole: every node with a mesh, its transform applied, every instance. They also count each mesh once.
+4. **The kit was re-exported, and every check was run again on it.** The captures were made after the last export, from one capture run. The kit's SHA-1 list was checked before and after it (`captures_try2_log.txt`).
+
+**What try 2 did not change.** Outside the coded props, the kit is try 1's.
+- Positions, normals, UVs, indices and images are byte-identical in every GLB. The tangents differ at one or two vertices of three meshes, by at most 0.0053°, which is the exporter's rounding ([T8](#t8-try-1s-kit-against-this-kit-every-glb-try1_vs_try2_glbspy)).
+- So every structural measure below (T1–T5) is try 1's, measured again on this kit.
+- The close-ups C12, C18 and C19 are the same pixels as try 1's, in colour and in clay ([T9](#t9-try-1s-kit-against-this-kit-in-the-viewer-the-share-of-each-frame-that-changed-sheets5bpy)).
+- The critic's notes that do not block are carried to the steps that change those surfaces ([carried forward](#carried-forward)).
+
 **Words used in this note.**
 - **Position:** a point of the surface. Mesh vertices whose float32 positions are bit-identical are one position; the export splits a surface into several vertices along its UV seams.
-- **Interior edge:** an edge between two positions that exactly two triangles share. Every structural piece and the husk mesh is closed (step 4), so every edge of theirs is interior.
+- **Interior edge:** an edge between two positions that exactly two triangles share. Every structural piece, the husk mesh and every coded prop is closed (step 4, T5), so every edge of theirs is interior.
 - **Normal break** (the acceptance's measure). At each end of an interior edge, take the angle between the normal one triangle carries there and the normal the other triangle carries there. The edge's break is the larger of its two ends, and it is 0 when both triangles use the same vertex. A break is a hard edge: the shading jumps across it.
 - **Normal turn** (the facet measure). Along each triangle's side of an edge, take the angle between the normals at the edge's two ends; the edge's turn is the larger side. When the normal turns by tens of degrees along one 5–20 cm edge, each triangle reads as a facet.
 - **Dihedral:** the angle between the two triangles' planes. It is the shape itself, and normals do not change it.
 - **Real crease:** a long, smooth line of edges whose triangles meet at more than 40°, found from the geometry alone by `plate01_creases.find_creases` (see [What this step did](#what-this-step-did)).
 - **Hard crease edge:** a crease edge whose two sides each carry their own normals. A **soft** crease edge has one normal per position.
 - **Wedge:** the corners at one position that share one normal. A position split by a hard crease has one wedge per side.
+- **Coded props:** the 64 dressing objects the builder makes in code: 12 candle stubs, 12 flames, 10 amber fungus caps, 14 brass pegs, 14 brass wires, 2 clay posts. The dressing's other meshes are the doll husk (two instances of one mesh) and the hanging roots.
+- **Gap:** the exact smallest distance between a prop's triangles and those of what it rests on (`plate01_mesh_gap.mesh_gap`), 0 where they touch or cross.
 - **Clay:** a viewer capture with every lit material plain grey (colour maps off, normal and roughness maps kept), under one more light: a directional light that travels with the camera, from its upper left. Clay shows facets and seam lines that the dark colour maps hide.
 
 ## In short
 
-- **Texture seams are smooth.** Before, 3,387 to 11,372 UV-seam edges per piece had a normal break above 0.1°: the export gave each copy of a seam vertex its own normal. Now no edge has a break above 1°, anywhere, except the hard crease edges ([T1](#t1-hard-edges-the-acceptance-measure-interior-edges-with-a-normal-break-above-40-at-most-2-per-piece)).
+- **The whole dressing is within the limit now.** P01-DRESSING, measured as drawn (every node with a mesh, its world transform applied, every instance), has **0 of 122,652** interior edges with a break above 40°. Counting each mesh once, it has **0 of 79,890**. Try 1's kit had 1,822 (1.73% and 2.92%). The largest break anywhere in the dressing is 0° ([T1w](#t1w-the-whole-dressing-as-one-piece-try-2-every-node-with-a-mesh-each-instance-as-drawn)).
+- **The coded props are smooth, with no hard edge.** Their rims are rounded with a small bevel, as a modelled prop's are, and the fungus caps were remade. Each carries one normal per position. Their exported normals match a recompute from their triangles within 0.0044° ([T6](#t6-the-coded-props-try-2-rims-rounded-fungus-caps-remade-one-normal-per-position-props_shadingpy-kitjson-shading_normalsprops); `props_crops.jpg`, try 1 | try 2).
+- **Every contact is kept.** No prop came loose, and no gap grew by more than 0.08 mm ([T7](#t7-the-coded-props-contacts-try-1s-kit-against-this-kit-props_contactpy-exact-gaps-the-builders-moves-from-kitjson-shading_normalsprops)).
+- **Texture seams are smooth.** Before step 5, 3,387 to 11,372 UV-seam edges per piece had a normal break above 0.1°: the export gave each copy of a seam vertex its own normal. Now no edge has a break above 1°, anywhere, except the hard crease edges ([T1](#t1-hard-edges-the-acceptance-measure-interior-edges-with-a-normal-break-above-40-at-most-2-per-piece)).
 - **Hard edges only on real creases.**
-  - They are at most 1.9% of a piece's interior edges, by construction: 0.64% to 1.90% per piece, and 0 on the husk.
-  - Edges with a break above 40°: **0.64% to 1.89% per piece** (the limit is 2%).
+  - They are at most 1.9% of a piece's interior edges, by construction: 0.64% to 1.90% per piece, and 0 on the husk and the coded props.
+  - Edges with a break above 40°: **0.64% to 1.89% per piece** (the limit is 2%), and 0 on the dressing.
   - Every break above 1° lies on one of those hard crease edges. There are none on the soft creases and none off the creases.
 - **Facets are smoothed out of the surfaces.**
   - The normal's turn along an edge, p90, fell from 36.4–57.0° to 15.2–25.7° per piece.
@@ -31,23 +63,36 @@
 - **Close-ups C12, C18 and C19**, in colour and in clay, before and after:
   - `closeup_C12.jpg`, `closeup_C18.jpg`, `closeup_C19.jpg`;
   - `crops_full_res.jpg`, where each frame changed most, at full resolution;
-  - all 30 close-ups in `all_closeups_clay.jpg` and `all_closeups_colour.jpg`.
-- **The kit's normals are the method's own.** A pure-numpy recompute from the geometry alone matches every GLB normal within 0.0049° ([below](#the-kits-normals-are-the-methods)).
+  - all 30 close-ups in `all_closeups_clay.jpg` and `all_closeups_colour.jpg`;
+  - all of them from the one capture run of this kit.
+- **The kit's normals are the method's own.** A pure-numpy recompute from the geometry alone matches every structural piece's and the husk's GLB normals within 0.0049° ([below](#the-kits-normals-are-the-methods)).
 - **Nothing else changed.**
-  - Every triangle, position, winding, UV and image is bit-identical ([T4](#t4-the-same-shape-uvs-and-textures-before-against-after-every-mesh-of-every-glb)), and every piece is still closed ([T5](#t5-watertight-before-and-after-plate01_kit_watertightpy-step-4s-evidence-watertight_lod0json-against-watertight_afterjson-the-builders-check-of-this-export)).
-  - The collision check and the walk map equal step 3's.
-  - The scorecard equals step 4's except the file sizes: 63.6 MB to 74.4 MB, for the new tangents.
+  - Outside the coded props, every triangle, position, winding, UV and image is bit-identical to the kit before step 5 ([T4](#t4-the-same-shape-uvs-and-textures-before-against-after-every-mesh-of-every-glb)). Every piece and every prop is still closed ([T5](#t5-watertight-before-and-after-plate01_kit_watertightpy-step-4s-evidence-watertight_lod0json-against-watertight_afterjson-the-builders-check-of-this-export)).
+  - The walk map and the walk grid equal steps 3 and 4's.
+  - The collision check equals step 3's except 17 of its 918 values: the dressing's render-side counts and distances, which follow the props.
+  - The scorecard equals step 4's except:
+    - the files' sizes (the tangents);
+    - the dressing's triangles, area and texel density (the props);
+    - the new `shading` block.
 
 ## What was wrong before
 
-The kit as step 4 left it (commit `b9ee163`) is measured in `normal_breaks_before.json`.
+The kit as step 4 left it (commit `b9ee163`) is measured in `normal_breaks_before.json`, and the whole dressing in `normal_breaks_before_whole.json`.
 - **Seam lines.** A UV seam splits a position into separate mesh vertices, and the kit's export gave those copies different normals.
   - Per structural piece, 3,387 to 11,372 seam edges had a break above 0.1° (14 on the husk), and 2,060 to 6,948 edges had a break above 1°.
-  - At most 0.45% of edges had a break above 40° (665 on P01-FLOOR), so the old kit was already within the 2% limit. The seam lines were thin breaks, mostly under 40°.
+  - At most 0.45% of edges had a break above 40° (665 on P01-FLOOR), so the old structural pieces were already within the 2% limit. The seam lines were thin breaks, mostly under 40°.
   - The sources do not have these: their seam edges carry 0 to 2 breaks above 0.1° per piece, the largest 0.24° (`source_normals.json`).
 - **Facets.** The generated surfaces are crumpled at the scale of their triangles. On the walls and the heap, neighbouring faces meet at a median 8–16°, folding at random (T2, dihedral column).
   - The normals followed every fold, the sources' own normals as well. The turn along an edge was 36.4–57.0° at p90 per piece, and 22.1–40.6% of edges turned more than 20° ([T2](#t2-facets-how-far-the-shading-normal-turns-along-one-edge-degrees)).
   - So every triangle drew as a facet under a raking light: see the "before" frames of `closeup_C18.jpg` and `crops_full_res.jpg`.
+- **Flat-shaded props.** The coded props carried one normal per face, so every face drew as a facet and every rim and side edge was a hard edge.
+  - That was 1,822 edges with a break above 40°, 2.92% of the dressing's interior edges counting each mesh once (T1w):
+    - fungus caps 826;
+    - candle stubs 384: their rims (their 16 sides meet at 22.5°, under the measure's 40°);
+    - brass pegs 336: rims and sides (8 sides, 45° apart);
+    - brass wires 252: rims and sides (6 sides, 60° apart);
+    - clay posts 24: their box edges.
+  - See try 1's panels in `props_crops.jpg` and `props_clay.jpg`.
 - **No tangents.** The GLBs carried no tangents. The viewer (three.js r128) then builds each pixel's normal-map frame from the slopes of the triangle under it, which jumps from triangle to triangle.
 - **The normal maps do not hide any of this.** They were made for the sources' normals and are nearly flat: their tilt from straight out of the surface is p50 0.3–0.7°, p90 1.2–4.6° by piece (`normal_map_flatness.json`). The shading is the vertex normals'.
 
@@ -72,20 +117,32 @@ The kit as step 4 left it (commit `b9ee163`) is measured in `normal_breaks_befor
      - So across a soft crease the shading turns within the triangles that touch it, a bevel one triangle wide (about 5–20 cm here); across a hard crease it turns at the crease itself. The surfaces either side are smoothed, and away from the hard creases there is one normal per position, so no seam lines.
 2. **`plate01_tripo_kit.py`, the builder, uses it on every export.**
    - Its new `shading_normals()` welds positions where bit-identical, calls `plate01_creases.shade` (2 passes) and writes the result as the mesh's own per-corner normals: a float `custom_normal` attribute, exact, which the glTF exporter writes out.
-   - It does this for the 11 structural pieces and for the husk mesh in the dressing (both husks share one mesh). The dressing's coded props keep their normals.
+   - It does this for the 11 structural pieces and for the husk mesh in the dressing (both husks share one mesh). The coded props are shaded by `plate01_prop_shading.py` (item 7).
    - The export now writes tangents (MikkTSpace), and each GLB is passed through `plate01_glb_tangents.fix` as it is written.
-   - What it did is recorded in `kit.json` under `shading_normals` and `tangents_made_perpendicular` (copied here as `kit_shading_record.json`).
+   - What it did is recorded in `kit.json` under `shading_normals` (the props under `shading_normals.props`) and `tangents_made_perpendicular` (copied here as `kit_shading_record.json`).
    - `--normal-guard` keeps an option tried and left off (see [the guard](#the-guard-tried-left-off)).
 3. **`plate01_glb_tangents.py` (new).** MikkTSpace leaves a tangent off the perpendicular where all of a vertex's triangles have zero UV area: 1 to 35 vertices per piece, |t·n| up to 0.999. The fix projects each tangent onto its normal's plane, keeps its handedness, and records what it changed ([T3](#t3-tangents-none-were-exported-before-this-step)).
 4. **`plate01_normal_breaks.py` (new).** The measure: breaks, turns, dihedrals, corners facing away, tangents, and the same measures apart on the real creases and off them, from the GLBs' raw float32 attributes. Pure numpy, about 15 s for the kit.
+   - Since try 2 it measures **P01-DRESSING whole** (item 9). It keeps the husk mesh's own measure under the dressing's `husk`.
 5. **`plate01_view_capture.js` has a new `CLAY=1` option** (the clay captures).
-6. **`plate01_road.py scorecard` now also reports `shading`.** Per piece it gives the share of edges with a break above 40° and the turn off the creases at p90, so every later step re-checks this one in its scorecard.
+6. **`plate01_road.py scorecard` now also reports `shading`.** Per piece it gives the share of edges with a break above 40° and the turn off the creases at p90, so every later step re-checks this one in its scorecard. For the dressing it gives both shares, as drawn and each mesh once.
+7. **`plate01_prop_shading.py` (new, try 2): the coded props rounded and smooth-shaded.** The builder calls it after the props are placed ([the coded props](#the-coded-props-try-2)).
+8. **`plate01_mesh_gap.py` (new, try 2): exact gaps between two triangle meshes.** Pure numpy. The builder uses it to keep each prop's contact, and `make/props_contact.py` uses it to check them.
+9. **The whole-dressing measure (try 2).**
+   - **What is measured.** `plate01_normal_breaks.py` takes every node of `P01-DRESSING.glb` that has a mesh, each instance as drawn.
+     - Where the node's world transform changes angles (an uneven scale), it is applied: the matrix to the positions, its inverse transpose to the normals.
+     - Where it does not (a rotation and one scale), the mesh is measured in its own space, where every angle is the same.
+     - Each instance's positions are joined where bit-identical and measured as their own surface.
+   - **What it reports.** The counts summed as drawn (every instance) and with each mesh counted once (the two husks share one mesh), and the same per kind of object.
+   - **The limit** applies to both counts.
 
-The kit was re-exported with the new builder (`builder_reexport_tail.log`; SHA-1 lists before and after in `kit_sha1_before.txt`, `kit_sha1_after.txt`).
+The kit was re-exported with the builder: try 1 in `builder_reexport_tail.log`, try 2 as export 15. The SHA-1 lists are in `kit_sha1_before.txt` (step 4's kit) and `kit_sha1_after.txt` (this kit). Try 1's kit is commit `6871231`.
 
 ## How the method was chosen: the exports tried and replaced
 
-The sheets show five of this step's exports, and the guard experiment. Each was captured in clay (`make/sheets5.py` names the capture sets).
+The sheets show five of this step's exports, and the guard experiment. Each was captured in clay (`make/sheets5.py` names the capture sets). Those sheets were made in try 1, and their "after" panels are try 1's frames.
+- In every view without a coded prop in it, those frames are the same pixels as this kit's (T9), so they stand.
+- Where a prop is in view, they show it flat-shaded, as try 1 had it.
 
 1. **Plain averaging (replaced).** Every normal was averaged with all its neighbours, two passes, creases or not.
    - No hard edges and no seam lines, and the flattest surfaces (T2).
@@ -118,17 +175,24 @@ Smoothing turns some normals more than 90° from one of their own triangles: suc
 - **Why it is off.** To do that, it turned normals by up to 172.6° and re-shaded 1.4% to 9.3% of each piece's surface (`guard_moves.json`).
   - In clay the guard put dark, jagged patches on surfaces that were smooth: `guard_change.jpg`, the four close-ups it changed most, plain averaging | guard. C12's panel shows it on a flat wall.
   - It also raised the turn along the edges (T2, guard column: P01-C's p99 from 48.9° to 90.0°).
-- **Dark specks in crevices.** `crevice_specks.jpg` shows four spots in C18 and C19, picked by eye, where the clay frames have dark specks: before | plain averaging | soft creases only | after. The specks sit at the bottom of concave folds and look much the same in all three smoothed variants.
+- **Dark specks in crevices.** `crevice_specks.jpg` shows four spots in C18 and C19, picked by eye, where the clay frames have dark specks: before | plain averaging | soft creases only | after.
+  - The specks sit at the bottom of concave folds and look much the same in all three smoothed variants.
+  - In the before frames those spots are thin dark lines, and smoothing widened them into specks: try 1's critic saw them as new, in two of C19's crevices (rows 1–2).
+  - They are not facets, and the guard, which turns such normals, darkened smooth rock instead. They are carried to step 65, whose acceptance is no lighting inversion under a moving light.
 
 ## Criterion 1: interior edges with a normal break above 40°, at most 2% per piece
 
-**Measured on every interior edge** of the 11 structural pieces (141,993 to 148,152 interior edges each) and of the husk mesh (mesh 24 of `P01-DRESSING.glb`, 42,762 edges), from the GLBs as shipped: `normal_breaks_after.json` (`plate01_normal_breaks.py`).
+**Measured on every interior edge** of the 11 structural pieces (141,993 to 148,152 interior edges each) and of P01-DRESSING. The dressing is measured whole, as drawn: 67 mesh instances from 66 meshes, 122,652 interior edges. Its husk mesh (42,762 edges) is also measured apart, as in try 1. All of it is from the GLBs as shipped: `normal_breaks_after.json` (`plate01_normal_breaks.py`).
 
-- **After: 0.64% to 1.89% per piece**, and 0 on the husk. `all_pass` is true.
-- **Every break above 1° is on a hard crease edge** that the method chose: the break count above 1° equals the hard-edge count on every piece. No break above 1° is on a soft crease edge or off the creases.
+- **After: 0.64% to 1.89% per structural piece, and 0 on the dressing** (0 of 122,652 as drawn, 0 of 79,890 counting each mesh once). `all_pass` is true.
+- **Every break above 1° is on a hard crease edge** that the method chose: the break count above 1° equals the hard-edge count on every piece. No break above 1° is on a soft crease edge or off the creases, and the dressing has none at all.
   - The hard edges are the method's own: `plate01_normal_breaks.py` recomputes the creases and `pick_hard` from the geometry, independently of the normals, and finds the breaks exactly there.
   - So the share can never exceed the hard-edge budget, 1.9%: on every export, by construction.
 - **Seams:** after the step, the only seam edges with a break above 0.1° are those hard crease edges (T1, `seam_edges_with_a_break_above_0.1_deg` in `normal_breaks_after.json`).
+- **The dressing, before and after** (T1w):
+  - The same tool measured three kits: step 4's (`normal_breaks_before_whole.json`), try 1's (`normal_breaks_try1_whole.json`) and this one.
+  - It finds try 1's 1,822 broken edges and the critic's 62,454 interior edges, each mesh once.
+  - Now there are none. The props' new edges, from the rounding and the remade caps, are smooth too: 79,890 interior edges each mesh once.
 
 ### T1 hard edges: the acceptance measure (interior edges with a normal break above 40°, at most 2% per piece)
 
@@ -145,19 +209,40 @@ Smoothing turns some normals more than 90° from one of their own triangles: suc
 | P01-SE | 145,035 | 0 | 0 (0.000%) | 0 | 0 | 2,720 | **1.88%** | 2,755 (1.90%) | 2,755 | 0 | 0 | 8,264 | 5,719 |
 | P01-ROOF | 141,993 | 0 | 136 (0.096%) | 0 | 0 | 2,673 | **1.88%** | 2,697 (1.90%) | 2,697 | 0 | 0 | 5,396 | 5,362 |
 | P01-FLOOR | 147,777 | 0 | 665 (0.450%) | 0 | 0 | 2,773 | **1.88%** | 2,807 (1.90%) | 2,807 | 0 | 0 | 3,904 | 3,387 |
-| husk (dressing, mesh 24) | 42,762 | 0 | 0 (0.000%) | 0 | 0 | 0 | **0.00%** | 0 (0.00%) | 0 | 0 | 0 | 3,274 | 14 |
+| husk (dressing, both husks share this mesh) | 42,762 | 0 | 0 (0.000%) | 0 | 0 | 0 | **0.00%** | 0 (0.00%) | 0 | 0 | 0 | 3,274 | 14 |
 
-All pieces within the limit after: True. Every hard edge lies on a real crease, where the method put it (plate01_creases.pick_hard: up to 1.9% of the piece's interior edges, spent where one shared normal would shade worst); the soft creases and the rest of the surface, UV seams included, carry one normal per position. Before, the hard edges were made by the kit's export at UV seams, where the source GLBs have none; the facets were not hard edges at all (T2 measures them).
+All pieces within the limit after (the husk alone here; the whole dressing in T1w): True. Every hard edge lies on a real crease, where the method put it (plate01_creases.pick_hard: up to 1.9% of the piece's interior edges, spent where one shared normal would shade worst); the soft creases and the rest of the surface, UV seams included, carry one normal per position. Before, the hard edges were made by the kit's export at UV seams, where the source GLBs have none; the facets were not hard edges at all (T2 measures them).
+
+### T1w the whole dressing as one piece (try 2): every node with a mesh, each instance as drawn
+
+| Kind | Instances | Interior edges: before step 5 | try 1 | now | Normal break above 40°: before step 5 | try 1 | now | Largest break now | Turn along an edge p50/p90/p99: before step 5 | try 1 | now |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| amber fungus cap | 10 | 2,340 | 2,340 | 13,200 | 826 | 826 | **0** | 0° | 0/0/0 | 0/0/0 | 9.5/39.06/53.84 |
+| brass peg | 14 | 588 | 588 | 2,016 | 336 | 336 | **0** | 0° | 0/0/0 | 0/0/0 | 43.55/57.98/58.41 |
+| brass wire | 14 | 420 | 420 | 1,512 | 252 | 252 | **0** | 0° | 0/0/0 | 0/0/0 | 43.29/66.96/67.67 |
+| candle stub | 12 | 1,080 | 1,080 | 4,608 | 384 | 384 | **0** | 0° | 0/0/0 | 0/0/0 | 25.72/33.19/36.31 |
+| clay post | 2 | 36 | 36 | 564 | 24 | 24 | **0** | 0° | 0/0/0 | 0/0/0 | 29.66/39.53/41.15 |
+| flame | 12 | 2,520 | 2,520 | 2,520 | 0 | 0 | **0** | 0° | 0/0/0 | 0/0/0 | 35.27/37.17/51.26 |
+| hanging roots | 1 | 12,708 | 12,708 | 12,708 | 0 | 0 | **0** | 0° | 26.84/56.06/70.78 | 26.84/56.06/70.78 | 26.84/56.06/70.78 |
+| husk | 2 | 85,524 | 85,524 | 85,524 | 0 | 0 | **0** | 0° | 12.5/50.82/117.17 | 9.13/27.9/67.47 | 9.13/27.9/67.47 |
+| **whole dressing, every instance** | 67 | 105,216 | 105,216 | 122,652 | 1,822 (1.73%) | 1,822 (1.73%) | **0 (0.00%)** | 0° | 12.42/51.01/110.75 | 9.24/33.79/67.59 | 10.75/38.47/66.96 |
+| **whole dressing, each mesh once** | 66 | 62,454 | 62,454 | 79,890 | 1,822 (2.92%) | 1,822 (2.92%) | **0 (0.00%)** | 0° | – | – | – |
+
+The whole dressing within the limit now: True (both counts at most 2%); try 1: False. The same tool measured all three kits (normal_breaks_before_whole.json: the kit as step 4 left it; normal_breaks_try1_whole.json: try 1's kit; normal_breaks_after.json: now). Interior edges grow where the props' rims were rounded and the fungus caps remade (T6). The two husks share one mesh: 'each mesh once' counts it once, 'every instance' twice. A flat-shaded face's normal does not turn along its own edges, so the props' turn was 0 before: all of their shading change was in the breaks. Now each round is shaded smooth over its few sides, so along an edge round the ring the normal turns by the angle between neighbouring sides: 22.5° on the candle stubs (16 sides), 45° on the brass pegs (8), 60° on the brass wires (6), a little more where a rim's bevel turns too. That turn is the round itself, drawn as one blended tone where flat shading drew each side as its own facet; the outline stays a polygon of those sides (carried to step 50). The hanging roots are the art's traced strands as relief ribbons (plate01_blender.py: a 2 px grid inflated toward the plate camera by each point's distance to the strand's edge), so their surface turns from facing the camera to edge-on within a strand's few pixels: that turn is their shape, and step 5 left them as they were (same shape, same normals).
 
 ## Criterion 2: no facets in close-ups C12, C18 and C19
 
 **The frames.** The close-ups are the audit's (`DarkCraft/area2/breakdown/plate01/Road_to_AAA/audit/shots.json`), captured in the viewer at 1280×720.
-- C12 looks at the south wall, P01-S: its target, x 13.1, y 3.1, lies in P01-S's plan bounds in `kit.json`. C18 and C19 look at the west wall, P01-W.
-- `closeup_C12.jpg`, `closeup_C18.jpg` and `closeup_C19.jpg` each show colour before | after over clay before | after, at half size. The full frames are in `captures/` (before and after, colour and clay, plus P_C3, P_F1 and the plate view).
-- `crops_full_res.jpg`: for each of the three, the 560×400 window of the clay frame that changed most, at full resolution, before | after.
-  - **Before:** every triangle draws as a flat plate, with its own tone and a hard outline (C18's boulder underside, C12's strata).
-  - **After:** the surfaces read as continuous rock, and the strata lips and block edges stay crisp lines.
-- `all_closeups_clay.jpg` and `all_closeups_colour.jpg`: all 30 close-ups (C01–C21 and the nine prop close-ups), before | after, at 384×216.
+- **Before:** step 4's kit (try 1's capture set).
+- **After:** this kit, all from one capture run after the last export, with the kit's SHA-1 list checked against `kit_sha1_after.txt` before and after it (`captures_try2_log.txt`, `make/captures_try2.sh`).
+  - C12, C18 and C19 are the same pixels as try 1's after frames, in colour and in clay (T9): no coded prop is in them, and nothing else changed.
+- **Where they look.** C12 looks at the south wall, P01-S: its target, x 13.1, y 3.1, lies in P01-S's plan bounds in `kit.json`. C18 and C19 look at the west wall, P01-W.
+- **The sheets.**
+  - `closeup_C12.jpg`, `closeup_C18.jpg` and `closeup_C19.jpg` each show colour before | after over clay before | after, at half size. The full frames are in `captures/`: before and after, colour and clay, plus P_C3, P_F1 and the plate view.
+  - `crops_full_res.jpg`: for each of the three, the 560×400 window of the clay frame that changed most, at full resolution, before | after.
+    - **Before:** every triangle draws as a flat plate, with its own tone and a hard outline (C18's boulder underside, C12's strata).
+    - **After:** the surfaces read as continuous rock, and the strata lips and block edges stay crisp lines.
+  - `all_closeups_clay.jpg` and `all_closeups_colour.jpg`: all 30 close-ups (C01–C21 and the nine prop close-ups), before | after, at 384×216.
 
 **What remains crisp in the after frames is the real creases, by design.**
 - At a hard crease the line follows the mesh's own edges, 5–20 cm long, so up close it can show small kinks.
@@ -183,7 +268,7 @@ All pieces within the limit after: True. Every hard edge lies on a real crease, 
 | P01-SE | 8/41.09/95.64 | 8.05/40.95/95.37 | 3.7/16.33/31.35 | 3.18/24.37/60.82 | 3.1/22.31/62.55 | 3.92/18.55/50.67 | 25.5% | 25.5% | 6.0% | 12.1% | 11.2% | 8.6% | 9.78/66.97/124.67 (=) |
 | P01-ROOF | 8.13/33.81/87 | 6.88/36.43/91.71 | 4.55/15.56/30.75 | 4.13/24.84/64.78 | 4.07/21.95/63.02 | 4.57/16.07/33.17 | 20.8% | 22.1% | 5.3% | 12.2% | 11.0% | 6.0% | 4.07/34.44/112.81 (=) |
 | P01-FLOOR | 9.54/55.18/102.55 | 8.07/46.7/99.94 | 3.63/16.27/31.41 | 2.99/19.9/65.79 | 2.94/17.08/61.09 | 3.61/17.99/43.96 | 32.8% | 27.9% | 6.1% | 10.0% | 8.2% | 8.2% | 2.66/30.97/110.59 (=) |
-| husk (dressing, mesh 24) | 12.5/50.82/117.1 | 12.5/50.82/117.1 | 9.13/27.9/67.44 | 9.13/27.9/67.44 | 9.13/27.9/67.44 | 9.19/30.87/87.02 | 34.6% | 34.6% | 18.2% | 18.2% | 18.2% | 19.5% | 9.64/47.29/99.51 (=) |
+| husk (dressing, both husks share this mesh) | 12.5/50.82/117.1 | 12.5/50.82/117.1 | 9.13/27.9/67.44 | 9.13/27.9/67.44 | 9.13/27.9/67.44 | 9.19/30.87/87.02 | 34.6% | 34.6% | 18.2% | 18.2% | 18.2% | 19.5% | 9.64/47.29/99.51 (=) |
 
 Source GLB columns are measured in the source's own frame (the kit scales each source unevenly to fit, which changes angles a little), so compare them loosely. Over the whole surface "after" turns more than the plain averaging at p90 and p99: those are the edges at the real creases, which now keep their turn by design; T2c splits them off.
 
@@ -202,7 +287,7 @@ Source GLB columns are measured in the source's own frame (the kit scales each s
 | P01-SE | 829 | 5,268 (3.6%) | 640.9 m | 74.2/112.66 | 5.93/30.02/80.48 | 2.77/12.69/25.83 | 2.3/10.97/25.65 | 2.3/10.97/25.65 | 17.8% | 2.8% | 2.4% | 2.4% |
 | P01-ROOF | 781 | 6,754 (4.8%) | 949.9 m | 70.9/120.88 | 5.02/23.22/61.37 | 3.74/12.43/24.95 | 3.24/10.51/22.96 | 3.24/10.51/22.96 | 12.6% | 2.6% | 1.7% | 1.7% |
 | P01-FLOOR | 465 | 3,746 (2.5%) | 401.2 m | 73.5/119.55 | 6.45/38.08/90.03 | 2.93/13.62/27.35 | 2.38/11.04/25.21 | 2.38/11.04/25.21 | 22.2% | 3.6% | 2.4% | 2.4% |
-| husk (dressing, mesh 24) | 0 | 0 | 0 m | – | 12.5/50.82/117.1 | 9.13/27.9/67.44 | 9.13/27.9/67.44 | 9.13/27.9/67.44 | 34.6% | 18.2% | 18.2% | 18.2% |
+| husk (dressing, both husks share this mesh) | 0 | 0 | 0 m | – | 12.5/50.82/117.1 | 9.13/27.9/67.44 | 9.13/27.9/67.44 | 9.13/27.9/67.44 | 34.6% | 18.2% | 18.2% | 18.2% |
 
 "Off the creases": edges with neither end on a crease (hard or soft), the surfaces. Off the creases "after" equals "soft creases only": the hard creases change only the normals of the corners on them.
 
@@ -221,7 +306,7 @@ Source GLB columns are measured in the source's own frame (the kit scales each s
 | P01-SE | 2,755 (1.90%) | 85.13/119.24 | 71.98/110.23 | 24.34/51.22 | 56.14/95.22 | **69.72/105.7** | 2,513 | 64.35/99.78 | 54.52/93.53 | 18.79/44.59 | 41.09/85.84 | 45.71/88.36 |
 | P01-ROOF | 2,697 (1.90%) | 87.2/132.46 | 68.9/127.88 | 22.4/52.34 | 55.93/113.77 | **71.28/122.4** | 4,057 | 63.11/103.87 | 49.12/103.78 | 17.53/42.45 | 40.74/85.44 | 44.98/97.11 |
 | P01-FLOOR | 2,807 (1.90%) | 78.34/124.37 | 71.98/115.79 | 23.46/49.98 | 57.31/96.23 | **74.9/123.73** | 939 | 60.84/96.66 | 64.36/105.88 | 17.28/39.86 | 44.65/79.75 | 51.02/100.9 |
-| husk (dressing, mesh 24) | 0 | – | – | – | – | – | 0 | – | – | – | – | – |
+| husk (dressing, both husks share this mesh) | 0 | – | – | – | – | – | 0 | – | – | – | – | – |
 
 "Shading turn across": the angle between the normals at the far corners of the crease edge's two triangles, one triangle each side; the crease's own dihedral is what a perfectly crisp crease shows. Before, the turn was large everywhere because the normals followed every facet (T2). The method's hard and soft crease edges are decided by the geometry (plate01_creases.pick_hard), so they are the same edges in every column. The soft creases turn a little more after than with every crease soft: where a soft crease meets a hard one, the corners on the hard crease carry their own side's normal instead of one shared by both sides.
 
@@ -240,7 +325,7 @@ Source GLB columns are measured in the source's own frame (the kit scales each s
 | P01-SE | 4,283 | 1,364 | **172** | 31 | **9** | 675 | 669 | 16,882 of 290,070 | 0 |
 | P01-ROOF | 4,207 | 1,215 | **103** | 46 | **2** | 418 | 382 | 14,515 of 283,986 | 0 |
 | P01-FLOOR | 4,641 | 915 | **207** | 7 | **0** | 62 | 55 | 14,154 of 295,554 | 0 |
-| husk (dressing, mesh 24) | 0 | 0 | **0** | 0 | **0** | 0 | 0 | 0 of 85,524 | 0 |
+| husk (dressing, both husks share this mesh) | 0 | 0 | **0** | 0 | **0** | 0 | 0 | 0 of 85,524 | 0 |
 
 C18, the dark side of the 82° hard crease under the boulder (P01-W, the wedge whose two largest triangles are 255.7 and 128.5 cm²): its normal was 42.9° and 42.8° from those triangles in export 8, turned 35.9° by the averaging toward the lit side; now 7.1° and 6.9° (turned 0°). The side wedges still turned more than 20° average along their crease with side wedges of their own side only. Of the 2,864 corners still more than 45° from a big triangle (all pieces), 2,133 are off the creases and 1,208 were that far already with their own faces' mean, before any averaging: points of the surface sharper than one normal can follow.
 
@@ -259,9 +344,145 @@ C18, the dark side of the 82° hard crease under the boulder (P01-W, the wedge w
 | P01-SE | 1.42% | 1.40% | 0.55% | 1.11% | 0.99% | 0.99% | 0.67% | 0.584 | 0.15% | 2,361 of 48,283 | 12°/44.7°/167.5° | 6.4% |
 | P01-ROOF | 0.30% | 0.51% | 0.11% | 0.36% | 0.25% | 0.24% | 0.11% | 0.29 | 0.00% | 725 of 47,331 | 9.1°/27.7°/88.1° | 1.4% |
 | P01-FLOOR | 0.39% | 0.56% | 0.16% | 1.17% | 0.78% | 0.77% | 0.16% | 0.315 | 0.01% | 2,209 of 49,257 | 12.3°/31.4°/124.3° | 2.1% |
-| husk (dressing, mesh 24) | 0.84% | 0.84% | 0.40% | 0.92% | 0.92% | 0.92% | 0.43% | 0.306 | 0.10% | 483 of 14,162 | 21.5°/73.8°/142.2° | 3.2% |
+| husk (dressing, both husks share this mesh) | 0.84% | 0.84% | 0.40% | 0.92% | 0.92% | 0.92% | 0.43% | 0.306 | 0.10% | 483 of 14,162 | 21.5°/73.8°/142.2° | 3.2% |
 
 "Unsmoothed" is the builder's own count (kit.json); the other columns are measured on the GLBs.
+
+## The coded props (try 2)
+
+**The problem.** The props were flat-shaded (see [What was wrong before](#what-was-wrong-before)).
+- One normal per position cannot shade a 90° rim: the cap and the side would both bend toward the rim's diagonal.
+- Keeping the rims hard costs breaks. The critic counted that keeping hard only the edges over 80° would leave the dressing at 2.14%.
+
+**What the builder does now** (`plate01_prop_shading.py`; the method is recorded in `kit.json` `shading_normals.props.method`). After the props are placed:
+1. **Scale moves into the mesh.** Each prop's scale is applied to its mesh, so the bevel widths and the normals are in metres. The node keeps its rotation and place.
+   - Before, the fungus caps were flattened to 0.06 of their height on the node, the flames stretched 2.6 times, and each clay post was a 1 m cube scaled to 0.34 × 1.75 × 0.34 m.
+2. **Rims are rounded, as a modelled prop's are.**
+   - Candle stubs: a 4 mm bevel in 3 segments where each cap meets the side.
+   - Brass pegs: 2 mm in 2 segments.
+   - Brass wires: 1.5 mm in 2 segments.
+   - Clay posts: every box edge, 15 mm in 3 segments.
+   - The end faces of the candles, pegs and wires are n-gons, and they are poked (a centre vertex), so the shading across an end runs from its centre and not along a fan of slivers.
+3. **The fungus caps are remade.**
+   - The old caps were 40-gons with a wavy rim, fanned into slivers, and no bevel or poke shades that without a star or a fold.
+   - Each is rebuilt on its own outline: 4 rings a face and a rounded lip in 4 segments.
+   - Its wave round the rim keeps its shape, but its height is capped at 0.15 of the cap's shortest reach from centre to lip, so the small caps do not fold: from about 2 cm to 0.3–1.9 cm (T6).
+4. **The flames are only smoothed.**
+5. **One normal per position.** Each is the mean of the normals of the triangles round it, weighted by area times corner angle: a quad's two triangles weigh as one face, and the large faces outweigh the narrow bevel strips. So a cap stays flat, a side stays round, and the bevel carries the turn between them. No edge is hard.
+6. **Contacts kept.** Rounding takes a little off a prop's surface, and remaking a fungus cap more, so whatever rests on something is moved back to the exact gap it had (`RESTS_ON`).
+   - What rests on what: fungus caps and candle stubs on the rock, a flame on its candle, each end of a brass wire on the pegs near that end.
+   - The gap is measured before and after the change, triangle to triangle, with `plate01_mesh_gap.mesh_gap`. It is checked against:
+     - the rock's triangles within 15 cm of the prop's bounding box, widened to 0.5 m and 2 m when none is that near;
+     - or against the props it rests on near it.
+   - A prop is moved along the line between its two nearest points, by what the change added to its gap. A brass wire's end half is moved toward that end's pegs.
+   - Rock-resting props are kept first, so a flame follows its candle.
+
+**Why exact gaps.** A gap sampled at points can be wrong by millimetres between thin meshes: a wire's triangles run its full 3 m length.
+- `plate01_mesh_gap.py` measures every way two triangle meshes can come closest:
+  - each vertex of one against each triangle of the other, both ways;
+  - each edge against each edge;
+  - each edge through each triangle, which gives 0 where the meshes cross.
+- Run alone, it checks itself against a brute-force sampling on 300 random cases: it is never above the sampled distance.
+
+**The result.**
+- **No hard edge, no break.** The props have no edge with a break above 40°: no break at all, as one normal per position gives (T1w, T6).
+- **The turn now shades the round.** Along an edge round a candle, peg or wire, the normal turns by the angle between neighbouring sides: 22.5°, 45° and 60°. That turn is the round itself, drawn as one blended tone where flat shading drew each side as its own facet (T1w's note).
+  - The outline stays a polygon of those sides; it is carried to step 50, clean silhouettes.
+- **The shape changed only at the rims, and at the remade caps.**
+  - Rims: at most 0.86 mm on the pegs, 0.67 mm on the wires, 1.91 mm on the candles and 11.3 mm at the clay posts' corners.
+  - That is the old corner to the new round: 0.43–0.48 of the bevel's width at a rim, and 0.75 at a box corner, where three edges meet.
+  - The fungus caps changed shape (T6), and then moved back to their gaps.
+- **The contacts** ([T7](#t7-the-coded-props-contacts-try-1s-kit-against-this-kit-props_contactpy-exact-gaps-the-builders-moves-from-kitjson-shading_normalsprops), `props_contact.json`, measured independently of the builder on try 1's kit and this one):
+  - No prop that touched what it rests on came loose. No gap grew by more than 0.08 mm, and none shrank.
+  - The flames stand in their candles' tops, the wires pass through their pegs, and the clay posts stand in the floor: each at gap 0, before and after.
+  - The fungus caps that stand off the rock, the pegs 8.0 mm off their posts and the candles 2.0–5.8 mm above the rock were so before step 5, and step 5 kept them. They are carried to step 81, which seats every prop.
+- **The pictures.** The seven prop detail views (`make/prop_detail_shots.json`, 0.6–1.6 m from the props) were captured from try 1's kit and from this one.
+  - `props_colour.jpg`, `props_clay.jpg`: try 1 | try 2, each frame at half size.
+  - `props_crops.jpg`, `props_crops_colour.jpg`: for each view, the 400×300 window where the two differ most, at full resolution.
+  - In clay, try 1's candles show their 16 flat sides, its pegs their 8, and its fungus caps are flat slabs with faceted edges. In try 2 the candles and pegs read round, with soft rims, and the fungus caps are smooth with a rounded lip.
+- **The other frames.** Of the 34 views, those with a prop in them changed only on the props (`changes_try1_try2_clay.jpg` marks every pixel changed by more than 8 levels). Seventeen are the same pixels as try 1's ([T9](#t9-try-1s-kit-against-this-kit-in-the-viewer-the-share-of-each-frame-that-changed-sheets5bpy)).
+
+**The scorecard's dressing area** changed from 182.7 m² to 12.4 m², so its texel density changed from 303 to 1,162 px/m. That is a change in what the scorecard reads, not in the surface (`dressing_area.json`, `make/dressing_area.py`).
+- `plate01_road.py` sums each mesh's area as stored in the GLB, once per mesh, without its node's transform.
+- Try 1's props carried their scale on their nodes. A clay post was a 1 m cube scaled on its node, so stored it counted 6 m² where 2.6 m² is drawn; the ten fungus caps counted 165.4 m² where 2.4 m² is drawn. Now the scale is in the meshes.
+- **As drawn** (every instance, transforms applied), the dressing is 26.6 m² in try 1's kit and 26.0 m² now. The fungus caps went from 2.43 to 1.97 m², remade, and the clay posts from 5.22 to 5.09 m², rounded.
+- That the scorecard counts the dressing as stored is carried to step 82, the dressing budget.
+
+### T6 the coded props (try 2): rims rounded, fungus caps remade, one normal per position (props_shading.py, kit.json shading_normals.props)
+
+| Kind | Objects | Change | Triangles before | after | Breaks above 40°, now (largest break) | Exported normal against one recomputed per position, largest | Surface moved, mm: after to before, largest | before to after, largest | Lowest point moved, mm | Plan centre moved, mm |
+|---|---|---|---|---|---|---|---|---|---|---|
+| amber fungus cap | 10 | remade: 4 rings a face, a 4-segment lip; wave 1.9->0.3 cm, 2.0->0.5 cm, 1.9->0.6 cm, 1.9->0.8 cm, 1.9->1.5 cm, 2.0->0.8 cm, 1.9->0.8 cm, 1.9->0.8 cm, 2.0->1.2 cm, 2.0->1.9 cm | 1,560 | 8,800 | 0 (0°) | 0.0044° | 33.12 | 40.74 | 25.1 | 11.61 |
+| brass peg | 14 | bevel 2 mm, 2 segments, on 16 rim edges each; 2 caps poked | 392 | 1,344 | 0 (0°) | 0.0035° | 0.59 | 0.86 | 0 | 0 |
+| brass wire | 14 | bevel 1.5 mm, 2 segments, on 12 rim edges each; 2 caps poked | 280 | 1,008 | 0 (0°) | 0.0032° | 0.44 | 0.67 | 0.5 | 0 |
+| candle stub | 12 | bevel 4 mm, 3 segments, on 32 rim edges each; 2 caps poked | 720 | 3,072 | 0 (0°) | 0.004° | 1.27 | 1.91 | 0.2 | 0 |
+| clay post | 2 | bevel 15 mm, 3 segments, on 12 rim edges each | 24 | 376 | 0 (0°) | 0.0037° | 6.53 | 11.32 | 0 | 0 |
+| flame | 12 | smoothed only (its node scale moved into the mesh) | 1,680 | 1,680 | 0 (0°) | 0.0041° | 0 | 0 | 0 | 0 |
+
+"Surface moved": points on one surface (vertices, edge midpoints, triangle centroids) to the nearest point of the other, in world space. For a rounded rim the most is the old corner to the round, about 0.41 of the bevel width (0.73 at a box corner, where three edges meet). The fungus caps were remade, so their whole top and bottom moved (the old faces were fans of slivers across a wavy rim; the new ones are smooth, their wave lowered as listed), and then each was moved back to the gap from the rock it had (T7: up to 17.1 mm), so their lowest point and plan centre moved as well; the candle stubs moved back by up to 0.14 mm. "Lowest point" and "plan centre": in kit space, the lowest z and the middle of the x, y extent.
+
+### T7 the coded props' contacts, try 1's kit against this kit (props_contact.py, exact gaps; the builder's moves from kit.json shading_normals.props)
+
+| Kind | Objects | Rests on | Contacts | Gap, largest: try 1 | now | Grew by, largest | Shrank by, largest | Touching (gap at most 1 mm): try 1 | now | Came loose | The builder kept the gap by moving |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| amber fungus cap | 10 | rock | 10 | 358.11 mm | 358.11 mm | 0 mm | 0 mm | 3 | 3 | none | 8 of 10, up to 17.1 mm |
+| brass peg | 14 | clay post | 14 | 8 mm | 8 mm | 0 mm | 0 mm | 0 | 0 | none | not moved (not on RESTS_ON) |
+| brass wire | 14 | brass peg | 28 | 0 mm | 0 mm | 0 mm | 0 mm | 28 | 28 | none | 0 of 28, up to 0 mm |
+| candle stub | 12 | rock | 12 | 5.72 mm | 5.8 mm | 0.08 mm | 0 mm | 0 | 0 | none | 3 of 12, up to 0.14 mm |
+| clay post | 2 | rock | 2 | 0 mm | 0 mm | 0 mm | 0 mm | 2 | 2 | none | not moved (not on RESTS_ON) |
+| flame | 12 | candle stub | 12 | 0 mm | 0 mm | 0 mm | 0 mm | 12 | 12 | none | 0 of 12, up to 0 mm |
+
+Came loose (touching in try 1, a gap over 1 mm now): none. The largest growth of any gap: 0.08 mm (C2 candle stub.002). "Gap": the exact smallest distance between the prop's triangles and those of what it rests on (plate01_mesh_gap.mesh_gap): vertex to triangle both ways, edge to edge, and 0 where an edge passes through a triangle (the flames stand in their candles' tops, the wires pass through the pegs about 6 cm from their tips, the clay posts stand in the floor). Fungus caps, candle stubs and clay posts against the rock's triangles near them; flames against the candle stubs, brass pegs against the clay posts, and each end of each brass wire against the pegs within 15 cm of that end's tip. The builder measures the same way before and after rounding, and moves a prop back only by what the change added. The fungus caps that stand off the rock, the pegs 8 mm off their posts and the candles a few mm above the rock did so before step 5 and still do: carried to step 81 (seat every prop).
+
+### T8 try 1's kit against this kit, every GLB (try1_vs_try2_glbs.py)
+
+| File | Meshes | Byte-identical | Changed: coded props | other meshes | what changed in them | Images identical | Bytes: try 1 | now |
+|---|---|---|---|---|---|---|---|---|
+| P01-C.glb | 1 | 1 | 0 | 0 | – | 3 of 3 | 5,137,068 | 5,137,068 |
+| P01-DRESSING.glb | 66 | 1 | 64 | 1 | doll husk H1 (Tripo husk) and doll husk H2 (Tripo husk): TANGENT 2 of 17,720 vertices, up to 0.0053° | 8 of 8 | 15,932,748 | 16,177,684 |
+| P01-E.glb | 1 | 1 | 0 | 0 | – | 3 of 3 | 4,350,968 | 4,350,968 |
+| P01-FLOOR.glb | 1 | 1 | 0 | 0 | – | 3 of 3 | 13,557,148 | 13,557,148 |
+| P01-N.glb | 1 | 1 | 0 | 0 | – | 3 of 3 | 4,258,176 | 4,258,176 |
+| P01-NE.glb | 1 | 1 | 0 | 0 | – | 3 of 3 | 4,465,772 | 4,465,772 |
+| P01-NW.glb | 1 | 1 | 0 | 0 | – | 3 of 3 | 4,356,012 | 4,356,012 |
+| P01-ROOF.glb | 1 | 0 | 0 | 1 | P01-ROOF: TANGENT 1 of 54,323 vertices, up to 0.0034° | 3 of 3 | 4,110,048 | 4,110,048 |
+| P01-S.glb | 1 | 1 | 0 | 0 | – | 3 of 3 | 4,681,192 | 4,681,192 |
+| P01-SE.glb | 1 | 0 | 0 | 1 | P01-SE: TANGENT 1 of 57,889 vertices, up to 0.0049° | 3 of 3 | 4,318,224 | 4,318,224 |
+| P01-SW.glb | 1 | 1 | 0 | 0 | – | 3 of 3 | 4,494,808 | 4,494,808 |
+| P01-W.glb | 1 | 1 | 0 | 0 | – | 3 of 3 | 4,720,400 | 4,720,400 |
+
+Outside the coded props, positions, normals, UVs, indices and images are byte-identical; the only differences are tangents at one or two vertices of some pieces, turned by a few thousandths of a degree with no handedness flip. With the same positions, normals and UVs in, the exporter's tangent pass (MikkTSpace) is the only thing that can differ: it is not bit-for-bit repeatable at that level.
+
+### T9 try 1's kit against this kit in the viewer: the share of each frame that changed (sheets5b.py)
+
+| View | Colour: pixels changed at all | by more than 8 levels (of 255) | share by more than 8 | by more than 24 | largest change | Clay: pixels changed at all | by more than 8 | share by more than 8 | by more than 24 | largest change | Clay: the box holding the changes above 24 (x0, y0, x1, y1) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C02 | 12,748 | 1,888 | 0.205% | 0.025% | 134 | 5,328 | 2,855 | 0.310% | 0.107% | 140 | [1138, 407, 1280, 601] |
+| C04 | 0 | 0 | 0.000% | 0.000% | 0 | 2 | 2 | 0.000% | 0.000% | 24 | – |
+| C05 | 76,040 | 8,353 | 0.906% | 0.260% | 97 | 66,639 | 13,598 | 1.475% | 0.590% | 142 | [849, 351, 1280, 720] |
+| C06 | 132,534 | 22,154 | 2.404% | 0.584% | 159 | 77,004 | 19,497 | 2.116% | 0.460% | 115 | [0, 361, 1279, 720] |
+| C13 | 180 | 0 | 0.000% | 0.000% | 2 | 0 | 0 | 0.000% | 0.000% | 0 | – |
+| P_C1 | 59,780 | 10,690 | 1.160% | 0.147% | 134 | 24,208 | 9,110 | 0.988% | 0.217% | 155 | [615, 0, 1280, 408] |
+| P_C2 | 11,572 | 1,257 | 0.136% | 0.028% | 117 | 5,886 | 1,497 | 0.162% | 0.043% | 156 | [0, 277, 679, 428] |
+| P_doll_husk_H1 | 19,845 | 3,360 | 0.365% | 0.056% | 172 | 6,658 | 2,666 | 0.289% | 0.129% | 150 | [207, 37, 931, 224] |
+| P_doll_husk_H2 | 9,196 | 1,671 | 0.181% | 0.063% | 140 | 3,743 | 1,658 | 0.180% | 0.060% | 90 | [35, 205, 188, 285] |
+| P_F1 | 39,248 | 8,755 | 0.950% | 0.380% | 204 | 28,775 | 10,554 | 1.145% | 0.437% | 114 | [517, 225, 814, 501] |
+| P_F2 | 16,863 | 3,653 | 0.396% | 0.224% | 170 | 13,383 | 4,494 | 0.488% | 0.107% | 86 | [609, 290, 726, 480] |
+| P_R1 | 1,943 | 229 | 0.025% | 0.005% | 88 | 270 | 98 | 0.011% | 0.001% | 34 | [613, 495, 636, 526] |
+| P_W1 | 192,382 | 39,896 | 4.329% | 1.026% | 151 | 116,190 | 33,273 | 3.610% | 0.839% | 169 | [507, 69, 1280, 720] |
+| V_plate | 8,523 | 2,605 | 0.283% | 0.091% | 179 | 10,081 | 4,480 | 0.486% | 0.139% | 137 | [192, 331, 1228, 610] |
+| V_in | 4,235 | 1,399 | 0.152% | 0.031% | 139 | 4,045 | 1,659 | 0.180% | 0.064% | 129 | [0, 346, 536, 496] |
+| V_out | 994 | 374 | 0.041% | 0.025% | 223 | 1,021 | 571 | 0.062% | 0.020% | 62 | [176, 417, 260, 460] |
+| V_aerial | 401 | 160 | 0.017% | 0.001% | 40 | 357 | 214 | 0.023% | 0.003% | 50 | [655, 155, 669, 190] |
+| D_C1 | 40,708 | 5,540 | 0.601% | 0.168% | 212 | 29,438 | 9,449 | 1.025% | 0.207% | 146 | [579, 0, 1280, 475] |
+| D_C2 | 53,247 | 5,596 | 0.607% | 0.179% | 212 | 40,019 | 10,806 | 1.173% | 0.205% | 139 | [538, 161, 767, 525] |
+| D_C3 | 34,971 | 3,536 | 0.384% | 0.128% | 208 | 26,817 | 5,706 | 0.619% | 0.101% | 134 | [561, 231, 710, 495] |
+| D_F1 | 95,554 | 23,025 | 2.498% | 1.145% | 244 | 77,748 | 31,416 | 3.409% | 1.264% | 144 | [430, 184, 954, 641] |
+| D_F2 | 62,104 | 13,739 | 1.491% | 1.003% | 190 | 55,376 | 22,080 | 2.396% | 0.525% | 111 | [554, 244, 795, 607] |
+| D_W1_post | 261,922 | 39,353 | 4.270% | 1.132% | 170 | 142,214 | 32,165 | 3.490% | 1.751% | 222 | [334, 0, 942, 720] |
+| D_W1 | 191,607 | 48,745 | 5.289% | 1.399% | 145 | 76,594 | 33,777 | 3.665% | 0.746% | 156 | [511, 30, 1280, 720] |
+
+The same pixels as try 1's, in colour and in clay (not listed): C01, C03, C07, C08, C09, C10, C11, C12, C14, C15, C16, C17, C18, C19, C20, C21, P_C3. A frame is 921,600 pixels. Changed in at most 50 pixels by more than 8 levels: C04 (clay: 2 pixels, by up to 24 levels), C13 (colour: 180 pixels, by up to 2 levels). The others have a coded prop in view, and their changes lie on the props: changes_try1_try2_clay.jpg marks every pixel of their clay frames changed by more than 8 levels (props_colour.jpg and props_clay.jpg show the seven prop detail views). Try 1's frames of the 34 views are the capture set try 1's sheets were made from; the seven prop detail views were captured from try 1's kit (git 6871231) in this step's capture run (captures_try2_log.txt).
 
 ## The kit's normals are the method's
 
@@ -273,6 +494,8 @@ C18, the dark side of the 82° hard crease under the boulder (P01-W, the wedge w
   - Against the measures of the real exports (`normal_breaks_soft_creases.json`, `normal_breaks_plain_averaging.json`), 825 values each: 750 and 737 are identical, and 30 and 43 lie within 2%.
   - Of those within 2%, one is P01-C's vertex count (layout). The rest are percentiles at their last digit, shares, and one count off by one: at most 0.4% apart, from float rounding (`values_within_2_percent` lists them).
   - The other 45 are all vertex counts, seam-edge counts and tangent fields. The copies keep the shipped kit's vertex layout and project their tangents, so those differ by design.
+  - Since try 2 the measure keeps the husk inside the whole dressing. The script compares the husk under one name in both, so the same 825 values as in try 1 are compared.
+- **The props' normals** are checked by `make/props_shading.py`. It recomputes one normal per position from each prop's exported triangles (area times corner angle) and finds every exported normal within 0.0044° of it (T6).
 
 ## The note carried from step 3
 
@@ -286,15 +509,31 @@ C18, the dark side of the 82° hard crease under the boulder (P01-W, the wedge w
 
 ## Regressions: steps 1 to 4 stay passed
 
-- **Shape and textures (steps 1 and 3):** every mesh of every GLB has the same triangles, bit-identical positions, the same winding and the same UVs. Every image is byte-identical. Only the TANGENT attribute was added, and the normals changed ([T4](#t4-the-same-shape-uvs-and-textures-before-against-after-every-mesh-of-every-glb), `same_shape.json`). So step 1's base colour sizes and texel density, and step 3's full density, are unchanged.
-- **Closed surfaces (step 4):** every structural piece and the husk is closed and consistently wound after the export. The builder checks it on every export, and `watertight_after.json` is that check ([T5](#t5-watertight-before-and-after-plate01_kit_watertightpy-step-4s-evidence-watertight_lod0json-against-watertight_afterjson-the-builders-check-of-this-export)). No shape changed, so step 4's pinhole trace stands.
-- **Collision and walking (step 2):** `collision_check_after.json` (`plate01_collision_check.py`, seed 7) equals step 3's `../step_003/collision_check_independent.json` in all 335 values. `walk_map_after.png` is pixel-identical to step 3's `../step_003/walk_map.png`, and `walk_grid.json` is byte-identical to step 4's.
-- **Scorecard:** `scorecard_after.json` equals step 4's in every value except the files' sizes (`mb`, 0.34 to 0.97 MB more per GLB, the tangents) and `when`. It also has the new `shading` block.
+- **Shape and textures (steps 1 and 3):**
+  - Every mesh but the coded props has the same triangles, bit-identical positions, the same winding and the same UVs as before step 5. Every image is byte-identical. Only the TANGENT attribute was added, and the normals changed ([T4](#t4-the-same-shape-uvs-and-textures-before-against-after-every-mesh-of-every-glb), `same_shape.json`).
+  - So step 1's base colour sizes and texel density, and step 3's full density, are unchanged.
+  - The coded props are reshaped by try 2 (T6). Steps 1 and 3 did not concern their shape: every image, theirs included, is byte-identical, and step 3's full density is the structural pieces'.
+- **Closed surfaces (step 4):** every structural piece, the husk and all 64 coded props are closed and consistently wound after the export.
+  - The builder checks the structural pieces and the husk on every export, and `watertight_after.json` is that check ([T5](#t5-watertight-before-and-after-plate01_kit_watertightpy-step-4s-evidence-watertight_lod0json-against-watertight_afterjson-the-builders-check-of-this-export)). T5 measures the props too.
+  - No structural shape changed, so step 4's pinhole trace stands.
+- **Collision and walking (step 2):** `collision_check_after.json` (`plate01_collision_check.py`, seed 7) is compared with step 3's `../step_003/collision_check_independent.json`, all 918 values (every number, flag and name in the file).
+  - 901 are equal, and all 27 of its true-or-false checks are among them, all true: `fit_pass`, `walking_pass`, `all_within_2500`, and each piece closed and coherently oriented and sharing vertices.
+  - The 17 that differ are all P01-DRESSING's render-side values, where the render meshes of the props were rounded and remade and the collision meshes are unchanged:
+    - its render triangles (71,958 to 83,582), and those of the candles, the clay posts, the fungus caps and the wire frame;
+    - six kinds' shares of the render area;
+    - render-to-collision distances: the largest fell from 0.105 to 0.091 m; at the rounded clay posts the render surface is now up to 5 mm inside the collision box (p95 1 mm), where it was 0; the fungus caps' p95 and largest moved by 3 mm and 1 mm;
+    - the share of the collision area facing like the render (0.9012 to 0.9035).
+  - `walk_map_after.png` is byte-identical to step 3's `../step_003/walk_map.png`, and `walk_grid.json` is byte-identical to step 4's.
+- **Scorecard:** `scorecard_after.json` equals step 4's in every value except:
+  - the files' sizes (`mb`): 0.91 to 0.97 MB more per structural GLB, for the tangents, and 0.59 MB more for the dressing (tangents and the props' new triangles);
+  - P01-DRESSING's `tris` (43,450 to 55,074, the props' rounding and remade caps), `area_m2` and `texel_density_px_per_m` ([the scorecard's dressing area](#the-coded-props-try-2));
+  - `when`.
+  - It also has the new `shading` block.
 - **The plate view** (the viewer's plate camera, colour as players see it), before against after, CIE76 ΔE per pixel (`plate_view_change.json`):
-  - mean 1.21 and p95 4.92 over the whole frame;
-  - mean 1.28 and p95 5.17 without the mini-map's box.
+  - mean 1.24 and p95 5.05 over the whole frame;
+  - mean 1.31 and p95 5.32 without the mini-map's box.
 
-  The change is the shading, nothing else: `captures/before_colour/V_plate.png` and `captures/after_colour/V_plate.png`.
+  The change is the shading, nothing else: `captures/before_colour/V_plate.png` (step 4's kit) and `captures/after_colour/V_plate.png` (this kit's capture run). Try 1's figures, 1.21 and 4.92, came from a V_plate captured before try 1's last export.
 
 ### T3 tangents (none were exported before this step)
 
@@ -311,28 +550,28 @@ C18, the dark side of the 82° hard crease under the boulder (P01-W, the wedge w
 | P01-SE | 14 | 14 | 0.99294 | 0 | 0.00013 | 8e-05 | -1, 1 |
 | P01-ROOF | 1 | 1 | 0.2485 | 0 | 0.00013 | 8e-05 | -1, 1 |
 | P01-FLOOR | 2 | 2 | 0.50152 | 0 | 0.00013 | 8e-05 | -1, 1 |
-| husk (dressing, mesh 24) | 0 (all 15 primitives with tangents in the GLB) | 0 | 0.00014 | 0 | 0.00014 | 8e-05 | 1 |
+| husk (dressing, both husks share this mesh) | 0 (the whole GLB: 65 of its 66 primitives carry tangents; the 66th, the hanging roots, has no UVs, so no tangents and no normal map) | 0 | 0.00014 | 0 | 0.00014 | 8e-05 | 1 |
 
 The fix (plate01_glb_tangents.py) runs on every GLB as the builder writes it, and records what it found (kit.json, here kit_shading_record.json).
 
 ### T4 the same shape, UVs and textures (before against after, every mesh of every GLB)
 
-| File | Meshes | Same triangles, positions, winding and UVs | Images | Identical images | Attributes added | Bytes before | Bytes after |
-|---|---|---|---|---|---|---|---|
-| P01-C.glb | 1 | 1 | 3 | 3 | TANGENT | 4,180,732 | 5,137,068 |
-| P01-DRESSING.glb | 66 | 66 | 8 | 8 | TANGENT | 15,588,652 | 15,932,748 |
-| P01-E.glb | 1 | 1 | 3 | 3 | TANGENT | 3,379,764 | 4,350,968 |
-| P01-FLOOR.glb | 1 | 1 | 3 | 3 | TANGENT | 12,588,456 | 13,557,148 |
-| P01-N.glb | 1 | 1 | 3 | 3 | TANGENT | 3,351,932 | 4,258,176 |
-| P01-NE.glb | 1 | 1 | 3 | 3 | TANGENT | 3,500,988 | 4,465,772 |
-| P01-NW.glb | 1 | 1 | 3 | 3 | TANGENT | 3,425,420 | 4,356,012 |
-| P01-ROOF.glb | 1 | 1 | 3 | 3 | TANGENT | 3,192,124 | 4,110,048 |
-| P01-S.glb | 1 | 1 | 3 | 3 | TANGENT | 3,750,804 | 4,681,192 |
-| P01-SE.glb | 1 | 1 | 3 | 3 | TANGENT | 3,366,956 | 4,318,224 |
-| P01-SW.glb | 1 | 1 | 3 | 3 | TANGENT | 3,515,080 | 4,494,808 |
-| P01-W.glb | 1 | 1 | 3 | 3 | TANGENT | 3,788,348 | 4,720,400 |
+| File | Meshes | Same triangles, positions, winding and UVs | of them, meshes other than the coded props | Coded props (reshaped by try 2, T6) | Images | Identical images | Attributes added | Bytes before | Bytes after |
+|---|---|---|---|---|---|---|---|---|---|
+| P01-C.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 4,180,732 | 5,137,068 |
+| P01-DRESSING.glb | 66 | 2 | 2 of 2 | 64 | 8 | 8 | TANGENT | 15,588,652 | 16,177,684 |
+| P01-E.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 3,379,764 | 4,350,968 |
+| P01-FLOOR.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 12,588,456 | 13,557,148 |
+| P01-N.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 3,351,932 | 4,258,176 |
+| P01-NE.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 3,500,988 | 4,465,772 |
+| P01-NW.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 3,425,420 | 4,356,012 |
+| P01-ROOF.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 3,192,124 | 4,110,048 |
+| P01-S.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 3,750,804 | 4,681,192 |
+| P01-SE.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 3,366,956 | 4,318,224 |
+| P01-SW.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 3,515,080 | 4,494,808 |
+| P01-W.glb | 1 | 1 | 1 of 1 | 0 | 3 | 3 | TANGENT | 3,788,348 | 4,720,400 |
 
-All the same shape: True. All images identical: True. Total bytes: 63,629,256 before, 74,382,564 after.
+Every mesh but the coded props the same shape: True. All images identical: True. Total bytes: 63,629,256 before, 74,627,500 after.
 
 ### T5 watertight, before and after (plate01_kit_watertight.py: step 4's evidence watertight_lod0.json against watertight_after.json, the builder's check of this export)
 
@@ -350,12 +589,13 @@ All the same shape: True. All images identical: True. Total bytes: 63,629,256 be
 | P01-SW | 0 | 0 | 0 | 0 | 57,129 | 58,494 | 2 | 1,375 |
 | P01-W | 0 | 0 | 0 | 0 | 61,418 | 60,360 | 7 | 3,785 |
 | P01-DRESSING: doll husk H1 (Tripo husk) | 0 | 0 | 0 | 0 | 17,720 | 17,720 | 0 | 0 |
+| P01-DRESSING: the 64 coded props (try 2) | 0 | 0 | 0 | 0 | 8,376 | 10,432 | – | 0 |
 
-All closed after: True. Vertex counts move both ways: the hard edges give each side its own vertex at the positions they split (kit_shading_record.json, positions_split), while mesh vertices whose corners carried different normals before now carry one and are written as one. Duplicated in every attribute: separate mesh vertices at one position (the exporter keeps separate mesh vertices apart) that now match in every attribute, because each carries its position's one normal; they draw exactly as one vertex would. Merging them would save up to 8.5% of a piece's vertices (carried to step 97).
+All closed after: True; every coded prop closed: True (the watertight check holds the structural pieces and the husk to it; the props are measured all the same). Vertex counts move both ways: the hard edges give each side its own vertex at the positions they split (kit_shading_record.json, positions_split), while mesh vertices whose corners carried different normals before now carry one and are written as one. Duplicated in every attribute: separate mesh vertices at one position (the exporter keeps separate mesh vertices apart) that now match in every attribute, because each carries its position's one normal; they draw exactly as one vertex would. Merging them would save up to 8.5% of a piece's vertices (carried to step 97).
 
 ## Carried forward
 
-Five notes are added to `road.json` (`make/carry_notes.py`):
+Five notes were added to `road.json` in try 1 (`make/carry_notes.py`):
 - **For step 41 (heap):** P01-C, the heap, is the most crumpled piece. Its neighbouring faces meet at 15.82° at the median (the other pieces 2.66–11.36°), and 15.9% of its edges off the creases still turn more than 20° (the other pieces 1.7–5.6%). Re-measure it and look at it in clay when it is reshaped.
 - **For step 50 (silhouettes):** sharp points one vertex normal cannot follow.
   - 2,864 corners of triangles over 100 cm² carry a normal more than 45° from their own triangle. 2,133 of them are off the creases, and 1,208 were that far already with their own faces' mean, before any averaging.
@@ -365,16 +605,25 @@ Five notes are added to `road.json` (`make/carry_notes.py`):
 - **For step 93 (LODs):** give every LOD its own normals with `plate01_creases.shade`, its own tangents, and check it with `plate01_normal_breaks.py`.
 - **For step 97 (performance):** separate vertices at one position that match in every attribute, up to 8.5% of a piece's vertices (P01-S, 5,295 of 62,236). They draw as one vertex; merge them at export.
 
+Try 2 adds six (`make/carry_notes_try2.py`; the figures are read from this folder's files):
+- **For step 81 (prop sizes and contacts):** seat the coded props. Step 5 kept every gap as it found it. 5 of the 10 fungus caps stand off the rock by more than 1 cm (F1's by 358 mm), the 14 brass pegs 8.0 mm off their clay posts, and the 12 candle stubs 2.0–5.8 mm above the rock.
+- **For step 65 (normal maps):** the dark specks at the bottom of concave folds in C19's crevices (the try 1 critic's note): corners shaded as facing away (T2b). A fix must not darken smooth surfaces, as the guard did.
+- **For step 50 (silhouettes):** the short hard crease runs (the try 1 critic's note): median 0.28–0.56 m by piece, 8–32% of hard edges in runs under 0.4 m.
+- **For step 51 (texture density):** the faint polygonal tonal contours on the large near triangles under C18's boulder (the try 1 critic's note), for the detail layer and the 4K normal maps.
+- **For step 50 (silhouettes):** the coded props' rounds have few sides (wires 6, pegs 8, candles 16). They are shaded smooth, but their outlines stay polygons.
+- **For step 82 (dressing budget):** the scorecard counts the dressing as stored: each mesh once, no node transforms. Count the budget as drawn.
+
 ## Files
 
 - **This note:** `EVIDENCE.md`. All tables, generated from the JSON files by `make/tables5.py`: `tables.md`.
-- **The measure** (`plate01_normal_breaks.py`) on four kits:
-  - `normal_breaks_after.json`: the kit now;
-  - `normal_breaks_before.json`: the kit at `b9ee163`;
+- **The measure** (`plate01_normal_breaks.py`):
+  - `normal_breaks_after.json`: the kit now, the dressing whole;
+  - `normal_breaks_before.json`: the kit at `b9ee163`, with try 1's tool (the husk alone);
+  - `normal_breaks_before_whole.json` and `normal_breaks_try1_whole.json`: the kit at `b9ee163` and try 1's kit (`6871231`), with this tool (the dressing whole);
   - `normal_breaks_plain_averaging.json` and `normal_breaks_soft_creases.json`: the two replaced exports;
   - `normal_breaks_guard_experiment.json`: the plain averaging with the guard; its builder record is `kit_shading_record_guard_experiment.json`.
 - **The method's record:**
-  - `kit_shading_record.json` (from `kit.json`, `make/shading_record.py`);
+  - `kit_shading_record.json` (from `kit.json`, `make/shading_record.py`; the props under `shading_normals.props`);
   - `creases.json` (`plate01_creases.py`: crease lines, edges, lengths, hard edges per piece);
   - `crease_lines.json` (`make/crease_lines.py`: lines of edges over 60° and 90°, the study that led to the crease finder);
   - `creases_found.jpg` (`make/creases_found.py`).
@@ -384,29 +633,38 @@ Five notes are added to `road.json` (`make/carry_notes.py`):
   - `guard_moves.json` (`make/guard_moves.py`);
   - `source_normals.json` (`make/source_normals.py`);
   - `normal_map_flatness.json` (`make/normal_map_flatness.py`).
+- **The coded props (try 2):**
+  - `props_shading.json` (`make/props_shading.py`: shape, normals and breaks, prop by prop, try 1's kit against this one);
+  - `props_contact.json` (`make/props_contact.py`: exact gaps, try 1's kit against this one);
+  - `try1_vs_try2_glbs.json` (`make/try1_vs_try2_glbs.py`: every mesh and image of every GLB, try 1's kit against this one);
+  - `try1_vs_try2_frames.json` (`make/sheets5b.py`: every frame, try 1 against try 2);
+  - `dressing_area.json` (`make/dressing_area.py`).
 - **Regressions:**
   - `same_shape.json` (`make/same_shape.py`); `watertight_after.json`;
   - `collision_check_after.json` and `walk_map_after.png`;
   - `scorecard_after.json`;
   - `plate_view_change.json` (`make/plate_view_change.py`);
-  - `kit_sha1_before.txt`, `kit_sha1_after.txt`, `builder_reexport_tail.log`.
-- **Pictures** (`make/sheets5.py` from the capture sets):
-  - `closeup_C12.jpg`, `closeup_C18.jpg`, `closeup_C19.jpg`, `crops_full_res.jpg`;
-  - `all_closeups_clay.jpg`, `all_closeups_colour.jpg`;
-  - `creases_kept.jpg`, `creases_kept_crops.jpg`, `hard_creases.jpg`;
-  - `crevice_specks.jpg`, `guard_change.jpg`;
-  - `captures/`.
+  - `kit_sha1_before.txt`, `kit_sha1_after.txt`, `builder_reexport_tail.log` (try 1's export).
+- **Pictures:**
+  - `make/sheets5.py` from the capture sets:
+    - `closeup_C12.jpg`, `closeup_C18.jpg`, `closeup_C19.jpg`, `crops_full_res.jpg`;
+    - `all_closeups_clay.jpg`, `all_closeups_colour.jpg`;
+    - `captures/`;
+    - all of these remade in try 2 with `before_after`;
+    - `creases_kept.jpg`, `creases_kept_crops.jpg`, `hard_creases.jpg`, `crevice_specks.jpg` and `guard_change.jpg`, as try 1 made them.
+  - `make/sheets5b.py`: `props_colour.jpg`, `props_clay.jpg`, `props_crops.jpg`, `props_crops_colour.jpg`, `changes_try1_try2_clay.jpg`.
+  - The capture run: `make/captures_try2.sh`, `captures_try2_log.txt`.
 - **Made in the viewer by `make/diag_capture.js`:** `smoothing_choice_C12.jpg`, `smoothing_choice_C18.jpg`, `smoothing_choice_C19.jpg`.
 
 **Tools:**
-- new: `DarkCraft/area2/tools/breakdown/plate01_creases.py`, `plate01_glb_tangents.py` and `plate01_normal_breaks.py`;
-- changed: `plate01_tripo_kit.py` (`shading_normals`, tangents), `plate01_view_capture.js` (`CLAY`) and `plate01_road.py` (`shading` on the scorecard).
+- new: `DarkCraft/area2/tools/breakdown/plate01_creases.py`, `plate01_glb_tangents.py`, `plate01_normal_breaks.py`, and in try 2 `plate01_prop_shading.py` and `plate01_mesh_gap.py`;
+- changed: `plate01_tripo_kit.py` (`shading_normals`, tangents, and in try 2 the props), `plate01_view_capture.js` (`CLAY`) and `plate01_road.py` (`shading` on the scorecard; in try 2 the dressing whole).
 
 ## Re-check commands
 
 From the repository root. Apart from the last (the captures), none needs a browser or Blender, and each runs in under 1 GB.
 
-**Criterion 1**, every interior edge of every piece (about 15 s):
+**Criterion 1**, every interior edge of every piece, the dressing whole (about 20 s):
 
 ```bash
 python3 DarkCraft/area2/tools/breakdown/plate01_normal_breaks.py DarkCraft/area2/breakdown/plate01/Map_Pieces/kit /tmp/critic_step5/normal_breaks.json
@@ -430,20 +688,52 @@ python3 DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_005/make/sid
 (cd DarkCraft/area2/breakdown/plate01/Map_Pieces/kit && sha1sum P01-*.glb kit.json walk_grid.json watertight.json) | diff - DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_005/kit_sha1_after.txt && echo identical
 ```
 
-**Same shape and images as before.** This writes step 4's kit from git into a folder, then compares every mesh and image (a few seconds):
+**Step 4's kit and try 1's kit**, written from git into folders, for the comparisons below:
 
 ```bash
-mkdir -p /tmp/critic_step5/kit_before && for f in C DRESSING E FLOOR N NE NW ROOF S SE SW W; do git show b9ee163:DarkCraft/area2/breakdown/plate01/Map_Pieces/kit/P01-$f.glb > /tmp/critic_step5/kit_before/P01-$f.glb; done
+mkdir -p /tmp/critic_step5/kit_before /tmp/critic_step5/kit_try1 && for f in C DRESSING E FLOOR N NE NW ROOF S SE SW W; do git show b9ee163:DarkCraft/area2/breakdown/plate01/Map_Pieces/kit/P01-$f.glb > /tmp/critic_step5/kit_before/P01-$f.glb; git show 6871231:DarkCraft/area2/breakdown/plate01/Map_Pieces/kit/P01-$f.glb > /tmp/critic_step5/kit_try1/P01-$f.glb; done
 ```
+
+**Same shape and images as before step 5**, every mesh and image (a few seconds):
 
 ```bash
 python3 DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_005/make/same_shape.py /tmp/critic_step5/kit_before DarkCraft/area2/breakdown/plate01/Map_Pieces/kit /tmp/critic_step5/same_shape.json
 ```
 
-**The measure on the kit before:**
+**The measure on the kit before step 5 and on try 1's kit**, the dressing whole:
 
 ```bash
-python3 DarkCraft/area2/tools/breakdown/plate01_normal_breaks.py /tmp/critic_step5/kit_before /tmp/critic_step5/normal_breaks_before.json
+python3 DarkCraft/area2/tools/breakdown/plate01_normal_breaks.py /tmp/critic_step5/kit_before /tmp/critic_step5/normal_breaks_before_whole.json
+```
+
+```bash
+python3 DarkCraft/area2/tools/breakdown/plate01_normal_breaks.py /tmp/critic_step5/kit_try1 /tmp/critic_step5/normal_breaks_try1_whole.json
+```
+
+**Try 1's kit against this kit**, every mesh and image:
+
+```bash
+python3 DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_005/make/try1_vs_try2_glbs.py /tmp/critic_step5/kit_try1 DarkCraft/area2/breakdown/plate01/Map_Pieces/kit /tmp/critic_step5/try1_vs_try2_glbs.json
+```
+
+**The coded props**: shape and normals, the exact contacts, and the dressing's area as stored and as drawn (under a minute each):
+
+```bash
+python3 DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_005/make/props_shading.py /tmp/critic_step5/kit_try1 DarkCraft/area2/breakdown/plate01/Map_Pieces/kit /tmp/critic_step5/props_shading.json
+```
+
+```bash
+python3 DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_005/make/props_contact.py /tmp/critic_step5/kit_try1 DarkCraft/area2/breakdown/plate01/Map_Pieces/kit /tmp/critic_step5/props_contact.json
+```
+
+```bash
+python3 DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_005/make/dressing_area.py /tmp/critic_step5/kit_try1 DarkCraft/area2/breakdown/plate01/Map_Pieces/kit /tmp/critic_step5/dressing_area.json
+```
+
+**The exact-gap tool against brute force** (a few seconds):
+
+```bash
+python3 DarkCraft/area2/tools/breakdown/plate01_mesh_gap.py
 ```
 
 **Every piece closed** (about a minute):
@@ -468,22 +758,29 @@ python3 DarkCraft/area2/tools/breakdown/plate01_road.py scorecard /tmp/critic_st
 python3 DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_005/make/tables5.py > /tmp/critic_step5/tables.md && diff /tmp/critic_step5/tables.md DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_005/tables.md && echo same
 ```
 
-**Remaking the captures needs a browser** (Chromium, about 6 GB, about 3 minutes a set). Use a local server on `Map_Pieces/` and `S`, a folder holding three.js r128 as `cdn/pkg/package/{build,examples}`:
+**Remaking the captures needs a browser** (Chromium, about 6 GB; about 3 minutes for a set of the 31 views, 1 minute for the seven prop views).
+- Serve `Map_Pieces/` on a local port. For try 1's prop views, serve a copy of `Map_Pieces/` whose `kit/` holds try 1's kit.
+- `S` is a folder holding three.js r128 as `cdn/pkg/package/{build,examples}`.
+- `make/captures_try2.sh` makes all six sets of try 2 and checks the kit's SHA-1 list before and after. One set:
 
 ```bash
 S=/path/to/three PORT=8767 OUT=/tmp/clay SHOTS=DarkCraft/area2/breakdown/plate01/Road_to_AAA/audit/shots.json CLAY=1 node DarkCraft/area2/tools/breakdown/plate01_view_capture.js
 ```
 
-Captures are repeatable: the same kit captured twice gives identical pixels (step 3 checked this).
+Captures are repeatable: the same kit captured twice gives identical pixels (step 3 checked this, and T9's unchanged frames show it again). Every capture logs one console error: the viewer's web font, whose requests the capture script blocks (`plate01_view_capture.js`, line 30).
 
 ## Limits
 
-- **What is reshaded.** Only the 11 structural pieces and the husk mesh are.
-  - The dressing's props made in code keep their own normals: candles, flames, fungus caps, brass pegs and wires, clay posts. Their normals are bit-identical before and after (65 of the dressing's 66 meshes; the 66th is the husk).
-  - The builder's log warns that Blender could not compute tangents for two brass wires. None of the 51 dressing primitives without tangents has a normal map, so none needs one.
+- **What is reshaded.**
+  - The 11 structural pieces and the husk mesh: `plate01_creases`.
+  - The 64 coded props: `plate01_prop_shading`.
+  - The hanging roots keep their normals. Their turn is their relief shape: they have no break, and are not facets (T1w).
+- **Tangents.** 65 of the dressing's 66 meshes carry tangents. The one without is the hanging roots, whose material has no normal map, so it needs none.
+- **The props' outlines** are still polygons of 6 to 16 sides (carried to step 50).
 - **The facet measure is a proxy.** The close-ups are the check: a turn of 20° along an edge can be a smooth bend over a short edge, or a facet.
   - P01-C (the heap) keeps the most turn: its surface is crumpled at a larger scale than two passes take out (carried to step 41). It is not in the acceptance's close-ups.
 - **Sharp points** shorter than 0.4 m are not creases to the finder. One normal per position rounds them (carried to step 50).
 - **The captures** are Chromium's software WebGL (SwiftShader) at 1280×720. The clay light is one fixed light on the camera. A console GPU draws the same normals under its own lighting.
+  - In clay the clay posts keep a strong pattern: CLAY=1 keeps every map but colour, and theirs carry it. It is the same in try 1's frames.
 - **The scorecard's art match** reads `renders/plate_camera.png`, a Blender render that the export-only path does not remake. It is unchanged by construction, so this step's effect on the plate view is measured in the viewer instead (`plate_view_change.json`).
 - **The normal maps** were left as they are (carried to step 65). They tilt the normal less than 1° at the median.

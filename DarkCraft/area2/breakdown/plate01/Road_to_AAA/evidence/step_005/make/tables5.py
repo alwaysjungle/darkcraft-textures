@@ -216,6 +216,6 @@ if os.path.exists(fr):
     few_ = [v_ for v_, r in fv.items() if v_ not in same_ and max(r[m]['pixels_changed_above_8'] for m in ('colour', 'clay')) <= 50]
     print(f"\nThe same pixels as try 1's, in colour and in clay (not listed): {', '.join(same_) or 'none'}. A frame is 921,600 pixels. "
           f"Changed in at most 50 pixels by more than 8 levels: {', '.join(few_desc_(v_) for v_ in few_) or 'none'}. "
-          "The others have a coded prop in view, and their changes lie where the props are "
-          "(the boxes; props_colour.jpg and props_clay.jpg for the prop detail views). Try 1's frames of the 34 views are the capture set try 1's sheets were made from; "
+          "The others have a coded prop in view, and their changes lie on the props: changes_try1_try2_clay.jpg marks every pixel of their clay frames changed by more than 8 levels "
+          "(props_colour.jpg and props_clay.jpg show the seven prop detail views). Try 1's frames of the 34 views are the capture set try 1's sheets were made from; "
           "the seven prop detail views were captured from try 1's kit (git 6871231) in this step's capture run (captures_try2_log.txt).\n")

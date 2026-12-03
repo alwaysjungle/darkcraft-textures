@@ -50,7 +50,7 @@ def fungus_cap(bm):
     A 40-gon has no vertex inside it, so whatever its triangles, the shading across it is drawn from its rim alone (a fan of
     slivers as flat facets, or a star once smoothed). Kept: the plan outline of the 40 rim points at mid-height, the thickness,
     and the wave round the rim (its shape; its height is capped at WAVE_REACH of the cap's shortest reach from its centre to the
-    lip, so that the small caps, as little as 3 cm from centre to lip, do not fold: 0.5 cm there, the full 2 cm on the largest).
+    lip, so that the small caps, as little as 2.1 cm from centre to lip, do not fold: 0.3 cm there, 1.9 cm on the largest).
     Made: each face as CAP_RINGS rings (at the square roots of k/CAP_RINGS of the way out) toward a centre vertex, the wave
     fading in toward the centre as the cube of that fraction (with a 5-lobed wave, smooth through the centre), and the rim as a
     rounded lip (LIP_SEGMENTS segments): a cubic curve from the top face's edge round to the bottom's, leaving and meeting each

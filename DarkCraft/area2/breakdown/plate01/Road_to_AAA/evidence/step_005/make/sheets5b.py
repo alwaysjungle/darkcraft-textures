@@ -12,6 +12,8 @@ Writes into the evidence folder:
   props_crops.jpg   for each detail view, the 400 x 300 window of the clay frame where try 1 and try 2 differ most (searched every
                     20 px), at full resolution, try 1 | try 2
   props_crops_colour.jpg   the same windows in colour
+  changes_try1_try2_clay.jpg   every one of the 34 views that changed, this kit's clay frame with the pixels changed from try 1
+                    by more than 8 levels (in colour or clay: the clay frame's) in magenta, widened by 2 px to be seen
   try1_vs_try2_frames.json   for every view (the 34 and the seven), colour and clay: the pixels whose largest channel difference
                     between try 1 and try 2 is above 0 and above 8 levels (of 255), the share above 8 and above 24, the largest
                     difference, and the box holding the pixels changed by more than 24
@@ -67,6 +69,17 @@ for v in VIEWS + DET:
                                  'changed_above_8_share': round(float((d > 8).mean()), 5), 'changed_above_24_share': round(float((d > 24).mean()), 5),
                                  'largest_difference': int(d.max()), 'box_of_changes_above_24_x0_y0_x1_y1': [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1] if len(xs) else None}
 json.dump(rep, open(os.path.join(E, 'try1_vs_try2_frames.json'), 'w'), indent=1)
+
+# where the frames of the 34 views changed: this kit's clay frame, its pixels changed by more than 8 levels in magenta (widened by 2 px)
+from PIL import ImageFilter
+ch = [v for v in VIEWS if rep['views'][v]['clay']['pixels_changed_above_8'] or rep['views'][v]['colour']['pixels_changed_above_8']]
+tw, th = 480, 270; S = Image.new('RGB', (3 * (tw + 4), ((len(ch) + 2) // 3) * (th + 4)), (255, 255, 255))
+for i, v in enumerate(ch):
+    a, b = np.asarray(load('try1', 'clay', v), np.int16), np.asarray(load('try2', 'clay', v), np.uint8)
+    m = np.asarray(Image.fromarray(((np.abs(a - b.astype(np.int16)).max(2) > 8) * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))) > 0
+    im = b.copy(); im[m] = (255, 0, 255); t = Image.fromarray(im).resize((tw, th), Image.LANCZOS); label(t, (0, 0), f'{v} clay, try 2: changed from try 1 in magenta')
+    S.paste(t, ((i % 3) * (tw + 4), (i // 3) * (th + 4)))
+S.save(os.path.join(E, 'changes_try1_try2_clay.jpg'), quality=88)
 for v in VIEWS + DET:
     r = rep['views'][v]; print(f"{v:16s} colour >8 {r['colour']['changed_above_8_share']:.3%} >24 {r['colour']['changed_above_24_share']:.3%} max {r['colour']['largest_difference']:3d} | "
                                f"clay >8 {r['clay']['changed_above_8_share']:.3%} >24 {r['clay']['changed_above_24_share']:.3%} max {r['clay']['largest_difference']:3d} box {r['clay']['box_of_changes_above_24_x0_y0_x1_y1']}")

@@ -146,6 +146,36 @@
    "from_step": 5,
    "for_step": 41,
    "note": "P01-C, the heap, is the most crumpled piece: its neighbouring faces meet at 15.82\u00b0 at the median (the other pieces 2.66-11.36\u00b0), and after step 5's two passes of averaging 15.9% of its edges off the creases still turn the shading normal more than 20\u00b0 (the other pieces 1.7%-5.6%; evidence/step_005/normal_breaks_after.json). Step 41 reshapes it, and the builder re-shades it on export (plate01_creases.shade): re-measure it with plate01_normal_breaks.py and look at it in clay (plate01_view_capture.js with CLAY=1)."
+  },
+  {
+   "from_step": 5,
+   "for_step": 81,
+   "note": "Seat the coded props. Step 5 kept every gap as it found it (exact gaps, triangle to triangle: evidence/step_005/props_contact.json, plate01_mesh_gap.py): 5 of the 10 fungus caps stand off the rock by more than 1 cm (F1 cap 358 mm, F2 cap.003 52 mm, F1 cap.003 27 mm, F1 cap.001 24 mm, F1 cap.002 13 mm; the other 5 within 6.7 mm); the 14 brass pegs sit 8.0 mm off the clay posts that hold them; the 12 candle stubs stand 2.0-5.8 mm above the rock. The flames touch their candles and the brass wires their pegs (gap 0 mm). Re-measure with evidence/step_005/make/props_contact.py (it takes the kit before and after)."
+  },
+  {
+   "from_step": 5,
+   "for_step": 65,
+   "note": "Dark specks at the bottom of concave folds, in two of C19's crevices (step 5 critic, try 1; evidence/step_005/crevice_specks.jpg rows 1-2). They are corners whose smoothed normal faces more than 90 deg from their own triangle, so they are shaded as lit from behind (0.24-2.30% of corners per piece; evidence/step_005/tables.md T2b). Under step 65's moving light, look at those crevices; a fix that turns such normals toward their triangles must not darken smooth surfaces, as step 5's guard did (it turned normals by up to 172.6 deg and re-shaded 1.4-9.3% of each piece's surface; guard_change.jpg)."
+  },
+  {
+   "from_step": 5,
+   "for_step": 50,
+   "note": "Hard crease runs are short: median 0.28-0.56 m by piece, and 8-32% of the hard edges sit in runs under 0.4 m (step 5 critic, try 1), so a crisp line can stop in a short kink where its run ends. plate01_creases.pick_hard spends the 1.9% hard-edge budget position by position; where corners and silhouettes are refined, prefer whole runs, and re-measure with plate01_normal_breaks.py (at most 2% of interior edges with a break above 40 deg)."
+  },
+  {
+   "from_step": 5,
+   "for_step": 51,
+   "note": "Faint polygonal tonal contours on the large near triangles under C18's boulder (P01-W; seen under contrast stretch; step 5 critic, try 1): the shading normals are interpolated across large triangles there (the wedge under the boulder: its two largest are 255.7 and 128.5 cm2; evidence/step_005/side_wedges.json). The detail layer and the 4K normal maps this step adds should carry the surface between the vertices; look at C18 in clay (plate01_view_capture.js with CLAY=1) after it."
+  },
+  {
+   "from_step": 5,
+   "for_step": 50,
+   "note": "The coded props' rounds have few sides: the brass wires 6, the brass pegs 8, the candle stubs 16 (evidence/step_005 T6). Step 5 shades them smooth, so each reads as one rounded tone, but their outlines are still polygons of those sides (props_crops.jpg). Where step 50 refines curved silhouettes, give them enough sides that no corner shows in the close-ups, and keep their rims rounded and their contacts (plate01_prop_shading.py; re-measure with evidence/step_005/make/props_shading.py and props_contact.py)."
+  },
+  {
+   "from_step": 5,
+   "for_step": 82,
+   "note": "plate01_road.py piece_stats counts P01-DRESSING as stored: each mesh once, without its node's transform. So the scorecard's dressing triangles (55,074) leave out the second husk, which shares the first one's mesh (83,582 triangles are drawn: 67 mesh instances of 66 meshes, normal_breaks_after.json), and its area (12.4 m2; drawn 26.0 m2, evidence/step_005/dressing_area.json) leaves out the husk's node scale and the second husk (the husk mesh is 1.18 m2 stored, 14.752 m2 drawn), so its texel density is not the drawn one either. Count the budget as drawn."
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",

@@ -16,13 +16,14 @@ cand = [v['after']['gap_mm'] for v in ob.values() if v['kind'] == 'candle stub']
 pegs = [v['after']['gap_mm'] for v in on.values() if v['kind'] == 'brass peg']
 wires = [r['after'][e]['gap_mm'] for r in on.values() if r['kind'] == 'brass wire' for e in ('end_plus', 'end_minus') if r['after'][e]['gap_mm'] is not None]
 fl = [v['after']['gap_mm'] for v in on.values() if v['kind'] == 'flame']
+rng = lambda xs: f'{min(xs):.1f}' if round(min(xs), 1) == round(max(xs), 1) else f'{min(xs):.1f}-{max(xs):.1f}'
 KR = J('kit_shading_record.json')['shading_normals']['props']['kinds']; sides = {k: KR[k]['rims_bevelled'] // 2 for k in ('brass wire', 'brass peg', 'candle stub')}
 NBD = J('normal_breaks_after.json')['pieces']['P01-DRESSING']; SC = J('scorecard_after.json')['pieces']['P01-DRESSING']; DA = J('dressing_area.json')['now']
 notes = [
     (5, 81, "Seat the coded props. Step 5 kept every gap as it found it (exact gaps, triangle to triangle: evidence/step_005/props_contact.json, "
             f"plate01_mesh_gap.py): {len(float_caps)} of the {len(caps)} fungus caps stand off the rock by more than 1 cm ("
             + ', '.join(f"{short(k)} {g:.0f} mm" for g, k in float_caps) + f"; the other {len(low)} within {max(g for g, _ in low):.1f} mm); "
-            f"the {len(pegs)} brass pegs sit {min(pegs):.1f}-{max(pegs):.1f} mm off the clay posts that hold them; the {len(cand)} candle stubs stand {min(cand):.1f}-{max(cand):.1f} mm "
+            f"the {len(pegs)} brass pegs sit {rng(pegs)} mm off the clay posts that hold them; the {len(cand)} candle stubs stand {rng(cand)} mm "
             f"above the rock. The flames touch their candles and the brass wires their pegs (gap {max(fl + wires):g} mm). "
             "Re-measure with evidence/step_005/make/props_contact.py (it takes the kit before and after)."),
     (5, 65, "Dark specks at the bottom of concave folds, in two of C19's crevices (step 5 critic, try 1; evidence/step_005/crevice_specks.jpg rows 1-2). "
@@ -42,9 +43,10 @@ notes = [
             "(props_crops.jpg). Where step 50 refines curved silhouettes, give them enough sides that no corner shows in the close-ups, and keep their rims "
             "rounded and their contacts (plate01_prop_shading.py; re-measure with evidence/step_005/make/props_shading.py and props_contact.py)."),
     (5, 82, f"plate01_road.py piece_stats counts P01-DRESSING as stored: each mesh once, without its node's transform. So the scorecard's dressing "
-            f"triangles ({SC['tris']:,}) leave out the second husk, which shares the first one's mesh ({NBD['triangles']:,} triangles are drawn, "
-            f"{NBD['instances']} mesh instances from {NBD['meshes']} meshes: normal_breaks_after.json), and its area ({SC['area_m2']} m2, drawn {DA['as_drawn_total_m2']} m2: "
-            "evidence/step_005/dressing_area.json) leaves out the node scales, so its texel density is not the drawn one either. Count the budget as drawn."),
+            f"triangles ({SC['tris']:,}) leave out the second husk, which shares the first one's mesh ({NBD['triangles']:,} triangles are drawn: "
+            f"{NBD['instances']} mesh instances of {NBD['meshes']} meshes, normal_breaks_after.json), and its area ({SC['area_m2']} m2; drawn {DA['as_drawn_total_m2']} m2, "
+            f"evidence/step_005/dressing_area.json) leaves out the husk's node scale and the second husk (the husk mesh is {DA['as_stored_once_per_mesh_m2']['husk']} m2 stored, "
+            f"{DA['as_drawn_every_instance_m2']['husk']} m2 drawn), so its texel density is not the drawn one either. Count the budget as drawn."),
 ]
 r = R.load(); have = {(c['from_step'], c['for_step'], c['note']) for c in r['carried']}; n = 0
 for f, t, note in notes:

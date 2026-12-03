@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Road step 5, try 2: why the scorecard's P01-DRESSING area and texel density changed. plate01_road.py piece_stats sums each mesh's
 triangle area as stored in the GLB, once per mesh and without its node's transform. Try 1's coded props carried their scale on
-their nodes (the clay posts are Blender's 2 m cube scaled on the node, the fungus caps flattened to 0.06 of their height, the
-flames stretched 2.6 times); try 2 moved that scale into the meshes, so their stored area is now their drawn area. This sums both
+their nodes (each clay post is a 1 m cube scaled on its node to 0.34 x 1.75 x 0.34 m, so stored it counts 6 m2; the fungus caps
+flattened to 0.06 of their height; the flames stretched 2.6 times); try 2 moved that scale into the meshes, so their stored area is now their drawn area. This sums both
 ways, per kind, for try 1's kit and this kit: as stored (the scorecard's way), and as drawn (each node's world transform applied,
 every instance counted).
     python3 dressing_area.py TRY1_KIT_DIR KIT_DIR OUT.json
