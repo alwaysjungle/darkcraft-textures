@@ -1,5 +1,5 @@
 {
- "when": "2026-12-02 21:35 UTC",
+ "when": "2026-12-02 22:40 UTC",
  "structure": {
   "wall_faces_without_roof": 0.206,
   "median_wall_top_gap_m": 0.08,
@@ -36,168 +36,168 @@
    "tris": 29999,
    "area_m2": 84.2,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 176,
+   "texel_density_px_per_m": 351,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.83
+   "mb": 2.66
   },
   "P01-DRESSING": {
    "tris": 43450,
    "area_m2": 182.7,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 152,
+   "texel_density_px_per_m": 303,
    "uv2": false,
    "missing_uv_refs": [
     "M08 Hanging roots:base:texCoord -1",
     "M02 Red clay strata (projected albedo):normal:texCoord 1",
     "M02 Red clay strata (projected albedo):rough_metal:texCoord 1"
    ],
-   "mb": 5.84
+   "mb": 15.59
   },
   "P01-E": {
    "tris": 30000,
    "area_m2": 350.9,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 87,
+   "texel_density_px_per_m": 174,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.43,
+   "mb": 1.86,
    "height_to_width_scale": 1.44
   },
   "P01-FLOOR": {
    "tris": 29999,
    "area_m2": 748.5,
    "texture_px": {
-    "base": 4096,
+    "base": 8192,
     "normal": 4096,
     "rough_metal": 4096
    },
-   "texel_density_px_per_m": 118,
+   "texel_density_px_per_m": 236,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 3.63
+   "mb": 11.08
   },
   "P01-N": {
    "tris": 30000,
    "area_m2": 270.8,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 98,
+   "texel_density_px_per_m": 197,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.46,
+   "mb": 1.91,
    "height_to_width_scale": 1.94
   },
   "P01-NE": {
    "tris": 30000,
    "area_m2": 488.8,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 74,
+   "texel_density_px_per_m": 149,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.51,
+   "mb": 2.05,
    "height_to_width_scale": 1.56
   },
   "P01-NW": {
    "tris": 30000,
    "area_m2": 550.5,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 70,
+   "texel_density_px_per_m": 139,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.5,
+   "mb": 1.97,
    "height_to_width_scale": 1.5
   },
   "P01-ROOF": {
    "tris": 59999,
    "area_m2": 1112.1,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 49,
+   "texel_density_px_per_m": 98,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.99
+   "mb": 2.43
   },
   "P01-S": {
    "tris": 29999,
    "area_m2": 444.3,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 77,
+   "texel_density_px_per_m": 153,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.72,
+   "mb": 2.24,
    "height_to_width_scale": 1.8
   },
   "P01-SE": {
    "tris": 29999,
    "area_m2": 478.8,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 74,
+   "texel_density_px_per_m": 148,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.41,
+   "mb": 1.88,
    "height_to_width_scale": 1.04
   },
   "P01-SW": {
    "tris": 29999,
    "area_m2": 572.8,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 68,
+   "texel_density_px_per_m": 135,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.47,
+   "mb": 1.98,
    "height_to_width_scale": 1.37
   },
   "P01-W": {
    "tris": 29999,
    "area_m2": 370.5,
    "texture_px": {
-    "base": 2048,
+    "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 84,
+   "texel_density_px_per_m": 167,
    "uv2": false,
    "missing_uv_refs": [],
-   "mb": 1.7,
+   "mb": 2.31,
    "height_to_width_scale": 1.68
   }
  },

@@ -105,7 +105,7 @@ if dr:
         "It was chosen by scoring 15 lighting variants against the art, region by region (`renders/variants/`). `kit.json` lists the candle and fungus lights."]
 lines += ['', '## Using the kit', '',
     "- **The files.** Each `P01-*.glb` ships its source's full density as LOD0 (about 95,000 to 99,000 triangles) and is already placed. Colour maps are 4096 px (the floor's 8192 px, its full source), normal and roughness maps 2048 px. Import them all into Blender or an engine and the plate assembles itself.",
-    "- **Collision.** `collision/P01-*_COL.glb` holds one collision mesh per piece, at most 2,500 triangles each: positions only, with shared vertices, already placed like the pieces. The dressing's covers the 30 props that block (the two husks, the clay posts, candle stubs and brass pegs). The flames, fungus caps, hanging roots and the thin brass wire have no collision, which is usual for such decor. `collision/report.json` holds the fit to the render meshes and the walking check.",
+    "- **Collision.** `collision/P01-*_COL.glb` holds one collision mesh per piece, at most 2,500 triangles each: positions only, with shared vertices, already placed like the pieces. Each is closed and wound consistently. The dressing's covers all 67 of its objects: the two husks simplified, a box per clay post, an upright box per candle stub taking in its flame, one slab for the brass wire frame from the floor to its top strand, a convex hull per fungus cap, and a closed skin 4 cm around the hanging roots. `collision/report.json` holds the fit to the render meshes (by kind for the dressing) and the walking check.",
     "- **Coordinates.** Units are metres. x is east and y is north in the plan, the floor is at 0 (the plan datum is −60), and glTF is Y-up.",
     "- **The record.** `kit.json` records every transform, the fit scores, the roof seat and the seam and coverage checks. `walk_grid.json` holds the ground height every 0.25 m for walking.",
     "- **The views.** `renders/` holds the plate camera, two walking-height views, the aerial and exploded views, the fit on the map and the seal and leak maps.",
@@ -119,6 +119,7 @@ lines += ['', '## Using the kit', '',
     'python3 DarkCraft/area2/tools/breakdown/plate01_kit_leaks.py                  # leak test and roof seal map on the exported GLBs',
     'python3 DarkCraft/area2/tools/breakdown/plate01_collision.py                  # collision meshes and their report (Blender as a Python module)',
     'python3 DarkCraft/area2/tools/breakdown/plate01_collision_check.py OUT_DIR    # the same checks, independently, without Blender',
+    'python3 DarkCraft/area2/tools/breakdown/plate01_collision_extra.py OUT.json  # beyond the acceptance: collision far from the render; one-sided rays at the dressing',
     'python3 DarkCraft/area2/tools/breakdown/plate01_kit_report.py                 # this README and the sheet',
     '```', '']
 open(os.path.join(KIT, 'README.md'), 'w').write('\n'.join(lines))

@@ -1,0 +1,368 @@
+{
+ "tool": "plate01_collision_extra.py (numpy; no Blender)",
+ "collision_to_render": {
+  "seed": 11,
+  "pieces": {
+   "P01-C": {
+    "samples": 3000,
+    "within_0_10_m": 0.999,
+    "distance_m_p50_p95_p99_max": [
+     0.004,
+     0.024,
+     0.041,
+     0.156
+    ],
+    "samples_over_0_10_m": 3,
+    "of_those_below_2_m": 3,
+    "their_height_range_m": [
+     -0.22,
+     -0.15
+    ]
+   },
+   "P01-DRESSING": {
+    "samples": 3000,
+    "within_0_10_m": 0.9703,
+    "distance_m_p50_p95_p99_max": [
+     0.018,
+     0.073,
+     0.254,
+     0.32
+    ],
+    "samples_over_0_10_m": 89,
+    "of_those_below_2_m": 89,
+    "their_height_range_m": [
+     -0.01,
+     0.22
+    ],
+    "by_nearest_kind": {
+     "husk": {
+      "samples": 946,
+      "over_0_10_m": 0,
+      "max_m": 0.074
+     },
+     "clay post": {
+      "samples": 478,
+      "over_0_10_m": 6,
+      "max_m": 0.293
+     },
+     "wire frame": {
+      "samples": 645,
+      "over_0_10_m": 83,
+      "max_m": 0.32
+     },
+     "candle": {
+      "samples": 99,
+      "over_0_10_m": 0,
+      "max_m": 0.052
+     },
+     "fungus": {
+      "samples": 146,
+      "over_0_10_m": 0,
+      "max_m": 0.034
+     },
+     "roots": {
+      "samples": 686,
+      "over_0_10_m": 0,
+      "max_m": 0.084
+     }
+    }
+   },
+   "P01-E": {
+    "samples": 3000,
+    "within_0_10_m": 0.9863,
+    "distance_m_p50_p95_p99_max": [
+     0.006,
+     0.059,
+     0.111,
+     0.261
+    ],
+    "samples_over_0_10_m": 41,
+    "of_those_below_2_m": 10,
+    "their_height_range_m": [
+     0.24,
+     7.49
+    ]
+   },
+   "P01-FLOOR": {
+    "samples": 3000,
+    "within_0_10_m": 1.0,
+    "distance_m_p50_p95_p99_max": [
+     0.001,
+     0.008,
+     0.015,
+     0.045
+    ],
+    "samples_over_0_10_m": 0,
+    "of_those_below_2_m": 0
+   },
+   "P01-NE": {
+    "samples": 3000,
+    "within_0_10_m": 0.9993,
+    "distance_m_p50_p95_p99_max": [
+     0.005,
+     0.035,
+     0.053,
+     0.11
+    ],
+    "samples_over_0_10_m": 2,
+    "of_those_below_2_m": 0,
+    "their_height_range_m": [
+     4.71,
+     4.9
+    ]
+   },
+   "P01-NW": {
+    "samples": 3000,
+    "within_0_10_m": 0.9923,
+    "distance_m_p50_p95_p99_max": [
+     0.007,
+     0.052,
+     0.094,
+     0.148
+    ],
+    "samples_over_0_10_m": 23,
+    "of_those_below_2_m": 8,
+    "their_height_range_m": [
+     -0.03,
+     7.41
+    ]
+   },
+   "P01-N": {
+    "samples": 3000,
+    "within_0_10_m": 0.9997,
+    "distance_m_p50_p95_p99_max": [
+     0.005,
+     0.032,
+     0.055,
+     0.101
+    ],
+    "samples_over_0_10_m": 1,
+    "of_those_below_2_m": 0,
+    "their_height_range_m": [
+     6.93,
+     6.93
+    ]
+   },
+   "P01-ROOF": {
+    "samples": 3000,
+    "within_0_10_m": 0.9997,
+    "distance_m_p50_p95_p99_max": [
+     0.009,
+     0.037,
+     0.056,
+     0.129
+    ],
+    "samples_over_0_10_m": 1,
+    "of_those_below_2_m": 0,
+    "their_height_range_m": [
+     6.79,
+     6.79
+    ]
+   },
+   "P01-SE": {
+    "samples": 3000,
+    "within_0_10_m": 0.996,
+    "distance_m_p50_p95_p99_max": [
+     0.004,
+     0.048,
+     0.08,
+     0.142
+    ],
+    "samples_over_0_10_m": 12,
+    "of_those_below_2_m": 0,
+    "their_height_range_m": [
+     2.47,
+     5.55
+    ]
+   },
+   "P01-SW": {
+    "samples": 3000,
+    "within_0_10_m": 0.996,
+    "distance_m_p50_p95_p99_max": [
+     0.005,
+     0.049,
+     0.086,
+     0.162
+    ],
+    "samples_over_0_10_m": 12,
+    "of_those_below_2_m": 0,
+    "their_height_range_m": [
+     2.02,
+     7.42
+    ]
+   },
+   "P01-S": {
+    "samples": 3000,
+    "within_0_10_m": 0.9973,
+    "distance_m_p50_p95_p99_max": [
+     0.007,
+     0.045,
+     0.078,
+     0.199
+    ],
+    "samples_over_0_10_m": 8,
+    "of_those_below_2_m": 1,
+    "their_height_range_m": [
+     -0.16,
+     7.11
+    ]
+   },
+   "P01-W": {
+    "samples": 3000,
+    "within_0_10_m": 0.9983,
+    "distance_m_p50_p95_p99_max": [
+     0.006,
+     0.045,
+     0.07,
+     0.173
+    ],
+    "samples_over_0_10_m": 5,
+    "of_those_below_2_m": 1,
+    "their_height_range_m": [
+     -0.08,
+     4.04
+    ]
+   }
+  }
+ },
+ "dressing_one_sided": {
+  "seed": 5,
+  "by_kind": {
+   "husk": {
+    "rays": 500,
+    "rays_that_hit": 490,
+    "first_hit_front_face_share_of_hits": 1.0,
+    "hit_distance_past_render_point_m_p50_p95_max": [
+     0.004,
+     0.058,
+     0.554
+    ],
+    "no_hit_within_0_6_m_past_render_point": 10,
+    "starts_inside_a_solid_dropped": 0,
+    "back_face_first_start_xyz_render_point_xyz_past_m": []
+   },
+   "clay post": {
+    "rays": 499,
+    "rays_that_hit": 499,
+    "first_hit_front_face_share_of_hits": 1.0,
+    "hit_distance_past_render_point_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "no_hit_within_0_6_m_past_render_point": 0,
+    "starts_inside_a_solid_dropped": 1,
+    "back_face_first_start_xyz_render_point_xyz_past_m": []
+   },
+   "wire frame": {
+    "rays": 500,
+    "rays_that_hit": 500,
+    "first_hit_front_face_share_of_hits": 1.0,
+    "hit_distance_past_render_point_m_p50_p95_max": [
+     -0.044,
+     -0.022,
+     -0.007
+    ],
+    "no_hit_within_0_6_m_past_render_point": 0,
+    "starts_inside_a_solid_dropped": 0,
+    "back_face_first_start_xyz_render_point_xyz_past_m": []
+   },
+   "candle": {
+    "rays": 500,
+    "rays_that_hit": 500,
+    "first_hit_front_face_share_of_hits": 1.0,
+    "hit_distance_past_render_point_m_p50_p95_max": [
+     -0.027,
+     -0.003,
+     -0.003
+    ],
+    "no_hit_within_0_6_m_past_render_point": 0,
+    "starts_inside_a_solid_dropped": 0,
+    "back_face_first_start_xyz_render_point_xyz_past_m": []
+   },
+   "fungus": {
+    "rays": 500,
+    "rays_that_hit": 487,
+    "first_hit_front_face_share_of_hits": 1.0,
+    "hit_distance_past_render_point_m_p50_p95_max": [
+     -0.015,
+     0.018,
+     0.41
+    ],
+    "no_hit_within_0_6_m_past_render_point": 13,
+    "starts_inside_a_solid_dropped": 0,
+    "back_face_first_start_xyz_render_point_xyz_past_m": []
+   },
+   "roots": {
+    "rays": 497,
+    "rays_that_hit": 484,
+    "first_hit_front_face_share_of_hits": 0.9979,
+    "hit_distance_past_render_point_m_p50_p95_max": [
+     -0.051,
+     -0.015,
+     0.316
+    ],
+    "no_hit_within_0_6_m_past_render_point": 13,
+    "starts_inside_a_solid_dropped": 3,
+    "back_face_first_start_xyz_render_point_xyz_past_m": [
+     [
+      11.493,
+      9.907,
+      6.016,
+      11.45,
+      11.394,
+      5.826,
+      -0.04
+     ]
+    ]
+   }
+  }
+ },
+ "dressing_facing_by_kind": {
+  "seed": 3,
+  "by_kind": {
+   "husk": {
+    "samples": 4000,
+    "samples_facing_like_their_nearest_collision_triangle": 0.9653,
+    "collision_area_these_samples_land_on_m2": 12.66,
+    "of_it_facing_like_the_render": 0.9916,
+    "render_open_edges_after_0_5_mm_weld": 0
+   },
+   "clay post": {
+    "samples": 4000,
+    "samples_facing_like_their_nearest_collision_triangle": 1.0,
+    "collision_area_these_samples_land_on_m2": 5.22,
+    "of_it_facing_like_the_render": 1.0,
+    "render_open_edges_after_0_5_mm_weld": 0
+   },
+   "wire frame": {
+    "samples": 4000,
+    "samples_facing_like_their_nearest_collision_triangle": 0.989,
+    "collision_area_these_samples_land_on_m2": 9.73,
+    "of_it_facing_like_the_render": 1.0,
+    "render_open_edges_after_0_5_mm_weld": 0
+   },
+   "candle": {
+    "samples": 4000,
+    "samples_facing_like_their_nearest_collision_triangle": 0.8207,
+    "collision_area_these_samples_land_on_m2": 1.48,
+    "of_it_facing_like_the_render": 0.933,
+    "render_open_edges_after_0_5_mm_weld": 0
+   },
+   "fungus": {
+    "samples": 4000,
+    "samples_facing_like_their_nearest_collision_triangle": 0.8905,
+    "collision_area_these_samples_land_on_m2": 2.24,
+    "of_it_facing_like_the_render": 0.9643,
+    "render_open_edges_after_0_5_mm_weld": 0
+   },
+   "roots": {
+    "samples": 4000,
+    "samples_facing_like_their_nearest_collision_triangle": 0.3805,
+    "collision_area_these_samples_land_on_m2": 8.01,
+    "of_it_facing_like_the_render": 0.4287,
+    "render_open_edges_after_0_5_mm_weld": 5441
+   }
+  }
+ }
+}
