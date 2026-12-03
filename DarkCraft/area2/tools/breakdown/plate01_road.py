@@ -108,6 +108,15 @@ def art_match(render):
         out[s] = {'dL': round(float(c[0] - a[0]), 1), 'dE': round(e, 1)}; dE += e * m.sum(); dL += abs(c[0] - a[0]) * m.sum(); wt += m.sum()
     return {'weighted_dE': round(dE / wt, 2), 'weighted_abs_dL': round(dL / wt, 2), 'frame_dL': round(float(lab(ren.reshape(-1, 3).mean(0))[0] - lab(ref.reshape(-1, 3).mean(0))[0]), 1), 'by_surface': out}
 
+def shading(kit_dir=KIT):
+    """Road step 5's measures (plate01_normal_breaks.py), on the scorecard so that every later step re-checks them: per structural
+    piece and the husk mesh, the share of interior edges with a normal break above 40 degrees (the limit is 2%), and how far the
+    shading normal turns along the edges off the real creases (p90, in degrees: the facet measure)."""
+    sys.path.insert(0, HERE); import plate01_normal_breaks as NB
+    rep = NB.check(kit_dir)
+    return {'all_within_the_limit': rep['all_pass'], 'pieces': {k: {'normal_break_above_40_deg_share': r['normal_break_above_40_deg_share'],
+            'normal_turn_off_the_creases_deg_p90': r['real_creases']['normal_turn_off_the_creases_deg_p50_p90_p99'][1]} for k, r in rep['pieces'].items()}}
+
 def scorecard(out=None):
     kit = json.load(open(os.path.join(KIT, 'kit.json'))); leaks = json.load(open(os.path.join(KIT, 'leaks.json'))) if os.path.exists(os.path.join(KIT, 'leaks.json')) else {}
     g = json.load(open(os.path.join(KIT, 'walk_grid.json'))); H = np.array([np.nan if v is None else v for v in g['h']]).reshape(g['ny'], g['nx']); c = g['cell']
@@ -133,7 +142,7 @@ def scorecard(out=None):
           'plan_heights_m': {'bench_NE (plan 0.5)': zone(15, 19.5, 19.5, 21.5), 'R01_lip (plan 0.3)': zone(18.5, 20, 10.5, 12), 'heap_top (plan 1.2)': zone(11, 13, 11, 13)},
           'route': {'walkable_m2': round(float(walk.sum() * c * c), 1), 'reachable_from_heap_m2': round(float(seen.sum() * c * c), 1),
                     'exit_passage_reachable': bool(seen[int(10.8 / c):int(11.6 / c), int(22 / c):int(22.8 / c)].any())},
-          'pieces': pieces, 'floating_props': fl,
+          'pieces': pieces, 'shading': shading(), 'floating_props': fl,
           'engine': {'collision': bool(glob.glob(os.path.join(KIT, 'collision', '*.glb'))), 'lods': bool(glob.glob(os.path.join(KIT, 'lod', '*.glb'))),
                      'uv2_on_every_piece': all(v['uv2'] for k, v in pieces.items() if k != 'P01-DRESSING'), 'navmesh': os.path.exists(os.path.join(KIT, 'navmesh.glb')),
                      'missing_uv_refs': {k: v['missing_uv_refs'] for k, v in pieces.items() if v['missing_uv_refs']}},

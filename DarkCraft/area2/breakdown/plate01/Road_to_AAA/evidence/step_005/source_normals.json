@@ -1,0 +1,401 @@
+{
+ "what": "Road step 5, the note carried from step 3 (\"the exported normals are not the sources' own\"): how the source GLBs' own normals\nare shaded, by the same measures as plate01_normal_breaks.py (normal break, normal turn along an edge, corners facing away),\nmeasured on each source mesh as the generator wrote it, in its own frame (before the kit's fit scales it to metres).\nThe pieces' sources are the ones kit.json names (pieces[...]['source_glb']); the husk's is dressing/husk_tripo.glb.",
+ "sources": {
+  "P01-E": {
+   "triangles": 98184,
+   "vertices": 55779,
+   "positions": 49024,
+   "interior_edges": 147276,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 7418,
+   "seam_edges_with_a_break_above_0.1_deg": 0,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.07,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    10.09,
+    42.04,
+    101.62
+   ],
+   "normal_turn_above_20_deg_share": 0.28278,
+   "dihedral_deg_p50_p90_p99": [
+    10.04,
+    54.32,
+    112.39
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    12.62,
+    44.94,
+    90.24
+   ],
+   "corners_shaded_as_facing_away_share": 0.01014,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_2a5d81bd-5f99-4b1f-a422-dc063b17c9e1.glb",
+   "primitives_in_file": 1
+  },
+  "P01-ROOF": {
+   "triangles": 94662,
+   "vertices": 52191,
+   "positions": 47331,
+   "interior_edges": 141993,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 5396,
+   "seam_edges_with_a_break_above_0.1_deg": 2,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.15,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    8.13,
+    33.81,
+    87.0
+   ],
+   "normal_turn_above_20_deg_share": 0.20837,
+   "dihedral_deg_p50_p90_p99": [
+    5.78,
+    36.94,
+    92.97
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    7.72,
+    34.95,
+    73.21
+   ],
+   "corners_shaded_as_facing_away_share": 0.00304,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_3a6854a6-5403-4494-93fb-f6340a5559c5.glb",
+   "primitives_in_file": 1
+  },
+  "P01-N": {
+   "triangles": 94782,
+   "vertices": 56196,
+   "positions": 47317,
+   "interior_edges": 142173,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 10530,
+   "seam_edges_with_a_break_above_0.1_deg": 2,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.14,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    7.03,
+    37.4,
+    84.1
+   ],
+   "normal_turn_above_20_deg_share": 0.22807,
+   "dihedral_deg_p50_p90_p99": [
+    7.54,
+    46.69,
+    105.45
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    9.68,
+    41.87,
+    82.21
+   ],
+   "corners_shaded_as_facing_away_share": 0.00689,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_3b0506f3-070a-4d14-8bcd-3b0cf1bf264e.glb",
+   "primitives_in_file": 1
+  },
+  "P01-SW": {
+   "triangles": 98768,
+   "vertices": 56289,
+   "positions": 49330,
+   "interior_edges": 148152,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 7464,
+   "seam_edges_with_a_break_above_0.1_deg": 2,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.11,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    9.23,
+    41.47,
+    90.98
+   ],
+   "normal_turn_above_20_deg_share": 0.27222,
+   "dihedral_deg_p50_p90_p99": [
+    11.64,
+    62.18,
+    123.26
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    13.5,
+    49.38,
+    92.61
+   ],
+   "corners_shaded_as_facing_away_share": 0.01155,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_45c1ac0e-faf0-48a4-9d8e-9adb889b7ad0.glb",
+   "primitives_in_file": 1
+  },
+  "P01-W": {
+   "triangles": 95948,
+   "vertices": 58066,
+   "positions": 47810,
+   "interior_edges": 143922,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 11855,
+   "seam_edges_with_a_break_above_0.1_deg": 2,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.24,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    10.39,
+    42.78,
+    111.38
+   ],
+   "normal_turn_above_20_deg_share": 0.28771,
+   "dihedral_deg_p50_p90_p99": [
+    10.61,
+    65.61,
+    123.82
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    13.55,
+    50.33,
+    97.99
+   ],
+   "corners_shaded_as_facing_away_share": 0.01483,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_53cc6803-ea36-4d9a-9042-b501f8fd0aa9.glb",
+   "primitives_in_file": 1
+  },
+  "P01-C": {
+   "triangles": 96996,
+   "vertices": 57937,
+   "positions": 48154,
+   "interior_edges": 145494,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 9307,
+   "seam_edges_with_a_break_above_0.1_deg": 0,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.02,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    15.47,
+    56.9,
+    114.21
+   ],
+   "normal_turn_above_20_deg_share": 0.40576,
+   "dihedral_deg_p50_p90_p99": [
+    15.85,
+    68.51,
+    123.87
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    18.65,
+    54.52,
+    102.11
+   ],
+   "corners_shaded_as_facing_away_share": 0.01814,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_81df0e5e-5d3c-402d-8df6-83dede545d14.glb",
+   "primitives_in_file": 1
+  },
+  "P01-NE": {
+   "triangles": 94726,
+   "vertices": 55622,
+   "positions": 47145,
+   "interior_edges": 142089,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 8791,
+   "seam_edges_with_a_break_above_0.1_deg": 2,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.14,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    9.81,
+    46.22,
+    114.27
+   ],
+   "normal_turn_above_20_deg_share": 0.28744,
+   "dihedral_deg_p50_p90_p99": [
+    10.48,
+    57.23,
+    121.49
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    13.49,
+    47.09,
+    97.07
+   ],
+   "corners_shaded_as_facing_away_share": 0.01317,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_93c4a39c-de0e-4d89-b5f3-5216abf2b4df.glb",
+   "primitives_in_file": 1
+  },
+  "P01-S": {
+   "triangles": 97452,
+   "vertices": 59766,
+   "positions": 48602,
+   "interior_edges": 146178,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 13249,
+   "seam_edges_with_a_break_above_0.1_deg": 2,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.17,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    8.52,
+    39.38,
+    86.01
+   ],
+   "normal_turn_above_20_deg_share": 0.26304,
+   "dihedral_deg_p50_p90_p99": [
+    10.65,
+    70.52,
+    124.09
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    12.07,
+    53.18,
+    94.24
+   ],
+   "corners_shaded_as_facing_away_share": 0.01279,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_9a632cfd-dd67-495d-bc1e-48b99f3d04af.glb",
+   "primitives_in_file": 1
+  },
+  "P01-NW": {
+   "triangles": 95634,
+   "vertices": 55449,
+   "positions": 47737,
+   "interior_edges": 143451,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 8858,
+   "seam_edges_with_a_break_above_0.1_deg": 2,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.12,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    9.61,
+    40.88,
+    91.23
+   ],
+   "normal_turn_above_20_deg_share": 0.27756,
+   "dihedral_deg_p50_p90_p99": [
+    9.97,
+    59.72,
+    115.23
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    12.1,
+    47.09,
+    90.03
+   ],
+   "corners_shaded_as_facing_away_share": 0.01002,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_b7117171-1cc2-4093-bc5d-1679f785bede.glb",
+   "primitives_in_file": 1
+  },
+  "P01-SE": {
+   "triangles": 96690,
+   "vertices": 55611,
+   "positions": 48283,
+   "interior_edges": 145035,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 8264,
+   "seam_edges_with_a_break_above_0.1_deg": 2,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.11,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    8.0,
+    41.09,
+    95.64
+   ],
+   "normal_turn_above_20_deg_share": 0.25502,
+   "dihedral_deg_p50_p90_p99": [
+    9.76,
+    67.02,
+    124.95
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    11.62,
+    52.14,
+    95.99
+   ],
+   "corners_shaded_as_facing_away_share": 0.01424,
+   "tangents": null,
+   "source_glb": "tripo_in/tripo_convert_d6535241-8f4d-49fa-b8e8-54352f8c737a.glb",
+   "primitives_in_file": 1
+  },
+  "P01-FLOOR": {
+   "triangles": 98518,
+   "vertices": 53235,
+   "positions": 49257,
+   "interior_edges": 147777,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 3904,
+   "seam_edges_with_a_break_above_0.1_deg": 0,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.0,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    9.54,
+    55.18,
+    102.55
+   ],
+   "normal_turn_above_20_deg_share": 0.32766,
+   "dihedral_deg_p50_p90_p99": [
+    6.07,
+    52.29,
+    94.88
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    10.25,
+    45.4,
+    78.17
+   ],
+   "corners_shaded_as_facing_away_share": 0.00392,
+   "tangents": null,
+   "source_glb": "floor/P01-FLOOR_tripo.glb",
+   "primitives_in_file": 1
+  },
+  "husk": {
+   "triangles": 28508,
+   "vertices": 17720,
+   "positions": 14162,
+   "interior_edges": 42762,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 3274,
+   "seam_edges_with_a_break_above_0.1_deg": 0,
+   "normal_break_above_1_deg": 0,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_max_deg": 0.0,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    12.5,
+    50.82,
+    117.1
+   ],
+   "normal_turn_above_20_deg_share": 0.3458,
+   "dihedral_deg_p50_p90_p99": [
+    9.64,
+    47.29,
+    99.51
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    10.28,
+    40.71,
+    86.99
+   ],
+   "corners_shaded_as_facing_away_share": 0.00843,
+   "tangents": null,
+   "source_glb": "dressing/husk_tripo.glb",
+   "primitives_in_file": 1
+  }
+ }
+}

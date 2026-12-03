@@ -1,0 +1,856 @@
+{
+ "what": "Road step 5: are the kit's normals the method's, and do the method's other modes reproduce the two exports this step replaced?\n1. recompute_normals.py in mode 'creases' (the shipped method) against every structural piece and the husk: the angle between\n   each GLB vertex's normal and the recomputed normal of every corner that uses it.\n2. Modes 'soft' and 'plain' write copies of the kit's GLBs carrying those modes' normals (into a temporary folder), measured with\n   plate01_normal_breaks.py and compared value by value with the measures of the real exports (normal_breaks_soft_creases.json,\n   normal_breaks_plain_averaging.json). Expected differences: the vertex count and the seam edges (the copies keep the shipped\n   kit's vertices, which are split along its hard creases) and the tangent fields (the copies' tangents are projected, not\n   MikkTSpace's); every other value should match, up to float rounding.\n  python3 normals_recomputed.py [KIT_DIR] [OUT.json]",
+ "kit": "DarkCraft/area2/breakdown/plate01/Map_Pieces/kit",
+ "creases_mode_against_the_kit": {
+  "P01-C": {
+   "vertices": 58750,
+   "crease_edges": 934,
+   "hard_edges": 934,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.0039,
+    0.0048
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "husk": {
+   "vertices": 17720,
+   "crease_edges": 0,
+   "hard_edges": 0,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.004,
+    0.0049
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-E": {
+   "vertices": 58089,
+   "crease_edges": 4644,
+   "hard_edges": 2798,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.0039,
+    0.0048
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-FLOOR": {
+   "vertices": 55668,
+   "crease_edges": 3746,
+   "hard_edges": 2807,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.0038,
+    0.0047
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-N": {
+   "vertices": 58293,
+   "crease_edges": 5145,
+   "hard_edges": 2701,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0023,
+    0.0039,
+    0.0047
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-NE": {
+   "vertices": 57824,
+   "crease_edges": 5218,
+   "hard_edges": 2699,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.0039,
+    0.0047
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-NW": {
+   "vertices": 57653,
+   "crease_edges": 4411,
+   "hard_edges": 2725,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.0039,
+    0.0047
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-ROOF": {
+   "vertices": 54323,
+   "crease_edges": 6754,
+   "hard_edges": 2697,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.0039,
+    0.0047
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-S": {
+   "vertices": 62236,
+   "crease_edges": 3636,
+   "hard_edges": 2777,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0023,
+    0.0039,
+    0.0047
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-SE": {
+   "vertices": 57889,
+   "crease_edges": 5268,
+   "hard_edges": 2755,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.0039,
+    0.0048
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-SW": {
+   "vertices": 58494,
+   "crease_edges": 5539,
+   "hard_edges": 2814,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.0039,
+    0.0048
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  },
+  "P01-W": {
+   "vertices": 60360,
+   "crease_edges": 3852,
+   "hard_edges": 2734,
+   "glb_normal_vs_recomputed_deg_p50_p99_max": [
+    0.0022,
+    0.0039,
+    0.0048
+   ],
+   "vertices_differing_by_more_than_0.1_deg": 0,
+   "vertices_whose_corners_this_mode_shades_apart": 0
+  }
+ },
+ "soft_mode_reproduces_normal_breaks_soft_creases": {
+  "values_compared": 825,
+  "identical": 750,
+  "within_2_percent": 30,
+  "other": 45,
+  "fields_of_the_other_values": [
+   "seam_edges",
+   "tangents/length_error_max",
+   "tangents/tangent_dot_normal_max",
+   "vertices"
+  ],
+  "all_other_values_are_layout_or_tangent_fields": true,
+  "other_values": {
+   "/P01-C/seam_edges": [
+    9322,
+    10125
+   ],
+   "/P01-C/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-C/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-E/seam_edges": [
+    7430,
+    9947
+   ],
+   "/P01-E/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-E/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-E/vertices": [
+    55795,
+    58089
+   ],
+   "/P01-FLOOR/seam_edges": [
+    3931,
+    6635
+   ],
+   "/P01-FLOOR/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-FLOOR/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-FLOOR/vertices": [
+    53266,
+    55668
+   ],
+   "/P01-N/seam_edges": [
+    10550,
+    12805
+   ],
+   "/P01-N/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-N/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-N/vertices": [
+    56223,
+    58293
+   ],
+   "/P01-NE/seam_edges": [
+    8836,
+    11192
+   ],
+   "/P01-NE/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-NE/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-NE/vertices": [
+    55693,
+    57824
+   ],
+   "/P01-NW/seam_edges": [
+    8869,
+    11248
+   ],
+   "/P01-NW/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-NW/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-NW/vertices": [
+    55466,
+    57653
+   ],
+   "/P01-ROOF/seam_edges": [
+    5399,
+    7934
+   ],
+   "/P01-ROOF/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-ROOF/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-ROOF/vertices": [
+    52194,
+    54323
+   ],
+   "/P01-S/seam_edges": [
+    13284,
+    15642
+   ],
+   "/P01-S/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-S/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-S/vertices": [
+    59813,
+    62236
+   ],
+   "/P01-SE/seam_edges": [
+    8307,
+    10748
+   ],
+   "/P01-SE/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-SE/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-SE/vertices": [
+    55672,
+    57889
+   ],
+   "/P01-SW/seam_edges": [
+    7473,
+    9942
+   ],
+   "/P01-SW/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-SW/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-SW/vertices": [
+    56301,
+    58494
+   ],
+   "/P01-W/seam_edges": [
+    11889,
+    14202
+   ],
+   "/P01-W/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-W/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-W/vertices": [
+    58118,
+    60360
+   ]
+  },
+  "fields_of_the_values_within_2_percent": [
+   "0",
+   "1",
+   "2",
+   "count",
+   "normal_turn_above_20_deg_share",
+   "normal_turn_off_the_creases_above_20_deg_share",
+   "vertices"
+  ],
+  "values_within_2_percent": {
+   "/P01-C/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.15875,
+    0.15874
+   ],
+   "/P01-C/vertices": [
+    57961,
+    58750
+   ],
+   "/P01-E/normal_turn_above_20_deg_share": [
+    0.12759,
+    0.1276
+   ],
+   "/P01-E/normal_turn_along_an_edge_deg_p50_p90_p99/2": [
+    70.5,
+    70.49
+   ],
+   "/P01-E/real_creases/normal_turn_across_a_crease_deg_p50_p90/0": [
+    54.63,
+    54.64
+   ],
+   "/P01-E/real_creases/normal_turn_at_the_creases_deg_p50_p90_p99/0": [
+    23.9,
+    23.91
+   ],
+   "/P01-FLOOR/real_creases/normal_turn_off_the_creases_deg_p50_p90_p99/2": [
+    25.21,
+    25.2
+   ],
+   "/P01-FLOOR/real_creases/soft_creases/normal_turn_across_deg_p50_p90/1": [
+    79.75,
+    79.74
+   ],
+   "/P01-N/normal_turn_above_20_deg_share": [
+    0.11351,
+    0.11352
+   ],
+   "/P01-N/normal_turn_along_an_edge_deg_p50_p90_p99/0": [
+    3.63,
+    3.64
+   ],
+   "/P01-N/real_creases/soft_creases/normal_turn_across_deg_p50_p90/0": [
+    48.22,
+    48.21
+   ],
+   "/P01-N/triangles_with_a_corner_facing_away/count": [
+    666,
+    667
+   ],
+   "/P01-N/vertex_normal_vs_its_triangle_deg_p50_p90_p99/2": [
+    77.44,
+    77.45
+   ],
+   "/P01-NE/normal_turn_above_20_deg_share": [
+    0.14127,
+    0.14129
+   ],
+   "/P01-NE/real_creases/hard_creases/normal_turn_across_deg_p50_p90/1": [
+    89.87,
+    89.86
+   ],
+   "/P01-NE/real_creases/normal_turn_at_the_creases_deg_p50_p90_p99/2": [
+    84.9,
+    84.89
+   ],
+   "/P01-NE/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.05428,
+    0.0543
+   ],
+   "/P01-NW/real_creases/normal_turn_at_the_creases_deg_p50_p90_p99/2": [
+    83.69,
+    83.7
+   ],
+   "/P01-ROOF/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.01702,
+    0.01703
+   ],
+   "/P01-S/normal_turn_above_20_deg_share": [
+    0.09276,
+    0.09277
+   ],
+   "/P01-S/real_creases/normal_turn_at_the_creases_deg_p50_p90_p99/1": [
+    50.77,
+    50.78
+   ],
+   "/P01-S/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.02131,
+    0.02133
+   ],
+   "/P01-SE/real_creases/normal_turn_across_a_crease_deg_p50_p90/1": [
+    90.45,
+    90.46
+   ],
+   "/P01-SE/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.02424,
+    0.02425
+   ],
+   "/P01-SE/real_creases/soft_creases/normal_turn_across_deg_p50_p90/0": [
+    41.09,
+    41.1
+   ],
+   "/P01-SE/vertex_normal_vs_its_triangle_deg_p50_p90_p99/1": [
+    54.4,
+    54.41
+   ],
+   "/P01-SW/real_creases/hard_creases/normal_turn_across_deg_p50_p90/0": [
+    49.02,
+    49.01
+   ],
+   "/P01-SW/real_creases/normal_turn_at_the_creases_deg_p50_p90_p99/2": [
+    78.69,
+    78.7
+   ],
+   "/P01-W/normal_turn_along_an_edge_deg_p50_p90_p99/1": [
+    24.28,
+    24.29
+   ],
+   "/P01-W/real_creases/normal_turn_across_a_crease_deg_p50_p90/1": [
+    118.61,
+    118.62
+   ]
+  }
+ },
+ "plain_mode_reproduces_normal_breaks_plain_averaging": {
+  "values_compared": 825,
+  "identical": 737,
+  "within_2_percent": 43,
+  "other": 45,
+  "fields_of_the_other_values": [
+   "seam_edges",
+   "tangents/length_error_max",
+   "tangents/tangent_dot_normal_max",
+   "vertices"
+  ],
+  "all_other_values_are_layout_or_tangent_fields": true,
+  "other_values": {
+   "/P01-C/seam_edges": [
+    9322,
+    10125
+   ],
+   "/P01-C/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-C/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-E/seam_edges": [
+    7430,
+    9947
+   ],
+   "/P01-E/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-E/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-E/vertices": [
+    55795,
+    58089
+   ],
+   "/P01-FLOOR/seam_edges": [
+    3931,
+    6635
+   ],
+   "/P01-FLOOR/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-FLOOR/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-FLOOR/vertices": [
+    53266,
+    55668
+   ],
+   "/P01-N/seam_edges": [
+    10550,
+    12805
+   ],
+   "/P01-N/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-N/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-N/vertices": [
+    56223,
+    58293
+   ],
+   "/P01-NE/seam_edges": [
+    8836,
+    11192
+   ],
+   "/P01-NE/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-NE/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-NE/vertices": [
+    55693,
+    57824
+   ],
+   "/P01-NW/seam_edges": [
+    8869,
+    11248
+   ],
+   "/P01-NW/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-NW/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-NW/vertices": [
+    55466,
+    57653
+   ],
+   "/P01-ROOF/seam_edges": [
+    5399,
+    7934
+   ],
+   "/P01-ROOF/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-ROOF/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-ROOF/vertices": [
+    52194,
+    54323
+   ],
+   "/P01-S/seam_edges": [
+    13284,
+    15642
+   ],
+   "/P01-S/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-S/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-S/vertices": [
+    59813,
+    62236
+   ],
+   "/P01-SE/seam_edges": [
+    8307,
+    10748
+   ],
+   "/P01-SE/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-SE/tangents/tangent_dot_normal_max": [
+    0.00013,
+    0.0
+   ],
+   "/P01-SE/vertices": [
+    55672,
+    57889
+   ],
+   "/P01-SW/seam_edges": [
+    7473,
+    9942
+   ],
+   "/P01-SW/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-SW/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-SW/vertices": [
+    56301,
+    58494
+   ],
+   "/P01-W/seam_edges": [
+    11889,
+    14202
+   ],
+   "/P01-W/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/P01-W/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
+   ],
+   "/P01-W/vertices": [
+    58118,
+    60360
+   ]
+  },
+  "fields_of_the_values_within_2_percent": [
+   "0",
+   "1",
+   "2",
+   "count",
+   "median_area_vs_all_triangles_median",
+   "normal_turn_above_20_deg_share",
+   "normal_turn_off_the_creases_above_20_deg_share",
+   "share_of_the_surface_area",
+   "vertices"
+  ],
+  "values_within_2_percent": {
+   "/P01-C/normal_turn_above_20_deg_share": [
+    0.16539,
+    0.16538
+   ],
+   "/P01-C/normal_turn_along_an_edge_deg_p50_p90_p99/0": [
+    7.41,
+    7.4
+   ],
+   "/P01-C/normal_turn_along_an_edge_deg_p50_p90_p99/1": [
+    25.17,
+    25.18
+   ],
+   "/P01-C/real_creases/hard_creases/normal_turn_across_deg_p50_p90/1": [
+    60.6,
+    60.61
+   ],
+   "/P01-C/real_creases/normal_turn_across_a_crease_deg_p50_p90/1": [
+    60.6,
+    60.61
+   ],
+   "/P01-C/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.16079,
+    0.16078
+   ],
+   "/P01-C/vertex_normal_vs_its_triangle_deg_p50_p90_p99/2": [
+    104.35,
+    104.36
+   ],
+   "/P01-C/vertices": [
+    57961,
+    58750
+   ],
+   "/P01-E/real_creases/normal_turn_across_a_crease_deg_p50_p90/1": [
+    48.87,
+    48.86
+   ],
+   "/P01-E/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.05979,
+    0.05977
+   ],
+   "/P01-E/real_creases/soft_creases/normal_turn_across_deg_p50_p90/1": [
+    50.91,
+    50.92
+   ],
+   "/P01-FLOOR/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.03614,
+    0.03615
+   ],
+   "/P01-N/real_creases/normal_turn_across_a_crease_deg_p50_p90/1": [
+    44.58,
+    44.59
+   ],
+   "/P01-N/real_creases/soft_creases/normal_turn_across_deg_p50_p90/0": [
+    22.45,
+    22.44
+   ],
+   "/P01-N/triangles_with_a_corner_facing_away/count": [
+    558,
+    557
+   ],
+   "/P01-N/triangles_with_a_corner_facing_away/median_area_vs_all_triangles_median": [
+    0.479,
+    0.478
+   ],
+   "/P01-N/triangles_with_a_corner_facing_away/share_of_the_surface_area": [
+    0.00249,
+    0.00248
+   ],
+   "/P01-NE/normal_turn_above_20_deg_share": [
+    0.08064,
+    0.08066
+   ],
+   "/P01-NE/real_creases/normal_turn_across_a_crease_deg_p50_p90/0": [
+    17.79,
+    17.78
+   ],
+   "/P01-NE/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.05837,
+    0.05838
+   ],
+   "/P01-NW/normal_turn_above_20_deg_share": [
+    0.06454,
+    0.06453
+   ],
+   "/P01-NW/real_creases/hard_creases/normal_turn_across_deg_p50_p90/1": [
+    50.72,
+    50.71
+   ],
+   "/P01-NW/real_creases/normal_turn_across_a_crease_deg_p50_p90/0": [
+    25.29,
+    25.3
+   ],
+   "/P01-NW/real_creases/normal_turn_at_the_creases_deg_p50_p90_p99/2": [
+    37.41,
+    37.4
+   ],
+   "/P01-NW/real_creases/normal_turn_off_the_creases_above_20_deg_share": [
+    0.03669,
+    0.03668
+   ],
+   "/P01-NW/vertex_normal_vs_its_triangle_deg_p50_p90_p99/1": [
+    51.61,
+    51.62
+   ],
+   "/P01-ROOF/normal_turn_above_20_deg_share": [
+    0.05292,
+    0.0529
+   ],
+   "/P01-ROOF/real_creases/hard_creases/normal_turn_across_deg_p50_p90/0": [
+    22.4,
+    22.39
+   ],
+   "/P01-ROOF/real_creases/normal_turn_across_a_crease_deg_p50_p90/0": [
+    18.95,
+    18.96
+   ],
+   "/P01-ROOF/real_creases/normal_turn_across_a_crease_deg_p50_p90/1": [
+    46.98,
+    46.97
+   ],
+   "/P01-ROOF/real_creases/normal_turn_at_the_creases_deg_p50_p90_p99/2": [
+    37.75,
+    37.76
+   ],
+   "/P01-ROOF/real_creases/normal_turn_off_the_creases_deg_p50_p90_p99/2": [
+    24.95,
+    24.94
+   ],
+   "/P01-ROOF/real_creases/soft_creases/normal_turn_across_deg_p50_p90/1": [
+    42.45,
+    42.44
+   ],
+   "/P01-S/normal_turn_above_20_deg_share": [
+    0.04723,
+    0.04722
+   ],
+   "/P01-S/normal_turn_along_an_edge_deg_p50_p90_p99/2": [
+    29.93,
+    29.94
+   ],
+   "/P01-S/real_creases/normal_turn_at_the_creases_deg_p50_p90_p99/0": [
+    10.12,
+    10.13
+   ],
+   "/P01-S/vertex_normal_vs_its_triangle_deg_p50_p90_p99/1": [
+    55.34,
+    55.35
+   ],
+   "/P01-SE/normal_turn_above_20_deg_share": [
+    0.06016,
+    0.06017
+   ],
+   "/P01-SE/real_creases/normal_turn_at_the_creases_deg_p50_p90_p99/1": [
+    25.4,
+    25.39
+   ],
+   "/P01-SE/real_creases/soft_creases/normal_turn_across_deg_p50_p90/1": [
+    44.59,
+    44.6
+   ],
+   "/P01-SW/normal_turn_above_20_deg_share": [
+    0.06127,
+    0.06128
+   ],
+   "/P01-SW/real_creases/soft_creases/normal_turn_across_deg_p50_p90/1": [
+    46.87,
+    46.88
+   ],
+   "/P01-W/normal_turn_along_an_edge_deg_p50_p90_p99/2": [
+    37.09,
+    37.08
+   ]
+  }
+ }
+}

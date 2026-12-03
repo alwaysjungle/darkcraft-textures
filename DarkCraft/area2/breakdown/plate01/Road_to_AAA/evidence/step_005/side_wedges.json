@@ -1,0 +1,283 @@
+{
+ "what": "Road step 5: the fix after the eighth export. Export 8 had the same hard edges as the kit now, but a hard crease's side normals\n(the wedges of a position the hard edges split) were averaged along the crease with whatever wedge the crease edge led to, also\nthe one shared normal of a crease position left whole (a hard line's ends): that normal is both sides' mean, so the side in shadow\nwas turned toward the lit side again (C18: the bright wedge under the boulder). Now a side wedge takes nothing from such a normal.\nBoth rules are run here on the kit's own geometry (plate01_creases.shade; export 8's rule by calling its smooth without `keep`),\nper structural piece and the husk:\n  side_wedges                          wedges of split positions (hard crease sides)\n  side_wedges_turned_over_20_deg       of them, turned more than 20 degrees away from their own faces' angle-weighted mean by the averaging\n  big_triangle_corners_over_45_deg     corners of triangles over 100 cm2 whose normal is more than 45 degrees from their own triangle's\n                                       plane, at side wedges (where the bright or dark wedge shows), and at all wedges; of those, how\n                                       many are off the creases, and how many were already that far with each wedge's own faces'\n                                       angle-weighted mean (before the averaging)\n  corners_changed                      corners whose normal differs by more than 0.01 degrees between the rules; off_the_creases: of\n                                       them, corners at positions on no crease (expected 0: the rule touches crease wedges only)\nand the wedge under C18's boulder (P01-W, the position at plan x 3.04, y 8.54, z 1.67: the dark side of the 82-degree hard crease there).",
+ "kit": "DarkCraft/area2/breakdown/plate01/Map_Pieces/kit",
+ "pieces": {
+  "P01-C": {
+   "export_8": {
+    "side_wedges": 1675,
+    "side_wedges_turned_over_20_deg": 118,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 0,
+    "big_triangle_corners_over_45_deg": 0,
+    "of_those_off_the_creases": 0,
+    "of_those_already_over_45_deg_before_the_averaging": 0
+   },
+   "now": {
+    "side_wedges": 1675,
+    "side_wedges_turned_over_20_deg": 61,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 0,
+    "big_triangle_corners_over_45_deg": 0,
+    "of_those_off_the_creases": 0,
+    "of_those_already_over_45_deg_before_the_averaging": 0
+   },
+   "corners_changed": 3543,
+   "corners_changed_off_the_creases": 0,
+   "corners": 290988
+  },
+  "husk": {
+   "export_8": {
+    "side_wedges": 0,
+    "side_wedges_turned_over_20_deg": 0,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 0,
+    "big_triangle_corners_over_45_deg": 0,
+    "of_those_off_the_creases": 0,
+    "of_those_already_over_45_deg_before_the_averaging": 0
+   },
+   "now": {
+    "side_wedges": 0,
+    "side_wedges_turned_over_20_deg": 0,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 0,
+    "big_triangle_corners_over_45_deg": 0,
+    "of_those_off_the_creases": 0,
+    "of_those_already_over_45_deg_before_the_averaging": 0
+   },
+   "corners_changed": 0,
+   "corners_changed_off_the_creases": 0,
+   "corners": 85524
+  },
+  "P01-E": {
+   "export_8": {
+    "side_wedges": 4533,
+    "side_wedges_turned_over_20_deg": 1027,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 4,
+    "big_triangle_corners_over_45_deg": 97,
+    "of_those_off_the_creases": 84,
+    "of_those_already_over_45_deg_before_the_averaging": 29
+   },
+   "now": {
+    "side_wedges": 4533,
+    "side_wedges_turned_over_20_deg": 145,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 0,
+    "big_triangle_corners_over_45_deg": 96,
+    "of_those_off_the_creases": 84,
+    "of_those_already_over_45_deg_before_the_averaging": 29
+   },
+   "corners_changed": 15364,
+   "corners_changed_off_the_creases": 0,
+   "corners": 294552
+  },
+  "P01-FLOOR": {
+   "export_8": {
+    "side_wedges": 4641,
+    "side_wedges_turned_over_20_deg": 915,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 7,
+    "big_triangle_corners_over_45_deg": 62,
+    "of_those_off_the_creases": 26,
+    "of_those_already_over_45_deg_before_the_averaging": 27
+   },
+   "now": {
+    "side_wedges": 4641,
+    "side_wedges_turned_over_20_deg": 207,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 0,
+    "big_triangle_corners_over_45_deg": 55,
+    "of_those_off_the_creases": 26,
+    "of_those_already_over_45_deg_before_the_averaging": 27
+   },
+   "corners_changed": 14154,
+   "corners_changed_off_the_creases": 0,
+   "corners": 295554
+  },
+  "P01-N": {
+   "export_8": {
+    "side_wedges": 4403,
+    "side_wedges_turned_over_20_deg": 972,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 1,
+    "big_triangle_corners_over_45_deg": 21,
+    "of_those_off_the_creases": 16,
+    "of_those_already_over_45_deg_before_the_averaging": 9
+   },
+   "now": {
+    "side_wedges": 4403,
+    "side_wedges_turned_over_20_deg": 139,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 0,
+    "big_triangle_corners_over_45_deg": 20,
+    "of_those_off_the_creases": 16,
+    "of_those_already_over_45_deg_before_the_averaging": 9
+   },
+   "corners_changed": 13667,
+   "corners_changed_off_the_creases": 0,
+   "corners": 284346
+  },
+  "P01-NE": {
+   "export_8": {
+    "side_wedges": 4185,
+    "side_wedges_turned_over_20_deg": 989,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 15,
+    "big_triangle_corners_over_45_deg": 213,
+    "of_those_off_the_creases": 156,
+    "of_those_already_over_45_deg_before_the_averaging": 93
+   },
+   "now": {
+    "side_wedges": 4185,
+    "side_wedges_turned_over_20_deg": 136,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 13,
+    "big_triangle_corners_over_45_deg": 219,
+    "of_those_off_the_creases": 156,
+    "of_those_already_over_45_deg_before_the_averaging": 94
+   },
+   "corners_changed": 16546,
+   "corners_changed_off_the_creases": 0,
+   "corners": 284178
+  },
+  "P01-NW": {
+   "export_8": {
+    "side_wedges": 4422,
+    "side_wedges_turned_over_20_deg": 1030,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 14,
+    "big_triangle_corners_over_45_deg": 370,
+    "of_those_off_the_creases": 305,
+    "of_those_already_over_45_deg_before_the_averaging": 163
+   },
+   "now": {
+    "side_wedges": 4422,
+    "side_wedges_turned_over_20_deg": 183,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 7,
+    "big_triangle_corners_over_45_deg": 374,
+    "of_those_off_the_creases": 305,
+    "of_those_already_over_45_deg_before_the_averaging": 161
+   },
+   "corners_changed": 14612,
+   "corners_changed_off_the_creases": 0,
+   "corners": 286902
+  },
+  "P01-ROOF": {
+   "export_8": {
+    "side_wedges": 4207,
+    "side_wedges_turned_over_20_deg": 1215,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 46,
+    "big_triangle_corners_over_45_deg": 418,
+    "of_those_off_the_creases": 231,
+    "of_those_already_over_45_deg_before_the_averaging": 162
+   },
+   "now": {
+    "side_wedges": 4207,
+    "side_wedges_turned_over_20_deg": 103,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 2,
+    "big_triangle_corners_over_45_deg": 382,
+    "of_those_off_the_creases": 231,
+    "of_those_already_over_45_deg_before_the_averaging": 159
+   },
+   "corners_changed": 14515,
+   "corners_changed_off_the_creases": 0,
+   "corners": 283986
+  },
+  "P01-S": {
+   "export_8": {
+    "side_wedges": 4839,
+    "side_wedges_turned_over_20_deg": 769,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 21,
+    "big_triangle_corners_over_45_deg": 233,
+    "of_those_off_the_creases": 166,
+    "of_those_already_over_45_deg_before_the_averaging": 96
+   },
+   "now": {
+    "side_wedges": 4839,
+    "side_wedges_turned_over_20_deg": 255,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 22,
+    "big_triangle_corners_over_45_deg": 239,
+    "of_those_off_the_creases": 166,
+    "of_those_already_over_45_deg_before_the_averaging": 96
+   },
+   "corners_changed": 11398,
+   "corners_changed_off_the_creases": 0,
+   "corners": 292356
+  },
+  "P01-SE": {
+   "export_8": {
+    "side_wedges": 4283,
+    "side_wedges_turned_over_20_deg": 1364,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 31,
+    "big_triangle_corners_over_45_deg": 675,
+    "of_those_off_the_creases": 514,
+    "of_those_already_over_45_deg_before_the_averaging": 305
+   },
+   "now": {
+    "side_wedges": 4283,
+    "side_wedges_turned_over_20_deg": 172,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 9,
+    "big_triangle_corners_over_45_deg": 669,
+    "of_those_off_the_creases": 514,
+    "of_those_already_over_45_deg_before_the_averaging": 302
+   },
+   "corners_changed": 16882,
+   "corners_changed_off_the_creases": 0,
+   "corners": 290070
+  },
+  "P01-SW": {
+   "export_8": {
+    "side_wedges": 4281,
+    "side_wedges_turned_over_20_deg": 1301,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 28,
+    "big_triangle_corners_over_45_deg": 502,
+    "of_those_off_the_creases": 381,
+    "of_those_already_over_45_deg_before_the_averaging": 179
+   },
+   "now": {
+    "side_wedges": 4281,
+    "side_wedges_turned_over_20_deg": 137,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 7,
+    "big_triangle_corners_over_45_deg": 498,
+    "of_those_off_the_creases": 381,
+    "of_those_already_over_45_deg_before_the_averaging": 176
+   },
+   "corners_changed": 18057,
+   "corners_changed_off_the_creases": 0,
+   "corners": 296304
+  },
+  "P01-W": {
+   "export_8": {
+    "side_wedges": 4623,
+    "side_wedges_turned_over_20_deg": 852,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 15,
+    "big_triangle_corners_over_45_deg": 316,
+    "of_those_off_the_creases": 254,
+    "of_those_already_over_45_deg_before_the_averaging": 157
+   },
+   "now": {
+    "side_wedges": 4623,
+    "side_wedges_turned_over_20_deg": 130,
+    "big_triangle_corners_over_45_deg_at_side_wedges": 10,
+    "big_triangle_corners_over_45_deg": 312,
+    "of_those_off_the_creases": 254,
+    "of_those_already_over_45_deg_before_the_averaging": 155
+   },
+   "corners_changed": 12701,
+   "corners_changed_off_the_creases": 0,
+   "corners": 287844
+  }
+ },
+ "c18_wedge_under_the_boulder": {
+  "position_in_the_glb_frame_m": [
+   -1.193,
+   3.95,
+   3.301
+  ],
+  "its_two_largest_triangles_cm2": [
+   255.7,
+   128.5
+  ],
+  "export_8": {
+   "angle_to_those_triangles_deg": [
+    42.9,
+    42.8
+   ],
+   "turned_by_the_averaging_deg": 35.9
+  },
+  "now": {
+   "angle_to_those_triangles_deg": [
+    7.1,
+    6.9
+   ],
+   "turned_by_the_averaging_deg": 0.0
+  }
+ }
+}

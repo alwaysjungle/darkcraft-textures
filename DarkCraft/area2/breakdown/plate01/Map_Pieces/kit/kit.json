@@ -35,11 +35,651 @@
   "y": 12.16
  },
  "plate_camera_void_share": 0.003,
+ "shading_normals": {
+  "P01-E": {
+   "positions": 49024,
+   "vertices": 55779,
+   "wedges": 51326,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 147276,
+    "candidate_edges_above_40_deg": 22292,
+    "crease_lines": 552,
+    "crease_edges": 4644,
+    "crease_edge_share": 0.0315,
+    "crease_length_m": 397.2,
+    "crease_line_length_m_p50_max": [
+     0.62,
+     3.03
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2798,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     52.0,
+     78.7
+    ],
+    "soft_edges": 1846,
+    "soft_dihedral_deg_p50_p90": [
+     67.9,
+     99.0
+    ],
+    "positions_split": 2231,
+    "crease_shading_error_removed_share": 0.794
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    4.75,
+    65.82
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00258,
+    "smoothed": 0.00513,
+    "exported": 0.00513
+   },
+   "wedges_with_a_corner_facing_away": 986,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-ROOF": {
+   "positions": 47331,
+   "vertices": 52191,
+   "wedges": 49483,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 141993,
+    "candidate_edges_above_40_deg": 11875,
+    "crease_lines": 781,
+    "crease_edges": 6754,
+    "crease_edge_share": 0.0476,
+    "crease_length_m": 949.9,
+    "crease_line_length_m_p50_max": [
+     0.81,
+     8.96
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2697,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     51.7,
+     87.2
+    ],
+    "soft_edges": 4057,
+    "soft_dihedral_deg_p50_p90": [
+     63.1,
+     103.9
+    ],
+    "positions_split": 2055,
+    "crease_shading_error_removed_share": 0.633
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    4.05,
+    62.4
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00115,
+    "smoothed": 0.00241,
+    "exported": 0.00241
+   },
+   "wedges_with_a_corner_facing_away": 499,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-N": {
+   "positions": 47317,
+   "vertices": 56196,
+   "wedges": 49551,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 142173,
+    "candidate_edges_above_40_deg": 17723,
+    "crease_lines": 447,
+    "crease_edges": 5145,
+    "crease_edge_share": 0.0362,
+    "crease_length_m": 353.8,
+    "crease_line_length_m_p50_max": [
+     0.63,
+     7.83
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2701,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     52.7,
+     79.3
+    ],
+    "soft_edges": 2444,
+    "soft_dihedral_deg_p50_p90": [
+     74.4,
+     101.5
+    ],
+    "positions_split": 2169,
+    "crease_shading_error_removed_share": 0.758
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    3.5,
+    62.35
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00231,
+    "smoothed": 0.00411,
+    "exported": 0.00411
+   },
+   "wedges_with_a_corner_facing_away": 695,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-SW": {
+   "positions": 49330,
+   "vertices": 56289,
+   "wedges": 51522,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 148152,
+    "candidate_edges_above_40_deg": 27452,
+    "crease_lines": 848,
+    "crease_edges": 5539,
+    "crease_edge_share": 0.0374,
+    "crease_length_m": 633.5,
+    "crease_line_length_m_p50_max": [
+     0.6,
+     3.93
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2814,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     46.8,
+     74.9
+    ],
+    "soft_edges": 2725,
+    "soft_dihedral_deg_p50_p90": [
+     64.2,
+     101.0
+    ],
+    "positions_split": 2089,
+    "crease_shading_error_removed_share": 0.721
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    3.96,
+    59.45
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00362,
+    "smoothed": 0.00599,
+    "exported": 0.00599
+   },
+   "wedges_with_a_corner_facing_away": 1327,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-W": {
+   "positions": 47810,
+   "vertices": 58066,
+   "wedges": 50152,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 143922,
+    "candidate_edges_above_40_deg": 27398,
+    "crease_lines": 489,
+    "crease_edges": 3852,
+    "crease_edge_share": 0.0268,
+    "crease_length_m": 386.2,
+    "crease_line_length_m_p50_max": [
+     0.6,
+     3.83
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2734,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     51.2,
+     81.6
+    ],
+    "soft_edges": 1118,
+    "soft_dihedral_deg_p50_p90": [
+     60.4,
+     96.7
+    ],
+    "positions_split": 2281,
+    "crease_shading_error_removed_share": 0.884
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    3.85,
+    55.02
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00638,
+    "smoothed": 0.01193,
+    "exported": 0.01193
+   },
+   "wedges_with_a_corner_facing_away": 2282,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-C": {
+   "positions": 48154,
+   "vertices": 57937,
+   "wedges": 48993,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 145494,
+    "candidate_edges_above_40_deg": 36230,
+    "crease_lines": 97,
+    "crease_edges": 934,
+    "crease_edge_share": 0.0064,
+    "crease_length_m": 52.4,
+    "crease_line_length_m_p50_max": [
+     0.5,
+     0.94
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 934,
+    "hard_edge_share": 0.0064,
+    "hard_dihedral_deg_p10_p50": [
+     44.6,
+     61.0
+    ],
+    "soft_edges": 0,
+    "soft_dihedral_deg_p50_p90": null,
+    "positions_split": 836,
+    "crease_shading_error_removed_share": 1.0
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    7.32,
+    51.77
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00935,
+    "smoothed": 0.02303,
+    "exported": 0.02303
+   },
+   "wedges_with_a_corner_facing_away": 4130,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-NE": {
+   "positions": 47145,
+   "vertices": 55622,
+   "wedges": 49260,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 142089,
+    "candidate_edges_above_40_deg": 24776,
+    "crease_lines": 715,
+    "crease_edges": 5218,
+    "crease_edge_share": 0.0367,
+    "crease_length_m": 549.0,
+    "crease_line_length_m_p50_max": [
+     0.57,
+     12.15
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2699,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     47.5,
+     66.4
+    ],
+    "soft_edges": 2519,
+    "soft_dihedral_deg_p50_p90": [
+     66.4,
+     104.7
+    ],
+    "positions_split": 2070,
+    "crease_shading_error_removed_share": 0.762
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    4.28,
+    59.28
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00681,
+    "smoothed": 0.01156,
+    "exported": 0.01156
+   },
+   "wedges_with_a_corner_facing_away": 1865,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-S": {
+   "positions": 48602,
+   "vertices": 59766,
+   "wedges": 51076,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 146178,
+    "candidate_edges_above_40_deg": 29119,
+    "crease_lines": 502,
+    "crease_edges": 3636,
+    "crease_edge_share": 0.0249,
+    "crease_length_m": 413.8,
+    "crease_line_length_m_p50_max": [
+     0.61,
+     6.06
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2777,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     49.0,
+     77.8
+    ],
+    "soft_edges": 859,
+    "soft_dihedral_deg_p50_p90": [
+     66.3,
+     102.6
+    ],
+    "positions_split": 2365,
+    "crease_shading_error_removed_share": 0.932
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    2.91,
+    49.05
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00646,
+    "smoothed": 0.01248,
+    "exported": 0.01248
+   },
+   "wedges_with_a_corner_facing_away": 2681,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-NW": {
+   "positions": 47737,
+   "vertices": 55449,
+   "wedges": 49985,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 143451,
+    "candidate_edges_above_40_deg": 24886,
+    "crease_lines": 621,
+    "crease_edges": 4411,
+    "crease_edge_share": 0.0307,
+    "crease_length_m": 480.1,
+    "crease_line_length_m_p50_max": [
+     0.59,
+     9.64
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2725,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     50.3,
+     77.9
+    ],
+    "soft_edges": 1686,
+    "soft_dihedral_deg_p50_p90": [
+     62.4,
+     96.8
+    ],
+    "positions_split": 2174,
+    "crease_shading_error_removed_share": 0.812
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    4.19,
+    55.62
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00411,
+    "smoothed": 0.00799,
+    "exported": 0.00799
+   },
+   "wedges_with_a_corner_facing_away": 1634,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-SE": {
+   "positions": 48283,
+   "vertices": 55611,
+   "wedges": 50465,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 145035,
+    "candidate_edges_above_40_deg": 29282,
+    "crease_lines": 829,
+    "crease_edges": 5268,
+    "crease_edge_share": 0.0363,
+    "crease_length_m": 640.9,
+    "crease_line_length_m_p50_max": [
+     0.6,
+     8.68
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2755,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     51.0,
+     85.1
+    ],
+    "soft_edges": 2513,
+    "soft_dihedral_deg_p50_p90": [
+     64.4,
+     99.8
+    ],
+    "positions_split": 2101,
+    "crease_shading_error_removed_share": 0.747
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    3.07,
+    61.72
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00549,
+    "smoothed": 0.00987,
+    "exported": 0.00987
+   },
+   "wedges_with_a_corner_facing_away": 2141,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "P01-FLOOR": {
+   "positions": 49257,
+   "vertices": 53235,
+   "wedges": 51605,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 147777,
+    "candidate_edges_above_40_deg": 11024,
+    "crease_lines": 465,
+    "crease_edges": 3746,
+    "crease_edge_share": 0.0253,
+    "crease_length_m": 401.2,
+    "crease_line_length_m_p50_max": [
+     0.61,
+     7.77
+    ],
+    "hard_share_limit": 0.019,
+    "hard_edges": 2807,
+    "hard_edge_share": 0.019,
+    "hard_dihedral_deg_p10_p50": [
+     47.3,
+     78.3
+    ],
+    "soft_edges": 939,
+    "soft_dihedral_deg_p50_p90": [
+     60.8,
+     96.7
+    ],
+    "positions_split": 2293,
+    "crease_shading_error_removed_share": 0.923
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    2.91,
+    60.3
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00158,
+    "smoothed": 0.00769,
+    "exported": 0.00769
+   },
+   "wedges_with_a_corner_facing_away": 1472,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "husk": {
+   "positions": 14162,
+   "vertices": 17720,
+   "wedges": 14162,
+   "passes": 2,
+   "creases": {
+    "interior_edges": 42762,
+    "candidate_edges_above_40_deg": 5729,
+    "crease_lines": 0,
+    "crease_edges": 0,
+    "crease_edge_share": 0.0,
+    "crease_length_m": 0.0,
+    "crease_line_length_m_p50_max": null,
+    "hard_share_limit": 0.019,
+    "hard_edges": 0,
+    "hard_edge_share": 0.0,
+    "hard_dihedral_deg_p10_p50": null,
+    "soft_edges": 0,
+    "soft_dihedral_deg_p50_p90": null,
+    "positions_split": 0,
+    "crease_shading_error_removed_share": null
+   },
+   "normal_turn_along_a_triangle_side_deg_p50_p99": [
+    9.13,
+    67.47
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00399,
+    "smoothed": 0.00924,
+    "exported": 0.00924
+   },
+   "wedges_with_a_corner_facing_away": 483,
+   "guard": "off",
+   "wedges_moved_by_the_guard": 0,
+   "wedges_no_single_normal_can_face_all_their_triangles": 0
+  }
+ },
+ "tangents_made_perpendicular": {
+  "P01-E": {
+   "primitives_with_tangents": 1,
+   "vertices": 58089,
+   "not_perpendicular": 17,
+   "of_them_on_triangles_all_with_zero_uv_area": 17,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.92478,
+   "max_abs_dot_after": 0.00014
+  },
+  "P01-ROOF": {
+   "primitives_with_tangents": 1,
+   "vertices": 54323,
+   "not_perpendicular": 1,
+   "of_them_on_triangles_all_with_zero_uv_area": 1,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.2485,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-N": {
+   "primitives_with_tangents": 1,
+   "vertices": 58293,
+   "not_perpendicular": 15,
+   "of_them_on_triangles_all_with_zero_uv_area": 15,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.6246,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-SW": {
+   "primitives_with_tangents": 1,
+   "vertices": 58494,
+   "not_perpendicular": 19,
+   "of_them_on_triangles_all_with_zero_uv_area": 19,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.73119,
+   "max_abs_dot_after": 0.00014
+  },
+  "P01-W": {
+   "primitives_with_tangents": 1,
+   "vertices": 60360,
+   "not_perpendicular": 20,
+   "of_them_on_triangles_all_with_zero_uv_area": 20,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.99417,
+   "max_abs_dot_after": 0.00014
+  },
+  "P01-C": {
+   "primitives_with_tangents": 1,
+   "vertices": 58750,
+   "not_perpendicular": 7,
+   "of_them_on_triangles_all_with_zero_uv_area": 7,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.50639,
+   "max_abs_dot_after": 0.00014
+  },
+  "P01-NE": {
+   "primitives_with_tangents": 1,
+   "vertices": 57824,
+   "not_perpendicular": 35,
+   "of_them_on_triangles_all_with_zero_uv_area": 35,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.92326,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-S": {
+   "primitives_with_tangents": 1,
+   "vertices": 62236,
+   "not_perpendicular": 11,
+   "of_them_on_triangles_all_with_zero_uv_area": 11,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.99923,
+   "max_abs_dot_after": 0.00014
+  },
+  "P01-NW": {
+   "primitives_with_tangents": 1,
+   "vertices": 57653,
+   "not_perpendicular": 5,
+   "of_them_on_triangles_all_with_zero_uv_area": 5,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.66579,
+   "max_abs_dot_after": 0.00014
+  },
+  "P01-SE": {
+   "primitives_with_tangents": 1,
+   "vertices": 57889,
+   "not_perpendicular": 14,
+   "of_them_on_triangles_all_with_zero_uv_area": 14,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.99294,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-FLOOR": {
+   "primitives_with_tangents": 1,
+   "vertices": 55668,
+   "not_perpendicular": 2,
+   "of_them_on_triangles_all_with_zero_uv_area": 2,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.50152,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-DRESSING": {
+   "primitives_with_tangents": 15,
+   "vertices": 21368,
+   "not_perpendicular": 0,
+   "of_them_on_triangles_all_with_zero_uv_area": 0,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.00014,
+   "max_abs_dot_after": 0.00014
+  }
+ },
  "pieces": {
   "P01-E": {
    "glb": "kit/P01-E.glb",
    "tris": 98184,
-   "mb": 3.38,
+   "mb": 4.35,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
    "rotation_deg": 179.9,
@@ -88,7 +728,7 @@
   "P01-ROOF": {
    "glb": "kit/P01-ROOF.glb",
    "tris": 94662,
-   "mb": 3.19,
+   "mb": 4.11,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
    "rotation_deg": 123.12,
@@ -222,7 +862,7 @@
   "P01-N": {
    "glb": "kit/P01-N.glb",
    "tris": 94782,
-   "mb": 3.35,
+   "mb": 4.26,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 3,
    "rotation_deg": 270.0,
@@ -271,7 +911,7 @@
   "P01-SW": {
    "glb": "kit/P01-SW.glb",
    "tris": 98768,
-   "mb": 3.52,
+   "mb": 4.49,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 3,
    "rotation_deg": 359.98,
@@ -320,7 +960,7 @@
   "P01-W": {
    "glb": "kit/P01-W.glb",
    "tris": 95948,
-   "mb": 3.79,
+   "mb": 4.72,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 2,
    "rotation_deg": 269.28,
@@ -369,7 +1009,7 @@
   "P01-C": {
    "glb": "kit/P01-C.glb",
    "tris": 96996,
-   "mb": 4.18,
+   "mb": 5.14,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 0,
    "rotation_deg": 0.01,
@@ -417,7 +1057,7 @@
   "P01-NE": {
    "glb": "kit/P01-NE.glb",
    "tris": 94726,
-   "mb": 3.5,
+   "mb": 4.47,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 2,
    "rotation_deg": 180.06,
@@ -466,7 +1106,7 @@
   "P01-S": {
    "glb": "kit/P01-S.glb",
    "tris": 97452,
-   "mb": 3.75,
+   "mb": 4.68,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 1,
    "rotation_deg": 90.03,
@@ -515,7 +1155,7 @@
   "P01-NW": {
    "glb": "kit/P01-NW.glb",
    "tris": 95634,
-   "mb": 3.43,
+   "mb": 4.36,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 3,
    "rotation_deg": 270.24,
@@ -564,7 +1204,7 @@
   "P01-SE": {
    "glb": "kit/P01-SE.glb",
    "tris": 96690,
-   "mb": 3.37,
+   "mb": 4.32,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "quarter_turns": 0,
    "rotation_deg": 89.94,
@@ -612,7 +1252,7 @@
   "P01-FLOOR": {
    "glb": "kit/P01-FLOOR.glb",
    "tris": 98518,
-   "mb": 12.59,
+   "mb": 13.56,
    "placed_at_origin_of": "plan (x east, y north, floor z 0 = plan -60)",
    "source_glb": "floor/P01-FLOOR_tripo.glb",
    "tris_in": 98518,
@@ -635,7 +1275,7 @@
   },
   "P01-DRESSING": {
    "glb": "kit/P01-DRESSING.glb",
-   "mb": 15.59,
+   "mb": 15.93,
    "groups": {
     "W1": {
      "objects": 30,

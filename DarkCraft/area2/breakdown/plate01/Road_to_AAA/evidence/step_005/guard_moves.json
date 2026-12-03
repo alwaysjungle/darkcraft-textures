@@ -1,0 +1,137 @@
+{
+ "what": "Road step 5: what the facing-away guard (tried, left off) did to the normals, read from two exports of the same kit: one built with\n--normal-guard (KIT_GUARD) and the kit as shipped (KIT). Per structural piece and the husk: each position (vertices joined by\nbit-identical position, as the builder joins them) carries one normal in each export; the positions where the two differ are the\nones the guard moved. Reported: how many, how far they turned (degrees), and how much of the surface the triangles touching them\ncover, which is where the shading changed.",
+ "pieces": {
+  "P01-C": {
+   "positions": 48154,
+   "moved_by_the_guard": 4096,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    17.7,
+    61.1,
+    165.8
+   ],
+   "triangles_touching_a_moved_position": 17460,
+   "their_share_of_the_surface_area": 0.0933
+  },
+  "husk": {
+   "positions": 14162,
+   "moved_by_the_guard": 483,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    21.5,
+    73.8,
+    142.2
+   ],
+   "triangles_touching_a_moved_position": 2272,
+   "their_share_of_the_surface_area": 0.0323
+  },
+  "P01-E": {
+   "positions": 49024,
+   "moved_by_the_guard": 1116,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    14.2,
+    59.1,
+    144.8
+   ],
+   "triangles_touching_a_moved_position": 4975,
+   "their_share_of_the_surface_area": 0.0257
+  },
+  "P01-FLOOR": {
+   "positions": 49257,
+   "moved_by_the_guard": 2209,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    12.3,
+    31.4,
+    124.3
+   ],
+   "triangles_touching_a_moved_position": 9219,
+   "their_share_of_the_surface_area": 0.0208
+  },
+  "P01-N": {
+   "positions": 47317,
+   "moved_by_the_guard": 709,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    15.2,
+    70.1,
+    168.2
+   ],
+   "triangles_touching_a_moved_position": 3054,
+   "their_share_of_the_surface_area": 0.0202
+  },
+  "P01-NE": {
+   "positions": 47145,
+   "moved_by_the_guard": 1802,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    17.8,
+    74.7,
+    171.6
+   ],
+   "triangles_touching_a_moved_position": 7371,
+   "their_share_of_the_surface_area": 0.026
+  },
+  "P01-NW": {
+   "positions": 47737,
+   "moved_by_the_guard": 1822,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    13.2,
+    49.5,
+    162.0
+   ],
+   "triangles_touching_a_moved_position": 7693,
+   "their_share_of_the_surface_area": 0.0402
+  },
+  "P01-ROOF": {
+   "positions": 47331,
+   "moved_by_the_guard": 725,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    9.1,
+    27.7,
+    88.1
+   ],
+   "triangles_touching_a_moved_position": 3122,
+   "their_share_of_the_surface_area": 0.0141
+  },
+  "P01-S": {
+   "positions": 48602,
+   "moved_by_the_guard": 2844,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    16.8,
+    60.7,
+    170.0
+   ],
+   "triangles_touching_a_moved_position": 11428,
+   "their_share_of_the_surface_area": 0.0684
+  },
+  "P01-SE": {
+   "positions": 48283,
+   "moved_by_the_guard": 2361,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    12.0,
+    44.7,
+    167.5
+   ],
+   "triangles_touching_a_moved_position": 9910,
+   "their_share_of_the_surface_area": 0.0639
+  },
+  "P01-SW": {
+   "positions": 49330,
+   "moved_by_the_guard": 1368,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    12.9,
+    55.8,
+    162.3
+   ],
+   "triangles_touching_a_moved_position": 5958,
+   "their_share_of_the_surface_area": 0.0286
+  },
+  "P01-W": {
+   "positions": 47810,
+   "moved_by_the_guard": 2412,
+   "turn_of_the_moved_normals_deg_p50_p90_max": [
+    15.6,
+    62.2,
+    172.6
+   ],
+   "triangles_touching_a_moved_position": 9823,
+   "their_share_of_the_surface_area": 0.0525
+  }
+ }
+}

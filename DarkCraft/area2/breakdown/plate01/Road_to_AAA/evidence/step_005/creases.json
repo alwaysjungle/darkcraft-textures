@@ -1,0 +1,192 @@
+{
+ "what": "Plate 01 (road step 5): the real creases of a full-density piece, and shading normals smoothed without crossing them (pure numpy).",
+ "parameters": {
+  "A_MIN": 40.0,
+  "L_MIN": 0.4,
+  "WIN": 0.25,
+  "ARC_OVER_CHORD": 1.12,
+  "KEEP": 0.9,
+  "JOIN_DEV": 30.0,
+  "PROBE": 0.1,
+  "HARD_SHARE": 0.019
+ },
+ "pieces": {
+  "P01-C": {
+   "interior_edges": 145494,
+   "candidate_edges_above_40_deg": 36230,
+   "crease_lines": 97,
+   "crease_edges": 934,
+   "crease_edge_share": 0.0064,
+   "crease_length_m": 52.4,
+   "crease_line_length_m_p50_max": [
+    0.5,
+    0.94
+   ],
+   "hard_edges": 934,
+   "hard_edge_share": 0.0064,
+   "crease_shading_error_removed_share": 1.0
+  },
+  "husk": {
+   "interior_edges": 42762,
+   "candidate_edges_above_40_deg": 5729,
+   "crease_lines": 0,
+   "crease_edges": 0,
+   "crease_edge_share": 0.0,
+   "crease_length_m": 0.0,
+   "crease_line_length_m_p50_max": null,
+   "hard_edges": 0,
+   "hard_edge_share": 0.0,
+   "crease_shading_error_removed_share": null
+  },
+  "P01-E": {
+   "interior_edges": 147276,
+   "candidate_edges_above_40_deg": 22292,
+   "crease_lines": 552,
+   "crease_edges": 4644,
+   "crease_edge_share": 0.0315,
+   "crease_length_m": 397.2,
+   "crease_line_length_m_p50_max": [
+    0.62,
+    3.03
+   ],
+   "hard_edges": 2798,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.794
+  },
+  "P01-FLOOR": {
+   "interior_edges": 147777,
+   "candidate_edges_above_40_deg": 11024,
+   "crease_lines": 465,
+   "crease_edges": 3746,
+   "crease_edge_share": 0.0253,
+   "crease_length_m": 401.2,
+   "crease_line_length_m_p50_max": [
+    0.61,
+    7.77
+   ],
+   "hard_edges": 2807,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.923
+  },
+  "P01-N": {
+   "interior_edges": 142173,
+   "candidate_edges_above_40_deg": 17723,
+   "crease_lines": 447,
+   "crease_edges": 5145,
+   "crease_edge_share": 0.0362,
+   "crease_length_m": 353.8,
+   "crease_line_length_m_p50_max": [
+    0.63,
+    7.83
+   ],
+   "hard_edges": 2701,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.758
+  },
+  "P01-NE": {
+   "interior_edges": 142089,
+   "candidate_edges_above_40_deg": 24776,
+   "crease_lines": 715,
+   "crease_edges": 5218,
+   "crease_edge_share": 0.0367,
+   "crease_length_m": 549.0,
+   "crease_line_length_m_p50_max": [
+    0.57,
+    12.15
+   ],
+   "hard_edges": 2699,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.762
+  },
+  "P01-NW": {
+   "interior_edges": 143451,
+   "candidate_edges_above_40_deg": 24886,
+   "crease_lines": 621,
+   "crease_edges": 4411,
+   "crease_edge_share": 0.0307,
+   "crease_length_m": 480.1,
+   "crease_line_length_m_p50_max": [
+    0.59,
+    9.64
+   ],
+   "hard_edges": 2725,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.812
+  },
+  "P01-ROOF": {
+   "interior_edges": 141993,
+   "candidate_edges_above_40_deg": 11875,
+   "crease_lines": 781,
+   "crease_edges": 6754,
+   "crease_edge_share": 0.0476,
+   "crease_length_m": 949.9,
+   "crease_line_length_m_p50_max": [
+    0.81,
+    8.96
+   ],
+   "hard_edges": 2697,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.633
+  },
+  "P01-S": {
+   "interior_edges": 146178,
+   "candidate_edges_above_40_deg": 29119,
+   "crease_lines": 502,
+   "crease_edges": 3636,
+   "crease_edge_share": 0.0249,
+   "crease_length_m": 413.8,
+   "crease_line_length_m_p50_max": [
+    0.61,
+    6.06
+   ],
+   "hard_edges": 2777,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.932
+  },
+  "P01-SE": {
+   "interior_edges": 145035,
+   "candidate_edges_above_40_deg": 29282,
+   "crease_lines": 829,
+   "crease_edges": 5268,
+   "crease_edge_share": 0.0363,
+   "crease_length_m": 640.9,
+   "crease_line_length_m_p50_max": [
+    0.6,
+    8.68
+   ],
+   "hard_edges": 2755,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.747
+  },
+  "P01-SW": {
+   "interior_edges": 148152,
+   "candidate_edges_above_40_deg": 27452,
+   "crease_lines": 848,
+   "crease_edges": 5539,
+   "crease_edge_share": 0.0374,
+   "crease_length_m": 633.5,
+   "crease_line_length_m_p50_max": [
+    0.6,
+    3.93
+   ],
+   "hard_edges": 2814,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.721
+  },
+  "P01-W": {
+   "interior_edges": 143922,
+   "candidate_edges_above_40_deg": 27398,
+   "crease_lines": 489,
+   "crease_edges": 3852,
+   "crease_edge_share": 0.0268,
+   "crease_length_m": 386.2,
+   "crease_line_length_m_p50_max": [
+    0.6,
+    3.83
+   ],
+   "hard_edges": 2734,
+   "hard_edge_share": 0.019,
+   "crease_shading_error_removed_share": 0.884
+  }
+ }
+}

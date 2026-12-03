@@ -1,0 +1,148 @@
+{
+ "what": "Road step 5: how far each structural piece's normal map tilts the normal (degrees from straight out of the surface, per texel),\nread from the normal texture inside each kit GLB. A nearly flat normal map leaves the shading to the vertex normals.",
+ "pieces": {
+  "P01-C": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.7,
+    4.6,
+    32.0
+   ],
+   "texels_tilted_more_than_10_deg": 0.0514
+  },
+  "P01-E": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.3,
+    1.2,
+    7.9
+   ],
+   "texels_tilted_more_than_10_deg": 0.0086
+  },
+  "P01-FLOOR": {
+   "texture_px": [
+    4096,
+    4096
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.7,
+    3.4,
+    34.5
+   ],
+   "texels_tilted_more_than_10_deg": 0.0452
+  },
+  "P01-N": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.3,
+    1.2,
+    4.0
+   ],
+   "texels_tilted_more_than_10_deg": 0.004
+  },
+  "P01-NE": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.3,
+    1.6,
+    20.0
+   ],
+   "texels_tilted_more_than_10_deg": 0.0216
+  },
+  "P01-NW": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.3,
+    1.3,
+    12.6
+   ],
+   "texels_tilted_more_than_10_deg": 0.0126
+  },
+  "P01-ROOF": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.7,
+    2.3,
+    13.1
+   ],
+   "texels_tilted_more_than_10_deg": 0.0127
+  },
+  "P01-S": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.3,
+    1.3,
+    6.0
+   ],
+   "texels_tilted_more_than_10_deg": 0.0067
+  },
+  "P01-SE": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.3,
+    1.3,
+    7.5
+   ],
+   "texels_tilted_more_than_10_deg": 0.0077
+  },
+  "P01-SW": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.3,
+    1.2,
+    16.1
+   ],
+   "texels_tilted_more_than_10_deg": 0.014
+  },
+  "P01-W": {
+   "texture_px": [
+    2048,
+    2048
+   ],
+   "normal_scale": 1.0,
+   "tilt_deg_p50_p90_p99": [
+    0.3,
+    1.6,
+    17.2
+   ],
+   "texels_tilted_more_than_10_deg": 0.0167
+  }
+ }
+}

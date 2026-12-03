@@ -8,7 +8,11 @@ to the room's outline. Then: renders (fit over the map, aerial, exploded, walkin
 (per-piece GLBs in plan coordinates at their sources' full density as LOD0, 4K colour) with a placement record. --budget N caps
 the triangles per piece as the kit did before road step 3 (welding each mesh first, road step 4). After the export every piece is
 checked to be one closed, consistently wound surface (plate01_kit_watertight.py, written to kit/watertight.json); the build stops
-if one is not.
+if one is not. Shading (road step 5): one normal per position, so no seam lines, except across the real creases where one shared
+normal would shade worst, which are hard edges; the triangle-scale crumple smoothed out while every real crease stays sharp
+(shading_normals, plate01_creases.py);
+and every exported tangent made perpendicular to its normal (plate01_glb_tangents.py). The measures go to kit.json under
+shading_normals and tangents_made_perpendicular.
 
     python3 plate01_tripo_kit.py  ->  Map_Pieces/kit/{P01-*.glb, kit.json, watertight.json, renders/*.png, Plate01_Tripo_Kit.blend}
 """
@@ -20,6 +24,7 @@ from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); AREA = os.path.dirname(os.path.dirname(HERE)); sys.path.insert(0, HERE)
 import plate01_map_pieces as MP   # the map raster and piece bounds
 import cam as CAMLIB
+import plate01_creases as CR   # road step 5: the real creases, and smoothing that stops at them
 B = os.path.join(AREA, 'breakdown', 'plate01'); MPD = os.path.join(B, 'Map_Pieces'); IN = os.path.join(MPD, 'tripo_in')
 OUT = os.path.join(MPD, 'kit'); RND = os.environ.get('KIT_RND') or os.path.join(OUT, 'renders'); os.makedirs(RND, exist_ok=True)   # KIT_RND: render elsewhere (comparisons)
 PIECES = {p['id']: p for p in json.load(open(os.path.join(MPD, 'pieces.json')))['pieces']}
@@ -84,6 +89,66 @@ def mesh_arrays(o):
     F = len(me.polygons); Nrm = np.zeros(F * 3, np.float32); me.polygons.foreach_get('normal', Nrm); Ctr = np.zeros(F * 3, np.float32); me.polygons.foreach_get('center', Ctr)
     Ar = np.zeros(F, np.float32); me.polygons.foreach_get('area', Ar); Nrm = (Nrm.reshape(-1, 3) @ M[:3, :3].T); Ctr = Ctr.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
     return V, Nrm / np.maximum(np.linalg.norm(Nrm, axis=1, keepdims=True), 1e-9), Ctr, Ar
+
+SHADE_PASSES = 2   # one pass left faint facets on large triangles under a raking light (road step 5, C18 and C19); three start to soften form
+NORMAL_GUARD = '--normal-guard' in sys.argv   # road step 5: off (see shading_normals)
+def shading_normals(me, passes=SHADE_PASSES, guard=NORMAL_GUARD, creases=True):
+    """Road step 5: normals for smooth shading, set as the mesh's custom normals per corner (the exporter writes them, and its
+    tangents follow them). The import splits each mesh along its UV seams, and the copies at a seam carried different normals, so
+    every seam showed as a hard line; here the corners at one position share one normal (a wedge), except across a hard crease.
+    A wedge's normal is the mean of its faces weighted by their corner angles (independent of how the surface is cut into
+    triangles), then averaged `passes` times with its neighbours', which takes out the triangle-scale crumple of the generated
+    surfaces: on the walls neighbouring faces meet at a median 8-16 degrees, folding at random, and normals that followed every
+    fold drew each triangle as a facet. The averaging never crosses a real crease (with creases=True): the long, smooth lines of
+    sharp edges that plate01_creases.py finds (flagstone joints, strata lips, the roof's rims). Some crease edges, within
+    plate01_creases.HARD_SHARE of the interior edges (under the road's 2% limit on hard edges), are hard edges: each side keeps
+    its own normals, so the shading of the side in shadow does not take light from the lit side. They are spent where one shared
+    normal would shade worst (plate01_creases.pick_hard: sharp creases on large triangles first). The other crease edges are
+    soft: one normal per position, which turns the shading across the crease within the triangles touching it (a bevel one
+    triangle wide, 5-20 cm here). The normals are stored as free (float) normals per corner, exactly. Returns the measures of the change,
+    among them the share of corners shaded as facing away (normal more than 90 degrees from its own triangle): averaging across a
+    sharp fold turns some, on small triangles that cover 0.1-1.4% of a piece's surface. With guard=True (--normal-guard) such
+    normals are moved back, by the smallest step that clears them, toward the wedge's unsmoothed normal or the centre of the
+    smallest cone holding its triangles' normals. Road step 5 tried it (on one normal per position, averaged everywhere) and left
+    it off: it cleared most of those corners, but it turned normals by up to 172 degrees over 1.4-9.3% of each piece's surface
+    (the triangles round the moved vertices), and there the shading went dark (the step 5 evidence, guard_change.jpg)."""
+    nv = len(me.vertices); P = np.zeros(nv * 3, np.float32); me.vertices.foreach_get('co', P); P = P.reshape(-1, 3)
+    me.calc_loop_triangles(); m = len(me.loop_triangles); T = np.zeros(m * 3, np.int32); me.loop_triangles.foreach_get('vertices', T); T = T.reshape(-1, 3).astype(np.int64)
+    L = np.zeros(m * 3, np.int32); me.loop_triangles.foreach_get('loops', L); L = L.reshape(-1, 3)
+    assert len(me.loops) == 3 * m and len(np.unique(L)) == 3 * m, 'shading_normals expects a mesh of triangles'   # one corner per loop
+    _, gid = np.unique(np.ascontiguousarray(P).view(np.dtype((np.void, 12))).ravel(), return_inverse=True); gid = gid.ravel(); k = int(gid.max()) + 1; G = gid[T]
+    X = P.astype(np.float64); A, B_, C = X[T[:, 0]], X[T[:, 1]], X[T[:, 2]]
+    fn = np.cross(B_ - A, C - A); fl = np.linalg.norm(fn, axis=1); fn = np.where(fl[:, None] > 1e-20, fn / np.maximum(fl, 1e-30)[:, None], 0.0)
+    Xg = np.zeros((k, 3)); Xg[gid] = X   # one row per position: the crease finder walks positions, not mesh vertices
+    n, W, crec, n0 = CR.shade(Xg, G, fn, passes, creases)
+    # corners facing away, and the guard (off unless guard=True): no corner left facing away from its own triangle where one wedge normal can face them all
+    cw = W.ravel(); ct = np.repeat(np.arange(m), 3); keep = fl[ct] > 1e-20; cw, ct = cw[keep], ct[keep]
+    away = lambda v: float(((v[cw] * fn[ct]).sum(1) < 0).mean())
+    md = np.full(len(n), np.inf); np.minimum.at(md, cw, (n[cw] * fn[ct]).sum(1)); flag = np.flatnonzero(md < 0) if guard else np.zeros(0, np.int64); away_smoothed = away(n)
+    o_ = np.argsort(cw, kind='stable'); cws, cts = cw[o_], ct[o_]; lo_, hi_ = np.searchsorted(cws, flag), np.searchsorted(cws, flag, side='right')
+    def centre(Fn, c):   # the centre of the smallest cone holding the unit vectors Fn (Badoiu-Clarkson steps toward the farthest)
+        for it in range(60): f = Fn[np.argmin(Fn @ c)]; c = c + (f - c) / (it + 2); c = c / np.linalg.norm(c)
+        return c
+    no_fit = 0
+    for i, p in enumerate(flag):
+        Fn = fn[cts[lo_[i]:hi_[i]]]; best = None
+        for tgt in (n0[p], None):
+            tgt = centre(Fn, n0[p].copy()) if tgt is None else tgt
+            for a in np.linspace(0.1, 1.0, 10):
+                c = (1 - a) * n[p] + a * tgt; c = c / np.linalg.norm(c)
+                if (Fn @ c).min() >= 0: best = c; break
+            if best is not None: break
+        if best is None: no_fit += 1; best = tgt if (Fn @ tgt).min() > (Fn @ n[p]).min() else n[p]
+        n[p] = best
+    if 'custom_normal' in me.attributes: me.attributes.remove(me.attributes['custom_normal'])   # the import's custom normals (compressed per corner)
+    cn = np.zeros((3 * m, 3), np.float32); cn[L.ravel()] = n[W.ravel()]
+    a_ = me.attributes.new('custom_normal', 'FLOAT_VECTOR', 'CORNER'); a_.data.foreach_set('vector', cn.ravel()); me.update()   # free normals per corner, exact
+    Nc = n[W]; turn = np.degrees(np.arccos(np.clip(np.concatenate([(Nc[:, i] * Nc[:, j]).sum(1) for i, j in ((0, 1), (1, 2), (2, 0))]), -1, 1)))
+    return {'positions': k, 'vertices': nv, 'wedges': int(len(np.unique(cw))), 'passes': passes, 'creases': crec,
+            'normal_turn_along_a_triangle_side_deg_p50_p99': [round(float(np.percentile(turn, q)), 2) for q in (50, 99)],
+            'corners_facing_away_share': {'unsmoothed': round(away(n0), 5), 'smoothed': round(away_smoothed, 5), 'exported': round(away(n), 5)},
+            'wedges_with_a_corner_facing_away': int((md < 0).sum()), 'guard': 'on' if guard else 'off',
+            'wedges_moved_by_the_guard': int(len(flag)), 'wedges_no_single_normal_can_face_all_their_triangles': no_fit}
 
 NEED = None
 def fit(o, pid):
@@ -541,7 +606,8 @@ for y in MP.YS[1:-1]: d.line([(0, MP.px(0, y)[1] * k_), (top.size[0], MP.px(0, y
 base.convert('RGB').save(os.path.join(RND, 'fit_over_map.png'))
 
 # ------------------------------------------------------------------ game kit: per-piece GLBs in plan coordinates, full density (LOD0), 4K colour
-kit = {}
+import plate01_glb_tangents as GT
+kit, shade_, tan_ = {}, {}, {}
 for pid, o in objs.items():
     bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
     bpy.ops.object.transform_apply(location=False, rotation=True, scale=True)
@@ -552,6 +618,7 @@ for pid, o in objs.items():
         # decimated split, each side of a seam collapses on its own and the seam opens into cracks (the 30k kit's 3,118 pinholes).
         bm_ = bmesh.new(); bm_.from_mesh(o.data); bmesh.ops.remove_doubles(bm_, verts=bm_.verts, dist=1e-6); bm_.to_mesh(o.data); bm_.free(); o.data.update()
         dm = o.modifiers.new('budget', 'DECIMATE'); dm.ratio = bud_ / n0; bpy.ops.object.modifier_apply(modifier=dm.name)
+    shade_[pid] = shading_normals(o.data)   # road step 5: one normal per position (no seam lines), the crumple smoothed out
     for m in o.data.materials:
         for n in (m.node_tree.nodes if m and m.node_tree else []):
             # colour maps keep 4K (road step 1: the 8K sources were cut to 2K, 68-98 px/m on the walls); normal and roughness stay at TEX.
@@ -560,7 +627,8 @@ for pid, o in objs.items():
             lim_ = (8192 if base_ else 4096) if pid == 'P01-FLOOR' else (4096 if base_ else TEX)   # the floor's colour keeps its full 8K source
             if n.type == 'TEX_IMAGE' and n.image and max(n.image.size) > lim_: n.image.scale(lim_, lim_)
     path = os.path.join(OUT, f'{pid}.glb')
-    bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_apply=True)
+    bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_apply=True, export_tangents=True)
+    tan_[pid] = GT.fix(path)   # road step 5: MikkTSpace leaves tangents off the perpendicular where a vertex's triangles have no UV area
     tris = sum(len(pg.vertices) - 2 for pg in o.data.polygons)
     kit[pid] = {'glb': os.path.relpath(path, MPD), 'tris': tris, 'mb': round(os.path.getsize(path) / 1e6, 2), 'placed_at_origin_of': 'plan (x east, y north, floor z 0 = plan -60)', **fits[pid]}
 dm_objs = [o for obs in DRESS.values() for o in obs if o.type in ('MESH', 'CURVE')]
@@ -572,8 +640,10 @@ if dm_objs:   # the dressing as one GLB, placed (the candle and fungus lights ar
                 if n.type == 'TEX_IMAGE' and n.image and max(n.image.size) > lim_: n.image.scale(lim_, lim_)
     bpy.ops.object.select_all(action='DESELECT')
     for o in dm_objs: o.select_set(True)
+    for me_ in {o.data for o in dm_objs if o.name.endswith('(Tripo husk)')}: shade_['husk'] = shading_normals(me_)   # the husks share one generated mesh
     bpy.context.view_layer.objects.active = dm_objs[0]; path = os.path.join(OUT, 'P01-DRESSING.glb')
-    bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_apply=True)
+    bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_apply=True, export_tangents=True)
+    tan_['P01-DRESSING'] = GT.fix(path)
     kit['P01-DRESSING'] = {'glb': os.path.relpath(path, MPD), 'mb': round(os.path.getsize(path) / 1e6, 2), 'groups': dress_log,
                            'lights': [{'name': o.name, 'type': o.data.type, 'energy_w': round(o.data.energy, 1), 'at': [round(v, 2) for v in o.location]} for obs in DRESS.values() for o in obs if o.type == 'LIGHT']}
 if 'KB' in dir():   # a walk grid for the browser viewer: ground height every 0.25 m (the roof left out); above 1.6 m is wall
@@ -597,7 +667,7 @@ if 'KB' in dir():   # a walk grid for the browser viewer: ground height every 0.
 json.dump({'plate': 1, 'room': 'Shard Fall', 'units': 'metres', 'floor_z': 0.0, 'plan_datum_z': -60.0, 'wall_top_z': WALL_TOP, 'budget_tris_per_piece': BUDGET or 'none: each source at full density (LOD0)', 'texture_px': TEX,
            'method': 'adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added',
            'seam_disagreement_m': seam_gap, 'floor_gaps_m2': floor_gaps, 'floor_overlap_m2': overlap,
-           'sky_hole': {'x': round(HOLE_X, 2), 'y': round(HOLE_Y, 2), 'r': round(HOLE_R, 2), 'top': round(ROOF_TOP, 2)}, 'heap_centre': {'x': round(HX, 2), 'y': round(HY, 2)}, 'plate_camera_void_share': PLATE_VOID, 'pieces': kit}, open(os.path.join(OUT, 'kit.json'), 'w'), indent=1, default=float)
+           'sky_hole': {'x': round(HOLE_X, 2), 'y': round(HOLE_Y, 2), 'r': round(HOLE_R, 2), 'top': round(ROOF_TOP, 2)}, 'heap_centre': {'x': round(HX, 2), 'y': round(HY, 2)}, 'plate_camera_void_share': PLATE_VOID, 'shading_normals': shade_, 'tangents_made_perpendicular': tan_, 'pieces': kit}, open(os.path.join(OUT, 'kit.json'), 'w'), indent=1, default=float)
 if '--blend' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'Plate01_Tripo_Kit.blend'), compress=True)   # ~100 MB with the packed 8K maps: local only
 import plate01_kit_watertight as WT   # road step 4: every structural piece (and the husk) leaves the exporter closed and consistently wound
 wt_ = WT.check(OUT); json.dump(wt_, open(os.path.join(OUT, 'watertight.json'), 'w'), indent=1)

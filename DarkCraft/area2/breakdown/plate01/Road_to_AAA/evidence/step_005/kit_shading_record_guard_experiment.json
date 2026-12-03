@@ -1,0 +1,319 @@
+{
+ "what": "kit.json's road step 5 records, as the builder (plate01_tripo_kit.py) wrote them: per piece, shading_normals() (positions, passes, the guard's counts, corners facing away unsmoothed / smoothed / after the guard), and plate01_glb_tangents.fix() per GLB",
+ "shading_normals": {
+  "P01-E": {
+   "positions": 49024,
+   "vertices": 55779,
+   "edges": 147276,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    5.3,
+    48.93
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00269,
+    "smoothed": 0.00564,
+    "after_the_guard": 0.00078
+   },
+   "positions_moved_by_the_guard": 1116,
+   "positions_no_single_normal_can_face_all_their_triangles": 79
+  },
+  "P01-ROOF": {
+   "positions": 47331,
+   "vertices": 52191,
+   "edges": 141993,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    4.57,
+    33.16
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00123,
+    "smoothed": 0.00355,
+    "after_the_guard": 3e-05
+   },
+   "positions_moved_by_the_guard": 725,
+   "positions_no_single_normal_can_face_all_their_triangles": 3
+  },
+  "P01-N": {
+   "positions": 47317,
+   "vertices": 56196,
+   "edges": 142173,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    4.4,
+    37.08
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00247,
+    "smoothed": 0.00406,
+    "after_the_guard": 0.00138
+   },
+   "positions_moved_by_the_guard": 709,
+   "positions_no_single_normal_can_face_all_their_triangles": 147
+  },
+  "P01-SW": {
+   "positions": 49330,
+   "vertices": 56289,
+   "edges": 148152,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    4.58,
+    43.03
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00382,
+    "smoothed": 0.00614,
+    "after_the_guard": 0.00112
+   },
+   "positions_moved_by_the_guard": 1368,
+   "positions_no_single_normal_can_face_all_their_triangles": 108
+  },
+  "P01-W": {
+   "positions": 47810,
+   "vertices": 58066,
+   "edges": 143922,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    4.7,
+    68.49
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00656,
+    "smoothed": 0.01268,
+    "after_the_guard": 0.00276
+   },
+   "positions_moved_by_the_guard": 2413,
+   "positions_no_single_normal_can_face_all_their_triangles": 270
+  },
+  "P01-C": {
+   "positions": 48154,
+   "vertices": 57937,
+   "edges": 145494,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    7.78,
+    89.98
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00936,
+    "smoothed": 0.02287,
+    "after_the_guard": 0.00359
+   },
+   "positions_moved_by_the_guard": 4100,
+   "positions_no_single_normal_can_face_all_their_triangles": 352
+  },
+  "P01-NE": {
+   "positions": 47145,
+   "vertices": 55622,
+   "edges": 142089,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    4.98,
+    75.88
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00689,
+    "smoothed": 0.0111,
+    "after_the_guard": 0.00396
+   },
+   "positions_moved_by_the_guard": 1807,
+   "positions_no_single_normal_can_face_all_their_triangles": 393
+  },
+  "P01-S": {
+   "positions": 48602,
+   "vertices": 59766,
+   "edges": 146178,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    3.66,
+    70.42
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00669,
+    "smoothed": 0.01358,
+    "after_the_guard": 0.00258
+   },
+   "positions_moved_by_the_guard": 2845,
+   "positions_no_single_normal_can_face_all_their_triangles": 254
+  },
+  "P01-NW": {
+   "positions": 47737,
+   "vertices": 55449,
+   "edges": 143451,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    5.11,
+    48.03
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00436,
+    "smoothed": 0.00903,
+    "after_the_guard": 0.00165
+   },
+   "positions_moved_by_the_guard": 1823,
+   "positions_no_single_normal_can_face_all_their_triangles": 161
+  },
+  "P01-SE": {
+   "positions": 48283,
+   "vertices": 55611,
+   "edges": 145035,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    3.92,
+    50.67
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00563,
+    "smoothed": 0.01108,
+    "after_the_guard": 0.00149
+   },
+   "positions_moved_by_the_guard": 2361,
+   "positions_no_single_normal_can_face_all_their_triangles": 158
+  },
+  "P01-FLOOR": {
+   "positions": 49257,
+   "vertices": 53235,
+   "edges": 147777,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    3.61,
+    43.96
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00173,
+    "smoothed": 0.01166,
+    "after_the_guard": 0.00011
+   },
+   "positions_moved_by_the_guard": 2209,
+   "positions_no_single_normal_can_face_all_their_triangles": 11
+  },
+  "husk": {
+   "positions": 14162,
+   "vertices": 17720,
+   "edges": 42762,
+   "degenerate_positions": 0,
+   "passes": 2,
+   "normal_turn_across_an_edge_deg_p50_p99": [
+    9.19,
+    87.02
+   ],
+   "corners_facing_away_share": {
+    "unsmoothed": 0.00399,
+    "smoothed": 0.00924,
+    "after_the_guard": 0.00104
+   },
+   "positions_moved_by_the_guard": 483,
+   "positions_no_single_normal_can_face_all_their_triangles": 30
+  }
+ },
+ "tangents_made_perpendicular": {
+  "P01-E": {
+   "primitives_with_tangents": 1,
+   "vertices": 55795,
+   "not_perpendicular": 17,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.89578,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-ROOF": {
+   "primitives_with_tangents": 1,
+   "vertices": 52194,
+   "not_perpendicular": 0,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.00013,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-N": {
+   "primitives_with_tangents": 1,
+   "vertices": 56223,
+   "not_perpendicular": 14,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.98468,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-SW": {
+   "primitives_with_tangents": 1,
+   "vertices": 56301,
+   "not_perpendicular": 18,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.852,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-W": {
+   "primitives_with_tangents": 1,
+   "vertices": 58118,
+   "not_perpendicular": 20,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.99417,
+   "max_abs_dot_after": 0.00014
+  },
+  "P01-C": {
+   "primitives_with_tangents": 1,
+   "vertices": 57961,
+   "not_perpendicular": 7,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.96565,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-NE": {
+   "primitives_with_tangents": 1,
+   "vertices": 55693,
+   "not_perpendicular": 35,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.96799,
+   "max_abs_dot_after": 0.00014
+  },
+  "P01-S": {
+   "primitives_with_tangents": 1,
+   "vertices": 59813,
+   "not_perpendicular": 11,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.99923,
+   "max_abs_dot_after": 0.00014
+  },
+  "P01-NW": {
+   "primitives_with_tangents": 1,
+   "vertices": 55466,
+   "not_perpendicular": 5,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.85348,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-SE": {
+   "primitives_with_tangents": 1,
+   "vertices": 55672,
+   "not_perpendicular": 14,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.99294,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-FLOOR": {
+   "primitives_with_tangents": 1,
+   "vertices": 53266,
+   "not_perpendicular": 0,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.00013,
+   "max_abs_dot_after": 0.00013
+  },
+  "P01-DRESSING": {
+   "primitives_with_tangents": 15,
+   "vertices": 21368,
+   "not_perpendicular": 0,
+   "near_parallel": 0,
+   "max_abs_dot_before": 0.00014,
+   "max_abs_dot_after": 0.00014
+  }
+ }
+}

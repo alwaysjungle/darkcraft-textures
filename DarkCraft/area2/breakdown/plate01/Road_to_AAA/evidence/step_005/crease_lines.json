@@ -1,0 +1,465 @@
+{
+ "what": "Road step 5, \"hard edges only on real creases\": are there real creases, i.e. long lines of sharp edges, in the full-density pieces?\nPer structural piece and the husk (vertices joined by bit-identical position): every interior edge whose two triangles meet at a\ndihedral angle above A (60 and 90 degrees), joined into lines wherever two such edges share a vertex. A real crease (a block's\nedge, a plate's rim, a ledge's lip) is one long line; the crumple of a generated surface is many short ones. Reported per piece:\nsharp edges (count, share), lines, and line lengths (median, p99, the longest, in metres); and for every line longer than 0.5 m its\nlength over its extent (the diagonal of its bounding box): about 1 for a straight crease, more for a bent one, far more for a tangle.",
+ "pieces": {
+  "P01-C": {
+   "interior_edges": 145494,
+   "dihedral_above_60": {
+    "edges": 19637,
+    "share": 0.135,
+    "lines": 2584,
+    "line_length_m_p50_p99_max": [
+     0.075,
+     3.673,
+     13.13
+    ],
+    "lines_longer_than_0.5_m": 238,
+    "their_length_over_extent_p10_p50_p90": [
+     1.91,
+     3.53,
+     6.62
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 8,
+    "longest_line_length_over_extent": 9.9
+   },
+   "dihedral_above_90": {
+    "edges": 6512,
+    "share": 0.0448,
+    "lines": 2452,
+    "line_length_m_p50_p99_max": [
+     0.049,
+     0.424,
+     1.35
+    ],
+    "lines_longer_than_0.5_m": 11,
+    "their_length_over_extent_p10_p50_p90": [
+     2.07,
+     2.51,
+     4.43
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 0,
+    "longest_line_length_over_extent": 4.4
+   }
+  },
+  "husk": {
+   "interior_edges": 42762,
+   "dihedral_above_60": {
+    "edges": 2557,
+    "share": 0.0598,
+    "lines": 605,
+    "line_length_m_p50_p99_max": [
+     0.013,
+     0.188,
+     0.34
+    ],
+    "lines_longer_than_0.5_m": 0,
+    "their_length_over_extent_p10_p50_p90": null,
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 0,
+    "longest_line_length_over_extent": 7.6
+   },
+   "dihedral_above_90": {
+    "edges": 709,
+    "share": 0.0166,
+    "lines": 356,
+    "line_length_m_p50_p99_max": [
+     0.008,
+     0.043,
+     0.05
+    ],
+    "lines_longer_than_0.5_m": 0,
+    "their_length_over_extent_p10_p50_p90": null,
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 0,
+    "longest_line_length_over_extent": 1.1
+   }
+  },
+  "P01-E": {
+   "interior_edges": 147276,
+   "dihedral_above_60": {
+    "edges": 11884,
+    "share": 0.0807,
+    "lines": 1973,
+    "line_length_m_p50_p99_max": [
+     0.123,
+     6.257,
+     33.13
+    ],
+    "lines_longer_than_0.5_m": 280,
+    "their_length_over_extent_p10_p50_p90": [
+     1.05,
+     1.99,
+     4.2
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 84,
+    "longest_line_length_over_extent": 5.3
+   },
+   "dihedral_above_90": {
+    "edges": 3721,
+    "share": 0.0253,
+    "lines": 1408,
+    "line_length_m_p50_p99_max": [
+     0.101,
+     0.917,
+     3.75
+    ],
+    "lines_longer_than_0.5_m": 81,
+    "their_length_over_extent_p10_p50_p90": [
+     1.02,
+     1.29,
+     2.69
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 50,
+    "longest_line_length_over_extent": 1.9
+   }
+  },
+  "P01-FLOOR": {
+   "interior_edges": 147777,
+   "dihedral_above_60": {
+    "edges": 6352,
+    "share": 0.043,
+    "lines": 1372,
+    "line_length_m_p50_p99_max": [
+     0.211,
+     3.062,
+     7.89
+    ],
+    "lines_longer_than_0.5_m": 360,
+    "their_length_over_extent_p10_p50_p90": [
+     1.0,
+     1.47,
+     2.25
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 181,
+    "longest_line_length_over_extent": 1.1
+   },
+   "dihedral_above_90": {
+    "edges": 2918,
+    "share": 0.0197,
+    "lines": 1076,
+    "line_length_m_p50_p99_max": [
+     0.162,
+     1.111,
+     2.37
+    ],
+    "lines_longer_than_0.5_m": 108,
+    "their_length_over_extent_p10_p50_p90": [
+     1.0,
+     1.07,
+     1.84
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 86,
+    "longest_line_length_over_extent": 1.4
+   }
+  },
+  "P01-N": {
+   "interior_edges": 142173,
+   "dihedral_above_60": {
+    "edges": 9732,
+    "share": 0.0685,
+    "lines": 1540,
+    "line_length_m_p50_p99_max": [
+     0.115,
+     4.77,
+     33.33
+    ],
+    "lines_longer_than_0.5_m": 215,
+    "their_length_over_extent_p10_p50_p90": [
+     1.02,
+     1.93,
+     3.73
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 78,
+    "longest_line_length_over_extent": 4.5
+   },
+   "dihedral_above_90": {
+    "edges": 2959,
+    "share": 0.0208,
+    "lines": 999,
+    "line_length_m_p50_p99_max": [
+     0.094,
+     1.418,
+     3.0
+    ],
+    "lines_longer_than_0.5_m": 76,
+    "their_length_over_extent_p10_p50_p90": [
+     1.03,
+     1.35,
+     2.48
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 45,
+    "longest_line_length_over_extent": 2.9
+   }
+  },
+  "P01-NE": {
+   "interior_edges": 142089,
+   "dihedral_above_60": {
+    "edges": 13972,
+    "share": 0.0983,
+    "lines": 1760,
+    "line_length_m_p50_p99_max": [
+     0.154,
+     5.397,
+     79.85
+    ],
+    "lines_longer_than_0.5_m": 279,
+    "their_length_over_extent_p10_p50_p90": [
+     1.0,
+     1.57,
+     3.44
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 129,
+    "longest_line_length_over_extent": 16.7
+   },
+   "dihedral_above_90": {
+    "edges": 4990,
+    "share": 0.0351,
+    "lines": 1521,
+    "line_length_m_p50_p99_max": [
+     0.118,
+     1.391,
+     3.76
+    ],
+    "lines_longer_than_0.5_m": 138,
+    "their_length_over_extent_p10_p50_p90": [
+     1.04,
+     1.79,
+     3.33
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 57,
+    "longest_line_length_over_extent": 4.7
+   }
+  },
+  "P01-NW": {
+   "interior_edges": 143451,
+   "dihedral_above_60": {
+    "edges": 14020,
+    "share": 0.0977,
+    "lines": 1999,
+    "line_length_m_p50_p99_max": [
+     0.193,
+     8.255,
+     40.17
+    ],
+    "lines_longer_than_0.5_m": 424,
+    "their_length_over_extent_p10_p50_p90": [
+     1.05,
+     2.53,
+     4.93
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 119,
+    "longest_line_length_over_extent": 16.4
+   },
+   "dihedral_above_90": {
+    "edges": 4911,
+    "share": 0.0342,
+    "lines": 1707,
+    "line_length_m_p50_p99_max": [
+     0.133,
+     1.372,
+     3.61
+    ],
+    "lines_longer_than_0.5_m": 148,
+    "their_length_over_extent_p10_p50_p90": [
+     1.04,
+     1.82,
+     2.96
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 56,
+    "longest_line_length_over_extent": 4.1
+   }
+  },
+  "P01-ROOF": {
+   "interior_edges": 141993,
+   "dihedral_above_60": {
+    "edges": 6869,
+    "share": 0.0484,
+    "lines": 1231,
+    "line_length_m_p50_p99_max": [
+     0.303,
+     5.142,
+     13.74
+    ],
+    "lines_longer_than_0.5_m": 428,
+    "their_length_over_extent_p10_p50_p90": [
+     1.0,
+     1.04,
+     2.08
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 304,
+    "longest_line_length_over_extent": 3.4
+   },
+   "dihedral_above_90": {
+    "edges": 3018,
+    "share": 0.0213,
+    "lines": 907,
+    "line_length_m_p50_p99_max": [
+     0.201,
+     2.399,
+     4.51
+    ],
+    "lines_longer_than_0.5_m": 197,
+    "their_length_over_extent_p10_p50_p90": [
+     1.0,
+     1.02,
+     1.6
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 173,
+    "longest_line_length_over_extent": 1.2
+   }
+  },
+  "P01-S": {
+   "interior_edges": 146178,
+   "dihedral_above_60": {
+    "edges": 17606,
+    "share": 0.1204,
+    "lines": 2211,
+    "line_length_m_p50_p99_max": [
+     0.206,
+     5.859,
+     101.74
+    ],
+    "lines_longer_than_0.5_m": 460,
+    "their_length_over_extent_p10_p50_p90": [
+     1.31,
+     3.1,
+     5.57
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 62,
+    "longest_line_length_over_extent": 11.1
+   },
+   "dihedral_above_90": {
+    "edges": 6588,
+    "share": 0.0451,
+    "lines": 2273,
+    "line_length_m_p50_p99_max": [
+     0.114,
+     1.431,
+     6.63
+    ],
+    "lines_longer_than_0.5_m": 164,
+    "their_length_over_extent_p10_p50_p90": [
+     1.02,
+     1.87,
+     3.71
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 53,
+    "longest_line_length_over_extent": 2.2
+   }
+  },
+  "P01-SE": {
+   "interior_edges": 145035,
+   "dihedral_above_60": {
+    "edges": 17705,
+    "share": 0.1221,
+    "lines": 2406,
+    "line_length_m_p50_p99_max": [
+     0.209,
+     7.246,
+     87.32
+    ],
+    "lines_longer_than_0.5_m": 481,
+    "their_length_over_extent_p10_p50_p90": [
+     1.02,
+     2.22,
+     4.51
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 135,
+    "longest_line_length_over_extent": 11.2
+   },
+   "dihedral_above_90": {
+    "edges": 7005,
+    "share": 0.0483,
+    "lines": 2373,
+    "line_length_m_p50_p99_max": [
+     0.13,
+     1.807,
+     12.21
+    ],
+    "lines_longer_than_0.5_m": 216,
+    "their_length_over_extent_p10_p50_p90": [
+     1.03,
+     1.38,
+     2.77
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 122,
+    "longest_line_length_over_extent": 3.9
+   }
+  },
+  "P01-SW": {
+   "interior_edges": 148152,
+   "dihedral_above_60": {
+    "edges": 15113,
+    "share": 0.102,
+    "lines": 2433,
+    "line_length_m_p50_p99_max": [
+     0.2,
+     4.908,
+     29.16
+    ],
+    "lines_longer_than_0.5_m": 512,
+    "their_length_over_extent_p10_p50_p90": [
+     1.05,
+     2.16,
+     5.16
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 158,
+    "longest_line_length_over_extent": 6.7
+   },
+   "dihedral_above_90": {
+    "edges": 5504,
+    "share": 0.0372,
+    "lines": 1917,
+    "line_length_m_p50_p99_max": [
+     0.125,
+     1.391,
+     3.72
+    ],
+    "lines_longer_than_0.5_m": 163,
+    "their_length_over_extent_p10_p50_p90": [
+     1.02,
+     1.37,
+     3.32
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 91,
+    "longest_line_length_over_extent": 5.9
+   }
+  },
+  "P01-W": {
+   "interior_edges": 143922,
+   "dihedral_above_60": {
+    "edges": 16200,
+    "share": 0.1126,
+    "lines": 2028,
+    "line_length_m_p50_p99_max": [
+     0.181,
+     6.476,
+     32.72
+    ],
+    "lines_longer_than_0.5_m": 392,
+    "their_length_over_extent_p10_p50_p90": [
+     1.06,
+     2.58,
+     5.54
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 95,
+    "longest_line_length_over_extent": 11.4
+   },
+   "dihedral_above_90": {
+    "edges": 6500,
+    "share": 0.0452,
+    "lines": 1887,
+    "line_length_m_p50_p99_max": [
+     0.136,
+     1.346,
+     3.06
+    ],
+    "lines_longer_than_0.5_m": 177,
+    "their_length_over_extent_p10_p50_p90": [
+     1.02,
+     1.66,
+     3.82
+    ],
+    "of_them_nearly_straight_(length_over_extent_under_1.5)": 80,
+    "longest_line_length_over_extent": 3.4
+   }
+  }
+ }
+}

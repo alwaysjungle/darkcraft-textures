@@ -1,0 +1,4 @@
+Warning: Cylinder.048: Could not calculate tangents. Please try to triangulate the mesh first.
+Warning: Cylinder.049: Could not calculate tangents. Please try to triangulate the mesh first.
+[kit] done {'P01-E': (98184, 4.35, 1.357, [9.608, 8.07, 12.69]), 'P01-ROOF': (94662, 4.11, 0.799, [25.508, 28.059, 11.896]), 'P01-N': (94782, 4.26, 1.255, [7.457, 8.948, 15.877]), 'P01-SW': (98768, 4.49, 1.456, [9.816, 9.816, 13.399]), 'P01-W': (95948, 4.72, 1.408, [9.525, 8.001, 14.69]), 'P01-C': (96996, 5.14, 0.8, [5.328, 5.608, 5.466]), 'P01-NE': (94726, 4.47, 1.306, [9.735, 8.924, 14.545]), 'P01-S': (97452, 4.68, 1.361, [8.542, 9.318, 16.075]), 'P01-NW': (95634, 4.36, 1.526, [10.307, 9.483, 14.866]), 'P01-SE': (96690, 4.32, 1.343, [9.78, 10.206, 10.419]), 'P01-FLOOR': (98518, 13.56, None, [np.float32(19.195), np.float32(19.182), 3.964]), 'P01-DRESSING': (None, 15.93, None, None)} watertight: every piece closed
+[memcap] peak 3341 MB of 12000 MB

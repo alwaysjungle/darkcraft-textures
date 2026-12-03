@@ -1,0 +1,1277 @@
+{
+ "what": "Road step 5: the re-export changed the shading only. For every mesh of every kit GLB, before (the kit as step 4 left it) and after:\nshape     every triangle as its three corners, each corner its bit-identical float32 position and UV (TEXCOORD_0), the triangle\n          turned to start at its smallest corner (winding kept); the sorted lists must be equal: same positions, same triangles,\n          same winding, same UVs;\ntextures  every image's bytes (SHA-1);\nattributes  which vertex attributes each primitive carries (the step adds TANGENT).\n  python3 same_shape.py BEFORE_KIT_DIR AFTER_KIT_DIR OUT.json",
+ "files": {
+  "P01-C.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 4180732,
+   "bytes_after": 5137068,
+   "detail": {
+    "P01-C #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 96996,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-DRESSING.glb": {
+   "meshes": 66,
+   "meshes_with_the_same_shape": 66,
+   "images": 8,
+   "images_identical": 8,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 15588652,
+   "bytes_after": 15932748,
+   "detail": {
+    "Cube #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 12,
+     "attributes_before": [
+      "COLOR_0",
+      "COLOR_1",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0",
+      "TEXCOORD_1"
+     ],
+     "attributes_after": [
+      "COLOR_0",
+      "COLOR_1",
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0",
+      "TEXCOORD_1"
+     ]
+    },
+    "Cube.001 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 12,
+     "attributes_before": [
+      "COLOR_0",
+      "COLOR_1",
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0",
+      "TEXCOORD_1"
+     ],
+     "attributes_after": [
+      "COLOR_0",
+      "COLOR_1",
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0",
+      "TEXCOORD_1"
+     ]
+    },
+    "Cylinder #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.001 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.002 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.003 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.004 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.005 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.006 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.007 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.008 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.009 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.010 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.011 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 60,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.012 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.013 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.014 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.015 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.016 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.017 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.018 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.019 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.020 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.021 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 156,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.022 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.023 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.024 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.025 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.026 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.027 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.028 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.029 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.030 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.031 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.032 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.033 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.034 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.035 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.036 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.037 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.038 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.039 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.040 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.041 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.042 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.043 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.044 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.045 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.046 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.047 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.048 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "Cylinder.049 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 20,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ]
+    },
+    "R1 hanging roots (traced strands) #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 10286,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION"
+     ]
+    },
+    "Sphere #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.001 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.002 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.003 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.004 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.005 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.006 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.007 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.008 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.009 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.010 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "Sphere.011 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 140,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    },
+    "tripo_mesh_9d425f0d-5f66-4302-9577-3dc2e7edb190 #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 28508,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-E.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 3379764,
+   "bytes_after": 4350968,
+   "detail": {
+    "P01-E #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 98184,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-FLOOR.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 12588456,
+   "bytes_after": 13557148,
+   "detail": {
+    "P01-FLOOR #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 98518,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-N.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 3351932,
+   "bytes_after": 4258176,
+   "detail": {
+    "P01-N #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 94782,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-NE.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 3500988,
+   "bytes_after": 4465772,
+   "detail": {
+    "P01-NE #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 94726,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-NW.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 3425420,
+   "bytes_after": 4356012,
+   "detail": {
+    "P01-NW #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 95634,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-ROOF.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 3192124,
+   "bytes_after": 4110048,
+   "detail": {
+    "P01-ROOF #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 94662,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-S.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 3750804,
+   "bytes_after": 4681192,
+   "detail": {
+    "P01-S #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 97452,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-SE.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 3366956,
+   "bytes_after": 4318224,
+   "detail": {
+    "P01-SE #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 96690,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-SW.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 3515080,
+   "bytes_after": 4494808,
+   "detail": {
+    "P01-SW #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 98768,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  },
+  "P01-W.glb": {
+   "meshes": 1,
+   "meshes_with_the_same_shape": 1,
+   "images": 3,
+   "images_identical": 3,
+   "attributes_added": [
+    "TANGENT"
+   ],
+   "bytes_before": 3788348,
+   "bytes_after": 4720400,
+   "detail": {
+    "P01-W #0": {
+     "same_triangles_positions_uvs": true,
+     "triangles": 95948,
+     "attributes_before": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "attributes_after": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   }
+  }
+ },
+ "all_same_shape": true,
+ "all_images_identical": true
+}
