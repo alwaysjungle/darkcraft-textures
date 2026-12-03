@@ -3,132 +3,146 @@
   "P01-C": {
    "render_tris": 29999,
    "collision_tris": 2470,
+   "method": "weighted",
    "within_0_10_m": 1.0,
    "distance_m_p50_p95_max": [
-    0.006,
-    0.031,
-    0.1
+    0.005,
+    0.027,
+    0.095
    ]
   },
   "P01-E": {
    "render_tris": 30000,
-   "collision_tris": 2470,
-   "within_0_10_m": 0.9893,
+   "collision_tris": 2469,
+   "method": "rest_first",
+   "within_0_10_m": 0.9774,
    "distance_m_p50_p95_max": [
-    0.005,
-    0.057,
-    0.205
+    0.007,
+    0.072,
+    0.232
    ]
   },
   "P01-FLOOR": {
    "render_tris": 29999,
-   "collision_tris": 2470,
+   "collision_tris": 2469,
+   "method": "weighted",
    "within_0_10_m": 1.0,
    "distance_m_p50_p95_max": [
     0.001,
-    0.01,
-    0.036
+    0.009,
+    0.038
    ]
   },
   "P01-N": {
    "render_tris": 30000,
    "collision_tris": 2469,
-   "within_0_10_m": 0.9982,
+   "method": "rest_first",
+   "within_0_10_m": 0.9977,
    "distance_m_p50_p95_max": [
     0.005,
-    0.042,
-    0.181
+    0.039,
+    0.192
    ]
   },
   "P01-NE": {
    "render_tris": 30000,
-   "collision_tris": 2469,
-   "within_0_10_m": 0.9867,
+   "collision_tris": 2470,
+   "method": "rest_first",
+   "within_0_10_m": 0.9981,
    "distance_m_p50_p95_max": [
-    0.008,
-    0.062,
-    0.233
+    0.005,
+    0.043,
+    0.167
    ]
   },
   "P01-NW": {
    "render_tris": 30000,
-   "collision_tris": 2469,
-   "within_0_10_m": 0.9792,
+   "collision_tris": 2470,
+   "method": "weighted",
+   "within_0_10_m": 0.9878,
    "distance_m_p50_p95_max": [
-    0.008,
-    0.07,
-    0.265
+    0.007,
+    0.062,
+    0.182
    ]
   },
   "P01-ROOF": {
    "render_tris": 59999,
    "collision_tris": 2470,
-   "within_0_10_m": 0.2228,
+   "method": "rest_first",
+   "within_0_10_m": 0.999,
    "distance_m_p50_p95_max": [
-    0.301,
-    1.022,
-    1.988
+    0.01,
+    0.041,
+    0.199
    ]
   },
   "P01-S": {
    "render_tris": 29999,
    "collision_tris": 2469,
-   "within_0_10_m": 0.991,
+   "method": "rest_first",
+   "within_0_10_m": 0.9961,
    "distance_m_p50_p95_max": [
     0.006,
-    0.051,
-    0.347
+    0.046,
+    0.26
    ]
   },
   "P01-SE": {
    "render_tris": 29999,
    "collision_tris": 2469,
-   "within_0_10_m": 0.982,
+   "method": "weighted",
+   "within_0_10_m": 0.9869,
    "distance_m_p50_p95_max": [
-    0.005,
-    0.067,
-    0.281
+    0.004,
+    0.061,
+    0.247
    ]
   },
   "P01-SW": {
    "render_tris": 29999,
-   "collision_tris": 2469,
-   "within_0_10_m": 0.9828,
+   "collision_tris": 2470,
+   "method": "rest_first",
+   "within_0_10_m": 0.9717,
    "distance_m_p50_p95_max": [
-    0.006,
-    0.07,
-    0.344
+    0.007,
+    0.08,
+    0.288
    ]
   },
   "P01-W": {
    "render_tris": 29999,
-   "collision_tris": 2469,
-   "within_0_10_m": 0.9802,
+   "collision_tris": 2470,
+   "method": "rest_first",
+   "within_0_10_m": 0.9909,
    "distance_m_p50_p95_max": [
-    0.007,
-    0.068,
-    0.278
+    0.006,
+    0.055,
+    0.285
    ]
   }
  },
  "walking": {
+  "reachable_cells": 5177,
+  "reachable_within_5_cm": 0.9853,
+  "reachable_cells_off": 76,
   "walkable_cells": 5230,
-  "within_5_cm": 0.9719,
+  "within_5_cm": 0.9776,
   "height_diff_m_p50_p98_max": [
-   0.005,
-   0.083,
-   7.48
+   0.004,
+   0.053,
+   7.483
   ],
-  "cells_walkable_on_render_but_not_on_collision": 26,
-  "cells_walkable_on_collision_but_not_on_render": 70
+  "cells_walkable_on_render_but_not_on_collision": 22,
+  "cells_walkable_on_collision_but_not_on_render": 51
  },
  "rule": {
   "max_tris": 2500,
   "surface_fit_m": 0.1,
   "walk_m": 0.05,
-  "method": "render mesh welded at texture seams (1.5 cm), then decimated by MeshLab quadric edge collapse with up-facing surfaces below 2 m weighted 25x and wall feet below 2 m 4x; no UVs or materials"
+  "method": "render mesh welded at texture seams (15 mm), holes of up to 30 edges closed, then MeshLab quadric edge collapse with up-facing surfaces from the floor to 2 m weighted 60x and wall feet below 2.2 m 4x; no UVs or materials"
  },
  "all_within_budget": true,
- "surface_fit_pass": false,
- "walking_pass": false
+ "surface_fit_pass": true,
+ "walking_pass": true
 }
