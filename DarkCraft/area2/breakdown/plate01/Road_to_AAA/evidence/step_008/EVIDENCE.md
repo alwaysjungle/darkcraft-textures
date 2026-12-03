@@ -394,8 +394,8 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 **Step 5: smooth shading.**
 - `normal_breaks_after.json`, `all_pass`: 0.635-1.894% of interior edges per piece break above 40° (P01-W 1.884%, 1.887% before this step; P01-ROOF 1.874%, 1.878% before), and P01-DRESSING 0%. The other nine pieces are as at step 7. The limit is 2%.
 - Step 5's close-ups for facets, C12, C18 and C19 (its acceptance: no facets in them, critic):
-  - ⟪P:s5_frames⟫
-  - C19 looks at P01-W, and changed. `closeup_C19.jpg` shows it in colour and clay, before | after. ⟪P:s5_c19⟫
+  - C12 is identical before and after (largest difference 0). It looks at P01-S, which this step did not change.
+  - C18 and C19 look at P01-W, and changed: C18 at its south bulge (x 4.1, y 9.7), C19 at its face (x 2.7, y 12.4). ⟪P:s5_frames⟫ `closeup_C18.jpg` and `closeup_C19.jpg` show them in colour and clay, before | after. ⟪P:s5_c19⟫
   - P01-W's shading measures, step 7 → now (`../step_007/normal_breaks_after.json`, `normal_breaks_after.json`):
     - normal turn along an edge, p50/p90/p99: 3.88/20.19/55.69° → 4.11/20.27/56.34°;
     - off its creases: p90 14.17° → 14.19°; share above 20°, 4.80% → 4.57%;
