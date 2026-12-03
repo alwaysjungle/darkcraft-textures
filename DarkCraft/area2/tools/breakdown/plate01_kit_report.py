@@ -60,6 +60,7 @@ for pid in order:
     hs_ = '–' if pid == 'P01-ROOF' else f"{sz / (sx * sy) ** 0.5:.2f}"   # the roof is a shell: its height scale is not a wall's
     rows.append(f"| {pid} | `…{src[-17:]}` | {round(v.get('rotation_deg', 0)) % 360}° | {sx:.2f} × {sy:.2f} × {sz:.2f} | {v.get('stretch_xy', 1):.2f} | {hs_} | {off[0]:+.1f}, {off[1]:+.1f} | {extra} | {v['tris']:,} | {v['mb']} |")
 TRUE = [w_ for w_ in kit.get('true_walls', []) if P.get(w_, {}).get('true_proportions')]
+TRUE_AND = TRUE[0] if len(TRUE) == 1 else ', '.join(TRUE[:-1]) + ' and ' + TRUE[-1] if TRUE else ''   # 'P01-N and P01-S'
 seat = P.get('P01-ROOF', {}).get('seated_on_walls')
 seam = ', '.join(f"{k} {v}" for k, v in kit.get('seam_disagreement_m', {}).items() if v > 0)
 fl = P.get('P01-FLOOR'); dr = P.get('P01-DRESSING')
@@ -89,7 +90,7 @@ if seat:
         f"- grows it {seat['grown_xy']}× around the sky hole;",
         f"- lowers it {seat['lowered_m']} m, as far as the plate camera (0.45 m under the ceiling) and a 5.9 m room allow;",
         f"- then raises the wall pieces ({', '.join(f'{k} {v}×' for k, v in seat.get('walls_raised_by', {}).items())})" + (';' if TRUE else '.'),
-        *([f"- since road step 6, takes {', '.join(TRUE)} back to true proportions and bends the roof's rim down over {'its' if len(TRUE) == 1 else 'their'} top: an S-bend that keeps the "
+        *([f"- since road step 6, takes {TRUE_AND} back to true proportions and bends the roof's rim down over {'its top' if len(TRUE) == 1 else 'their tops'}: an S-bend that keeps the "
            "underside's length where it shows, carried on along a neighbour's top where the wall's face line runs onto it, and drooped where the "
            "roof's edge stops short of the wall line (since road step 7; `plate01_roof_bend.py`; `true_proportions` and `rim_bent_onto` in `kit.json`)."] if TRUE else []), '',
         *(["All four quarter turns of the roof about its hole were tried (`turns_tried` in `kit.json`). " +
@@ -100,7 +101,7 @@ if seat:
         f"| Wall faces with no roof over them | {b_['no_roof_over_wall_faces']:.0%} | {a_['no_roof_over_wall_faces']:.0%} |" + (f" {t_['no_roof_over_wall_faces']:.1%} |" if t_ else ''),
         f"| Ceiling over the floor (m), 1st · 50th percentile | {' · '.join(map(str, b_['ceiling_over_floor_m_p1_p50']))} | {' · '.join(map(str, a_['ceiling_over_floor_m_p1_p50']))} |" + (f" {' · '.join(map(str, t_['ceiling_over_floor_m_p1_p50']))} |" if t_ else '')]
     if kit.get('plate_camera_void_share') is not None: lines.append(f"| Plate-camera frame that sees out of the room | {VOID_AS_FITTED:.1%} | " + (f"– | {kit['plate_camera_void_share']:.1%} |" if t_ else f"{kit['plate_camera_void_share']:.1%} |"))
-    if t_: lines += ['', f"*Now* is this kit, with {', '.join(TRUE)} at true proportions and the rim bent onto {'it' if len(TRUE) == 1 else 'them'} (`seated_on_walls.after_true_walls` in `kit.json`; the plate-camera share is this build's render). "
+    if t_: lines += ['', f"*Now* is this kit, with {TRUE_AND} at true proportions and the rim bent onto {'it' if len(TRUE) == 1 else 'them'} (`seated_on_walls.after_true_walls` in `kit.json`; the plate-camera share is this build's render). "
                      "*Seated, walls raised* is the seat before road step 6, every wall raised to the roof."]
     lines += ['', "What's left is where the roof model doesn't reach the walls at all, and where a wall top dips low (see `REVIEW_NOTES.md`). Adjusting can't close those.",
               '', '![before and after](renders/before_after_roof_seat.jpg)']
