@@ -18,9 +18,9 @@
   },
   "P01-DRESSING": {
    "C1 candle stub": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -33,9 +33,9 @@
     "closed": true
    },
    "C1 candle stub.001": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -48,9 +48,9 @@
     "closed": true
    },
    "C1 candle stub.002": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -63,9 +63,9 @@
     "closed": true
    },
    "C1 candle stub.003": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -79,7 +79,7 @@
    },
    "C1 flame": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -94,7 +94,7 @@
    },
    "C1 flame.001": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -109,7 +109,7 @@
    },
    "C1 flame.002": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -124,7 +124,7 @@
    },
    "C1 flame.003": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -138,9 +138,9 @@
     "closed": true
    },
    "C2 candle stub": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -153,9 +153,9 @@
     "closed": true
    },
    "C2 candle stub.001": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -168,9 +168,9 @@
     "closed": true
    },
    "C2 candle stub.002": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -183,9 +183,9 @@
     "closed": true
    },
    "C2 candle stub.003": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -199,7 +199,7 @@
    },
    "C2 flame": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -214,7 +214,7 @@
    },
    "C2 flame.001": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -229,7 +229,7 @@
    },
    "C2 flame.002": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -244,7 +244,7 @@
    },
    "C2 flame.003": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -258,9 +258,9 @@
     "closed": true
    },
    "C3 candle stub": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -273,9 +273,9 @@
     "closed": true
    },
    "C3 candle stub.001": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -288,9 +288,9 @@
     "closed": true
    },
    "C3 candle stub.002": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -303,9 +303,9 @@
     "closed": true
    },
    "C3 candle stub.003": {
-    "triangles": 60,
-    "vertices": 96,
-    "positions": 32,
+    "triangles": 256,
+    "vertices": 166,
+    "positions": 130,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -319,7 +319,7 @@
    },
    "C3 flame": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -334,7 +334,7 @@
    },
    "C3 flame.001": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -349,7 +349,7 @@
    },
    "C3 flame.002": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -364,7 +364,7 @@
    },
    "C3 flame.003": {
     "triangles": 140,
-    "vertices": 300,
+    "vertices": 97,
     "positions": 72,
     "open_edges": 0,
     "non_manifold_edges": 0,
@@ -393,13 +393,13 @@
     "closed": true
    },
    "F1 amber fungus cap": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.0132,
+    "volume_m3": 0.012,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -408,13 +408,13 @@
     "closed": true
    },
    "F1 amber fungus cap.001": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.0059,
+    "volume_m3": 0.006,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -423,9 +423,9 @@
     "closed": true
    },
    "F1 amber fungus cap.002": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -438,13 +438,13 @@
     "closed": true
    },
    "F1 amber fungus cap.003": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.0038,
+    "volume_m3": 0.003,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -453,13 +453,13 @@
     "closed": true
    },
    "F1 amber fungus cap.004": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.004,
+    "volume_m3": 0.0032,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -468,13 +468,13 @@
     "closed": true
    },
    "F2 amber fungus cap": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.0067,
+    "volume_m3": 0.0063,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -483,13 +483,13 @@
     "closed": true
    },
    "F2 amber fungus cap.001": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.0034,
+    "volume_m3": 0.0032,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -498,13 +498,13 @@
     "closed": true
    },
    "F2 amber fungus cap.002": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.0025,
+    "volume_m3": 0.0019,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -513,13 +513,13 @@
     "closed": true
    },
    "F2 amber fungus cap.003": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.0024,
+    "volume_m3": 0.0017,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -528,13 +528,13 @@
     "closed": true
    },
    "F2 amber fungus cap.004": {
-    "triangles": 156,
-    "vertices": 240,
-    "positions": 80,
+    "triangles": 880,
+    "vertices": 531,
+    "positions": 442,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.0012,
+    "volume_m3": 0.0011,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -558,9 +558,9 @@
     "closed": false
    },
    "W1 brass peg": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -573,9 +573,9 @@
     "closed": true
    },
    "W1 brass peg.001": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -588,9 +588,9 @@
     "closed": true
    },
    "W1 brass peg.002": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -603,9 +603,9 @@
     "closed": true
    },
    "W1 brass peg.003": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -618,9 +618,9 @@
     "closed": true
    },
    "W1 brass peg.004": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -633,9 +633,9 @@
     "closed": true
    },
    "W1 brass peg.005": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -648,9 +648,9 @@
     "closed": true
    },
    "W1 brass peg.006": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -663,9 +663,9 @@
     "closed": true
    },
    "W1 brass peg.007": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -678,9 +678,9 @@
     "closed": true
    },
    "W1 brass peg.008": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -693,9 +693,9 @@
     "closed": true
    },
    "W1 brass peg.009": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -708,9 +708,9 @@
     "closed": true
    },
    "W1 brass peg.010": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -723,9 +723,9 @@
     "closed": true
    },
    "W1 brass peg.011": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -738,9 +738,9 @@
     "closed": true
    },
    "W1 brass peg.012": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -753,9 +753,9 @@
     "closed": true
    },
    "W1 brass peg.013": {
-    "triangles": 28,
-    "vertices": 48,
-    "positions": 16,
+    "triangles": 96,
+    "vertices": 70,
+    "positions": 50,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -768,9 +768,9 @@
     "closed": true
    },
    "W1 brass wire": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -783,9 +783,9 @@
     "closed": true
    },
    "W1 brass wire.001": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -798,9 +798,9 @@
     "closed": true
    },
    "W1 brass wire.002": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -813,9 +813,9 @@
     "closed": true
    },
    "W1 brass wire.003": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -828,9 +828,9 @@
     "closed": true
    },
    "W1 brass wire.004": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -843,9 +843,9 @@
     "closed": true
    },
    "W1 brass wire.005": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -858,9 +858,9 @@
     "closed": true
    },
    "W1 brass wire.006": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -873,9 +873,9 @@
     "closed": true
    },
    "W1 brass wire.007": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -888,9 +888,9 @@
     "closed": true
    },
    "W1 brass wire.008": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -903,9 +903,9 @@
     "closed": true
    },
    "W1 brass wire.009": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -918,9 +918,9 @@
     "closed": true
    },
    "W1 brass wire.010": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -933,9 +933,9 @@
     "closed": true
    },
    "W1 brass wire.011": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -948,9 +948,9 @@
     "closed": true
    },
    "W1 brass wire.012": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -963,9 +963,9 @@
     "closed": true
    },
    "W1 brass wire.013": {
-    "triangles": 20,
-    "vertices": 36,
-    "positions": 12,
+    "triangles": 72,
+    "vertices": 54,
+    "positions": 38,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
@@ -978,13 +978,13 @@
     "closed": true
    },
    "W1 clay post": {
-    "triangles": 12,
-    "vertices": 24,
-    "positions": 8,
+    "triangles": 188,
+    "vertices": 115,
+    "positions": 96,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.2023,
+    "volume_m3": 0.2018,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,
@@ -993,13 +993,13 @@
     "closed": true
    },
    "W1 clay post.001": {
-    "triangles": 12,
-    "vertices": 24,
-    "positions": 8,
+    "triangles": 188,
+    "vertices": 115,
+    "positions": 96,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "winding_flips": 0,
-    "volume_m3": 0.2023,
+    "volume_m3": 0.2018,
     "near_misses_under_0.1mm": 0,
     "degenerate_triangles": 0,
     "duplicate_vertices": 0,

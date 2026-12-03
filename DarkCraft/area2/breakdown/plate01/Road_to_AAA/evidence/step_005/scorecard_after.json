@@ -1,5 +1,5 @@
 {
- "when": "2026-12-03 10:32 UTC",
+ "when": "2026-12-03 12:26 UTC",
  "structure": {
   "wall_faces_without_roof": 0.206,
   "median_wall_top_gap_m": 0.1,
@@ -46,21 +46,21 @@
    "mb": 5.14
   },
   "P01-DRESSING": {
-   "tris": 43450,
-   "area_m2": 182.7,
+   "tris": 55074,
+   "area_m2": 12.4,
    "texture_px": {
     "base": 4096,
     "normal": 2048,
     "rough_metal": 2048
    },
-   "texel_density_px_per_m": 303,
+   "texel_density_px_per_m": 1162,
    "uv2": false,
    "missing_uv_refs": [
     "M08 Hanging roots:base:texCoord -1",
     "M02 Red clay strata (projected albedo):normal:texCoord 1",
     "M02 Red clay strata (projected albedo):rough_metal:texCoord 1"
    ],
-   "mb": 15.93
+   "mb": 16.18
   },
   "P01-E": {
    "tris": 98184,
@@ -208,9 +208,10 @@
     "normal_break_above_40_deg_share": 0.00635,
     "normal_turn_off_the_creases_deg_p90": 24.73
    },
-   "P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)": {
+   "P01-DRESSING": {
     "normal_break_above_40_deg_share": 0.0,
-    "normal_turn_off_the_creases_deg_p90": 27.9
+    "normal_turn_off_the_creases_deg_p90": 38.5,
+    "each_mesh_once_normal_break_above_40_deg_share": 0.0
    },
    "P01-E": {
     "normal_break_above_40_deg_share": 0.01882,

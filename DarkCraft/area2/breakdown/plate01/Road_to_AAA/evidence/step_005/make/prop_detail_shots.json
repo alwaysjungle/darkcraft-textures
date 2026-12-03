@@ -1,0 +1,107 @@
+[
+ {
+  "group": "prop detail",
+  "id": "D_C1",
+  "pos": [
+   17.17,
+   19.42,
+   0.55
+  ],
+  "at": [
+   17.51,
+   19.91,
+   0.15
+  ],
+  "note": "candles C1 at 0.6 m, from the room side"
+ },
+ {
+  "group": "prop detail",
+  "id": "D_C2",
+  "pos": [
+   19.11,
+   14.08,
+   0.55
+  ],
+  "at": [
+   19.69,
+   14.25,
+   0.17
+  ],
+  "note": "candles C2 at 0.6 m"
+ },
+ {
+  "group": "prop detail",
+  "id": "D_C3",
+  "pos": [
+   13.95,
+   6.03,
+   0.55
+  ],
+  "at": [
+   14.14,
+   5.46,
+   0.16
+  ],
+  "note": "candles C3 at 0.6 m"
+ },
+ {
+  "group": "prop detail",
+  "id": "D_F1",
+  "pos": [
+   8.42,
+   7.89,
+   0.75
+  ],
+  "at": [
+   7.72,
+   7.1,
+   0.33
+  ],
+  "note": "fungus caps F1 at 1 m"
+ },
+ {
+  "group": "prop detail",
+  "id": "D_F2",
+  "pos": [
+   13.6,
+   18.1,
+   0.55
+  ],
+  "at": [
+   13.82,
+   18.97,
+   0.2
+  ],
+  "note": "fungus caps F2 at 0.9 m"
+ },
+ {
+  "group": "prop detail",
+  "id": "D_W1_post",
+  "pos": [
+   18.64,
+   16.93,
+   1.0
+  ],
+  "at": [
+   19.25,
+   17.32,
+   0.85
+  ],
+  "note": "the near clay post and its brass pegs at 0.7 m"
+ },
+ {
+  "group": "prop detail",
+  "id": "D_W1",
+  "pos": [
+   18.65,
+   17.65,
+   1.35
+  ],
+  "at": [
+   19.85,
+   18.7,
+   0.85
+  ],
+  "note": "the loom: posts, pegs and wires at 1.6 m"
+ }
+]

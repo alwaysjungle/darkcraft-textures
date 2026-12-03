@@ -25,7 +25,7 @@
    "collision_area_facing_like_render": 0.9878
   },
   "P01-DRESSING": {
-   "render_triangles": 71958,
+   "render_triangles": 83582,
    "triangles": 2414,
    "vertices_in_file": 1247,
    "distinct_positions": 1247,
@@ -41,14 +41,14 @@
     0.007,
     0.035,
     0.057,
-    0.105
+    0.091
    ],
-   "collision_area_facing_like_render": 0.9012,
+   "collision_area_facing_like_render": 0.9035,
    "fit_measured_on": "the whole dressing: every object in it",
    "by_kind": {
     "husk": {
      "render_triangles": 57016,
-     "area_share": 0.5545,
+     "area_share": 0.5674,
      "samples": 4000,
      "within_0_10_m": 1.0,
      "distance_m_p95_max": [
@@ -58,19 +58,19 @@
      "lowest_point_m": 0.04
     },
     "clay post": {
-     "render_triangles": 24,
-     "area_share": 0.1963,
+     "render_triangles": 376,
+     "area_share": 0.1958,
      "samples": 4000,
      "within_0_10_m": 1.0,
      "distance_m_p95_max": [
-      0.0,
-      0.0
+      0.001,
+      0.005
      ],
      "lowest_point_m": -0.01
     },
     "wire frame": {
-     "render_triangles": 672,
-     "area_share": 0.0678,
+     "render_triangles": 2352,
+     "area_share": 0.0692,
      "samples": 4000,
      "within_0_10_m": 1.0,
      "distance_m_p95_max": [
@@ -80,8 +80,8 @@
      "lowest_point_m": 0.3
     },
     "candle": {
-     "render_triangles": 2400,
-     "area_share": 0.0341,
+     "render_triangles": 4752,
+     "area_share": 0.0345,
      "samples": 4000,
      "within_0_10_m": 1.0,
      "distance_m_p95_max": [
@@ -91,19 +91,19 @@
      "lowest_point_m": 0.03
     },
     "fungus": {
-     "render_triangles": 1560,
-     "area_share": 0.0912,
+     "render_triangles": 8800,
+     "area_share": 0.0756,
      "samples": 4000,
      "within_0_10_m": 1.0,
      "distance_m_p95_max": [
-      0.03,
-      0.05
+      0.027,
+      0.051
      ],
      "lowest_point_m": 0.04
     },
     "roots": {
      "render_triangles": 10286,
-     "area_share": 0.0562,
+     "area_share": 0.0575,
      "samples": 4000,
      "within_0_10_m": 1.0,
      "distance_m_p95_max": [

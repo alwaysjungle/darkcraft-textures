@@ -1,5 +1,5 @@
 {
- "what": "Plate 01 (road step 5): how each kit mesh is shaded, measured from the exported GLBs (pure numpy, no Blender).\n\nEach structural piece (every P01-*.glb but the dressing) and the Tripo husk mesh in the dressing, from its raw float32 attributes.\nVertices whose positions are bit-identical are joined (the export splits a surface into copies along its UV seams), and every edge\nof the joined surface that two triangles share is an interior edge. Per interior edge:\n  normal break   at each end of the edge, the angle between the normal one triangle carries there and the normal the other carries\n                 there (0 when both use the same vertex); the edge's break is the larger of its two ends. A break is a hard edge:\n                 the shading jumps across it. The acceptance counts edges with a break above 40 degrees.\n  normal turn    along each triangle's side of the edge, the angle between the normals at the edge's two ends; the larger side.\n                 Shading follows the normal, so when it turns by tens of degrees along one short edge, each triangle reads as a\n                 facet. The facet measure.\n  dihedral       the angle between the two triangles' planes: the shape itself (the normals do not change it).\nPer corner: the angle between the vertex normal and its triangle's plane normal (above 90 degrees the corner is shaded as facing away),\nand how large the triangles with such a corner are (their share of the surface area, their median area against all triangles').\nSeam edges: interior edges whose two triangles use different vertices at either end (a cut in the UV map, or a normal split).\nReal creases (plate01_creases.py: long, smooth lines of edges where the surface turns more than 40 degrees; the geometry decides\nthem, so they are the same edges whatever the normals): the facet measure again, apart for the edges with an end on a crease and\nthe edges away from them (the surfaces), and across each crease edge, the angle between the normals at the far corners of its two\ntriangles (how much of the crease's turn the shading keeps within one triangle each side), beside the crease's dihedral; apart\nfor the crease edges the builder's method shades hard (plate01_creases.pick_hard, within 1.9% of the interior edges, where one\nshared normal would shade worst; decided by the geometry, so the same edges in every export) and the soft ones, with the breaks\nfound on each and off them.\nTangents, where exported: their length, how far from perpendicular to the normal (MikkTSpace frames are; count above |t . n| 0.001),\nand the handedness w.",
+ "what": "Plate 01 (road step 5): how each kit mesh is shaded, measured from the exported GLBs (pure numpy, no Blender).\n\nEach structural piece (every P01-*.glb but the dressing), and the dressing as one piece: every node in P01-DRESSING.glb that\ncarries a mesh (the two husks, the coded props and the roots), each instance as drawn, the counts summed over them (and again\nwith each mesh counted once), with a table per kind and the husk in full. Each mesh is read from its raw float32 attributes, in\nits own space when its node transform is a similarity (a rotation and one scale: angles unchanged), else with the node\ntransform applied (positions by the matrix, normals by its inverse transpose, tangents by the matrix). Vertices whose positions\nare bit-identical are joined (the export splits a surface into copies along its UV seams), and every edge\nof the joined surface that two triangles share is an interior edge. Per interior edge:\n  normal break   at each end of the edge, the angle between the normal one triangle carries there and the normal the other carries\n                 there (0 when both use the same vertex); the edge's break is the larger of its two ends. A break is a hard edge:\n                 the shading jumps across it. The acceptance counts edges with a break above 40 degrees.\n  normal turn    along each triangle's side of the edge, the angle between the normals at the edge's two ends; the larger side.\n                 Shading follows the normal, so when it turns by tens of degrees along one short edge, each triangle reads as a\n                 facet. The facet measure.\n  dihedral       the angle between the two triangles' planes: the shape itself (the normals do not change it).\nPer corner: the angle between the vertex normal and its triangle's plane normal (above 90 degrees the corner is shaded as facing away),\nand how large the triangles with such a corner are (their share of the surface area, their median area against all triangles').\nSeam edges: interior edges whose two triangles use different vertices at either end (a cut in the UV map, or a normal split).\nReal creases (structural pieces and the husk; plate01_creases.py: long, smooth lines of edges where the surface turns more than 40 degrees; the geometry decides\nthem, so they are the same edges whatever the normals): the facet measure again, apart for the edges with an end on a crease and\nthe edges away from them (the surfaces), and across each crease edge, the angle between the normals at the far corners of its two\ntriangles (how much of the crease's turn the shading keeps within one triangle each side), beside the crease's dihedral; apart\nfor the crease edges the builder's method shades hard (plate01_creases.pick_hard, within 1.9% of the interior edges, where one\nshared normal would shade worst; decided by the geometry, so the same edges in every export) and the soft ones, with the breaks\nfound on each and off them.\nTangents, where exported: their length, how far from perpendicular to the normal (MikkTSpace frames are; count above |t . n| 0.001),\nand the handedness w.",
  "limit": "at most 2% of interior edges with a normal break above 40 degrees, per piece",
  "pieces": {
   "P01-C": {
@@ -105,83 +105,241 @@
    },
    "passes": true
   },
-  "P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)": {
-   "triangles": 28508,
-   "vertices": 17720,
-   "positions": 14162,
-   "interior_edges": 42762,
-   "edges_not_shared_by_exactly_two_triangles": 0,
-   "seam_edges": 3274,
-   "seam_edges_with_a_break_above_0.1_deg": 0,
-   "normal_break_above_1_deg": 0,
+  "P01-DRESSING": {
+   "what": "the whole dressing as one piece: every node with a mesh, its node transform applied to positions and normals",
+   "instances": 67,
+   "meshes": 66,
+   "triangles": 83582,
+   "interior_edges": 122652,
    "normal_break_above_40_deg": 0,
    "normal_break_above_40_deg_share": 0.0,
+   "normal_break_above_1_deg": 0,
    "normal_break_max_deg": 0.0,
+   "each_mesh_once": {
+    "interior_edges": 79890,
+    "normal_break_above_40_deg": 0,
+    "normal_break_above_40_deg_share": 0.0
+   },
    "normal_turn_along_an_edge_deg_p50_p90_p99": [
-    9.13,
-    27.9,
-    67.44
+    10.75,
+    38.47,
+    66.96
    ],
-   "normal_turn_above_20_deg_share": 0.18198,
-   "dihedral_deg_p50_p90_p99": [
-    9.64,
-    47.29,
-    99.51
-   ],
-   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
-    12.51,
-    48.85,
-    88.45
-   ],
-   "corners_shaded_as_facing_away_share": 0.00924,
+   "normal_turn_above_20_deg_share": 0.28855,
+   "corners_shaded_as_facing_away_share": 0.00633,
    "real_creases": {
-    "interior_edges": 42762,
-    "candidate_edges_above_40_deg": 5729,
-    "crease_lines": 0,
-    "crease_edges": 0,
-    "crease_edge_share": 0.0,
-    "crease_length_m": 0.0,
-    "crease_line_length_m_p50_max": null,
-    "edges_with_an_end_on_a_crease": 0,
+    "note": "crease analysis on the husk only (the props and roots carry one normal per position)",
     "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     10.75,
+     38.5,
+     66.96
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.28877
+   },
+   "by_kind": {
+    "amber fungus cap": {
+     "instances": 10,
+     "interior_edges": 13200,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 8800,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      9.5,
+      39.06,
+      53.84
+     ],
+     "normal_turn_above_20_deg_share": 0.30955
+    },
+    "brass peg": {
+     "instances": 14,
+     "interior_edges": 2016,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 1344,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      43.55,
+      57.98,
+      58.41
+     ],
+     "normal_turn_above_20_deg_share": 0.72222
+    },
+    "brass wire": {
+     "instances": 14,
+     "interior_edges": 1512,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 1008,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      43.29,
+      66.96,
+      67.67
+     ],
+     "normal_turn_above_20_deg_share": 0.72222
+    },
+    "candle stub": {
+     "instances": 12,
+     "interior_edges": 4608,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 3072,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      25.72,
+      33.19,
+      36.31
+     ],
+     "normal_turn_above_20_deg_share": 0.625
+    },
+    "clay post": {
+     "instances": 2,
+     "interior_edges": 564,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 376,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      29.66,
+      39.53,
+      41.15
+     ],
+     "normal_turn_above_20_deg_share": 0.80851
+    },
+    "flame": {
+     "instances": 12,
+     "interior_edges": 2520,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 1680,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      35.27,
+      37.17,
+      51.26
+     ],
+     "normal_turn_above_20_deg_share": 0.7381
+    },
+    "hanging roots": {
+     "instances": 1,
+     "interior_edges": 12708,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 10286,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      26.84,
+      56.06,
+      70.78
+     ],
+     "normal_turn_above_20_deg_share": 0.62929
+    },
+    "husk": {
+     "instances": 2,
+     "interior_edges": 85524,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 57016,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      9.13,
+      27.9,
+      67.47
+     ],
+     "normal_turn_above_20_deg_share": 0.18198
+    }
+   },
+   "husk": {
+    "triangles": 28508,
+    "vertices": 17720,
+    "positions": 14162,
+    "interior_edges": 42762,
+    "edges_not_shared_by_exactly_two_triangles": 0,
+    "seam_edges": 3274,
+    "seam_edges_with_a_break_above_0.1_deg": 0,
+    "normal_break_above_1_deg": 0,
+    "normal_break_above_40_deg": 0,
+    "normal_break_above_40_deg_share": 0.0,
+    "normal_break_max_deg": 0.0,
+    "normal_turn_along_an_edge_deg_p50_p90_p99": [
      9.13,
      27.9,
      67.44
     ],
-    "normal_turn_off_the_creases_above_20_deg_share": 0.18198,
-    "normal_turn_at_the_creases_deg_p50_p90_p99": null,
-    "crease_dihedral_deg_p50_p90": null,
-    "normal_turn_across_a_crease_deg_p50_p90": null,
-    "breaks_above_1_deg_off_the_creases": 0,
-    "hard_creases": {
-     "edges": 0,
-     "share_of_interior_edges": 0.0,
-     "dihedral_deg_p50_p90": null,
-     "edges_with_a_break_above_1_deg": 0,
-     "normal_break_deg_p50_p90": null,
-     "normal_turn_across_deg_p50_p90": null
+    "normal_turn_above_20_deg_share": 0.18198,
+    "dihedral_deg_p50_p90_p99": [
+     9.64,
+     47.29,
+     99.51
+    ],
+    "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+     12.51,
+     48.85,
+     88.45
+    ],
+    "corners_shaded_as_facing_away_share": 0.00924,
+    "real_creases": {
+     "interior_edges": 42762,
+     "candidate_edges_above_40_deg": 5729,
+     "crease_lines": 0,
+     "crease_edges": 0,
+     "crease_edge_share": 0.0,
+     "crease_length_m": 0.0,
+     "crease_line_length_m_p50_max": null,
+     "edges_with_an_end_on_a_crease": 0,
+     "normal_turn_off_the_creases_deg_p50_p90_p99": [
+      9.13,
+      27.9,
+      67.44
+     ],
+     "normal_turn_off_the_creases_above_20_deg_share": 0.18198,
+     "normal_turn_at_the_creases_deg_p50_p90_p99": null,
+     "crease_dihedral_deg_p50_p90": null,
+     "normal_turn_across_a_crease_deg_p50_p90": null,
+     "breaks_above_1_deg_off_the_creases": 0,
+     "hard_creases": {
+      "edges": 0,
+      "share_of_interior_edges": 0.0,
+      "dihedral_deg_p50_p90": null,
+      "edges_with_a_break_above_1_deg": 0,
+      "normal_break_deg_p50_p90": null,
+      "normal_turn_across_deg_p50_p90": null
+     },
+     "soft_creases": {
+      "edges": 0,
+      "share_of_interior_edges": 0.0,
+      "dihedral_deg_p50_p90": null,
+      "edges_with_a_break_above_1_deg": 0,
+      "normal_break_deg_p50_p90": null,
+      "normal_turn_across_deg_p50_p90": null
+     }
     },
-    "soft_creases": {
-     "edges": 0,
-     "share_of_interior_edges": 0.0,
-     "dihedral_deg_p50_p90": null,
-     "edges_with_a_break_above_1_deg": 0,
-     "normal_break_deg_p50_p90": null,
-     "normal_turn_across_deg_p50_p90": null
-    }
-   },
-   "triangles_with_a_corner_facing_away": {
-    "count": 446,
-    "share_of_the_surface_area": 0.00432,
-    "median_area_vs_all_triangles_median": 0.306
+    "triangles_with_a_corner_facing_away": {
+     "count": 446,
+     "share_of_the_surface_area": 0.00432,
+     "median_area_vs_all_triangles_median": 0.306
+    },
+    "tangents": {
+     "length_error_max": 8e-05,
+     "tangent_dot_normal_max": 0.00014,
+     "not_perpendicular_above_0.001": 0,
+     "handedness_values": [
+      1.0
+     ]
+    },
+    "passes": true,
+    "node": "doll husk H1 (Tripo husk)",
+    "mesh": 24
    },
    "tangents": {
-    "length_error_max": 8e-05,
-    "tangent_dot_normal_max": 0.00014,
-    "not_perpendicular_above_0.001": 0,
-    "handedness_values": [
-     1.0
-    ]
+    "meshes": 66,
+    "meshes_with_tangents": 65,
+    "meshes_without": [
+     "R1 hanging roots (traced strands)"
+    ],
+    "instances_with_tangents": 66,
+    "not_perpendicular_above_0.001": 0
    },
    "passes": true
   },

@@ -33,12 +33,15 @@ Writes into the evidence folder:
                        soft creases only | after, at 2x
   guard_change.jpg     the four close-ups where the guard changed the clay frame most (share of pixels changed by more than 24 grey
                        levels), each at the 200 x 200 window of most change (searched every 20 px), plain averaging | guard, at 2x
-    python3 sheets5.py CAP
+    python3 sheets5.py CAP [before_after]
+With before_after it writes only captures/, the three closeup_ sheets, crops_full_res.jpg and the all_closeups_ sheets: try 2 remade
+those on its own kit (after = try 2's frames); the sheets that compare the method's exports (creases_kept, creases_kept_crops,
+hard_creases, crevice_specks, guard_change) were made in try 1 against try 1's after frames, whose structural pieces are the same.
 """
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw
-E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); CAP = sys.argv[1]
+E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); CAP = sys.argv[1]; PART = sys.argv[2] if len(sys.argv) > 2 else 'all'
 VIEWS = [f'C{i:02d}' for i in range(1, 22)] + ['P_C1', 'P_C2', 'P_C3', 'P_doll_husk_H1', 'P_doll_husk_H2', 'P_F1', 'P_F2', 'P_R1', 'P_W1']
 NAME = {'before': 'before', 'plain': 'plain averaging (replaced)', 'soft': 'soft creases only (replaced)', 'after': 'after', 'guard': 'plain averaging + guard (left off)'}
 SHORT = {'before': 'before', 'plain': 'plain averaging', 'soft': 'soft creases only', 'after': 'after'}
@@ -83,6 +86,7 @@ for kind, name in (('std', 'colour'), ('clay', 'clay')):
             S.paste(load(when, kind, v).resize((W, H), Image.LANCZOS), (x0 + c * (W + 4), y0)); label(S, (x0 + c * (W + 4), y0), f'{v} {when}')
     S.save(os.path.join(E, f'all_closeups_{name}.jpg'), quality=88)
 
+if PART == 'before_after': print('ok (before | after sheets only)'); sys.exit(0)
 FOUR = ('before', 'plain', 'soft', 'after')
 CV = ['P_F1', 'C18', 'C12', 'V_in', 'P_F2', 'C19']
 S = Image.new('RGB', (4 * 646, len(CV) * 366), (255, 255, 255))

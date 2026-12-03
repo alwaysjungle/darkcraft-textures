@@ -1,0 +1,2621 @@
+{
+ "what": "Road step 5, try 2: the dressing's coded props, before (try 1's kit) and after (this kit), per node, in world space (each node's\ntransform applied: try 1 kept the props' scale on their nodes, this kit has it in the meshes).\n\n  shading   the exported normals against one normal per joined position recomputed from the exported positions (the mean of the\n            triangles' normals round it, weighted by area times corner angle: plate01_prop_shading.position_normals, here in numpy\n            from the GLB), the largest angle between them; and the normal breaks (normal_breaks: the largest, and how many above 40).\n  shape     how far each surface moved: the distance from points on the after surface (vertices, edge midpoints and triangle\n            centroids) to the before surface, and from points on the before surface to the after surface (the max and the 99th\n            percentile, mm). For a rounded rim the most is the old corner's distance to the round, about 0.41 of the bevel width.\n  place     the lowest point (z) and the plan centre (the middle of its x, y extent) of each prop, before and after, in kit space\n            (Z up: the GLB's Y-up positions turned as Blender's importer turns them, x, -z, y): a prop stands where it stood.\n  triangles before and after.",
+ "by_kind": {
+  "amber fungus cap": {
+   "objects": 10,
+   "triangles_before": 1560,
+   "triangles_after": 8800,
+   "interior_edges": 13200,
+   "normal_break_above_40_deg": 0,
+   "normal_break_max_deg": 0.0,
+   "exported_normal_vs_recomputed_deg_max": 0.0044,
+   "moved_mm_after_to_before_max": 33.12,
+   "moved_mm_before_to_after_max": 40.74,
+   "lowest_z_change_mm_max": 25.1,
+   "plan_centre_change_mm_max": 11.61
+  },
+  "brass peg": {
+   "objects": 14,
+   "triangles_before": 392,
+   "triangles_after": 1344,
+   "interior_edges": 2016,
+   "normal_break_above_40_deg": 0,
+   "normal_break_max_deg": 0.0,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "moved_mm_after_to_before_max": 0.59,
+   "moved_mm_before_to_after_max": 0.86,
+   "lowest_z_change_mm_max": 0.0,
+   "plan_centre_change_mm_max": 0.0
+  },
+  "brass wire": {
+   "objects": 14,
+   "triangles_before": 280,
+   "triangles_after": 1008,
+   "interior_edges": 1512,
+   "normal_break_above_40_deg": 0,
+   "normal_break_max_deg": 0.0,
+   "exported_normal_vs_recomputed_deg_max": 0.0032,
+   "moved_mm_after_to_before_max": 0.44,
+   "moved_mm_before_to_after_max": 0.67,
+   "lowest_z_change_mm_max": 0.5,
+   "plan_centre_change_mm_max": 0.0
+  },
+  "candle stub": {
+   "objects": 12,
+   "triangles_before": 720,
+   "triangles_after": 3072,
+   "interior_edges": 4608,
+   "normal_break_above_40_deg": 0,
+   "normal_break_max_deg": 0.0,
+   "exported_normal_vs_recomputed_deg_max": 0.004,
+   "moved_mm_after_to_before_max": 1.27,
+   "moved_mm_before_to_after_max": 1.91,
+   "lowest_z_change_mm_max": 0.2,
+   "plan_centre_change_mm_max": 0.0
+  },
+  "clay post": {
+   "objects": 2,
+   "triangles_before": 24,
+   "triangles_after": 376,
+   "interior_edges": 564,
+   "normal_break_above_40_deg": 0,
+   "normal_break_max_deg": 0.0,
+   "exported_normal_vs_recomputed_deg_max": 0.0037,
+   "moved_mm_after_to_before_max": 6.53,
+   "moved_mm_before_to_after_max": 11.32,
+   "lowest_z_change_mm_max": 0.0,
+   "plan_centre_change_mm_max": 0.0
+  },
+  "flame": {
+   "objects": 12,
+   "triangles_before": 1680,
+   "triangles_after": 1680,
+   "interior_edges": 2520,
+   "normal_break_above_40_deg": 0,
+   "normal_break_max_deg": 0.0,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "moved_mm_after_to_before_max": 0.0,
+   "moved_mm_before_to_after_max": 0.0,
+   "lowest_z_change_mm_max": 0.0,
+   "plan_centre_change_mm_max": 0.0
+  }
+ },
+ "objects": {
+  "C1 candle stub": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.004,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.91,
+    1.91
+   ],
+   "lowest_z_m_before_after": [
+    0.037,
+    0.0368
+   ],
+   "plan_centre_m_before_after": [
+    [
+     17.5148,
+     19.8402
+    ],
+    [
+     17.5148,
+     19.8402
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 4e-05,
+    "tangent_dot_normal_max": 9e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C1 candle stub.001": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0034,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.91,
+    1.91
+   ],
+   "lowest_z_m_before_after": [
+    0.037,
+    0.0368
+   ],
+   "plan_centre_m_before_after": [
+    [
+     17.5572,
+     19.8831
+    ],
+    [
+     17.5572,
+     19.8831
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C1 candle stub.002": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0037,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.81,
+    1.81
+   ],
+   "lowest_z_m_before_after": [
+    0.037,
+    0.037
+   ],
+   "plan_centre_m_before_after": [
+    [
+     17.4575,
+     19.8967
+    ],
+    [
+     17.4575,
+     19.8967
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 6e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C1 candle stub.003": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.89,
+    1.89
+   ],
+   "lowest_z_m_before_after": [
+    0.037,
+    0.0369
+   ],
+   "plan_centre_m_before_after": [
+    [
+     17.5349,
+     19.9754
+    ],
+    [
+     17.5349,
+     19.9754
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 6e-05,
+    "tangent_dot_normal_max": 9e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C1 flame": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.2754,
+    0.2754
+   ],
+   "plan_centre_m_before_after": [
+    [
+     17.5148,
+     19.8402
+    ],
+    [
+     17.5148,
+     19.8402
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C1 flame.001": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.1568,
+    0.1568
+   ],
+   "plan_centre_m_before_after": [
+    [
+     17.5572,
+     19.8831
+    ],
+    [
+     17.5572,
+     19.8831
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C1 flame.002": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.1591,
+    0.1591
+   ],
+   "plan_centre_m_before_after": [
+    [
+     17.4575,
+     19.8967
+    ],
+    [
+     17.4575,
+     19.8967
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C1 flame.003": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.1699,
+    0.1699
+   ],
+   "plan_centre_m_before_after": [
+    [
+     17.5349,
+     19.9754
+    ],
+    [
+     17.5349,
+     19.9754
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C2 candle stub": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0033,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.81,
+    1.81
+   ],
+   "lowest_z_m_before_after": [
+    0.0379,
+    0.0379
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.7055,
+     14.3395
+    ],
+    [
+     19.7055,
+     14.3395
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 0.0001,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C2 candle stub.001": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0033,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.81,
+    1.81
+   ],
+   "lowest_z_m_before_after": [
+    0.0379,
+    0.0379
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.7753,
+     14.1593
+    ],
+    [
+     19.7753,
+     14.1593
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 6e-05,
+    "tangent_dot_normal_max": 0.0001,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C2 candle stub.002": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0031,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.81,
+    1.81
+   ],
+   "lowest_z_m_before_after": [
+    0.0379,
+    0.0379
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.6089,
+     14.1736
+    ],
+    [
+     19.6089,
+     14.1736
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 0.00011,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C2 candle stub.003": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0026,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.81,
+    1.81
+   ],
+   "lowest_z_m_before_after": [
+    0.0379,
+    0.0379
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.6161,
+     14.2663
+    ],
+    [
+     19.6161,
+     14.2663
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C2 flame": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.2615,
+    0.2615
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.7055,
+     14.3395
+    ],
+    [
+     19.7055,
+     14.3395
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C2 flame.001": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.3178,
+    0.3178
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.7753,
+     14.1593
+    ],
+    [
+     19.7753,
+     14.1593
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C2 flame.002": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.2078,
+    0.2078
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.6089,
+     14.1736
+    ],
+    [
+     19.6089,
+     14.1736
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C2 flame.003": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.2739,
+    0.2739
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.6161,
+     14.2663
+    ],
+    [
+     19.6161,
+     14.2663
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C3 candle stub": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0036,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.81,
+    1.81
+   ],
+   "lowest_z_m_before_after": [
+    0.0312,
+    0.0312
+   ],
+   "plan_centre_m_before_after": [
+    [
+     14.1595,
+     5.4026
+    ],
+    [
+     14.1595,
+     5.4026
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 0.0001,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C3 candle stub.001": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0037,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.81,
+    1.81
+   ],
+   "lowest_z_m_before_after": [
+    0.0312,
+    0.0312
+   ],
+   "plan_centre_m_before_after": [
+    [
+     14.1861,
+     5.4755
+    ],
+    [
+     14.1861,
+     5.4755
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 6e-05,
+    "tangent_dot_normal_max": 6e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C3 candle stub.002": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.003,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.81,
+    1.81
+   ],
+   "lowest_z_m_before_after": [
+    0.0312,
+    0.0312
+   ],
+   "plan_centre_m_before_after": [
+    [
+     14.1406,
+     5.45
+    ],
+    [
+     14.1406,
+     5.45
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 7e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C3 candle stub.003": {
+   "kind": "candle stub",
+   "triangles_before": 60,
+   "triangles_after": 256,
+   "exported_normal_vs_recomputed_deg_max": 0.0039,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 384,
+   "moved_mm_after_to_before_max_p99": [
+    1.27,
+    1.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    1.81,
+    1.81
+   ],
+   "lowest_z_m_before_after": [
+    0.0312,
+    0.0312
+   ],
+   "plan_centre_m_before_after": [
+    [
+     14.0988,
+     5.5049
+    ],
+    [
+     14.0988,
+     5.5049
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "C3 flame": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.1513,
+    0.1513
+   ],
+   "plan_centre_m_before_after": [
+    [
+     14.1595,
+     5.4026
+    ],
+    [
+     14.1595,
+     5.4026
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C3 flame.001": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.2022,
+    0.2022
+   ],
+   "plan_centre_m_before_after": [
+    [
+     14.1861,
+     5.4755
+    ],
+    [
+     14.1861,
+     5.4755
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C3 flame.002": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.2983,
+    0.2983
+   ],
+   "plan_centre_m_before_after": [
+    [
+     14.1406,
+     5.45
+    ],
+    [
+     14.1406,
+     5.45
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "C3 flame.003": {
+   "kind": "flame",
+   "triangles_before": 140,
+   "triangles_after": 140,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 210,
+   "moved_mm_after_to_before_max_p99": [
+    0.0,
+    0.0
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.0,
+    0.0
+   ],
+   "lowest_z_m_before_after": [
+    0.2444,
+    0.2444
+   ],
+   "plan_centre_m_before_after": [
+    [
+     14.0988,
+     5.5049
+    ],
+    [
+     14.0988,
+     5.5049
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "F1 amber fungus cap": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.0039,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    29.24,
+    23.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    28.24,
+    21.46
+   ],
+   "lowest_z_m_before_after": [
+    0.5136,
+    0.5118
+   ],
+   "plan_centre_m_before_after": [
+    [
+     7.6588,
+     6.8743
+    ],
+    [
+     7.6589,
+     6.874
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 0.00012,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "F1 amber fungus cap.001": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    33.12,
+    26.27
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    37.91,
+    26.01
+   ],
+   "lowest_z_m_before_after": [
+    0.181,
+    0.1773
+   ],
+   "plan_centre_m_before_after": [
+    [
+     7.6595,
+     6.7723
+    ],
+    [
+     7.6598,
+     6.7697
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 0.0001,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "F1 amber fungus cap.002": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.0042,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    31.12,
+    26.7
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    35.21,
+    29.39
+   ],
+   "lowest_z_m_before_after": [
+    0.1431,
+    0.1452
+   ],
+   "plan_centre_m_before_after": [
+    [
+     7.6057,
+     7.0303
+    ],
+    [
+     7.6042,
+     7.0299
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 0.00011,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "F1 amber fungus cap.003": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.0041,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    26.63,
+    22.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    27.15,
+    25.92
+   ],
+   "lowest_z_m_before_after": [
+    0.1535,
+    0.1568
+   ],
+   "plan_centre_m_before_after": [
+    [
+     7.5758,
+     7.5442
+    ],
+    [
+     7.5768,
+     7.5442
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 6e-05,
+    "tangent_dot_normal_max": 0.00013,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "F1 amber fungus cap.004": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.004,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    21.06,
+    17.36
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    29.79,
+    24.84
+   ],
+   "lowest_z_m_before_after": [
+    0.1575,
+    0.1703
+   ],
+   "plan_centre_m_before_after": [
+    [
+     8.0452,
+     7.3181
+    ],
+    [
+     8.0454,
+     7.3179
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 0.0001,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "F2 amber fungus cap": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.0043,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    21.04,
+    17.43
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    25.58,
+    18.82
+   ],
+   "lowest_z_m_before_after": [
+    0.2681,
+    0.2737
+   ],
+   "plan_centre_m_before_after": [
+    [
+     13.8567,
+     19.0171
+    ],
+    [
+     13.8567,
+     19.0172
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 6e-05,
+    "tangent_dot_normal_max": 0.00013,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "F2 amber fungus cap.001": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.0043,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    25.3,
+    22.65
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    39.73,
+    29.01
+   ],
+   "lowest_z_m_before_after": [
+    0.1181,
+    0.1244
+   ],
+   "plan_centre_m_before_after": [
+    [
+     13.7914,
+     18.7047
+    ],
+    [
+     13.8021,
+     18.702
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 0.00012,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "F2 amber fungus cap.002": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.0043,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    22.78,
+    17.67
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    23.28,
+    22.83
+   ],
+   "lowest_z_m_before_after": [
+    0.1813,
+    0.1975
+   ],
+   "plan_centre_m_before_after": [
+    [
+     13.8202,
+     19.085
+    ],
+    [
+     13.8265,
+     19.0872
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 0.00011,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "F2 amber fungus cap.003": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.0044,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    30.12,
+    27.29
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    32.88,
+    32.08
+   ],
+   "lowest_z_m_before_after": [
+    0.1099,
+    0.135
+   ],
+   "plan_centre_m_before_after": [
+    [
+     13.7827,
+     19.1542
+    ],
+    [
+     13.7943,
+     19.1547
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 0.00011,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "F2 amber fungus cap.004": {
+   "kind": "amber fungus cap",
+   "triangles_before": 156,
+   "triangles_after": 880,
+   "exported_normal_vs_recomputed_deg_max": 0.0044,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 1320,
+   "moved_mm_after_to_before_max_p99": [
+    27.18,
+    26.1
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    40.74,
+    38.6
+   ],
+   "lowest_z_m_before_after": [
+    0.0403,
+    0.0399
+   ],
+   "plan_centre_m_before_after": [
+    [
+     13.7499,
+     19.1192
+    ],
+    [
+     13.7496,
+     19.1196
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 6e-05,
+    "tangent_dot_normal_max": 0.00011,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0
+    ]
+   }
+  },
+  "W1 brass peg": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    0.298,
+    0.298
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.2113,
+     17.3418
+    ],
+    [
+     19.2113,
+     17.3418
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.001": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    0.488,
+    0.488
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.2113,
+     17.3418
+    ],
+    [
+     19.2113,
+     17.3418
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.002": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    0.678,
+    0.678
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.2113,
+     17.3418
+    ],
+    [
+     19.2113,
+     17.3418
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.003": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    0.868,
+    0.868
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.2113,
+     17.3418
+    ],
+    [
+     19.2113,
+     17.3418
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.004": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    1.058,
+    1.058
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.2113,
+     17.3418
+    ],
+    [
+     19.2113,
+     17.3418
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.005": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    1.248,
+    1.248
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.2113,
+     17.3418
+    ],
+    [
+     19.2113,
+     17.3418
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.006": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    1.438,
+    1.438
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.2113,
+     17.3418
+    ],
+    [
+     19.2113,
+     17.3418
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.007": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    0.298,
+    0.298
+   ],
+   "plan_centre_m_before_after": [
+    [
+     20.4869,
+     20.057
+    ],
+    [
+     20.4869,
+     20.057
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.008": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    0.488,
+    0.488
+   ],
+   "plan_centre_m_before_after": [
+    [
+     20.4869,
+     20.057
+    ],
+    [
+     20.4869,
+     20.057
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.009": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    0.678,
+    0.678
+   ],
+   "plan_centre_m_before_after": [
+    [
+     20.4869,
+     20.057
+    ],
+    [
+     20.4869,
+     20.057
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.010": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    0.868,
+    0.868
+   ],
+   "plan_centre_m_before_after": [
+    [
+     20.4869,
+     20.057
+    ],
+    [
+     20.4869,
+     20.057
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.011": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    1.058,
+    1.058
+   ],
+   "plan_centre_m_before_after": [
+    [
+     20.4869,
+     20.057
+    ],
+    [
+     20.4869,
+     20.057
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.012": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    1.248,
+    1.248
+   ],
+   "plan_centre_m_before_after": [
+    [
+     20.4869,
+     20.057
+    ],
+    [
+     20.4869,
+     20.057
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass peg.013": {
+   "kind": "brass peg",
+   "triangles_before": 28,
+   "triangles_after": 96,
+   "exported_normal_vs_recomputed_deg_max": 0.0035,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 144,
+   "moved_mm_after_to_before_max_p99": [
+    0.59,
+    0.59
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.86,
+    0.86
+   ],
+   "lowest_z_m_before_after": [
+    1.438,
+    1.438
+   ],
+   "plan_centre_m_before_after": [
+    [
+     20.4869,
+     20.057
+    ],
+    [
+     20.4869,
+     20.057
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 7e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0032,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.3144,
+    0.3149
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.001": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0029,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.314,
+    0.314
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.002": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0031,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.5042,
+    0.5045
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.003": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0029,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.504,
+    0.504
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.004": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0031,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.694,
+    0.6942
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.005": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0029,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.694,
+    0.694
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.006": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0029,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.884,
+    0.884
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.007": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0029,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.884,
+    0.884
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.008": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0031,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.694,
+    0.6942
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.009": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0029,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    1.074,
+    1.074
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.010": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0031,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.5042,
+    0.5045
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.011": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0029,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    1.264,
+    1.264
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.012": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0032,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    0.3144,
+    0.3149
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 brass wire.013": {
+   "kind": "brass wire",
+   "triangles_before": 20,
+   "triangles_after": 72,
+   "exported_normal_vs_recomputed_deg_max": 0.0029,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 108,
+   "moved_mm_after_to_before_max_p99": [
+    0.44,
+    0.44
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    0.67,
+    0.67
+   ],
+   "lowest_z_m_before_after": [
+    1.454,
+    1.454
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.8491,
+     18.6994
+    ],
+    [
+     19.8491,
+     18.6994
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 5e-05,
+    "tangent_dot_normal_max": 8e-05,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   }
+  },
+  "W1 clay post": {
+   "kind": "clay post",
+   "triangles_before": 12,
+   "triangles_after": 188,
+   "exported_normal_vs_recomputed_deg_max": 0.0037,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 282,
+   "moved_mm_after_to_before_max_p99": [
+    6.53,
+    5.89
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    11.32,
+    11.32
+   ],
+   "lowest_z_m_before_after": [
+    -0.005,
+    -0.005
+   ],
+   "plan_centre_m_before_after": [
+    [
+     19.3923,
+     17.2567
+    ],
+    [
+     19.3923,
+     17.2567
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 6e-05,
+    "tangent_dot_normal_max": 0.00012,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  },
+  "W1 clay post.001": {
+   "kind": "clay post",
+   "triangles_before": 12,
+   "triangles_after": 188,
+   "exported_normal_vs_recomputed_deg_max": 0.0037,
+   "normal_break_max_deg": 0.0,
+   "normal_break_above_40_deg": 0,
+   "interior_edges": 282,
+   "moved_mm_after_to_before_max_p99": [
+    6.53,
+    5.89
+   ],
+   "moved_mm_before_to_after_max_p99": [
+    11.32,
+    11.32
+   ],
+   "lowest_z_m_before_after": [
+    -0.005,
+    -0.005
+   ],
+   "plan_centre_m_before_after": [
+    [
+     20.6679,
+     19.972
+    ],
+    [
+     20.6679,
+     19.972
+    ]
+   ],
+   "tangents": {
+    "length_error_max": 6e-05,
+    "tangent_dot_normal_max": 0.00012,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     1.0
+    ]
+   }
+  }
+ }
+}

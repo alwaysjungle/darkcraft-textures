@@ -109,13 +109,18 @@ def art_match(render):
     return {'weighted_dE': round(dE / wt, 2), 'weighted_abs_dL': round(dL / wt, 2), 'frame_dL': round(float(lab(ren.reshape(-1, 3).mean(0))[0] - lab(ref.reshape(-1, 3).mean(0))[0]), 1), 'by_surface': out}
 
 def shading(kit_dir=KIT):
-    """Road step 5's measures (plate01_normal_breaks.py), on the scorecard so that every later step re-checks them: per structural
-    piece and the husk mesh, the share of interior edges with a normal break above 40 degrees (the limit is 2%), and how far the
-    shading normal turns along the edges off the real creases (p90, in degrees: the facet measure)."""
+    """Road step 5's measures (plate01_normal_breaks.py), on the scorecard so that every later step re-checks them: per piece (the
+    structural pieces, and the dressing as one piece: every instance as drawn, and again each mesh once), the share of interior
+    edges with a normal break above 40 degrees (the limit is 2%), and how far the shading normal turns along the edges off the
+    real creases (p90, in degrees: the facet measure; for the dressing pooled over the husk off its creases and every edge of
+    the props and roots)."""
     sys.path.insert(0, HERE); import plate01_normal_breaks as NB
-    rep = NB.check(kit_dir)
-    return {'all_within_the_limit': rep['all_pass'], 'pieces': {k: {'normal_break_above_40_deg_share': r['normal_break_above_40_deg_share'],
-            'normal_turn_off_the_creases_deg_p90': r['real_creases']['normal_turn_off_the_creases_deg_p50_p90_p99'][1]} for k, r in rep['pieces'].items()}}
+    rep = NB.check(kit_dir); out = {}
+    for k, r in rep['pieces'].items():
+        out[k] = {'normal_break_above_40_deg_share': r['normal_break_above_40_deg_share'],
+                  'normal_turn_off_the_creases_deg_p90': r['real_creases']['normal_turn_off_the_creases_deg_p50_p90_p99'][1]}
+        if k == 'P01-DRESSING': out[k]['each_mesh_once_normal_break_above_40_deg_share'] = r['each_mesh_once']['normal_break_above_40_deg_share']
+    return {'all_within_the_limit': rep['all_pass'], 'pieces': out}
 
 def scorecard(out=None):
     kit = json.load(open(os.path.join(KIT, 'kit.json'))); leaks = json.load(open(os.path.join(KIT, 'leaks.json'))) if os.path.exists(os.path.join(KIT, 'leaks.json')) else {}

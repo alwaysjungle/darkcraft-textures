@@ -10,8 +10,11 @@ the triangles per piece as the kit did before road step 3 (welding each mesh fir
 checked to be one closed, consistently wound surface (plate01_kit_watertight.py, written to kit/watertight.json); the build stops
 if one is not. Shading (road step 5): one normal per position, so no seam lines, except across the real creases where one shared
 normal would shade worst, which are hard edges; the triangle-scale crumple smoothed out while every real crease stays sharp
-(shading_normals, plate01_creases.py);
-and every exported tangent made perpendicular to its normal (plate01_glb_tangents.py). The measures go to kit.json under
+(shading_normals, plate01_creases.py). The dressing's coded props (candles, flames, fungus caps, brass pegs and wires, clay
+posts) are flat-shaded primitives in the build: after placement their rims are rounded (the fungus caps remade) and each is
+shaded with one normal per position, and whatever rests on something is moved back to the exact gap it had (a fungus cap or a
+candle stub to the rock, a flame to its candle, each end of a brass wire to its pegs; plate01_prop_shading.py, plate01_mesh_gap.py).
+Every exported tangent is made perpendicular to its normal (plate01_glb_tangents.py). The measures go to kit.json under
 shading_normals and tangents_made_perpendicular.
 
     python3 plate01_tripo_kit.py  ->  Map_Pieces/kit/{P01-*.glb, kit.json, watertight.json, renders/*.png, Plate01_Tripo_Kit.blend}
@@ -25,6 +28,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); AREA = os.path.dirname(os.pat
 import plate01_map_pieces as MP   # the map raster and piece bounds
 import cam as CAMLIB
 import plate01_creases as CR   # road step 5: the real creases, and smoothing that stops at them
+import plate01_prop_shading as PS   # road step 5: the dressing's coded props, rims rounded and smooth-shaded
 B = os.path.join(AREA, 'breakdown', 'plate01'); MPD = os.path.join(B, 'Map_Pieces'); IN = os.path.join(MPD, 'tripo_in')
 OUT = os.path.join(MPD, 'kit'); RND = os.environ.get('KIT_RND') or os.path.join(OUT, 'renders'); os.makedirs(RND, exist_ok=True)   # KIT_RND: render elsewhere (comparisons)
 PIECES = {p['id']: p for p in json.load(open(os.path.join(MPD, 'pieces.json')))['pieces']}
@@ -391,7 +395,7 @@ if rf is not None and '--keep-roof' not in sys.argv:
         log('walls raised to meet the roof', raised, fits['P01-ROOF']['seated_on_walls']['after_walls_raised'])
 
 # ------------------------------------------------------------------ dressing: the plate's props at their plan marks, dropped onto the kit
-BUILD_BLEND = os.path.join(B, 'Build', 'Plate01_Shard_Fall.blend'); DRESS = {}; dress_log = {}
+BUILD_BLEND = os.path.join(B, 'Build', 'Plate01_Shard_Fall.blend'); DRESS = {}; dress_log = {}; PROPS_SHADED = {}
 DRESS_PREFIX = ('C1', 'C2', 'C3', 'F1', 'F2', 'W1', 'doll husk', 'R1 hanging roots')
 if os.path.exists(BUILD_BLEND) and '--no-dressing' not in sys.argv:
     with bpy.data.libraries.load(BUILD_BLEND, link=False) as (src, dst): dst.objects = [n for n in src.objects if n.startswith(DRESS_PREFIX)]
@@ -471,6 +475,21 @@ if os.path.exists(BUILD_BLEND) and '--no-dressing' not in sys.argv:
             groups[key] = [h]; dress_log[key] = {'model': os.path.relpath(HUSK_GLB, MPD), 'length_m': HUSK_LEN, 'yaw_deg': round(math.degrees(yaw) % 360, 1), 'slope_deg': round(math.degrees(math.acos(max(-1, min(1, nrm.z)))), 1)}
     if 'husk_src' in dir(): bpy.data.objects.remove(husk_src)
     DRESS = groups; log('dressing', dress_log)
+    pro_ = [o for obs in DRESS.values() for o in obs if o.type == 'MESH' and PS.prop_kind(o.name)]   # road step 5: after placement, so every prop keeps its place
+    pro_.sort(key=lambda o: PS.RESTS_ON.get(PS.prop_kind(o.name)) != 'rock')   # what stands on the rock first, so a flame follows its candle
+    ROCK_ = PS.Rock(list(objs.values()))   # every structural piece: the rock a fungus cap or a candle stands on
+    rock_ = lambda o: PS.RESTS_ON[PS.prop_kind(o.name)] == 'rock'
+    on_ = lambda o: [] if rock_(o) else [p for p in pro_ if PS.prop_kind(p.name) in PS.RESTS_ON[PS.prop_kind(o.name)]]
+    wire_ = lambda o: PS.prop_kind(o.name) == 'brass wire'   # held at both ends: each end keeps its own contact
+    g0_ = {o.name: PS.end_gaps(o, on_(o)) if wire_(o) else PS.gap(o, ROCK_ if rock_(o) else None, on_(o)) for o in pro_ if PS.prop_kind(o.name) in PS.RESTS_ON}   # each gap before anything is rounded
+    for o in pro_: PROPS_SHADED[o.name] = PS.shade_prop(o)
+    for o in pro_:   # then each is moved back by what the rounding added to its gap (what it rests on is rounded too)
+        if o.name not in g0_: continue
+        ct_ = dict(object=o.name, rests_on='rock' if rock_(o) else ' or '.join(PS.RESTS_ON[PS.prop_kind(o.name)]),
+                   **(PS.keep_ends(o, g0_[o.name], on_(o)) if wire_(o) else PS.keep_contact(o, g0_[o.name], ROCK_ if rock_(o) else None, on_(o))))
+        if 'remade' in PROPS_SHADED[o.name]: PROPS_SHADED[o.name]['remade'].update(object=o.name, contact=ct_)
+        PROPS_SHADED[o.name]['contact'] = ct_
+    bpy.context.view_layer.update()
 
 # ------------------------------------------------------------------ renders
 for o in objs.values(): o.data.shade_smooth() if hasattr(o.data, 'shade_smooth') else None
@@ -641,6 +660,16 @@ if dm_objs:   # the dressing as one GLB, placed (the candle and fungus lights ar
     bpy.ops.object.select_all(action='DESELECT')
     for o in dm_objs: o.select_set(True)
     for me_ in {o.data for o in dm_objs if o.name.endswith('(Tripo husk)')}: shade_['husk'] = shading_normals(me_)   # the husks share one generated mesh
+    if PROPS_SHADED:   # the coded props (shaded after placement, PS.shade_prop): per kind, how many, the change to each, and the spread of the measures
+        by_ = {}
+        for nm_, r_ in PROPS_SHADED.items(): by_.setdefault(r_['kind'], []).append(r_)
+        shade_['props'] = {'method': PS.__doc__.split('\n\n')[1].replace('\n', ' '), 'kinds': {k_: {'objects': len(v_), 'hard_edges': sum(x['hard_edges'] for x in v_),
+            'triangles_before': sum(x['triangles_before'] for x in v_), 'triangles': sum(x['triangles'] for x in v_),
+            **{f_: v_[0][f_] for f_ in ('bevel_width_m', 'bevel_segments', 'rims_bevelled', 'caps_poked') if f_ in v_[0]},
+            **({'remade': [x['remade'] for x in v_]} if 'remade' in v_[0] else {}),
+            **({'contact_kept': [x['contact'] for x in v_ if 'contact' in x and 'remade' not in x]} if any('contact' in x and 'remade' not in x for x in v_) else {}),
+            'normal_lean_from_its_triangle_deg_p99_max_over_objects': max(x['normal_lean_from_its_triangle_deg_p50_p99_max'][1] for x in v_),
+            'normal_turn_along_a_triangle_side_deg_p99_max_over_objects': max(x['normal_turn_along_a_triangle_side_deg_p50_p99'][1] for x in v_)} for k_, v_ in sorted(by_.items())}}
     bpy.context.view_layer.objects.active = dm_objs[0]; path = os.path.join(OUT, 'P01-DRESSING.glb')
     bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_format='GLB', export_image_format='JPEG', export_jpeg_quality=88, export_apply=True, export_tangents=True)
     tan_['P01-DRESSING'] = GT.fix(path)

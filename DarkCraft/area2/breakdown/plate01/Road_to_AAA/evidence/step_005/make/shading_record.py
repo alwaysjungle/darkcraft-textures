@@ -11,6 +11,9 @@ json.dump({'what': "kit.json's road step 5 records, as the builder (plate01_trip
                    "how many of their edges it made hard (plate01_creases.pick_hard: within 1.9% of the interior edges, at the crease positions where one shared "
                    "normal would shade worst) and soft, the positions the hard edges split, the share of the creases' shading error the split removes, corners "
                    "facing away unsmoothed / smoothed / exported, the guard: off), and plate01_glb_tangents.fix() per GLB (tangents not perpendicular to their "
-                   "normals as MikkTSpace wrote them, how many of those sit on triangles that all have zero UV area, the largest |t . n| before and after the fix).",
+                   "normals as MikkTSpace wrote them, how many of those sit on triangles that all have zero UV area, the largest |t . n| before and after the fix). "
+                   "Since try 2 also shading_normals['props']: the dressing's coded props (plate01_prop_shading.py), the method in words and per kind the objects, "
+                   "hard edges, triangles before and after, the bevel's width and segments, the rims bevelled and caps poked, the fungus caps remade (rim "
+                   "points, thickness, shortest reach, the wave before and after), and how far a normal leans from its own triangle and turns along a side.",
            'shading_normals': k['shading_normals'], 'tangents_made_perpendicular': k['tangents_made_perpendicular']}, open(out, 'w'), indent=1)
-print('ok', len(k['shading_normals']), 'meshes')
+print('ok', len(k['shading_normals']), 'records')

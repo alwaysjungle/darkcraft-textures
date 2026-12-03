@@ -1,0 +1,51 @@
+{
+ "what": "Road step 5, try 2: why the scorecard's P01-DRESSING area and texel density changed. plate01_road.py piece_stats sums each mesh's\ntriangle area as stored in the GLB, once per mesh and without its node's transform. Try 1's coded props carried their scale on\ntheir nodes (the clay posts are Blender's 2 m cube scaled on the node, the fungus caps flattened to 0.06 of their height, the\nflames stretched 2.6 times); try 2 moved that scale into the meshes, so their stored area is now their drawn area. This sums both\nways, per kind, for try 1's kit and this kit: as stored (the scorecard's way), and as drawn (each node's world transform applied,\nevery instance counted).",
+ "try_1": {
+  "as_stored_once_per_mesh_m2": {
+   "amber fungus cap": 165.405,
+   "brass peg": 0.265,
+   "brass wire": 1.538,
+   "candle stub": 0.808,
+   "clay post": 12.0,
+   "flame": 0.046,
+   "hanging roots": 1.494,
+   "husk": 1.18
+  },
+  "as_stored_total_m2": 182.7,
+  "as_drawn_every_instance_m2": {
+   "amber fungus cap": 2.425,
+   "brass peg": 0.265,
+   "brass wire": 1.538,
+   "candle stub": 0.808,
+   "clay post": 5.222,
+   "flame": 0.101,
+   "hanging roots": 1.494,
+   "husk": 14.752
+  },
+  "as_drawn_total_m2": 26.6
+ },
+ "now": {
+  "as_stored_once_per_mesh_m2": {
+   "amber fungus cap": 1.965,
+   "brass peg": 0.261,
+   "brass wire": 1.537,
+   "candle stub": 0.796,
+   "clay post": 5.091,
+   "flame": 0.101,
+   "hanging roots": 1.494,
+   "husk": 1.18
+  },
+  "as_stored_total_m2": 12.4,
+  "as_drawn_every_instance_m2": {
+   "amber fungus cap": 1.965,
+   "brass peg": 0.261,
+   "brass wire": 1.537,
+   "candle stub": 0.796,
+   "clay post": 5.091,
+   "flame": 0.101,
+   "hanging roots": 1.494,
+   "husk": 14.752
+  },
+  "as_drawn_total_m2": 26.0
+ }
+}

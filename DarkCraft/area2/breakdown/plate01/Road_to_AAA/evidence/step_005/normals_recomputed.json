@@ -148,10 +148,10 @@
   }
  },
  "soft_mode_reproduces_normal_breaks_soft_creases": {
-  "values_compared": 825,
-  "identical": 750,
+  "values_compared": 767,
+  "identical": 694,
   "within_2_percent": 30,
-  "other": 45,
+  "other": 43,
   "fields_of_the_other_values": [
    "seam_edges",
    "tangents/length_error_max",
@@ -169,14 +169,6 @@
     0.0
    ],
    "/P01-C/tangents/tangent_dot_normal_max": [
-    0.00014,
-    0.0
-   ],
-   "/P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)/tangents/length_error_max": [
-    8e-05,
-    0.0
-   ],
-   "/P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)/tangents/tangent_dot_normal_max": [
     0.00014,
     0.0
    ],
@@ -474,10 +466,10 @@
   }
  },
  "plain_mode_reproduces_normal_breaks_plain_averaging": {
-  "values_compared": 825,
-  "identical": 737,
+  "values_compared": 767,
+  "identical": 681,
   "within_2_percent": 43,
-  "other": 45,
+  "other": 43,
   "fields_of_the_other_values": [
    "seam_edges",
    "tangents/length_error_max",
@@ -496,14 +488,6 @@
    ],
    "/P01-C/tangents/tangent_dot_normal_max": [
     0.00013,
-    0.0
-   ],
-   "/P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)/tangents/length_error_max": [
-    8e-05,
-    0.0
-   ],
-   "/P01-DRESSING: doll husk H1 (Tripo husk) (mesh 24)/tangents/tangent_dot_normal_max": [
-    0.00014,
     0.0
    ],
    "/P01-E/seam_edges": [

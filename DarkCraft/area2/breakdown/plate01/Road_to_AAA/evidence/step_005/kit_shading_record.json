@@ -1,5 +1,5 @@
 {
- "what": "kit.json's road step 5 records, as the builder (plate01_tripo_kit.py) wrote them for the kit as shipped: per piece, shading_normals() (positions, mesh vertices, wedges (corner groups that share one normal), passes of averaging, the real creases it found (plate01_creases.py), how many of their edges it made hard (plate01_creases.pick_hard: within 1.9% of the interior edges, at the crease positions where one shared normal would shade worst) and soft, the positions the hard edges split, the share of the creases' shading error the split removes, corners facing away unsmoothed / smoothed / exported, the guard: off), and plate01_glb_tangents.fix() per GLB (tangents not perpendicular to their normals as MikkTSpace wrote them, how many of those sit on triangles that all have zero UV area, the largest |t . n| before and after the fix).",
+ "what": "kit.json's road step 5 records, as the builder (plate01_tripo_kit.py) wrote them for the kit as shipped: per piece, shading_normals() (positions, mesh vertices, wedges (corner groups that share one normal), passes of averaging, the real creases it found (plate01_creases.py), how many of their edges it made hard (plate01_creases.pick_hard: within 1.9% of the interior edges, at the crease positions where one shared normal would shade worst) and soft, the positions the hard edges split, the share of the creases' shading error the split removes, corners facing away unsmoothed / smoothed / exported, the guard: off), and plate01_glb_tangents.fix() per GLB (tangents not perpendicular to their normals as MikkTSpace wrote them, how many of those sit on triangles that all have zero UV area, the largest |t . n| before and after the fix). Since try 2 also shading_normals['props']: the dressing's coded props (plate01_prop_shading.py), the method in words and per kind the objects, hard edges, triangles before and after, the bevel's width and segments, the rims bevelled and caps poked, the fungus caps remade (rim points, thickness, shortest reach, the wave before and after), and how far a normal leans from its own triangle and turns along a side.",
  "shading_normals": {
   "P01-E": {
    "positions": 49024,
@@ -528,6 +528,911 @@
    "guard": "off",
    "wedges_moved_by_the_guard": 0,
    "wedges_no_single_normal_can_face_all_their_triangles": 0
+  },
+  "props": {
+   "method": "They were flat-shaded: every face its own normal, so each face drew as a facet and every rim was a hard edge (1,822 of the dressing's interior edges broke the shading by more than 40 degrees). One normal per position cannot shade a 90-degree rim (the cap and the side would both bend toward the rim's diagonal), and keeping the rims hard spends the piece's 2% budget on hard edges. So the rims are rounded, as a modelled prop's are. Candles, pegs and wires: a small bevel (PROP_BEVEL: width in metres and segments, per kind) where a cap meets the side, and the caps' n-gons poked (a centre vertex, so the shading across a cap runs from its centre and not along a fan of slivers). Clay posts: every edge of the box bevelled. Fungus caps: remade with rings and a rounded lip (fungus_cap: their 40-gons were wavy, and no bevel or poke shades a wavy 40-gon without a star or a fold). Flames: only smoothed. Then everything is triangulated and given one normal per position: the mean of the normals of the triangles round it, each weighted by its area times its corner angle there (a quad's two triangles weigh as one face, and the large faces outweigh the narrow bevel strips, so a cap stays flat, a side stays round and the bevel carries the turn between them). No edge is hard. The object's scale is applied to its mesh first (the fungus caps are scaled 0.06 in height, the flames 2.6, the posts 0.34 x 1.75), so the bevel widths and the normals are in metres; the node keeps its rotation and place. Rounding takes a little off a prop's surface, and remaking a fungus cap more, so whatever rests on something keeps its contact (RESTS_ON), after every prop is shaded. Its gap is measured exactly before and after, triangle to triangle (plate01_mesh_gap.mesh_gap, against the rock's triangles or the props it rests on near it): a fungus cap or a candle stub that the change moved off the rock is moved back toward it, and a flame toward its candle, each by what the change added to its gap, along the line between the two nearest points (keep_contact); a brass wire, held at both ends by brass pegs, has each end's half moved toward that end's pegs by what the change added to that end's gap (keep_ends). So nothing ends further from what it rests on than it was. Rock-resting props are kept first, so a flame follows its candle.",
+   "kinds": {
+    "amber fungus cap": {
+     "objects": 10,
+     "hard_edges": 0,
+     "triangles_before": 1560,
+     "triangles": 8800,
+     "remade": [
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.0211,
+       "wave_source_m": 0.0193,
+       "wave_m": 0.0032,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F2 amber fungus cap.004",
+       "contact": {
+        "object": "F2 amber fungus cap.004",
+        "rests_on": "rock",
+        "gap_mm_before": 1.12,
+        "gap_mm_after_the_change": 18.22,
+        "gap_mm_after_the_move": 1.12,
+        "moved_mm": 17.1,
+        "moved_m_xyz": [
+         -0.0001,
+         0.0002,
+         -0.0171
+        ],
+        "moves": 1
+       }
+      },
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.0366,
+       "wave_source_m": 0.0196,
+       "wave_m": 0.0055,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F2 amber fungus cap.003",
+       "contact": {
+        "object": "F2 amber fungus cap.003",
+        "rests_on": "rock",
+        "gap_mm_before": 52.48,
+        "gap_mm_after_the_change": 66.96,
+        "gap_mm_after_the_move": 52.48,
+        "moved_mm": 14.48,
+        "moved_m_xyz": [
+         0.0111,
+         0.0006,
+         0.0093
+        ],
+        "moves": 1
+       }
+      },
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.0386,
+       "wave_source_m": 0.0192,
+       "wave_m": 0.0058,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F2 amber fungus cap.002",
+       "contact": {
+        "object": "F2 amber fungus cap.002",
+        "rests_on": "rock",
+        "gap_mm_before": 6.67,
+        "gap_mm_after_the_change": 12.76,
+        "gap_mm_after_the_move": 6.67,
+        "moved_mm": 6.09,
+        "moved_m_xyz": [
+         0.0057,
+         0.0017,
+         0.0013
+        ],
+        "moves": 1
+       }
+      },
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.0506,
+       "wave_source_m": 0.0193,
+       "wave_m": 0.0076,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F2 amber fungus cap.001",
+       "contact": {
+        "object": "F2 amber fungus cap.001",
+        "rests_on": "rock",
+        "gap_mm_before": 0.44,
+        "gap_mm_after_the_change": 13.16,
+        "gap_mm_after_the_move": 0.44,
+        "moved_mm": 12.72,
+        "moved_m_xyz": [
+         0.0104,
+         -0.0025,
+         -0.0069
+        ],
+        "moves": 1
+       }
+      },
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.0968,
+       "wave_source_m": 0.0194,
+       "wave_m": 0.0145,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F2 amber fungus cap",
+       "contact": {
+        "object": "F2 amber fungus cap",
+        "rests_on": "rock",
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moved_m_xyz": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "moves": 0
+       }
+      },
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.0519,
+       "wave_source_m": 0.0198,
+       "wave_m": 0.0078,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F1 amber fungus cap.004",
+       "contact": {
+        "object": "F1 amber fungus cap.004",
+        "rests_on": "rock",
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moved_m_xyz": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "moves": 0
+       }
+      },
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.0546,
+       "wave_source_m": 0.0191,
+       "wave_m": 0.0082,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F1 amber fungus cap.003",
+       "contact": {
+        "object": "F1 amber fungus cap.003",
+        "rests_on": "rock",
+        "gap_mm_before": 27.3,
+        "gap_mm_after_the_change": 36.12,
+        "gap_mm_after_the_move": 27.3,
+        "moved_mm": 8.82,
+        "moved_m_xyz": [
+         0.0008,
+         0.0004,
+         -0.0088
+        ],
+        "moves": 1
+       }
+      },
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.0532,
+       "wave_source_m": 0.0195,
+       "wave_m": 0.008,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F1 amber fungus cap.002",
+       "contact": {
+        "object": "F1 amber fungus cap.002",
+        "rests_on": "rock",
+        "gap_mm_before": 12.56,
+        "gap_mm_after_the_change": 23.83,
+        "gap_mm_after_the_move": 12.56,
+        "moved_mm": 11.27,
+        "moved_m_xyz": [
+         -0.0014,
+         0.0,
+         -0.0112
+        ],
+        "moves": 1
+       }
+      },
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.0805,
+       "wave_source_m": 0.0198,
+       "wave_m": 0.0121,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F1 amber fungus cap.001",
+       "contact": {
+        "object": "F1 amber fungus cap.001",
+        "rests_on": "rock",
+        "gap_mm_before": 23.58,
+        "gap_mm_after_the_change": 35.43,
+        "gap_mm_after_the_move": 23.58,
+        "moved_mm": 11.86,
+        "moved_m_xyz": [
+         0.0002,
+         -0.0023,
+         -0.0116
+        ],
+        "moves": 1
+       }
+      },
+      {
+       "rim_points": 40,
+       "thickness_m": 0.06,
+       "shortest_reach_m": 0.1288,
+       "wave_source_m": 0.0196,
+       "wave_m": 0.0193,
+       "rings_per_face": 4,
+       "lip_segments": 4,
+       "object": "F1 amber fungus cap",
+       "contact": {
+        "object": "F1 amber fungus cap",
+        "rests_on": "rock",
+        "gap_mm_before": 358.11,
+        "gap_mm_after_the_change": 361.11,
+        "gap_mm_after_the_move": 358.11,
+        "moved_mm": 3.0,
+        "moved_m_xyz": [
+         0.0002,
+         -0.0,
+         -0.003
+        ],
+        "moves": 1
+       }
+      }
+     ],
+     "normal_lean_from_its_triangle_deg_p99_max_over_objects": 37.27,
+     "normal_turn_along_a_triangle_side_deg_p99_max_over_objects": 58.15
+    },
+    "brass peg": {
+     "objects": 14,
+     "hard_edges": 0,
+     "triangles_before": 392,
+     "triangles": 1344,
+     "bevel_width_m": 0.002,
+     "bevel_segments": 2,
+     "rims_bevelled": 16,
+     "caps_poked": 2,
+     "normal_lean_from_its_triangle_deg_p99_max_over_objects": 31.2,
+     "normal_turn_along_a_triangle_side_deg_p99_max_over_objects": 58.42
+    },
+    "brass wire": {
+     "objects": 14,
+     "hard_edges": 0,
+     "triangles_before": 280,
+     "triangles": 1008,
+     "bevel_width_m": 0.0015,
+     "bevel_segments": 2,
+     "rims_bevelled": 12,
+     "caps_poked": 2,
+     "contact_kept": [
+      {
+       "object": "W1 brass wire.013",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.012",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.011",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.010",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.009",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.008",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.007",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.006",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.005",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.004",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.003",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.002",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire.001",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      },
+      {
+       "object": "W1 brass wire",
+       "rests_on": "brass peg",
+       "end_plus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       },
+       "end_minus": {
+        "gap_mm_before": 0.0,
+        "gap_mm_after_the_change": 0.0,
+        "gap_mm_after_the_move": 0.0,
+        "moved_mm": 0.0,
+        "moves": 0
+       }
+      }
+     ],
+     "normal_lean_from_its_triangle_deg_p99_max_over_objects": 36.86,
+     "normal_turn_along_a_triangle_side_deg_p99_max_over_objects": 67.75
+    },
+    "candle stub": {
+     "objects": 12,
+     "hard_edges": 0,
+     "triangles_before": 720,
+     "triangles": 3072,
+     "bevel_width_m": 0.004,
+     "bevel_segments": 3,
+     "rims_bevelled": 32,
+     "caps_poked": 2,
+     "contact_kept": [
+      {
+       "object": "C3 candle stub.003",
+       "rests_on": "rock",
+       "gap_mm_before": 3.49,
+       "gap_mm_after_the_change": 3.55,
+       "gap_mm_after_the_move": 3.55,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C3 candle stub.002",
+       "rests_on": "rock",
+       "gap_mm_before": 4.4,
+       "gap_mm_after_the_change": 4.45,
+       "gap_mm_after_the_move": 4.45,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C3 candle stub.001",
+       "rests_on": "rock",
+       "gap_mm_before": 4.66,
+       "gap_mm_after_the_change": 4.71,
+       "gap_mm_after_the_move": 4.71,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C3 candle stub",
+       "rests_on": "rock",
+       "gap_mm_before": 5.1,
+       "gap_mm_after_the_change": 5.15,
+       "gap_mm_after_the_move": 5.15,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C2 candle stub.003",
+       "rests_on": "rock",
+       "gap_mm_before": 4.7,
+       "gap_mm_after_the_change": 4.75,
+       "gap_mm_after_the_move": 4.75,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C2 candle stub.002",
+       "rests_on": "rock",
+       "gap_mm_before": 5.72,
+       "gap_mm_after_the_change": 5.8,
+       "gap_mm_after_the_move": 5.8,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C2 candle stub.001",
+       "rests_on": "rock",
+       "gap_mm_before": 4.15,
+       "gap_mm_after_the_change": 4.21,
+       "gap_mm_after_the_move": 4.21,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C2 candle stub",
+       "rests_on": "rock",
+       "gap_mm_before": 3.14,
+       "gap_mm_after_the_change": 3.17,
+       "gap_mm_after_the_move": 3.17,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C1 candle stub.003",
+       "rests_on": "rock",
+       "gap_mm_before": 2.98,
+       "gap_mm_after_the_change": 3.08,
+       "gap_mm_after_the_move": 2.98,
+       "moved_mm": 0.11,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        -0.0001
+       ],
+       "moves": 1
+      },
+      {
+       "object": "C1 candle stub.002",
+       "rests_on": "rock",
+       "gap_mm_before": 5.36,
+       "gap_mm_after_the_change": 5.43,
+       "gap_mm_after_the_move": 5.43,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C1 candle stub.001",
+       "rests_on": "rock",
+       "gap_mm_before": 1.98,
+       "gap_mm_after_the_change": 2.12,
+       "gap_mm_after_the_move": 1.98,
+       "moved_mm": 0.14,
+       "moved_m_xyz": [
+        0.0,
+        -0.0,
+        -0.0001
+       ],
+       "moves": 1
+      },
+      {
+       "object": "C1 candle stub",
+       "rests_on": "rock",
+       "gap_mm_before": 3.07,
+       "gap_mm_after_the_change": 3.21,
+       "gap_mm_after_the_move": 3.07,
+       "moved_mm": 0.14,
+       "moved_m_xyz": [
+        0.0,
+        -0.0,
+        -0.0001
+       ],
+       "moves": 1
+      }
+     ],
+     "normal_lean_from_its_triangle_deg_p99_max_over_objects": 18.59,
+     "normal_turn_along_a_triangle_side_deg_p99_max_over_objects": 36.34
+    },
+    "clay post": {
+     "objects": 2,
+     "hard_edges": 0,
+     "triangles_before": 24,
+     "triangles": 376,
+     "bevel_width_m": 0.015,
+     "bevel_segments": 3,
+     "rims_bevelled": 12,
+     "caps_poked": 0,
+     "normal_lean_from_its_triangle_deg_p99_max_over_objects": 21.42,
+     "normal_turn_along_a_triangle_side_deg_p99_max_over_objects": 41.14
+    },
+    "flame": {
+     "objects": 12,
+     "hard_edges": 0,
+     "triangles_before": 1680,
+     "triangles": 1680,
+     "contact_kept": [
+      {
+       "object": "C3 flame.003",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C3 flame.002",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C3 flame.001",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C3 flame",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C2 flame.003",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C2 flame.002",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C2 flame.001",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C2 flame",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C1 flame.003",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C1 flame.002",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C1 flame.001",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      },
+      {
+       "object": "C1 flame",
+       "rests_on": "candle stub",
+       "gap_mm_before": 0.0,
+       "gap_mm_after_the_change": 0.0,
+       "gap_mm_after_the_move": 0.0,
+       "moved_mm": 0.0,
+       "moved_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "moves": 0
+      }
+     ],
+     "normal_lean_from_its_triangle_deg_p99_max_over_objects": 28.54,
+     "normal_turn_along_a_triangle_side_deg_p99_max_over_objects": 51.26
+    }
+   }
   }
  },
  "tangents_made_perpendicular": {
@@ -631,8 +1536,8 @@
    "max_abs_dot_after": 0.00013
   },
   "P01-DRESSING": {
-   "primitives_with_tangents": 15,
-   "vertices": 21368,
+   "primitives_with_tangents": 65,
+   "vertices": 28152,
    "not_perpendicular": 0,
    "of_them_on_triangles_all_with_zero_uv_area": 0,
    "near_parallel": 0,
