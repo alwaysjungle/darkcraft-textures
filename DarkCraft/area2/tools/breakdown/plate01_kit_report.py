@@ -92,7 +92,9 @@ if seat:
         f"- then raises the wall pieces ({', '.join(f'{k} {v}×' for k, v in seat.get('walls_raised_by', {}).items())})" + (';' if TRUE else '.'),
         *([f"- since road step 6, takes {TRUE_AND} back to true proportions and bends the roof's rim down over {'its top' if len(TRUE) == 1 else 'their tops'}: an S-bend that keeps the "
            "underside's length where it shows, carried on along a neighbour's top where the wall's face line runs onto it, and drooped where the "
-           "roof's edge stops short of the wall line (since road step 7; `plate01_roof_bend.py`; `true_proportions` and `rim_bent_onto` in `kit.json`)."] if TRUE else []), '',
+           "roof's edge stops short of the wall line (since road step 7) or runs past it too little to reach the wall's top (since road step 8); "
+           "behind P01-W's face the rim the bend pulled in is let back out toward where it ended before the bend (since road step 8; "
+           "`plate01_roof_bend.py`; `true_proportions` and `rim_bent_onto` in `kit.json`)."] if TRUE else []), '',
         *(["All four quarter turns of the roof about its hole were tried (`turns_tried` in `kit.json`). " +
            ("The fitted one stays: the others cover the walls no better by 3 points, or hide the sky hole from the plate camera." if not seat.get('quarter_turn_deg') else
             "The chosen one covers the walls clearly better and keeps the sky hole in the plate camera's view."), ''] if seat.get('turns_tried') else []),

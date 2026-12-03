@@ -1,0 +1,500 @@
+{
+ "what": "Road step 8: the leak test's roof seal, cell by cell: which wall cells have no roof over them, before and after, and where they stand\nagainst the room.\n\nThe grid is plate01_kit_leaks.py's, made again from the GLBs as step 7's make/roof_seal_cells.py makes it (0.25 m cells over x 0-24,\ny 0-24, read at each cell's centre; every triangle crossed with the vertical line through the centre, plate01_roof_bend.hits). A cell's\ntop is the highest surface of every GLB but P01-ROOF and P01-DRESSING (its piece is the cell's owner); its roof is the lowest P01-ROOF\nsurface above z = -1. Floor cells have their top under 1.6 m; inner wall cells (the leak test's \"inner face of every wall\") have their top\nabove 3 m and touch a floor cell (3 x 3); a wall cell has no roof over it when no P01-ROOF surface crosses its vertical line.\n\nThe leak test's floor rule takes any cell whose top is under 1.6 m for floor, outside the room as well as in it. So it also counts, as an\ninner wall cell, a wall-top cell beside the bottom of a wall's back face where that face leans out past the kit's edge, below the room's\nfloor. Reported per kit, overall and per piece:\n1. the leak test's counts (inner wall cells, those with no roof over them), made again here, beside the leak test's own (leaks.json);\n2. the same with the floor taken only inside the plan's room outline (plate01_map_pieces.O), or within 0.5 m or 1.0 m of it (the room's\n   wall faces: a wall cell that touches the room's floor);\n3. every inner wall cell whose roof changed between the kits (roof over it in one kit, none in the other): its place, piece, top, roof in\n   each kit, the floor cells it touches (their tops) and their distance from the room outline (negative inside);\n4. the roof over each true-proportion wall's top (P01-N, P01-S, P01-W: every cell of the piece's top above 3 m): cells with a roof\n   surface above the top, cells with roof only below the top (the roof's rim inside the wall's body), and cells with no roof surface.\nA map (OUT.png): the west side of the grid, x 0-6, y 5-20, after this step: inner wall cells by their roof, the floor cells (inside or\noutside the room outline), the room outline, and the cells that changed.",
+ "before": {
+  "the_leak_test_gives": {
+   "inner_wall_cells": 376,
+   "no_roof_over_the_wall_share": 0.202,
+   "by_piece_inner_cells_and_no_roof_share": {
+    "P01-E": [
+     44,
+     0.386
+    ],
+    "P01-N": [
+     30,
+     0.0
+    ],
+    "P01-NE": [
+     53,
+     0.472
+    ],
+    "P01-NW": [
+     92,
+     0.174
+    ],
+    "P01-S": [
+     90,
+     0.1
+    ],
+    "P01-SE": [
+     1,
+     0.0
+    ],
+    "P01-SW": [
+     43,
+     0.163
+    ],
+    "P01-W": [
+     23,
+     0.087
+    ]
+   }
+  },
+  "made_again_here": {
+   "the_leak_test": {
+    "inner_wall_cells": 376,
+    "with_no_roof_over_them": 76,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      44,
+      17
+     ],
+     "P01-N": [
+      30,
+      0
+     ],
+     "P01-NE": [
+      53,
+      25
+     ],
+     "P01-NW": [
+      92,
+      16
+     ],
+     "P01-S": [
+      90,
+      9
+     ],
+     "P01-SE": [
+      1,
+      0
+     ],
+     "P01-SW": [
+      43,
+      7
+     ],
+     "P01-W": [
+      23,
+      2
+     ]
+    }
+   },
+   "floor_inside_the_room_outline": {
+    "inner_wall_cells": 131,
+    "with_no_roof_over_them": 0,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      13,
+      0
+     ],
+     "P01-N": [
+      3,
+      0
+     ],
+     "P01-NW": [
+      37,
+      0
+     ],
+     "P01-S": [
+      68,
+      0
+     ],
+     "P01-SW": [
+      2,
+      0
+     ],
+     "P01-W": [
+      8,
+      0
+     ]
+    }
+   },
+   "floor_within_0_5_m_of_the_room_outline": {
+    "inner_wall_cells": 223,
+    "with_no_roof_over_them": 4,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      24,
+      4
+     ],
+     "P01-N": [
+      28,
+      0
+     ],
+     "P01-NE": [
+      7,
+      0
+     ],
+     "P01-NW": [
+      56,
+      0
+     ],
+     "P01-S": [
+      72,
+      0
+     ],
+     "P01-SW": [
+      22,
+      0
+     ],
+     "P01-W": [
+      14,
+      0
+     ]
+    }
+   },
+   "floor_within_1_0_m_of_the_room_outline": {
+    "inner_wall_cells": 269,
+    "with_no_roof_over_them": 8,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      31,
+      6
+     ],
+     "P01-N": [
+      28,
+      0
+     ],
+     "P01-NE": [
+      27,
+      0
+     ],
+     "P01-NW": [
+      59,
+      0
+     ],
+     "P01-S": [
+      74,
+      0
+     ],
+     "P01-SW": [
+      36,
+      2
+     ],
+     "P01-W": [
+      14,
+      0
+     ]
+    }
+   }
+  },
+  "the_roof_over_each_true_proportion_walls_top": {
+   "P01-N": {
+    "top_cells_over_3_m": 84,
+    "roof_surface_above_the_top": 76,
+    "roof_only_below_the_top": 8,
+    "no_roof_surface": 0,
+    "no_roof_surface_x_m": null,
+    "no_roof_surface_y_m": null,
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": null
+   },
+   "P01-S": {
+    "top_cells_over_3_m": 392,
+    "roof_surface_above_the_top": 217,
+    "roof_only_below_the_top": 0,
+    "no_roof_surface": 175,
+    "no_roof_surface_x_m": [
+     8.875,
+     14.875
+    ],
+    "no_roof_surface_y_m": [
+     0.375,
+     2.875
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     -0.4,
+     2.51
+    ]
+   },
+   "P01-W": {
+    "top_cells_over_3_m": 303,
+    "roof_surface_above_the_top": 235,
+    "roof_only_below_the_top": 57,
+    "no_roof_surface": 11,
+    "no_roof_surface_x_m": [
+     0.625,
+     1.125
+    ],
+    "no_roof_surface_y_m": [
+     14.875,
+     15.625
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     1.3,
+     2.08
+    ]
+   }
+  }
+ },
+ "after": {
+  "the_leak_test_gives": {
+   "inner_wall_cells": 380,
+   "no_roof_over_the_wall_share": 0.2,
+   "by_piece_inner_cells_and_no_roof_share": {
+    "P01-E": [
+     44,
+     0.386
+    ],
+    "P01-N": [
+     30,
+     0.0
+    ],
+    "P01-NE": [
+     53,
+     0.472
+    ],
+    "P01-NW": [
+     92,
+     0.174
+    ],
+    "P01-S": [
+     90,
+     0.1
+    ],
+    "P01-SE": [
+     1,
+     0.0
+    ],
+    "P01-SW": [
+     43,
+     0.163
+    ],
+    "P01-W": [
+     27,
+     0.074
+    ]
+   }
+  },
+  "made_again_here": {
+   "the_leak_test": {
+    "inner_wall_cells": 380,
+    "with_no_roof_over_them": 76,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      44,
+      17
+     ],
+     "P01-N": [
+      30,
+      0
+     ],
+     "P01-NE": [
+      53,
+      25
+     ],
+     "P01-NW": [
+      92,
+      16
+     ],
+     "P01-S": [
+      90,
+      9
+     ],
+     "P01-SE": [
+      1,
+      0
+     ],
+     "P01-SW": [
+      43,
+      7
+     ],
+     "P01-W": [
+      27,
+      2
+     ]
+    }
+   },
+   "floor_inside_the_room_outline": {
+    "inner_wall_cells": 132,
+    "with_no_roof_over_them": 0,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      13,
+      0
+     ],
+     "P01-N": [
+      3,
+      0
+     ],
+     "P01-NW": [
+      37,
+      0
+     ],
+     "P01-S": [
+      68,
+      0
+     ],
+     "P01-SW": [
+      2,
+      0
+     ],
+     "P01-W": [
+      9,
+      0
+     ]
+    }
+   },
+   "floor_within_0_5_m_of_the_room_outline": {
+    "inner_wall_cells": 227,
+    "with_no_roof_over_them": 4,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      24,
+      4
+     ],
+     "P01-N": [
+      28,
+      0
+     ],
+     "P01-NE": [
+      7,
+      0
+     ],
+     "P01-NW": [
+      56,
+      0
+     ],
+     "P01-S": [
+      72,
+      0
+     ],
+     "P01-SW": [
+      22,
+      0
+     ],
+     "P01-W": [
+      18,
+      0
+     ]
+    }
+   },
+   "floor_within_1_0_m_of_the_room_outline": {
+    "inner_wall_cells": 273,
+    "with_no_roof_over_them": 8,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      31,
+      6
+     ],
+     "P01-N": [
+      28,
+      0
+     ],
+     "P01-NE": [
+      27,
+      0
+     ],
+     "P01-NW": [
+      59,
+      0
+     ],
+     "P01-S": [
+      74,
+      0
+     ],
+     "P01-SW": [
+      36,
+      2
+     ],
+     "P01-W": [
+      18,
+      0
+     ]
+    }
+   }
+  },
+  "the_roof_over_each_true_proportion_walls_top": {
+   "P01-N": {
+    "top_cells_over_3_m": 84,
+    "roof_surface_above_the_top": 76,
+    "roof_only_below_the_top": 8,
+    "no_roof_surface": 0,
+    "no_roof_surface_x_m": null,
+    "no_roof_surface_y_m": null,
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": null
+   },
+   "P01-S": {
+    "top_cells_over_3_m": 392,
+    "roof_surface_above_the_top": 217,
+    "roof_only_below_the_top": 0,
+    "no_roof_surface": 175,
+    "no_roof_surface_x_m": [
+     8.875,
+     14.875
+    ],
+    "no_roof_surface_y_m": [
+     0.375,
+     2.875
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     -0.4,
+     2.51
+    ]
+   },
+   "P01-W": {
+    "top_cells_over_3_m": 250,
+    "roof_surface_above_the_top": 136,
+    "roof_only_below_the_top": 99,
+    "no_roof_surface": 15,
+    "no_roof_surface_x_m": [
+     0.625,
+     1.375
+    ],
+    "no_roof_surface_y_m": [
+     14.875,
+     15.625
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     1.18,
+     2.08
+    ]
+   }
+  }
+ },
+ "inner_wall_cells_whose_roof_changed": {
+  "roof_before_none_after": [],
+  "none_before_roof_after": []
+ },
+ "summary": {
+  "no_roof_by_rule_before_after": {
+   "the_leak_test": [
+    76,
+    76
+   ],
+   "floor_inside_the_room_outline": [
+    0,
+    0
+   ],
+   "floor_within_0_5_m_of_the_room_outline": [
+    4,
+    4
+   ],
+   "floor_within_1_0_m_of_the_room_outline": [
+    8,
+    8
+   ]
+  },
+  "inner_cells_by_rule_before_after": {
+   "the_leak_test": [
+    376,
+    380
+   ],
+   "floor_inside_the_room_outline": [
+    131,
+    132
+   ],
+   "floor_within_0_5_m_of_the_room_outline": [
+    223,
+    227
+   ],
+   "floor_within_1_0_m_of_the_room_outline": [
+    269,
+    273
+   ]
+  },
+  "cells_that_lost_their_roof": 0,
+  "their_distance_from_the_room_outline_m_min_max": null,
+  "their_floor_cells_distance_from_the_outline_m_min": null,
+  "their_floor_cells_top_m_min_max": null,
+  "cells_that_gained_a_roof": 0
+ }
+}

@@ -38,6 +38,27 @@ however the drop changes from one edge point to the next, so the droop runs smoo
 drop per column of the grid would step there and fold the roof), and a droop straight down keeps every point's plan place, so it cannot
 turn the roof's shell inside out.
 
+Where the roof's outer edge runs past the face line but not far enough for the S (road step 8, P01-W: the roof's west edge is notched over
+P01-W's north end, in to x 1.3 at y 15.3, and the S runs out of underside 0.3-0.5 m short of the face's drop), the roof would stop at or
+above the wall's top. Over the wall's own span, each such edge point (behind the face line, with less underside from the hinge than the
+R1 phi + L the S needs to reach the face, and ending less than half the tuck below the wall's top) carries the drop it still needs, and
+lends it along the wall through a smoothstep that falls to nothing REACH_ALONG away; a column droops by the most any edge point lends it.
+This reach droop is held across the S, from the hinge outward, so it adds no length to the S's steep run (a droop that changed across it
+would stretch the run's underside by its slope), and falls to nothing REACH_RAMP in front of the hinge, where the ceiling only tilts. A
+vertex droops by the larger of the skirt and the reach droop. P01-N's and P01-S's bends find no such edge point.
+
+Behind the face line the S pulls the roof's rim in: the underside keeps its length through the S, so the rim ends up to 1.7 m short of
+where it ended before the bend. Over P01-W, whose top runs 2-2.5 m back from its face to the kit's west edge, that left the back of the
+wall's top with no roof over it (road step 8). So over the walls in COVER_WALLS, each roof vertex that the S pulled in and left behind the
+face line (out of sight from the room: in the wall's body or over its top) goes back toward its own plan place before the bend, by the
+share ss(u / span) of its pull-in, u being how far behind the face line the S put it. Only its distance outward changes: it keeps its
+place along the wall and its height from the S, and it goes back by at most its pull-in, so it never passes its own place before the
+bend. A vertex that the S pushed outward (the roof's upper surface where the S turns steeply) stays where the S put it. The span is, per
+column, COVER_SHARE times how far behind the face line the S leaves the rim's end (so the end comes nearly all the way back), held to
+COVER_SPAN and smoothed along the wall: a running minimum over COVER_ALONG either side (a short rim's span is not lengthened by its
+neighbours') and then a Gaussian of COVER_ALONG (a span that stepped from column to column would shear the rim). P01-N's and P01-S's rims
+are not let back out: their bends are as at steps 6 and 7.
+
 The face line is held near the plan's wall line (road step 7, P01-S). The cove reaches 1.5 m in front of the face, so a face standing
 more than IN_MAX in from the plan's wall line would bring the roof down over the open floor, where the plan keeps the room 6 m high.
 Where the first part of the wall met stands IN_MAX to IN_FAR in from the line (an overhang, a ledge), the face is taken at the first part
@@ -71,6 +92,12 @@ FADES = ('smoothstep', 'smoothstep squared')   # the fade past the full bend: th
 SKIRT_ZONE = 2.0       # the skirt (a droop where the roof's edge stops short of the face line): its width in from the edge, m
 SKIRT_WINDOW = 5.0     # the roof's edge is short of the face line from SKIRT_MARGIN to this far in from it, m
 SKIRT_MARGIN = 0.05
+REACH_RAMP = 2.0       # the reach droop (behind the face line, over the wall's span): its fall-off in front of the hinge, m
+REACH_ALONG = 3.0      # and along the wall, m
+COVER_WALLS = ('P01-W',)   # the walls whose rim is let back out behind the face line (road step 8)
+COVER_SHARE = 1.2      # the span over which a vertex goes back: this times how far behind the face line the S leaves the rim's end
+COVER_SPAN = (0.3, 0.8)  # held between these, m (and to the S's arc back in plan, R2 sin phi)
+COVER_ALONG = 0.5      # and smoothed along the wall: a running minimum over this either side, then a Gaussian of this sigma, m
 OUTWARD = {'P01-N': (0.0, 1.0), 'P01-S': (0.0, -1.0), 'P01-W': (-1.0, 0.0), 'P01-E': (1.0, 0.0)}   # wall pieces with one wall: outward direction
 
 
@@ -325,16 +352,43 @@ def _bend(RV, RF, pieces, wall, outward, fade, extend=(0.0, 0.0)):
     from scipy.spatial import cKDTree
     cov = ndimage.binary_fill_holes(~np.isnan(U)); pad = np.pad(cov, 1, constant_values=True)
     jj, ii = np.where(cov & (~pad[2:, 1:-1] | ~pad[1:-1, :-2] | ~pad[1:-1, 2:]))   # roof cells with no roof outward of them (+y) or to a side
-    ey = ys[jj]; short_e = (ey < yw[ii] - SKIRT_MARGIN) & (ey >= yw[ii] - SKIRT_WINDOW) & (a[ii] > 1e-3)
+    ey_all, ii_all = ys[jj], ii
+    ey = ey_all; short_e = (ey < yw[ii] - SKIRT_MARGIN) & (ey >= yw[ii] - SKIRT_WINDOW) & (a[ii] > 1e-3)
     ii, ey = ii[short_e], ey[short_e]
     we = ey - yh[ii]; ve = np.where(we > 0, s_bend(np.clip(we, 0, None), 0.0, phi[ii], L[ii])[1], 0.0)   # the S's own drop at the edge
     t_e = np.clip(Df[ii] + ve, 0, None); keep = t_e > 1e-3; E_xy = np.stack([xs[ii][keep], ey[keep]], 1); t_e = t_e[keep]
+    # the reach droop: over the wall's span, an edge behind the face line whose underside still runs out before the face (the S needs
+    # R1 phi + L of it from the hinge to the face) droops by the drop it still needs
+    bi = (ii_all >= i0) & (ii_all <= i1) & (ey_all >= yw[ii_all] - SKIRT_MARGIN)
+    rb_i, rb_y = ii_all[bi], ey_all[bi]; wb = rb_y - yh[rb_i]
+    tb = np.clip(Df[rb_i] + s_bend(np.clip(wb, 0, None), 0.0, phi[rb_i], L[rb_i])[1], 0, None); kb = (wb < R1 * phi[rb_i] + L[rb_i]) & (tb > TUCK / 2)
+    rb_i, rb_y, tb = rb_i[kb], rb_y[kb], tb[kb]; Dr = np.zeros(nx)
+    for i_, t_ in zip(rb_i, tb): Dr = np.fmax(Dr, t_ * (1 - ss(np.abs(xs - xs[i_]) / REACH_ALONG)))
     sk = np.zeros(len(R))
     if len(E_xy):
         near = cKDTree(E_xy).query_ball_point(R[:, :2], SKIRT_ZONE)
         for vi, lst in enumerate(near):
             if lst: sk[vi] = float(np.max(t_e[lst] * (1 - ss(np.hypot(*(E_xy[lst] - R[vi, :2]).T) / SKIRT_ZONE))))
-    R2_[:, 2] -= sk; act = act | (sk > 1e-6)
+    # held across the S (from the hinge outward: it adds no length to the S's steep run) and falling off in front of the hinge over
+    # REACH_RAMP and along the wall over REACH_ALONG; a vertex droops by the larger of the skirt and this
+    rd = np.where(inx, lerp(Dr) * ss((R[:, 1] - (yh_v - REACH_RAMP)) / REACH_RAMP), 0.0)
+    R2_[:, 2] -= np.fmax(sk, rd); act = act | (sk > 1e-6) | (rd > 1e-6)
+    # the rim let back out (the docstring): behind the face line each vertex the S pulled in goes back toward its own plan place
+    cvr = None
+    if wall in COVER_WALLS:
+        from scipy.ndimage import minimum_filter1d
+        u_ = R2_[:, 1] - lerp(yw); pull = R[:, 1] - R2_[:, 1]; back_ = inx & act & (pull > 1e-6)
+        col = np.clip(np.rint((R[:, 0] - xlo) / CELL - 0.5).astype(int), 0, nx - 1); u_end = np.full(nx, -np.inf)
+        np.maximum.at(u_end, col[back_], u_[back_])   # per column: how far behind the face line the S leaves the rim's end
+        span_c = np.clip(np.where(np.isfinite(u_end), COVER_SHARE * u_end, np.inf), COVER_SPAN[0], np.minimum(R2 * np.sin(phi) + 1e-6, COVER_SPAN[1]))
+        span_c = np.maximum(_gauss(minimum_filter1d(span_c, size=2 * int(round(COVER_ALONG / CELL)) + 1), COVER_ALONG / CELL, axis=0), COVER_SPAN[0])
+        back_ &= u_ > 0; g_ = ss(u_[back_] / lerp(span_c)[back_]); R2_[back_, 1] += pull[back_] * g_
+        on_ = a > 1e-3
+        cvr = {'what': 'behind the face line, each roof vertex the S pulled in goes back toward its own plan place before the bend (the docstring)',
+               'share': COVER_SHARE, 'span_limits_m': list(COVER_SPAN), 'along_m': COVER_ALONG,
+               'span_m_min_p50_max': [round(float(v_), 3) for v_ in np.percentile(span_c[on_], [0, 50, 100])] if on_.any() else None,
+               'roof_vertices_let_back': int(back_.sum()), 'of_them_all_the_way_back': int((g_ >= 1 - 1e-9).sum()),
+               'pull_in_m_max': round(float(pull[back_].max()), 3) if back_.any() else 0.0, 'let_back_m_max': round(float((pull[back_] * g_).max()), 3) if back_.any() else 0.0}
     theta = np.zeros(len(R)); theta[act] = _turn(w[act], phi_v[act], L_v[act])   # the S's turn at each vertex, about the wall's axis
     new = back(R2_)
     # the report: the bend along the wall; the roof's surfaces in the room before and after
@@ -369,8 +423,13 @@ def _bend(RV, RF, pieces, wall, outward, fade, extend=(0.0, 0.0)):
                     'edge_points_plan_' + ax_name + '_m': sorted([round(sg * float(E_xy[:, 0].min()), 2), round(sg * float(E_xy[:, 0].max()), 2)]) if len(E_xy) else None,
                     'drop_still_needed_at_the_edge_m_max': round(float(t_e.max()), 3) if len(E_xy) else 0.0, 'width_m': SKIRT_ZONE,
                     'roof_vertices_drooped': int((sk > 1e-6).sum()), 'droop_at_vertices_m_max': round(float(sk.max()), 3)}
+    if cvr is not None: rep['rim_let_back_out'] = cvr
+    rep['reach_droop'] = {'what': 'over the span, the droop where an edge behind the face line still runs out of underside before the face (the docstring)',
+                          'edge_points': int(len(tb)), 'edge_points_plan_' + ax_name + '_m': sorted([round(sg * float(xs[rb_i].min()), 2), round(sg * float(xs[rb_i].max()), 2)]) if len(tb) else None,
+                          'drop_still_needed_at_the_edge_m_max': round(float(tb.max()), 3) if len(tb) else 0.0, 'ramp_m': REACH_RAMP, 'along_m': REACH_ALONG,
+                          'roof_vertices_drooped': int((rd > 1e-6).sum()), 'droop_at_vertices_m_max': round(float(rd.max()), 3)}
     return new, rep, {'xs': xs, 'ys': ys, 'yw': yw, 'yh': yh, 'T': T, 'Df': Df, 'a': a, 'TOP': TOP, 'U': U, 'frame': (Rm, Rb), 'act': act, 'theta': theta,
-                      'grid': (xlo, ylo, nx, ny), 'span': span, 'full': full, 'line_y': line_y, 'held': held, 'no_face': no_face, 'under': under, 'skirt': sk}
+                      'grid': (xlo, ylo, nx, ny), 'span': span, 'full': full, 'line_y': line_y, 'held': held, 'no_face': no_face, 'under': under, 'skirt': sk, 'reach_droop': rd}
 
 
 def measure(RV0, RV1, RF, pieces, wall, aux):

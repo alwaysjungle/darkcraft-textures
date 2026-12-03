@@ -122,23 +122,23 @@
   },
   "P01-ROOF": {
    "render_tris": 94662,
-   "collision_tris": 2470,
+   "collision_tris": 2468,
    "method": "rest_first",
    "topology": {
-    "triangles": 2470,
+    "triangles": 2468,
     "open_edges": 0,
     "non_manifold_edges": 0,
     "edges_used_twice_in_one_direction": 0,
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9981,
+   "within_0_10_m": 0.9973,
    "distance_m_p50_p95_max": [
-    0.012,
-    0.046,
-    0.222
+    0.013,
+    0.051,
+    0.221
    ],
-   "file_vertices": 1235
+   "file_vertices": 1234
   },
   "P01-S": {
    "render_tris": 97452,
@@ -203,7 +203,7 @@
   "P01-W": {
    "render_tris": 95948,
    "collision_tris": 2474,
-   "method": "rest_first",
+   "method": "weighted",
    "topology": {
     "triangles": 2474,
     "open_edges": 0,
@@ -212,13 +212,13 @@
     "triangles_sharing_their_three_corners": 0,
     "triangles_under_1_mm2": 0
    },
-   "within_0_10_m": 0.9877,
+   "within_0_10_m": 0.9859,
    "distance_m_p50_p95_max": [
-    0.007,
-    0.061,
-    0.276
+    0.006,
+    0.059,
+    0.341
    ],
-   "file_vertices": 1236
+   "file_vertices": 1233
   },
   "P01-DRESSING": {
    "render_tris": 83582,
@@ -299,17 +299,17 @@
   }
  },
  "walking": {
-  "reachable_cells": 4905,
-  "reachable_within_5_cm": 0.9867,
-  "reachable_cells_off": 65,
-  "walkable_cells": 5240,
-  "within_5_cm": 0.9769,
+  "reachable_cells": 4914,
+  "reachable_within_5_cm": 0.9866,
+  "reachable_cells_off": 66,
+  "walkable_cells": 5246,
+  "within_5_cm": 0.9773,
   "height_diff_m_p50_p98_max": [
    0.003,
-   0.058,
-   7.487
+   0.054,
+   6.581
   ],
-  "cells_walkable_on_render_but_not_on_collision": 26,
+  "cells_walkable_on_render_but_not_on_collision": 25,
   "cells_walkable_on_collision_but_not_on_render": 40
  },
  "rule": {
@@ -323,7 +323,7 @@
  "walking_pass": true,
  "rebuilt": {
   "pieces": [
-   "P01-S",
+   "P01-W",
    "P01-ROOF",
    "P01-DRESSING"
   ],
@@ -335,9 +335,9 @@
    "P01-N",
    "P01-NE",
    "P01-NW",
+   "P01-S",
    "P01-SE",
-   "P01-SW",
-   "P01-W"
+   "P01-SW"
   ],
   "the_kept_were_built": "road step 2, from the pieces as exported then (about 30,000 triangles each)",
   "earlier_rebuilds": [
@@ -375,6 +375,42 @@
      "P01-SE",
      "P01-SW",
      "P01-W"
+    ]
+   },
+   {
+    "pieces": [
+     "P01-S",
+     "P01-ROOF",
+     "P01-DRESSING"
+    ],
+    "kept": [
+     "P01-C",
+     "P01-E",
+     "P01-FLOOR",
+     "P01-N",
+     "P01-NE",
+     "P01-NW",
+     "P01-SE",
+     "P01-SW",
+     "P01-W"
+    ]
+   },
+   {
+    "pieces": [
+     "P01-W",
+     "P01-ROOF",
+     "P01-DRESSING"
+    ],
+    "kept": [
+     "P01-C",
+     "P01-E",
+     "P01-FLOOR",
+     "P01-N",
+     "P01-NE",
+     "P01-NW",
+     "P01-S",
+     "P01-SE",
+     "P01-SW"
     ]
    }
   ]
@@ -432,6 +468,42 @@
     "P01-SE",
     "P01-SW",
     "P01-W"
+   ]
+  },
+  {
+   "pieces": [
+    "P01-W",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-N",
+    "P01-NE",
+    "P01-NW",
+    "P01-S",
+    "P01-SE",
+    "P01-SW"
+   ]
+  },
+  {
+   "pieces": [
+    "P01-W",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-N",
+    "P01-NE",
+    "P01-NW",
+    "P01-S",
+    "P01-SE",
+    "P01-SW"
    ]
   }
  ]

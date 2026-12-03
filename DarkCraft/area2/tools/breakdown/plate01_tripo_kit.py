@@ -16,7 +16,7 @@ shaded with one normal per position, and whatever rests on something is moved ba
 candle stub to the rock, a flame to its candle, each end of a brass wire to its pegs; plate01_prop_shading.py, plate01_mesh_gap.py).
 Every exported tangent is made perpendicular to its normal (plate01_glb_tangents.py). The measures go to kit.json under
 shading_normals and tangents_made_perpendicular.
-Walls at true proportions (road step 6 on): the walls named in KIT_TRUE_WALLS (default P01-N,P01-S: step 6 P01-N, step 7 P01-S) go back to a height-to-width
+Walls at true proportions (road step 6 on): the walls named in KIT_TRUE_WALLS (default P01-N,P01-S,P01-W: step 6 P01-N, step 7 P01-S, step 8 P01-W) go back to a height-to-width
 stretch of at most 1.2 after the raise, and the roof's rim is bent down onto their tops (plate01_roof_bend.py; kit.json's pieces
 record true_proportions and the roof rim_bent_onto). --raised-walls builds the kit as it was before. --plate-then-export renders
 only the plate camera (and its void share), then exports.
@@ -401,10 +401,10 @@ if rf is not None and '--keep-roof' not in sys.argv:
 
 # ------------------------------------------------------------------ road steps 6-12: walls back at true proportions, the roof's rim bent down onto them
 # The raise above stretched the walls up to the roof (P01-N to 1.94 times its mean plan scale in height), which smeared their strata. Each
-# wall in KIT_TRUE_WALLS (P01-N at step 6, P01-S at step 7; the later steps add the others) goes back to a height scale of at most 1.2 times its mean plan
+# wall in KIT_TRUE_WALLS (P01-N at step 6, P01-S at step 7, P01-W at step 8; the later steps add the others) goes back to a height scale of at most 1.2 times its mean plan
 # scale, about the floor (z 0) as the raise was, and the roof's rim is bent down onto its top: an S-bend that keeps the roof underside's
 # length where it shows (plate01_roof_bend.py). --raised-walls keeps the raise (the kit as it was before road step 6).
-TRUE_WALLS = [w_ for w_ in os.environ.get('KIT_TRUE_WALLS', 'P01-N,P01-S').split(',') if w_ in objs]
+TRUE_WALLS = [w_ for w_ in os.environ.get('KIT_TRUE_WALLS', 'P01-N,P01-S,P01-W').split(',') if w_ in objs]
 OLD_WALLS, RIDE_ = {}, {}   # the true walls before their rescale; the props moved back onto their rock (in the dressing below)
 if rf is not None and TRUE_WALLS and '--keep-roof' not in sys.argv and '--keep-walls' not in sys.argv and '--raised-walls' not in sys.argv:
     import plate01_roof_bend as RBEND

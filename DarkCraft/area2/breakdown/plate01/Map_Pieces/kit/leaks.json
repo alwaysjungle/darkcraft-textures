@@ -6,10 +6,10 @@
  "wall_gaps": [
   {
    "at_m": [
-    2.5,
-    16.4
+    2.4,
+    16.2
    ],
-   "rays": 149,
+   "rays": 27,
    "heights_m": [
     4.51,
     4.52,
@@ -17,29 +17,15 @@
     4.54,
     4.55,
     4.56,
-    4.57,
-    4.59,
-    4.62,
-    4.66,
-    4.67,
-    4.68,
-    4.76,
-    4.8,
-    4.82,
-    4.84,
-    5.05,
-    5.11,
-    5.12,
-    5.13,
-    5.16
+    4.59
    ]
   },
   {
    "at_m": [
-    2.5,
+    2.6,
     15.8
    ],
-   "rays": 40,
+   "rays": 20,
    "heights_m": [
     4.51,
     4.53,
@@ -47,60 +33,22 @@
     4.55,
     4.56,
     4.57,
-    4.6,
     4.62,
     4.66,
-    4.67,
-    4.68,
-    4.8,
-    5.05,
-    5.11
-   ]
-  },
-  {
-   "at_m": [
-    2.9,
-    17.1
-   ],
-   "rays": 21,
-   "heights_m": [
-    4.51,
-    4.52,
-    4.53,
-    4.54,
-    4.84,
-    5.16
+    4.68
    ]
   },
   {
    "at_m": [
     3.2,
-    15.2
+    15.3
    ],
-   "rays": 17,
+   "rays": 7,
    "heights_m": [
     4.51,
-    4.52,
     4.53,
     4.54,
-    4.55,
-    4.57,
-    4.76,
-    4.8,
-    4.82
-   ]
-  },
-  {
-   "at_m": [
-    3.0,
-    17.4
-   ],
-   "rays": 5,
-   "heights_m": [
-    4.52,
-    4.53,
-    4.54,
-    5.13
+    4.57
    ]
   }
  ],
@@ -173,16 +121,6 @@
     17.5
    ],
    "rays": 10,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
-    0.3,
-    16.5
-   ],
-   "rays": 8,
    "kind": [
     "over a wall top"
    ]
@@ -269,16 +207,6 @@
   },
   {
    "at_m": [
-    1.4,
-    16.4
-   ],
-   "rays": 5,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
     11.6,
     10.7
    ],
@@ -295,16 +223,6 @@
    "rays": 5,
    "kind": [
     "through the roof"
-   ]
-  },
-  {
-   "at_m": [
-    1.3,
-    17.3
-   ],
-   "rays": 5,
-   "kind": [
-    "over a wall top"
    ]
   },
   {
@@ -389,16 +307,6 @@
   },
   {
    "at_m": [
-    0.6,
-    17.3
-   ],
-   "rays": 3,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
     21.4,
     7.5
    ],
@@ -449,32 +357,12 @@
   },
   {
    "at_m": [
-    0.5,
-    15.8
-   ],
-   "rays": 2,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
     9.7,
     10.4
    ],
    "rays": 2,
    "kind": [
     "through the roof"
-   ]
-  },
-  {
-   "at_m": [
-    -1.2,
-    17.4
-   ],
-   "rays": 2,
-   "kind": [
-    "over a wall top"
    ]
   },
   {
@@ -489,62 +377,12 @@
   },
   {
    "at_m": [
-    -1.6,
-    16.5
-   ],
-   "rays": 2,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
-    -1.7,
-    15.6
-   ],
-   "rays": 2,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
-    -0.2,
-    16.4
-   ],
-   "rays": 2,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
-    -0.1,
-    15.6
-   ],
-   "rays": 2,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
     18.8,
     15.3
    ],
    "rays": 2,
    "kind": [
     "through the roof"
-   ]
-  },
-  {
-   "at_m": [
-    1.5,
-    15.8
-   ],
-   "rays": 2,
-   "kind": [
-    "over a wall top"
    ]
   },
   {
@@ -609,16 +447,6 @@
   },
   {
    "at_m": [
-    -2.1,
-    18.2
-   ],
-   "rays": 1,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
     -2.9,
     17.4
    ],
@@ -649,22 +477,22 @@
   },
   {
    "at_m": [
-    -0.2,
-    17.4
-   ],
-   "rays": 1,
-   "kind": [
-    "over a wall top"
-   ]
-  },
-  {
-   "at_m": [
     9.6,
     11.3
    ],
    "rays": 1,
    "kind": [
     "through the roof"
+   ]
+  },
+  {
+   "at_m": [
+    -1.8,
+    15.7
+   ],
+   "rays": 1,
+   "kind": [
+    "over a wall top"
    ]
   },
   {
@@ -884,17 +712,17 @@
      2.02,
      6.42
     ],
-    "gap_under_roof_m": 14.0,
+    "gap_under_roof_m": 13.75,
     "no_roof_above_m": 0.0
    },
    "P01-W": {
     "rim_m": 10.0,
     "wall_top_m_p10_p50_p90": [
-     2.64,
-     6.07,
-     7.56
+     1.88,
+     4.32,
+     5.39
     ],
-    "gap_under_roof_m": 5.25,
+    "gap_under_roof_m": 9.75,
     "no_roof_above_m": 0.0
    }
   },
@@ -2584,406 +2412,406 @@
     "y": 6.24,
     "wall_top": 6.45,
     "piece": "P01-SW",
-    "roof_under": 6.77
+    "roof_under": 6.75
    },
    {
     "x": 2.74,
     "y": 6.49,
     "wall_top": 6.51,
     "piece": "P01-SW",
-    "roof_under": 6.79
+    "roof_under": 6.73
    },
    {
     "x": 2.74,
     "y": 6.74,
     "wall_top": 6.8,
     "piece": "P01-SW",
-    "roof_under": 6.79
+    "roof_under": 6.7
    },
    {
     "x": 2.74,
     "y": 6.99,
     "wall_top": 6.58,
     "piece": "P01-SW",
-    "roof_under": 6.87
+    "roof_under": 6.83
    },
    {
     "x": 2.74,
     "y": 7.24,
     "wall_top": 6.91,
     "piece": "P01-SW",
-    "roof_under": 6.9
+    "roof_under": 6.82
    },
    {
     "x": 2.75,
     "y": 7.49,
     "wall_top": 6.79,
     "piece": "P01-SW",
-    "roof_under": 6.94
+    "roof_under": 6.81
    },
    {
     "x": 2.79,
     "y": 7.74,
     "wall_top": 2.24,
     "piece": "P01-SW",
-    "roof_under": 6.99
+    "roof_under": 6.84
    },
    {
     "x": 2.85,
     "y": 7.98,
-    "wall_top": 5.56,
+    "wall_top": 3.96,
     "piece": "P01-W",
-    "roof_under": 7.02
+    "roof_under": 6.89
    },
    {
     "x": 2.95,
     "y": 8.21,
-    "wall_top": 5.19,
+    "wall_top": 3.7,
     "piece": "P01-W",
-    "roof_under": 7.05
+    "roof_under": 6.98
    },
    {
     "x": 3.07,
     "y": 8.43,
-    "wall_top": 5.22,
+    "wall_top": 3.72,
     "piece": "P01-W",
-    "roof_under": 7.06
+    "roof_under": 7.0
    },
    {
     "x": 3.21,
     "y": 8.64,
-    "wall_top": 6.04,
+    "wall_top": 4.3,
     "piece": "P01-W",
-    "roof_under": 7.02
+    "roof_under": 6.97
    },
    {
     "x": 3.36,
     "y": 8.83,
-    "wall_top": 4.86,
+    "wall_top": 3.47,
     "piece": "P01-W",
-    "roof_under": 6.95
+    "roof_under": 6.92
    },
    {
     "x": 3.52,
     "y": 9.02,
-    "wall_top": 4.65,
+    "wall_top": 3.31,
     "piece": "P01-W",
     "roof_under": 6.88
    },
    {
     "x": 3.69,
     "y": 9.21,
-    "wall_top": 3.67,
+    "wall_top": 2.62,
     "piece": "P01-W",
     "roof_under": 6.83
    },
    {
     "x": 3.86,
     "y": 9.4,
-    "wall_top": 2.95,
+    "wall_top": 2.1,
     "piece": "P01-W",
     "roof_under": 6.77
    },
    {
     "x": 4.02,
     "y": 9.58,
-    "wall_top": 2.67,
+    "wall_top": 1.91,
     "piece": "P01-W",
     "roof_under": 6.71
    },
    {
     "x": 4.18,
     "y": 9.78,
-    "wall_top": 2.64,
+    "wall_top": 1.88,
     "piece": "P01-W",
     "roof_under": 6.65
    },
    {
     "x": 4.31,
     "y": 9.99,
-    "wall_top": 2.58,
+    "wall_top": 1.84,
     "piece": "P01-W",
     "roof_under": 6.62
    },
    {
     "x": 4.34,
     "y": 10.23,
-    "wall_top": 2.57,
+    "wall_top": 1.83,
     "piece": "P01-W",
     "roof_under": 6.58
    },
    {
     "x": 4.21,
     "y": 10.44,
-    "wall_top": 2.54,
+    "wall_top": 1.81,
     "piece": "P01-W",
     "roof_under": 6.45
    },
    {
     "x": 4.02,
     "y": 10.6,
-    "wall_top": 2.62,
+    "wall_top": 1.87,
     "piece": "P01-W",
     "roof_under": 6.31
    },
    {
     "x": 3.81,
     "y": 10.73,
-    "wall_top": 3.61,
+    "wall_top": 2.57,
     "piece": "P01-W",
-    "roof_under": 6.26
+    "roof_under": 6.25
    },
    {
     "x": 3.59,
     "y": 10.86,
-    "wall_top": 3.9,
+    "wall_top": 2.78,
     "piece": "P01-W",
-    "roof_under": 6.31
+    "roof_under": 6.26
    },
    {
     "x": 3.39,
     "y": 11.0,
-    "wall_top": 5.67,
+    "wall_top": 4.04,
     "piece": "P01-W",
-    "roof_under": 6.38
+    "roof_under": 6.15
    },
    {
     "x": 3.19,
     "y": 11.16,
-    "wall_top": 7.04,
+    "wall_top": 5.02,
     "piece": "P01-W",
-    "roof_under": 6.42
+    "roof_under": 5.99
    },
    {
     "x": 3.02,
     "y": 11.34,
-    "wall_top": 7.25,
+    "wall_top": 5.17,
     "piece": "P01-W",
-    "roof_under": 6.48
+    "roof_under": 5.8
    },
    {
     "x": 2.88,
     "y": 11.55,
-    "wall_top": 7.26,
+    "wall_top": 5.18,
     "piece": "P01-W",
-    "roof_under": 6.48
+    "roof_under": 5.6
    },
    {
     "x": 2.79,
     "y": 11.78,
-    "wall_top": 7.49,
+    "wall_top": 5.34,
     "piece": "P01-W",
-    "roof_under": 6.49
+    "roof_under": 5.48
    },
    {
     "x": 2.75,
     "y": 12.02,
-    "wall_top": 7.56,
+    "wall_top": 5.39,
     "piece": "P01-W",
-    "roof_under": 6.5
+    "roof_under": 5.59
    },
    {
     "x": 2.73,
     "y": 12.27,
-    "wall_top": 7.54,
+    "wall_top": 5.38,
     "piece": "P01-W",
-    "roof_under": 6.47
+    "roof_under": 5.79
    },
    {
     "x": 2.73,
     "y": 12.52,
-    "wall_top": 7.46,
+    "wall_top": 5.32,
     "piece": "P01-W",
-    "roof_under": 6.43
+    "roof_under": 5.9
    },
    {
     "x": 2.73,
     "y": 12.77,
-    "wall_top": 7.34,
+    "wall_top": 5.24,
     "piece": "P01-W",
-    "roof_under": 6.38
+    "roof_under": 5.95
    },
    {
     "x": 2.73,
     "y": 13.02,
-    "wall_top": 7.15,
+    "wall_top": 5.1,
     "piece": "P01-W",
-    "roof_under": 6.32
+    "roof_under": 6.0
    },
    {
     "x": 2.73,
     "y": 13.27,
-    "wall_top": 7.55,
+    "wall_top": 5.38,
     "piece": "P01-W",
-    "roof_under": 6.58
+    "roof_under": 6.01
    },
    {
     "x": 2.73,
     "y": 13.52,
-    "wall_top": 7.56,
+    "wall_top": 5.39,
     "piece": "P01-W",
-    "roof_under": 6.64
+    "roof_under": 5.98
    },
    {
     "x": 2.73,
     "y": 13.77,
-    "wall_top": 7.56,
+    "wall_top": 5.39,
     "piece": "P01-W",
-    "roof_under": 6.65
+    "roof_under": 5.93
    },
    {
     "x": 2.73,
     "y": 14.02,
-    "wall_top": 7.58,
+    "wall_top": 5.4,
     "piece": "P01-W",
-    "roof_under": 6.69
+    "roof_under": 5.82
    },
    {
     "x": 2.74,
     "y": 14.27,
-    "wall_top": 7.57,
+    "wall_top": 5.4,
     "piece": "P01-W",
-    "roof_under": 6.73
+    "roof_under": 5.73
    },
    {
     "x": 2.78,
     "y": 14.52,
-    "wall_top": 7.57,
+    "wall_top": 5.4,
     "piece": "P01-W",
-    "roof_under": 6.75
+    "roof_under": 5.77
    },
    {
     "x": 2.86,
     "y": 14.75,
-    "wall_top": 7.23,
+    "wall_top": 5.16,
     "piece": "P01-W",
-    "roof_under": 6.78
+    "roof_under": 5.95
    },
    {
     "x": 3.01,
     "y": 14.95,
-    "wall_top": 2.75,
+    "wall_top": 1.96,
     "piece": "P01-W",
-    "roof_under": 6.79
+    "roof_under": 6.12
    },
    {
     "x": 3.21,
     "y": 15.1,
-    "wall_top": 2.7,
+    "wall_top": 1.92,
     "piece": "P01-W",
-    "roof_under": 6.82
+    "roof_under": 6.25
    },
    {
     "x": 3.25,
     "y": 15.28,
-    "wall_top": 2.74,
+    "wall_top": 1.96,
     "piece": "P01-W",
-    "roof_under": 6.87
+    "roof_under": 6.3
    },
    {
     "x": 3.07,
     "y": 15.44,
-    "wall_top": 6.1,
+    "wall_top": 4.35,
     "piece": "P01-W",
-    "roof_under": 6.87
+    "roof_under": 6.24
    },
    {
     "x": 2.86,
     "y": 15.58,
-    "wall_top": 6.99,
+    "wall_top": 4.98,
     "piece": "P01-W",
-    "roof_under": 6.84
+    "roof_under": 6.16
    },
    {
     "x": 2.65,
     "y": 15.73,
-    "wall_top": 7.1,
+    "wall_top": 5.07,
     "piece": "P01-W",
-    "roof_under": 6.85
+    "roof_under": 6.05
    },
    {
     "x": 2.46,
     "y": 15.89,
-    "wall_top": 6.76,
+    "wall_top": 4.82,
     "piece": "P01-W",
-    "roof_under": 6.81
+    "roof_under": 5.65
    },
    {
     "x": 2.39,
     "y": 16.1,
     "wall_top": 3.71,
     "piece": "P01-NW",
-    "roof_under": 6.78
+    "roof_under": 5.63
    },
    {
     "x": 2.49,
     "y": 16.33,
     "wall_top": 4.03,
     "piece": "P01-NW",
-    "roof_under": 6.81
+    "roof_under": 5.95
    },
    {
     "x": 2.59,
     "y": 16.55,
     "wall_top": 4.19,
     "piece": "P01-NW",
-    "roof_under": 6.88
+    "roof_under": 6.28
    },
    {
     "x": 2.71,
     "y": 16.78,
     "wall_top": 4.35,
     "piece": "P01-NW",
-    "roof_under": 6.91
+    "roof_under": 6.47
    },
    {
     "x": 2.82,
     "y": 17.0,
     "wall_top": 5.12,
     "piece": "P01-NW",
-    "roof_under": 6.93
+    "roof_under": 6.58
    },
    {
     "x": 2.95,
     "y": 17.22,
     "wall_top": 5.66,
     "piece": "P01-NW",
-    "roof_under": 6.94
+    "roof_under": 6.65
    },
    {
     "x": 3.07,
     "y": 17.43,
     "wall_top": 5.77,
     "piece": "P01-NW",
-    "roof_under": 6.94
+    "roof_under": 6.71
    },
    {
     "x": 3.2,
     "y": 17.64,
     "wall_top": 5.93,
     "piece": "P01-NW",
-    "roof_under": 6.94
+    "roof_under": 6.77
    },
    {
     "x": 3.34,
     "y": 17.85,
     "wall_top": 4.29,
     "piece": "P01-NW",
-    "roof_under": 6.94
+    "roof_under": 6.82
    },
    {
     "x": 3.48,
     "y": 18.06,
     "wall_top": 0.03,
     "piece": "P01-FLOOR",
-    "roof_under": 6.94
+    "roof_under": 6.87
    },
    {
     "x": 3.63,
     "y": 18.26,
     "wall_top": 0.03,
     "piece": "P01-FLOOR",
-    "roof_under": 6.94
+    "roof_under": 6.91
    },
    {
     "x": 3.76,
@@ -3045,29 +2873,29 @@
  },
  "roof_seal": {
   "what": "at the inner face of every wall (grid 0.25 m): does the roof come down to the wall top? gap = roof underside minus wall top",
-  "inner_wall_cells": 376,
-  "meets_within_0_25m": 0.367,
-  "meets_full_height_walls": 0.492,
-  "no_roof_over_the_wall": 0.202,
+  "inner_wall_cells": 380,
+  "meets_within_0_25m": 0.384,
+  "meets_full_height_walls": 0.488,
+  "no_roof_over_the_wall": 0.2,
   "gap_m_p10_p50_p90": [
-   -0.83,
-   0.37,
+   -0.99,
+   0.29,
    2.6
   ],
   "wall_top_m_p10_p50_p90": [
-   4.15,
-   5.21,
+   4.12,
+   5.11,
    7.49
   ],
   "roof_underside_over_the_floor_m_p5_p50": [
-   6.38,
-   6.96
+   6.35,
+   6.95
   ],
   "floor_without_roof_m2": 24.6,
   "sky_hole_m2": 17.3,
   "underside_tilt_at_the_walls_deg": 2.4,
   "underside_slope_m_per_m_east_north": [
-   -0.024,
+   0.022,
    -0.034
   ],
   "by_piece": {
@@ -3119,11 +2947,11 @@
    "P01-NW": {
     "inner_wall_cells": 92,
     "no_roof_over_the_wall": 0.174,
-    "meets_within_0_25m": 0.391,
+    "meets_within_0_25m": 0.457,
     "gap_m_p10_p50_p90": [
      -1.42,
-     0.29,
-     2.82
+     0.15,
+     2.71
     ],
     "wall_top_m_p10_p50_p90": [
      4.11,
@@ -3164,10 +2992,10 @@
    "P01-SW": {
     "inner_wall_cells": 43,
     "no_roof_over_the_wall": 0.163,
-    "meets_within_0_25m": 0.349,
+    "meets_within_0_25m": 0.419,
     "gap_m_p10_p50_p90": [
-     -0.45,
-     0.4,
+     -0.75,
+     0.26,
      2.55
     ],
     "wall_top_m_p10_p50_p90": [
@@ -3177,18 +3005,18 @@
     ]
    },
    "P01-W": {
-    "inner_wall_cells": 23,
-    "no_roof_over_the_wall": 0.087,
-    "meets_within_0_25m": 0.522,
+    "inner_wall_cells": 27,
+    "no_roof_over_the_wall": 0.074,
+    "meets_within_0_25m": 0.407,
     "gap_m_p10_p50_p90": [
-     -0.82,
-     0.1,
-     3.42
+     -1.43,
+     0.28,
+     3.12
     ],
     "wall_top_m_p10_p50_p90": [
-     3.47,
-     7.1,
-     7.48
+     3.19,
+     5.06,
+     5.33
     ]
    }
   }
@@ -3209,8 +3037,8 @@
     "upward_rays_out": 19
    },
    "P01-NW": {
-    "level_rays_out": 179,
-    "upward_rays_out": 26
+    "level_rays_out": 30,
+    "upward_rays_out": 1
    },
    "P01-ROOF": {
     "level_rays_out": 0,
@@ -3225,12 +3053,12 @@
     "upward_rays_out": 4
    },
    "P01-W": {
-    "level_rays_out": 53,
-    "upward_rays_out": 13
+    "level_rays_out": 24,
+    "upward_rays_out": 2
    }
   },
-  "level_rays_out": 232,
-  "upward_rays_out": 297
+  "level_rays_out": 54,
+  "upward_rays_out": 261
  },
  "contacts": {
   "C1": {
