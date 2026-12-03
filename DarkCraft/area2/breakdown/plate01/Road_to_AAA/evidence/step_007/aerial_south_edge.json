@@ -1,0 +1,14 @@
+{
+ "what": "Road step 7: the roof's south edge seen from outside, before and after this step, in the viewer's V_aerial preset (from high\nabove the room's south-west, looking north-east down at it). It is the only preset that sees the roof from outside: V_plate, V_in\nand V_out stand in the room, and no walking view is outside it. The bend moves the rim's whole thickness down behind P01-S and, past\nit, along P01-SE's south back rim, and the skirt droops the roof's cut-back south-east corner, so the roof's outline there drops\ntoward the wall tops.\n\nThe box holding every pixel whose largest channel difference between the colour captures before and after is above 24 levels (of\n255), widened by 24 px (clamped to the frame); clay above and colour below, before on the left and after in the middle, each at 1:1,\nand on the right the after colour frame with the changed pixels outlined in magenta. The box and the count of changed pixels are\nprinted and written beside the sheet (OUT.json).",
+ "views": {
+  "V_aerial": {
+   "pixels_changed_over_24_levels": 5996,
+   "box_x0_y0_x1_y1": [
+    699,
+    116,
+    1138,
+    695
+   ]
+  }
+ }
+}
