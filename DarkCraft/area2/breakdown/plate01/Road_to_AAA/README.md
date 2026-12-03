@@ -1,12 +1,12 @@
 # Plate 01 · the road to triple-A
 
-**6%** `███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+**7%** `███░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 0% is the level as it stood at the audit, not AAA. 100% is full AAA quality. Each step is 1%: one real fix with an acceptance test.
 
 A step counts only when a **blind critic** passes it. The critic is a fresh reviewer for every step: it sees the goal, the acceptance test and the evidence, but never how the work was done or what the builder thinks of it. If it fails the step, the road stays at that percent until the fix is real. See `CRITIC.md`.
 
-**Next:** step 7, P01-S at true proportions.
+**Next:** step 8, P01-W at true proportions.
 
 The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you gave, and the decisions are recorded there.
 
@@ -81,6 +81,7 @@ The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you 
 - **For step 35** (from step 7): Since step 7 the fin's lower top lets the camera see past it onto gaps that were already open. 481 background pixels are new in 11 audit views (new_sky_traced.json): they leave the room at its east corner, past P01-FLOOR's rim at x 18.76, y 6.75-8.34, and past P01-SE's at x 18.63-18.68, y 5.53-5.62, with a few over the roof (U5) and past P01-E (W06N). The plate camera has 10 new void pixels, leaving the roof's cover under its cut-back south-east corner at x 20.9-21.03, y 3.07-4.1 (plate_void_traced.json). With P01-S taken out of the kit before, all of these rays get out too (481 and 10). The one-pixel pinholes in W06N and in X043 of the 200 views are of the same kind. When the wall tops meet the roof, close these gaps and check them again with make/new_sky_traced.py and make/plate_void_traced.py.
 - **For step 37** (from step 7): The 200 random views (step 4's extra_shots.json) have 102 pinholes after step 7 (100 at step 6, 100 at step 4): 0 through a piece, 101 between pieces, 1 at a surface edge (trace_200_compare.json). In X174 the bend's west fade lowered the roof over P01-SW: the view's background shrank from 2,350 to 562 px, and what is left of the gap between P01-ROOF and P01-SW is now 3 pinholes, of 15, 2 and 20 px. When the ceiling is closed at the edges, trace these views again and compare with make/trace200_compare.py.
 - **For step 27** (from step 7): Of the 1,296 roof triangles the bend over P01-S turns over, 10 are seen from behind from some view (folds_seen.json). They lie where the roof comes down onto P01-SE's south back rim (x 19.24-19.76, y 1.24-1.95, z 5.50-6.00), and the viewer, which draws the roof single-sided, does not draw them. Each covers at most 7.277 px of a 1280 x 720 frame (W12S), and a ray through every 2nd pixel of every view meets none of them (backfaces_in_view.json). When P01-S and P01-SE are bent to meet, run make/folds_seen.py and make/backfaces_in_view.py there again.
+- **For step 12** (from step 7): The step 7 critic found P01-S's westmost 0.4 m (x 8.8-9.2), inside the roof bend's west fade (x 6.71-9.71), no longer touching the roof: gap 0.03-0.30 m between its top and the roof's underside. Nothing leaks or shows through it (no leak ray, no new background pixel there), but when P01-SW's own bend takes over that stretch of the rim, close it: the roof should meet P01-S's top along its whole span.
 
 ## Plan revisions
 
@@ -113,7 +114,7 @@ Steps whose work or acceptance changed after plan v3 was written. The old text i
 | % | Step | Acceptance | Needs | Status |
 |---|---|---|---|---|
 | 6 | **P01-N at true proportions**: Rescale P01-N from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof. | P01-N: height-to-width stretch at most 1.2 (now 1.94). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-N and overall. Its strata no longer smeared in its close-ups (critic). | here | passed |
-| 7 | **P01-S at true proportions**: Rescale P01-S from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof. | P01-S: height-to-width stretch at most 1.2 (now 1.8). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-S and overall. Its strata no longer smeared in its close-ups (critic). | here |  |
+| 7 | **P01-S at true proportions**: Rescale P01-S from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof. | P01-S: height-to-width stretch at most 1.2 (now 1.8). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-S and overall. Its strata no longer smeared in its close-ups (critic). | here | passed |
 | 8 | **P01-W at true proportions**: Rescale P01-W from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof. | P01-W: height-to-width stretch at most 1.2 (now 1.68). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-W and overall. Its strata no longer smeared in its close-ups (critic). | here |  |
 | 9 | **P01-NE at true proportions**: Rescale P01-NE from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof. | P01-NE: height-to-width stretch at most 1.2 (now 1.56). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-NE and overall. Its strata no longer smeared in its close-ups (critic). | here |  |
 | 10 | **P01-NW at true proportions**: Rescale P01-NW from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof. | P01-NW: height-to-width stretch at most 1.2 (now 1.5). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-NW and overall. Its strata no longer smeared in its close-ups (critic). | here |  |

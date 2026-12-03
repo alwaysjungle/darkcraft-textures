@@ -281,10 +281,15 @@
    "from_step": 7,
    "for_step": 27,
    "note": "Of the 1,296 roof triangles the bend over P01-S turns over, 10 are seen from behind from some view (folds_seen.json). They lie where the roof comes down onto P01-SE's south back rim (x 19.24-19.76, y 1.24-1.95, z 5.50-6.00), and the viewer, which draws the roof single-sided, does not draw them. Each covers at most 7.277 px of a 1280 x 720 frame (W12S), and a ray through every 2nd pixel of every view meets none of them (backfaces_in_view.json). When P01-S and P01-SE are bent to meet, run make/folds_seen.py and make/backfaces_in_view.py there again."
+  },
+  {
+   "from_step": 7,
+   "for_step": 12,
+   "note": "The step 7 critic found P01-S's westmost 0.4 m (x 8.8-9.2), inside the roof bend's west fade (x 6.71-9.71), no longer touching the roof: gap 0.03-0.30 m between its top and the roof's underside. Nothing leaks or shows through it (no leak ray, no new background pixel there), but when P01-SW's own bend takes over that stretch of the rim, close it: the roof should meet P01-S's top along its whole span."
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
- "percent": 6,
+ "percent": 7,
  "steps": [
   {
    "id": 1,
@@ -424,8 +429,15 @@
    "work": "Rescale P01-S from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
    "accept": "P01-S: height-to-width stretch at most 1.2 (now 1.8). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-S and overall. Its strata no longer smeared in its close-ups (critic).",
    "needs": "here",
-   "status": "pending",
-   "attempts": []
+   "status": "passed",
+   "attempts": [
+    {
+     "when": "2026-12-03 20:36 UTC",
+     "verdict": "PASS",
+     "file": "verdicts/step_007_try_1.json",
+     "summary": "PASS. My own checks back every criterion: P01-S is an exact rescale of its full-density source with stretch 1.19988, roofless wall cells hold at 76 (P01-S 9), upward leak rays fall 394 -> 297 with none over P01-S, walking-view background falls 404,269 -> 249,061 with none over P01-S, and the strata stretch falls 1.71 -> 1.15 and reads level. The roof meets the wall top in all 220 columns at 0.025 m along x 9.71-15.21 and in all 180 columns along P01-SE's back rim (1 before). The lowest ceiling 1.5 m or more in from the wall line is 6.24 m in both kits. Three things are noted, none of them acceptance failures: (1) the fin standing in the plan's open floor now stops 2.0-2.6 m under the ceiling and reads as a flat-topped slab in W21S, W23S and the plate camera; its roof-meets share fell from 0.862 to 0.067 while the rest of P01-S rose from 0.600 to 0.667; this goes to step 14. (2) P01-S's westmost 0.4 m (x 8.8-9.2), in the bend's west fade, no longer touches the roof (gap 0.03-0.30 m), but nothing leaks or shows through it; this goes to step 12. (3) The alcove ceiling is lower, at 2.18 m headroom; this goes to step 15."
+    }
+   ]
   },
   {
    "id": 8,
