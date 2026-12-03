@@ -1,0 +1,22 @@
+{
+ "what": "Road step 8: P01-W's colour drawn flat at true scale, before and after this step (pure numpy, no Blender).\n\nAn orthographic view of P01-W alone (its GLB: every triangle at its node transform, in kit space, Z up), 1 px = 1 cm, z 0 on the\nsame row in every panel:\n  the wall seen from the room   looking west (-x) at y 7.9-15.8 (north on the right): the whole piece, its wall (x 0.3-4, the face\n                                at x 2.5-4) and the low floor apron it carries in front of it (x 4-8.2, z under 0.4 m, seen edge on).\nEach pixel takes the first surface along its ray (a z-buffer over every triangle) and the base colour image's texel at that point's\nUV (nearest texel; glTF puts v = 0 at the image's top). No light: the colour as painted, drawn at the piece's own proportions.\n\nThe texture's streaks, measured on each panel: the mean absolute luminance step between neighbouring pixels along the horizontal\n(G_h) and along the vertical (G_v), over the pairs where both pixels are on the surface. Horizontal bands (strata) make G_v larger;\nvertical streaks make G_h larger. A texture drawn s times as tall lowers G_v by about s, so G_h/G_v grows by about s.",
+ "px_m": 0.01,
+ "panels": {
+  "wall_before": {
+   "looking": "west (-x), north on the right",
+   "covered_m2": 75.16,
+   "G_h": 2.245,
+   "G_v": 1.916,
+   "G_h_over_G_v": 1.172,
+   "z_top_m": 7.59
+  },
+  "wall_after": {
+   "looking": "west (-x), north on the right",
+   "covered_m2": 53.59,
+   "G_h": 2.243,
+   "G_v": 2.517,
+   "G_h_over_G_v": 0.891,
+   "z_top_m": 5.41
+  }
+ }
+}

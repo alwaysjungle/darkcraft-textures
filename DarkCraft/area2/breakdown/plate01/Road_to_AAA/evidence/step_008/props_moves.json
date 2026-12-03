@@ -1,0 +1,7 @@
+{
+ "what": "2. props_moves.json: why each prop moved, from the builder's records in kit.json, against the move measured between the two GLBs\n   (same_shape.json, which make/same_shape8.py writes). The builder (plate01_tripo_kit.py) places the dressing as before, then\n   (a) moves each prop that stood on a wall at true proportions (P01-N since step 6, P01-S since step 7, P01-W at this step) back to the gap it had to that\n   wall's rock before the rescale, when the rescale opened that gap by more than 0.5 mm (kit.json pieces.P01-DRESSING.props_kept_on_the_rock_of_true_walls), then (b) remakes each fungus cap\n   with a rounded rim and moves it back toward the rock by what the remake added to its gap (kit.json\n   shading_normals.props.kinds['amber fungus cap'].remade[].contact, as at step 5). (b) is along the line to the nearest rock point,\n   so it differs between the two kits where the rock under a cap moved. The kit before already has steps 6 and 7's (a) moves (onto\n   P01-N and P01-S), so the move between the kits is (a, this kit) - (a, the kit before) + (b, this kit) - (b, the kit before); each is a translation\n   (no turn), so the vectors add.\n",
+ "props": {},
+ "props_moved_between_the_GLBs": [],
+ "largest_difference_mm_between_the_records_and_the_measured_move_per_axis": 0.0,
+ "note": "measured: the move of the vertex that moved most (same_shape.json), and the mean move of all its vertices, the largest departure of any vertex from that mean and the turn of the best-fitting rotation (a translation: departure about 0, turn 0)"
+}

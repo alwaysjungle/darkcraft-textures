@@ -1,0 +1,74 @@
+{
+ "what": "Road step 8: does the roof reach anywhere it did not before? Each kit's P01-ROOF.glb triangles drawn in plan (seen from above) into\n0.05 m cells (PIL's polygon fill, a cell counted when a triangle covers it) over x -3 to 6 m and y 5 to 20 m, the west side of the kit\n(all the roof that the bend onto P01-W moves): the cells roofed after but not before, and how far the farthest of them lies from the\nroof before; the cells roofed before but not after; and per 1 m band of y, the westmost roofed x, before and after. The picture: roofed\nbefore and after grey, before only orange, after only red; P01-W's wall line in plan (plate01_map_pieces outline) black.",
+ "cell_m": 0.05,
+ "area_x_y_m": [
+  [
+   -3.0,
+   6.0
+  ],
+  [
+   5.0,
+   20.0
+  ]
+ ],
+ "cells_roofed_before": 33618,
+ "cells_roofed_after": 32948,
+ "cells_roofed_after_not_before": 0,
+ "their_farthest_from_the_roof_before_m": 0.0,
+ "cells_roofed_before_not_after": 670,
+ "their_area_m2": 1.68,
+ "westmost_roofed_x_m_by_1_m_band_of_y": {
+  "6_to_7": {
+   "before": 0.38,
+   "after": 0.38
+  },
+  "7_to_8": {
+   "before": 0.33,
+   "after": 0.48
+  },
+  "8_to_9": {
+   "before": 0.33,
+   "after": 0.83
+  },
+  "9_to_10": {
+   "before": 0.28,
+   "after": 0.43
+  },
+  "10_to_11": {
+   "before": 0.23,
+   "after": 0.23
+  },
+  "11_to_12": {
+   "before": 0.28,
+   "after": 0.28
+  },
+  "12_to_13": {
+   "before": 0.23,
+   "after": 0.23
+  },
+  "13_to_14": {
+   "before": 0.18,
+   "after": 0.18
+  },
+  "14_to_15": {
+   "before": 0.23,
+   "after": 0.23
+  },
+  "15_to_16": {
+   "before": 1.03,
+   "after": 1.03
+  },
+  "16_to_17": {
+   "before": 0.23,
+   "after": 0.28
+  },
+  "17_to_18": {
+   "before": 0.08,
+   "after": 0.08
+  },
+  "18_to_19": {
+   "before": 0.08,
+   "after": 0.08
+  }
+ }
+}

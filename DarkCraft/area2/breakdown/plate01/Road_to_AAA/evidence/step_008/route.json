@@ -1,0 +1,124 @@
+{
+ "what": "Road step 8 (as step 7 made it): where a player can walk, before and after (the scorecard's reachability rule), on the render walk grid and on the\ncollision walk grid.\n\nThe scorecard (plate01_road.py) takes the kit's walk grid (Map_Pieces/kit/walk_grid.json: ground height per 0.25 m cell), calls a\ncell walkable when its ground is under 1.6 m, and floods from the heap (x 12, y 12) to every walkable neighbour (4-connected) that\nis less than 0.55 m higher than the cell it is reached from. The same flood is run here on the render walk grid and on the walk\ngrid computed from the collision meshes (collision/walk_grid_from_collision.npy, written by plate01_collision.py), for both kits.\nReported: walkable and reachable cells and area; the cells reachable before and not after (and the reverse), where they are, their\nheights, and the piece whose surface is their ground (the GLB with a triangle within 8 cm of that height on the cell's centre line);\nthe cells whose ground moved by more than 1 cm; and, on the collision grid, the first cells of the path that reaches the NE bench\n(x 18.0, y 21.25) from the heap, where the render and the collision heights differ by more than 5 cm. Writes route.json and\nroute_change.png (heights before and after with the reachable area outlined in red, and the change in height with the cells no longer\nreachable outlined in black).",
+ "before": {
+  "render_grid": {
+   "walkable_cells": 5240,
+   "reachable_cells": 4905,
+   "walkable_m2": 327.5,
+   "reachable_m2": 306.6
+  },
+  "collision_grid": {
+   "walkable_cells": 5254,
+   "reachable_cells": 5203,
+   "reachable_m2": 325.2,
+   "reachable_on_collision_not_on_render": 317,
+   "reachable_on_render_not_on_collision": 19
+  }
+ },
+ "after": {
+  "render_grid": {
+   "walkable_cells": 5246,
+   "reachable_cells": 4914,
+   "walkable_m2": 327.9,
+   "reachable_m2": 307.1
+  },
+  "collision_grid": {
+   "walkable_cells": 5261,
+   "reachable_cells": 5213,
+   "reachable_m2": 325.8,
+   "reachable_on_collision_not_on_render": 316,
+   "reachable_on_render_not_on_collision": 17
+  }
+ },
+ "no_longer_reachable_on_the_render_grid": {
+  "cells": 2,
+  "area_m2": 0.12,
+  "x": [
+   3.0,
+   4.0
+  ],
+  "y": [
+   8.25,
+   10.25
+  ],
+  "ground_m_min_p50_max": [
+   1.71,
+   1.85,
+   1.98
+  ],
+  "their_ground_is_a_surface_of": {
+   "P01-W": 2
+  }
+ },
+ "newly_reachable_on_the_render_grid": {
+  "cells": 11,
+  "area_m2": 0.69,
+  "x": [
+   2.5,
+   3.5
+  ],
+  "y": [
+   12.25,
+   14.0
+  ],
+  "ground_m_min_p50_max": [
+   0.73,
+   1.25,
+   1.53
+  ]
+ },
+ "ground_moved_over_1_cm": {
+  "cells": 424,
+  "area_m2": 26.5,
+  "x": [
+   0.25,
+   7.0
+  ],
+  "y": [
+   8.0,
+   15.75
+  ],
+  "ground_m_min_p50_max": [
+   -0.97,
+   5.12,
+   7.53
+  ],
+  "their_ground_after_is_a_surface_of": {
+   "P01-FLOOR": 57,
+   "P01-NW": 2,
+   "P01-ROOF": 4,
+   "P01-SW": 34,
+   "P01-W": 391
+  }
+ },
+ "after_collision_grid_path_onto_the_bench": [
+  {
+   "x": 13.875,
+   "y": 19.375,
+   "collision_m": 0.18,
+   "render_m": 0.28,
+   "reachable_on_render": true
+  },
+  {
+   "x": 16.875,
+   "y": 20.625,
+   "collision_m": 0.13,
+   "render_m": 0.03,
+   "reachable_on_render": true
+  },
+  {
+   "x": 17.125,
+   "y": 20.625,
+   "collision_m": 0.59,
+   "render_m": 0.97,
+   "reachable_on_render": false
+  },
+  {
+   "x": 17.375,
+   "y": 20.625,
+   "collision_m": 0.99,
+   "render_m": 1.23,
+   "reachable_on_render": false
+  }
+ ]
+}

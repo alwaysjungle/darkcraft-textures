@@ -1,0 +1,403 @@
+{
+ "what": "Road step 8: what changed in the kit's GLBs, piece by piece, between the kit before this step and after it.\n\n- every GLB: its SHA-1 before and after (equal: the piece is byte for byte the same);\n- each changed piece: its triangle corners in kit space (Z up, every primitive at its node transform) against the before ones, in\n  file order (the export keeps the triangles' order; the vertex count can change where the export splits vertices by normal, so\n  corners are compared, not vertices), with its triangle, vertex and UV-set counts; a vertex position moved is counted once (the\n  distinct positions of the moved corners);\n- P01-W: the after corners against the before ones with their height scaled by the step's factor about the floor (z 0), the\n  rescale this step makes (any changed piece with a true_proportions record in the kit after): the largest difference, in metres;\n- P01-ROOF: how many positions moved (by more than 0.1 mm), how far (p50, p99, max), and where (their plan extent);\n- P01-DRESSING (its vertex counts kept): per node primitive, the vertices moved by index, and for the others whether their\n  triangles are the same set of corner positions when the file lists them in another order;\n- each changed piece, what else differs (other_data): the glTF JSON apart from the buffer layout and the accessors, each image's\n  bytes (the JSON compared with each image's buffer view and each primitive's accessor numbers left out: the export numbers them\n  afresh), and per primitive every vertex attribute but the position (normals, tangents, UV sets): vertex by vertex where the\n  primitive keeps its vertex count, else at the triangle corners in file order; identical, or how many differ and by how much at\n  most (in the attribute's own units).\n\n  python3 same_shape8.py KIT_BEFORE KIT_AFTER OUT.json",
+ "pieces": {
+  "P01-C": {
+   "sha1_before": "000160a69ac18731b45af36ce4328762e14f9e19",
+   "sha1_after": "000160a69ac18731b45af36ce4328762e14f9e19",
+   "byte_identical": true
+  },
+  "P01-DRESSING": {
+   "sha1_before": "511213132a5c0ab86754b0be5447dfc13bfac72f",
+   "sha1_after": "82fca7485edc27abc541044a3e1e3d04be60f05c",
+   "byte_identical": false,
+   "vertices_before_after": [
+    53756,
+    53756
+   ],
+   "triangles_before_after": [
+    83582,
+    83582
+   ],
+   "uv_sets_before_after": [
+    [
+     "TEXCOORD_0",
+     "TEXCOORD_1"
+    ],
+    [
+     "TEXCOORD_0",
+     "TEXCOORD_1"
+    ]
+   ],
+   "by_primitive": {
+    "primitives": 67,
+    "moved": {},
+    "same_vertices_triangles_listed_in_another_order": [
+     "C1 candle stub",
+     "C1 candle stub.001",
+     "C1 candle stub.002",
+     "C1 candle stub.003",
+     "C2 candle stub",
+     "C2 candle stub.001",
+     "C2 candle stub.002",
+     "C2 candle stub.003",
+     "C3 candle stub",
+     "C3 candle stub.001",
+     "C3 candle stub.002",
+     "C3 candle stub.003",
+     "W1 brass peg.003",
+     "W1 brass peg.004",
+     "W1 brass peg.005",
+     "W1 brass peg.006",
+     "W1 brass peg.007",
+     "W1 brass peg.008",
+     "W1 brass peg.009",
+     "W1 brass peg.010",
+     "W1 brass peg.011",
+     "W1 brass peg.012",
+     "W1 brass peg.013",
+     "W1 brass wire",
+     "W1 brass wire.001",
+     "W1 brass wire.002",
+     "W1 brass wire.003",
+     "W1 brass wire.004",
+     "W1 brass wire.005",
+     "W1 brass wire.006",
+     "W1 brass wire.007",
+     "W1 brass wire.008",
+     "W1 brass wire.009",
+     "W1 brass wire.010",
+     "W1 brass wire.011",
+     "W1 brass wire.012",
+     "W1 brass wire.013",
+     "W1 clay post",
+     "W1 clay post.001"
+    ],
+    "not_comparable_or_other_change": []
+   },
+   "other_data": {
+    "json_apart_from_the_buffer_layout_and_accessors_identical": true,
+    "json_parts_that_differ": [],
+    "images": 8,
+    "images_byte_identical": 8,
+    "attributes": {
+     "NORMAL": {
+      "vertices_compared": 36036,
+      "vertices_differing": 0,
+      "corners_compared": 0,
+      "corners_differing": 0,
+      "max_abs_difference": 0.0,
+      "primitives_not_comparable": 0
+     },
+     "TANGENT": {
+      "vertices_compared": 28152,
+      "vertices_differing": 8,
+      "corners_compared": 0,
+      "corners_differing": 0,
+      "max_abs_difference": 0.0001,
+      "primitives_not_comparable": 0
+     },
+     "TEXCOORD_0": {
+      "vertices_compared": 28152,
+      "vertices_differing": 21,
+      "corners_compared": 0,
+      "corners_differing": 0,
+      "max_abs_difference": 5.96e-08,
+      "primitives_not_comparable": 0
+     },
+     "COLOR_0": {
+      "vertices_compared": 230,
+      "vertices_differing": 0,
+      "corners_compared": 0,
+      "corners_differing": 0,
+      "max_abs_difference": 0.0,
+      "primitives_not_comparable": 0
+     },
+     "COLOR_1": {
+      "vertices_compared": 230,
+      "vertices_differing": 0,
+      "corners_compared": 0,
+      "corners_differing": 0,
+      "max_abs_difference": 0.0,
+      "primitives_not_comparable": 0
+     },
+     "TEXCOORD_1": {
+      "vertices_compared": 230,
+      "vertices_differing": 5,
+      "corners_compared": 0,
+      "corners_differing": 0,
+      "max_abs_difference": 5.96e-08,
+      "primitives_not_comparable": 0
+     }
+    }
+   }
+  },
+  "P01-E": {
+   "sha1_before": "fa3c29b56e1c3e44f5a8dafa3f61a3411f3df494",
+   "sha1_after": "fa3c29b56e1c3e44f5a8dafa3f61a3411f3df494",
+   "byte_identical": true
+  },
+  "P01-FLOOR": {
+   "sha1_before": "fb31d5fd6ecc10e1e41fd9dec2b08f7251db89a3",
+   "sha1_after": "efdfc3e3a4431dd30387031af0ba45fcb17a1b1e",
+   "byte_identical": false,
+   "vertices_before_after": [
+    55668,
+    55668
+   ],
+   "triangles_before_after": [
+    98518,
+    98518
+   ],
+   "uv_sets_before_after": [
+    [
+     "TEXCOORD_0"
+    ],
+    [
+     "TEXCOORD_0"
+    ]
+   ],
+   "corners_moved_over_0_1_mm": 0,
+   "positions_moved_over_0_1_mm": 0,
+   "moved_m_p50_p99_max": null,
+   "other_data": {
+    "json_apart_from_the_buffer_layout_and_accessors_identical": true,
+    "json_parts_that_differ": [],
+    "images": 3,
+    "images_byte_identical": 3,
+    "attributes": {
+     "NORMAL": {
+      "vertices_compared": 55668,
+      "vertices_differing": 0,
+      "corners_compared": 0,
+      "corners_differing": 0,
+      "max_abs_difference": 0.0,
+      "primitives_not_comparable": 0
+     },
+     "TANGENT": {
+      "vertices_compared": 55668,
+      "vertices_differing": 1,
+      "corners_compared": 0,
+      "corners_differing": 0,
+      "max_abs_difference": 0.0001,
+      "primitives_not_comparable": 0
+     },
+     "TEXCOORD_0": {
+      "vertices_compared": 55668,
+      "vertices_differing": 0,
+      "corners_compared": 0,
+      "corners_differing": 0,
+      "max_abs_difference": 0.0,
+      "primitives_not_comparable": 0
+     }
+    }
+   }
+  },
+  "P01-N": {
+   "sha1_before": "bf9c068432daa82ca6850821aa03668968ed9928",
+   "sha1_after": "bf9c068432daa82ca6850821aa03668968ed9928",
+   "byte_identical": true
+  },
+  "P01-NE": {
+   "sha1_before": "8eb975701f17eee9c7c1019505f81b416464c8ac",
+   "sha1_after": "8eb975701f17eee9c7c1019505f81b416464c8ac",
+   "byte_identical": true
+  },
+  "P01-NW": {
+   "sha1_before": "1294860781aba32bbc44daf5e8aedf45aef801e8",
+   "sha1_after": "1294860781aba32bbc44daf5e8aedf45aef801e8",
+   "byte_identical": true
+  },
+  "P01-ROOF": {
+   "sha1_before": "65c7df9425c54ddb609657cc737cb30353ad2d60",
+   "sha1_after": "7a8b7a44b3b74f6ebe2f6493b0968296415e7eb0",
+   "byte_identical": false,
+   "vertices_before_after": [
+    54350,
+    54340
+   ],
+   "triangles_before_after": [
+    94662,
+    94662
+   ],
+   "uv_sets_before_after": [
+    [
+     "TEXCOORD_0"
+    ],
+    [
+     "TEXCOORD_0"
+    ]
+   ],
+   "corners_moved_over_0_1_mm": 34949,
+   "positions_moved_over_0_1_mm": 5826,
+   "moved_m_p50_p99_max": [
+    1.176,
+    2.8836,
+    2.9747
+   ],
+   "moved_plan_extent_m": {
+    "x": [
+     0.06,
+     5.82
+    ],
+    "y": [
+     5.28,
+     18.72
+    ],
+    "z_before": [
+     6.21,
+     7.81
+    ]
+   },
+   "other_data": {
+    "json_apart_from_the_buffer_layout_and_accessors_identical": true,
+    "json_parts_that_differ": [],
+    "images": 3,
+    "images_byte_identical": 3,
+    "attributes": {
+     "NORMAL": {
+      "vertices_compared": 0,
+      "vertices_differing": 0,
+      "corners_compared": 283986,
+      "corners_differing": 44417,
+      "max_abs_difference": 1.74,
+      "primitives_not_comparable": 0
+     },
+     "TANGENT": {
+      "vertices_compared": 0,
+      "vertices_differing": 0,
+      "corners_compared": 283986,
+      "corners_differing": 44252,
+      "max_abs_difference": 2.0,
+      "primitives_not_comparable": 0
+     },
+     "TEXCOORD_0": {
+      "vertices_compared": 0,
+      "vertices_differing": 0,
+      "corners_compared": 283986,
+      "corners_differing": 0,
+      "max_abs_difference": 0.0,
+      "primitives_not_comparable": 0
+     }
+    }
+   }
+  },
+  "P01-S": {
+   "sha1_before": "86adf33460cb54c43ccda896a3a92da3efa95762",
+   "sha1_after": "86adf33460cb54c43ccda896a3a92da3efa95762",
+   "byte_identical": true
+  },
+  "P01-SE": {
+   "sha1_before": "b45fe907b78e2963a17e90fe131cd4893a873865",
+   "sha1_after": "b45fe907b78e2963a17e90fe131cd4893a873865",
+   "byte_identical": true
+  },
+  "P01-SW": {
+   "sha1_before": "f94f7cbb001299254b531162a67c1785e0fb2285",
+   "sha1_after": "f94f7cbb001299254b531162a67c1785e0fb2285",
+   "byte_identical": true
+  },
+  "P01-W": {
+   "sha1_before": "846c12fa5bac6e167d6a928e217b5354ca41efcb",
+   "sha1_after": "9ac9a7fe44495472dc3435ba1d3c35505f102050",
+   "byte_identical": false,
+   "vertices_before_after": [
+    60360,
+    60363
+   ],
+   "triangles_before_after": [
+    95948,
+    95948
+   ],
+   "uv_sets_before_after": [
+    [
+     "TEXCOORD_0"
+    ],
+    [
+     "TEXCOORD_0"
+    ]
+   ],
+   "corners_moved_over_0_1_mm": 287688,
+   "positions_moved_over_0_1_mm": 47784,
+   "moved_m_p50_p99_max": [
+    0.5158,
+    2.1629,
+    2.1782
+   ],
+   "moved_plan_extent_m": {
+    "x": [
+     0.31,
+     8.21
+    ],
+    "y": [
+     7.95,
+     15.79
+    ],
+    "z_before": [
+     -2.28,
+     7.59
+    ]
+   },
+   "rescaled_about_the_floor": {
+    "factor_recorded_4_decimals": 0.7131,
+    "factor_fitted": 0.713077,
+    "largest_difference_from_the_recorded_factor_m": 0.00018,
+    "largest_xy_difference_m": 0.0,
+    "height_before_m_max": 7.592,
+    "height_after_m_max": 5.413
+   },
+   "other_data": {
+    "json_apart_from_the_buffer_layout_and_accessors_identical": false,
+    "json_parts_that_differ": [
+     "nodes"
+    ],
+    "nodes_that_differ": [
+     "P01-W"
+    ],
+    "images": 3,
+    "images_byte_identical": 3,
+    "attributes": {
+     "NORMAL": {
+      "vertices_compared": 0,
+      "vertices_differing": 0,
+      "corners_compared": 287844,
+      "corners_differing": 287503,
+      "max_abs_difference": 1.61,
+      "primitives_not_comparable": 0
+     },
+     "TANGENT": {
+      "vertices_compared": 0,
+      "vertices_differing": 0,
+      "corners_compared": 287844,
+      "corners_differing": 287539,
+      "max_abs_difference": 1.96,
+      "primitives_not_comparable": 0
+     },
+     "TEXCOORD_0": {
+      "vertices_compared": 0,
+      "vertices_differing": 0,
+      "corners_compared": 287844,
+      "corners_differing": 0,
+      "max_abs_difference": 0.0,
+      "primitives_not_comparable": 0
+     }
+    }
+   }
+  }
+ },
+ "identical": [
+  "P01-C",
+  "P01-E",
+  "P01-N",
+  "P01-NE",
+  "P01-NW",
+  "P01-S",
+  "P01-SE",
+  "P01-SW"
+ ],
+ "changed": [
+  "P01-DRESSING",
+  "P01-FLOOR",
+  "P01-ROOF",
+  "P01-W"
+ ]
+}

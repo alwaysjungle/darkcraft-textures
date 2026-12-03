@@ -1,0 +1,159 @@
+{
+ "what": "Road step 8: the roof over P01-W's top, before and after this step. Over the leak test's 0.25 m grid (plate01_kit_leaks.py's roof\nseal, made again here with numpy: plate01_roof_bend.hits / top_of / first_above rasterise each GLB's triangles at the cell centres):\nTOP, the highest surface of every piece but the roof and the dressing; per cell, the roof's lowest surface above z = -1 (the leak\ntest's UND) and its highest surface. Each cell whose highest piece is P01-W, P01-NW or P01-SW, with its top over 3 m (a wall's top),\nis (a) without roof: no roof surface over the cell; (b) under the wall's top: roof over the cell, all of it below the wall's top (the\nrim runs inside the wall's body there, and the wall's top is the outer surface); or (c) roof above it: the roof's highest surface over\nthe cell is above the wall's top. Counted for every such cell, for the leak test's inner wall cells (INNER: over 3 m and next to a\ncell under 1.6 m), and by bands of x across P01-W (its top runs from its face, near x 2.4-3, back to the kit's west edge near x 0.4).\nThe leak test's own counts (no roof over an inner wall cell) are made again from the same grid, as a check on it.",
+ "before": {
+  "P01-W": {
+   "all_top_cells": {
+    "cells": 303,
+    "without_roof": 11,
+    "roof_under_the_wall_top": 57,
+    "roof_above_the_wall_top": 235
+   },
+   "inner_cells": {
+    "cells": 23,
+    "without_roof": 2,
+    "roof_under_the_wall_top": 7,
+    "roof_above_the_wall_top": 14
+   },
+   "by_x_band": {
+    "x_under_1": {
+     "cells": 52,
+     "without_roof": 8,
+     "roof_under_the_wall_top": 39,
+     "roof_above_the_wall_top": 5
+    },
+    "x_1_to_2": {
+     "cells": 123,
+     "without_roof": 3,
+     "roof_under_the_wall_top": 18,
+     "roof_above_the_wall_top": 102
+    },
+    "x_2_and_over": {
+     "cells": 128,
+     "without_roof": 0,
+     "roof_under_the_wall_top": 0,
+     "roof_above_the_wall_top": 128
+    }
+   }
+  },
+  "P01-NW": {
+   "all_top_cells": {
+    "cells": 635,
+    "without_roof": 37,
+    "roof_under_the_wall_top": 87,
+    "roof_above_the_wall_top": 511
+   },
+   "inner_cells": {
+    "cells": 92,
+    "without_roof": 16,
+    "roof_under_the_wall_top": 12,
+    "roof_above_the_wall_top": 64
+   }
+  },
+  "P01-SW": {
+   "all_top_cells": {
+    "cells": 528,
+    "without_roof": 269,
+    "roof_under_the_wall_top": 65,
+    "roof_above_the_wall_top": 194
+   },
+   "inner_cells": {
+    "cells": 43,
+    "without_roof": 7,
+    "roof_under_the_wall_top": 1,
+    "roof_above_the_wall_top": 35
+   }
+  },
+  "leak_test_inner_wall_cells_without_roof_made_again": {
+   "all_walls": 76,
+   "of": 376,
+   "by_piece": {
+    "P01-E": 17,
+    "P01-N": 0,
+    "P01-NE": 25,
+    "P01-NW": 16,
+    "P01-S": 9,
+    "P01-SE": 0,
+    "P01-SW": 7,
+    "P01-W": 2
+   }
+  }
+ },
+ "after": {
+  "P01-W": {
+   "all_top_cells": {
+    "cells": 250,
+    "without_roof": 15,
+    "roof_under_the_wall_top": 99,
+    "roof_above_the_wall_top": 136
+   },
+   "inner_cells": {
+    "cells": 27,
+    "without_roof": 2,
+    "roof_under_the_wall_top": 7,
+    "roof_above_the_wall_top": 18
+   },
+   "by_x_band": {
+    "x_under_1": {
+     "cells": 46,
+     "without_roof": 8,
+     "roof_under_the_wall_top": 38,
+     "roof_above_the_wall_top": 0
+    },
+    "x_1_to_2": {
+     "cells": 92,
+     "without_roof": 7,
+     "roof_under_the_wall_top": 61,
+     "roof_above_the_wall_top": 24
+    },
+    "x_2_and_over": {
+     "cells": 112,
+     "without_roof": 0,
+     "roof_under_the_wall_top": 0,
+     "roof_above_the_wall_top": 112
+    }
+   }
+  },
+  "P01-NW": {
+   "all_top_cells": {
+    "cells": 635,
+    "without_roof": 38,
+    "roof_under_the_wall_top": 87,
+    "roof_above_the_wall_top": 510
+   },
+   "inner_cells": {
+    "cells": 92,
+    "without_roof": 16,
+    "roof_under_the_wall_top": 12,
+    "roof_above_the_wall_top": 64
+   }
+  },
+  "P01-SW": {
+   "all_top_cells": {
+    "cells": 568,
+    "without_roof": 279,
+    "roof_under_the_wall_top": 132,
+    "roof_above_the_wall_top": 157
+   },
+   "inner_cells": {
+    "cells": 43,
+    "without_roof": 7,
+    "roof_under_the_wall_top": 2,
+    "roof_above_the_wall_top": 34
+   }
+  },
+  "leak_test_inner_wall_cells_without_roof_made_again": {
+   "all_walls": 76,
+   "of": 380,
+   "by_piece": {
+    "P01-E": 17,
+    "P01-N": 0,
+    "P01-NE": 25,
+    "P01-NW": 16,
+    "P01-S": 9,
+    "P01-SE": 0,
+    "P01-SW": 7,
+    "P01-W": 2
+   }
+  }
+ }
+}

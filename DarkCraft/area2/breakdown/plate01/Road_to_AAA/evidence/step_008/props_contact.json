@@ -1,0 +1,1752 @@
+{
+ "what": "Road step 8: the coded props, before and after this step.\n\n1. props_contact.json: does every prop still touch what it stood or hung on? Step 5's measure (../step_005/make/props_contact.py,\n   unchanged: exact triangle-to-triangle gaps to the rock and to the props each rests on), run on the kit before this step and on\n   this kit; its own description is kept below this note, where \"before (try 1's kit)\" reads \"before (the kit before step 8)\".\n\nStep 5's description of the measure:\nRoad step 5, try 2: do the coded props still touch what they stood or hung on? For each prop node of the dressing, before (the kit before step 8) and\nafter (step 8's kit), in kit space (Z up).\nThe props that stand on the rock (fungus caps, candle stubs, clay posts): the exact smallest distance between the prop's triangles\nand the 11 structural pieces' triangles near it (plate01_mesh_gap.mesh_gap, see below; the rock's triangles whose bounding box comes\nwithin 15 cm of the prop's, widened to 50 cm and 2 m when the gap is larger than that, so the answer is exact), and which piece the\nnearest point is on. 0 mm means the prop meets or cuts into the rock; a prop that touched before and shows a gap after has come loose.\nEvery prop also gets the gap sampled from its surface (vertices, edge midpoints and triangle centroids) to the rock, exact to each\npoint's 24 nearest structural triangles (by centroid; scipy cKDTree), and the share of those points within 5 mm of the rock (how\nmuch of it lies against the rock). For props that rest on other props or hang (flames, pegs, wires) the gap to the rock is where\nthey stand, not a contact.\nProps that rest on other props are measured against those exactly, triangle to triangle (plate01_mesh_gap.mesh_gap: every vertex\nof each against every triangle of the other, every edge against every edge, and every edge through every triangle; points sampled\non two small meshes can miss their nearest pair by millimetres, a wire's triangles running its whole 3 m length): each flame against\nthe candle stubs, each brass peg against the clay posts (those whose bounding box comes within 15 cm of the prop's), and each end of\neach brass wire against the brass pegs within 15 cm of that end's tip (the wire's tip along its axis); for a wire end it also gives\nwhere along the wire the contact is, from its tip.",
+ "objects": {
+  "C1 candle stub": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 3.07,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.1739,
+    "gap_mm": 3.07,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 154
+   },
+   "after": {
+    "gap_mm_sampled": 3.07,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.1739,
+    "gap_mm": 3.07,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 154
+   }
+  },
+  "C1 candle stub.001": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 1.98,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.2739,
+    "gap_mm": 1.98,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 149
+   },
+   "after": {
+    "gap_mm_sampled": 1.98,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.2739,
+    "gap_mm": 1.98,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 149
+   }
+  },
+  "C1 candle stub.002": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 5.43,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 5.43,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 154
+   },
+   "after": {
+    "gap_mm_sampled": 5.43,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 5.43,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 154
+   }
+  },
+  "C1 candle stub.003": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 2.98,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.1941,
+    "gap_mm": 2.98,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 139
+   },
+   "after": {
+    "gap_mm_sampled": 2.98,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.1941,
+    "gap_mm": 2.98,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 139
+   }
+  },
+  "C1 flame": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 242.54,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 242.54,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C1 flame.001": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 123.22,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 123.22,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C1 flame.002": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 128.38,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 128.38,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C1 flame.003": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 137.08,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 137.08,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C2 candle stub": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 3.2,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.2303,
+    "gap_mm": 3.17,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 169
+   },
+   "after": {
+    "gap_mm_sampled": 3.2,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.2303,
+    "gap_mm": 3.17,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 169
+   }
+  },
+  "C2 candle stub.001": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 4.21,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.1076,
+    "gap_mm": 4.21,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 133
+   },
+   "after": {
+    "gap_mm_sampled": 4.21,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.1076,
+    "gap_mm": 4.21,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 133
+   }
+  },
+  "C2 candle stub.002": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 5.8,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 5.8,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 135
+   },
+   "after": {
+    "gap_mm_sampled": 5.8,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 5.8,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 135
+   }
+  },
+  "C2 candle stub.003": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 4.75,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0185,
+    "gap_mm": 4.75,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 123
+   },
+   "after": {
+    "gap_mm_sampled": 4.75,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0185,
+    "gap_mm": 4.75,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 123
+   }
+  },
+  "C2 flame": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 227.12,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 227.12,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C2 flame.001": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 284.62,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 284.62,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C2 flame.002": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 176.56,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 176.56,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C2 flame.003": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 241.27,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 241.27,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C3 candle stub": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 5.15,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 5.15,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 254
+   },
+   "after": {
+    "gap_mm_sampled": 5.15,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 5.15,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 254
+   }
+  },
+  "C3 candle stub.001": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 4.72,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0109,
+    "gap_mm": 4.71,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 289
+   },
+   "after": {
+    "gap_mm_sampled": 4.72,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0109,
+    "gap_mm": 4.71,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 289
+   }
+  },
+  "C3 candle stub.002": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 4.45,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0689,
+    "gap_mm": 4.45,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 286
+   },
+   "after": {
+    "gap_mm_sampled": 4.45,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0689,
+    "gap_mm": 4.45,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 286
+   }
+  },
+  "C3 candle stub.003": {
+   "kind": "candle stub",
+   "before": {
+    "gap_mm_sampled": 3.55,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.1412,
+    "gap_mm": 3.55,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 295
+   },
+   "after": {
+    "gap_mm_sampled": 3.55,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.1412,
+    "gap_mm": 3.55,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 295
+   }
+  },
+  "C3 flame": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 125.8,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 125.8,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C3 flame.001": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 176.39,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 176.39,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C3 flame.002": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 272.07,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 272.07,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "C3 flame.003": {
+   "kind": "flame",
+   "before": {
+    "gap_mm_sampled": 217.38,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 217.38,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "F1 amber fungus cap": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 358.11,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 358.11,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 1925
+   },
+   "after": {
+    "gap_mm_sampled": 358.11,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 358.11,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 1925
+   }
+  },
+  "F1 amber fungus cap.001": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 23.58,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 23.58,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 439
+   },
+   "after": {
+    "gap_mm_sampled": 23.58,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 23.58,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 439
+   }
+  },
+  "F1 amber fungus cap.002": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 12.76,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 12.56,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 451
+   },
+   "after": {
+    "gap_mm_sampled": 12.76,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 12.56,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 451
+   }
+  },
+  "F1 amber fungus cap.003": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 27.3,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 27.3,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 342
+   },
+   "after": {
+    "gap_mm_sampled": 27.3,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 27.3,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 342
+   }
+  },
+  "F1 amber fungus cap.004": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 0.0,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0731,
+    "gap_mm": 0.0,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 343
+   },
+   "after": {
+    "gap_mm_sampled": 0.0,
+    "nearest_piece_sampled": "P01-SW",
+    "share_of_its_surface_points_within_5_mm": 0.0731,
+    "gap_mm": 0.0,
+    "nearest_piece": "P01-SW",
+    "rock_triangles_searched": 343
+   }
+  },
+  "F2 amber fungus cap": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 0.34,
+    "nearest_piece_sampled": "P01-N",
+    "share_of_its_surface_points_within_5_mm": 0.0054,
+    "gap_mm": 0.0,
+    "nearest_piece": "P01-N",
+    "rock_triangles_searched": 381
+   },
+   "after": {
+    "gap_mm_sampled": 0.34,
+    "nearest_piece_sampled": "P01-N",
+    "share_of_its_surface_points_within_5_mm": 0.0054,
+    "gap_mm": 0.0,
+    "nearest_piece": "P01-N",
+    "rock_triangles_searched": 381
+   }
+  },
+  "F2 amber fungus cap.001": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 0.44,
+    "nearest_piece_sampled": "P01-N",
+    "share_of_its_surface_points_within_5_mm": 0.0017,
+    "gap_mm": 0.44,
+    "nearest_piece": "P01-N",
+    "rock_triangles_searched": 522
+   },
+   "after": {
+    "gap_mm_sampled": 0.44,
+    "nearest_piece_sampled": "P01-N",
+    "share_of_its_surface_points_within_5_mm": 0.0017,
+    "gap_mm": 0.44,
+    "nearest_piece": "P01-N",
+    "rock_triangles_searched": 522
+   }
+  },
+  "F2 amber fungus cap.002": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 6.68,
+    "nearest_piece_sampled": "P01-N",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 6.67,
+    "nearest_piece": "P01-N",
+    "rock_triangles_searched": 235
+   },
+   "after": {
+    "gap_mm_sampled": 6.68,
+    "nearest_piece_sampled": "P01-N",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 6.67,
+    "nearest_piece": "P01-N",
+    "rock_triangles_searched": 235
+   }
+  },
+  "F2 amber fungus cap.003": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 35.46,
+    "nearest_piece_sampled": "P01-N",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 35.46,
+    "nearest_piece": "P01-N",
+    "rock_triangles_searched": 433
+   },
+   "after": {
+    "gap_mm_sampled": 35.46,
+    "nearest_piece_sampled": "P01-N",
+    "share_of_its_surface_points_within_5_mm": 0.0,
+    "gap_mm": 35.46,
+    "nearest_piece": "P01-N",
+    "rock_triangles_searched": 433
+   }
+  },
+  "F2 amber fungus cap.004": {
+   "kind": "amber fungus cap",
+   "before": {
+    "gap_mm_sampled": 1.12,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0395,
+    "gap_mm": 1.12,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 350
+   },
+   "after": {
+    "gap_mm_sampled": 1.12,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0395,
+    "gap_mm": 1.12,
+    "nearest_piece": "P01-FLOOR",
+    "rock_triangles_searched": 350
+   }
+  },
+  "W1 brass peg": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 275.08,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 275.08,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.001": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 464.63,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 464.63,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.002": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 653.95,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 653.95,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.003": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 843.36,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 843.36,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.004": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 1032.83,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 1032.83,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.005": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 1222.34,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 1222.34,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.006": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 1411.96,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 1411.96,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.007": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 303.77,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 303.77,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.008": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 340.54,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 340.54,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.009": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 331.1,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 331.1,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.010": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 328.83,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 328.83,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.011": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 302.66,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 302.66,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.012": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 312.3,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 312.3,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass peg.013": {
+   "kind": "brass peg",
+   "before": {
+    "gap_mm_sampled": 375.51,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 375.51,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 291.89,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 291.89,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.001": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 276.58,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 276.58,
+    "nearest_piece_sampled": "P01-FLOOR",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.002": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 355.9,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 355.9,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.003": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 394.33,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 394.33,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.004": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 346.81,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 346.81,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.005": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 381.02,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 381.02,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.006": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 375.84,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 375.84,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.007": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 375.84,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 375.84,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.008": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 380.96,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 380.96,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.009": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 346.61,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 346.61,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.010": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 393.82,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 393.82,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.011": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 356.29,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 356.29,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.012": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 324.84,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 324.84,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 brass wire.013": {
+   "kind": "brass wire",
+   "before": {
+    "gap_mm_sampled": 437.04,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   },
+   "after": {
+    "gap_mm_sampled": 437.04,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0
+   }
+  },
+  "W1 clay post": {
+   "kind": "clay post",
+   "before": {
+    "gap_mm_sampled": 0.02,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.1453,
+    "gap_mm": 0.0,
+    "nearest_piece": "P01-NE",
+    "rock_triangles_searched": 553
+   },
+   "after": {
+    "gap_mm_sampled": 0.02,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.1453,
+    "gap_mm": 0.0,
+    "nearest_piece": "P01-NE",
+    "rock_triangles_searched": 553
+   }
+  },
+  "W1 clay post.001": {
+   "kind": "clay post",
+   "before": {
+    "gap_mm_sampled": 0.64,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0496,
+    "gap_mm": 0.0,
+    "nearest_piece": "P01-NE",
+    "rock_triangles_searched": 749
+   },
+   "after": {
+    "gap_mm_sampled": 0.64,
+    "nearest_piece_sampled": "P01-NE",
+    "share_of_its_surface_points_within_5_mm": 0.0496,
+    "gap_mm": 0.0,
+    "nearest_piece": "P01-NE",
+    "rock_triangles_searched": 749
+   }
+  }
+ },
+ "by_kind": {
+  "amber fungus cap": {
+   "objects": 10,
+   "gap_mm_before_max": 358.11,
+   "gap_mm_after_max": 358.11,
+   "gap_grew_by_mm_max": 0.0,
+   "gap_shrank_by_mm_max": 0.0,
+   "touching_before": 3,
+   "touching_after": 3,
+   "came_loose": []
+  },
+  "candle stub": {
+   "objects": 12,
+   "gap_mm_before_max": 5.8,
+   "gap_mm_after_max": 5.8,
+   "gap_grew_by_mm_max": 0.0,
+   "gap_shrank_by_mm_max": 0.0,
+   "touching_before": 0,
+   "touching_after": 0,
+   "came_loose": []
+  },
+  "clay post": {
+   "objects": 2,
+   "gap_mm_before_max": 0.0,
+   "gap_mm_after_max": 0.0,
+   "gap_grew_by_mm_max": 0.0,
+   "gap_shrank_by_mm_max": 0.0,
+   "touching_before": 2,
+   "touching_after": 2,
+   "came_loose": []
+  }
+ },
+ "on_other_props": {
+  "C1 flame": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C1 flame.001": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C1 flame.002": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C1 flame.003": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C2 flame": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C2 flame.001": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C2 flame.002": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C2 flame.003": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C3 flame": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C3 flame.001": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C3 flame.002": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "C3 flame.003": {
+   "kind": "flame",
+   "rests_on": "candle stub",
+   "before": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   },
+   "after": {
+    "gap_mm": 0.0,
+    "supports_near": 4
+   }
+  },
+  "W1 brass peg": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.001": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.002": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.003": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.004": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.005": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.006": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.007": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.008": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.009": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.010": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.011": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.012": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass peg.013": {
+   "kind": "brass peg",
+   "rests_on": "clay post",
+   "before": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   },
+   "after": {
+    "gap_mm": 8.0,
+    "supports_near": 1
+   }
+  },
+  "W1 brass wire": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 46.1
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 61.9
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 46.1
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 61.9
+    }
+   }
+  },
+  "W1 brass wire.001": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   }
+  },
+  "W1 brass wire.002": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 62.9
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.4
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 62.9
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.4
+    }
+   }
+  },
+  "W1 brass wire.003": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   }
+  },
+  "W1 brass wire.004": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 61.2
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 59.7
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 61.2
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 59.7
+    }
+   }
+  },
+  "W1 brass wire.005": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   }
+  },
+  "W1 brass wire.006": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   }
+  },
+  "W1 brass wire.007": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   }
+  },
+  "W1 brass wire.008": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 59.7
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 61.2
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 59.7
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 61.2
+    }
+   }
+  },
+  "W1 brass wire.009": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   }
+  },
+  "W1 brass wire.010": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.4
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 62.9
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.4
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 62.9
+    }
+   }
+  },
+  "W1 brass wire.011": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   }
+  },
+  "W1 brass wire.012": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 61.9
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 46.1
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 61.9
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 46.1
+    }
+   }
+  },
+  "W1 brass wire.013": {
+   "kind": "brass wire",
+   "rests_on": "brass peg",
+   "before": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   },
+   "after": {
+    "end_plus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    },
+    "end_minus": {
+     "gap_mm": 0.0,
+     "pegs_near": 1,
+     "contact_from_the_tip_mm": 60.0
+    }
+   }
+  }
+ },
+ "on_other_props_by_kind": {
+  "flame": {
+   "objects": 12,
+   "rests_on": "candle stub",
+   "contacts": 12,
+   "gap_mm_before_max": 0.0,
+   "gap_mm_after_max": 0.0,
+   "gap_grew_by_mm_max": 0.0,
+   "touching_before": 12,
+   "touching_after": 12
+  },
+  "brass peg": {
+   "objects": 14,
+   "rests_on": "clay post",
+   "contacts": 14,
+   "gap_mm_before_max": 8.0,
+   "gap_mm_after_max": 8.0,
+   "gap_grew_by_mm_max": 0.0,
+   "touching_before": 0,
+   "touching_after": 0
+  },
+  "brass wire": {
+   "objects": 14,
+   "rests_on": "brass peg",
+   "contacts": 28,
+   "gap_mm_before_max": 0.0,
+   "gap_mm_after_max": 0.0,
+   "gap_grew_by_mm_max": 0.0,
+   "touching_before": 28,
+   "touching_after": 28
+  }
+ },
+ "came_loose": []
+}
