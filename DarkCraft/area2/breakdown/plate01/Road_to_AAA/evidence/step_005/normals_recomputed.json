@@ -1,5 +1,5 @@
 {
- "what": "Road step 5: are the kit's normals the method's, and do the method's other modes reproduce the two exports this step replaced?\n1. recompute_normals.py in mode 'creases' (the shipped method) against every structural piece and the husk: the angle between\n   each GLB vertex's normal and the recomputed normal of every corner that uses it.\n2. Modes 'soft' and 'plain' write copies of the kit's GLBs carrying those modes' normals (into a temporary folder), measured with\n   plate01_normal_breaks.py and compared value by value with the measures of the real exports (normal_breaks_soft_creases.json,\n   normal_breaks_plain_averaging.json). Expected differences: the vertex count and the seam edges (the copies keep the shipped\n   kit's vertices, which are split along its hard creases) and the tangent fields (the copies' tangents are projected, not\n   MikkTSpace's); every other value should match, up to float rounding.\n  python3 normals_recomputed.py [KIT_DIR] [OUT.json]",
+ "what": "Road step 5: are the kit's normals the method's, and do the method's other modes reproduce the two exports this step replaced?\n1. recompute_normals.py in mode 'creases' (the shipped method) against every structural piece and the husk: the angle between\n   each GLB vertex's normal and the recomputed normal of every corner that uses it.\n2. Modes 'soft' and 'plain' write copies of the kit's GLBs carrying those modes' normals (into a temporary folder), measured with\n   plate01_normal_breaks.py and compared value by value with the measures of the real exports (normal_breaks_soft_creases.json,\n   normal_breaks_plain_averaging.json). Expected differences: the vertex count and the seam edges (the copies keep the shipped\n   kit's vertices, which are split along its hard creases) and the tangent fields (the copies' tangents are projected, not\n   MikkTSpace's); every other value should match, up to float rounding. The husk is compared under one name ('husk') in both.\n  python3 normals_recomputed.py [KIT_DIR] [OUT.json]",
  "kit": "DarkCraft/area2/breakdown/plate01/Map_Pieces/kit",
  "creases_mode_against_the_kit": {
   "P01-C": {
@@ -148,10 +148,10 @@
   }
  },
  "soft_mode_reproduces_normal_breaks_soft_creases": {
-  "values_compared": 767,
-  "identical": 694,
+  "values_compared": 825,
+  "identical": 750,
   "within_2_percent": 30,
-  "other": 43,
+  "other": 45,
   "fields_of_the_other_values": [
    "seam_edges",
    "tangents/length_error_max",
@@ -331,6 +331,14 @@
    "/P01-W/vertices": [
     58118,
     60360
+   ],
+   "/husk/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/husk/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
    ]
   },
   "fields_of_the_values_within_2_percent": [
@@ -466,10 +474,10 @@
   }
  },
  "plain_mode_reproduces_normal_breaks_plain_averaging": {
-  "values_compared": 767,
-  "identical": 681,
+  "values_compared": 825,
+  "identical": 737,
   "within_2_percent": 43,
-  "other": 43,
+  "other": 45,
   "fields_of_the_other_values": [
    "seam_edges",
    "tangents/length_error_max",
@@ -649,6 +657,14 @@
    "/P01-W/vertices": [
     58118,
     60360
+   ],
+   "/husk/tangents/length_error_max": [
+    8e-05,
+    0.0
+   ],
+   "/husk/tangents/tangent_dot_normal_max": [
+    0.00014,
+    0.0
    ]
   },
   "fields_of_the_values_within_2_percent": [

@@ -12,9 +12,9 @@ Writes into the evidence folder:
   props_crops.jpg   for each detail view, the 400 x 300 window of the clay frame where try 1 and try 2 differ most (searched every
                     20 px), at full resolution, try 1 | try 2
   props_crops_colour.jpg   the same windows in colour
-  try1_vs_try2_frames.json   for every view (the 34 and the seven), colour and clay: the share of pixels whose largest channel
-                    difference between try 1 and try 2 is above 8 and above 24 levels (of 255), the largest difference, and the box
-                    holding the pixels changed by more than 24
+  try1_vs_try2_frames.json   for every view (the 34 and the seven), colour and clay: the pixels whose largest channel difference
+                    between try 1 and try 2 is above 0 and above 8 levels (of 255), the share above 8 and above 24, the largest
+                    difference, and the box holding the pixels changed by more than 24
     python3 sheets5b.py CAP1 CAP2
 """
 import json, os, sys
@@ -63,7 +63,8 @@ for v in VIEWS + DET:
     rep['views'][v] = {}
     for kind, name in (('std', 'colour'), ('clay', 'clay')):
         d = np.abs(np.asarray(load('try1', kind, v), np.int16) - np.asarray(load('try2', kind, v), np.int16)).max(2); ys, xs = np.nonzero(d > 24)
-        rep['views'][v][name] = {'changed_above_8_share': round(float((d > 8).mean()), 5), 'changed_above_24_share': round(float((d > 24).mean()), 5),
+        rep['views'][v][name] = {'pixels_changed_at_all': int((d > 0).sum()), 'pixels_changed_above_8': int((d > 8).sum()),
+                                 'changed_above_8_share': round(float((d > 8).mean()), 5), 'changed_above_24_share': round(float((d > 24).mean()), 5),
                                  'largest_difference': int(d.max()), 'box_of_changes_above_24_x0_y0_x1_y1': [int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1] if len(xs) else None}
 json.dump(rep, open(os.path.join(E, 'try1_vs_try2_frames.json'), 'w'), indent=1)
 for v in VIEWS + DET:

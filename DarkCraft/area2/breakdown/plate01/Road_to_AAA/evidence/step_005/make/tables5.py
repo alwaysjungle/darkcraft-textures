@@ -55,7 +55,9 @@ for lab_, f_ in (('**whole dressing, every instance**', lambda d: (d['interior_e
 print(f"\nThe whole dressing within the limit now: {w2['passes']} (both counts at most 2%); try 1: {w1_['passes']}. The same tool measured all three kits (normal_breaks_before_whole.json: the kit as step 4 left it; "
       "normal_breaks_try1_whole.json: try 1's kit; normal_breaks_after.json: now). Interior edges grow where the props' rims were rounded and the fungus caps remade (T6). "
       "The two husks share one mesh: 'each mesh once' counts it once, 'every instance' twice. A flat-shaded face's normal does not turn along its own edges, so the props' turn was 0 before: "
-      "all of their shading change was in the breaks. The hanging roots are the art's traced strands as relief ribbons (plate01_blender.py: a 2 px grid inflated toward the plate camera by each point's "
+      "all of their shading change was in the breaks. Now each round is shaded smooth over its few sides, so along an edge round the ring the normal turns by the angle "
+      "between neighbouring sides: 22.5° on the candle stubs (16 sides), 45° on the brass pegs (8), 60° on the brass wires (6), a little more where a rim's bevel turns too. "
+      "That turn is the round itself, drawn as one blended tone where flat shading drew each side as its own facet; the outline stays a polygon of those sides (carried to step 50). The hanging roots are the art's traced strands as relief ribbons (plate01_blender.py: a 2 px grid inflated toward the plate camera by each point's "
       "distance to the strand's edge), so their surface turns from facing the camera to edge-on within a strand's few pixels: that turn is their shape, and step 5 left them as they were (same shape, same normals).\n")
 
 print('### T2 facets: how far the shading normal turns along one edge (degrees)\n')
@@ -201,9 +203,19 @@ fr = os.path.join(E, 'try1_vs_try2_frames.json')
 if os.path.exists(fr):
     print('### T9 try 1\'s kit against this kit in the viewer: the share of each frame that changed (sheets5b.py)\n')
     fv = json.load(open(fr))['views']
-    print('| View | Colour: pixels changed by more than 8 levels | by more than 24 | Clay: by more than 8 | by more than 24 | Clay: the box holding the changes above 24 (x0, y0, x1, y1) |\n|---|---|---|---|---|---|')
+    print('| View | Colour: pixels changed at all | by more than 8 levels (of 255) | share by more than 8 | by more than 24 | largest change | Clay: pixels changed at all | by more than 8 | share by more than 8 | by more than 24 | largest change | Clay: the box holding the changes above 24 (x0, y0, x1, y1) |\n|---|---|---|---|---|---|---|---|---|---|---|---|')
+    same_ = [v_ for v_, r in fv.items() if r['colour']['largest_difference'] == 0 and r['clay']['largest_difference'] == 0]
     for v_, r in fv.items():
-        if not (r['colour']['changed_above_8_share'] or r['clay']['changed_above_8_share']): continue
-        print(f"| {v_} | {r['colour']['changed_above_8_share']:.3%} | {r['colour']['changed_above_24_share']:.3%} | {r['clay']['changed_above_8_share']:.3%} | {r['clay']['changed_above_24_share']:.3%} | {r['clay']['box_of_changes_above_24_x0_y0_x1_y1'] or '–'} |")
-    nz = [v_ for v_, r in fv.items() if not (r['colour']['changed_above_8_share'] or r['clay']['changed_above_8_share'])]
-    print(f"\nUnchanged to within 8 levels in colour and clay: {', '.join(nz) or 'none'}. Views whose frames show no coded prop change by less than the capture's own noise.\n")
+        if v_ in same_: continue
+        c_, k_ = r['colour'], r['clay']
+        print(f"| {v_} | {c_['pixels_changed_at_all']:,} | {c_['pixels_changed_above_8']:,} | {c_['changed_above_8_share']:.3%} | {c_['changed_above_24_share']:.3%} | {c_['largest_difference']} | "
+              f"{k_['pixels_changed_at_all']:,} | {k_['pixels_changed_above_8']:,} | {k_['changed_above_8_share']:.3%} | {k_['changed_above_24_share']:.3%} | {k_['largest_difference']} | {k_['box_of_changes_above_24_x0_y0_x1_y1'] or '–'} |")
+    def few_desc_(v_):
+        ms = [f"{m}: {fv[v_][m]['pixels_changed_at_all']:,} pixels, by up to {fv[v_][m]['largest_difference']} levels" for m in ('colour', 'clay') if fv[v_][m]['pixels_changed_at_all']]
+        return v_ + ' (' + '; '.join(ms) + ')'
+    few_ = [v_ for v_, r in fv.items() if v_ not in same_ and max(r[m]['pixels_changed_above_8'] for m in ('colour', 'clay')) <= 50]
+    print(f"\nThe same pixels as try 1's, in colour and in clay (not listed): {', '.join(same_) or 'none'}. A frame is 921,600 pixels. "
+          f"Changed in at most 50 pixels by more than 8 levels: {', '.join(few_desc_(v_) for v_ in few_) or 'none'}. "
+          "The others have a coded prop in view, and their changes lie where the props are "
+          "(the boxes; props_colour.jpg and props_clay.jpg for the prop detail views). Try 1's frames of the 34 views are the capture set try 1's sheets were made from; "
+          "the seven prop detail views were captured from try 1's kit (git 6871231) in this step's capture run (captures_try2_log.txt).\n")

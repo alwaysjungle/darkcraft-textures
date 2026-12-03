@@ -6,7 +6,7 @@
      plate01_normal_breaks.py and compared value by value with the measures of the real exports (normal_breaks_soft_creases.json,
      normal_breaks_plain_averaging.json). Expected differences: the vertex count and the seam edges (the copies keep the shipped
      kit's vertices, which are split along its hard creases) and the tangent fields (the copies' tangents are projected, not
-     MikkTSpace's); every other value should match, up to float rounding.
+     MikkTSpace's); every other value should match, up to float rounding. The husk is compared under one name ('husk') in both.
     python3 normals_recomputed.py [KIT_DIR] [OUT.json]
 """
 import json, os, sys, tempfile
@@ -15,6 +15,14 @@ sys.path.insert(0, os.path.abspath(os.path.join(HERE, *['..'] * 6, 'tools', 'bre
 import recompute_normals as RN, plate01_normal_breaks as NB, plate01_kit_watertight as WT
 kit = sys.argv[1] if len(sys.argv) > 1 else WT.KIT; out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(E, 'normals_recomputed.json')
 GLBS = sorted(f for f in os.listdir(kit) if f.startswith('P01-') and f.endswith('.glb')); key = lambda f: 'husk' if f == 'P01-DRESSING.glb' else f[:-4]
+def husk_apart(p):
+    """The husk's own measure under 'husk': try 1's plate01_normal_breaks.py named it 'P01-DRESSING: doll husk ...'; try 2's keeps it in
+    P01-DRESSING's 'husk' and measures the whole dressing as well, which the replaced exports' files have no measure of (so it is left out)."""
+    p = dict(p)
+    for k in [k for k in p if k.startswith('P01-DRESSING:')]: p['husk'] = p.pop(k)
+    d = p.pop('P01-DRESSING', None)
+    if d and 'husk' in d: p['husk'] = d['husk']
+    return p
 def flat(d, p=''):
     if isinstance(d, dict): return {k2: v2 for k, v in d.items() for k2, v2 in flat(v, p + '/' + str(k)).items()}
     if isinstance(d, list): return {k2: v2 for i, v in enumerate(d) for k2, v2 in flat(v, p + '/' + str(i)).items()}
@@ -25,7 +33,7 @@ for mode, ref in (('soft', 'normal_breaks_soft_creases.json'), ('plain', 'normal
     with tempfile.TemporaryDirectory() as tmp:
         for f in GLBS: RN.recompute(os.path.join(kit, f), mode, os.path.join(tmp, f))
         got = NB.check(tmp)['pieces']
-    a, b = flat(json.load(open(os.path.join(E, ref)))['pieces']), flat(got); ks = sorted(set(a) & set(b))
+    a, b = flat(husk_apart(json.load(open(os.path.join(E, ref)))['pieces'])), flat(husk_apart(got)); ks = sorted(set(a) & set(b))
     num = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool)
     same = [k for k in ks if a[k] == b[k]]; close = [k for k in ks if a[k] != b[k] and num(a[k]) and num(b[k]) and abs(a[k] - b[k]) <= 0.02 * max(abs(a[k]), abs(b[k]), 1e-9)]
     other = [k for k in ks if a[k] != b[k] and k not in close]; field = lambda k: k.rsplit('/', 2)[-2] + '/' + k.rsplit('/', 1)[-1] if '/tangents/' in k else k.rsplit('/', 1)[-1]

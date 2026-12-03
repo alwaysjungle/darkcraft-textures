@@ -16,6 +16,8 @@ cand = [v['after']['gap_mm'] for v in ob.values() if v['kind'] == 'candle stub']
 pegs = [v['after']['gap_mm'] for v in on.values() if v['kind'] == 'brass peg']
 wires = [r['after'][e]['gap_mm'] for r in on.values() if r['kind'] == 'brass wire' for e in ('end_plus', 'end_minus') if r['after'][e]['gap_mm'] is not None]
 fl = [v['after']['gap_mm'] for v in on.values() if v['kind'] == 'flame']
+KR = J('kit_shading_record.json')['shading_normals']['props']['kinds']; sides = {k: KR[k]['rims_bevelled'] // 2 for k in ('brass wire', 'brass peg', 'candle stub')}
+NBD = J('normal_breaks_after.json')['pieces']['P01-DRESSING']; SC = J('scorecard_after.json')['pieces']['P01-DRESSING']; DA = J('dressing_area.json')['now']
 notes = [
     (5, 81, "Seat the coded props. Step 5 kept every gap as it found it (exact gaps, triangle to triangle: evidence/step_005/props_contact.json, "
             f"plate01_mesh_gap.py): {len(float_caps)} of the {len(caps)} fungus caps stand off the rock by more than 1 cm ("
@@ -35,6 +37,14 @@ notes = [
             "the shading normals are interpolated across large triangles there (the wedge under the boulder: its two largest are 255.7 and 128.5 cm2; "
             "evidence/step_005/side_wedges.json). The detail layer and the 4K normal maps this step adds should carry the surface between the vertices; "
             "look at C18 in clay (plate01_view_capture.js with CLAY=1) after it."),
+    (5, 50, f"The coded props' rounds have few sides: the brass wires {sides['brass wire']}, the brass pegs {sides['brass peg']}, the candle stubs {sides['candle stub']} "
+            "(evidence/step_005 T6). Step 5 shades them smooth, so each reads as one rounded tone, but their outlines are still polygons of those sides "
+            "(props_crops.jpg). Where step 50 refines curved silhouettes, give them enough sides that no corner shows in the close-ups, and keep their rims "
+            "rounded and their contacts (plate01_prop_shading.py; re-measure with evidence/step_005/make/props_shading.py and props_contact.py)."),
+    (5, 82, f"plate01_road.py piece_stats counts P01-DRESSING as stored: each mesh once, without its node's transform. So the scorecard's dressing "
+            f"triangles ({SC['tris']:,}) leave out the second husk, which shares the first one's mesh ({NBD['triangles']:,} triangles are drawn, "
+            f"{NBD['instances']} mesh instances from {NBD['meshes']} meshes: normal_breaks_after.json), and its area ({SC['area_m2']} m2, drawn {DA['as_drawn_total_m2']} m2: "
+            "evidence/step_005/dressing_area.json) leaves out the node scales, so its texel density is not the drawn one either. Count the budget as drawn."),
 ]
 r = R.load(); have = {(c['from_step'], c['for_step'], c['note']) for c in r['carried']}; n = 0
 for f, t, note in notes:

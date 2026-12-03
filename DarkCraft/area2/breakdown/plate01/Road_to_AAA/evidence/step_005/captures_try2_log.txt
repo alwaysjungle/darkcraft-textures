@@ -1,0 +1,35 @@
+# Road step 5, try 2: the capture run (make/captures_try2.sh; times UTC). The kit's SHA-1 list was checked against kit_sha1_after.txt before and after capturing:
+kit = kit_sha1_after.txt at 12:28:13
+kit still = kit_sha1_after.txt at 12:38:32
+
+== after_std 12:28:13
+loaded in 26 s
+shots 30 in 194 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5738 MB of 9000 MB
+34
+== after_clay 12:31:28
+clay: 66 materials grey, a raking light on the camera
+shots 30 in 182 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5820 MB of 9000 MB
+34
+== after_props_std 12:34:31
+loaded in 26 s
+shots 7 in 59 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5742 MB of 9000 MB
+7
+== after_props_clay 12:35:31
+clay: 66 materials grey, a raking light on the camera
+shots 7 in 60 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5766 MB of 9000 MB
+7
+== try1_props_std 12:36:32
+loaded in 26 s
+shots 7 in 58 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5867 MB of 9000 MB
+7
+== try1_props_clay 12:37:31
+clay: 66 materials grey, a raking light on the camera
+shots 7 in 60 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5751 MB of 9000 MB
+7
+CAPDONE 12:38:32
