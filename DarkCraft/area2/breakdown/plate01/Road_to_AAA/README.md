@@ -1,12 +1,12 @@
 # Plate 01 · the road to triple-A
 
-**4%** `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
+**5%** `██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░`
 
 0% is the level as it stood at the audit, not AAA. 100% is full AAA quality. Each step is 1%: one real fix with an acceptance test.
 
 A step counts only when a **blind critic** passes it. The critic is a fresh reviewer for every step: it sees the goal, the acceptance test and the evidence, but never how the work was done or what the builder thinks of it. If it fails the step, the road stays at that percent until the fix is real. See `CRITIC.md`.
 
-**Next:** step 5, Smooth shading.
+**Next:** step 6, P01-N at true proportions.
 
 The plan is plan v3 (`PLAN_v3.md`): every step is done here with the assets you gave, and the decisions are recorded there.
 
@@ -85,7 +85,7 @@ Steps whose work or acceptance changed after plan v3 was written. The old text i
 |---|---|---|---|---|
 | 3 | **Full-density pieces**: Export every piece at its source's full density as LOD0. | LOD0 triangles at least 95% of the source's on every piece. Plate view otherwise unchanged (delta-E at most 1). | here | passed |
 | 4 | **No pinholes**: Weld each piece at export: merge vertices that should coincide and close hairline cracks, so every piece leaves the exporter as one closed, consistently wound surface, checked on every export. Shapes do not change. Trace every speck of background left in the views to its cause. | Every structural piece and the husk mesh closed and consistently wound: 0 open edges, 0 non-manifold edges, 0 winding flips, no two distinct vertex positions within 0.1 mm; the exporter checks this on every export. 0 pinholes through a piece: every empty-background pixel in the 144 views and in 200 more random views is traced by ray, and none crosses a piece. Background seen between pieces (the 9 pinhole-sized specks left after step 3 among it) is counted at step 37. | here | passed |
-| 5 | **Smooth shading**: Smooth vertex normals across texture seams; hard edges only on real creases. | Interior edges with a normal break above 40°: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic). | here | failed (1 tries) |
+| 5 | **Smooth shading**: Smooth vertex normals across texture seams; hard edges only on real creases. | Interior edges with a normal break above 40°: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic). | here | passed |
 
 ## Walls true and on the plan
 

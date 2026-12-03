@@ -179,7 +179,7 @@
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
- "percent": 4,
+ "percent": 5,
  "steps": [
   {
    "id": 1,
@@ -279,13 +279,19 @@
    "work": "Smooth vertex normals across texture seams; hard edges only on real creases.",
    "accept": "Interior edges with a normal break above 40\u00b0: at most 2% per piece. No facets in close-ups C12, C18, C19 (critic).",
    "needs": "here",
-   "status": "failed",
+   "status": "passed",
    "attempts": [
     {
      "when": "2026-12-03 10:54 UTC",
      "verdict": "FAIL",
      "file": "verdicts/step_005_try_1.json",
      "summary": "The rock pieces and the husk are now smooth-shaded: their 40\u00b0 measure checks out exactly, and the facets are gone from C12, C18 and C19. But P01-DRESSING, one of the kit's pieces, has 2.88% of its interior edges broken over 40\u00b0. Its coded props (candles, fungus caps, brass pegs and wires) are still flat-shaded, and the builder's measuring tool leaves them out."
+    },
+    {
+     "when": "2026-12-03 13:06 UTC",
+     "verdict": "PASS",
+     "file": "verdicts/step_005_try_2.json",
+     "summary": "All 12 pieces are within the 2% limit: the structural pieces at 0.64-1.89%, and P01-DRESSING, measured whole, at 0%. The coded props that failed try 1 are now bevelled and smooth-shaded with no hard edges, texture seams are smooth everywhere, C12, C18 and C19 show no facets, and nothing try 1 found sound has changed."
     }
    ]
   },
