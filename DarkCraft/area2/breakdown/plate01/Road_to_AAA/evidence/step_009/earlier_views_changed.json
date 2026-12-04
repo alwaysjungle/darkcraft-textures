@@ -1,0 +1,143 @@
+{
+ "what": "Road step 9: the views the passed steps were judged on, before and after this step. Step 5's close-ups for facets (C12, C18,\nC19), and the plan's views for steps 6, 7 and 8 (P01-N: C02, C03, W25N; P01-S: W12S, W16S, W17S; P01-W: C19, C20), from the viewer's\ncolour captures (plate01_view_capture.js, 1280 x 720, JPEG q92), the kit before this step against the kit after.\n\nPer view: the largest channel difference at any pixel, and how many pixels changed by more than 8 and by more than 24 levels (of 255;\nframes_changed.json's measure; differences of a few levels are the JPEG encoder's). Every pixel changed by more than 24 is traced:\none ray through its centre (the viewer's camera, plate01_pinhole_trace.camera and .rays, from the near plane on, as frames_why.py\ncasts) into every GLB of each kit (a mathutils BVH): the piece it meets first in each kit, and whether it meets the same point in both\n(within 1 cm). Reported per view by piece before -> after; and how many of those pixels see the wall of the step that named the view\n(P01-N for step 6's views, P01-S for step 7's, P01-W for step 8's) in either kit.\n\nOUT.jpg shows each view with a pixel changed by more than 24: the frame after, the changed pixels outlined in magenta (widened by\n2 px to be seen); beside it, before | after, a crop of 160 x 120 px round them, drawn 3 times as large.",
+ "views": {
+  "C12": {
+   "named_by_step": [
+    5
+   ],
+   "largest_change_levels": 0,
+   "pixels_changed_over_8": 0,
+   "pixels_changed_over_24": 0
+  },
+  "C18": {
+   "named_by_step": [
+    5
+   ],
+   "largest_change_levels": 42,
+   "pixels_changed_over_8": 636,
+   "pixels_changed_over_24": 18,
+   "box_over_24_x0_y0_x1_y1": [
+    1256,
+    9,
+    1272,
+    23
+   ],
+   "piece_before_to_after": {
+    "P01-ROOF -> P01-ROOF": 18
+   },
+   "same_point_in_both_kits": 0,
+   "hit_points_after_extent_m": {
+    "x": [
+     5.4,
+     5.55
+    ],
+    "y": [
+     20.05,
+     20.12
+    ],
+    "z": [
+     7.14,
+     7.22
+    ]
+   }
+  },
+  "C19": {
+   "named_by_step": [
+    5,
+    8
+   ],
+   "largest_change_levels": 0,
+   "pixels_changed_over_8": 0,
+   "pixels_changed_over_24": 0
+  },
+  "C02": {
+   "named_by_step": [
+    6
+   ],
+   "largest_change_levels": 166,
+   "pixels_changed_over_8": 88635,
+   "pixels_changed_over_24": 25670,
+   "box_over_24_x0_y0_x1_y1": [
+    920,
+    0,
+    1280,
+    499
+   ],
+   "piece_before_to_after": {
+    "P01-NE -> P01-NE": 14399,
+    "P01-NE -> P01-ROOF": 6729,
+    "P01-ROOF -> P01-ROOF": 3732,
+    "P01-DRESSING -> P01-DRESSING": 523,
+    "P01-NE -> P01-N": 159,
+    "P01-DRESSING -> P01-NE": 61,
+    "P01-NE -> P01-DRESSING": 55,
+    "P01-N -> P01-N": 9,
+    "P01-ROOF -> P01-NE": 3
+   },
+   "same_point_in_both_kits": 880,
+   "hit_points_after_extent_m": {
+    "x": [
+     13.46,
+     22.58
+    ],
+    "y": [
+     18.13,
+     22.31
+    ],
+    "z": [
+     0.16,
+     7.24
+    ]
+   },
+   "of_them_seeing_P01-N_in_either_kit": 168
+  },
+  "C03": {
+   "named_by_step": [
+    6
+   ],
+   "largest_change_levels": 1,
+   "pixels_changed_over_8": 0,
+   "pixels_changed_over_24": 0
+  },
+  "W25N": {
+   "named_by_step": [
+    6
+   ],
+   "largest_change_levels": 0,
+   "pixels_changed_over_8": 0,
+   "pixels_changed_over_24": 0
+  },
+  "W12S": {
+   "named_by_step": [
+    7
+   ],
+   "largest_change_levels": 5,
+   "pixels_changed_over_8": 0,
+   "pixels_changed_over_24": 0
+  },
+  "W16S": {
+   "named_by_step": [
+    7
+   ],
+   "largest_change_levels": 21,
+   "pixels_changed_over_8": 267,
+   "pixels_changed_over_24": 0
+  },
+  "W17S": {
+   "named_by_step": [
+    7
+   ],
+   "largest_change_levels": 15,
+   "pixels_changed_over_8": 30,
+   "pixels_changed_over_24": 0
+  },
+  "C20": {
+   "named_by_step": [
+    8
+   ],
+   "largest_change_levels": 9,
+   "pixels_changed_over_8": 1,
+   "pixels_changed_over_24": 0
+  }
+ }
+}

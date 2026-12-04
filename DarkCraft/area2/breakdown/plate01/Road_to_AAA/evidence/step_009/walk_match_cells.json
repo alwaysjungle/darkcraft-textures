@@ -1,0 +1,459 @@
+{
+ "what": "Road step 9: step 2's walking match, cell by cell. plate01_collision_check.py compares the walk grid made from the collision GLBs\nwith the kit's render walk grid (walk_grid.json) on the cells a player can reach from the spawn (its reachable(): ground under 1.6 m,\nsteps up under 0.55 m); a cell is off when the two grounds differ by more than 5 cm. Its report gives counts only, and it measures\nonly the repository's kit.\n\nHere the collision walk grid of each kit is made again the check's own way (plate01_collision_check.read_glb and Caster, on the\nkit's collision/P01-*_COL.glb, every piece but the roof and the dressing, on walk_grid.json's grid). Given the check's output folders\nas well, its saved grids (walk_grid_collision_numpy.npy) are compared with these. Listed: every reachable cell that is off in one kit\nand not the other, where it is, its render and collision ground in both kits, whether it became reachable at this step, and whether\nits render ground moved (by more than 1 cm; the ground moved on P01-NE's cells: route.json).",
+ "before": {
+  "reachable_cells": 4914,
+  "off": 66,
+  "within_5_cm": 0.9866
+ },
+ "after": {
+  "reachable_cells": 5194,
+  "off": 82,
+  "within_5_cm": 0.9842,
+  "allowed_off_at_98_percent": 103
+ },
+ "newly_reachable": 280,
+ "off_in_both": 60,
+ "off_only_after": {
+  "cells": 22,
+  "of_them_newly_reachable": 13,
+  "of_them_render_ground_moved": 19,
+  "list": [
+   {
+    "x": 20.375,
+    "y": 14.125,
+    "render_ground_before_after_m": [
+     0.747,
+     0.747
+    ],
+    "collision_ground_before_after_m": [
+     0.804,
+     0.804
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": false
+   },
+   {
+    "x": 20.875,
+    "y": 15.125,
+    "render_ground_before_after_m": [
+     7.528,
+     1.046
+    ],
+    "collision_ground_before_after_m": [
+     7.513,
+     0.879
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.875,
+    "y": 15.375,
+    "render_ground_before_after_m": [
+     1.532,
+     1.178
+    ],
+    "collision_ground_before_after_m": [
+     1.541,
+     7.513
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.375,
+    "y": 16.875,
+    "render_ground_before_after_m": [
+     -0.118,
+     -0.091
+    ],
+    "collision_ground_before_after_m": [
+     -0.077,
+     -0.035
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.125,
+    "y": 17.125,
+    "render_ground_before_after_m": [
+     -0.11,
+     -0.085
+    ],
+    "collision_ground_before_after_m": [
+     -0.086,
+     -0.01
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.375,
+    "y": 17.125,
+    "render_ground_before_after_m": [
+     -0.11,
+     -0.084
+    ],
+    "collision_ground_before_after_m": [
+     -0.082,
+     -0.025
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.375,
+    "y": 17.375,
+    "render_ground_before_after_m": [
+     -0.102,
+     -0.078
+    ],
+    "collision_ground_before_after_m": [
+     -0.071,
+     -0.013
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.875,
+    "y": 17.375,
+    "render_ground_before_after_m": [
+     0.584,
+     0.449
+    ],
+    "collision_ground_before_after_m": [
+     0.119,
+     -0.007
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.375,
+    "y": 17.625,
+    "render_ground_before_after_m": [
+     -0.103,
+     -0.079
+    ],
+    "collision_ground_before_after_m": [
+     -0.065,
+     -0.007
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.875,
+    "y": 17.625,
+    "render_ground_before_after_m": [
+     1.219,
+     0.938
+    ],
+    "collision_ground_before_after_m": [
+     1.273,
+     0.473
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.375,
+    "y": 17.875,
+    "render_ground_before_after_m": [
+     -0.09,
+     -0.069
+    ],
+    "collision_ground_before_after_m": [
+     -0.068,
+     -0.006
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 20.125,
+    "y": 18.375,
+    "render_ground_before_after_m": [
+     -0.111,
+     -0.086
+    ],
+    "collision_ground_before_after_m": [
+     -0.109,
+     -0.018
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 15.625,
+    "y": 20.625,
+    "render_ground_before_after_m": [
+     1.41,
+     1.084
+    ],
+    "collision_ground_before_after_m": [
+     1.402,
+     0.86
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 15.875,
+    "y": 20.625,
+    "render_ground_before_after_m": [
+     0.032,
+     0.032
+    ],
+    "collision_ground_before_after_m": [
+     0.027,
+     0.423
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": false
+   },
+   {
+    "x": 17.125,
+    "y": 20.625,
+    "render_ground_before_after_m": [
+     0.97,
+     0.746
+    ],
+    "collision_ground_before_after_m": [
+     0.586,
+     0.274
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 17.375,
+    "y": 20.625,
+    "render_ground_before_after_m": [
+     1.23,
+     0.946
+    ],
+    "collision_ground_before_after_m": [
+     0.986,
+     0.836
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 17.875,
+    "y": 20.625,
+    "render_ground_before_after_m": [
+     1.36,
+     1.046
+    ],
+    "collision_ground_before_after_m": [
+     1.35,
+     0.955
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 18.125,
+    "y": 20.625,
+    "render_ground_before_after_m": [
+     1.319,
+     1.014
+    ],
+    "collision_ground_before_after_m": [
+     0.41,
+     0.877
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 19.125,
+    "y": 20.875,
+    "render_ground_before_after_m": [
+     1.401,
+     1.077
+    ],
+    "collision_ground_before_after_m": [
+     1.319,
+     1.157
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 19.375,
+    "y": 20.875,
+    "render_ground_before_after_m": [
+     0.026,
+     0.026
+    ],
+    "collision_ground_before_after_m": [
+     0.026,
+     1.112
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": false
+   },
+   {
+    "x": 19.625,
+    "y": 20.875,
+    "render_ground_before_after_m": [
+     1.377,
+     1.059
+    ],
+    "collision_ground_before_after_m": [
+     0.831,
+     0.125
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   },
+   {
+    "x": 19.875,
+    "y": 20.875,
+    "render_ground_before_after_m": [
+     1.378,
+     1.06
+    ],
+    "collision_ground_before_after_m": [
+     0.92,
+     0.611
+    ],
+    "reachable_before": false,
+    "reachable_after": true,
+    "render_ground_moved": true
+   }
+  ]
+ },
+ "off_only_before": {
+  "cells": 6,
+  "of_them_render_ground_moved": 0,
+  "list": [
+   {
+    "x": 20.125,
+    "y": 17.375,
+    "render_ground_before_after_m": [
+     -0.007,
+     -0.006
+    ],
+    "collision_ground_before_after_m": [
+     -0.093,
+     -0.008
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": false
+   },
+   {
+    "x": 20.375,
+    "y": 18.125,
+    "render_ground_before_after_m": [
+     -0.009,
+     -0.007
+    ],
+    "collision_ground_before_after_m": [
+     -0.068,
+     -0.017
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": false
+   },
+   {
+    "x": 20.625,
+    "y": 19.125,
+    "render_ground_before_after_m": [
+     0.038,
+     0.029
+    ],
+    "collision_ground_before_after_m": [
+     -0.065,
+     0.029
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": false
+   },
+   {
+    "x": 20.625,
+    "y": 20.375,
+    "render_ground_before_after_m": [
+     -0.005,
+     -0.004
+    ],
+    "collision_ground_before_after_m": [
+     -0.057,
+     -0.015
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": false
+   },
+   {
+    "x": 16.875,
+    "y": 20.625,
+    "render_ground_before_after_m": [
+     0.029,
+     0.029
+    ],
+    "collision_ground_before_after_m": [
+     0.13,
+     0.032
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": false
+   },
+   {
+    "x": 20.125,
+    "y": 20.625,
+    "render_ground_before_after_m": [
+     -0.016,
+     -0.013
+    ],
+    "collision_ground_before_after_m": [
+     -0.099,
+     -0.046
+    ],
+    "reachable_before": true,
+    "reachable_after": true,
+    "render_ground_moved": false
+   }
+  ]
+ },
+ "the_checks_own_collision_grids": {
+  "before": {
+   "cells_same_within_1_mm": 1.0,
+   "cells_nan_differs": 0
+  },
+  "after": {
+   "cells_same_within_1_mm": 1.0,
+   "cells_nan_differs": 0
+  }
+ }
+}
