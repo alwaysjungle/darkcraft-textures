@@ -1,0 +1,108 @@
+{
+ "what": "Road step 9 (as step 8 made it): the background pixels that are new after this step, traced. A new pixel is one that is magenta in a kit-only capture\nof the kit after this step and not in the same view of the kit before (masks_144_before.npz, masks_144_after.npz: the 144 audit views,\nplate01_view_capture.js with MAGENTA=1 KIT_ONLY=1). Each new pixel's ray (the viewer's camera through the pixel's centre:\nplate01_pinhole_trace.camera and .rays) is cast into every GLB of each kit (a mathutils BVH, no Blender scene), from the viewer's\nnear plane on (0.05 m along the view axis: the viewer clips anything nearer):\n- in the kit before: what it hit there (the piece, the point and the distance): the surface that covered the pixel before;\n- in the kit after: whether it hits anything (the capture's pixels are anti-aliased, so a pixel on a surface's edge can be magenta while\n  the ray through its centre hits), and, by make/sky_by_piece.py's own rule, where it leaves the room: the point where it crosses the\n  plan outline, given to P01-ROOF when it crosses above the roof's underside there, else to the piece of the nearest rim sample of the\n  kit's leak test (leaks_after.json);\n- in the kit before with P01-NE taken out: whether it hits anything. A ray that hits nothing there looks through a gap that was\n  already open in the kit before, which P01-NE covered from that camera.\nA pixel whose ray through its centre hits nothing in the kit before was not magenta there all the same. The viewer draws with\nmultisampling (antialias: true), so a surface's edge that covers part of a pixel and misses its centre still tints it. For each such\npixel, 16 more rays (a 4 x 4 grid inside the pixel) are cast into the kit before, and the pixels are counted by how many of the 16 hit\na surface, and by the piece the first of them hits.\nReported per view and in total: the new pixels; what they hit before, by piece, with the extent of the hit points; and where they leave\nafter, by piece, with the extent of the crossing points; and how many get out in the kit before without P01-NE.",
+ "views_with_new_px": 2,
+ "new_px": 24,
+ "hit_before_by_piece_px": {
+  "P01-ROOF": 7,
+  "nothing": 17
+ },
+ "leave_after_by_piece_px": {
+  "P01-ROOF": 24
+ },
+ "rays_that_hit_nothing_in_the_kit_before_with_P01-NE_taken_out": 17,
+ "hit_nothing_before_through_the_centre_by_the_piece_on_part_of_the_pixel": {
+  "P01-ROOF": 17
+ },
+ "views": {
+  "U1": {
+   "new_px": 13,
+   "rays_through_their_centres_that_hit_a_surface_in_the_kit_after": 0,
+   "rays_that_hit_nothing_in_the_kit_before_with_P01-NE_taken_out": 6,
+   "hit_before": {
+    "P01-ROOF": {
+     "px": 7,
+     "x": [
+      13.78,
+      14.95
+     ],
+     "y": [
+      9.94,
+      12.48
+     ],
+     "z": [
+      8.4,
+      9.14
+     ],
+     "distance_m_min_max": [
+      6.52,
+      7.3
+     ]
+    },
+    "nothing": {
+     "px": 6,
+     "distance_m_min_max": null
+    }
+   },
+   "hit_nothing_before_through_the_centre_by_the_piece_on_part_of_the_pixel_and_sub_rays_that_hit": {
+    "P01-ROOF": {
+     "6 of 16": 1,
+     "4 of 16": 1,
+     "3 of 16": 3,
+     "5 of 16": 1
+    }
+   },
+   "leave_after_by_sky_by_piece_rule": {
+    "P01-ROOF": {
+     "px": 13,
+     "x": [
+      17.84,
+      20.0
+     ],
+     "y": [
+      5.25,
+      13.83
+     ],
+     "z": [
+      20.52,
+      21.94
+     ]
+    }
+   }
+  },
+  "U6": {
+   "new_px": 11,
+   "rays_through_their_centres_that_hit_a_surface_in_the_kit_after": 0,
+   "rays_that_hit_nothing_in_the_kit_before_with_P01-NE_taken_out": 11,
+   "hit_before": {
+    "nothing": {
+     "px": 11,
+     "distance_m_min_max": null
+    }
+   },
+   "hit_nothing_before_through_the_centre_by_the_piece_on_part_of_the_pixel_and_sub_rays_that_hit": {
+    "P01-ROOF": {
+     "6 of 16": 1,
+     "2 of 16": 1,
+     "3 of 16": 9
+    }
+   },
+   "leave_after_by_sky_by_piece_rule": {
+    "P01-ROOF": {
+     "px": 11,
+     "x": [
+      17.45,
+      17.79
+     ],
+     "y": [
+      5.24,
+      5.25
+     ],
+     "z": [
+      15.74,
+      16.43
+     ]
+    }
+   }
+  }
+ }
+}

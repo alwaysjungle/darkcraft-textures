@@ -1,0 +1,894 @@
+{
+ "what": "Road step 9 (as step 8 made it): why each frame changed. Only P01-NE and the roof moved in the GLBs, apart from what same_shape.json\nlists besides (EVIDENCE.md says what that is). So a view's frame can change where it sees P01-NE or the moved part of the roof, where\nwhat it sees changed piece, or where their light and shadow fall.\n\nFor each of the 144 audit views (Road_to_AAA/audit/shots.json, the viewer's camera of plate01_pinhole_trace.py: 1280 x 720), a ray\ngoes through the centre of every 4th pixel in x and y (320 x 180 rays) into every GLB of each kit (a mathutils BVH, no Blender\nscene), from the viewer's near plane on (0.05 m along the view axis: the viewer clips anything nearer). Reported per view: the share of rays that see P01-NE, or P01-ROOF inside the box where the draw and the bends moved it (the plan extent\nof the roof's moved positions, same_shape.json's P01-ROOF moved_plan_extent_m), in either kit (the union), and the share whose first piece differs between the kits; with frames_changed.json's share of\nthe frame changed by more than 24 levels, for comparison.",
+ "views": {
+  "W01N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1872,
+   "share_whose_piece_changed": 0.0148,
+   "frame_changed_over_24": 0.0131
+  },
+  "W01E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1252,
+   "share_whose_piece_changed": 0.0211,
+   "frame_changed_over_24": 0.0107
+  },
+  "W01S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W01W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W02N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1731,
+   "share_whose_piece_changed": 0.0053,
+   "frame_changed_over_24": 0.0076
+  },
+  "W02E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W02S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W02W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0571,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W03N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1582,
+   "share_whose_piece_changed": 0.0119,
+   "frame_changed_over_24": 0.013
+  },
+  "W03E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.172,
+   "share_whose_piece_changed": 0.0274,
+   "frame_changed_over_24": 0.0171
+  },
+  "W03S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W03W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W04N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2228,
+   "share_whose_piece_changed": 0.0203,
+   "frame_changed_over_24": 0.0202
+  },
+  "W04E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1452,
+   "share_whose_piece_changed": 0.0306,
+   "frame_changed_over_24": 0.0184
+  },
+  "W04S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W04W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W05N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.3069,
+   "share_whose_piece_changed": 0.0349,
+   "frame_changed_over_24": 0.0329
+  },
+  "W05E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0916,
+   "share_whose_piece_changed": 0.0332,
+   "frame_changed_over_24": 0.0157
+  },
+  "W05S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W05W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0404,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W06N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2429,
+   "share_whose_piece_changed": 0.0213,
+   "frame_changed_over_24": 0.0222
+  },
+  "W06E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W06S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W06W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0839,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0002
+  },
+  "W07N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1636,
+   "share_whose_piece_changed": 0.0318,
+   "frame_changed_over_24": 0.0237
+  },
+  "W07E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W07S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W07W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W08N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1874,
+   "share_whose_piece_changed": 0.0151,
+   "frame_changed_over_24": 0.0185
+  },
+  "W08E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W08S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W08W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0166,
+   "share_whose_piece_changed": 0.0002,
+   "frame_changed_over_24": 0.0
+  },
+  "W09N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1713,
+   "share_whose_piece_changed": 0.0171,
+   "frame_changed_over_24": 0.0205
+  },
+  "W09E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2032,
+   "share_whose_piece_changed": 0.0405,
+   "frame_changed_over_24": 0.0276
+  },
+  "W09S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W09W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W10N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2516,
+   "share_whose_piece_changed": 0.0297,
+   "frame_changed_over_24": 0.031
+  },
+  "W10E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1674,
+   "share_whose_piece_changed": 0.0487,
+   "frame_changed_over_24": 0.0268
+  },
+  "W10S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W10W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0628,
+   "share_whose_piece_changed": 0.0001,
+   "frame_changed_over_24": 0.0
+  },
+  "W11N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.3031,
+   "share_whose_piece_changed": 0.0516,
+   "frame_changed_over_24": 0.0468
+  },
+  "W11E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1,
+   "share_whose_piece_changed": 0.0426,
+   "frame_changed_over_24": 0.022
+  },
+  "W11S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W11W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0892,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0012
+  },
+  "W12N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.3121,
+   "share_whose_piece_changed": 0.0603,
+   "frame_changed_over_24": 0.054
+  },
+  "W12E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.011,
+   "share_whose_piece_changed": 0.0055,
+   "frame_changed_over_24": 0.0061
+  },
+  "W12S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W12W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1082,
+   "share_whose_piece_changed": 0.0003,
+   "frame_changed_over_24": 0.0002
+  },
+  "W13N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0309,
+   "share_whose_piece_changed": 0.0011,
+   "frame_changed_over_24": 0.0019
+  },
+  "W13E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2294,
+   "share_whose_piece_changed": 0.0277,
+   "frame_changed_over_24": 0.0204
+  },
+  "W13S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0001
+  },
+  "W13W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W14N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0944,
+   "share_whose_piece_changed": 0.0061,
+   "frame_changed_over_24": 0.011
+  },
+  "W14E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2456,
+   "share_whose_piece_changed": 0.0441,
+   "frame_changed_over_24": 0.0318
+  },
+  "W14S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0008
+  },
+  "W14W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0023,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W15N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1892,
+   "share_whose_piece_changed": 0.0239,
+   "frame_changed_over_24": 0.0307
+  },
+  "W15E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2373,
+   "share_whose_piece_changed": 0.0654,
+   "frame_changed_over_24": 0.0414
+  },
+  "W15S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0012
+  },
+  "W15W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0531,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W16N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.3852,
+   "share_whose_piece_changed": 0.0671,
+   "frame_changed_over_24": 0.0682
+  },
+  "W16E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1552,
+   "share_whose_piece_changed": 0.03,
+   "frame_changed_over_24": 0.0411
+  },
+  "W16S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W16W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1081,
+   "share_whose_piece_changed": 0.0005,
+   "frame_changed_over_24": 0.0008
+  },
+  "W17N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.4051,
+   "share_whose_piece_changed": 0.0788,
+   "frame_changed_over_24": 0.0914
+  },
+  "W17E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0392,
+   "share_whose_piece_changed": 0.0177,
+   "frame_changed_over_24": 0.0204
+  },
+  "W17S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W17W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1265,
+   "share_whose_piece_changed": 0.0012,
+   "frame_changed_over_24": 0.0007
+  },
+  "W18N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W18E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1969,
+   "share_whose_piece_changed": 0.025,
+   "frame_changed_over_24": 0.0162
+  },
+  "W18S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0001
+  },
+  "W18W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W19N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0255,
+   "share_whose_piece_changed": 0.001,
+   "frame_changed_over_24": 0.0011
+  },
+  "W19E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2473,
+   "share_whose_piece_changed": 0.0415,
+   "frame_changed_over_24": 0.0292
+  },
+  "W19S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0034,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0002
+  },
+  "W19W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0049,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W20N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1118,
+   "share_whose_piece_changed": 0.0136,
+   "frame_changed_over_24": 0.0157
+  },
+  "W20E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.3047,
+   "share_whose_piece_changed": 0.0727,
+   "frame_changed_over_24": 0.0556
+  },
+  "W20S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0066,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0003
+  },
+  "W20W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0668,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W21N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.257,
+   "share_whose_piece_changed": 0.03,
+   "frame_changed_over_24": 0.0602
+  },
+  "W21E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.3073,
+   "share_whose_piece_changed": 0.0891,
+   "frame_changed_over_24": 0.0709
+  },
+  "W21S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0003
+  },
+  "W21W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0919,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W22N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.4249,
+   "share_whose_piece_changed": 0.0538,
+   "frame_changed_over_24": 0.0931
+  },
+  "W22E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.3051,
+   "share_whose_piece_changed": 0.0565,
+   "frame_changed_over_24": 0.0724
+  },
+  "W22S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0002
+  },
+  "W22W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1109,
+   "share_whose_piece_changed": 0.0006,
+   "frame_changed_over_24": 0.0008
+  },
+  "W23N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.606,
+   "share_whose_piece_changed": 0.0578,
+   "frame_changed_over_24": 0.1331
+  },
+  "W23E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.4261,
+   "share_whose_piece_changed": 0.0359,
+   "frame_changed_over_24": 0.1212
+  },
+  "W23S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W23W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1546,
+   "share_whose_piece_changed": 0.0027,
+   "frame_changed_over_24": 0.001
+  },
+  "W24N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W24E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1902,
+   "share_whose_piece_changed": 0.0359,
+   "frame_changed_over_24": 0.0214
+  },
+  "W24S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0448,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0001
+  },
+  "W24W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0004,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W25N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W25E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2378,
+   "share_whose_piece_changed": 0.066,
+   "frame_changed_over_24": 0.04
+  },
+  "W25S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0641,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0001
+  },
+  "W25W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.044,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W26N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1029,
+   "share_whose_piece_changed": 0.0191,
+   "frame_changed_over_24": 0.0252
+  },
+  "W26E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.4146,
+   "share_whose_piece_changed": 0.0904,
+   "frame_changed_over_24": 0.1122
+  },
+  "W26S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0487,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0003
+  },
+  "W26W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0905,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W27N": {
+   "share_on_P01-NE_or_the_moved_roof": 0.9349,
+   "share_whose_piece_changed": 0.0178,
+   "frame_changed_over_24": 0.2477
+  },
+  "W27E": {
+   "share_on_P01-NE_or_the_moved_roof": 0.7481,
+   "share_whose_piece_changed": 0.0355,
+   "frame_changed_over_24": 0.1889
+  },
+  "W27S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.054,
+   "share_whose_piece_changed": 0.0118,
+   "frame_changed_over_24": 0.0142
+  },
+  "W27W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2565,
+   "share_whose_piece_changed": 0.0267,
+   "frame_changed_over_24": 0.0353
+  },
+  "C01": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C02": {
+   "share_on_P01-NE_or_the_moved_roof": 0.173,
+   "share_whose_piece_changed": 0.0321,
+   "frame_changed_over_24": 0.0279
+  },
+  "C03": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C04": {
+   "share_on_P01-NE_or_the_moved_roof": 0.924,
+   "share_whose_piece_changed": 0.0231,
+   "frame_changed_over_24": 0.4222
+  },
+  "C05": {
+   "share_on_P01-NE_or_the_moved_roof": 0.9174,
+   "share_whose_piece_changed": 0.0024,
+   "frame_changed_over_24": 0.2923
+  },
+  "C06": {
+   "share_on_P01-NE_or_the_moved_roof": 0.5243,
+   "share_whose_piece_changed": 0.0204,
+   "frame_changed_over_24": 0.1563
+  },
+  "C07": {
+   "share_on_P01-NE_or_the_moved_roof": 0.3231,
+   "share_whose_piece_changed": 0.0459,
+   "frame_changed_over_24": 0.0917
+  },
+  "C08": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0076,
+   "share_whose_piece_changed": 0.0038,
+   "frame_changed_over_24": 0.0036
+  },
+  "C09": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C10": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C11": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C12": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C13": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0069,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C14": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C15": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C16": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C17": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C18": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0476,
+   "share_whose_piece_changed": 0.0002,
+   "frame_changed_over_24": 0.0
+  },
+  "C19": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C20": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0135,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C21": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "P_C1": {
+   "share_on_P01-NE_or_the_moved_roof": 0.4333,
+   "share_whose_piece_changed": 0.0056,
+   "frame_changed_over_24": 0.0734
+  },
+  "P_C2": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1388,
+   "share_whose_piece_changed": 0.014,
+   "frame_changed_over_24": 0.0452
+  },
+  "P_C3": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "P_doll_husk_H1": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1018,
+   "share_whose_piece_changed": 0.0094,
+   "frame_changed_over_24": 0.0316
+  },
+  "P_doll_husk_H2": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0008
+  },
+  "P_F1": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0028
+  },
+  "P_F2": {
+   "share_on_P01-NE_or_the_moved_roof": 0.125,
+   "share_whose_piece_changed": 0.0063,
+   "frame_changed_over_24": 0.0257
+  },
+  "P_R1": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2929,
+   "share_whose_piece_changed": 0.0001,
+   "frame_changed_over_24": 0.0
+  },
+  "P_W1": {
+   "share_on_P01-NE_or_the_moved_roof": 0.6607,
+   "share_whose_piece_changed": 0.0121,
+   "frame_changed_over_24": 0.1861
+  },
+  "U1": {
+   "share_on_P01-NE_or_the_moved_roof": 0.8315,
+   "share_whose_piece_changed": 0.0007,
+   "frame_changed_over_24": 0.0153
+  },
+  "U2": {
+   "share_on_P01-NE_or_the_moved_roof": 0.6398,
+   "share_whose_piece_changed": 0.0024,
+   "frame_changed_over_24": 0.006
+  },
+  "U3": {
+   "share_on_P01-NE_or_the_moved_roof": 1.0,
+   "share_whose_piece_changed": 0.2553,
+   "frame_changed_over_24": 0.094
+  },
+  "U4": {
+   "share_on_P01-NE_or_the_moved_roof": 0.4809,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0002
+  },
+  "U5": {
+   "share_on_P01-NE_or_the_moved_roof": 0.3219,
+   "share_whose_piece_changed": 0.0002,
+   "frame_changed_over_24": 0.0063
+  },
+  "U6": {
+   "share_on_P01-NE_or_the_moved_roof": 0.9122,
+   "share_whose_piece_changed": 0.0132,
+   "frame_changed_over_24": 0.0441
+  }
+ },
+ "views_changed_on_1_percent_or_more": 58,
+ "of_them_seeing_P01-NE_or_the_moved_roof_on_1_percent_or_more_of_rays": [
+  "C02",
+  "C04",
+  "C05",
+  "C06",
+  "C07",
+  "P_C1",
+  "P_C2",
+  "P_F2",
+  "P_W1",
+  "P_doll_husk_H1",
+  "U1",
+  "U3",
+  "U6",
+  "W01E",
+  "W01N",
+  "W03E",
+  "W03N",
+  "W04E",
+  "W04N",
+  "W05E",
+  "W05N",
+  "W06N",
+  "W07N",
+  "W08N",
+  "W09E",
+  "W09N",
+  "W10E",
+  "W10N",
+  "W11E",
+  "W11N",
+  "W12N",
+  "W13E",
+  "W14E",
+  "W14N",
+  "W15E",
+  "W15N",
+  "W16E",
+  "W16N",
+  "W17E",
+  "W17N",
+  "W18E",
+  "W19E",
+  "W20E",
+  "W20N",
+  "W21E",
+  "W21N",
+  "W22E",
+  "W22N",
+  "W23E",
+  "W23N",
+  "W24E",
+  "W25E",
+  "W26E",
+  "W26N",
+  "W27E",
+  "W27N",
+  "W27S",
+  "W27W"
+ ],
+ "of_them_not": {},
+ "views_changed_on_under_0_1_percent_that_see_P01-NE_or_the_moved_roof_on_1_percent_or_more": {
+  "W02W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0571,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W05W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0404,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W06W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0839,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0002
+  },
+  "W08W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0166,
+   "share_whose_piece_changed": 0.0002,
+   "frame_changed_over_24": 0.0
+  },
+  "W10W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0628,
+   "share_whose_piece_changed": 0.0001,
+   "frame_changed_over_24": 0.0
+  },
+  "W12W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1082,
+   "share_whose_piece_changed": 0.0003,
+   "frame_changed_over_24": 0.0002
+  },
+  "W15W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0531,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W16W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1081,
+   "share_whose_piece_changed": 0.0005,
+   "frame_changed_over_24": 0.0008
+  },
+  "W17W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1265,
+   "share_whose_piece_changed": 0.0012,
+   "frame_changed_over_24": 0.0007
+  },
+  "W20W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0668,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W21W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0919,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W22W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.1109,
+   "share_whose_piece_changed": 0.0006,
+   "frame_changed_over_24": 0.0008
+  },
+  "W24S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0448,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0001
+  },
+  "W25S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0641,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0001
+  },
+  "W25W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.044,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "W26S": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0487,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0003
+  },
+  "W26W": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0905,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "C18": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0476,
+   "share_whose_piece_changed": 0.0002,
+   "frame_changed_over_24": 0.0
+  },
+  "C20": {
+   "share_on_P01-NE_or_the_moved_roof": 0.0135,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0
+  },
+  "P_R1": {
+   "share_on_P01-NE_or_the_moved_roof": 0.2929,
+   "share_whose_piece_changed": 0.0001,
+   "frame_changed_over_24": 0.0
+  },
+  "U4": {
+   "share_on_P01-NE_or_the_moved_roof": 0.4809,
+   "share_whose_piece_changed": 0.0,
+   "frame_changed_over_24": 0.0002
+  }
+ }
+}
