@@ -1,0 +1,7 @@
+{"before": {"render_grid": {"walkable_cells": 5240, "reachable_cells": 4905, "walkable_m2": 327.5, "reachable_m2": 306.6}, "collision_grid": {"walkable_cells": 5254, "reachable_cells": 5203, "reachable_m2": 325.2, "reachable_on_collision_not_on_render": 317, "reachable_on_render_not_on_collision": 19}}, "after": {"render_grid": {"walkable_cells": 5246, "reachable_cells": 4914, "walkable_m2": 327.9, "reachable_m2": 307.1}, "collision_grid": {"walkable_cells": 5261, "reachable_cells": 5213, "reachable_m2": 325.8, "reachable_on_collision_not_on_render": 316, "reachable_on_render_not_on_collision": 17}}, "no_longer_reachable_on_the_render_grid": {"cells": 2, "area_m2": 0.12, "x": [3.0, 4.0], "y": [8.25, 10.25], "ground_m_min_p50_max": [1.71, 1.85, 1.98], "their_ground_is_a_surface_of": {"P01-W": 2}}, "newly_reachable_on_the_render_grid": {"cells": 11, "area_m2": 0.69, "x": [2.5, 3.5], "y": [12.25, 14.0], "ground_m_min_p50_max": [0.73, 1.25, 1.53]}}
+[{'x': 13.875, 'y': 19.375, 'collision_m': 0.18, 'render_m': 0.28, 'reachable_on_render': True}, {'x': 16.875, 'y': 20.625, 'collision_m': 0.13, 'render_m': 0.03, 'reachable_on_render': True}, {'x': 17.125, 'y': 20.625, 'collision_m': 0.59, 'render_m': 0.97, 'reachable_on_render': False}, {'x': 17.375, 'y': 20.625, 'collision_m': 0.99, 'render_m': 1.23, 'reachable_on_render': False}]
+[memcap] peak 143 MB of 4000 MB
+
+real	0m1.533s
+user	0m1.339s
+sys	0m0.127s

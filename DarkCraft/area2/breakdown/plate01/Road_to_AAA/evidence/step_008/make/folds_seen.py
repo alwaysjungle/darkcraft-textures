@@ -17,6 +17,10 @@ roof single-sided, so a triangle seen from behind would not be drawn and would s
 its area and its area on that view's screen (in pixels) are listed.
 The same test again on the triangles that turn against their neighbours (moved, with the mean of the dot products of its unit normal
 with those of the triangles sharing an edge with it under 0 after and over 0 before): a fold in the surface whatever the S's turn.
+The point test takes a point as seen when the first surface along its ray is within 3 mm of it, which may be a neighbour lying over
+it. So for each triangle seen from behind in one of the 144 views, a ray goes through every pixel of that view whose centre is in
+the triangle's screen box (1 px margin), from the near plane, and what each ray meets first is counted: this triangle itself, and
+any roof triangle seen from behind (which the viewer leaves undrawn).
     python3 folds_seen.py KIT_BEFORE KIT_AFTER WALL OUT.json"""
 import json, math, os, sys
 import numpy as np
@@ -89,10 +93,10 @@ def main():
     AV, AF = load(os.path.join(ka, 'P01-ROOF.glb')); ac = AV[AF].mean(1); d, j = cKDTree(ac).query(cen)
     corner = np.array([np.abs(np.sort(AV[AF[jj]], axis=0) - np.sort(t, axis=0)).max() for jj, t in zip(j, TR)])
     # the kit after, every GLB
-    P_, F_, off = [], [], 0
+    P_, F_, off = [], [], 0; fr = {}; nfc = 0
     for f in sorted(os.listdir(ka)):
         if f.startswith('P01-') and f.endswith('.glb'):
-            V, F = load(os.path.join(ka, f)); P_.append(V); F_.append(F + off); off += len(V)
+            V, F = load(os.path.join(ka, f)); P_.append(V); F_.append(F + off); off += len(V); fr[f[:-4]] = (nfc, nfc + len(F)); nfc += len(F)
     P, F = np.vstack(P_), np.vstack(F_); B = BVHTree.FromPolygons([tuple(p) for p in P], F.tolist())
     k = np.array([[1, 0, 0], [0, 1, 0], [0, 0, 1], [.5, .5, 0], [0, .5, .5], [.5, 0, .5]], float)
     S = np.concatenate([cen[:, None], 0.85 * np.einsum('kc,ncd->nkd', k, TR) + 0.15 * cen[:, None]], 1)   # n x 7 x 3
@@ -133,12 +137,26 @@ def main():
         (x0, y0), (x1, y1), (x2, y2) = [plate_px(q) for q in t3]; return 0.5 * abs((x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0))
     px_area['plate_camera'] = plate_area
     test('plate_camera', C, inplate)
+    CAMS = {s['id']: T.camera(s['pos'], s['at']) for s in shots}; r0 = fr['P01-ROOF'][0]
+    FN = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])   # each face's normal, from its winding
+    def pix(v, i):
+        """Every pixel of view v whose centre is in triangle i's screen box (1 px margin): what a ray through it meets first."""
+        if v not in CAMS: return {'pixels_in_its_screen_box': None}
+        cam = CAMS[v]; sx, sy, _ = T.screen(cam, TR[i])
+        x0, x1 = max(int(np.floor(sx.min())) - 1, 0), min(int(np.ceil(sx.max())) + 1, T.W - 1); y0, y1 = max(int(np.floor(sy.min())) - 1, 0), min(int(np.ceil(sy.max())) + 1, T.H - 1)
+        qx, qy = np.meshgrid(np.arange(x0, x1 + 1), np.arange(y0, y1 + 1)); D = T.rays(cam, qx.ravel(), qy.ravel()); o = np.asarray(cam['pos'], float)
+        its = back_roof = 0
+        for d in D:
+            h = B.ray_cast(Vector(o + d * (T.NEAR / max(float(d @ cam['f']), 1e-6))), Vector(d), 200.0)
+            if h[0] is None: continue
+            fi = int(h[2]); its += int(fi == r0 + int(j[i])); back_roof += int(fr['P01-ROOF'][0] <= fi < fr['P01-ROOF'][1] and float(FN[fi] @ d) > 0)
+        return {'pixels_in_its_screen_box': int(len(D)), 'pixels_whose_first_surface_is_it': its, 'pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind': back_roof}
     behind_detail = [{'view': v, 'centroid_x_y_z': np.round(cen[i], 2).tolist(), 'area_cm2': round(float(np.linalg.norm(np.cross(TR[i][1] - TR[i][0], TR[i][2] - TR[i][0])) / 2 * 1e4), 2),
-                      'area_on_screen_px': round(float(px_area[v](TR[i])), 3), 'screen_px': '344 x 192' if v == 'plate_camera' else '1280 x 720'}
+                      'area_on_screen_px': round(float(px_area[v](TR[i])), 3), 'screen_px': '344 x 192' if v == 'plate_camera' else '1280 x 720', **pix(v, i)}
                      for v, s_ in sorted(behind.items()) for i in sorted(s_) if nf <= i < nf + nt]
     TO = lambda i: nf <= i < nf + nt; AG = lambda i: i >= nf + nt
     behind_ag = [{'view': v, 'centroid_x_y_z': np.round(cen[i], 2).tolist(), 'area_cm2': round(float(np.linalg.norm(np.cross(TR[i][1] - TR[i][0], TR[i][2] - TR[i][0])) / 2 * 1e4), 2),
-                  'area_on_screen_px': round(float(px_area[v](TR[i])), 3), 'screen_px': '344 x 192' if v == 'plate_camera' else '1280 x 720'}
+                  'area_on_screen_px': round(float(px_area[v](TR[i])), 3), 'screen_px': '344 x 192' if v == 'plate_camera' else '1280 x 720', **pix(v, i)}
                  for v, s_ in sorted(behind.items()) for i in sorted(s_) if AG(i)]
     rep = {'what': __doc__.split('\n    python3')[0].strip(), 'wall': wall, 'fade': brep.get('fade'), 'folded_triangles': nf, 'area_m2': round(float(AREA.sum()), 4),
            'per_triangle_area_cm2_before_after': [[round(float(x_) * 1e4, 2), round(float(y_) * 1e4, 2)] for x_, y_ in zip(a0, a1)],

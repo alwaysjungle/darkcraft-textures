@@ -1,0 +1,192 @@
+{
+ "capture_test_gives_the_packed_mask": {
+  "before": true,
+  "after": true
+ },
+ "background_px_before_after": [
+  151094,
+  151101
+ ],
+ "new_px": [
+  {
+   "x": 900,
+   "y": 215,
+   "rgb_before": [
+    214,
+    13,
+    199
+   ],
+   "rgb_after": [
+    215,
+    15,
+    201
+   ],
+   "neighbours_not_magenta_mean_rgb_before": [
+    103.7,
+    46.3,
+    48.0
+   ],
+   "neighbours_not_magenta_mean_rgb_after": [
+    106.0,
+    50.7,
+    52.7
+   ]
+  },
+  {
+   "x": 900,
+   "y": 216,
+   "rgb_before": [
+    214,
+    13,
+    199
+   ],
+   "rgb_after": [
+    215,
+    15,
+    201
+   ],
+   "neighbours_not_magenta_mean_rgb_before": [
+    100.5,
+    47.8,
+    43.8
+   ],
+   "neighbours_not_magenta_mean_rgb_after": [
+    103.2,
+    52.0,
+    48.2
+   ]
+  },
+  {
+   "x": 899,
+   "y": 218,
+   "rgb_before": [
+    215,
+    14,
+    200
+   ],
+   "rgb_after": [
+    215,
+    15,
+    201
+   ],
+   "neighbours_not_magenta_mean_rgb_before": [
+    104.7,
+    47.7,
+    49.0
+   ],
+   "neighbours_not_magenta_mean_rgb_after": [
+    107.7,
+    51.7,
+    53.7
+   ]
+  },
+  {
+   "x": 899,
+   "y": 219,
+   "rgb_before": [
+    215,
+    14,
+    200
+   ],
+   "rgb_after": [
+    215,
+    15,
+    201
+   ],
+   "neighbours_not_magenta_mean_rgb_before": [
+    101.8,
+    49.0,
+    44.5
+   ],
+   "neighbours_not_magenta_mean_rgb_after": [
+    104.2,
+    52.2,
+    48.8
+   ]
+  },
+  {
+   "x": 898,
+   "y": 222,
+   "rgb_before": [
+    215,
+    14,
+    200
+   ],
+   "rgb_after": [
+    215,
+    15,
+    201
+   ],
+   "neighbours_not_magenta_mean_rgb_before": [
+    102.5,
+    50.2,
+    45.5
+   ],
+   "neighbours_not_magenta_mean_rgb_after": [
+    104.2,
+    52.8,
+    48.8
+   ]
+  },
+  {
+   "x": 832,
+   "y": 330,
+   "rgb_before": [
+    213,
+    12,
+    199
+   ],
+   "rgb_after": [
+    215,
+    15,
+    201
+   ],
+   "neighbours_not_magenta_mean_rgb_before": [
+    105.5,
+    42.8,
+    56.5
+   ],
+   "neighbours_not_magenta_mean_rgb_after": [
+    112.2,
+    49.8,
+    63.2
+   ]
+  },
+  {
+   "x": 830,
+   "y": 332,
+   "rgb_before": [
+    213,
+    12,
+    199
+   ],
+   "rgb_after": [
+    215,
+    15,
+    201
+   ],
+   "neighbours_not_magenta_mean_rgb_before": [
+    106.2,
+    42.8,
+    57.2
+   ],
+   "neighbours_not_magenta_mean_rgb_after": [
+    113.8,
+    50.8,
+    64.2
+   ]
+  }
+ ],
+ "gone_px": 0,
+ "frame": {
+  "largest_difference": 11,
+  "px_over_8": 11,
+  "px_over_24": 0,
+  "box_over_8_x0_y0_x1_y1": [
+   411,
+   222,
+   833,
+   463
+  ]
+ }
+}

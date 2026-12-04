@@ -1,0 +1,7 @@
+P01-W {"before": {"corners": 287844, "angle_deg_p50_p90_p99": [13.47, 50.66, 92.64], "share_over_60_deg": 0.06693, "share_over_90_deg": 0.01193}, "after": {"corners": 287844, "angle_deg_p50_p90_p99": [14.51, 50.5, 93.45], "share_over_60_deg": 0.06353, "share_over_90_deg": 0.012048}, "normals_before_drawn_on_the_shape_after": {"corners": 287844, "angle_deg_p50_p90_p99": [14.9, 50.37, 93.49], "share_over_60_deg": 0.06284, "share_over_90_deg": 0.012062}}
+P01-ROOF {"before": {"corners": 283986, "angle_deg_p50_p90_p99": [7.77, 33.62, 71.38], "share_over_60_deg": 0.02166, "share_over_90_deg": 0.002669}, "after": {"corners": 283986, "angle_deg_p50_p90_p99": [7.95, 33.97, 73.69], "share_over_60_deg": 0.02387, "share_over_90_deg": 0.003307}}
+[memcap] peak 120 MB of 4000 MB
+
+real	0m1.034s
+user	0m0.480s
+sys	0m0.124s

@@ -1,0 +1,8 @@
+== before_clay 22:08:47
+clay: 66 materials grey, a raking light on the camera
+shots 50 in 320 s; errors [ 'Failed to load resource: net::ERR_FAILED' ]
+[memcap] peak 5750 MB of 9000 MB
+54
+CAPDONE 22:14:07
+kit = step_007/kit_sha1_after.txt at 22:08:47
+kit = step_007/kit_sha1_after.txt at 22:14:07

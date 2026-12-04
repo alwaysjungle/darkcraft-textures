@@ -1,0 +1,8 @@
+against_step_4 : pinhole count changed in 9 views [{'view': 'X043', 'before': 0, 'after': 1}, {'view': 'X086', 'before': 3, 'after': 0}, {'view': 'X098', 'before': 1, 'after': 0}, {'view': 'X109', 'before': 1, 'after': 0}, {'view': 'X123', 'before': 0, 'after': 1}, {'view': 'X142', 'before': 1, 'after': 0}, {'view': 'X143', 'before': 0, 'after': 1}, {'view': 'X162', 'before': 0, 'after': 1}, {'view': 'X174', 'before': 1, 'after': 3}] | magenta changed in 90 views, by [-66244, 5047]
+against_step_7 : pinhole count changed in 6 views [{'view': 'X086', 'before': 3, 'after': 0}, {'view': 'X098', 'before': 1, 'after': 0}, {'view': 'X109', 'before': 1, 'after': 0}, {'view': 'X123', 'before': 0, 'after': 1}, {'view': 'X143', 'before': 0, 'after': 1}, {'view': 'X162', 'before': 0, 'after': 1}] | magenta changed in 44 views, by [-15392, 11]
+now {'pinholes': 100, 'pinholes_through_a_piece': 0, 'pinholes_at_a_surface_edge': 1, 'pinholes_back_faces_only': 0, 'pinholes_between_pieces': 99, 'magenta_px': 2207048, 'through': 0}
+[memcap] peak 1 MB of 2000 MB
+
+real	0m0.525s
+user	0m0.045s
+sys	0m0.016s

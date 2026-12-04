@@ -1,0 +1,51 @@
+{
+ "before": {
+  "rows_open": 9,
+  "open_rows_y_m": [
+   15.875,
+   17.875
+  ],
+  "open_band_m_min_max": [
+   0.28,
+   3.39
+  ],
+  "their_wall_top_m_min_max": [
+   3.31,
+   6.45
+  ],
+  "their_roof_underside_m_min_max": [
+   6.7,
+   6.73
+  ],
+  "their_pieces": [
+   "P01-NW"
+  ]
+ },
+ "after": {
+  "rows_open": 4,
+  "open_rows_y_m": [
+   15.875,
+   16.625
+  ],
+  "open_band_m_min_max": [
+   0.07,
+   1.4
+  ],
+  "their_wall_top_m_min_max": [
+   3.31,
+   4.27
+  ],
+  "their_roof_underside_m_min_max": [
+   4.34,
+   4.71
+  ],
+  "their_pieces": [
+   "P01-NW"
+  ]
+ }
+}
+[memcap] peak 445 MB of 3000 MB
+
+real	0m2.030s
+user	0m1.482s
+sys	0m0.180s

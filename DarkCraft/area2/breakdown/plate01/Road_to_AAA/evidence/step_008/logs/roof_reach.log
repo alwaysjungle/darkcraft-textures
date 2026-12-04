@@ -1,0 +1,6 @@
+{"cell_m": 0.05, "area_x_y_m": [[-3.0, 6.0], [5.0, 20.0]], "cells_roofed_before": 33618, "cells_roofed_after": 32424, "cells_roofed_after_not_before": 0, "their_farthest_from_the_roof_before_m": 0.0, "cells_roofed_before_not_after": 1194, "their_area_m2": 2.99, "westmost_roofed_x_m_by_1_m_band_of_y": {"6_to_7": {"before": 0.38, "after": 0.38}, "7_to_8": {"before": 0.33, "after": 0.48}, "8_to_9": {"before": 0.33, "after": 0.83}, "9_to_10": {"before": 0.28, "after": 0.53}, "10_to_11": {"before": 0.23, "after": 0.53}, "11_to_12": {"before": 0.28, "after": 0.53}, "12_to_13": {"before": 0.23, "after": 0.58}, "13_to_14": {"before": 0.18, "after": 0.58}, "14_to_15": {"before": 0.23, "after": 0.58}, "15_to_16": {"before": 1.03, "after": 1.03}, "16_to_17": {"before": 0.23, "after": 0.28}, "17_to_18": {"before": 0.08, "after": 0.08}, "18_to_19": {"before": 0.08, "after": 0.08}}}
+[memcap] peak 2 MB of 3000 MB
+
+real	0m0.522s
+user	0m0.424s
+sys	0m0.063s

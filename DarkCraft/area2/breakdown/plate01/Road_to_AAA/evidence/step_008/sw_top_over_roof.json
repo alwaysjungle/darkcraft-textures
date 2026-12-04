@@ -1,0 +1,128 @@
+{
+ "what": "Road step 8: where a wall's top stands above the roof's top, along the bend's south fade over P01-SW.\n\nThe bend over P01-W fades out over P01-SW (y 5.3-8.3; kit.json pieces.P01-ROOF.rim_bent_onto['P01-W']), so the roof there comes down\npart of the way, onto a wall this step did not touch. Seen from outside (V_aerial, aerial_west_edge.jpg), the clay after shows a block\nstanding above the roof's top along its west edge. This finds it. On a 0.1 m plan grid over x -0.5 to 3.0 and y 5.0 to 10.0 m, a\nvertical line at each cell centre is crossed with every triangle of P01-ROOF, P01-SW and P01-W (every primitive at its node\ntransform, in kit space, Z up), in each kit: the roof's highest crossing is its top there, its lowest its underside, and a wall's\nhighest crossing is its top. Reported per kit, for each wall: the cells under the roof (a roof crossing in the line) whose wall top\nstands above the roof's top, with their extent, the wall's top there and the roof's top and underside there; and, for the cells\nwhere it does in the kit after, the roof's top there in the kit before.",
+ "grid_m": 0.1,
+ "x_m": [
+  -0.45,
+  2.95
+ ],
+ "y_m": [
+  5.05,
+  9.95
+ ],
+ "before": {
+  "P01-SW": {
+   "cells_under_the_roof_whose_wall_top_stands_above_the_roofs_top": 334,
+   "x_m": [
+    0.45,
+    1.25
+   ],
+   "y_m": [
+    5.05,
+    9.75
+   ],
+   "wall_top_m": [
+    7.01,
+    7.56
+   ],
+   "roof_top_m": [
+    6.6,
+    7.48
+   ],
+   "roof_underside_m": [
+    6.57,
+    6.66
+   ],
+   "wall_top_over_the_roofs_top_m_max": 0.92
+  },
+  "P01-W": {
+   "cells_under_the_roof_whose_wall_top_stands_above_the_roofs_top": 137,
+   "x_m": [
+    0.45,
+    1.15
+   ],
+   "y_m": [
+    8.15,
+    9.95
+   ],
+   "wall_top_m": [
+    7.47,
+    7.51
+   ],
+   "roof_top_m": [
+    6.67,
+    7.5
+   ],
+   "roof_underside_m": [
+    6.6,
+    6.66
+   ],
+   "wall_top_over_the_roofs_top_m_max": 0.8
+  }
+ },
+ "after": {
+  "P01-SW": {
+   "cells_under_the_roof_whose_wall_top_stands_above_the_roofs_top": 628,
+   "x_m": [
+    0.45,
+    2.15
+   ],
+   "y_m": [
+    5.05,
+    9.85
+   ],
+   "wall_top_m": [
+    6.56,
+    7.56
+   ],
+   "roof_top_m": [
+    3.98,
+    7.47
+   ],
+   "roof_underside_m": [
+    3.98,
+    6.64
+   ],
+   "wall_top_over_the_roofs_top_m_max": 3.44,
+   "the_same_cells_roof_top_before_m": [
+    6.6,
+    7.64
+   ],
+   "the_same_cells_wall_top_before_m": [
+    6.56,
+    7.56
+   ]
+  },
+  "P01-W": {
+   "cells_under_the_roof_whose_wall_top_stands_above_the_roofs_top": 102,
+   "x_m": [
+    0.55,
+    1.75
+   ],
+   "y_m": [
+    8.15,
+    9.95
+   ],
+   "wall_top_m": [
+    5.33,
+    5.39
+   ],
+   "roof_top_m": [
+    3.97,
+    5.37
+   ],
+   "roof_underside_m": [
+    3.95,
+    5.12
+   ],
+   "wall_top_over_the_roofs_top_m_max": 1.36,
+   "the_same_cells_roof_top_before_m": [
+    6.92,
+    7.64
+   ],
+   "the_same_cells_wall_top_before_m": [
+    7.48,
+    7.55
+   ]
+  }
+ }
+}

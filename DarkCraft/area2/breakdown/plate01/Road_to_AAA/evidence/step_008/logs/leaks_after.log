@@ -1,0 +1,153 @@
+22:57:13 | INFO: Data are loaded, start creating Blender stuff
+22:57:13 | INFO: Blender create Mesh node P01-C
+22:57:14 | INFO: glTF import finished in 0.15s
+22:57:14 | INFO: Data are loaded, start creating Blender stuff
+22:57:14 | INFO: Blender create Mesh node P01-E
+22:57:14 | INFO: glTF import finished in 0.15s
+22:57:14 | INFO: Data are loaded, start creating Blender stuff
+22:57:14 | INFO: Blender create Mesh node P01-FLOOR
+22:57:14 | INFO: glTF import finished in 0.14s
+22:57:14 | INFO: Data are loaded, start creating Blender stuff
+22:57:14 | INFO: Blender create Mesh node P01-N
+22:57:14 | INFO: glTF import finished in 0.15s
+22:57:15 | INFO: Data are loaded, start creating Blender stuff
+22:57:15 | INFO: Blender create Mesh node P01-NE
+22:57:15 | INFO: glTF import finished in 0.15s
+22:57:15 | INFO: Data are loaded, start creating Blender stuff
+22:57:15 | INFO: Blender create Mesh node P01-NW
+22:57:15 | INFO: glTF import finished in 0.15s
+22:57:15 | INFO: Data are loaded, start creating Blender stuff
+22:57:15 | INFO: Blender create Mesh node P01-ROOF
+22:57:15 | INFO: glTF import finished in 0.15s
+22:57:16 | INFO: Data are loaded, start creating Blender stuff
+22:57:16 | INFO: Blender create Mesh node P01-S
+22:57:16 | INFO: glTF import finished in 0.17s
+22:57:16 | INFO: Data are loaded, start creating Blender stuff
+22:57:16 | INFO: Blender create Mesh node P01-SE
+22:57:16 | INFO: glTF import finished in 0.16s
+22:57:17 | INFO: Data are loaded, start creating Blender stuff
+22:57:17 | INFO: Blender create Mesh node P01-SW
+22:57:17 | INFO: glTF import finished in 0.18s
+22:57:17 | INFO: Data are loaded, start creating Blender stuff
+22:57:17 | INFO: Blender create Mesh node P01-W
+22:57:17 | INFO: glTF import finished in 0.16s
+22:57:19 | INFO: Data are loaded, start creating Blender stuff
+22:57:19 | INFO: Blender create Mesh node Cylinder
+22:57:19 | INFO: Blender create Mesh node Cylinder.001
+22:57:19 | INFO: Blender create Mesh node Cylinder.002
+22:57:19 | INFO: Blender create Mesh node Cylinder.003
+22:57:19 | INFO: Blender create Mesh node Sphere
+22:57:19 | INFO: Blender create Mesh node Sphere.001
+22:57:19 | INFO: Blender create Mesh node Sphere.002
+22:57:19 | INFO: Blender create Mesh node Sphere.003
+22:57:19 | INFO: Blender create Mesh node Cylinder.004
+22:57:19 | INFO: Blender create Mesh node Cylinder.005
+22:57:19 | INFO: Blender create Mesh node Cylinder.006
+22:57:19 | INFO: Blender create Mesh node Cylinder.007
+22:57:19 | INFO: Blender create Mesh node Sphere.004
+22:57:19 | INFO: Blender create Mesh node Sphere.005
+22:57:19 | INFO: Blender create Mesh node Sphere.006
+22:57:19 | INFO: Blender create Mesh node Sphere.007
+22:57:19 | INFO: Blender create Mesh node Cylinder.008
+22:57:19 | INFO: Blender create Mesh node Cylinder.009
+22:57:19 | INFO: Blender create Mesh node Cylinder.010
+22:57:19 | INFO: Blender create Mesh node Cylinder.011
+22:57:19 | INFO: Blender create Mesh node Sphere.008
+22:57:19 | INFO: Blender create Mesh node Sphere.009
+22:57:19 | INFO: Blender create Mesh node Sphere.010
+22:57:19 | INFO: Blender create Mesh node Sphere.011
+22:57:19 | INFO: Blender create Mesh node tripo_mesh_9d425f0d-5f66-4302-9577-3dc2e7edb190
+22:57:19 | INFO: Blender create Mesh node Cylinder.012
+22:57:19 | INFO: Blender create Mesh node Cylinder.013
+22:57:19 | INFO: Blender create Mesh node Cylinder.014
+22:57:19 | INFO: Blender create Mesh node Cylinder.015
+22:57:19 | INFO: Blender create Mesh node Cylinder.016
+22:57:19 | INFO: Blender create Mesh node Cylinder.017
+22:57:19 | INFO: Blender create Mesh node Cylinder.018
+22:57:19 | INFO: Blender create Mesh node Cylinder.019
+22:57:19 | INFO: Blender create Mesh node Cylinder.020
+22:57:19 | INFO: Blender create Mesh node Cylinder.021
+22:57:19 | INFO: Blender create Mesh node R1 hanging roots (traced strands)
+22:57:19 | INFO: Blender create Mesh node Cylinder.022
+22:57:19 | INFO: Blender create Mesh node Cylinder.023
+22:57:19 | INFO: Blender create Mesh node Cylinder.024
+22:57:19 | INFO: Blender create Mesh node Cylinder.025
+22:57:19 | INFO: Blender create Mesh node Cylinder.026
+22:57:19 | INFO: Blender create Mesh node Cylinder.027
+22:57:19 | INFO: Blender create Mesh node Cylinder.028
+22:57:19 | INFO: Blender create Mesh node Cylinder.029
+22:57:19 | INFO: Blender create Mesh node Cylinder.030
+22:57:19 | INFO: Blender create Mesh node Cylinder.031
+22:57:19 | INFO: Blender create Mesh node Cylinder.032
+22:57:19 | INFO: Blender create Mesh node Cylinder.033
+22:57:19 | INFO: Blender create Mesh node Cylinder.034
+22:57:19 | INFO: Blender create Mesh node Cylinder.035
+22:57:19 | INFO: Blender create Mesh node Cylinder.036
+22:57:19 | INFO: Blender create Mesh node Cylinder.037
+22:57:19 | INFO: Blender create Mesh node Cylinder.038
+22:57:19 | INFO: Blender create Mesh node Cylinder.039
+22:57:19 | INFO: Blender create Mesh node Cylinder.040
+22:57:19 | INFO: Blender create Mesh node Cylinder.041
+22:57:19 | INFO: Blender create Mesh node Cylinder.042
+22:57:19 | INFO: Blender create Mesh node Cylinder.043
+22:57:19 | INFO: Blender create Mesh node Cylinder.044
+22:57:19 | INFO: Blender create Mesh node Cylinder.045
+22:57:19 | INFO: Blender create Mesh node Cylinder.046
+22:57:19 | INFO: Blender create Mesh node Cylinder.047
+22:57:19 | INFO: Blender create Mesh node Cylinder.048
+22:57:19 | INFO: Blender create Mesh node Cylinder.049
+22:57:19 | INFO: Blender create Mesh node Cube
+22:57:19 | INFO: Blender create Mesh node Cube.001
+22:57:19 | INFO: glTF import finished in 0.15s
+[leaks] origins 116 | wall gaps 54 rays in 3 spots | roof gaps 261 rays in 57 spots
+  wall {'at_m': [2.4, 16.2], 'rays': 27, 'heights_m': [4.51, 4.52, 4.53, 4.54, 4.55, 4.56, 4.59]}
+  wall {'at_m': [2.6, 15.8], 'rays': 20, 'heights_m': [4.51, 4.53, 4.54, 4.55, 4.56, 4.57, 4.62, 4.66, 4.68]}
+  wall {'at_m': [3.2, 15.3], 'rays': 7, 'heights_m': [4.51, 4.53, 4.54, 4.57]}
+  roof {'at_m': [19.7, 15.4], 'rays': 33, 'kind': ['over a wall top', 'through the roof']}
+  roof {'at_m': [19.7, 14.7], 'rays': 23, 'kind': ['over a wall top', 'through the roof']}
+  roof {'at_m': [20.5, 16.4], 'rays': 16, 'kind': ['over a wall top']}
+  roof {'at_m': [21.4, 18.5], 'rays': 15, 'kind': ['over a wall top']}
+  roof {'at_m': [21.6, 5.5], 'rays': 11, 'kind': ['over a wall top']}
+  roof {'at_m': [11.6, 11.5], 'rays': 10, 'kind': ['through the roof']}
+  roof {'at_m': [21.4, 17.5], 'rays': 10, 'kind': ['over a wall top']}
+  roof {'at_m': [21.5, 3.5], 'rays': 8, 'kind': ['over a wall top']}
+  roof {'at_m': [21.4, 4.6], 'rays': 7, 'kind': ['over a wall top']}
+  roof {'at_m': [13.4, 12.5], 'rays': 6, 'kind': ['through the roof']}
+  roof {'at_m': [20.7, 4.5], 'rays': 6, 'kind': ['over a wall top']}
+  roof {'at_m': [20.6, 5.5], 'rays': 6, 'kind': ['over a wall top']}
+  rim P01-E {'rim_m': 9.5, 'wall_top_m_p10_p50_p90': [0.04, 4.98, 7.54], 'gap_under_roof_m': 5.0, 'no_roof_above_m': 0.25}
+  rim P01-FLOOR {'rim_m': 7.75, 'wall_top_m_p10_p50_p90': [0.02, 0.03, 0.04], 'gap_under_roof_m': 7.75, 'no_roof_above_m': 0.0}
+  rim P01-N {'rim_m': 5.25, 'wall_top_m_p10_p50_p90': [4.62, 4.63, 4.65], 'gap_under_roof_m': 5.25, 'no_roof_above_m': 0.0}
+  rim P01-NE {'rim_m': 8.5, 'wall_top_m_p10_p50_p90': [1.47, 1.55, 3.41], 'gap_under_roof_m': 8.5, 'no_roof_above_m': 0.0}
+  rim P01-NW {'rim_m': 11.0, 'wall_top_m_p10_p50_p90': [4.31, 7.51, 7.53], 'gap_under_roof_m': 4.25, 'no_roof_above_m': 0.0}
+  rim P01-S {'rim_m': 7.75, 'wall_top_m_p10_p50_p90': [4.88, 4.91, 4.92], 'gap_under_roof_m': 3.0, 'no_roof_above_m': 0.0}
+  rim P01-SE {'rim_m': 2.25, 'wall_top_m_p10_p50_p90': [0.1, 1.75, 1.82], 'gap_under_roof_m': 2.25, 'no_roof_above_m': 0.0}
+  rim P01-SW {'rim_m': 14.5, 'wall_top_m_p10_p50_p90': [0.21, 2.02, 6.42], 'gap_under_roof_m': 13.75, 'no_roof_above_m': 0.0}
+  rim P01-W {'rim_m': 10.0, 'wall_top_m_p10_p50_p90': [1.88, 4.32, 5.39], 'gap_under_roof_m': 9.75, 'no_roof_above_m': 0.0}
+  rays out P01-E {'level_rays_out': 0, 'upward_rays_out': 86}
+  rays out P01-FLOOR {'level_rays_out': 0, 'upward_rays_out': 57}
+  rays out P01-NE {'level_rays_out': 0, 'upward_rays_out': 19}
+  rays out P01-NW {'level_rays_out': 30, 'upward_rays_out': 1}
+  rays out P01-ROOF {'level_rays_out': 0, 'upward_rays_out': 73}
+  rays out P01-SE {'level_rays_out': 0, 'upward_rays_out': 19}
+  rays out P01-SW {'level_rays_out': 0, 'upward_rays_out': 4}
+  rays out P01-W {'level_rays_out': 24, 'upward_rays_out': 2}
+  seal P01-E {'inner_wall_cells': 44, 'no_roof_over_the_wall': 0.386, 'meets_within_0_25m': 0.114, 'gap_m_p10_p50_p90': [0.13, 2.14, 3.07], 'wall_top_m_p10_p50_p90': [4.4, 6.71, 7.53]}
+  seal P01-N {'inner_wall_cells': 30, 'no_roof_over_the_wall': 0.0, 'meets_within_0_25m': 0.767, 'gap_m_p10_p50_p90': [-1.01, -0.05, 0.62], 'wall_top_m_p10_p50_p90': [3.77, 4.23, 4.63]}
+  seal P01-NE {'inner_wall_cells': 53, 'no_roof_over_the_wall': 0.472, 'meets_within_0_25m': 0.434, 'gap_m_p10_p50_p90': [-1.4, -0.6, 0.57], 'wall_top_m_p10_p50_p90': [4.59, 6.69, 7.16]}
+  seal P01-NW {'inner_wall_cells': 92, 'no_roof_over_the_wall': 0.174, 'meets_within_0_25m': 0.457, 'gap_m_p10_p50_p90': [-1.42, 0.15, 2.71], 'wall_top_m_p10_p50_p90': [4.11, 6.99, 7.52]}
+  seal P01-S {'inner_wall_cells': 90, 'no_roof_over_the_wall': 0.1, 'meets_within_0_25m': 0.267, 'gap_m_p10_p50_p90': [-0.53, 2.24, 2.58], 'wall_top_m_p10_p50_p90': [4.59, 4.87, 4.91]}
+  seal P01-SE {'inner_wall_cells': 1, 'no_roof_over_the_wall': 0.0, 'meets_within_0_25m': 0.0, 'gap_m_p10_p50_p90': [3.44, 3.44, 3.44], 'wall_top_m_p10_p50_p90': [3.45, 3.45, 3.45]}
+  seal P01-SW {'inner_wall_cells': 43, 'no_roof_over_the_wall': 0.163, 'meets_within_0_25m': 0.419, 'gap_m_p10_p50_p90': [-0.75, 0.26, 2.55], 'wall_top_m_p10_p50_p90': [4.2, 6.59, 7.48]}
+  seal P01-W {'inner_wall_cells': 27, 'no_roof_over_the_wall': 0.074, 'meets_within_0_25m': 0.407, 'gap_m_p10_p50_p90': [-1.43, 0.28, 3.12], 'wall_top_m_p10_p50_p90': [3.19, 5.06, 5.33]}
+  roof seal {"what": "at the inner face of every wall (grid 0.25 m): does the roof come down to the wall top? gap = roof underside minus wall top", "inner_wall_cells": 380, "meets_within_0_25m": 0.384, "meets_full_height_walls": 0.488, "no_roof_over_the_wall": 0.2, "gap_m_p10_p50_p90": [-0.99, 0.29, 2.6], "wall_top_m_p10_p50_p90": [4.12, 5.11, 7.49], "roof_underside_over_the_floor_m_p5_p50": [6.35, 6.95], "floor_without_roof_m2": 24.9, "sky_hole_m2": 17.3, "underside_tilt_at_the_walls_deg": 2.4, "underside_slope_m_per_m_east_north": [0.023, -0.034], "by_piece": {"P01-E": {"inner_wall_cells": 44, "no_roof_over_the_wall": 0.386, "meets_within_0_25m": 0.114, "gap_m_p10_p50_p90": [0.13, 2.14, 3.07], "wall_top_m_p10_p50_p90": [4.4, 6.71, 7.53]}, "P01-N": {"inner_wall_cells": 30, "no_roof_over_the_wall": 0.0, "meets_within_0_25m": 0.767, "gap_m_p10_p50_p90": [-1.01, -0.05, 0.62], "wall_top_m_p10_p50_p90": [3.77, 4.23, 4.63]}, "P01-NE": {"inner_wall_cells": 53, "no_roof_over_the_wall": 0.472, "meets_within_0_25m": 0.434, "gap_m_p10_p50_p90": [-1.4, -0.6, 0.57], "wall_top_m_p10_p50_p90": [4.59, 6.69, 7.16]}, "P01-NW": {"inner_wall_cells": 92, "no_roof_over_the_wall": 0.174, "meets_within_0_25m": 0.457, "gap_m_p10_p50_p90": [-1.42, 0.15, 2.71], "wall_top_m_p10_p50_p90": [4.11, 6.99, 7.52]}, "P01-S": {"inner_wall_cells": 90, "no_roof_over_the_wall": 0.1, "meets_within_0_25m": 0.267, "gap_m_p10_p50_p90": [-0.53, 2.24, 2.58], "wall_top_m_p10_p50_p90": [4.59, 4.87, 4.91]}, "P01-SE": {"inner_wall_cells": 1, "no_roof_over_the_wall": 0.0, "meets_within_0_25m": 0.0, "gap_m_p10_p50_p90": [3.44, 3.44, 3.44], "wall_top_m_p10_p50_p90": [3.45, 3.45, 3.45]}, "P01-SW": {"inner_wall_cells": 43, "no_roof_over_the_wall": 0.163, "meets_within_0_25m": 0.419, "gap_m_p10_p50_p90": [-0.75, 0.26, 2.55], "wall_top_m_p10_p50_p90": [4.2, 6.59, 7.48]}, "P01-W": {"inner_wall_cells": 27, "no_roof_over_the_wall": 0.074, "meets_within_0_25m": 0.407, "gap_m_p10_p50_p90": [-1.43, 0.28, 3.12], "wall_top_m_p10_p50_p90": [3.19, 5.06, 5.33]}}}
+  contact C1 {'lowest_z': 0.037, 'gap_to_surface_m': 0.002, 'note': 'rests on the kit'}
+  contact C2 {'lowest_z': 0.038, 'gap_to_surface_m': 0.004, 'note': 'rests on the kit'}
+  contact C3 {'lowest_z': 0.031, 'gap_to_surface_m': 0.004, 'note': 'rests on the kit'}
+  contact F1 {'lowest_z': 0.145, 'gap_to_surface_m': 0.004, 'note': 'rests on the kit'}
+  contact F2 {'lowest_z': 0.04, 'gap_to_surface_m': 0.005, 'note': 'rests on the kit'}
+  contact R1 {'lowest_z': 4.783, 'gap_to_surface_m': None, 'note': 'hangs from the sky hole'}
+  contact W1 {'lowest_z': -0.005, 'gap_to_surface_m': -0.014, 'note': 'rests on the kit'}
+  contact doll husk H1 {'lowest_z': 0.041, 'gap_to_surface_m': 0.002, 'note': 'rests on the kit'}
+  contact doll husk H2 {'lowest_z': 0.27, 'gap_to_surface_m': 0.008, 'note': 'rests on the kit'}
+[memcap] peak 1326 MB of 14000 MB

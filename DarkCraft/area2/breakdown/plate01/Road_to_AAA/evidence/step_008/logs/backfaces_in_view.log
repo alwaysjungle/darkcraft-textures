@@ -1,0 +1,20 @@
+kit_before 24 views 869 seen from behind so far
+kit_before 48 views 941 seen from behind so far
+kit_before 72 views 2071 seen from behind so far
+kit_before 96 views 2480 seen from behind so far
+kit_before 120 views 3117 seen from behind so far
+kit_before 144 views 14193 seen from behind so far
+kit 24 views 869 seen from behind so far
+kit 48 views 942 seen from behind so far
+kit 72 views 2043 seen from behind so far
+kit 96 views 2454 seen from behind so far
+kit 120 views 3091 seen from behind so far
+kit 144 views 14170 seen from behind so far
+before {"rays": 33177600, "seen_from_behind": 14193, "P01-ROOF_in_the_bend_box": 0, "by_piece": {"P01-DRESSING": 13849, "P01-SW": 62, "P01-S": 89, "P01-C": 49, "P01-W": 37, "P01-FLOOR": 4, "P01-NW": 73, "P01-SE": 26, "P01-E": 1, "P01-NE": 3}, "what_shows_through_by_piece": {"P01-DRESSING": 11997, "P01-ROOF": 1816, "P01-SW": 65, "P01-S": 89, "P01-C": 49, "P01-W": 37, "P01-FLOOR": 5, "P01-NW": 73, "P01-SE": 26, "P01-E": 1, "P01-NE": 3, "the background": 32}, "views_with_any": 91}
+after {"rays": 33177600, "seen_from_behind": 14170, "P01-ROOF_in_the_bend_box": 0, "by_piece": {"P01-DRESSING": 13849, "P01-SW": 62, "P01-S": 89, "P01-C": 49, "P01-W": 14, "P01-FLOOR": 4, "P01-NW": 73, "P01-SE": 26, "P01-E": 1, "P01-NE": 3}, "what_shows_through_by_piece": {"P01-DRESSING": 11997, "P01-ROOF": 1816, "P01-SW": 65, "P01-S": 89, "P01-C": 49, "P01-W": 14, "P01-FLOOR": 5, "P01-NW": 73, "P01-SE": 26, "P01-E": 1, "P01-NE": 3, "the background": 32}, "views_with_any": 91}
+changed {"C20": [0, 2], "W06N": [4, 5], "W10W": [0, 1], "W14W": [1, 2], "W15W": [2, 3], "W19W": [7, 8], "W20W": [3, 4], "W26W": [1, 2], "P_doll_husk_H2": [5, 6], "W04W": [1, 0], "W16W": [4, 3], "W25W": [3, 2], "W13W": [14, 0], "W13N": [17, 1]}
+[memcap] peak 910 MB of 8000 MB
+
+real	2m20.429s
+user	2m17.375s
+sys	0m3.321s

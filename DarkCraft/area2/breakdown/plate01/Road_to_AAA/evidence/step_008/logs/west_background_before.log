@@ -1,0 +1,173 @@
+{
+ "P01-W": {
+  "px": 38815,
+  "plan_crossing_x_m": [
+   2.38,
+   3.31
+  ],
+  "plan_crossing_y_m": [
+   14.85,
+   15.98
+  ],
+  "plan_crossing_z_m": [
+   2.84,
+   6.34
+  ],
+  "behind_the_plan_line": {
+   "x_1.4": {
+    "rays": 38815,
+    "y_m": [
+     15.66,
+     17.11
+    ],
+    "y_m_p5_p95": [
+     15.73,
+     16.89
+    ],
+    "z_m": [
+     3.17,
+     6.66
+    ],
+    "no_roof_over_them": 0,
+    "under_the_roofs_underside": 38815
+   },
+   "x_1.0": {
+    "rays": 38815,
+    "y_m": [
+     15.67,
+     17.6
+    ],
+    "y_m_p5_p95": [
+     15.74,
+     17.27
+    ],
+    "z_m": [
+     3.21,
+     6.83
+    ],
+    "no_roof_over_them": 15011,
+    "under_the_roofs_underside": 23803
+   },
+   "x_0.6": {
+    "rays": 38815,
+    "y_m": [
+     15.67,
+     18.1
+    ],
+    "y_m_p5_p95": [
+     15.75,
+     17.65
+    ],
+    "z_m": [
+     3.26,
+     7.01
+    ],
+    "no_roof_over_them": 21220,
+    "under_the_roofs_underside": 17595
+   },
+   "x_0.0": {
+    "rays": 38815,
+    "y_m": [
+     15.58,
+     18.86
+    ],
+    "y_m_p5_p95": [
+     15.77,
+     18.2
+    ],
+    "z_m": [
+     3.32,
+     7.28
+    ],
+    "no_roof_over_them": 38815,
+    "under_the_roofs_underside": 0
+   }
+  }
+ },
+ "P01-NW": {
+  "px": 77338,
+  "plan_crossing_x_m": [
+   2.37,
+   3.31
+  ],
+  "plan_crossing_y_m": [
+   15.98,
+   17.8
+  ],
+  "plan_crossing_z_m": [
+   3.29,
+   6.35
+  ],
+  "behind_the_plan_line": {
+   "x_1.4": {
+    "rays": 77338,
+    "y_m": [
+     15.83,
+     17.81
+    ],
+    "y_m_p5_p95": [
+     16.04,
+     17.27
+    ],
+    "z_m": [
+     3.39,
+     6.63
+    ],
+    "no_roof_over_them": 0,
+    "under_the_roofs_underside": 77338
+   },
+   "x_1.0": {
+    "rays": 77338,
+    "y_m": [
+     15.77,
+     17.93
+    ],
+    "y_m_p5_p95": [
+     15.94,
+     17.47
+    ],
+    "z_m": [
+     3.43,
+     6.77
+    ],
+    "no_roof_over_them": 5391,
+    "under_the_roofs_underside": 71947
+   },
+   "x_0.6": {
+    "rays": 77338,
+    "y_m": [
+     15.68,
+     18.17
+    ],
+    "y_m_p5_p95": [
+     15.83,
+     17.73
+    ],
+    "z_m": [
+     3.47,
+     6.95
+    ],
+    "no_roof_over_them": 28146,
+    "under_the_roofs_underside": 49192
+   },
+   "x_0.0": {
+    "rays": 77338,
+    "y_m": [
+     15.42,
+     18.74
+    ],
+    "y_m_p5_p95": [
+     15.66,
+     18.05
+    ],
+    "z_m": [
+     3.53,
+     7.21
+    ],
+    "no_roof_over_them": 77338,
+    "under_the_roofs_underside": 0
+   }
+  }
+ }
+}
+[memcap] peak 1547 MB of 3000 MB

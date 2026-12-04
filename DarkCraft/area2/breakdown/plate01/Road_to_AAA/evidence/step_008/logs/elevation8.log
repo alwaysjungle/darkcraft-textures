@@ -1,0 +1,7 @@
+wall before {'looking': 'west (-x), north on the right', 'covered_m2': 75.16, 'G_h': 2.245, 'G_v': 1.916, 'G_h_over_G_v': 1.172, 'z_top_m': np.float64(7.59)}
+wall after {'looking': 'west (-x), north on the right', 'covered_m2': 53.59, 'G_h': 2.243, 'G_v': 2.517, 'G_h_over_G_v': 0.891, 'z_top_m': np.float64(5.41)}
+[memcap] peak 187 MB of 4000 MB
+
+real	0m10.558s
+user	0m9.938s
+sys	0m0.208s

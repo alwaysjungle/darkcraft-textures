@@ -1,0 +1,151 @@
+C01 {"magenta_px": 0}
+C02 {"magenta_px": 0}
+C03 {"magenta_px": 0}
+C04 {"magenta_px": 0}
+C05 {"magenta_px": 0}
+C06 {"magenta_px": 0}
+C07 {"magenta_px": 0}
+C08 {"magenta_px": 0}
+C09 {"magenta_px": 0}
+C10 {"magenta_px": 5030, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 5030, "outside_by_piece": {"P01-SE": {"px": 5030, "crossing_height_m_min_p50_max": [2.66, 2.9, 3.03]}}}
+C11 {"magenta_px": 0}
+C12 {"magenta_px": 0}
+C13 {"magenta_px": 0}
+C14 {"magenta_px": 0}
+C15 {"magenta_px": 0}
+C16 {"magenta_px": 0}
+C17 {"magenta_px": 0}
+C18 {"magenta_px": 0}
+C19 {"magenta_px": 0}
+C20 {"magenta_px": 0}
+C21 {"magenta_px": 0}
+P_C1 {"magenta_px": 0}
+P_C2 {"magenta_px": 0}
+P_C3 {"magenta_px": 0}
+P_F1 {"magenta_px": 0}
+P_F2 {"magenta_px": 0}
+P_R1 {"magenta_px": 0}
+P_W1 {"magenta_px": 0}
+P_doll_husk_H1 {"magenta_px": 0}
+P_doll_husk_H2 {"magenta_px": 0}
+U1 {"magenta_px": 151101, "hits_a_surface_px": 3, "back_faces_only_px": 0, "sky_px": 151098, "outside_sky_hole_px": 0}
+U2 {"magenta_px": 60539, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 60539, "outside_sky_hole_px": 0}
+U3 {"magenta_px": 42601, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 42601, "outside_by_piece": {"P01-E": {"px": 15826, "crossing_height_m_min_p50_max": [4.75, 5.75, 6.41]}, "P01-FLOOR": {"px": 20620, "crossing_height_m_min_p50_max": [4.53, 5.07, 5.89]}, "P01-NE": {"px": 5939, "crossing_height_m_min_p50_max": [4.87, 5.34, 5.61]}, "P01-ROOF": {"px": 216, "crossing_height_m_min_p50_max": [7.04, 8.19, 8.4]}}}
+U4 {"magenta_px": 22791, "hits_a_surface_px": 16, "back_faces_only_px": 0, "sky_px": 22775, "outside_sky_hole_px": 0}
+U5 {"magenta_px": 73550, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 731, "outside_sky_hole_px": 72819, "outside_by_piece": {"P01-FLOOR": {"px": 1361, "crossing_height_m_min_p50_max": [3.18, 3.25, 3.37]}, "P01-SE": {"px": 71458, "crossing_height_m_min_p50_max": [2.71, 3.22, 3.86]}}}
+U6 {"magenta_px": 37964, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 37697, "outside_sky_hole_px": 267, "outside_by_piece": {"P01-E": {"px": 263, "crossing_height_m_min_p50_max": [6.25, 6.42, 6.49]}, "P01-ROOF": {"px": 4, "crossing_height_m_min_p50_max": [6.46, 6.47, 6.47]}}}
+W01E {"magenta_px": 312, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 312, "outside_by_piece": {"P01-E": {"px": 312, "crossing_height_m_min_p50_max": [6.17, 6.31, 6.55]}}}
+W01N {"magenta_px": 0}
+W01S {"magenta_px": 0}
+W01W {"magenta_px": 0}
+W02E {"magenta_px": 0}
+W02N {"magenta_px": 0}
+W02S {"magenta_px": 0}
+W02W {"magenta_px": 0}
+W03E {"magenta_px": 241, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 241, "outside_by_piece": {"P01-E": {"px": 241, "crossing_height_m_min_p50_max": [6.14, 6.29, 6.44]}}}
+W03N {"magenta_px": 0}
+W03S {"magenta_px": 0}
+W03W {"magenta_px": 0}
+W04E {"magenta_px": 783, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 783, "outside_by_piece": {"P01-E": {"px": 783, "crossing_height_m_min_p50_max": [5.95, 6.19, 6.5]}}}
+W04N {"magenta_px": 0}
+W04S {"magenta_px": 0}
+W04W {"magenta_px": 0}
+W05E {"magenta_px": 2227, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 2227, "outside_by_piece": {"P01-E": {"px": 2227, "crossing_height_m_min_p50_max": [5.73, 6.1, 6.7]}}}
+W05N {"magenta_px": 1037, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 1037, "outside_by_piece": {"P01-E": {"px": 1037, "crossing_height_m_min_p50_max": [5.73, 5.96, 6.37]}}}
+W05S {"magenta_px": 0}
+W05W {"magenta_px": 0}
+W06E {"magenta_px": 0}
+W06N {"magenta_px": 1, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 1, "outside_by_piece": {"P01-E": {"px": 1, "crossing_height_m_min_p50_max": [5.27, 5.27, 5.27]}}}
+W06S {"magenta_px": 0}
+W06W {"magenta_px": 0}
+W07E {"magenta_px": 0}
+W07N {"magenta_px": 3136, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 3136, "outside_by_piece": {"P01-E": {"px": 1805, "crossing_height_m_min_p50_max": [4.8, 5.24, 6.21]}, "P01-FLOOR": {"px": 1331, "crossing_height_m_min_p50_max": [4.8, 5.47, 6.13]}}}
+W07S {"magenta_px": 0}
+W07W {"magenta_px": 0}
+W08E {"magenta_px": 0}
+W08N {"magenta_px": 12, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 12, "outside_by_piece": {"P01-FLOOR": {"px": 12, "crossing_height_m_min_p50_max": [2.31, 2.32, 2.34]}}}
+W08S {"magenta_px": 0}
+W08W {"magenta_px": 0}
+W09E {"magenta_px": 590, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 590, "outside_by_piece": {"P01-E": {"px": 586, "crossing_height_m_min_p50_max": [5.97, 6.19, 6.45]}, "P01-FLOOR": {"px": 4, "crossing_height_m_min_p50_max": [6.14, 6.14, 6.15]}}}
+W09N {"magenta_px": 0}
+W09S {"magenta_px": 0}
+W09W {"magenta_px": 0}
+W10E {"magenta_px": 1928, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 1928, "outside_by_piece": {"P01-E": {"px": 1919, "crossing_height_m_min_p50_max": [5.72, 6.03, 6.44]}, "P01-FLOOR": {"px": 9, "crossing_height_m_min_p50_max": [5.95, 5.96, 5.98]}}}
+W10N {"magenta_px": 0}
+W10S {"magenta_px": 0}
+W10W {"magenta_px": 0}
+W11E {"magenta_px": 808, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 808, "outside_by_piece": {"P01-E": {"px": 791, "crossing_height_m_min_p50_max": [5.25, 5.4, 5.64]}, "P01-FLOOR": {"px": 17, "crossing_height_m_min_p50_max": [5.53, 5.55, 5.58]}}}
+W11N {"magenta_px": 56, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 56, "outside_by_piece": {"P01-E": {"px": 42, "crossing_height_m_min_p50_max": [5.47, 5.52, 5.55]}, "P01-FLOOR": {"px": 14, "crossing_height_m_min_p50_max": [5.53, 5.55, 5.58]}}}
+W11S {"magenta_px": 0}
+W11W {"magenta_px": 6, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 6, "outside_by_piece": {"P01-W": {"px": 6, "crossing_height_m_min_p50_max": [3.78, 3.79, 3.81]}}}
+W12E {"magenta_px": 0}
+W12N {"magenta_px": 1176, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 1176, "outside_by_piece": {"P01-E": {"px": 1176, "crossing_height_m_min_p50_max": [4.4, 4.66, 4.88]}}}
+W12S {"magenta_px": 231, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 231, "outside_by_piece": {"P01-SE": {"px": 231, "crossing_height_m_min_p50_max": [3.99, 4.01, 4.05]}}}
+W12W {"magenta_px": 85, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 85, "outside_by_piece": {"P01-W": {"px": 85, "crossing_height_m_min_p50_max": [3.75, 3.92, 4.11]}}}
+W13E {"magenta_px": 837, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 837, "outside_by_piece": {"P01-E": {"px": 162, "crossing_height_m_min_p50_max": [5.26, 5.92, 6.42]}, "P01-FLOOR": {"px": 400, "crossing_height_m_min_p50_max": [5.27, 5.8, 6.32]}, "P01-SE": {"px": 275, "crossing_height_m_min_p50_max": [5.26, 5.65, 6.06]}}}
+W13N {"magenta_px": 0}
+W13S {"magenta_px": 0}
+W13W {"magenta_px": 0}
+W14E {"magenta_px": 2165, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 2165, "outside_by_piece": {"P01-E": {"px": 594, "crossing_height_m_min_p50_max": [5.11, 6.11, 6.41]}, "P01-FLOOR": {"px": 1145, "crossing_height_m_min_p50_max": [5.12, 5.54, 6.25]}, "P01-SE": {"px": 426, "crossing_height_m_min_p50_max": [5.11, 5.48, 5.85]}}}
+W14N {"magenta_px": 0}
+W14S {"magenta_px": 0}
+W14W {"magenta_px": 0}
+W15E {"magenta_px": 6895, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 6895, "outside_by_piece": {"P01-E": {"px": 1976, "crossing_height_m_min_p50_max": [4.92, 5.9, 6.42]}, "P01-FLOOR": {"px": 4200, "crossing_height_m_min_p50_max": [4.87, 5.31, 6.13]}, "P01-SE": {"px": 719, "crossing_height_m_min_p50_max": [4.9, 5.26, 5.62]}}}
+W15N {"magenta_px": 0}
+W15S {"magenta_px": 0}
+W15W {"magenta_px": 359, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 359, "outside_by_piece": {"P01-W": {"px": 359, "crossing_height_m_min_p50_max": [3.32, 3.6, 3.82]}}}
+W16E {"magenta_px": 0}
+W16N {"magenta_px": 0}
+W16S {"magenta_px": 10157, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 10157, "outside_by_piece": {"P01-FLOOR": {"px": 9414, "crossing_height_m_min_p50_max": [3.72, 4.09, 4.56]}, "P01-SE": {"px": 743, "crossing_height_m_min_p50_max": [3.73, 4.29, 4.47]}}}
+W16W {"magenta_px": 519, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 519, "outside_by_piece": {"P01-NW": {"px": 82, "crossing_height_m_min_p50_max": [3.87, 4.04, 4.17]}, "P01-W": {"px": 437, "crossing_height_m_min_p50_max": [3.28, 3.96, 4.29]}}}
+W17E {"magenta_px": 0}
+W17N {"magenta_px": 0}
+W17S {"magenta_px": 7450, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 7450, "outside_by_piece": {"P01-E": {"px": 7450, "crossing_height_m_min_p50_max": [3.0, 3.3, 3.69]}}}
+W17W {"magenta_px": 438, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 438, "outside_by_piece": {"P01-NW": {"px": 101, "crossing_height_m_min_p50_max": [3.85, 4.07, 4.27]}, "P01-W": {"px": 337, "crossing_height_m_min_p50_max": [3.2, 3.98, 4.4]}}}
+W18E {"magenta_px": 2191, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 2191, "outside_by_piece": {"P01-E": {"px": 433, "crossing_height_m_min_p50_max": [5.29, 5.77, 6.38]}, "P01-FLOOR": {"px": 1439, "crossing_height_m_min_p50_max": [5.28, 5.7, 6.33]}, "P01-SE": {"px": 319, "crossing_height_m_min_p50_max": [5.28, 5.7, 6.14]}}}
+W18N {"magenta_px": 0}
+W18S {"magenta_px": 0}
+W18W {"magenta_px": 0}
+W19E {"magenta_px": 4816, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 4816, "outside_by_piece": {"P01-E": {"px": 989, "crossing_height_m_min_p50_max": [5.16, 5.69, 6.36]}, "P01-FLOOR": {"px": 3336, "crossing_height_m_min_p50_max": [5.05, 5.51, 6.31]}, "P01-SE": {"px": 491, "crossing_height_m_min_p50_max": [5.14, 5.56, 5.99]}}}
+W19N {"magenta_px": 0}
+W19S {"magenta_px": 0}
+W19W {"magenta_px": 6885, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 6885, "outside_by_piece": {"P01-NW": {"px": 1248, "crossing_height_m_min_p50_max": [3.45, 3.65, 3.88]}, "P01-W": {"px": 5637, "crossing_height_m_min_p50_max": [2.77, 3.49, 3.93]}}}
+W20E {"magenta_px": 12633, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 12633, "outside_by_piece": {"P01-E": {"px": 2534, "crossing_height_m_min_p50_max": [4.99, 5.56, 6.33]}, "P01-FLOOR": {"px": 7349, "crossing_height_m_min_p50_max": [4.84, 5.3, 6.26]}, "P01-SE": {"px": 2750, "crossing_height_m_min_p50_max": [4.92, 5.24, 5.76]}}}
+W20N {"magenta_px": 0}
+W20S {"magenta_px": 4333, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 4333, "outside_by_piece": {"P01-FLOOR": {"px": 2612, "crossing_height_m_min_p50_max": [4.85, 5.23, 5.64]}, "P01-SE": {"px": 1721, "crossing_height_m_min_p50_max": [4.92, 5.21, 5.54]}}}
+W20W {"magenta_px": 3221, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 3221, "outside_by_piece": {"P01-NW": {"px": 948, "crossing_height_m_min_p50_max": [3.6, 3.87, 4.19]}, "P01-W": {"px": 2273, "crossing_height_m_min_p50_max": [2.89, 3.72, 4.29]}}}
+W21E {"magenta_px": 8874, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 8874, "outside_by_piece": {"P01-E": {"px": 6349, "crossing_height_m_min_p50_max": [4.52, 5.13, 5.66]}, "P01-FLOOR": {"px": 834, "crossing_height_m_min_p50_max": [5.51, 5.69, 5.89]}, "P01-SE": {"px": 1691, "crossing_height_m_min_p50_max": [4.47, 4.83, 5.22]}}}
+W21N {"magenta_px": 0}
+W21S {"magenta_px": 14802, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 14802, "outside_by_piece": {"P01-E": {"px": 4774, "crossing_height_m_min_p50_max": [4.52, 5.07, 5.38]}, "P01-FLOOR": {"px": 7649, "crossing_height_m_min_p50_max": [4.42, 4.89, 5.4]}, "P01-SE": {"px": 2379, "crossing_height_m_min_p50_max": [4.46, 4.89, 5.28]}}}
+W21W {"magenta_px": 1778, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 1778, "outside_by_piece": {"P01-NW": {"px": 609, "crossing_height_m_min_p50_max": [3.62, 3.96, 4.29]}, "P01-W": {"px": 1169, "crossing_height_m_min_p50_max": [2.94, 3.79, 4.41]}}}
+W22E {"magenta_px": 0}
+W22N {"magenta_px": 0}
+W22S {"magenta_px": 11835, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 11835, "outside_by_piece": {"P01-E": {"px": 9361, "crossing_height_m_min_p50_max": [3.93, 4.62, 5.21]}, "P01-FLOOR": {"px": 1654, "crossing_height_m_min_p50_max": [3.96, 4.33, 4.58]}, "P01-SE": {"px": 820, "crossing_height_m_min_p50_max": [3.93, 4.28, 4.65]}}}
+W22W {"magenta_px": 1116, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 1116, "outside_by_piece": {"P01-NW": {"px": 400, "crossing_height_m_min_p50_max": [3.66, 4.02, 4.37]}, "P01-W": {"px": 716, "crossing_height_m_min_p50_max": [3.01, 3.85, 4.49]}}}
+W23E {"magenta_px": 0}
+W23N {"magenta_px": 0}
+W23S {"magenta_px": 1198, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 1198, "outside_by_piece": {"P01-E": {"px": 1198, "crossing_height_m_min_p50_max": [3.53, 3.8, 4.19]}}}
+W23W {"magenta_px": 764, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 764, "outside_by_piece": {"P01-NW": {"px": 288, "crossing_height_m_min_p50_max": [3.68, 4.07, 4.41]}, "P01-W": {"px": 476, "crossing_height_m_min_p50_max": [3.06, 3.89, 4.54]}}}
+W24E {"magenta_px": 6731, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 6731, "outside_by_piece": {"P01-E": {"px": 1543, "crossing_height_m_min_p50_max": [5.16, 5.69, 6.24]}, "P01-FLOOR": {"px": 3806, "crossing_height_m_min_p50_max": [5.03, 5.43, 6.31]}, "P01-SE": {"px": 1382, "crossing_height_m_min_p50_max": [5.11, 5.41, 5.95]}}}
+W24N {"magenta_px": 0}
+W24S {"magenta_px": 2914, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 2914, "outside_by_piece": {"P01-FLOOR": {"px": 2087, "crossing_height_m_min_p50_max": [5.02, 5.4, 5.88]}, "P01-SE": {"px": 827, "crossing_height_m_min_p50_max": [5.1, 5.37, 5.67]}}}
+W24W {"magenta_px": 868, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 868, "outside_by_piece": {"P01-NW": {"px": 868, "crossing_height_m_min_p50_max": [3.36, 3.64, 3.82]}}}
+W25E {"magenta_px": 5841, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 5841, "outside_by_piece": {"P01-E": {"px": 3450, "crossing_height_m_min_p50_max": [4.91, 5.49, 6.06]}, "P01-FLOOR": {"px": 1501, "crossing_height_m_min_p50_max": [4.81, 5.36, 6.26]}, "P01-SE": {"px": 890, "crossing_height_m_min_p50_max": [4.85, 5.26, 5.67]}}}
+W25N {"magenta_px": 0}
+W25S {"magenta_px": 9059, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 9059, "outside_by_piece": {"P01-E": {"px": 3736, "crossing_height_m_min_p50_max": [4.9, 5.51, 6.07]}, "P01-FLOOR": {"px": 3982, "crossing_height_m_min_p50_max": [4.81, 5.23, 5.73]}, "P01-SE": {"px": 1341, "crossing_height_m_min_p50_max": [4.85, 5.22, 5.66]}}}
+W25W {"magenta_px": 1477, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 1477, "outside_by_piece": {"P01-NW": {"px": 1477, "crossing_height_m_min_p50_max": [3.48, 3.87, 4.26]}}}
+W26E {"magenta_px": 632, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 632, "outside_by_piece": {"P01-FLOOR": {"px": 545, "crossing_height_m_min_p50_max": [5.71, 5.82, 5.97]}, "P01-NE": {"px": 87, "crossing_height_m_min_p50_max": [5.9, 5.95, 5.98]}}}
+W26N {"magenta_px": 0}
+W26S {"magenta_px": 6956, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 6956, "outside_by_piece": {"P01-E": {"px": 4188, "crossing_height_m_min_p50_max": [4.48, 5.16, 5.72]}, "P01-FLOOR": {"px": 2070, "crossing_height_m_min_p50_max": [4.5, 4.91, 5.32]}, "P01-SE": {"px": 698, "crossing_height_m_min_p50_max": [4.49, 4.94, 5.41]}}}
+W26W {"magenta_px": 1111, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 1111, "outside_by_piece": {"P01-NW": {"px": 1111, "crossing_height_m_min_p50_max": [3.35, 3.95, 4.41]}}}
+W27E {"magenta_px": 0}
+W27N {"magenta_px": 0}
+W27S {"magenta_px": 51, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 51, "outside_by_piece": {"P01-E": {"px": 51, "crossing_height_m_min_p50_max": [3.95, 4.02, 4.19]}}}
+W27W {"magenta_px": 607, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 607, "outside_by_piece": {"P01-NW": {"px": 561, "crossing_height_m_min_p50_max": [3.29, 4.04, 4.52]}, "P01-W": {"px": 46, "crossing_height_m_min_p50_max": [3.29, 3.92, 4.55]}}}
+walking {"views": 108, "views_with_background": 48, "magenta_px": 152142, "hits_a_surface_px": 0, "back_faces_only_px": 0, "sky_px": 0, "outside_sky_hole_px": 152142, "outside_by_piece": {"P01-E": {"px": 59708, "views": ["W01E", "W03E", "W04E", "W05N", "W05E", "W06N", "W07N", "W09E", "W10E", "W11N", "W11E", "W12N", "W13E", "W14E", "W15E", "W17S", "W18E", "W19E", "W20E", "W21E", "W21S", "W22S", "W23S", "W24E", "W25E", "W25S", "W26S", "W27S"]}, "P01-FLOOR": {"px": 55410, "views": ["W07N", "W08N", "W09E", "W10E", "W11N", "W11E", "W13E", "W14E", "W15E", "W16S", "W18E", "W19E", "W20E", "W20S", "W21E", "W21S", "W22S", "W24E", "W24S", "W25E", "W25S", "W26E", "W26S"]}, "P01-NE": {"px": 87, "views": ["W26E"]}, "P01-NW": {"px": 7693, "views": ["W16W", "W17W", "W19W", "W20W", "W21W", "W22W", "W23W", "W24W", "W25W", "W26W", "W27W"]}, "P01-SE": {"px": 17703, "views": ["W12S", "W13E", "W14E", "W15E", "W16S", "W18E", "W19E", "W20E", "W20S", "W21E", "W21S", "W22S", "W24E", "W24S", "W25E", "W25S", "W26S"]}, "P01-W": {"px": 11541, "views": ["W11W", "W12W", "W15W", "W16W", "W17W", "W19W", "W20W", "W21W", "W22W", "W23W", "W27W"]}}}
+other {"views": 36, "views_with_background": 7, "magenta_px": 393576, "hits_a_surface_px": 19, "back_faces_only_px": 0, "sky_px": 272840, "outside_sky_hole_px": 120717, "outside_by_piece": {"P01-E": {"px": 16089, "views": ["U3", "U6"]}, "P01-FLOOR": {"px": 21981, "views": ["U3", "U5"]}, "P01-NE": {"px": 5939, "views": ["U3"]}, "P01-ROOF": {"px": 220, "views": ["U3", "U6"]}, "P01-SE": {"px": 76488, "views": ["C10", "U5"]}}}
+[memcap] peak 1705 MB of 5000 MB
+
+real	0m57.679s
+user	0m50.056s
+sys	0m7.624s

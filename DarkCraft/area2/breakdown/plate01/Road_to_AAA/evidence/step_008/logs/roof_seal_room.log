@@ -1,0 +1,93 @@
+{
+ "no_roof_by_rule_before_after": {
+  "the_leak_test": [
+   76,
+   76
+  ],
+  "floor_inside_the_room_outline": [
+   0,
+   0
+  ],
+  "floor_within_0_5_m_of_the_room_outline": [
+   4,
+   4
+  ],
+  "floor_within_1_0_m_of_the_room_outline": [
+   8,
+   8
+  ]
+ },
+ "inner_cells_by_rule_before_after": {
+  "the_leak_test": [
+   376,
+   380
+  ],
+  "floor_inside_the_room_outline": [
+   131,
+   132
+  ],
+  "floor_within_0_5_m_of_the_room_outline": [
+   223,
+   227
+  ],
+  "floor_within_1_0_m_of_the_room_outline": [
+   269,
+   273
+  ]
+ },
+ "cells_that_lost_their_roof": 0,
+ "their_distance_from_the_room_outline_m_min_max": null,
+ "their_floor_cells_distance_from_the_outline_m_min": null,
+ "their_floor_cells_top_m_min_max": null,
+ "cells_that_gained_a_roof": 0,
+ "floor_without_roof": {
+  "cells_before_after": [
+   394,
+   398
+  ],
+  "m2_before_after": [
+   24.62,
+   24.88
+  ],
+  "the_leak_test_gives_m2_before_after": [
+   24.6,
+   24.9
+  ],
+  "cells_only_after": 4,
+  "cells_only_before": 0,
+  "only_after_x_y_m": [
+   [
+    0.375,
+    0.375
+   ],
+   [
+    13.375,
+    14.125
+   ]
+  ],
+  "only_after_distance_from_the_room_outline_m_min_max": [
+   2.35,
+   2.36
+  ],
+  "only_after_pieces": [
+   "P01-W"
+  ],
+  "only_before_x_y_m": [
+   null,
+   null
+  ],
+  "only_before_distance_from_the_room_outline_m_min_max": null
+ }
+}
+before {"inner_wall_cells": 376, "with_no_roof_over_them": 76, "by_piece_inner_cells_and_with_no_roof": {"P01-E": [44, 17], "P01-N": [30, 0], "P01-NE": [53, 25], "P01-NW": [92, 16], "P01-S": [90, 9], "P01-SE": [1, 0], "P01-SW": [43, 7], "P01-W": [23, 2]}} 
+   room-floor rules {"the_leak_test": 76, "floor_inside_the_room_outline": 0, "floor_within_0_5_m_of_the_room_outline": 4, "floor_within_1_0_m_of_the_room_outline": 8} 
+   cover {"P01-N": {"top_cells_over_3_m": 84, "roof_surface_above_the_top": 76, "roof_only_below_the_top": 8, "no_roof_surface": 0, "no_roof_surface_x_m": null, "no_roof_surface_y_m": null, "no_roof_surface_distance_from_the_room_outline_m_min_max": null}, "P01-S": {"top_cells_over_3_m": 392, "roof_surface_above_the_top": 217, "roof_only_below_the_top": 0, "no_roof_surface": 175, "no_roof_surface_x_m": [8.875, 14.875], "no_roof_surface_y_m": [0.375, 2.875], "no_roof_surface_distance_from_the_room_outline_m_min_max": [-0.4, 2.51]}, "P01-W": {"top_cells_over_3_m": 303, "roof_surface_above_the_top": 235, "roof_only_below_the_top": 57, "no_roof_surface": 11, "no_roof_surface_x_m": [0.625, 1.125], "no_roof_surface_y_m": [14.875, 15.625], "no_roof_surface_distance_from_the_room_outline_m_min_max": [1.3, 2.08]}}
+after {"inner_wall_cells": 380, "with_no_roof_over_them": 76, "by_piece_inner_cells_and_with_no_roof": {"P01-E": [44, 17], "P01-N": [30, 0], "P01-NE": [53, 25], "P01-NW": [92, 16], "P01-S": [90, 9], "P01-SE": [1, 0], "P01-SW": [43, 7], "P01-W": [27, 2]}} 
+   room-floor rules {"the_leak_test": 76, "floor_inside_the_room_outline": 0, "floor_within_0_5_m_of_the_room_outline": 4, "floor_within_1_0_m_of_the_room_outline": 8} 
+   cover {"P01-N": {"top_cells_over_3_m": 84, "roof_surface_above_the_top": 76, "roof_only_below_the_top": 8, "no_roof_surface": 0, "no_roof_surface_x_m": null, "no_roof_surface_y_m": null, "no_roof_surface_distance_from_the_room_outline_m_min_max": null}, "P01-S": {"top_cells_over_3_m": 392, "roof_surface_above_the_top": 217, "roof_only_below_the_top": 0, "no_roof_surface": 175, "no_roof_surface_x_m": [8.875, 14.875], "no_roof_surface_y_m": [0.375, 2.875], "no_roof_surface_distance_from_the_room_outline_m_min_max": [-0.4, 2.51]}, "P01-W": {"top_cells_over_3_m": 250, "roof_surface_above_the_top": 136, "roof_only_below_the_top": 99, "no_roof_surface": 15, "no_roof_surface_x_m": [0.625, 1.375], "no_roof_surface_y_m": [14.875, 15.625], "no_roof_surface_distance_from_the_room_outline_m_min_max": [1.18, 2.08]}}
+wrote /tmp/claude-0/-home-user-darkcraft-textures/8232184d-4148-5bed-b014-1f22b620416c/scratchpad/st/step8/roof_seal_room_v2.png
+[memcap] peak 470 MB of 4000 MB
+
+real	0m3.034s
+user	0m2.483s
+sys	0m0.369s

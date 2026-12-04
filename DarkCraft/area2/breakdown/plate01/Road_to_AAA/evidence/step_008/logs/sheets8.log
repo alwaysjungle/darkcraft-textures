@@ -1,0 +1,6 @@
+{"colour_summary": {"views": 148, "views_over_24_on_1_percent_or_more": ["C17", "C18", "C19", "C20", "P_R1", "P_doll_husk_H2", "V_out", "W02W", "W03N", "W04N", "W04W", "W05N", "W05W", "W06W", "W09N", "W09W", "W10W", "W11W", "W12W", "W13N", "W13S", "W13W", "W14W", "W15W", "W18S", "W19S", "W19W", "W20W", "W21W", "W22W", "W24S", "W24W", "W25S", "W25W", "W26W"], "views_over_24_on_under_0_1_percent": 98}, "clay_summary": {"views": 55, "views_over_24_on_1_percent_or_more": ["C17", "C18", "C19", "C20", "P_R1", "P_doll_husk_H2", "U4", "V_out", "W01N", "W02N", "W02W", "W03N", "W04N", "W04W", "W05N", "W05W", "W06N", "W06W", "W09N", "W09W", "W10N", "W10W", "W11W", "W12W", "W13N", "W13S", "W13W", "W14S", "W14W", "W15W", "W16W", "W17W", "W18S", "W18W", "W19S", "W19W", "W20S", "W20W", "W21W", "W22W", "W23W", "W24S", "W24W", "W25S", "W25W", "W26S", "W26W", "W27W"], "views_over_24_on_under_0_1_percent": 3}}
+[memcap] peak 92 MB of 3000 MB
+
+real	0m9.549s
+user	0m9.260s
+sys	0m0.197s

@@ -1,0 +1,20 @@
+amber fungus cap {'objects': 10, 'gap_mm_before_max': 358.11, 'gap_mm_after_max': 358.11, 'gap_grew_by_mm_max': 0.0, 'gap_shrank_by_mm_max': 0.0, 'touching_before': 3, 'touching_after': 3, 'came_loose': []}
+candle stub {'objects': 12, 'gap_mm_before_max': 5.8, 'gap_mm_after_max': 5.8, 'gap_grew_by_mm_max': 0.0, 'gap_shrank_by_mm_max': 0.0, 'touching_before': 0, 'touching_after': 0, 'came_loose': []}
+clay post {'objects': 2, 'gap_mm_before_max': 0.0, 'gap_mm_after_max': 0.0, 'gap_grew_by_mm_max': 0.0, 'gap_shrank_by_mm_max': 0.0, 'touching_before': 2, 'touching_after': 2, 'came_loose': []}
+on other props: flame {'objects': 12, 'rests_on': 'candle stub', 'contacts': 12, 'gap_mm_before_max': 0.0, 'gap_mm_after_max': 0.0, 'gap_grew_by_mm_max': 0.0, 'touching_before': 12, 'touching_after': 12}
+on other props: brass peg {'objects': 14, 'rests_on': 'clay post', 'contacts': 14, 'gap_mm_before_max': 8.0, 'gap_mm_after_max': 8.0, 'gap_grew_by_mm_max': 0.0, 'touching_before': 0, 'touching_after': 0}
+on other props: brass wire {'objects': 14, 'rests_on': 'brass peg', 'contacts': 28, 'gap_mm_before_max': 0.0, 'gap_mm_after_max': 0.0, 'gap_grew_by_mm_max': 0.0, 'touching_before': 28, 'touching_after': 28}
+came loose: []
+{"by_kind": {"amber fungus cap": {"objects": 10, "gap_mm_before_max": 358.11, "gap_mm_after_max": 358.11, "gap_grew_by_mm_max": 0.0, "gap_shrank_by_mm_max": 0.0, "touching_before": 3, "touching_after": 3, "came_loose": []}, "candle stub": {"objects": 12, "gap_mm_before_max": 5.8, "gap_mm_after_max": 5.8, "gap_grew_by_mm_max": 0.0, "gap_shrank_by_mm_max": 0.0, "touching_before": 0, "touching_after": 0, "came_loose": []}, "clay post": {"objects": 2, "gap_mm_before_max": 0.0, "gap_mm_after_max": 0.0, "gap_grew_by_mm_max": 0.0, "gap_shrank_by_mm_max": 0.0, "touching_before": 2, "touching_after": 2, "came_loose": []}}, "came_loose": []}
+{
+ "what": "2. props_moves.json: why each prop moved, from the builder's records in kit.json, against the move measured between the two GLBs\n   (same_shape.json, which make/same_shape8.py writes). The builder (plate01_tripo_kit.py) places the dressing as before, then\n   (a) moves each prop that stood on a wall at true proportions (P01-N since step 6, P01-S since step 7, P01-W at this step) back to the gap it had to that\n   wall's rock before the rescale, when the rescale opened that gap by more than 0.5 mm (kit.json pieces.P01-DRESSING.props_kept_on_the_rock_of_true_walls), then (b) remakes each fungus cap\n   with a rounded rim and moves it back toward the rock by what the remake added to its gap (kit.json\n   shading_normals.props.kinds['amber fungus cap'].remade[].contact, as at step 5). (b) is along the line to the nearest rock point,\n   so it differs between the two kits where the rock under a cap moved. The kit before already has steps 6 and 7's (a) moves (onto\n   P01-N and P01-S), so the move between the kits is (a, this kit) - (a, the kit before) + (b, this kit) - (b, the kit before); each is a translation\n   (no turn), so the vectors add.\n",
+ "props": {},
+ "props_moved_between_the_GLBs": [],
+ "largest_difference_mm_between_the_records_and_the_measured_move_per_axis": 0.0,
+ "note": "measured: the move of the vertex that moved most (same_shape.json), and the mean move of all its vertices, the largest departure of any vertex from that mean and the turn of the best-fitting rotation (a translation: departure about 0, turn 0)"
+}
+[memcap] peak 536 MB of 4000 MB
+
+real	0m52.179s
+user	0m50.184s
+sys	0m1.646s

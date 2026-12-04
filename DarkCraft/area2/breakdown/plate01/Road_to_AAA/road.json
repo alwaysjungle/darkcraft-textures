@@ -286,6 +286,71 @@
    "from_step": 7,
    "for_step": 12,
    "note": "The step 7 critic found P01-S's westmost 0.4 m (x 8.8-9.2), inside the roof bend's west fade (x 6.71-9.71), no longer touching the roof: gap 0.03-0.30 m between its top and the roof's underside. Nothing leaks or shows through it (no leak ray, no new background pixel there), but when P01-SW's own bend takes over that stretch of the rim, close it: the roof should meet P01-S's top along its whole span."
+  },
+  {
+   "from_step": 8,
+   "for_step": 10,
+   "note": "Since step 8 the roof's rim bend over P01-W (plate01_roof_bend.py) fades out over y 15.7-18.7, over P01-NW, and its face line runs onto P01-NW's top for 15 cm at y 17.1-17.25 (5.0-5.3 m high; kit.json rim_bent_onto['P01-W'].face_line). Next to P01-NW, at y 15.12-15.67, the roof's notched west edge runs short of P01-W's face, and the bend's reach droop (rule 5) lowers the roof there by up to 0.53 m. The west slot that the level leak rays leave through is over P01-NW's top: after step 8, 4 rows of 0.25 m at y 15.875-16.625 are open west of x 2.75, where P01-NW's top (3.31-4.27 m) is 0.07-1.40 m below the roof's lowest underside (evidence/step_008/west_slot.json). When P01-NW comes down to true proportions its own bend takes over the north fade and the slot: export again, then run make/sections.py at y 15.5-18, make/west_slot.py and the leak test (level rays given to P01-NW after step 8: 30; step 30)."
+  },
+  {
+   "from_step": 8,
+   "for_step": 12,
+   "note": "Since step 8 the roof's rim bend over P01-W fades out over y 5.3-8.3, over P01-SW. Where the fade starts, P01-W's face-top cell at x 2.125, y 8.125 has the roof's underside 0.51 m above its top (evidence/step_008/west_seal_cells.json). With the roof lowered over P01-SW by the fade, the share of P01-SW's inner wall cells that the roof meets within 0.25 m rose from 0.349 to 0.419 (leaks.json roof_seal.by_piece). Seen from outside (V_aerial; evidence/step_008/aerial_west_edge.jpg), P01-SW's stretched top now stands above the roof's top where the bend lowered it (its south fade, and the span's south end north of it): on a 0.1 m grid, in 628 cells at x 0.45-2.15, y 5.05-9.85, by up to 3.44 m (before: 334 cells, up to 0.92 m; sw_top_over_roof.json), all 0.59 m or more outside the room's plan outline. When P01-SW comes down to true proportions, its own bend takes over this stretch, as it will at P01-S's west fade (the step 7 note): export again, then check the sections at y 8-9 (make/sections.py), P01-W's cells there (make/west_seal_cells.py) and P01-SW's top against the roof's (make/sw_top_over_roof.py)."
+  },
+  {
+   "from_step": 8,
+   "for_step": 21,
+   "note": "The scorecard's seam figure is a plan measure: plate01_tripo_kit.seams counts the metres of the tile line where one side's fitted footprint is wall and the other side's is open floor, on the grids the builder fits before it brings a wall to true proportions. So step 8 did not move it: P01-W|P01-NW reads 1.7 m before and 1.7 after (scorecard_*.json structure.seams_m). What step 8 did change at that seam is the height: P01-W's top came down from 7.59 to 5.41 m, while P01-NW keeps its height until step 10, and the roof's bend over P01-W fades out over P01-NW (y 15.7-18.7). Read the seam, and the wall tops on both sides of it, after step 10."
+  },
+  {
+   "from_step": 8,
+   "for_step": 25,
+   "note": "As for the W|NW seam (step 21): the scorecard's seam measure is made on the plan footprints before the rescale, so P01-SW|P01-W reads 1.4 m before step 8 and 1.4 after. At that seam P01-W's top is now 5.41 m (7.59 before), P01-SW keeps its height until step 12, and the roof's bend over P01-W fades out over P01-SW (y 5.3-8.3). Read the seam, and the wall tops on both sides of it, after step 12."
+  },
+  {
+   "from_step": 8,
+   "for_step": 30,
+   "note": "Level leak rays went from 232 to 54 at step 8 (given to P01-NW 179 -> 30, to P01-W 53 -> 24). All of them leave through the west slot: they cross the room's outline at x 2.4-3.2, y 15.3-16.2, 4.51-4.68 m up (evidence/step_008/leaks_after.json wall_gaps). make/west_slot.py reads the slot row by row west of x 2.75 (west_slot.json): after step 8, 4 rows of 0.25 m at y 15.875-16.625 are open (9 at y 15.875-17.875 before), all over P01-NW's top (3.31-4.27 m), under the roof's lowest underside (4.34-4.71 m), open by 0.07-1.40 m. Step 10 lowers P01-NW's top and bends the roof onto it: run make/west_slot.py and the leak test again then."
+  },
+  {
+   "from_step": 8,
+   "for_step": 32,
+   "note": "The leak test's roof seal (plate01_kit_leaks.py) takes every cell whose top is under 1.6 m for floor, outside the room as well as in it. So it counts two cells of P01-W's top at x 0.625, y 14.875 and 15.125 (2 m behind the plan line, beside the foot of the wall's back face) as inner wall cells with no roof over them, before step 8 and after; and since step 8 it counts 4 cells at x 0.375, y 13.375-14.125, 2.35 m outside the room at the foot of that back face, as floor without roof (24.6 -> 24.9 m2): the roof's rim now stops inside P01-W's back face. With the floor taken only inside the plan outline, no inner wall cell has no roof over it (0 of 132; evidence/step_008/roof_seal_room.json, make/roof_seal_room.py). With the leak test's own rule, 76 of 380 inner wall cells (0.200) have none after step 8: P01-NE 25, P01-E 17, P01-NW 16, P01-S 9, P01-SW 7, P01-W 2. When the seal is the target (at most 5%), say which floor rule it is measured with."
+  },
+  {
+   "from_step": 8,
+   "for_step": 33,
+   "note": "Since step 8 the roof's west side is bent down behind P01-W's face: the rim goes down the S into the wall's body and is let back out toward the wall's back edge, stopping more than 0.1 m inside its back face (rules 6 and 7 of plate01_roof_bend.py). From outside (V_aerial; evidence/step_008/aerial_west_edge.jpg) the roof's top dips along its west edge. Of P01-W's 250 top cells above 3 m (0.25 m grid), 15 have no roof surface over or under them, under the roof's notch at x 0.6-1.4, y 14.9-15.6 (11 before), and 99 have the roof only below their top, inside the wall's body (57 before; wall_top_cover.json). The bend turns 111 roof triangles over (1 in the room) and folds 34, none in the room. No view sees a folded one, and none of the turned-over ones is seen from behind; of the 27 triangles that turn against their neighbours, the one the point test sees from behind is the first surface at none of the 586 pixels round it in the 12 views that see it (folds_seen.json). When the roof is made whole, give it a clean edge over P01-W's top, and close the notch."
+  },
+  {
+   "from_step": 8,
+   "for_step": 35,
+   "note": "The scorecard's median wall-top gap went from 0.37 to 0.29 m at step 8. Along P01-W the leak test's rim measure reads a gap under the roof on 39 of its 40 samples (21 before; rim.by_piece 'P01-W' gap_under_roof_m 5.25 -> 9.75). Where the plan line bulges round P01-W's ledges (y 7.98-11.0 and 14.95-15.44), the highest top within 0.6 m of the line is a ledge, 1.81-4.35 m high, under the room's ceiling; at y 11.16-14.75 the roof's underside on the line, or 0.5 m inside it, is 0.14-0.97 m above the face's top, where the S is still coming down. The bend's own measure finds the underside below the wall's top within 25 cm behind the face in all 148 columns. Of P01-W's inner wall cells, 11 of the 16 on the face's top meet the roof within 0.25 m, and 0 of its 11 ledge cells do (their gaps 0.55-3.42 m, p10-p90; evidence/step_008/west_seal_cells.json). The ledges are rock steps that stand in the plan's room in front of the face, not the wall's top: when the wall tops are made to meet the roof, decide whether they count."
+  },
+  {
+   "from_step": 8,
+   "for_step": 37,
+   "note": "The 200 random views (step 4's extra_shots.json) have 100 pinholes after step 8 (102 at step 7, 100 at step 4): 0 through a piece, 99 between pieces, 1 at a surface edge (evidence/step_008/trace_200_compare.json, make/trace200_compare.py). When the ceiling is closed at the edges, trace these views again and compare."
+  },
+  {
+   "from_step": 8,
+   "for_step": 51,
+   "note": "P01-ROOF's texel density reads 95 px/m after step 8 (96 before, 1.94x its 0% value): the bend over P01-W adds 32.8 m2 of surface (1,153.8 -> 1,186.6 m2) under the same map. Over the ceiling players see (the room, facing down) the density is 97.8 px/m before and 97.8 after; the added surface is on the roof's top and on its underside outside the room (evidence/step_008/roof_texels.json, make/roof_texels.py). P01-W reads 183 px/m (165 before, 2.18x its 0% value): its surface shrank from 378.7 to 307.8 m2 with its height."
+  },
+  {
+   "from_step": 8,
+   "for_step": 96,
+   "note": "Headroom since step 8 (evidence/step_008/headroom.json, make/headroom.py): reachable cells under 2.1 m 73 -> 73. Over the 284 reachable cells whose headroom changed (237 lower), the lowest is 4.76 m at x 2.62, y 13.38, under the roof's bent rim (5.18 m before). On the render walk grid 2 cells (x 3.0-4.0, y 8.25-10.25) are no longer reachable: they lie under an overhang of P01-W's ledge in the south bulge, which came down with the wall to under the walk grid's 1.8 m of headroom, so the grid reads the ledge's top (1.71-1.98 m) as their ground (route.json). 11 cells (x 2.5-3.5, y 12.25-14.0) became reachable: P01-W's lowest ledges, 0.73-1.53 m high. Re-measure at each wall step."
+  },
+  {
+   "from_step": 8,
+   "for_step": 10,
+   "note": "The roof's hard-edge budget (evidence/step_008/roof_hard_edges.json, make/roof_hard_edges.py). The builder shades each piece with a budget of hard edges, plate01_creases.HARD_SHARE of its interior edges (2,697 of P01-ROOF's 141,993), spent over the whole piece where splitting a crease removes the most shading error. The bend over P01-W made new sharp creases on the roof's west side, and took 142 hard edges from its east part (west of x 6.5: 582 -> 724; east: 2,115 -> 1,973). So 2,533 roof corners east of x 6.5 that did not move turned by more than 0.1 degrees (1,036 by more than 5), all within two edges of an edge hard in one kit only; the frames of the views whose rays never meet the bend changed by at most 33 levels at a pixel (frames_changed.json, frames_why.json). Every bend to come moves the budget again. When P01-NW is bent, run make/roof_hard_edges.py on its kit, and decide whether to keep the budget by part of the roof (the bent rim and the rest), so that a bend changes the shading only where it bends."
+  },
+  {
+   "from_step": 8,
+   "for_step": 27,
+   "note": "Step 7's note on the 10 turned-over roof triangles over P01-SE's south back rim that are seen from behind: since step 8, make/folds_seen.py also casts a ray through every pixel round each triangle the point test sees from behind (its screen box with a 1 px margin). In the 9 views that see one, none of them is the first surface at any of the 3,554 pixels round them, and no roof triangle is met from behind at any (evidence/step_008/folds_seen_P01-S.json): the viewer shows no hole there. Run it again when P01-S and P01-SE are bent to meet."
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",

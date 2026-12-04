@@ -1,5 +1,5 @@
 {
-"what": "Road step 8 (as step 7 made it): can any view see a roof triangle the bend folds over? The roof's material is single-sided, so a folded triangle (its\nnormal after against its normal before turned by the S at the triangle, about the wall's axis: plate01_roof_bend.measure) would show\nas a see-through sliver. The bend is re-run on the kit before (plate01_roof_bend.bend_roof, as the builder runs it), the folded\ntriangles are found and matched in the kit after by their corners, and each is tested from every audit view (the 144 of shots.json)\nand from the plate camera (the viewer's four overview presets are seen in the captures): 7 points on it (the centroid, and the\ncorners and edge midpoints pulled 15% toward it); a point is seen when it is in the frame and the first surface of the kit after\nalong the ray from the camera to it, from the viewer's near plane on (0.05 m along the view axis, which the viewer clips; the\nplate camera's ray from the camera itself), is within 3 mm of it. Each folded triangle's area and its narrowest width (twice its area over\nits longest edge), before and after, say whether it is a sliver.\nThe same test is run on the bend's turned-over triangles (plate01_roof_bend.measure's 'triangles_turned_over': moved, with the normal\nafter against the normal before). The S turns the surface down through 80 degrees, so a facet that already leaned more than 10 degrees\nthe same way turns past 90 degrees with the surface around it; that is not a fold. For each turned-over triangle: the S's turn at it\n(theta, degrees), the angle between its normal after and its normal before turned by theta (under 90 degrees unless it is folded), and\nthe angle between its normal after and the mean normal after of the roof surface within 0.3 m of it (area-weighted). For every point\nof one seen from a view, whether the camera is in front of it (its normal after toward the camera) or behind it: the viewer draws the\nroof single-sided, so a triangle seen from behind would not be drawn and would show what is behind it; for each one seen from behind,\nits area and its area on that view's screen (in pixels) are listed.\nThe same test again on the triangles that turn against their neighbours (moved, with the mean of the dot products of its unit normal\nwith those of the triangles sharing an edge with it under 0 after and over 0 before): a fold in the surface whatever the S's turn.",
+"what": "Road step 8 (as step 7 made it): can any view see a roof triangle the bend folds over? The roof's material is single-sided, so a folded triangle (its\nnormal after against its normal before turned by the S at the triangle, about the wall's axis: plate01_roof_bend.measure) would show\nas a see-through sliver. The bend is re-run on the kit before (plate01_roof_bend.bend_roof, as the builder runs it), the folded\ntriangles are found and matched in the kit after by their corners, and each is tested from every audit view (the 144 of shots.json)\nand from the plate camera (the viewer's four overview presets are seen in the captures): 7 points on it (the centroid, and the\ncorners and edge midpoints pulled 15% toward it); a point is seen when it is in the frame and the first surface of the kit after\nalong the ray from the camera to it, from the viewer's near plane on (0.05 m along the view axis, which the viewer clips; the\nplate camera's ray from the camera itself), is within 3 mm of it. Each folded triangle's area and its narrowest width (twice its area over\nits longest edge), before and after, say whether it is a sliver.\nThe same test is run on the bend's turned-over triangles (plate01_roof_bend.measure's 'triangles_turned_over': moved, with the normal\nafter against the normal before). The S turns the surface down through 80 degrees, so a facet that already leaned more than 10 degrees\nthe same way turns past 90 degrees with the surface around it; that is not a fold. For each turned-over triangle: the S's turn at it\n(theta, degrees), the angle between its normal after and its normal before turned by theta (under 90 degrees unless it is folded), and\nthe angle between its normal after and the mean normal after of the roof surface within 0.3 m of it (area-weighted). For every point\nof one seen from a view, whether the camera is in front of it (its normal after toward the camera) or behind it: the viewer draws the\nroof single-sided, so a triangle seen from behind would not be drawn and would show what is behind it; for each one seen from behind,\nits area and its area on that view's screen (in pixels) are listed.\nThe same test again on the triangles that turn against their neighbours (moved, with the mean of the dot products of its unit normal\nwith those of the triangles sharing an edge with it under 0 after and over 0 before): a fold in the surface whatever the S's turn.\nThe point test takes a point as seen when the first surface along its ray is within 3 mm of it, which may be a neighbour lying over\nit. So for each triangle seen from behind in one of the 144 views, a ray goes through every pixel of that view whose centre is in\nthe triangle's screen box (1 px margin), from the near plane, and what each ray meets first is counted: this triangle itself, and\nany roof triangle seen from behind (which the viewer leaves undrawn).",
 "wall": "P01-W",
 "fade": {
 "kept": "smoothstep",
@@ -571,7 +571,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 11.807,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 96,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W02W",
@@ -582,7 +585,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 5.62,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 65,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W06W",
@@ -593,7 +599,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 4.871,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 72,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W11W",
@@ -604,7 +613,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 4.122,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 55,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W12W",
@@ -615,7 +627,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 2.276,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 40,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W16W",
@@ -626,7 +641,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 1.966,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 40,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W17W",
@@ -637,7 +655,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 1.284,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 35,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W21W",
@@ -648,7 +669,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 2.624,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 48,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W22W",
@@ -659,7 +683,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 1.656,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 35,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W23W",
@@ -670,7 +697,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 1.127,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 35,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W26W",
@@ -681,7 +711,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 1.874,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 35,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 },
 {
 "view": "W27W",
@@ -692,7 +725,10 @@
 ],
 "area_cm2": 11.11,
 "area_on_screen_px": 0.97,
-"screen_px": "1280 x 720"
+"screen_px": "1280 x 720",
+"pixels_in_its_screen_box": 30,
+"pixels_whose_first_surface_is_it": 0,
+"pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
 }
 ],
 "seen_from_behind_area_on_screen_px_max": 11.807,

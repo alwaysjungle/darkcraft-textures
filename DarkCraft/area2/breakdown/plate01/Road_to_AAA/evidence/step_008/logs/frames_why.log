@@ -1,0 +1,6 @@
+{"views_changed_on_1_percent_or_more": 34, "of_them_seeing_P01-W_or_the_moved_roof_on_1_percent_or_more_of_rays": ["C17", "C18", "C19", "C20", "P_R1", "P_doll_husk_H2", "W02W", "W03N", "W04N", "W04W", "W05N", "W05W", "W06W", "W09N", "W09W", "W10W", "W11W", "W12W", "W13N", "W13S", "W13W", "W14W", "W15W", "W18S", "W19S", "W19W", "W20W", "W21W", "W22W", "W24S", "W24W", "W25S", "W25W", "W26W"], "of_them_not": {}, "views_changed_on_under_0_1_percent_that_see_P01-W_or_the_moved_roof_on_1_percent_or_more": {"W18E": {"share_on_P01-W_or_the_moved_roof": 0.0102, "share_whose_piece_changed": 0.0038, "frame_changed_over_24": 0.0004}, "U2": {"share_on_P01-W_or_the_moved_roof": 0.1086, "share_whose_piece_changed": 0.0001, "frame_changed_over_24": 0.0}, "U4": {"share_on_P01-W_or_the_moved_roof": 0.3578, "share_whose_piece_changed": 0.0414, "frame_changed_over_24": 0.0007}}}
+[memcap] peak 923 MB of 8000 MB
+
+real	1m12.213s
+user	1m11.264s
+sys	0m1.013s

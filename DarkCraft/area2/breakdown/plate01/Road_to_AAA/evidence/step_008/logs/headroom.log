@@ -1,0 +1,12 @@
+/home/user/darkcraft-textures/DarkCraft/area2/breakdown/plate01/Road_to_AAA/evidence/step_008/make/headroom.py:52: RuntimeWarning: invalid value encountered in subtract
+  both = wb & wa; d = np.where(both, Ra - Rb, 0.0); ch = both & (np.abs(d) > 0.01); jj, ii = np.nonzero(ch); o = np.argsort(d[ch])
+before {'walkable_cells': 5240, 'headroom_m_min_p1_p50': [0.06, 0.3, 6.88], 'cells_under_2_1_m': 77, 'area_under_2_1_m_m2': 4.81, 'cells_under_3_m': 198}
+after {'walkable_cells': 5246, 'headroom_m_min_p1_p50': [0.06, 0.3, 6.87], 'cells_under_2_1_m': 77, 'area_under_2_1_m_m2': 4.81, 'cells_under_3_m': 196}
+{'cells_walkable_in_both': 5238, 'cells_whose_headroom_changed_over_1_cm': 290, 'changed_lower_count': 239, 'changed_higher_count': 51, 'changed_extent_m': {'x': [0.25, 7.0], 'y': [5.75, 18.5]}}
+largest drops [[np.float64(0.38), np.float64(17.62), 7.89, 6.41], [np.float64(0.38), np.float64(17.88), 7.77, 6.84], [np.float64(2.62), np.float64(15.88), 6.69, 5.88], [np.float64(2.88), np.float64(15.88), 6.74, 6.09], [np.float64(3.12), np.float64(15.62), 6.67, 6.07], [np.float64(2.88), np.float64(16.12), 6.52, 5.93], [np.float64(3.12), np.float64(15.88), 6.8, 6.24], [np.float64(3.38), np.float64(15.38), 6.63, 6.08]]
+{"cells": 284, "lower_after": 237, "headroom_after_m_min": 4.76, "lowest_at_x_y_before_after_m": [2.62, 13.38, 5.18, 4.76], "lowest_surface_is_a_surface_of": {"before": {"P01-ROOF": 284}, "after": {"P01-ROOF": 284}}, "where_P01-W_is_the_lowest_surface_before_and_after_headroom_after_over_before_p5_p50_p95": null, "where_the_lowest_surface_is_a_structural_piece": {"cells": 284, "headroom_after_m_min": 4.76, "at_x_y_before_after_m": [2.62, 13.38, 5.18, 4.76], "under": "P01-ROOF", "under_2_1_m": 0, "under_3_m": 0}, "reachable_cells_under_2_1_m_after": 73, "reachable_cells_under_2_1_m_before": 73, "reachable_and_under_2_1_m_after_not_before": []}
+[memcap] peak 448 MB of 4000 MB
+
+real	0m2.030s
+user	0m1.347s
+sys	0m0.405s

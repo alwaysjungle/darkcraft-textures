@@ -1,0 +1,6 @@
+{"pixels": 66048, "camera_m": [4.907, 18.396, 5.651], "void_before": {"pixels": 131, "share": 0.00198}, "void_after": {"pixels": 131, "share": 0.00198}, "void_in_both": 131, "void_only_after": 0, "void_only_before": 0, "only_after_hit_in_the_kit_before_by_piece": {}, "only_after_void_in_the_kit_before_with_P01-W_taken_out": 0, "only_before_hit_in_the_kit_after_by_piece": {}}
+[memcap] peak 910 MB of 8000 MB
+
+real	0m7.045s
+user	0m6.249s
+sys	0m1.102s
