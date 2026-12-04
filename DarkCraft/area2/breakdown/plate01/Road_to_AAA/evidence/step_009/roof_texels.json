@@ -1,0 +1,88 @@
+{
+ "what": "Road step 9 (as step 8 made it): where the roof's texel density changed. The scorecard's texel density of a piece (plate01_road.py piece_stats) is\nsqrt(UV area x base colour pixels / surface area) over the whole piece, so a bend that adds surface under the same map lowers it even\nwhere nothing on show changed. Here P01-ROOF's triangles (its GLB, every primitive at its node transform, kit space, Z up;\nmake/texel_stretch.py's loader) are split by where they are: the centroid inside the plan's room outline (plate01_map_pieces.O) widened\nby 0.6 m, or outside it; and by which way they face: down (the underside, normal z < 0) or up. Per class and per kit: surface area (m2),\nUV area, and texel density by the scorecard's formula over that class (base colour 4096 x 4096 px). Also the triangles the bend moved\n(any corner moved by more than 0.1 mm; the triangles keep their file order): their area before and after, by class.",
+ "triangles": 94662,
+ "triangles_moved": 60628,
+ "classes": {
+  "whole_roof": {
+   "triangles": 94662,
+   "of_them_moved": 60628,
+   "area_m2_before_after": [
+    1186.61,
+    1211.6
+   ],
+   "moved_triangles_area_m2_before_after": [
+    761.28,
+    786.27
+   ],
+   "texel_density_px_per_m_before_after": [
+    95.0,
+    94.0
+   ]
+  },
+  "in_the_room_facing_down": {
+   "triangles": 34858,
+   "of_them_moved": 24724,
+   "area_m2_before_after": [
+    386.05,
+    398.63
+   ],
+   "moved_triangles_area_m2_before_after": [
+    272.15,
+    284.73
+   ],
+   "texel_density_px_per_m_before_after": [
+    97.5,
+    96.0
+   ]
+  },
+  "in_the_room_facing_up": {
+   "triangles": 21942,
+   "of_them_moved": 15913,
+   "area_m2_before_after": [
+    361.6,
+    374.94
+   ],
+   "moved_triangles_area_m2_before_after": [
+    250.63,
+    263.96
+   ],
+   "texel_density_px_per_m_before_after": [
+    92.6,
+    90.9
+   ]
+  },
+  "outside_the_room_facing_down": {
+   "triangles": 20208,
+   "of_them_moved": 9692,
+   "area_m2_before_after": [
+    210.7,
+    208.96
+   ],
+   "moved_triangles_area_m2_before_after": [
+    110.59,
+    108.84
+   ],
+   "texel_density_px_per_m_before_after": [
+    96.3,
+    96.7
+   ]
+  },
+  "outside_the_room_facing_up": {
+   "triangles": 17654,
+   "of_them_moved": 10299,
+   "area_m2_before_after": [
+    228.25,
+    229.08
+   ],
+   "moved_triangles_area_m2_before_after": [
+    127.91,
+    128.73
+   ],
+   "texel_density_px_per_m_before_after": [
+    93.3,
+    93.1
+   ]
+  }
+ },
+ "note": "classes by each triangle's centroid before the step and its facing before; the UVs are the same in both kits (same_shape.json), so a class's density changes only with its surface area"
+}

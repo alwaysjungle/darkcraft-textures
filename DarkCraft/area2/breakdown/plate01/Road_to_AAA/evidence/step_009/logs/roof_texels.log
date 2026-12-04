@@ -1,0 +1,83 @@
+{
+ "whole_roof": {
+  "triangles": 94662,
+  "of_them_moved": 60628,
+  "area_m2_before_after": [
+   1186.61,
+   1211.6
+  ],
+  "moved_triangles_area_m2_before_after": [
+   761.28,
+   786.27
+  ],
+  "texel_density_px_per_m_before_after": [
+   95.0,
+   94.0
+  ]
+ },
+ "in_the_room_facing_down": {
+  "triangles": 34858,
+  "of_them_moved": 24724,
+  "area_m2_before_after": [
+   386.05,
+   398.63
+  ],
+  "moved_triangles_area_m2_before_after": [
+   272.15,
+   284.73
+  ],
+  "texel_density_px_per_m_before_after": [
+   97.5,
+   96.0
+  ]
+ },
+ "in_the_room_facing_up": {
+  "triangles": 21942,
+  "of_them_moved": 15913,
+  "area_m2_before_after": [
+   361.6,
+   374.94
+  ],
+  "moved_triangles_area_m2_before_after": [
+   250.63,
+   263.96
+  ],
+  "texel_density_px_per_m_before_after": [
+   92.6,
+   90.9
+  ]
+ },
+ "outside_the_room_facing_down": {
+  "triangles": 20208,
+  "of_them_moved": 9692,
+  "area_m2_before_after": [
+   210.7,
+   208.96
+  ],
+  "moved_triangles_area_m2_before_after": [
+   110.59,
+   108.84
+  ],
+  "texel_density_px_per_m_before_after": [
+   96.3,
+   96.7
+  ]
+ },
+ "outside_the_room_facing_up": {
+  "triangles": 17654,
+  "of_them_moved": 10299,
+  "area_m2_before_after": [
+   228.25,
+   229.08
+  ],
+  "moved_triangles_area_m2_before_after": [
+   127.91,
+   128.73
+  ],
+  "texel_density_px_per_m_before_after": [
+   93.3,
+   93.1
+  ]
+ }
+}
+[memcap] peak 127 MB of 7000 MB

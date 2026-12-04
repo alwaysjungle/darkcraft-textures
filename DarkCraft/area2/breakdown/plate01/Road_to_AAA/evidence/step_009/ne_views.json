@@ -1,0 +1,642 @@
+{
+ "what": "Road step 9 (as step 8 made it): which of the 144 audit views look at P01-NE, so the clay captures and the picture sheets take those views.\n\nFor each view (Road_to_AAA/audit/shots.json, the viewer's camera of plate01_pinhole_trace.py: 1280 x 720), a ray goes through the\ncentre of every 8th pixel in x and y (160 x 90 rays) into every GLB of each kit (a mathutils BVH, no Blender scene; strata_in_view.py's\nload_kit). A view is taken when at least 1% of its rays see P01-NE first, in the kit before or the kit after. Reported per view: the\nshare of rays on P01-NE in each kit; and the list of views taken, ordered by the larger share.\nEach ray starts at the viewer's near plane (plate01_pinhole_trace.NEAR, 0.05 m along the view axis), as the viewer draws and the\ntrace counts: a surface nearer than that is clipped. (P_R1's camera is 8 mm from a prop, which the viewer clips.)",
+ "min_share": 0.01,
+ "views_taken": [
+  "W27N",
+  "C04",
+  "C05",
+  "W27E",
+  "P_W1",
+  "W23N",
+  "C06",
+  "P_C1",
+  "W23E",
+  "W26E",
+  "W22N",
+  "C07",
+  "W22E",
+  "W17N",
+  "W21E",
+  "W16N",
+  "W20E",
+  "W21N",
+  "W12N",
+  "W11N",
+  "W15E",
+  "W16E",
+  "U3",
+  "W25E",
+  "P_C2",
+  "P_F2",
+  "W14E",
+  "W27W",
+  "W05N",
+  "C02",
+  "W10N",
+  "W09E",
+  "W26N",
+  "P_doll_husk_H1",
+  "W19E",
+  "W10E",
+  "W15N",
+  "W11E",
+  "W07N",
+  "W24E",
+  "W06N",
+  "W03E",
+  "W13E",
+  "W04N",
+  "W04E",
+  "W09N",
+  "W18E",
+  "W05E",
+  "W08N",
+  "W01N",
+  "W01E",
+  "W03N",
+  "W20N",
+  "W17E",
+  "W27S",
+  "W14N",
+  "W02N",
+  "W12E"
+ ],
+ "views": {
+  "W01N": {
+   "before": 0.0486,
+   "after": 0.0354
+  },
+  "W01E": {
+   "before": 0.0465,
+   "after": 0.0299
+  },
+  "W01S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W01W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W02N": {
+   "before": 0.0195,
+   "after": 0.0164
+  },
+  "W02E": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W02S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W02W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W03N": {
+   "before": 0.0423,
+   "after": 0.0335
+  },
+  "W03E": {
+   "before": 0.0701,
+   "after": 0.0472
+  },
+  "W03S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W03W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W04N": {
+   "before": 0.0661,
+   "after": 0.0492
+  },
+  "W04E": {
+   "before": 0.0642,
+   "after": 0.0408
+  },
+  "W04S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W04W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W05N": {
+   "before": 0.1089,
+   "after": 0.0788
+  },
+  "W05E": {
+   "before": 0.0549,
+   "after": 0.0338
+  },
+  "W05S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W05W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W06N": {
+   "before": 0.0707,
+   "after": 0.053
+  },
+  "W06E": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W06S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W06W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W07N": {
+   "before": 0.0881,
+   "after": 0.064
+  },
+  "W07E": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W07S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W07W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W08N": {
+   "before": 0.0518,
+   "after": 0.0408
+  },
+  "W08E": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W08S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W08W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W09N": {
+   "before": 0.0618,
+   "after": 0.0491
+  },
+  "W09E": {
+   "before": 0.1039,
+   "after": 0.0711
+  },
+  "W09S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W09W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W10N": {
+   "before": 0.1051,
+   "after": 0.0798
+  },
+  "W10E": {
+   "before": 0.0999,
+   "after": 0.0649
+  },
+  "W10S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W10W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W11N": {
+   "before": 0.1696,
+   "after": 0.124
+  },
+  "W11E": {
+   "before": 0.0897,
+   "after": 0.056
+  },
+  "W11S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W11W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W12N": {
+   "before": 0.1779,
+   "after": 0.1263
+  },
+  "W12E": {
+   "before": 0.011,
+   "after": 0.0056
+  },
+  "W12S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W12W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W13N": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W13E": {
+   "before": 0.0696,
+   "after": 0.0502
+  },
+  "W13S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W13W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W14N": {
+   "before": 0.0239,
+   "after": 0.0231
+  },
+  "W14E": {
+   "before": 0.1203,
+   "after": 0.0883
+  },
+  "W14S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W14W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W15N": {
+   "before": 0.0996,
+   "after": 0.0818
+  },
+  "W15E": {
+   "before": 0.1629,
+   "after": 0.1128
+  },
+  "W15S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W15W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W16N": {
+   "before": 0.2815,
+   "after": 0.2228
+  },
+  "W16E": {
+   "before": 0.1528,
+   "after": 0.1232
+  },
+  "W16S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W16W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W17N": {
+   "before": 0.2985,
+   "after": 0.2292
+  },
+  "W17E": {
+   "before": 0.0385,
+   "after": 0.0215
+  },
+  "W17S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W17W": {
+   "before": 0.0001,
+   "after": 0.0
+  },
+  "W18N": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W18E": {
+   "before": 0.0584,
+   "after": 0.0407
+  },
+  "W18S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W18W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W19N": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W19E": {
+   "before": 0.1001,
+   "after": 0.0717
+  },
+  "W19S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W19W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W20N": {
+   "before": 0.0399,
+   "after": 0.0377
+  },
+  "W20E": {
+   "before": 0.2051,
+   "after": 0.1537
+  },
+  "W20S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W20W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W21N": {
+   "before": 0.189,
+   "after": 0.1728
+  },
+  "W21E": {
+   "before": 0.2837,
+   "after": 0.2074
+  },
+  "W21S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W21W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W22N": {
+   "before": 0.3525,
+   "after": 0.3153
+  },
+  "W22E": {
+   "before": 0.3036,
+   "after": 0.2493
+  },
+  "W22S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W22W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W23N": {
+   "before": 0.5506,
+   "after": 0.5097
+  },
+  "W23E": {
+   "before": 0.4242,
+   "after": 0.3892
+  },
+  "W23S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W23W": {
+   "before": 0.0016,
+   "after": 0.0008
+  },
+  "W24N": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W24E": {
+   "before": 0.0769,
+   "after": 0.0519
+  },
+  "W24S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W24W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W25N": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W25E": {
+   "before": 0.149,
+   "after": 0.1053
+  },
+  "W25S": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W25W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W26N": {
+   "before": 0.1037,
+   "after": 0.0849
+  },
+  "W26E": {
+   "before": 0.3874,
+   "after": 0.3148
+  },
+  "W26S": {
+   "before": 0.0001,
+   "after": 0.0001
+  },
+  "W26W": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "W27N": {
+   "before": 0.9347,
+   "after": 0.9187
+  },
+  "W27E": {
+   "before": 0.7381,
+   "after": 0.7166
+  },
+  "W27S": {
+   "before": 0.0272,
+   "after": 0.0172
+  },
+  "W27W": {
+   "before": 0.1131,
+   "after": 0.0901
+  },
+  "C01": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C02": {
+   "before": 0.107,
+   "after": 0.0747
+  },
+  "C03": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C04": {
+   "before": 0.9237,
+   "after": 0.904
+  },
+  "C05": {
+   "before": 0.9159,
+   "after": 0.9158
+  },
+  "C06": {
+   "before": 0.5208,
+   "after": 0.5115
+  },
+  "C07": {
+   "before": 0.3206,
+   "after": 0.2765
+  },
+  "C08": {
+   "before": 0.0073,
+   "after": 0.0036
+  },
+  "C09": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C10": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C11": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C12": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C13": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C14": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C15": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C16": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C17": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C18": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C19": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C20": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "C21": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "P_C1": {
+   "before": 0.4296,
+   "after": 0.4263
+  },
+  "P_C2": {
+   "before": 0.1366,
+   "after": 0.1236
+  },
+  "P_C3": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "P_doll_husk_H1": {
+   "before": 0.1003,
+   "after": 0.0915
+  },
+  "P_doll_husk_H2": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "P_F1": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "P_F2": {
+   "before": 0.1237,
+   "after": 0.1177
+  },
+  "P_R1": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "P_W1": {
+   "before": 0.6544,
+   "after": 0.6499
+  },
+  "U1": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "U2": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "U3": {
+   "before": 0.1526,
+   "after": 0.0317
+  },
+  "U4": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "U5": {
+   "before": 0.0,
+   "after": 0.0
+  },
+  "U6": {
+   "before": 0.0,
+   "after": 0.0
+  }
+ }
+}

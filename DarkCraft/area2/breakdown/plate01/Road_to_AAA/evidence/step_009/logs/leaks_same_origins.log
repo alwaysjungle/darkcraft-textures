@@ -1,0 +1,76 @@
+04:19:39 | INFO: Data are loaded, start creating Blender stuff
+04:19:39 | INFO: Blender create Mesh node P01-C
+04:19:39 | INFO: glTF import finished in 0.17s
+04:19:39 | INFO: Data are loaded, start creating Blender stuff
+04:19:39 | INFO: Blender create Mesh node P01-E
+04:19:39 | INFO: glTF import finished in 0.17s
+04:19:39 | INFO: Data are loaded, start creating Blender stuff
+04:19:39 | INFO: Blender create Mesh node P01-FLOOR
+04:19:39 | INFO: glTF import finished in 0.16s
+04:19:39 | INFO: Data are loaded, start creating Blender stuff
+04:19:39 | INFO: Blender create Mesh node P01-N
+04:19:39 | INFO: glTF import finished in 0.18s
+04:19:40 | INFO: Data are loaded, start creating Blender stuff
+04:19:40 | INFO: Blender create Mesh node P01-NE
+04:19:40 | INFO: glTF import finished in 0.21s
+04:19:40 | INFO: Data are loaded, start creating Blender stuff
+04:19:40 | INFO: Blender create Mesh node P01-NW
+04:19:40 | INFO: glTF import finished in 0.18s
+04:19:40 | INFO: Data are loaded, start creating Blender stuff
+04:19:40 | INFO: Blender create Mesh node P01-ROOF
+04:19:40 | INFO: glTF import finished in 0.19s
+04:19:40 | INFO: Data are loaded, start creating Blender stuff
+04:19:40 | INFO: Blender create Mesh node P01-S
+04:19:41 | INFO: glTF import finished in 0.37s
+04:19:41 | INFO: Data are loaded, start creating Blender stuff
+04:19:41 | INFO: Blender create Mesh node P01-SE
+04:19:41 | INFO: glTF import finished in 0.22s
+04:19:41 | INFO: Data are loaded, start creating Blender stuff
+04:19:41 | INFO: Blender create Mesh node P01-SW
+04:19:41 | INFO: glTF import finished in 0.20s
+04:19:41 | INFO: Data are loaded, start creating Blender stuff
+04:19:41 | INFO: Blender create Mesh node P01-W
+04:19:42 | INFO: glTF import finished in 0.20s
+04:19:43 | INFO: Data are loaded, start creating Blender stuff
+04:19:43 | INFO: Blender create Mesh node P01-C
+04:19:43 | INFO: glTF import finished in 0.18s
+04:19:43 | INFO: Data are loaded, start creating Blender stuff
+04:19:43 | INFO: Blender create Mesh node P01-E
+04:19:44 | INFO: glTF import finished in 0.21s
+04:19:44 | INFO: Data are loaded, start creating Blender stuff
+04:19:44 | INFO: Blender create Mesh node P01-FLOOR
+04:19:44 | INFO: glTF import finished in 0.15s
+04:19:44 | INFO: Data are loaded, start creating Blender stuff
+04:19:44 | INFO: Blender create Mesh node P01-N
+04:19:44 | INFO: glTF import finished in 0.17s
+04:19:44 | INFO: Data are loaded, start creating Blender stuff
+04:19:44 | INFO: Blender create Mesh node P01-NE
+04:19:44 | INFO: glTF import finished in 0.17s
+04:19:44 | INFO: Data are loaded, start creating Blender stuff
+04:19:44 | INFO: Blender create Mesh node P01-NW
+04:19:45 | INFO: glTF import finished in 0.17s
+04:19:45 | INFO: Data are loaded, start creating Blender stuff
+04:19:45 | INFO: Blender create Mesh node P01-ROOF
+04:19:45 | INFO: glTF import finished in 0.16s
+04:19:45 | INFO: Data are loaded, start creating Blender stuff
+04:19:45 | INFO: Blender create Mesh node P01-S
+04:19:45 | INFO: glTF import finished in 0.18s
+04:19:45 | INFO: Data are loaded, start creating Blender stuff
+04:19:45 | INFO: Blender create Mesh node P01-SE
+04:19:45 | INFO: glTF import finished in 0.18s
+04:19:45 | INFO: Data are loaded, start creating Blender stuff
+04:19:45 | INFO: Blender create Mesh node P01-SW
+04:19:46 | INFO: glTF import finished in 0.17s
+04:19:46 | INFO: Data are loaded, start creating Blender stuff
+04:19:46 | INFO: Blender create Mesh node P01-W
+04:19:46 | INFO: glTF import finished in 0.18s
+before_points_in_the_before_kit {'points': 116, 'level_rays': 62640, 'level_rays_out': 54, 'upward_rays': 33408, 'upward_rays_out': 261}
+before_points_in_the_after_kit {'points': 116, 'level_rays': 62640, 'level_rays_out': 54, 'upward_rays': 33408, 'upward_rays_out': 127}
+after_points_in_the_after_kit {'points': 116, 'level_rays': 62640, 'level_rays_out': 54, 'upward_rays': 33408, 'upward_rays_out': 127}
+new points [] gone []
+new points: level out 0 upward out 0 []
+before_points_level_rays_out_only_before 0 []
+before_points_level_rays_out_only_after 0 []
+before_points_upward_rays_out_only_before 133 [[(10.5, 10.5, 1.65), (19.06, 15.44)], [(10.5, 15.0, 1.64), (19.51, 16.59)], [(10.5, 16.5, 1.64), (19.84, 17.32)], [(10.5, 18.0, 1.64), (19.8, 17.19)], [(12.0, 7.5, 1.62), (19.63, 15.13)], [(12.0, 9.0, 1.63), (19.39, 15.2)], [(12.0, 10.5, 1.92), (19.05, 15.44)], [(12.0, 13.5, 2.15), (19.32, 16.17)], [(13.5, 9.0, 1.65), (19.62, 15.12)], [(15.0, 13.5, 1.61), (19.04, 15.38)]]
+before_points_upward_rays_out_only_after 0 []
+[memcap] peak 1108 MB of 7000 MB

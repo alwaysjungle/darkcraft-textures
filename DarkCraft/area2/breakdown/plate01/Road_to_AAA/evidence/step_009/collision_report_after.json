@@ -1,0 +1,582 @@
+{
+ "pieces": {
+  "P01-C": {
+   "render_tris": 96996,
+   "collision_tris": 2492,
+   "method": "weighted",
+   "topology": {
+    "triangles": 2492,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 1.0,
+   "distance_m_p50_p95_max": [
+    0.005,
+    0.028,
+    0.103
+   ],
+   "file_vertices": 1211
+  },
+  "P01-E": {
+   "render_tris": 98184,
+   "collision_tris": 2480,
+   "method": "rest_first",
+   "topology": {
+    "triangles": 2480,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 0.9764,
+   "distance_m_p50_p95_max": [
+    0.008,
+    0.075,
+    0.237
+   ],
+   "file_vertices": 1238
+  },
+  "P01-FLOOR": {
+   "render_tris": 98518,
+   "collision_tris": 2466,
+   "method": "weighted",
+   "topology": {
+    "triangles": 2466,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 1.0,
+   "distance_m_p50_p95_max": [
+    0.001,
+    0.009,
+    0.037
+   ],
+   "file_vertices": 1235
+  },
+  "P01-N": {
+   "render_tris": 94782,
+   "collision_tris": 2458,
+   "method": "weighted",
+   "topology": {
+    "triangles": 2458,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 0.9987,
+   "distance_m_p50_p95_max": [
+    0.004,
+    0.036,
+    0.191
+   ],
+   "file_vertices": 1232
+  },
+  "P01-NE": {
+   "render_tris": 94726,
+   "collision_tris": 2460,
+   "method": "weighted",
+   "topology": {
+    "triangles": 2460,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 0.991,
+   "distance_m_p50_p95_max": [
+    0.006,
+    0.059,
+    0.206
+   ],
+   "file_vertices": 1232
+  },
+  "P01-NW": {
+   "render_tris": 95634,
+   "collision_tris": 2474,
+   "method": "weighted",
+   "topology": {
+    "triangles": 2474,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 0.9866,
+   "distance_m_p50_p95_max": [
+    0.008,
+    0.067,
+    0.204
+   ],
+   "file_vertices": 1235
+  },
+  "P01-ROOF": {
+   "render_tris": 94662,
+   "collision_tris": 2468,
+   "method": "rest_first",
+   "topology": {
+    "triangles": 2468,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 0.997,
+   "distance_m_p50_p95_max": [
+    0.014,
+    0.053,
+    0.24
+   ],
+   "file_vertices": 1234
+  },
+  "P01-S": {
+   "render_tris": 97452,
+   "collision_tris": 2460,
+   "method": "weighted",
+   "topology": {
+    "triangles": 2460,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 0.9947,
+   "distance_m_p50_p95_max": [
+    0.005,
+    0.048,
+    0.256
+   ],
+   "file_vertices": 1232
+  },
+  "P01-SE": {
+   "render_tris": 96690,
+   "collision_tris": 2480,
+   "method": "weighted",
+   "topology": {
+    "triangles": 2480,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 0.986,
+   "distance_m_p50_p95_max": [
+    0.005,
+    0.064,
+    0.259
+   ],
+   "file_vertices": 1239
+  },
+  "P01-SW": {
+   "render_tris": 98768,
+   "collision_tris": 2480,
+   "method": "weighted",
+   "topology": {
+    "triangles": 2480,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 0.9897,
+   "distance_m_p50_p95_max": [
+    0.007,
+    0.06,
+    0.221
+   ],
+   "file_vertices": 1236
+  },
+  "P01-W": {
+   "render_tris": 95948,
+   "collision_tris": 2474,
+   "method": "weighted",
+   "topology": {
+    "triangles": 2474,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   },
+   "within_0_10_m": 0.9859,
+   "distance_m_p50_p95_max": [
+    0.006,
+    0.059,
+    0.341
+   ],
+   "file_vertices": 1233
+  },
+  "P01-DRESSING": {
+   "render_tris": 83582,
+   "collision_tris": 2428,
+   "file_vertices": 1257,
+   "method": "per kind (see by_kind)",
+   "within_0_10_m": 0.9986,
+   "distance_m_p50_p95_max": [
+    0.009,
+    0.048,
+    0.112
+   ],
+   "covers": "every object of the dressing (67); the fit is measured on the whole piece",
+   "by_kind": {
+    "candle": {
+     "objects": 24,
+     "render_tris": 4752,
+     "area_share": 0.0345,
+     "collision_tris": 144,
+     "samples": 682,
+     "within_0_10_m": 1.0,
+     "shape": "an upright box per stub, taking in its flame"
+    },
+    "clay post": {
+     "objects": 2,
+     "render_tris": 376,
+     "area_share": 0.1958,
+     "collision_tris": 376,
+     "samples": 3913,
+     "within_0_10_m": 1.0,
+     "shape": "its own box"
+    },
+    "fungus": {
+     "objects": 10,
+     "render_tris": 8800,
+     "area_share": 0.0756,
+     "collision_tris": 320,
+     "samples": 1539,
+     "within_0_10_m": 1.0,
+     "shape": "a convex hull per cap, simplified to 32 triangles"
+    },
+    "husk": {
+     "objects": 2,
+     "render_tris": 57016,
+     "area_share": 0.5674,
+     "collision_tris": 676,
+     "samples": 11301,
+     "within_0_10_m": 0.9974,
+     "shape": "simplified like the pieces, sealed"
+    },
+    "roots": {
+     "objects": 1,
+     "render_tris": 10286,
+     "area_share": 0.0575,
+     "collision_tris": 900,
+     "samples": 1187,
+     "within_0_10_m": 1.0,
+     "shape": "a closed skin 4 cm outside the strands, simplified to 900 triangles"
+    },
+    "wire frame": {
+     "objects": 28,
+     "render_tris": 2352,
+     "area_share": 0.0692,
+     "collision_tris": 12,
+     "samples": 1378,
+     "within_0_10_m": 1.0,
+     "shape": "one blocking slab, floor to top strand, strands and pegs inside"
+    }
+   },
+   "topology": {
+    "triangles": 2428,
+    "open_edges": 0,
+    "non_manifold_edges": 0,
+    "edges_used_twice_in_one_direction": 0,
+    "triangles_sharing_their_three_corners": 0,
+    "triangles_under_1_mm2": 0
+   }
+  }
+ },
+ "walking": {
+  "reachable_cells": 5194,
+  "reachable_within_5_cm": 0.9842,
+  "reachable_cells_off": 82,
+  "walkable_cells": 5247,
+  "within_5_cm": 0.9762,
+  "height_diff_m_p50_p98_max": [
+   0.003,
+   0.063,
+   6.581
+  ],
+  "cells_walkable_on_render_but_not_on_collision": 26,
+  "cells_walkable_on_collision_but_not_on_render": 40
+ },
+ "rule": {
+  "max_tris": 2500,
+  "surface_fit_m": 0.1,
+  "walk_m": 0.05,
+  "method": "render mesh welded at texture seams (15 mm), holes of up to 30 edges closed, then MeshLab quadric edge collapse with up-facing surfaces from the floor to 2 m weighted 60x and wall feet below 2.2 m 4x; then null, collapsed and fin triangles removed and the small holes closed; then sealed (no edge shared by three or more triangles, faces turned to agree across every edge, twisted folds taken out, every open loop capped, each closed part facing out); positions only, shared vertices, no normals, UVs or materials. The dressing: every object covered, each kind with its own shape (by_kind)"
+ },
+ "all_within_budget": true,
+ "surface_fit_pass": true,
+ "walking_pass": true,
+ "rebuilt": {
+  "pieces": [
+   "P01-NE",
+   "P01-ROOF",
+   "P01-DRESSING"
+  ],
+  "from": "the render pieces as they are now (kit/P01-*.glb, full density)",
+  "kept_as_they_were_and_measured_again": [
+   "P01-C",
+   "P01-E",
+   "P01-FLOOR",
+   "P01-N",
+   "P01-NW",
+   "P01-S",
+   "P01-SE",
+   "P01-SW",
+   "P01-W"
+  ],
+  "the_kept_were_built": "road step 2, from the pieces as exported then (about 30,000 triangles each)",
+  "earlier_rebuilds": [
+   {
+    "pieces": [
+     "P01-N",
+     "P01-ROOF",
+     "P01-DRESSING"
+    ],
+    "kept": [
+     "P01-C",
+     "P01-E",
+     "P01-FLOOR",
+     "P01-NE",
+     "P01-NW",
+     "P01-S",
+     "P01-SE",
+     "P01-SW",
+     "P01-W"
+    ]
+   },
+   {
+    "pieces": [
+     "P01-S",
+     "P01-ROOF",
+     "P01-DRESSING"
+    ],
+    "kept": [
+     "P01-C",
+     "P01-E",
+     "P01-FLOOR",
+     "P01-N",
+     "P01-NE",
+     "P01-NW",
+     "P01-SE",
+     "P01-SW",
+     "P01-W"
+    ]
+   },
+   {
+    "pieces": [
+     "P01-S",
+     "P01-ROOF",
+     "P01-DRESSING"
+    ],
+    "kept": [
+     "P01-C",
+     "P01-E",
+     "P01-FLOOR",
+     "P01-N",
+     "P01-NE",
+     "P01-NW",
+     "P01-SE",
+     "P01-SW",
+     "P01-W"
+    ]
+   },
+   {
+    "pieces": [
+     "P01-W",
+     "P01-ROOF",
+     "P01-DRESSING"
+    ],
+    "kept": [
+     "P01-C",
+     "P01-E",
+     "P01-FLOOR",
+     "P01-N",
+     "P01-NE",
+     "P01-NW",
+     "P01-S",
+     "P01-SE",
+     "P01-SW"
+    ]
+   },
+   {
+    "pieces": [
+     "P01-W",
+     "P01-ROOF",
+     "P01-DRESSING"
+    ],
+    "kept": [
+     "P01-C",
+     "P01-E",
+     "P01-FLOOR",
+     "P01-N",
+     "P01-NE",
+     "P01-NW",
+     "P01-S",
+     "P01-SE",
+     "P01-SW"
+    ]
+   },
+   {
+    "pieces": [
+     "P01-W",
+     "P01-ROOF",
+     "P01-DRESSING"
+    ],
+    "kept": [
+     "P01-C",
+     "P01-E",
+     "P01-FLOOR",
+     "P01-N",
+     "P01-NE",
+     "P01-NW",
+     "P01-S",
+     "P01-SE",
+     "P01-SW"
+    ]
+   }
+  ]
+ },
+ "rebuilt_history": [
+  {
+   "pieces": [
+    "P01-N",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-NE",
+    "P01-NW",
+    "P01-S",
+    "P01-SE",
+    "P01-SW",
+    "P01-W"
+   ]
+  },
+  {
+   "pieces": [
+    "P01-S",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-N",
+    "P01-NE",
+    "P01-NW",
+    "P01-SE",
+    "P01-SW",
+    "P01-W"
+   ]
+  },
+  {
+   "pieces": [
+    "P01-S",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-N",
+    "P01-NE",
+    "P01-NW",
+    "P01-SE",
+    "P01-SW",
+    "P01-W"
+   ]
+  },
+  {
+   "pieces": [
+    "P01-W",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-N",
+    "P01-NE",
+    "P01-NW",
+    "P01-S",
+    "P01-SE",
+    "P01-SW"
+   ]
+  },
+  {
+   "pieces": [
+    "P01-W",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-N",
+    "P01-NE",
+    "P01-NW",
+    "P01-S",
+    "P01-SE",
+    "P01-SW"
+   ]
+  },
+  {
+   "pieces": [
+    "P01-W",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-N",
+    "P01-NE",
+    "P01-NW",
+    "P01-S",
+    "P01-SE",
+    "P01-SW"
+   ]
+  },
+  {
+   "pieces": [
+    "P01-NE",
+    "P01-ROOF",
+    "P01-DRESSING"
+   ],
+   "kept": [
+    "P01-C",
+    "P01-E",
+    "P01-FLOOR",
+    "P01-N",
+    "P01-NW",
+    "P01-S",
+    "P01-SE",
+    "P01-SW",
+    "P01-W"
+   ]
+  }
+ ]
+}

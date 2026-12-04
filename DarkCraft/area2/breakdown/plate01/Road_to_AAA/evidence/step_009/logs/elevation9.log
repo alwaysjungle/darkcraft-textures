@@ -1,0 +1,5 @@
+east_arm before {'looking': 'east (+x), north on the left', 'covered_m2': 73.38, 'G_h': 1.818, 'G_v': 1.677, 'G_h_over_G_v': 1.084, 'z_top_m': np.float64(7.21)}
+north_arm before {'looking': 'north (+y), east on the right', 'covered_m2': 78.64, 'G_h': 1.774, 'G_v': 1.743, 'G_h_over_G_v': 1.018, 'z_top_m': np.float64(7.21)}
+east_arm after {'looking': 'east (+x), north on the left', 'covered_m2': 56.39, 'G_h': 1.82, 'G_v': 2.092, 'G_h_over_G_v': 0.87, 'z_top_m': np.float64(5.54)}
+north_arm after {'looking': 'north (+y), east on the right', 'covered_m2': 60.43, 'G_h': 1.773, 'G_v': 2.17, 'G_h_over_G_v': 0.817, 'z_top_m': np.float64(5.54)}
+[memcap] peak 237 MB of 7000 MB

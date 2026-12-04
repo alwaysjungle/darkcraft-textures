@@ -1,0 +1,4761 @@
+{
+ "what": "Road step 9 (as step 8 made it): the leak test's roof seal, cell by cell: which wall cells have no roof over them, before and after, and where they stand\nagainst the room.\n\nThe grid is plate01_kit_leaks.py's, made again from the GLBs as step 7's make/roof_seal_cells.py makes it (0.25 m cells over x 0-24,\ny 0-24, read at each cell's centre; every triangle crossed with the vertical line through the centre, plate01_roof_bend.hits). A cell's\ntop is the highest surface of every GLB but P01-ROOF and P01-DRESSING (its piece is the cell's owner); its roof is the lowest P01-ROOF\nsurface above z = -1. Floor cells have their top under 1.6 m; inner wall cells (the leak test's \"inner face of every wall\") have their top\nabove 3 m and touch a floor cell (3 x 3); a wall cell has no roof over it when no P01-ROOF surface crosses its vertical line.\n\nThe leak test's floor rule takes any cell whose top is under 1.6 m for floor, outside the room as well as in it. So it also counts, as an\ninner wall cell, a wall-top cell beside the bottom of a wall's back face where that face leans out past the kit's edge, below the room's\nfloor. Reported per kit, overall and per piece:\n1. the leak test's counts (inner wall cells, those with no roof over them), made again here, beside the leak test's own (leaks.json);\n2. the same with the floor taken only inside the plan's room outline (plate01_map_pieces.O), or within 0.5 m or 1.0 m of it (the room's\n   wall faces: a wall cell that touches the room's floor);\n3. every inner wall cell whose roof changed between the kits (roof over it in one kit, none in the other): its place, piece, top, roof in\n   each kit, the floor cells it touches (their tops) and their distance from the room outline (negative inside);\n4. the roof over each true-proportion wall's top (P01-N, P01-S, P01-W, P01-NE: every cell of the piece's top above 3 m): cells with a roof\n   surface above the top, cells with roof only below the top (the roof's rim inside the wall's body), and cells with no roof surface.\n5. the leak test's \"floor without roof\" (its floor cells with no P01-ROOF surface over them, in m2), made again here, inside and outside\n   the room outline; and every cell that is floor without roof in one kit and not in the other: its place, piece, top and roof in each\n   kit, and its distance from the room outline.\nA map (OUT.png): the east side of the grid, x 14-24, y 10-24, after this step: inner wall cells by their roof, the floor cells (inside or\noutside the room outline), the room outline, and the cells that changed.",
+ "before": {
+  "the_leak_test_gives": {
+   "inner_wall_cells": 380,
+   "no_roof_over_the_wall_share": 0.2,
+   "by_piece_inner_cells_and_no_roof_share": {
+    "P01-E": [
+     44,
+     0.386
+    ],
+    "P01-N": [
+     30,
+     0.0
+    ],
+    "P01-NE": [
+     53,
+     0.472
+    ],
+    "P01-NW": [
+     92,
+     0.174
+    ],
+    "P01-S": [
+     90,
+     0.1
+    ],
+    "P01-SE": [
+     1,
+     0.0
+    ],
+    "P01-SW": [
+     43,
+     0.163
+    ],
+    "P01-W": [
+     27,
+     0.074
+    ]
+   }
+  },
+  "made_again_here": {
+   "the_leak_test": {
+    "inner_wall_cells": 380,
+    "with_no_roof_over_them": 76,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      44,
+      17
+     ],
+     "P01-N": [
+      30,
+      0
+     ],
+     "P01-NE": [
+      53,
+      25
+     ],
+     "P01-NW": [
+      92,
+      16
+     ],
+     "P01-S": [
+      90,
+      9
+     ],
+     "P01-SE": [
+      1,
+      0
+     ],
+     "P01-SW": [
+      43,
+      7
+     ],
+     "P01-W": [
+      27,
+      2
+     ]
+    }
+   },
+   "floor_inside_the_room_outline": {
+    "inner_wall_cells": 132,
+    "with_no_roof_over_them": 0,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      13,
+      0
+     ],
+     "P01-N": [
+      3,
+      0
+     ],
+     "P01-NW": [
+      37,
+      0
+     ],
+     "P01-S": [
+      68,
+      0
+     ],
+     "P01-SW": [
+      2,
+      0
+     ],
+     "P01-W": [
+      9,
+      0
+     ]
+    }
+   },
+   "floor_within_0_5_m_of_the_room_outline": {
+    "inner_wall_cells": 227,
+    "with_no_roof_over_them": 4,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      24,
+      4
+     ],
+     "P01-N": [
+      28,
+      0
+     ],
+     "P01-NE": [
+      7,
+      0
+     ],
+     "P01-NW": [
+      56,
+      0
+     ],
+     "P01-S": [
+      72,
+      0
+     ],
+     "P01-SW": [
+      22,
+      0
+     ],
+     "P01-W": [
+      18,
+      0
+     ]
+    }
+   },
+   "floor_within_1_0_m_of_the_room_outline": {
+    "inner_wall_cells": 273,
+    "with_no_roof_over_them": 8,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      31,
+      6
+     ],
+     "P01-N": [
+      28,
+      0
+     ],
+     "P01-NE": [
+      27,
+      0
+     ],
+     "P01-NW": [
+      59,
+      0
+     ],
+     "P01-S": [
+      74,
+      0
+     ],
+     "P01-SW": [
+      36,
+      2
+     ],
+     "P01-W": [
+      18,
+      0
+     ]
+    }
+   }
+  },
+  "the_roof_over_each_true_proportion_walls_top": {
+   "P01-N": {
+    "top_cells_over_3_m": 84,
+    "roof_surface_above_the_top": 76,
+    "roof_only_below_the_top": 8,
+    "no_roof_surface": 0,
+    "no_roof_surface_x_m": null,
+    "no_roof_surface_y_m": null,
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": null
+   },
+   "P01-S": {
+    "top_cells_over_3_m": 392,
+    "roof_surface_above_the_top": 217,
+    "roof_only_below_the_top": 0,
+    "no_roof_surface": 175,
+    "no_roof_surface_x_m": [
+     8.875,
+     14.875
+    ],
+    "no_roof_surface_y_m": [
+     0.375,
+     2.875
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     -0.4,
+     2.51
+    ]
+   },
+   "P01-W": {
+    "top_cells_over_3_m": 250,
+    "roof_surface_above_the_top": 136,
+    "roof_only_below_the_top": 99,
+    "no_roof_surface": 15,
+    "no_roof_surface_x_m": [
+     0.625,
+     1.375
+    ],
+    "no_roof_surface_y_m": [
+     14.875,
+     15.625
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     1.18,
+     2.08
+    ]
+   },
+   "P01-NE": {
+    "top_cells_over_3_m": 292,
+    "roof_surface_above_the_top": 32,
+    "roof_only_below_the_top": 74,
+    "no_roof_surface": 186,
+    "no_roof_surface_x_m": [
+     14.375,
+     23.375
+    ],
+    "no_roof_surface_y_m": [
+     14.625,
+     23.125
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     1.11,
+     3.78
+    ]
+   }
+  },
+  "floor_without_roof": {
+   "the_leak_test_gives_m2": 24.9,
+   "cells": 398,
+   "m2": 24.88,
+   "cells_inside_the_room_outline": 286,
+   "cells_outside_it": 112
+  }
+ },
+ "after": {
+  "the_leak_test_gives": {
+   "inner_wall_cells": 383,
+   "no_roof_over_the_wall_share": 0.107,
+   "by_piece_inner_cells_and_no_roof_share": {
+    "P01-E": [
+     45,
+     0.067
+    ],
+    "P01-N": [
+     30,
+     0.0
+    ],
+    "P01-NE": [
+     55,
+     0.073
+    ],
+    "P01-NW": [
+     92,
+     0.174
+    ],
+    "P01-S": [
+     90,
+     0.1
+    ],
+    "P01-SE": [
+     1,
+     0.0
+    ],
+    "P01-SW": [
+     43,
+     0.163
+    ],
+    "P01-W": [
+     27,
+     0.074
+    ]
+   }
+  },
+  "made_again_here": {
+   "the_leak_test": {
+    "inner_wall_cells": 383,
+    "with_no_roof_over_them": 41,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      45,
+      3
+     ],
+     "P01-N": [
+      30,
+      0
+     ],
+     "P01-NE": [
+      55,
+      4
+     ],
+     "P01-NW": [
+      92,
+      16
+     ],
+     "P01-S": [
+      90,
+      9
+     ],
+     "P01-SE": [
+      1,
+      0
+     ],
+     "P01-SW": [
+      43,
+      7
+     ],
+     "P01-W": [
+      27,
+      2
+     ]
+    }
+   },
+   "floor_inside_the_room_outline": {
+    "inner_wall_cells": 132,
+    "with_no_roof_over_them": 0,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      13,
+      0
+     ],
+     "P01-N": [
+      3,
+      0
+     ],
+     "P01-NW": [
+      37,
+      0
+     ],
+     "P01-S": [
+      68,
+      0
+     ],
+     "P01-SW": [
+      2,
+      0
+     ],
+     "P01-W": [
+      9,
+      0
+     ]
+    }
+   },
+   "floor_within_0_5_m_of_the_room_outline": {
+    "inner_wall_cells": 227,
+    "with_no_roof_over_them": 0,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      24,
+      0
+     ],
+     "P01-N": [
+      28,
+      0
+     ],
+     "P01-NE": [
+      7,
+      0
+     ],
+     "P01-NW": [
+      56,
+      0
+     ],
+     "P01-S": [
+      72,
+      0
+     ],
+     "P01-SW": [
+      22,
+      0
+     ],
+     "P01-W": [
+      18,
+      0
+     ]
+    }
+   },
+   "floor_within_1_0_m_of_the_room_outline": {
+    "inner_wall_cells": 273,
+    "with_no_roof_over_them": 3,
+    "by_piece_inner_cells_and_with_no_roof": {
+     "P01-E": [
+      31,
+      1
+     ],
+     "P01-N": [
+      28,
+      0
+     ],
+     "P01-NE": [
+      27,
+      0
+     ],
+     "P01-NW": [
+      59,
+      0
+     ],
+     "P01-S": [
+      74,
+      0
+     ],
+     "P01-SW": [
+      36,
+      2
+     ],
+     "P01-W": [
+      18,
+      0
+     ]
+    }
+   }
+  },
+  "the_roof_over_each_true_proportion_walls_top": {
+   "P01-N": {
+    "top_cells_over_3_m": 84,
+    "roof_surface_above_the_top": 73,
+    "roof_only_below_the_top": 11,
+    "no_roof_surface": 0,
+    "no_roof_surface_x_m": null,
+    "no_roof_surface_y_m": null,
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": null
+   },
+   "P01-S": {
+    "top_cells_over_3_m": 392,
+    "roof_surface_above_the_top": 217,
+    "roof_only_below_the_top": 0,
+    "no_roof_surface": 175,
+    "no_roof_surface_x_m": [
+     8.875,
+     14.875
+    ],
+    "no_roof_surface_y_m": [
+     0.375,
+     2.875
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     -0.4,
+     2.51
+    ]
+   },
+   "P01-W": {
+    "top_cells_over_3_m": 250,
+    "roof_surface_above_the_top": 136,
+    "roof_only_below_the_top": 99,
+    "no_roof_surface": 15,
+    "no_roof_surface_x_m": [
+     0.625,
+     1.375
+    ],
+    "no_roof_surface_y_m": [
+     14.875,
+     15.625
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     1.18,
+     2.08
+    ]
+   },
+   "P01-NE": {
+    "top_cells_over_3_m": 290,
+    "roof_surface_above_the_top": 113,
+    "roof_only_below_the_top": 35,
+    "no_roof_surface": 142,
+    "no_roof_surface_x_m": [
+     14.375,
+     23.375
+    ],
+    "no_roof_surface_y_m": [
+     14.625,
+     22.875
+    ],
+    "no_roof_surface_distance_from_the_room_outline_m_min_max": [
+     1.36,
+     3.78
+    ]
+   }
+  },
+  "floor_without_roof": {
+   "the_leak_test_gives_m2": 19.6,
+   "cells": 313,
+   "m2": 19.56,
+   "cells_inside_the_room_outline": 285,
+   "cells_outside_it": 28
+  }
+ },
+ "inner_wall_cells_whose_roof_changed": {
+  "roof_before_none_after": [],
+  "none_before_roof_after": [
+   {
+    "x": 20.375,
+    "y": 14.125,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.53,
+     "after": 7.53
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.92
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 0.38,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.125,
+       13.875,
+       0.22,
+       0.12
+      ],
+      [
+       20.125,
+       14.125,
+       0.13,
+       0.12
+      ],
+      [
+       20.125,
+       14.375,
+       0.03,
+       0.24
+      ]
+     ],
+     "after": [
+      [
+       20.125,
+       13.875,
+       0.22,
+       0.12
+      ],
+      [
+       20.125,
+       14.125,
+       0.13,
+       0.12
+      ],
+      [
+       20.125,
+       14.375,
+       0.03,
+       0.24
+      ]
+     ]
+    }
+   },
+   {
+    "x": 20.375,
+    "y": 14.375,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.54,
+     "after": 7.54
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.77
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 0.43,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.125,
+       14.125,
+       0.13,
+       0.12
+      ],
+      [
+       20.125,
+       14.375,
+       0.03,
+       0.24
+      ],
+      [
+       20.125,
+       14.625,
+       0.02,
+       0.47
+      ]
+     ],
+     "after": [
+      [
+       20.125,
+       14.125,
+       0.13,
+       0.12
+      ],
+      [
+       20.125,
+       14.375,
+       0.03,
+       0.24
+      ],
+      [
+       20.125,
+       14.625,
+       0.02,
+       0.47
+      ]
+     ]
+    }
+   },
+   {
+    "x": 20.375,
+    "y": 14.625,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.54,
+     "after": 7.54
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.63
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 0.59,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.125,
+       14.375,
+       0.03,
+       0.24
+      ],
+      [
+       20.125,
+       14.625,
+       0.02,
+       0.47
+      ],
+      [
+       20.125,
+       14.875,
+       0.03,
+       0.52
+      ]
+     ],
+     "after": [
+      [
+       20.125,
+       14.375,
+       0.03,
+       0.24
+      ],
+      [
+       20.125,
+       14.625,
+       0.02,
+       0.47
+      ],
+      [
+       20.125,
+       14.875,
+       0.03,
+       0.52
+      ]
+     ]
+    }
+   },
+   {
+    "x": 20.375,
+    "y": 14.875,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.52,
+     "after": 7.52
+    },
+    "roof_m": {
+     "before": null,
+     "after": 6.26
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 0.77,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.125,
+       14.625,
+       0.02,
+       0.47
+      ],
+      [
+       20.125,
+       14.875,
+       0.03,
+       0.52
+      ],
+      [
+       20.125,
+       15.125,
+       0.03,
+       0.52
+      ],
+      [
+       20.375,
+       15.125,
+       0.89,
+       0.77
+      ]
+     ],
+     "after": [
+      [
+       20.125,
+       14.625,
+       0.02,
+       0.47
+      ],
+      [
+       20.125,
+       14.875,
+       0.03,
+       0.52
+      ],
+      [
+       20.125,
+       15.125,
+       0.03,
+       0.52
+      ],
+      [
+       20.375,
+       15.125,
+       0.89,
+       0.77
+      ]
+     ]
+    }
+   },
+   {
+    "x": 20.625,
+    "y": 15.125,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.54,
+     "after": 7.54
+    },
+    "roof_m": {
+     "before": null,
+     "after": 6.03
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.02,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.375,
+       15.125,
+       0.89,
+       0.77
+      ],
+      [
+       20.375,
+       15.375,
+       0.87,
+       0.8
+      ],
+      [
+       20.625,
+       15.375,
+       0.91,
+       1.05
+      ]
+     ],
+     "after": [
+      [
+       20.375,
+       15.125,
+       0.89,
+       0.77
+      ],
+      [
+       20.375,
+       15.375,
+       0.87,
+       0.8
+      ],
+      [
+       20.625,
+       15.375,
+       0.91,
+       1.05
+      ]
+     ]
+    }
+   },
+   {
+    "x": 20.875,
+    "y": 15.375,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.5,
+     "after": 7.5
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.81
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.29,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.625,
+       15.375,
+       0.91,
+       1.05
+      ],
+      [
+       20.625,
+       15.625,
+       0.82,
+       1.12
+      ]
+     ],
+     "after": [
+      [
+       20.625,
+       15.375,
+       0.91,
+       1.05
+      ],
+      [
+       20.625,
+       15.625,
+       0.82,
+       1.12
+      ]
+     ]
+    }
+   },
+   {
+    "x": 20.875,
+    "y": 15.625,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.5,
+     "after": 7.5
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.33
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.36,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.625,
+       15.375,
+       0.91,
+       1.05
+      ],
+      [
+       20.625,
+       15.625,
+       0.82,
+       1.12
+      ],
+      [
+       20.625,
+       15.875,
+       0.85,
+       1.25
+      ]
+     ],
+     "after": [
+      [
+       20.625,
+       15.375,
+       0.91,
+       1.05
+      ],
+      [
+       20.625,
+       15.625,
+       0.82,
+       1.12
+      ],
+      [
+       20.625,
+       15.875,
+       0.85,
+       1.25
+      ]
+     ]
+    }
+   },
+   {
+    "x": 20.875,
+    "y": 15.875,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.5,
+     "after": 7.5
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.15
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.46,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.625,
+       15.625,
+       0.82,
+       1.12
+      ],
+      [
+       20.625,
+       15.875,
+       0.85,
+       1.25
+      ],
+      [
+       20.625,
+       16.125,
+       0.89,
+       1.22
+      ],
+      [
+       20.875,
+       16.125,
+       1.42,
+       1.45
+      ]
+     ],
+     "after": [
+      [
+       20.625,
+       15.625,
+       0.82,
+       1.12
+      ],
+      [
+       20.625,
+       15.875,
+       0.85,
+       1.25
+      ],
+      [
+       20.625,
+       16.125,
+       0.89,
+       1.22
+      ],
+      [
+       20.875,
+       16.125,
+       1.09,
+       1.45
+      ]
+     ]
+    }
+   },
+   {
+    "x": 21.125,
+    "y": 15.875,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.51,
+     "after": 7.51
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.11
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.68,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.875,
+       16.125,
+       1.42,
+       1.45
+      ]
+     ],
+     "after": [
+      [
+       20.875,
+       16.125,
+       1.09,
+       1.45
+      ]
+     ]
+    }
+   },
+   {
+    "x": 21.125,
+    "y": 16.125,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.51,
+     "after": 7.51
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.08
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.68,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.875,
+       16.125,
+       1.42,
+       1.45
+      ],
+      [
+       20.875,
+       16.375,
+       1.2,
+       1.35
+      ]
+     ],
+     "after": [
+      [
+       20.875,
+       16.125,
+       1.09,
+       1.45
+      ],
+      [
+       20.875,
+       16.375,
+       0.92,
+       1.35
+      ]
+     ]
+    }
+   },
+   {
+    "x": 21.125,
+    "y": 16.375,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.34,
+     "after": 7.34
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.18
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.58,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       20.875,
+       16.125,
+       1.42,
+       1.45
+      ],
+      [
+       20.875,
+       16.375,
+       1.2,
+       1.35
+      ],
+      [
+       20.875,
+       16.625,
+       0.21,
+       1.25
+      ],
+      [
+       21.125,
+       16.625,
+       1.55,
+       1.48
+      ],
+      [
+       21.375,
+       16.625,
+       1.54,
+       1.71
+      ]
+     ],
+     "after": [
+      [
+       20.875,
+       16.125,
+       1.09,
+       1.45
+      ],
+      [
+       20.875,
+       16.375,
+       0.92,
+       1.35
+      ],
+      [
+       20.875,
+       16.625,
+       0.16,
+       1.25
+      ],
+      [
+       21.125,
+       16.625,
+       1.19,
+       1.48
+      ],
+      [
+       21.375,
+       16.625,
+       1.19,
+       1.71
+      ]
+     ]
+    }
+   },
+   {
+    "x": 21.375,
+    "y": 16.375,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 7.1,
+     "after": 7.1
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.97
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.81,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       21.125,
+       16.625,
+       1.55,
+       1.48
+      ],
+      [
+       21.375,
+       16.625,
+       1.54,
+       1.71
+      ],
+      [
+       21.625,
+       16.625,
+       1.54,
+       1.94
+      ]
+     ],
+     "after": [
+      [
+       21.125,
+       16.625,
+       1.19,
+       1.48
+      ],
+      [
+       21.375,
+       16.625,
+       1.19,
+       1.71
+      ],
+      [
+       21.625,
+       16.625,
+       1.19,
+       1.94
+      ]
+     ]
+    }
+   },
+   {
+    "x": 21.625,
+    "y": 16.375,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 4.36,
+     "after": 4.36
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.79
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 2.04,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       21.375,
+       16.625,
+       1.54,
+       1.71
+      ],
+      [
+       21.625,
+       16.625,
+       1.54,
+       1.94
+      ],
+      [
+       21.875,
+       16.625,
+       1.54,
+       2.16
+      ]
+     ],
+     "after": [
+      [
+       21.375,
+       16.625,
+       1.19,
+       1.71
+      ],
+      [
+       21.625,
+       16.625,
+       1.19,
+       1.94
+      ],
+      [
+       21.875,
+       16.625,
+       1.18,
+       2.16
+      ]
+     ]
+    }
+   },
+   {
+    "x": 21.875,
+    "y": 16.375,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 6.88,
+     "after": 6.88
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.07
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 2.27,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       21.625,
+       16.625,
+       1.54,
+       1.94
+      ],
+      [
+       21.875,
+       16.625,
+       1.54,
+       2.16
+      ],
+      [
+       22.125,
+       16.625,
+       1.53,
+       2.39
+      ]
+     ],
+     "after": [
+      [
+       21.625,
+       16.625,
+       1.19,
+       1.94
+      ],
+      [
+       21.875,
+       16.625,
+       1.18,
+       2.16
+      ],
+      [
+       22.125,
+       16.625,
+       1.17,
+       2.39
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.125,
+    "y": 16.375,
+    "piece": {
+     "before": "P01-E",
+     "after": "P01-E"
+    },
+    "top_m": {
+     "before": 6.92,
+     "after": 6.92
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.33
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 2.5,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       21.875,
+       16.625,
+       1.54,
+       2.16
+      ],
+      [
+       22.125,
+       16.625,
+       1.53,
+       2.39
+      ]
+     ],
+     "after": [
+      [
+       21.875,
+       16.625,
+       1.18,
+       2.16
+      ],
+      [
+       22.125,
+       16.625,
+       1.17,
+       2.39
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 16.875,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.9,
+     "after": 5.31
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.05
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 2.51,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       16.625,
+       1.53,
+       2.39
+      ],
+      [
+       22.125,
+       16.875,
+       1.52,
+       2.29
+      ],
+      [
+       22.125,
+       17.125,
+       1.53,
+       2.18
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       16.625,
+       1.17,
+       2.39
+      ],
+      [
+       22.125,
+       16.875,
+       1.17,
+       2.29
+      ],
+      [
+       22.125,
+       17.125,
+       1.18,
+       2.18
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 17.125,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.85,
+     "after": 5.26
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.92
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 2.41,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       16.875,
+       1.52,
+       2.29
+      ],
+      [
+       22.125,
+       17.125,
+       1.53,
+       2.18
+      ],
+      [
+       22.125,
+       17.375,
+       1.5,
+       2.07
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       16.875,
+       1.17,
+       2.29
+      ],
+      [
+       22.125,
+       17.125,
+       1.18,
+       2.18
+      ],
+      [
+       22.125,
+       17.375,
+       1.15,
+       2.07
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 17.375,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 5.26,
+     "after": 4.04
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.86
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 2.3,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       17.125,
+       1.53,
+       2.18
+      ],
+      [
+       22.125,
+       17.375,
+       1.5,
+       2.07
+      ],
+      [
+       22.125,
+       17.625,
+       1.45,
+       1.97
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       17.125,
+       1.18,
+       2.18
+      ],
+      [
+       22.125,
+       17.375,
+       1.15,
+       2.07
+      ],
+      [
+       22.125,
+       17.625,
+       1.11,
+       1.97
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 17.625,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 5.18,
+     "after": 3.98
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.84
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 2.19,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       17.375,
+       1.5,
+       2.07
+      ],
+      [
+       22.125,
+       17.625,
+       1.45,
+       1.97
+      ],
+      [
+       22.125,
+       17.875,
+       1.45,
+       1.86
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       17.375,
+       1.15,
+       2.07
+      ],
+      [
+       22.125,
+       17.625,
+       1.11,
+       1.97
+      ],
+      [
+       22.125,
+       17.875,
+       1.12,
+       1.86
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 17.875,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 4.59,
+     "after": 3.53
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.84
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 2.09,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       17.625,
+       1.45,
+       1.97
+      ],
+      [
+       22.125,
+       17.875,
+       1.45,
+       1.86
+      ],
+      [
+       22.125,
+       18.125,
+       1.45,
+       1.76
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       17.625,
+       1.11,
+       1.97
+      ],
+      [
+       22.125,
+       17.875,
+       1.12,
+       1.86
+      ],
+      [
+       22.125,
+       18.125,
+       1.11,
+       1.76
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 18.125,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 5.2,
+     "after": 4.0
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.84
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.98,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       17.875,
+       1.45,
+       1.86
+      ],
+      [
+       22.125,
+       18.125,
+       1.45,
+       1.76
+      ],
+      [
+       22.125,
+       18.375,
+       1.44,
+       1.65
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       17.875,
+       1.12,
+       1.86
+      ],
+      [
+       22.125,
+       18.125,
+       1.11,
+       1.76
+      ],
+      [
+       22.125,
+       18.375,
+       1.11,
+       1.65
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 18.375,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.73,
+     "after": 5.18
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.87
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.88,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       18.125,
+       1.45,
+       1.76
+      ],
+      [
+       22.125,
+       18.375,
+       1.44,
+       1.65
+      ],
+      [
+       22.125,
+       18.625,
+       1.43,
+       1.55
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       18.125,
+       1.11,
+       1.76
+      ],
+      [
+       22.125,
+       18.375,
+       1.11,
+       1.65
+      ],
+      [
+       22.125,
+       18.625,
+       1.1,
+       1.55
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 18.625,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.8,
+     "after": 5.23
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.91
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.78,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       18.375,
+       1.44,
+       1.65
+      ],
+      [
+       22.125,
+       18.625,
+       1.43,
+       1.55
+      ],
+      [
+       22.125,
+       18.875,
+       1.42,
+       1.46
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       18.375,
+       1.11,
+       1.65
+      ],
+      [
+       22.125,
+       18.625,
+       1.1,
+       1.55
+      ],
+      [
+       22.125,
+       18.875,
+       1.09,
+       1.46
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 18.875,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.69,
+     "after": 5.14
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.95
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.69,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       18.625,
+       1.43,
+       1.55
+      ],
+      [
+       22.125,
+       18.875,
+       1.42,
+       1.46
+      ],
+      [
+       22.125,
+       19.125,
+       1.41,
+       1.37
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       18.625,
+       1.1,
+       1.55
+      ],
+      [
+       22.125,
+       18.875,
+       1.09,
+       1.46
+      ],
+      [
+       22.125,
+       19.125,
+       1.08,
+       1.37
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 19.125,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.72,
+     "after": 5.17
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.97
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.6,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       18.875,
+       1.42,
+       1.46
+      ],
+      [
+       22.125,
+       19.125,
+       1.41,
+       1.37
+      ],
+      [
+       22.125,
+       19.375,
+       1.4,
+       1.28
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       18.875,
+       1.09,
+       1.46
+      ],
+      [
+       22.125,
+       19.125,
+       1.08,
+       1.37
+      ],
+      [
+       22.125,
+       19.375,
+       1.07,
+       1.28
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 19.375,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.81,
+     "after": 5.24
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.0
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.52,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       19.125,
+       1.41,
+       1.37
+      ],
+      [
+       22.125,
+       19.375,
+       1.4,
+       1.28
+      ],
+      [
+       22.125,
+       19.625,
+       1.39,
+       1.2
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       19.125,
+       1.08,
+       1.37
+      ],
+      [
+       22.125,
+       19.375,
+       1.07,
+       1.28
+      ],
+      [
+       22.125,
+       19.625,
+       1.07,
+       1.2
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 19.625,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.81,
+     "after": 5.24
+    },
+    "roof_m": {
+     "before": null,
+     "after": 5.0
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.44,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       19.375,
+       1.4,
+       1.28
+      ],
+      [
+       22.125,
+       19.625,
+       1.39,
+       1.2
+      ],
+      [
+       22.125,
+       19.875,
+       1.39,
+       1.14
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       19.375,
+       1.07,
+       1.28
+      ],
+      [
+       22.125,
+       19.625,
+       1.07,
+       1.2
+      ],
+      [
+       22.125,
+       19.875,
+       1.07,
+       1.14
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 19.875,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.5,
+     "after": 4.99
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.98
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.38,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       19.625,
+       1.39,
+       1.2
+      ],
+      [
+       22.125,
+       19.875,
+       1.39,
+       1.14
+      ],
+      [
+       22.125,
+       20.125,
+       1.37,
+       1.08
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       19.625,
+       1.07,
+       1.2
+      ],
+      [
+       22.125,
+       19.875,
+       1.07,
+       1.14
+      ],
+      [
+       22.125,
+       20.125,
+       1.06,
+       1.08
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 20.125,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.48,
+     "after": 4.99
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.95
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.33,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       19.875,
+       1.39,
+       1.14
+      ],
+      [
+       22.125,
+       20.125,
+       1.37,
+       1.08
+      ],
+      [
+       22.125,
+       20.375,
+       1.39,
+       1.05
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       19.875,
+       1.07,
+       1.14
+      ],
+      [
+       22.125,
+       20.125,
+       1.06,
+       1.08
+      ],
+      [
+       22.125,
+       20.375,
+       1.07,
+       1.05
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 20.375,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.23,
+     "after": 4.79
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.94
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.3,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       20.125,
+       1.37,
+       1.08
+      ],
+      [
+       22.125,
+       20.375,
+       1.39,
+       1.05
+      ],
+      [
+       22.125,
+       20.625,
+       1.39,
+       1.04
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       20.125,
+       1.06,
+       1.08
+      ],
+      [
+       22.125,
+       20.375,
+       1.07,
+       1.05
+      ],
+      [
+       22.125,
+       20.625,
+       1.07,
+       1.04
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 20.625,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 4.66,
+     "after": 3.59
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.61
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.29,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       20.375,
+       1.39,
+       1.05
+      ],
+      [
+       22.125,
+       20.625,
+       1.39,
+       1.04
+      ],
+      [
+       22.125,
+       20.875,
+       1.39,
+       1.06
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       20.375,
+       1.07,
+       1.05
+      ],
+      [
+       22.125,
+       20.625,
+       1.07,
+       1.04
+      ],
+      [
+       22.125,
+       20.875,
+       1.07,
+       1.06
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 20.875,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 4.69,
+     "after": 3.61
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.61
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.31,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       20.625,
+       1.39,
+       1.04
+      ],
+      [
+       22.125,
+       20.875,
+       1.39,
+       1.06
+      ],
+      [
+       22.125,
+       21.125,
+       1.39,
+       1.11
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       20.625,
+       1.07,
+       1.04
+      ],
+      [
+       22.125,
+       20.875,
+       1.07,
+       1.06
+      ],
+      [
+       22.125,
+       21.125,
+       1.07,
+       1.11
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 21.125,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 5.48,
+     "after": 4.22
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.65
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.35,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       20.875,
+       1.39,
+       1.06
+      ],
+      [
+       22.125,
+       21.125,
+       1.39,
+       1.11
+      ],
+      [
+       22.125,
+       21.375,
+       1.4,
+       1.2
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       20.875,
+       1.07,
+       1.06
+      ],
+      [
+       22.125,
+       21.125,
+       1.07,
+       1.11
+      ],
+      [
+       22.125,
+       21.375,
+       1.07,
+       1.2
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 21.375,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 4.68,
+     "after": 3.6
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.71
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.43,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       21.125,
+       1.39,
+       1.11
+      ],
+      [
+       22.125,
+       21.375,
+       1.4,
+       1.2
+      ],
+      [
+       22.125,
+       21.625,
+       1.41,
+       1.31
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       21.125,
+       1.07,
+       1.11
+      ],
+      [
+       22.125,
+       21.375,
+       1.07,
+       1.2
+      ],
+      [
+       22.125,
+       21.625,
+       1.08,
+       1.31
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 21.625,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 5.65,
+     "after": 4.34
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.75
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.53,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       21.375,
+       1.4,
+       1.2
+      ],
+      [
+       22.125,
+       21.625,
+       1.41,
+       1.31
+      ],
+      [
+       22.125,
+       21.875,
+       1.42,
+       1.45
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       21.375,
+       1.07,
+       1.2
+      ],
+      [
+       22.125,
+       21.625,
+       1.08,
+       1.31
+      ],
+      [
+       22.125,
+       21.875,
+       1.09,
+       1.45
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 21.875,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 5.69,
+     "after": 4.37
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.71
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.66,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       21.625,
+       1.41,
+       1.31
+      ],
+      [
+       22.125,
+       21.875,
+       1.42,
+       1.45
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       21.625,
+       1.08,
+       1.31
+      ],
+      [
+       22.125,
+       21.875,
+       1.09,
+       1.45
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.125,
+    "y": 22.125,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.87,
+     "after": 5.28
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.5
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.62,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       21.875,
+       21.875,
+       1.37,
+       1.26
+      ],
+      [
+       22.125,
+       21.875,
+       1.42,
+       1.45
+      ]
+     ],
+     "after": [
+      [
+       21.875,
+       21.875,
+       1.05,
+       1.26
+      ],
+      [
+       22.125,
+       21.875,
+       1.09,
+       1.45
+      ]
+     ]
+    }
+   },
+   {
+    "x": 22.375,
+    "y": 22.125,
+    "piece": {
+     "before": "P01-NE",
+     "after": "P01-NE"
+    },
+    "top_m": {
+     "before": 6.93,
+     "after": 5.33
+    },
+    "roof_m": {
+     "before": null,
+     "after": 4.61
+    },
+    "inner_by_the_leak_test": {
+     "before": true,
+     "after": true
+    },
+    "distance_from_the_room_outline_m": 1.8,
+    "floor_cells_it_touches_x_y_top_distance_from_the_outline": {
+     "before": [
+      [
+       22.125,
+       21.875,
+       1.42,
+       1.45
+      ]
+     ],
+     "after": [
+      [
+       22.125,
+       21.875,
+       1.09,
+       1.45
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "summary": {
+  "no_roof_by_rule_before_after": {
+   "the_leak_test": [
+    76,
+    41
+   ],
+   "floor_inside_the_room_outline": [
+    0,
+    0
+   ],
+   "floor_within_0_5_m_of_the_room_outline": [
+    4,
+    0
+   ],
+   "floor_within_1_0_m_of_the_room_outline": [
+    8,
+    3
+   ]
+  },
+  "inner_cells_by_rule_before_after": {
+   "the_leak_test": [
+    380,
+    383
+   ],
+   "floor_inside_the_room_outline": [
+    132,
+    132
+   ],
+   "floor_within_0_5_m_of_the_room_outline": [
+    227,
+    227
+   ],
+   "floor_within_1_0_m_of_the_room_outline": [
+    273,
+    273
+   ]
+  },
+  "cells_that_lost_their_roof": 0,
+  "their_distance_from_the_room_outline_m_min_max": null,
+  "their_floor_cells_distance_from_the_outline_m_min": null,
+  "their_floor_cells_top_m_min_max": null,
+  "cells_that_gained_a_roof": 38,
+  "floor_without_roof": {
+   "cells_before_after": [
+    398,
+    313
+   ],
+   "m2_before_after": [
+    24.88,
+    19.56
+   ],
+   "the_leak_test_gives_m2_before_after": [
+    24.9,
+    19.6
+   ],
+   "cells_only_after": 1,
+   "cells_only_before": 86,
+   "only_after_x_y_m": [
+    [
+     14.625,
+     14.625
+    ],
+    [
+     23.125,
+     23.125
+    ]
+   ],
+   "only_after_distance_from_the_room_outline_m_min_max": [
+    1.86,
+    1.86
+   ],
+   "only_after_pieces": [
+    "P01-NE"
+   ],
+   "only_before_x_y_m": [
+    [
+     19.375,
+     22.125
+    ],
+    [
+     14.125,
+     21.875
+    ]
+   ],
+   "only_before_distance_from_the_room_outline_m_min_max": [
+    -0.23,
+    2.39
+   ]
+  }
+ },
+ "floor_cells_without_roof_that_changed": [
+  {
+   "x": 20.125,
+   "y": 14.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.13,
+    "after": 0.13
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.93
+   },
+   "distance_from_the_room_outline_m": 0.12
+  },
+  {
+   "x": 19.875,
+   "y": 14.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-FLOOR",
+    "after": "P01-FLOOR"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.76
+   },
+   "distance_from_the_room_outline_m": 0.21
+  },
+  {
+   "x": 20.125,
+   "y": 14.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.73
+   },
+   "distance_from_the_room_outline_m": 0.24
+  },
+  {
+   "x": 19.625,
+   "y": 14.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.02,
+    "after": 0.02
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.6
+   },
+   "distance_from_the_room_outline_m": 0.02
+  },
+  {
+   "x": 19.875,
+   "y": 14.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.01,
+    "after": 0.01
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.54
+   },
+   "distance_from_the_room_outline_m": 0.27
+  },
+  {
+   "x": 20.125,
+   "y": 14.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.02,
+    "after": 0.02
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.58
+   },
+   "distance_from_the_room_outline_m": 0.47
+  },
+  {
+   "x": 19.375,
+   "y": 14.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.04,
+    "after": 0.04
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.72
+   },
+   "distance_from_the_room_outline_m": -0.23
+  },
+  {
+   "x": 19.625,
+   "y": 14.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-FLOOR",
+    "after": "P01-FLOOR"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.57
+   },
+   "distance_from_the_room_outline_m": 0.02
+  },
+  {
+   "x": 19.875,
+   "y": 14.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.02,
+    "after": 0.02
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.45
+   },
+   "distance_from_the_room_outline_m": 0.27
+  },
+  {
+   "x": 20.125,
+   "y": 14.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.43
+   },
+   "distance_from_the_room_outline_m": 0.52
+  },
+  {
+   "x": 19.625,
+   "y": 15.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.02,
+    "after": 0.02
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.62
+   },
+   "distance_from_the_room_outline_m": 0.02
+  },
+  {
+   "x": 19.875,
+   "y": 15.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.45
+   },
+   "distance_from_the_room_outline_m": 0.27
+  },
+  {
+   "x": 20.125,
+   "y": 15.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.35
+   },
+   "distance_from_the_room_outline_m": 0.52
+  },
+  {
+   "x": 20.375,
+   "y": 15.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.89,
+    "after": 0.89
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.31
+   },
+   "distance_from_the_room_outline_m": 0.77
+  },
+  {
+   "x": 19.625,
+   "y": 15.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.84
+   },
+   "distance_from_the_room_outline_m": 0.21
+  },
+  {
+   "x": 19.875,
+   "y": 15.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.53
+   },
+   "distance_from_the_room_outline_m": 0.35
+  },
+  {
+   "x": 20.125,
+   "y": 15.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.36
+   },
+   "distance_from_the_room_outline_m": 0.57
+  },
+  {
+   "x": 20.375,
+   "y": 15.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.87,
+    "after": 0.87
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.23
+   },
+   "distance_from_the_room_outline_m": 0.8
+  },
+  {
+   "x": 20.625,
+   "y": 15.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.91,
+    "after": 0.91
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.52
+   },
+   "distance_from_the_room_outline_m": 1.05
+  },
+  {
+   "x": 19.875,
+   "y": 15.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.72
+   },
+   "distance_from_the_room_outline_m": 0.54
+  },
+  {
+   "x": 20.125,
+   "y": 15.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.5
+   },
+   "distance_from_the_room_outline_m": 0.7
+  },
+  {
+   "x": 20.375,
+   "y": 15.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.84,
+    "after": 0.84
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.33
+   },
+   "distance_from_the_room_outline_m": 0.9
+  },
+  {
+   "x": 20.625,
+   "y": 15.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.82,
+    "after": 0.82
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.21
+   },
+   "distance_from_the_room_outline_m": 1.12
+  },
+  {
+   "x": 20.125,
+   "y": 15.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.03,
+    "after": 0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.69
+   },
+   "distance_from_the_room_outline_m": 0.86
+  },
+  {
+   "x": 20.375,
+   "y": 15.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.83,
+    "after": 0.83
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.49
+   },
+   "distance_from_the_room_outline_m": 1.05
+  },
+  {
+   "x": 20.625,
+   "y": 15.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.85,
+    "after": 0.85
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.3
+   },
+   "distance_from_the_room_outline_m": 1.25
+  },
+  {
+   "x": 20.375,
+   "y": 16.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.87,
+    "after": 0.87
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.67
+   },
+   "distance_from_the_room_outline_m": 0.99
+  },
+  {
+   "x": 20.625,
+   "y": 16.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-E",
+    "after": "P01-E"
+   },
+   "top_m": {
+    "before": 0.89,
+    "after": 0.89
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.46
+   },
+   "distance_from_the_room_outline_m": 1.22
+  },
+  {
+   "x": 20.875,
+   "y": 16.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.42,
+    "after": 1.09
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.27
+   },
+   "distance_from_the_room_outline_m": 1.45
+  },
+  {
+   "x": 20.625,
+   "y": 16.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": -0.06,
+    "after": -0.04
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.6
+   },
+   "distance_from_the_room_outline_m": 1.12
+  },
+  {
+   "x": 20.875,
+   "y": 16.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.2,
+    "after": 0.92
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.38
+   },
+   "distance_from_the_room_outline_m": 1.35
+  },
+  {
+   "x": 20.875,
+   "y": 16.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 0.21,
+    "after": 0.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.51
+   },
+   "distance_from_the_room_outline_m": 1.25
+  },
+  {
+   "x": 21.125,
+   "y": 16.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.55,
+    "after": 1.19
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.27
+   },
+   "distance_from_the_room_outline_m": 1.48
+  },
+  {
+   "x": 21.375,
+   "y": 16.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.54,
+    "after": 1.19
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.05
+   },
+   "distance_from_the_room_outline_m": 1.71
+  },
+  {
+   "x": 21.625,
+   "y": 16.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.54,
+    "after": 1.19
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.82
+   },
+   "distance_from_the_room_outline_m": 1.94
+  },
+  {
+   "x": 21.875,
+   "y": 16.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.54,
+    "after": 1.18
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.78
+   },
+   "distance_from_the_room_outline_m": 2.16
+  },
+  {
+   "x": 22.125,
+   "y": 16.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.53,
+    "after": 1.17
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.02
+   },
+   "distance_from_the_room_outline_m": 2.39
+  },
+  {
+   "x": 20.875,
+   "y": 16.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": -0.03,
+    "after": -0.03
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.63
+   },
+   "distance_from_the_room_outline_m": 1.15
+  },
+  {
+   "x": 21.125,
+   "y": 16.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.49,
+    "after": 1.14
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.4
+   },
+   "distance_from_the_room_outline_m": 1.38
+  },
+  {
+   "x": 21.375,
+   "y": 16.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.51,
+    "after": 1.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.13
+   },
+   "distance_from_the_room_outline_m": 1.61
+  },
+  {
+   "x": 21.625,
+   "y": 16.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.53,
+    "after": 1.18
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.9
+   },
+   "distance_from_the_room_outline_m": 1.83
+  },
+  {
+   "x": 21.875,
+   "y": 16.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.54,
+    "after": 1.18
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.66
+   },
+   "distance_from_the_room_outline_m": 2.06
+  },
+  {
+   "x": 22.125,
+   "y": 16.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.52,
+    "after": 1.17
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.8
+   },
+   "distance_from_the_room_outline_m": 2.29
+  },
+  {
+   "x": 21.125,
+   "y": 17.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.46,
+    "after": 1.12
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.52
+   },
+   "distance_from_the_room_outline_m": 1.27
+  },
+  {
+   "x": 21.375,
+   "y": 17.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.5,
+    "after": 1.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.26
+   },
+   "distance_from_the_room_outline_m": 1.5
+  },
+  {
+   "x": 21.625,
+   "y": 17.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.53,
+    "after": 1.17
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.98
+   },
+   "distance_from_the_room_outline_m": 1.73
+  },
+  {
+   "x": 21.875,
+   "y": 17.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.54,
+    "after": 1.19
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.74
+   },
+   "distance_from_the_room_outline_m": 1.95
+  },
+  {
+   "x": 22.125,
+   "y": 17.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.53,
+    "after": 1.18
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.66
+   },
+   "distance_from_the_room_outline_m": 2.18
+  },
+  {
+   "x": 21.375,
+   "y": 17.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.5,
+    "after": 1.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.38
+   },
+   "distance_from_the_room_outline_m": 1.4
+  },
+  {
+   "x": 21.625,
+   "y": 17.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.52,
+    "after": 1.17
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.1
+   },
+   "distance_from_the_room_outline_m": 1.62
+  },
+  {
+   "x": 21.875,
+   "y": 17.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.55,
+    "after": 1.19
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.81
+   },
+   "distance_from_the_room_outline_m": 1.85
+  },
+  {
+   "x": 22.125,
+   "y": 17.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.5,
+    "after": 1.15
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.56
+   },
+   "distance_from_the_room_outline_m": 2.07
+  },
+  {
+   "x": 21.375,
+   "y": 17.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.51,
+    "after": 1.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.48
+   },
+   "distance_from_the_room_outline_m": 1.29
+  },
+  {
+   "x": 21.625,
+   "y": 17.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.52,
+    "after": 1.17
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.2
+   },
+   "distance_from_the_room_outline_m": 1.51
+  },
+  {
+   "x": 21.875,
+   "y": 17.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.51,
+    "after": 1.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.9
+   },
+   "distance_from_the_room_outline_m": 1.74
+  },
+  {
+   "x": 22.125,
+   "y": 17.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.45,
+    "after": 1.11
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.62
+   },
+   "distance_from_the_room_outline_m": 1.97
+  },
+  {
+   "x": 21.375,
+   "y": 17.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.51,
+    "after": 1.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.54
+   },
+   "distance_from_the_room_outline_m": 1.18
+  },
+  {
+   "x": 21.625,
+   "y": 17.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.52,
+    "after": 1.17
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.26
+   },
+   "distance_from_the_room_outline_m": 1.41
+  },
+  {
+   "x": 21.875,
+   "y": 17.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.51,
+    "after": 1.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.94
+   },
+   "distance_from_the_room_outline_m": 1.63
+  },
+  {
+   "x": 22.125,
+   "y": 17.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.45,
+    "after": 1.12
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.64
+   },
+   "distance_from_the_room_outline_m": 1.86
+  },
+  {
+   "x": 21.625,
+   "y": 18.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.51,
+    "after": 1.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.29
+   },
+   "distance_from_the_room_outline_m": 1.3
+  },
+  {
+   "x": 21.875,
+   "y": 18.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.49,
+    "after": 1.14
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.94
+   },
+   "distance_from_the_room_outline_m": 1.53
+  },
+  {
+   "x": 22.125,
+   "y": 18.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.45,
+    "after": 1.11
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.61
+   },
+   "distance_from_the_room_outline_m": 1.76
+  },
+  {
+   "x": 21.625,
+   "y": 18.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.5,
+    "after": 1.15
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.29
+   },
+   "distance_from_the_room_outline_m": 1.2
+  },
+  {
+   "x": 21.875,
+   "y": 18.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.47,
+    "after": 1.13
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.92
+   },
+   "distance_from_the_room_outline_m": 1.43
+  },
+  {
+   "x": 22.125,
+   "y": 18.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.44,
+    "after": 1.11
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.55
+   },
+   "distance_from_the_room_outline_m": 1.65
+  },
+  {
+   "x": 21.625,
+   "y": 18.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.49,
+    "after": 1.15
+   },
+   "roof_m": {
+    "before": null,
+    "after": 5.27
+   },
+   "distance_from_the_room_outline_m": 1.09
+  },
+  {
+   "x": 21.875,
+   "y": 18.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.46,
+    "after": 1.12
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.88
+   },
+   "distance_from_the_room_outline_m": 1.32
+  },
+  {
+   "x": 22.125,
+   "y": 18.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.43,
+    "after": 1.1
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.52
+   },
+   "distance_from_the_room_outline_m": 1.55
+  },
+  {
+   "x": 21.875,
+   "y": 18.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.45,
+    "after": 1.11
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.83
+   },
+   "distance_from_the_room_outline_m": 1.23
+  },
+  {
+   "x": 22.125,
+   "y": 18.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.42,
+    "after": 1.09
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.51
+   },
+   "distance_from_the_room_outline_m": 1.46
+  },
+  {
+   "x": 21.875,
+   "y": 19.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.43,
+    "after": 1.1
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.8
+   },
+   "distance_from_the_room_outline_m": 1.13
+  },
+  {
+   "x": 22.125,
+   "y": 19.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.41,
+    "after": 1.08
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.51
+   },
+   "distance_from_the_room_outline_m": 1.37
+  },
+  {
+   "x": 21.875,
+   "y": 19.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.42,
+    "after": 1.09
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.78
+   },
+   "distance_from_the_room_outline_m": 1.04
+  },
+  {
+   "x": 22.125,
+   "y": 19.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.4,
+    "after": 1.07
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.51
+   },
+   "distance_from_the_room_outline_m": 1.28
+  },
+  {
+   "x": 21.875,
+   "y": 19.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.42,
+    "after": 1.09
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.76
+   },
+   "distance_from_the_room_outline_m": 0.96
+  },
+  {
+   "x": 22.125,
+   "y": 19.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.39,
+    "after": 1.07
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.52
+   },
+   "distance_from_the_room_outline_m": 1.2
+  },
+  {
+   "x": 22.125,
+   "y": 19.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.39,
+    "after": 1.07
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.51
+   },
+   "distance_from_the_room_outline_m": 1.14
+  },
+  {
+   "x": 22.125,
+   "y": 20.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.37,
+    "after": 1.06
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.54
+   },
+   "distance_from_the_room_outline_m": 1.08
+  },
+  {
+   "x": 22.125,
+   "y": 20.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.39,
+    "after": 1.07
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.59
+   },
+   "distance_from_the_room_outline_m": 1.05
+  },
+  {
+   "x": 22.125,
+   "y": 20.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.39,
+    "after": 1.07
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.64
+   },
+   "distance_from_the_room_outline_m": 1.04
+  },
+  {
+   "x": 22.125,
+   "y": 20.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.39,
+    "after": 1.07
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.66
+   },
+   "distance_from_the_room_outline_m": 1.06
+  },
+  {
+   "x": 22.125,
+   "y": 21.125,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.39,
+    "after": 1.07
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.68
+   },
+   "distance_from_the_room_outline_m": 1.11
+  },
+  {
+   "x": 22.125,
+   "y": 21.375,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.4,
+    "after": 1.07
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.75
+   },
+   "distance_from_the_room_outline_m": 1.2
+  },
+  {
+   "x": 22.125,
+   "y": 21.625,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.41,
+    "after": 1.08
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.74
+   },
+   "distance_from_the_room_outline_m": 1.31
+  },
+  {
+   "x": 22.125,
+   "y": 21.875,
+   "floor_without_roof": {
+    "before": true,
+    "after": false
+   },
+   "piece": {
+    "before": "P01-NE",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": 1.42,
+    "after": 1.09
+   },
+   "roof_m": {
+    "before": null,
+    "after": 4.65
+   },
+   "distance_from_the_room_outline_m": 1.45
+  },
+  {
+   "x": 14.625,
+   "y": 23.125,
+   "floor_without_roof": {
+    "before": false,
+    "after": true
+   },
+   "piece": {
+    "before": "",
+    "after": "P01-NE"
+   },
+   "top_m": {
+    "before": null,
+    "after": -0.16
+   },
+   "roof_m": {
+    "before": null,
+    "after": null
+   },
+   "distance_from_the_room_outline_m": 1.86
+  }
+ ]
+}

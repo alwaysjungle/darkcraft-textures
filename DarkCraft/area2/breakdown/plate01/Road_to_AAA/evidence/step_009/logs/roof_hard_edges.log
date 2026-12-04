@@ -1,0 +1,271 @@
+{
+ "corners": 283986,
+ "corners_moved_over_0_1_mm": 178375,
+ "positions": 47331,
+ "positions_moved_over_0_1_mm": 29730,
+ "sky_hole_circle": {
+  "x": 11.76,
+  "y": 11.63,
+  "r": 2.35,
+  "top": 9.25
+ },
+ "hard_edges": {
+  "interior_edges": 141993,
+  "budget": 2697,
+  "hard_before_after": [
+   2697,
+   2697
+  ],
+  "hard_splitting_both_ends_before_after": [
+   1512,
+   1575
+  ],
+  "hard_in_one_kit_only": 646,
+  "hard_west_of_x_6_5_before_after": [
+   724,
+   737
+  ],
+  "hard_east_of_x_6_5_before_after": [
+   1973,
+   1960
+  ],
+  "east_of_x_6_5_hard_only_before": {
+   "edges": 304,
+   "midpoints_extent_m": {
+    "x": [
+     6.97,
+     21.96
+    ],
+    "y": [
+     8.85,
+     25.61
+    ],
+    "z": [
+     3.06,
+     7.9
+    ]
+   },
+   "distance_from_the_sky_hole_centre_m_p10_p50_p90": [
+    5.63,
+    11.51,
+    14.23
+   ],
+   "within_3_5_m_of_the_sky_hole_centre": 7
+  },
+  "east_of_x_6_5_hard_only_after": {
+   "edges": 291,
+   "midpoints_extent_m": {
+    "x": [
+     6.62,
+     22.42
+    ],
+    "y": [
+     2.42,
+     25.81
+    ],
+    "z": [
+     3.03,
+     9.01
+    ]
+   },
+   "distance_from_the_sky_hole_centre_m_p10_p50_p90": [
+    2.9,
+    8.12,
+    14.57
+   ],
+   "within_3_5_m_of_the_sky_hole_centre": 62
+  }
+ },
+ "found_again": {
+  "hard_before_after": [
+   2697,
+   2697
+  ],
+  "of_them_hard_in_the_file_before_after": [
+   2613,
+   2606
+  ],
+  "crease_edges_before_after": [
+   6956,
+   6957
+  ],
+  "crease_edges_in_one_kit_only": 1087,
+  "crease_edges_east_of_x_6_5_before_after": [
+   5004,
+   4968
+  ],
+  "crease_edges_east_of_x_6_5_in_one_kit_only": 1032
+ },
+ "positions_on_an_edge_hard_in_one_kit_only": 864,
+ "normals": {
+  "turned_over_0.1_deg": {
+   "corners": 161386,
+   "of_them_not_moved": 5185,
+   "not_moved_extent_m": {
+    "x": [
+     0.48,
+     23.91
+    ],
+    "y": [
+     2.4,
+     24.32
+    ],
+    "z": [
+     3.82,
+     9.27
+    ]
+   },
+   "not_moved_east_of_x_6_5": 3689,
+   "not_moved_east_of_x_6_5_extent_m": {
+    "x": [
+     6.73,
+     23.91
+    ],
+    "y": [
+     2.4,
+     14.48
+    ],
+    "z": [
+     4.72,
+     9.27
+    ]
+   },
+   "not_moved_east_of_x_6_5_turn_deg_p50_p99_max": [
+    0.55,
+    66.34,
+    125.97
+   ],
+   "not_moved_east_of_x_6_5_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
+    240,
+    268,
+    182,
+    2999
+   ],
+   "not_moved_east_of_x_6_5_of_the_3plus_within_3_edges_of_a_moved_position": 2955,
+   "not_moved_east_of_x_6_5_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 26,
+   "not_moved_east_of_x_6_5_none_of_these": 18,
+   "not_moved_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
+    320,
+    433,
+    343,
+    4089
+   ],
+   "not_moved_of_the_3plus_within_3_edges_of_a_moved_position": 4045,
+   "not_moved_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 26,
+   "not_moved_none_of_these": 18
+  },
+  "turned_over_1.0_deg": {
+   "corners": 137451,
+   "of_them_not_moved": 2026,
+   "not_moved_extent_m": {
+    "x": [
+     0.48,
+     23.91
+    ],
+    "y": [
+     2.44,
+     24.29
+    ],
+    "z": [
+     4.72,
+     9.2
+    ]
+   },
+   "not_moved_east_of_x_6_5": 1431,
+   "not_moved_east_of_x_6_5_extent_m": {
+    "x": [
+     8.9,
+     23.91
+    ],
+    "y": [
+     2.44,
+     14.48
+    ],
+    "z": [
+     4.72,
+     9.2
+    ]
+   },
+   "not_moved_east_of_x_6_5_turn_deg_p50_p99_max": [
+    4.06,
+    84.14,
+    125.97
+   ],
+   "not_moved_east_of_x_6_5_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
+    228,
+    230,
+    139,
+    834
+   ],
+   "not_moved_east_of_x_6_5_of_the_3plus_within_3_edges_of_a_moved_position": 799,
+   "not_moved_east_of_x_6_5_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 17,
+   "not_moved_east_of_x_6_5_none_of_these": 18,
+   "not_moved_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
+    301,
+    350,
+    229,
+    1146
+   ],
+   "not_moved_of_the_3plus_within_3_edges_of_a_moved_position": 1111,
+   "not_moved_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 17,
+   "not_moved_none_of_these": 18
+  },
+  "turned_over_5.0_deg": {
+   "corners": 86625,
+   "of_them_not_moved": 846,
+   "not_moved_extent_m": {
+    "x": [
+     0.52,
+     17.76
+    ],
+    "y": [
+     2.44,
+     24.29
+    ],
+    "z": [
+     4.73,
+     9.2
+    ]
+   },
+   "not_moved_east_of_x_6_5": 647,
+   "not_moved_east_of_x_6_5_extent_m": {
+    "x": [
+     8.92,
+     17.76
+    ],
+    "y": [
+     2.44,
+     14.48
+    ],
+    "z": [
+     4.73,
+     9.2
+    ]
+   },
+   "not_moved_east_of_x_6_5_turn_deg_p50_p99_max": [
+    12.85,
+    97.46,
+    125.97
+   ],
+   "not_moved_east_of_x_6_5_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
+    194,
+    136,
+    67,
+    250
+   ],
+   "not_moved_east_of_x_6_5_of_the_3plus_within_3_edges_of_a_moved_position": 237,
+   "not_moved_east_of_x_6_5_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 13,
+   "not_moved_east_of_x_6_5_none_of_these": 0,
+   "not_moved_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
+    248,
+    189,
+    106,
+    303
+   ],
+   "not_moved_of_the_3plus_within_3_edges_of_a_moved_position": 290,
+   "not_moved_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 13,
+   "not_moved_none_of_these": 0
+  }
+ }
+}
+[memcap] peak 159 MB of 7000 MB

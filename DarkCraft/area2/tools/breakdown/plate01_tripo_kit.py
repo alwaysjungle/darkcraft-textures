@@ -16,9 +16,11 @@ shaded with one normal per position, and whatever rests on something is moved ba
 candle stub to the rock, a flame to its candle, each end of a brass wire to its pegs; plate01_prop_shading.py, plate01_mesh_gap.py).
 Every exported tangent is made perpendicular to its normal (plate01_glb_tangents.py). The measures go to kit.json under
 shading_normals and tangents_made_perpendicular.
-Walls at true proportions (road step 6 on): the walls named in KIT_TRUE_WALLS (default P01-N,P01-S,P01-W: step 6 P01-N, step 7 P01-S, step 8 P01-W) go back to a height-to-width
-stretch of at most 1.2 after the raise, and the roof's rim is bent down onto their tops (plate01_roof_bend.py; kit.json's pieces
-record true_proportions and the roof rim_bent_onto). --raised-walls builds the kit as it was before. --plate-then-export renders
+Walls at true proportions (road step 6 on): the walls named in KIT_TRUE_WALLS (default P01-N,P01-S,P01-W,P01-NE: step 6 P01-N, step 7 P01-S, step 8 P01-W,
+step 9 P01-NE) go back to a height-to-width stretch of at most 1.2 after the raise, and the roof's rim is bent down onto their tops
+(plate01_roof_bend.py). Over P01-NE, whose face stands back from the roof's edge, the rim is first drawn out over the wall and down onto
+its top, as rigid as possible (plate01_roof_draw.py, rule 8), on the unbent roof; the bends follow (kit.json's pieces record
+true_proportions and the roof rim_bent_onto). --raised-walls builds the kit as it was before. --plate-then-export renders
 only the plate camera (and its void share), then exports.
 
     python3 plate01_tripo_kit.py  ->  Map_Pieces/kit/{P01-*.glb, kit.json, watertight.json, renders/*.png, Plate01_Tripo_Kit.blend}
@@ -401,13 +403,15 @@ if rf is not None and '--keep-roof' not in sys.argv:
 
 # ------------------------------------------------------------------ road steps 6-12: walls back at true proportions, the roof's rim bent down onto them
 # The raise above stretched the walls up to the roof (P01-N to 1.94 times its mean plan scale in height), which smeared their strata. Each
-# wall in KIT_TRUE_WALLS (P01-N at step 6, P01-S at step 7, P01-W at step 8; the later steps add the others) goes back to a height scale of at most 1.2 times its mean plan
-# scale, about the floor (z 0) as the raise was, and the roof's rim is bent down onto its top: an S-bend that keeps the roof underside's
-# length where it shows (plate01_roof_bend.py). --raised-walls keeps the raise (the kit as it was before road step 6).
-TRUE_WALLS = [w_ for w_ in os.environ.get('KIT_TRUE_WALLS', 'P01-N,P01-S,P01-W').split(',') if w_ in objs]
+# wall in KIT_TRUE_WALLS (P01-N at step 6, P01-S at step 7, P01-W at step 8, P01-NE at step 9; the later steps add the others) goes back to a height scale of at most 1.2
+# times its mean plan scale, about the floor (z 0) as the raise was, and the roof's rim is bent down onto its top: an S-bend that keeps the
+# roof underside's length where it shows (plate01_roof_bend.py). A wall in plate01_roof_draw.WALLS (P01-NE), whose face stands back from the
+# roof's edge, has the rim drawn out over it and down onto its top instead, as rigid as possible (rule 8); that runs first, on the unbent
+# roof, and the bends follow. --raised-walls keeps the raise (the kit as it was before road step 6).
+TRUE_WALLS = [w_ for w_ in os.environ.get('KIT_TRUE_WALLS', 'P01-N,P01-S,P01-W,P01-NE').split(',') if w_ in objs]
 OLD_WALLS, RIDE_ = {}, {}   # the true walls before their rescale; the props moved back onto their rock (in the dressing below)
 if rf is not None and TRUE_WALLS and '--keep-roof' not in sys.argv and '--keep-walls' not in sys.argv and '--raised-walls' not in sys.argv:
-    import plate01_roof_bend as RBEND
+    import plate01_roof_bend as RBEND, plate01_roof_draw as RDRAW
     def world_vf(o_):   # world positions (float64) and the polygons fan-triangulated, as indices of the mesh's own vertices
         F_ = np.array([(pg.vertices[0], pg.vertices[k], pg.vertices[k + 1]) for pg in o_.data.polygons for k in range(1, len(pg.vertices) - 1)], np.int64)
         return mesh_arrays(o_)[0].astype(np.float64), F_
@@ -422,17 +426,21 @@ if rf is not None and TRUE_WALLS and '--keep-roof' not in sys.argv and '--keep-w
                                           'rule': 'the height scale at most 1.2 times the mean of the two plan scales (road plan v3, steps 6-12)'}
         log('wall at true proportions', pid_, fits[pid_]['true_proportions'])
     bpy.context.view_layer.update(); bent = {}
-    for pid_ in TRUE_WALLS:
+    DRAWN_ = [w_ for w_ in TRUE_WALLS if w_ in RDRAW.WALLS]   # rule 8 first, on the unbent roof; then the S-bends
+    for pid_ in DRAWN_ + [w_ for w_ in TRUE_WALLS if w_ not in DRAWN_]:
         others_ = {p_: world_vf(o_) for p_, o_ in objs.items() if p_ not in ('P01-ROOF', 'P01-FLOOR')}
-        RV0_, RF_ = world_vf(rf); RV1_, rep_, aux_ = RBEND.bend_roof(RV0_, RF_, others_, pid_)
-        rep_['measure'] = RBEND.measure(RV0_, RV1_, RF_, others_, pid_, aux_)
+        RV0_, RF_ = world_vf(rf)
+        if pid_ in DRAWN_: RV1_, rep_ = RDRAW.draw_rim(RV0_, RF_, others_, pid_)
+        else:
+            RV1_, rep_, aux_ = RBEND.bend_roof(RV0_, RF_, others_, pid_)
+            rep_['measure'] = RBEND.measure(RV0_, RV1_, RF_, others_, pid_, aux_)
         mv_ = np.any(RV1_ != RV0_, axis=1); Mi_ = np.array(rf.matrix_world.inverted()); n_ = len(rf.data.vertices)
         co_ = np.zeros(n_ * 3, np.float32); rf.data.vertices.foreach_get('co', co_); co_ = co_.reshape(-1, 3)
         co_[mv_] = RV1_[mv_] @ Mi_[:3, :3].T + Mi_[:3, 3]   # only the vertices the bend moved are written (the others keep their exact positions)
         rf.data.vertices.foreach_set('co', co_.ravel()); rf.data.update(); bpy.context.view_layer.update()
         rep_['roof_vertices_written'] = int(mv_.sum()); bent[pid_] = rep_
-        log('roof rim bent onto', pid_, json.dumps({k2_: v2_ for k2_, v2_ in rep_.items() if k2_ != 'measure'}, default=float))
-        log('  measured', json.dumps(rep_['measure'], default=float))
+        log('roof rim bent onto' if pid_ not in DRAWN_ else 'roof rim drawn onto', pid_, json.dumps({k2_: v2_ for k2_, v2_ in rep_.items() if k2_ != 'measure'}, default=float))
+        if 'measure' in rep_: log('  measured', json.dumps(rep_['measure'], default=float))
     fits['P01-ROOF']['rim_bent_onto'] = bent
     if 'seated_on_walls' in fits['P01-ROOF']: fits['P01-ROOF']['seated_on_walls']['after_true_walls'] = seal_stats(*seal_grids(rf)); log('roof seal after the true walls', fits['P01-ROOF']['seated_on_walls']['after_true_walls'])
 
@@ -748,7 +756,8 @@ if 'KB' in dir():   # a walk grid for the browser viewer: ground height every 0.
     json.dump(WG, open(os.path.join(OUT, 'walk_grid.json'), 'w'), separators=(',', ':'))
 json.dump({'plate': 1, 'room': 'Shard Fall', 'units': 'metres', 'floor_z': 0.0, 'plan_datum_z': -60.0, 'wall_top_z': WALL_TOP, 'budget_tris_per_piece': BUDGET or 'none: each source at full density (LOD0)', 'texture_px': TEX,
            'method': 'adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added. Road step 6 on: '
-                     'the walls in KIT_TRUE_WALLS back at a height-to-width stretch of at most 1.2 and the roof\'s rim bent down onto their tops (plate01_roof_bend.py)', 'true_walls': TRUE_WALLS if 'bent' in dir() else [],
+                     'the walls in KIT_TRUE_WALLS back at a height-to-width stretch of at most 1.2 and the roof\'s rim bent down onto their tops (plate01_roof_bend.py; '
+                     'over P01-NE drawn out over it and down onto its top first, plate01_roof_draw.py)', 'true_walls': TRUE_WALLS if 'bent' in dir() else [],
            'seam_disagreement_m': seam_gap, 'floor_gaps_m2': floor_gaps, 'floor_overlap_m2': overlap,
            'sky_hole': {'x': round(HOLE_X, 2), 'y': round(HOLE_Y, 2), 'r': round(HOLE_R, 2), 'top': round(ROOF_TOP, 2)}, 'heap_centre': {'x': round(HX, 2), 'y': round(HY, 2)}, 'plate_camera_void_share': PLATE_VOID, 'shading_normals': shade_, 'tangents_made_perpendicular': tan_, 'pieces': kit}, open(os.path.join(OUT, 'kit.json'), 'w'), indent=1, default=float)
 if '--blend' in sys.argv: bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, 'Plate01_Tripo_Kit.blend'), compress=True)   # ~100 MB with the packed 8K maps: local only

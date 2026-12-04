@@ -1,0 +1,114 @@
+{
+ "what": "Road step 9 (as step 8 made it): the plate camera's Blender render before and after, both made by today's builder (plate01_tripo_kit.py), the before\none is step 8's kit's own (since step 6 the builder renders the plate camera on every export: the kit before this step's\nrenders/plate_camera.png and plate_camera_void.png), the after one as the kit is now built. Reports the scorecard's art match\n(plate01_road.art_match: region colour difference against the painting, by plan surface) for both, the per-pixel colour change\nbetween them (CIE76 delta-E on the full frame: mean, and the share of pixels that changed by more than 5), the share of the frame that\nsees out of the room (the builder's void render: alpha under 128) for both, and writes a sheet: before, after, and the change (white\nwhere delta-E is 10 or more).",
+ "size_px": [
+  1376,
+  768
+ ],
+ "art_match_before": {
+  "weighted_dE": 9.28,
+  "weighted_abs_dL": 6.44,
+  "frame_dL": 0.6,
+  "by_surface": {
+   "bench": {
+    "dL": 7.9,
+    "dE": 18.0
+   },
+   "floor": {
+    "dL": 11.9,
+    "dE": 18.6
+   },
+   "heap (N01)": {
+    "dL": 1.6,
+    "dE": 4.5
+   },
+   "east wall": {
+    "dL": -5.9,
+    "dE": 5.9
+   },
+   "roof": {
+    "dL": -2.8,
+    "dE": 6.1
+   },
+   "R01 opening": {
+    "dL": -1.0,
+    "dE": 4.9
+   },
+   "outcrop": {
+    "dL": 4.4,
+    "dE": 5.0
+   },
+   "sky hole": {
+    "dL": -1.4,
+    "dE": 4.3
+   },
+   "north wall": {
+    "dL": -7.7,
+    "dE": 10.2
+   },
+   "south wall": {
+    "dL": -10.9,
+    "dE": 11.0
+   },
+   "alcove": {
+    "dL": 12.1,
+    "dE": 17.0
+   }
+  }
+ },
+ "art_match_after": {
+  "weighted_dE": 9.39,
+  "weighted_abs_dL": 6.56,
+  "frame_dL": 0.5,
+  "by_surface": {
+   "bench": {
+    "dL": 8.1,
+    "dE": 18.2
+   },
+   "floor": {
+    "dL": 11.9,
+    "dE": 18.6
+   },
+   "heap (N01)": {
+    "dL": 1.6,
+    "dE": 4.5
+   },
+   "east wall": {
+    "dL": -6.0,
+    "dE": 6.0
+   },
+   "roof": {
+    "dL": -3.0,
+    "dE": 6.3
+   },
+   "R01 opening": {
+    "dL": -1.0,
+    "dE": 5.0
+   },
+   "outcrop": {
+    "dL": 4.4,
+    "dE": 5.0
+   },
+   "sky hole": {
+    "dL": -3.8,
+    "dE": 5.6
+   },
+   "north wall": {
+    "dL": -7.8,
+    "dE": 10.3
+   },
+   "south wall": {
+    "dL": -10.9,
+    "dE": 10.9
+   },
+   "alcove": {
+    "dL": 12.2,
+    "dE": 17.0
+   }
+  }
+ },
+ "pixel_dE_mean": 1.33,
+ "pixel_dE_over_5_share": 0.0634,
+ "pixel_dE_over_10_share": 0.0219,
+ "void_share_before": 0.0018,
+ "void_share_after": 0.0018
+}

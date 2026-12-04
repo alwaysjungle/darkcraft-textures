@@ -1,0 +1,323 @@
+{
+ "when": "2026-12-04 04:16 UTC",
+ "structure": {
+  "wall_faces_without_roof": 0.107,
+  "median_wall_top_gap_m": 0.22,
+  "plate_camera_void_share": 0.0018,
+  "level_leak_rays": 54,
+  "upward_leak_rays": 127,
+  "seams_m": {
+   "P01-NW|P01-N": 1.6,
+   "P01-N|P01-NE": 0.4,
+   "P01-W|P01-C": 0.0,
+   "P01-C|P01-E": 0.0,
+   "P01-SW|P01-S": 1.3,
+   "P01-S|P01-SE": 6.7,
+   "P01-SW|P01-W": 1.4,
+   "P01-W|P01-NW": 1.7,
+   "P01-S|P01-C": 0.6,
+   "P01-C|P01-N": 0.0,
+   "P01-SE|P01-E": 1.8,
+   "P01-E|P01-NE": 2.2
+  }
+ },
+ "plan_heights_m": {
+  "bench_NE (plan 0.5)": 0.53,
+  "R01_lip (plan 0.3)": 0.55,
+  "heap_top (plan 1.2)": 0.8
+ },
+ "route": {
+  "walkable_m2": 327.9,
+  "reachable_from_heap_m2": 324.6,
+  "exit_passage_reachable": true
+ },
+ "pieces": {
+  "P01-C": {
+   "tris": 96996,
+   "area_m2": 86.1,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 348,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 5.14
+  },
+  "P01-DRESSING": {
+   "tris": 55074,
+   "area_m2": 12.4,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 1162,
+   "uv2": false,
+   "missing_uv_refs": [
+    "M08 Hanging roots:base:texCoord -1",
+    "M02 Red clay strata (projected albedo):normal:texCoord 1",
+    "M02 Red clay strata (projected albedo):rough_metal:texCoord 1"
+   ],
+   "mb": 16.18
+  },
+  "P01-E": {
+   "tris": 98184,
+   "area_m2": 354.1,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 173,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 4.35,
+   "height_to_width_scale": 1.44
+  },
+  "P01-FLOOR": {
+   "tris": 98518,
+   "area_m2": 748.7,
+   "texture_px": {
+    "base": 8192,
+    "normal": 4096,
+    "rough_metal": 4096
+   },
+   "texel_density_px_per_m": 236,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 13.56
+  },
+  "P01-N": {
+   "tris": 94782,
+   "area_m2": 207.9,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 225,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 4.26,
+   "height_to_width_scale": 1.2
+  },
+  "P01-NE": {
+   "tris": 94726,
+   "area_m2": 419.8,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 160,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 4.47,
+   "height_to_width_scale": 1.2
+  },
+  "P01-NW": {
+   "tris": 95634,
+   "area_m2": 558.3,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 138,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 4.36,
+   "height_to_width_scale": 1.5
+  },
+  "P01-ROOF": {
+   "tris": 94662,
+   "area_m2": 1211.6,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 94,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 4.11
+  },
+  "P01-S": {
+   "tris": 97452,
+   "area_m2": 349.6,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 173,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 4.68,
+   "height_to_width_scale": 1.2
+  },
+  "P01-SE": {
+   "tris": 96690,
+   "area_m2": 487.8,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 147,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 4.32,
+   "height_to_width_scale": 1.04
+  },
+  "P01-SW": {
+   "tris": 98768,
+   "area_m2": 581.5,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 134,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 4.49,
+   "height_to_width_scale": 1.37
+  },
+  "P01-W": {
+   "tris": 95948,
+   "area_m2": 307.8,
+   "texture_px": {
+    "base": 4096,
+    "normal": 2048,
+    "rough_metal": 2048
+   },
+   "texel_density_px_per_m": 183,
+   "uv2": false,
+   "missing_uv_refs": [],
+   "mb": 4.72,
+   "height_to_width_scale": 1.2
+  }
+ },
+ "shading": {
+  "all_within_the_limit": true,
+  "pieces": {
+   "P01-C": {
+    "normal_break_above_40_deg_share": 0.00635,
+    "normal_turn_off_the_creases_deg_p90": 24.73
+   },
+   "P01-DRESSING": {
+    "normal_break_above_40_deg_share": 0.0,
+    "normal_turn_off_the_creases_deg_p90": 38.5,
+    "each_mesh_once_normal_break_above_40_deg_share": 0.0
+   },
+   "P01-E": {
+    "normal_break_above_40_deg_share": 0.01882,
+    "normal_turn_off_the_creases_deg_p90": 15.99
+   },
+   "P01-FLOOR": {
+    "normal_break_above_40_deg_share": 0.01876,
+    "normal_turn_off_the_creases_deg_p90": 11.04
+   },
+   "P01-N": {
+    "normal_break_above_40_deg_share": 0.01894,
+    "normal_turn_off_the_creases_deg_p90": 13.81
+   },
+   "P01-NE": {
+    "normal_break_above_40_deg_share": 0.01866,
+    "normal_turn_off_the_creases_deg_p90": 14.66
+   },
+   "P01-NW": {
+    "normal_break_above_40_deg_share": 0.01872,
+    "normal_turn_off_the_creases_deg_p90": 13.4
+   },
+   "P01-ROOF": {
+    "normal_break_above_40_deg_share": 0.0187,
+    "normal_turn_off_the_creases_deg_p90": 11.3
+   },
+   "P01-S": {
+    "normal_break_above_40_deg_share": 0.0186,
+    "normal_turn_off_the_creases_deg_p90": 11.69
+   },
+   "P01-SE": {
+    "normal_break_above_40_deg_share": 0.01875,
+    "normal_turn_off_the_creases_deg_p90": 10.97
+   },
+   "P01-SW": {
+    "normal_break_above_40_deg_share": 0.01871,
+    "normal_turn_off_the_creases_deg_p90": 11.97
+   },
+   "P01-W": {
+    "normal_break_above_40_deg_share": 0.01884,
+    "normal_turn_off_the_creases_deg_p90": 14.19
+   }
+  }
+ },
+ "floating_props": [],
+ "engine": {
+  "collision": true,
+  "lods": false,
+  "uv2_on_every_piece": false,
+  "navmesh": false,
+  "missing_uv_refs": {
+   "P01-DRESSING": [
+    "M08 Hanging roots:base:texCoord -1",
+    "M02 Red clay strata (projected albedo):normal:texCoord 1",
+    "M02 Red clay strata (projected albedo):rough_metal:texCoord 1"
+   ]
+  }
+ },
+ "art_match": {
+  "weighted_dE": 9.39,
+  "weighted_abs_dL": 6.56,
+  "frame_dL": 0.5,
+  "by_surface": {
+   "bench": {
+    "dL": 8.1,
+    "dE": 18.2
+   },
+   "floor": {
+    "dL": 11.9,
+    "dE": 18.6
+   },
+   "heap (N01)": {
+    "dL": 1.6,
+    "dE": 4.5
+   },
+   "east wall": {
+    "dL": -6.0,
+    "dE": 6.0
+   },
+   "roof": {
+    "dL": -3.0,
+    "dE": 6.3
+   },
+   "R01 opening": {
+    "dL": -1.0,
+    "dE": 5.0
+   },
+   "outcrop": {
+    "dL": 4.4,
+    "dE": 5.0
+   },
+   "sky hole": {
+    "dL": -3.8,
+    "dE": 5.6
+   },
+   "north wall": {
+    "dL": -7.8,
+    "dE": 10.3
+   },
+   "south wall": {
+    "dL": -10.9,
+    "dE": 10.9
+   },
+   "alcove": {
+    "dL": 12.2,
+    "dE": 17.0
+   }
+  }
+ }
+}

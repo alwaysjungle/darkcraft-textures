@@ -1,0 +1,1779 @@
+{
+ "what": "2. props_moves.json: why each prop moved, from the builder's records in kit.json, against the move measured between the two GLBs\n   (same_shape.json, which make/same_shape9.py writes). The builder (plate01_tripo_kit.py) places the dressing as before, then\n   (a) moves each prop that stood on a wall at true proportions (P01-N since step 6, P01-S since step 7, P01-W since step 8, P01-NE at this step) back to the gap it had to that\n   wall's rock before the rescale, when the rescale opened that gap by more than 0.5 mm (kit.json pieces.P01-DRESSING.props_kept_on_the_rock_of_true_walls), then (b) remakes each fungus cap\n   with a rounded rim and moves it back toward the rock by what the remake added to its gap (kit.json\n   shading_normals.props.kinds['amber fungus cap'].remade[].contact, as at step 5). (b) is along the line to the nearest rock point,\n   so it differs between the two kits where the rock under a cap moved. The kit before already has steps 6, 7 and 8's (a) moves (onto\n   P01-N, P01-S and P01-W), so the move between the kits is (a, this kit) - (a, the kit before) + (b, this kit) - (b, the kit before); each is a translation\n   (no turn), so the vectors add.\n",
+ "props": {
+  "W1 brass peg": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.001": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.002": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.003": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.004": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.005": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.006": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.007": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.008": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.009": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.010": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.011": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.012": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass peg.013": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 70,
+    "of": 70,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.001": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.002": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.003": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.004": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.005": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.006": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.007": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.008": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.009": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.010": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.011": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.012": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 brass wire.013": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 54,
+    "of": 54,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 clay post": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 115,
+    "of": 115,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  },
+  "W1 clay post.001": {
+   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "b_moved_back_after_the_remake_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "gap_mm_before_the_remake": {
+    "before": null,
+    "after": null
+   },
+   "the_remake_added_mm": {
+    "before": null,
+    "after": null
+   },
+   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "its_length_mm": 0.0,
+   "measured_between_the_GLBs": {
+    "moved_mm_max": 1.9,
+    "move_mm_xyz_at_the_largest": [
+     0.0,
+     0.0,
+     1.9
+    ],
+    "vertices_moved": 115,
+    "of": 115,
+    "mean_move_mm_xyz": [
+     0.0,
+     0.0,
+     1.85
+    ],
+    "mean_move_mm": 1.85,
+    "largest_departure_from_the_mean_move_mm": 0.0,
+    "best_fit_turn_deg": 0.0
+   }
+  }
+ },
+ "props_moved_between_the_GLBs": [
+  "W1 brass peg",
+  "W1 brass peg.001",
+  "W1 brass peg.002",
+  "W1 brass peg.003",
+  "W1 brass peg.004",
+  "W1 brass peg.005",
+  "W1 brass peg.006",
+  "W1 brass peg.007",
+  "W1 brass peg.008",
+  "W1 brass peg.009",
+  "W1 brass peg.010",
+  "W1 brass peg.011",
+  "W1 brass peg.012",
+  "W1 brass peg.013",
+  "W1 brass wire",
+  "W1 brass wire.001",
+  "W1 brass wire.002",
+  "W1 brass wire.003",
+  "W1 brass wire.004",
+  "W1 brass wire.005",
+  "W1 brass wire.006",
+  "W1 brass wire.007",
+  "W1 brass wire.008",
+  "W1 brass wire.009",
+  "W1 brass wire.010",
+  "W1 brass wire.011",
+  "W1 brass wire.012",
+  "W1 brass wire.013",
+  "W1 clay post",
+  "W1 clay post.001"
+ ],
+ "largest_difference_mm_between_the_records_and_the_measured_move_per_axis": 1.9,
+ "note": "measured: the move of the vertex that moved most (same_shape.json), and the mean move of all its vertices, the largest departure of any vertex from that mean and the turn of the best-fitting rotation (a translation: departure about 0, turn 0)"
+}

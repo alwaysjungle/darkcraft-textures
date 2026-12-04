@@ -95,7 +95,10 @@ if seat:
            "roof's edge stops short of the wall line (since road step 7) or runs past it too little to reach the wall's top (since road step 8); "
            "behind P01-W's face the rim the bend pulled in is let back out toward where it ended before the bend, but held inside "
            "the wall's back face, so it stays in the wall's body (since road step 8; "
-           "`plate01_roof_bend.py`; `true_proportions` and `rim_bent_onto` in `kit.json`)."] if TRUE else []), '',
+           "`plate01_roof_bend.py`; `true_proportions` and `rim_bent_onto` in `kit.json`). "
+           "Over P01-NE, whose east arm stands east of the roof's edge, the rim is first drawn out over the wall and down onto its top, "
+           "with the rest of the roof following as rigidly as it can (an as-rigid-as-possible solve on the roof's own surface; the sky hole "
+           "and the roof's south-west part held), and the S-bends come after (since road step 9; `plate01_roof_draw.py`)."] if TRUE else []), '',
         *(["All four quarter turns of the roof about its hole were tried (`turns_tried` in `kit.json`). " +
            ("The fitted one stays: the others cover the walls no better by 3 points, or hide the sky hole from the plate camera." if not seat.get('quarter_turn_deg') else
             "The chosen one covers the walls clearly better and keeps the sky hole in the plate camera's view."), ''] if seat.get('turns_tried') else []),

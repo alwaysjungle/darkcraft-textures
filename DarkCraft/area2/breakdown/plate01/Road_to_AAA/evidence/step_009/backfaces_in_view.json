@@ -1,0 +1,4398 @@
+{
+ "what": "Road step 9 (as step 8 made it): where the camera sees the back of a triangle, before and after this step.\n\nThe viewer (Map_Pieces/kit/viewer, three.js) draws every kit material single-sided, as glTF asks (no material sets doubleSided):\na triangle seen from behind is not drawn, and the pixel shows whatever lies behind it. The roof's bend turns some of the roof's\ntriangles over (folds_seen.py), so this counts, in every audit view, the pixels whose first surface is seen from behind.\n\nFor each of the 144 audit views (Road_to_AAA/audit/shots.json, the viewer's camera of plate01_pinhole_trace.py: 1280 x 720), a ray\ngoes through the centre of every 2nd pixel in x and y (640 x 360 rays) into every GLB of the kit (every primitive at its node\ntransform, in kit space; a mathutils BVH tree, no Blender scene), from the near plane (0.05 m) on. The first triangle it meets is seen\nfrom behind when the ray runs along its normal (the normal from its winding, as glTF and the viewer take it). For each such ray, the\nray is followed on to the first triangle met from the front, which is what the viewer draws there: its piece and how far behind\nthe back face it lies; a ray that meets no front face within 200 m shows the empty background, which the captures' magenta masks\n(sky_by_piece.py, plate01_pinhole_trace.py) already count.\nReported per kit and per view: the rays seen from behind, by piece (and for P01-ROOF those inside the box where the bend moved the\nroof: the plan extent of the roof's moved positions, same_shape.json's P01-ROOF moved_plan_extent_m), and what shows through them:\nthe piece and the distance behind (p50, p95, max).",
+ "before": {
+  "total": {
+   "rays": 33177600,
+   "seen_from_behind": 14170,
+   "P01-ROOF_in_the_bend_box": 0,
+   "by_piece": {
+    "P01-DRESSING": 13849,
+    "P01-SW": 62,
+    "P01-S": 89,
+    "P01-C": 49,
+    "P01-W": 14,
+    "P01-FLOOR": 4,
+    "P01-NW": 73,
+    "P01-SE": 26,
+    "P01-E": 1,
+    "P01-NE": 3
+   },
+   "what_shows_through_by_piece": {
+    "P01-DRESSING": 11997,
+    "P01-ROOF": 1816,
+    "P01-SW": 65,
+    "P01-S": 89,
+    "P01-C": 49,
+    "P01-W": 14,
+    "P01-FLOOR": 5,
+    "P01-NW": 73,
+    "P01-SE": 26,
+    "P01-E": 1,
+    "P01-NE": 3,
+    "the background": 32
+   },
+   "views_with_any": 91
+  },
+  "views": {
+   "W01N": {
+    "rays": 230400,
+    "seen_from_behind": 237,
+    "by_piece": {
+     "P01-DRESSING": 236,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 197,
+     "P01-ROOF": 39,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.022,
+     4.111,
+     5.493
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W01E": {
+    "rays": 230400,
+    "seen_from_behind": 216,
+    "by_piece": {
+     "P01-DRESSING": 214,
+     "P01-S": 1,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 191,
+     "P01-ROOF": 23,
+     "P01-S": 1,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.023,
+     4.214,
+     5.273
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W01S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W01W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W02N": {
+    "rays": 230400,
+    "seen_from_behind": 58,
+    "by_piece": {
+     "P01-DRESSING": 57,
+     "P01-S": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 57,
+     "P01-S": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.01,
+     0.027,
+     0.031
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W02E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W02S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W02W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W03N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W03E": {
+    "rays": 230400,
+    "seen_from_behind": 308,
+    "by_piece": {
+     "P01-DRESSING": 304,
+     "P01-S": 3,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 178,
+     "P01-ROOF": 126,
+     "P01-S": 3,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.034,
+     4.459,
+     4.992
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W03S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W03W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W04N": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.006,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W04E": {
+    "rays": 230400,
+    "seen_from_behind": 8,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-S": 3,
+     "P01-SW": 4
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-S": 3,
+     "P01-SW": 4
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.021,
+     0.022
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W04S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W04W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W05N": {
+    "rays": 230400,
+    "seen_from_behind": 4,
+    "by_piece": {
+     "P01-DRESSING": 4
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 4
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.02,
+     0.022,
+     0.022
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W05E": {
+    "rays": 230400,
+    "seen_from_behind": 9,
+    "by_piece": {
+     "P01-S": 9
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 9
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W05S": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-S": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W05W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W06N": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-W": 1,
+     "P01-C": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-W": 1,
+     "P01-C": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.007,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W06E": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-S": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.007,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W06S": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-S": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W06W": {
+    "rays": 230400,
+    "seen_from_behind": 13,
+    "by_piece": {
+     "P01-FLOOR": 1,
+     "P01-SW": 12
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-FLOOR": 1,
+     "P01-SW": 12
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.005,
+     0.011,
+     0.013
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W07N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W07E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W07S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W07W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W08N": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-NW": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W08E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W08S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W08W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W09N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W09E": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-S": 2,
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 2,
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W09S": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-S": 1,
+     "P01-SW": 4,
+     "P01-FLOOR": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1,
+     "P01-SW": 4,
+     "P01-FLOOR": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.008,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W09W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W10N": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W10E": {
+    "rays": 230400,
+    "seen_from_behind": 10,
+    "by_piece": {
+     "P01-S": 8,
+     "P01-SE": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 8,
+     "P01-SE": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.003,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W10S": {
+    "rays": 230400,
+    "seen_from_behind": 13,
+    "by_piece": {
+     "P01-S": 6,
+     "P01-SW": 6,
+     "P01-FLOOR": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 6,
+     "P01-SW": 6,
+     "P01-FLOOR": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.01,
+     0.011
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W10W": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-W": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W11N": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-NW": 1,
+     "P01-DRESSING": 1,
+     "P01-C": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1,
+     "P01-DRESSING": 1,
+     "P01-C": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W11E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W11S": {
+    "rays": 230400,
+    "seen_from_behind": 12,
+    "by_piece": {
+     "P01-S": 4,
+     "P01-SW": 8
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 4,
+     "P01-SW": 8
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.006,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W11W": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 1,
+     "P01-SW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1,
+     "P01-SW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.003,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W12N": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-C": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-C": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W12E": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-SE": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W12S": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W12W": {
+    "rays": 230400,
+    "seen_from_behind": 7,
+    "by_piece": {
+     "P01-NW": 1,
+     "P01-C": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1,
+     "P01-C": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W13N": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.114,
+     0.114,
+     0.114
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W13E": {
+    "rays": 230400,
+    "seen_from_behind": 469,
+    "by_piece": {
+     "P01-DRESSING": 466,
+     "P01-S": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 3,
+     "P01-ROOF": 463,
+     "P01-S": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.909,
+     4.361,
+     6.901
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W13S": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.008,
+     0.008,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W13W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W14N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W14E": {
+    "rays": 230400,
+    "seen_from_behind": 9,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-S": 6,
+     "P01-C": 1,
+     "P01-FLOOR": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-S": 6,
+     "P01-C": 1,
+     "P01-FLOOR": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.035,
+     0.056
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W14S": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-S": 2,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 2,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W14W": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-W": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W15N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W15E": {
+    "rays": 230400,
+    "seen_from_behind": 9,
+    "by_piece": {
+     "P01-SE": 1,
+     "P01-S": 4,
+     "P01-C": 4
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1,
+     "P01-S": 4,
+     "P01-C": 4
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W15S": {
+    "rays": 230400,
+    "seen_from_behind": 10,
+    "by_piece": {
+     "P01-S": 8,
+     "P01-SW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 8,
+     "P01-SW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.003,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W15W": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-W": 1,
+     "P01-NW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1,
+     "P01-NW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.004,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W16N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W16E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W16S": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.006,
+     0.006,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W16W": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 2,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 2,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W17N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W17E": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-SE": 5
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 5
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W17S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W17W": {
+    "rays": 230400,
+    "seen_from_behind": 31,
+    "by_piece": {
+     "P01-DRESSING": 31
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 31
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.011,
+     0.029,
+     0.033
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W18N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W18E": {
+    "rays": 230400,
+    "seen_from_behind": 538,
+    "by_piece": {
+     "P01-DRESSING": 536,
+     "P01-S": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-ROOF": 535,
+     "P01-DRESSING": 1,
+     "P01-S": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.794,
+     6.038,
+     8.063
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W18S": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-S": 2,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 2,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W18W": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W19N": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-NW": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W19E": {
+    "rays": 230400,
+    "seen_from_behind": 7,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-SE": 1,
+     "P01-S": 3,
+     "P01-C": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-ROOF": 1,
+     "P01-SE": 1,
+     "P01-S": 3,
+     "P01-C": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     4.647,
+     6.637
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W19S": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-S": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W19W": {
+    "rays": 230400,
+    "seen_from_behind": 8,
+    "by_piece": {
+     "P01-W": 1,
+     "P01-NW": 7
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1,
+     "P01-NW": 7
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W20N": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W20E": {
+    "rays": 230400,
+    "seen_from_behind": 4,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-C": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-C": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.013,
+     0.015
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W20S": {
+    "rays": 230400,
+    "seen_from_behind": 9,
+    "by_piece": {
+     "P01-S": 1,
+     "P01-SW": 2,
+     "P01-C": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1,
+     "P01-SW": 2,
+     "P01-C": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.025,
+     0.035
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W20W": {
+    "rays": 230400,
+    "seen_from_behind": 4,
+    "by_piece": {
+     "P01-NW": 3,
+     "P01-W": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3,
+     "P01-W": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W21N": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.08,
+     0.08,
+     0.08
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W21E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W21S": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-S": 1,
+     "P01-C": 4
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1,
+     "P01-C": 4
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W21W": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W22N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W22E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W22S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W22W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W23N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W23E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W23S": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-SW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W23W": {
+    "rays": 230400,
+    "seen_from_behind": 84,
+    "by_piece": {
+     "P01-DRESSING": 83,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 83,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.019,
+     0.038,
+     0.045
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W24N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W24E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W24S": {
+    "rays": 230400,
+    "seen_from_behind": 264,
+    "by_piece": {
+     "P01-DRESSING": 262,
+     "P01-S": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-ROOF": 262,
+     "P01-S": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.884,
+     6.169,
+     6.98
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W24W": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-NW": 5
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 5
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.006,
+     0.007
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W25N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.053,
+     0.055,
+     0.055
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W25E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W25S": {
+    "rays": 230400,
+    "seen_from_behind": 248,
+    "by_piece": {
+     "P01-DRESSING": 246,
+     "P01-SW": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-ROOF": 229,
+     "P01-DRESSING": 17,
+     "P01-SW": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.543,
+     5.076,
+     6.269
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W25W": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-NW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W26N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W26E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W26S": {
+    "rays": 230400,
+    "seen_from_behind": 171,
+    "by_piece": {
+     "P01-DRESSING": 167,
+     "P01-SE": 2,
+     "P01-SW": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 29,
+     "P01-ROOF": 138,
+     "P01-SE": 2,
+     "P01-SW": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.557,
+     5.583,
+     6.212
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W26W": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-W": 1,
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1,
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W27N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W27E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W27S": {
+    "rays": 230400,
+    "seen_from_behind": 98,
+    "by_piece": {
+     "P01-DRESSING": 97,
+     "P01-E": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 97,
+     "P01-E": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.018,
+     0.043,
+     0.087
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W27W": {
+    "rays": 230400,
+    "seen_from_behind": 93,
+    "by_piece": {
+     "P01-DRESSING": 93
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 93
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.018,
+     0.042,
+     0.052
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C01": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-NW": 5
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 5
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C02": {
+    "rays": 230400,
+    "seen_from_behind": 7,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-NW": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-NW": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.189,
+     0.256
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C03": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C04": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C05": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C06": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C07": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C08": {
+    "rays": 230400,
+    "seen_from_behind": 7,
+    "by_piece": {
+     "P01-SE": 7
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 7
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C09": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C10": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C11": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C12": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C13": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C14": {
+    "rays": 230400,
+    "seen_from_behind": 8,
+    "by_piece": {
+     "P01-S": 1,
+     "P01-SW": 7
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1,
+     "P01-SW": 7
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.007,
+     0.016,
+     0.019
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C15": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-S": 5
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 5
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C16": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C17": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C18": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C19": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-W": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C20": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-W": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C21": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-NW": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_C1": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_C2": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_C3": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_doll_husk_H1": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-C": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-C": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.003,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_doll_husk_H2": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-W": 1,
+     "P01-DRESSING": 4,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1,
+     "P01-DRESSING": 4,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_F1": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-SW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_F2": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_R1": {
+    "rays": 230400,
+    "seen_from_behind": 10694,
+    "by_piece": {
+     "P01-DRESSING": 10694
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 10690,
+     "P01-SW": 3,
+     "P01-FLOOR": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.024,
+     0.136,
+     16.017
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_W1": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NE": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NE": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.011,
+     0.013,
+     0.013
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U1": {
+    "rays": 230400,
+    "seen_from_behind": 274,
+    "by_piece": {
+     "P01-DRESSING": 274
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 274
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.026,
+     0.129,
+     0.357
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U2": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U3": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U4": {
+    "rays": 230400,
+    "seen_from_behind": 43,
+    "by_piece": {
+     "P01-DRESSING": 43
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 36,
+     "the background": 7
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.018,
+     0.033,
+     0.048
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U5": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U6": {
+    "rays": 230400,
+    "seen_from_behind": 30,
+    "by_piece": {
+     "P01-DRESSING": 30
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 5,
+     "the background": 25
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.011,
+     0.032,
+     0.034
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   }
+  }
+ },
+ "after": {
+  "total": {
+   "rays": 33177600,
+   "seen_from_behind": 14169,
+   "P01-ROOF_in_the_bend_box": 0,
+   "by_piece": {
+    "P01-DRESSING": 13848,
+    "P01-SW": 62,
+    "P01-S": 89,
+    "P01-C": 49,
+    "P01-W": 15,
+    "P01-FLOOR": 4,
+    "P01-NW": 73,
+    "P01-SE": 26,
+    "P01-E": 1,
+    "P01-NE": 2
+   },
+   "what_shows_through_by_piece": {
+    "P01-DRESSING": 11996,
+    "P01-ROOF": 1816,
+    "P01-SW": 66,
+    "P01-S": 89,
+    "P01-C": 49,
+    "P01-W": 14,
+    "P01-FLOOR": 5,
+    "P01-NW": 73,
+    "P01-SE": 26,
+    "P01-E": 1,
+    "P01-NE": 2,
+    "the background": 32
+   },
+   "views_with_any": 91
+  },
+  "views": {
+   "W01N": {
+    "rays": 230400,
+    "seen_from_behind": 237,
+    "by_piece": {
+     "P01-DRESSING": 236,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 197,
+     "P01-ROOF": 39,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.022,
+     4.225,
+     5.09
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W01E": {
+    "rays": 230400,
+    "seen_from_behind": 216,
+    "by_piece": {
+     "P01-DRESSING": 214,
+     "P01-S": 1,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 191,
+     "P01-ROOF": 23,
+     "P01-S": 1,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.023,
+     4.225,
+     5.285
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W01S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W01W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W02N": {
+    "rays": 230400,
+    "seen_from_behind": 58,
+    "by_piece": {
+     "P01-DRESSING": 57,
+     "P01-S": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 57,
+     "P01-S": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.01,
+     0.027,
+     0.031
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W02E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W02S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W02W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W03N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W03E": {
+    "rays": 230400,
+    "seen_from_behind": 308,
+    "by_piece": {
+     "P01-DRESSING": 304,
+     "P01-S": 3,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 178,
+     "P01-ROOF": 126,
+     "P01-S": 3,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.034,
+     4.513,
+     5.14
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W03S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W03W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W04N": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.006,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W04E": {
+    "rays": 230400,
+    "seen_from_behind": 8,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-S": 3,
+     "P01-SW": 4
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-S": 3,
+     "P01-SW": 4
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.021,
+     0.022
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W04S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W04W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W05N": {
+    "rays": 230400,
+    "seen_from_behind": 4,
+    "by_piece": {
+     "P01-DRESSING": 4
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 4
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.02,
+     0.022,
+     0.022
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W05E": {
+    "rays": 230400,
+    "seen_from_behind": 9,
+    "by_piece": {
+     "P01-S": 9
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 9
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W05S": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-S": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W05W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W06N": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-W": 1,
+     "P01-C": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-W": 1,
+     "P01-C": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.007,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W06E": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-S": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.007,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W06S": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-S": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W06W": {
+    "rays": 230400,
+    "seen_from_behind": 13,
+    "by_piece": {
+     "P01-FLOOR": 1,
+     "P01-SW": 12
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-FLOOR": 1,
+     "P01-SW": 12
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.005,
+     0.011,
+     0.013
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W07N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W07E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W07S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W07W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W08N": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-NW": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W08E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W08S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W08W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W09N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W09E": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-S": 2,
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 2,
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W09S": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-S": 1,
+     "P01-SW": 4,
+     "P01-FLOOR": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1,
+     "P01-SW": 4,
+     "P01-FLOOR": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.008,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W09W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W10N": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W10E": {
+    "rays": 230400,
+    "seen_from_behind": 10,
+    "by_piece": {
+     "P01-S": 8,
+     "P01-SE": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 8,
+     "P01-SE": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.003,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W10S": {
+    "rays": 230400,
+    "seen_from_behind": 13,
+    "by_piece": {
+     "P01-S": 6,
+     "P01-SW": 6,
+     "P01-FLOOR": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 6,
+     "P01-SW": 6,
+     "P01-FLOOR": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.01,
+     0.011
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W10W": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-W": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W11N": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-NW": 1,
+     "P01-DRESSING": 1,
+     "P01-C": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1,
+     "P01-DRESSING": 1,
+     "P01-C": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W11E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W11S": {
+    "rays": 230400,
+    "seen_from_behind": 12,
+    "by_piece": {
+     "P01-S": 4,
+     "P01-SW": 8
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 4,
+     "P01-SW": 8
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.006,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W11W": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 1,
+     "P01-SW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1,
+     "P01-SW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.003,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W12N": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-C": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-C": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W12E": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-SE": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W12S": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W12W": {
+    "rays": 230400,
+    "seen_from_behind": 7,
+    "by_piece": {
+     "P01-NW": 1,
+     "P01-C": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1,
+     "P01-C": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W13N": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.114,
+     0.114,
+     0.114
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W13E": {
+    "rays": 230400,
+    "seen_from_behind": 469,
+    "by_piece": {
+     "P01-DRESSING": 466,
+     "P01-S": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 3,
+     "P01-ROOF": 463,
+     "P01-S": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.909,
+     4.411,
+     6.643
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W13S": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.008,
+     0.008,
+     0.008
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W13W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W14N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W14E": {
+    "rays": 230400,
+    "seen_from_behind": 9,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-S": 6,
+     "P01-C": 1,
+     "P01-FLOOR": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-S": 6,
+     "P01-C": 1,
+     "P01-FLOOR": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.035,
+     0.056
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W14S": {
+    "rays": 230400,
+    "seen_from_behind": 4,
+    "by_piece": {
+     "P01-W": 1,
+     "P01-S": 2,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SW": 2,
+     "P01-S": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.282,
+     0.331
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W14W": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-W": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W15N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W15E": {
+    "rays": 230400,
+    "seen_from_behind": 9,
+    "by_piece": {
+     "P01-SE": 1,
+     "P01-S": 4,
+     "P01-C": 4
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1,
+     "P01-S": 4,
+     "P01-C": 4
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W15S": {
+    "rays": 230400,
+    "seen_from_behind": 10,
+    "by_piece": {
+     "P01-S": 8,
+     "P01-SW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 8,
+     "P01-SW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.003,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W15W": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-W": 1,
+     "P01-NW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1,
+     "P01-NW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.004,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W16N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W16E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W16S": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.006,
+     0.006,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W16W": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 2,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 2,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W17N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W17E": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-SE": 5
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 5
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W17S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W17W": {
+    "rays": 230400,
+    "seen_from_behind": 31,
+    "by_piece": {
+     "P01-DRESSING": 31
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 31
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.011,
+     0.029,
+     0.033
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W18N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W18E": {
+    "rays": 230400,
+    "seen_from_behind": 538,
+    "by_piece": {
+     "P01-DRESSING": 536,
+     "P01-S": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-ROOF": 535,
+     "P01-DRESSING": 1,
+     "P01-S": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.803,
+     6.059,
+     7.991
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W18S": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-S": 2,
+     "P01-SW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 2,
+     "P01-SW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W18W": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W19N": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-NW": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W19E": {
+    "rays": 230400,
+    "seen_from_behind": 7,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-SE": 1,
+     "P01-S": 3,
+     "P01-C": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-ROOF": 1,
+     "P01-SE": 1,
+     "P01-S": 3,
+     "P01-C": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     4.545,
+     6.491
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W19S": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-S": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W19W": {
+    "rays": 230400,
+    "seen_from_behind": 8,
+    "by_piece": {
+     "P01-W": 1,
+     "P01-NW": 7
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1,
+     "P01-NW": 7
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W20N": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W20E": {
+    "rays": 230400,
+    "seen_from_behind": 4,
+    "by_piece": {
+     "P01-DRESSING": 1,
+     "P01-C": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 1,
+     "P01-C": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.013,
+     0.015
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W20S": {
+    "rays": 230400,
+    "seen_from_behind": 9,
+    "by_piece": {
+     "P01-S": 1,
+     "P01-SW": 2,
+     "P01-C": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1,
+     "P01-SW": 2,
+     "P01-C": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.025,
+     0.035
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W20W": {
+    "rays": 230400,
+    "seen_from_behind": 4,
+    "by_piece": {
+     "P01-NW": 3,
+     "P01-W": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3,
+     "P01-W": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W21N": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.08,
+     0.08,
+     0.08
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W21E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.004,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W21S": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-S": 1,
+     "P01-C": 4
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1,
+     "P01-C": 4
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W21W": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W22N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W22E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W22S": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W22W": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W23N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W23E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W23S": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-SW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.004,
+     0.005,
+     0.006
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W23W": {
+    "rays": 230400,
+    "seen_from_behind": 84,
+    "by_piece": {
+     "P01-DRESSING": 83,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 83,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.019,
+     0.038,
+     0.045
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W24N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W24E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W24S": {
+    "rays": 230400,
+    "seen_from_behind": 264,
+    "by_piece": {
+     "P01-DRESSING": 262,
+     "P01-S": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-ROOF": 262,
+     "P01-S": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.887,
+     6.169,
+     6.98
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W24W": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-NW": 5
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 5
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.006,
+     0.007
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W25N": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-NW": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.053,
+     0.055,
+     0.055
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W25E": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-SE": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.002,
+     0.002
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W25S": {
+    "rays": 230400,
+    "seen_from_behind": 248,
+    "by_piece": {
+     "P01-DRESSING": 246,
+     "P01-SW": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-ROOF": 229,
+     "P01-DRESSING": 17,
+     "P01-SW": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.543,
+     5.076,
+     6.269
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W25W": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-NW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W26N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W26E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W26S": {
+    "rays": 230400,
+    "seen_from_behind": 171,
+    "by_piece": {
+     "P01-DRESSING": 167,
+     "P01-SE": 2,
+     "P01-SW": 1,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 29,
+     "P01-ROOF": 138,
+     "P01-SE": 2,
+     "P01-SW": 1,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     2.557,
+     5.583,
+     6.212
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W26W": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-W": 1,
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1,
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W27N": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W27E": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W27S": {
+    "rays": 230400,
+    "seen_from_behind": 98,
+    "by_piece": {
+     "P01-DRESSING": 97,
+     "P01-E": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 97,
+     "P01-E": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.018,
+     0.043,
+     0.087
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "W27W": {
+    "rays": 230400,
+    "seen_from_behind": 93,
+    "by_piece": {
+     "P01-DRESSING": 93
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 93
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.018,
+     0.042,
+     0.052
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C01": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-NW": 5
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 5
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C02": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-NW": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.024,
+     0.031
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C03": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C04": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C05": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C06": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C07": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C08": {
+    "rays": 230400,
+    "seen_from_behind": 7,
+    "by_piece": {
+     "P01-SE": 7
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SE": 7
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C09": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C10": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C11": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C12": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C13": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C14": {
+    "rays": 230400,
+    "seen_from_behind": 8,
+    "by_piece": {
+     "P01-S": 1,
+     "P01-SW": 7
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 1,
+     "P01-SW": 7
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.007,
+     0.016,
+     0.019
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C15": {
+    "rays": 230400,
+    "seen_from_behind": 5,
+    "by_piece": {
+     "P01-S": 5
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-S": 5
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.001,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C16": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C17": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C18": {
+    "rays": 230400,
+    "seen_from_behind": 1,
+    "by_piece": {
+     "P01-NW": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C19": {
+    "rays": 230400,
+    "seen_from_behind": 3,
+    "by_piece": {
+     "P01-W": 3
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 3
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.0,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C20": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-W": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.003,
+     0.003
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "C21": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-NW": 6
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NW": 6
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_C1": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_C2": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_C3": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_doll_husk_H1": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-C": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-C": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.002,
+     0.003,
+     0.004
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_doll_husk_H2": {
+    "rays": 230400,
+    "seen_from_behind": 6,
+    "by_piece": {
+     "P01-W": 1,
+     "P01-DRESSING": 4,
+     "P01-C": 1
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-W": 1,
+     "P01-DRESSING": 4,
+     "P01-C": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.0,
+     0.001,
+     0.001
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_F1": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-SW": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-SW": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.003,
+     0.005,
+     0.005
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_F2": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_R1": {
+    "rays": 230400,
+    "seen_from_behind": 10694,
+    "by_piece": {
+     "P01-DRESSING": 10694
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 10690,
+     "P01-SW": 3,
+     "P01-FLOOR": 1
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.024,
+     0.136,
+     16.017
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "P_W1": {
+    "rays": 230400,
+    "seen_from_behind": 2,
+    "by_piece": {
+     "P01-NE": 2
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-NE": 2
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.01,
+     0.018,
+     0.019
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U1": {
+    "rays": 230400,
+    "seen_from_behind": 274,
+    "by_piece": {
+     "P01-DRESSING": 274
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 274
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.026,
+     0.129,
+     0.357
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U2": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U3": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U4": {
+    "rays": 230400,
+    "seen_from_behind": 43,
+    "by_piece": {
+     "P01-DRESSING": 43
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 36,
+     "the background": 7
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.018,
+     0.033,
+     0.048
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U5": {
+    "rays": 230400,
+    "seen_from_behind": 0,
+    "by_piece": {},
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {},
+    "distance_behind_m_p50_p95_max": null,
+    "roof_in_the_box_points_x_y_z_min_max": null
+   },
+   "U6": {
+    "rays": 230400,
+    "seen_from_behind": 30,
+    "by_piece": {
+     "P01-DRESSING": 30
+    },
+    "P01-ROOF_in_the_bend_box": 0,
+    "what_shows_through_by_piece": {
+     "P01-DRESSING": 5,
+     "the background": 25
+    },
+    "distance_behind_m_p50_p95_max": [
+     0.011,
+     0.032,
+     0.034
+    ],
+    "roof_in_the_box_points_x_y_z_min_max": null
+   }
+  }
+ },
+ "views_whose_count_changed_before_after": {
+  "W14S": [
+   3,
+   4
+  ],
+  "C02": [
+   7,
+   6
+  ],
+  "P_W1": [
+   3,
+   2
+  ]
+ }
+}

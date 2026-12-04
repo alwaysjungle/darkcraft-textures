@@ -1,0 +1,16 @@
+kit 24 views 869 seen from behind so far
+kit 48 views 942 seen from behind so far
+kit 72 views 2043 seen from behind so far
+kit 96 views 2454 seen from behind so far
+kit 120 views 3091 seen from behind so far
+kit 144 views 14170 seen from behind so far
+kit 24 views 869 seen from behind so far
+kit 48 views 942 seen from behind so far
+kit 72 views 2044 seen from behind so far
+kit 96 views 2455 seen from behind so far
+kit 120 views 3091 seen from behind so far
+kit 144 views 14169 seen from behind so far
+before {"rays": 33177600, "seen_from_behind": 14170, "P01-ROOF_in_the_bend_box": 0, "by_piece": {"P01-DRESSING": 13849, "P01-SW": 62, "P01-S": 89, "P01-C": 49, "P01-W": 14, "P01-FLOOR": 4, "P01-NW": 73, "P01-SE": 26, "P01-E": 1, "P01-NE": 3}, "what_shows_through_by_piece": {"P01-DRESSING": 11997, "P01-ROOF": 1816, "P01-SW": 65, "P01-S": 89, "P01-C": 49, "P01-W": 14, "P01-FLOOR": 5, "P01-NW": 73, "P01-SE": 26, "P01-E": 1, "P01-NE": 3, "the background": 32}, "views_with_any": 91}
+after {"rays": 33177600, "seen_from_behind": 14169, "P01-ROOF_in_the_bend_box": 0, "by_piece": {"P01-DRESSING": 13848, "P01-SW": 62, "P01-S": 89, "P01-C": 49, "P01-W": 15, "P01-FLOOR": 4, "P01-NW": 73, "P01-SE": 26, "P01-E": 1, "P01-NE": 2}, "what_shows_through_by_piece": {"P01-DRESSING": 11996, "P01-ROOF": 1816, "P01-SW": 66, "P01-S": 89, "P01-C": 49, "P01-W": 14, "P01-FLOOR": 5, "P01-NW": 73, "P01-SE": 26, "P01-E": 1, "P01-NE": 2, "the background": 32}, "views_with_any": 91}
+changed {"W14S": [3, 4], "C02": [7, 6], "P_W1": [3, 2]}
+[memcap] peak 901 MB of 7000 MB

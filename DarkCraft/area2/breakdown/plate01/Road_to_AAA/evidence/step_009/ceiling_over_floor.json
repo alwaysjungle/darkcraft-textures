@@ -1,0 +1,940 @@
+{
+ "what": "Road step 9 (as step 8 made it): the builder's \"ceiling over the floor\" (kit.json seated_on_walls, after_true_walls: ceiling_over_floor_m_p1_p50; the\nkit README's table), made again with numpy and split by where the cells are. The builder's grid (plate01_tripo_kit.py, seal_grids) is\n0.25 m cells over x and y 0-24 m. A cell is floor when the highest surface of every piece but the roof there is under 1.6 m, and its\nceiling is the roof's lowest surface above z = -1 (made again here as make/wall_top_cover.py does, with plate01_roof_bend's rasteriser\nat the cell centres; the dressing is left out, as the leak test leaves it out). Per kit: the floor cells inside the plan's outline\n(plate01_map_pieces.O) and outside it, the 1st and 50th percentiles of the ceiling over each, and the cells under 6 m: how many,\nwhere (x and y extent), the piece whose top the cell is, and the signed distance from the plan wall line (+ inside the outline).\nBetween the kits: the cells that are floor in one kit only, and the floor cells whose ceiling moved by more than 1 cm, with the same\nsplit.",
+ "before": {
+  "all": {
+   "floor_cells": 4898,
+   "with_roof_over_them": 4500,
+   "ceiling_m_p1_p50": [
+    6.02,
+    6.95
+   ],
+   "ceiling_m_min": 3.018,
+   "under_6_m": {
+    "cells": 44,
+    "x_m": [
+     0.375,
+     17.125
+    ],
+    "y_m": [
+     2.625,
+     22.625
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.58,
+     1.49
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-FLOOR": 13,
+    "P01-N": 16,
+    "P01-NE": 6,
+    "P01-NW": 3,
+    "P01-S": 1,
+    "P01-SW": 1,
+    "P01-W": 4
+   }
+  },
+  "inside_the_plan_outline": {
+   "floor_cells": 4185,
+   "with_roof_over_them": 3899,
+   "ceiling_m_p1_p50": [
+    6.23,
+    6.96
+   ],
+   "ceiling_m_min": 3.98,
+   "under_6_m": {
+    "cells": 13,
+    "x_m": [
+     10.125,
+     13.375
+    ],
+    "y_m": [
+     3.625,
+     3.875
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     0.11,
+     1.49
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-FLOOR": 12,
+    "P01-S": 1
+   }
+  },
+  "outside_it": {
+   "floor_cells": 713,
+   "with_roof_over_them": 601,
+   "ceiling_m_p1_p50": [
+    4.99,
+    6.85
+   ],
+   "ceiling_m_min": 3.018,
+   "under_6_m": {
+    "cells": 31,
+    "x_m": [
+     0.375,
+     17.125
+    ],
+    "y_m": [
+     2.625,
+     22.625
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.58,
+     -0.07
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-FLOOR": 1,
+    "P01-N": 16,
+    "P01-NE": 6,
+    "P01-NW": 3,
+    "P01-SW": 1,
+    "P01-W": 4
+   }
+  }
+ },
+ "after": {
+  "all": {
+   "floor_cells": 4900,
+   "with_roof_over_them": 4587,
+   "ceiling_m_p1_p50": [
+    4.82,
+    6.95
+   ],
+   "ceiling_m_min": 3.031,
+   "under_6_m": {
+    "cells": 219,
+    "x_m": [
+     0.375,
+     22.125
+    ],
+    "y_m": [
+     2.625,
+     22.625
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.58,
+     1.49
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-E": 31,
+    "P01-FLOOR": 21,
+    "P01-N": 16,
+    "P01-NE": 142,
+    "P01-NW": 3,
+    "P01-S": 1,
+    "P01-SW": 1,
+    "P01-W": 4
+   }
+  },
+  "inside_the_plan_outline": {
+   "floor_cells": 4185,
+   "with_roof_over_them": 3900,
+   "ceiling_m_p1_p50": [
+    6.16,
+    6.97
+   ],
+   "ceiling_m_min": 3.98,
+   "under_6_m": {
+    "cells": 21,
+    "x_m": [
+     10.125,
+     19.875
+    ],
+    "y_m": [
+     3.625,
+     15.125
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     0.03,
+     1.49
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-E": 3,
+    "P01-FLOOR": 17,
+    "P01-S": 1
+   }
+  },
+  "outside_it": {
+   "floor_cells": 715,
+   "with_roof_over_them": 687,
+   "ceiling_m_p1_p50": [
+    4.52,
+    6.72
+   ],
+   "ceiling_m_min": 3.031,
+   "under_6_m": {
+    "cells": 198,
+    "x_m": [
+     0.375,
+     22.125
+    ],
+    "y_m": [
+     2.625,
+     22.625
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.58,
+     -0.02
+    ]
+   },
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {
+    "P01-E": 28,
+    "P01-FLOOR": 4,
+    "P01-N": 16,
+    "P01-NE": 142,
+    "P01-NW": 3,
+    "P01-SW": 1,
+    "P01-W": 4
+   }
+  }
+ },
+ "between_the_kits": {
+  "floor_in_the_kit_before_only": null,
+  "floor_in_the_kit_after_only": {
+   "cells": 2,
+   "x_m": [
+    14.375,
+    14.625
+   ],
+   "y_m": [
+    21.375,
+    23.125
+   ],
+   "in_from_the_plan_wall_line_m_min_max": [
+    -1.86,
+    -0.11
+   ]
+  },
+  "floor_in_both_ceiling_moved_over_1_cm": {
+   "inside_the_plan_outline": {
+    "cells": 1980,
+    "x_m": [
+     4.125,
+     20.875
+    ],
+    "y_m": [
+     8.375,
+     21.125
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     0.01,
+     6.41
+    ],
+    "ceiling_before_m_min": 6.213,
+    "ceiling_after_m_min": 5.724,
+    "moved_m_min_max": [
+     -1.448,
+     0.551
+    ],
+    "roof_over_them_before_after": [
+     1979,
+     1980
+    ]
+   },
+   "outside_it": {
+    "cells": 306,
+    "x_m": [
+     6.125,
+     22.125
+    ],
+    "y_m": [
+     8.375,
+     22.625
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.39,
+     -0.01
+    ],
+    "ceiling_before_m_min": 3.018,
+    "ceiling_after_m_min": 3.031,
+    "moved_m_min_max": [
+     -2.267,
+     1.062
+    ],
+    "roof_over_them_before_after": [
+     221,
+     306
+    ]
+   }
+  },
+  "floor_cells_under_6_m_after_and_not_before": {
+   "inside_the_plan_outline": {
+    "cells": 8,
+    "x_m": [
+     19.125,
+     19.875
+    ],
+    "y_m": [
+     14.125,
+     15.125
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     0.03,
+     0.48
+    ]
+   },
+   "outside_it": {
+    "cells": 170,
+    "x_m": [
+     14.375,
+     22.125
+    ],
+    "y_m": [
+     14.125,
+     21.875
+    ],
+    "in_from_the_plan_wall_line_m_min_max": [
+     -2.39,
+     -0.02
+    ]
+   },
+   "list_x_y_ceiling_after_before_top_after_in_from_the_line": [
+    [
+     19.875,
+     14.125,
+     5.964,
+     6.65,
+     0.033,
+     0.03
+    ],
+    [
+     20.125,
+     14.125,
+     5.928,
+     null,
+     0.131,
+     -0.12
+    ],
+    [
+     19.125,
+     14.375,
+     5.977,
+     6.522,
+     0.03,
+     0.48
+    ],
+    [
+     19.375,
+     14.375,
+     5.884,
+     6.558,
+     0.032,
+     0.23
+    ],
+    [
+     19.625,
+     14.375,
+     5.796,
+     6.608,
+     0.034,
+     -0.02
+    ],
+    [
+     19.875,
+     14.375,
+     5.758,
+     null,
+     0.031,
+     -0.21
+    ],
+    [
+     20.125,
+     14.375,
+     5.731,
+     null,
+     0.03,
+     -0.24
+    ],
+    [
+     19.125,
+     14.625,
+     5.896,
+     6.511,
+     0.03,
+     0.48
+    ],
+    [
+     19.375,
+     14.625,
+     5.733,
+     6.563,
+     0.03,
+     0.23
+    ],
+    [
+     19.625,
+     14.625,
+     5.604,
+     null,
+     0.021,
+     -0.02
+    ],
+    [
+     19.875,
+     14.625,
+     5.542,
+     null,
+     0.012,
+     -0.27
+    ],
+    [
+     20.125,
+     14.625,
+     5.575,
+     null,
+     0.025,
+     -0.47
+    ],
+    [
+     19.125,
+     14.875,
+     5.905,
+     6.515,
+     0.034,
+     0.31
+    ],
+    [
+     19.375,
+     14.875,
+     5.724,
+     null,
+     0.039,
+     0.23
+    ],
+    [
+     19.625,
+     14.875,
+     5.568,
+     null,
+     0.028,
+     -0.02
+    ],
+    [
+     19.875,
+     14.875,
+     5.455,
+     null,
+     0.023,
+     -0.27
+    ],
+    [
+     20.125,
+     14.875,
+     5.429,
+     null,
+     0.029,
+     -0.52
+    ],
+    [
+     19.375,
+     15.125,
+     5.806,
+     7.255,
+     0.033,
+     0.05
+    ],
+    [
+     19.625,
+     15.125,
+     5.616,
+     null,
+     0.021,
+     -0.02
+    ],
+    [
+     19.875,
+     15.125,
+     5.447,
+     null,
+     0.034,
+     -0.27
+    ],
+    [
+     20.125,
+     15.125,
+     5.35,
+     null,
+     0.03,
+     -0.52
+    ],
+    [
+     20.375,
+     15.125,
+     5.306,
+     null,
+     0.893,
+     -0.77
+    ],
+    [
+     19.625,
+     15.375,
+     5.838,
+     null,
+     0.03,
+     -0.21
+    ],
+    [
+     19.875,
+     15.375,
+     5.526,
+     null,
+     0.025,
+     -0.35
+    ],
+    [
+     20.125,
+     15.375,
+     5.361,
+     null,
+     0.028,
+     -0.57
+    ],
+    [
+     20.375,
+     15.375,
+     5.232,
+     null,
+     0.875,
+     -0.8
+    ],
+    [
+     20.625,
+     15.375,
+     5.522,
+     null,
+     0.906,
+     -1.05
+    ],
+    [
+     19.625,
+     15.625,
+     5.931,
+     7.018,
+     0.036,
+     -0.46
+    ],
+    [
+     19.875,
+     15.625,
+     5.716,
+     null,
+     0.032,
+     -0.54
+    ],
+    [
+     20.125,
+     15.625,
+     5.498,
+     null,
+     0.033,
+     -0.7
+    ],
+    [
+     20.375,
+     15.625,
+     5.334,
+     null,
+     0.842,
+     -0.9
+    ],
+    [
+     20.625,
+     15.625,
+     5.212,
+     null,
+     0.824,
+     -1.12
+    ],
+    [
+     19.875,
+     15.875,
+     5.909,
+     7.053,
+     0.031,
+     -0.63
+    ],
+    [
+     20.125,
+     15.875,
+     5.692,
+     null,
+     0.028,
+     -0.86
+    ],
+    [
+     20.375,
+     15.875,
+     5.488,
+     null,
+     0.833,
+     -1.05
+    ],
+    [
+     20.625,
+     15.875,
+     5.302,
+     null,
+     0.852,
+     -1.25
+    ],
+    [
+     20.125,
+     16.125,
+     5.889,
+     7.09,
+     0.034,
+     -0.76
+    ],
+    [
+     20.375,
+     16.125,
+     5.667,
+     null,
+     0.872,
+     -0.99
+    ],
+    [
+     20.625,
+     16.125,
+     5.455,
+     null,
+     0.886,
+     -1.22
+    ],
+    [
+     20.875,
+     16.125,
+     5.269,
+     null,
+     1.089,
+     -1.45
+    ],
+    [
+     20.375,
+     16.375,
+     5.829,
+     7.13,
+     -0.024,
+     -0.89
+    ],
+    [
+     20.625,
+     16.375,
+     5.599,
+     null,
+     -0.043,
+     -1.12
+    ],
+    [
+     20.875,
+     16.375,
+     5.381,
+     null,
+     0.921,
+     -1.35
+    ],
+    [
+     20.375,
+     16.625,
+     5.946,
+     6.904,
+     -0.042,
+     -0.8
+    ],
+    [
+     20.625,
+     16.625,
+     5.725,
+     7.183,
+     -0.089,
+     -1.02
+    ],
+    [
+     20.875,
+     16.625,
+     5.505,
+     null,
+     0.16,
+     -1.25
+    ],
+    [
+     21.125,
+     16.625,
+     5.273,
+     null,
+     1.192,
+     -1.48
+    ],
+    [
+     21.375,
+     16.625,
+     5.053,
+     null,
+     1.188,
+     -1.71
+    ],
+    [
+     21.625,
+     16.625,
+     4.821,
+     null,
+     1.185,
+     -1.94
+    ],
+    [
+     21.875,
+     16.625,
+     4.776,
+     null,
+     1.182,
+     -2.16
+    ],
+    [
+     22.125,
+     16.625,
+     5.02,
+     null,
+     1.174,
+     -2.39
+    ],
+    [
+     20.625,
+     16.875,
+     5.823,
+     6.95,
+     -0.069,
+     -0.92
+    ],
+    [
+     20.875,
+     16.875,
+     5.632,
+     null,
+     -0.025,
+     -1.15
+    ],
+    [
+     21.125,
+     16.875,
+     5.402,
+     null,
+     1.144,
+     -1.38
+    ],
+    [
+     21.375,
+     16.875,
+     5.134,
+     null,
+     1.165,
+     -1.61
+    ],
+    [
+     21.625,
+     16.875,
+     4.904,
+     null,
+     1.177,
+     -1.83
+    ],
+    [
+     21.875,
+     16.875,
+     4.662,
+     null,
+     1.184,
+     -2.06
+    ],
+    [
+     22.125,
+     16.875,
+     4.802,
+     null,
+     1.167,
+     -2.29
+    ],
+    [
+     20.625,
+     17.125,
+     5.951,
+     6.733,
+     -0.066,
+     -0.82
+    ],
+    [
+     20.875,
+     17.125,
+     5.766,
+     7.022,
+     -0.008,
+     -1.05
+    ],
+    [
+     21.125,
+     17.125,
+     5.522,
+     null,
+     1.124,
+     -1.27
+    ],
+    [
+     21.375,
+     17.125,
+     5.263,
+     null,
+     1.157,
+     -1.5
+    ],
+    [
+     21.625,
+     17.125,
+     4.978,
+     null,
+     1.175,
+     -1.73
+    ],
+    [
+     21.875,
+     17.125,
+     4.739,
+     null,
+     1.185,
+     -1.95
+    ],
+    [
+     22.125,
+     17.125,
+     4.657,
+     null,
+     1.179,
+     -2.18
+    ],
+    [
+     20.875,
+     17.375,
+     5.847,
+     6.824,
+     0.449,
+     -0.94
+    ],
+    [
+     21.125,
+     17.375,
+     5.633,
+     7.148,
+     1.13,
+     -1.17
+    ],
+    [
+     21.375,
+     17.375,
+     5.379,
+     null,
+     1.156,
+     -1.4
+    ],
+    [
+     21.625,
+     17.375,
+     5.099,
+     null,
+     1.171,
+     -1.62
+    ],
+    [
+     21.875,
+     17.375,
+     4.811,
+     null,
+     1.192,
+     -1.85
+    ],
+    [
+     22.125,
+     17.375,
+     4.56,
+     null,
+     1.152,
+     -2.07
+    ],
+    [
+     20.875,
+     17.625,
+     5.921,
+     6.543,
+     0.938,
+     -0.84
+    ],
+    [
+     21.125,
+     17.625,
+     5.717,
+     6.96,
+     1.162,
+     -1.06
+    ],
+    [
+     21.375,
+     17.625,
+     5.477,
+     null,
+     1.165,
+     -1.29
+    ],
+    [
+     21.625,
+     17.625,
+     5.198,
+     null,
+     1.172,
+     -1.51
+    ],
+    [
+     21.875,
+     17.625,
+     4.898,
+     null,
+     1.164,
+     -1.74
+    ],
+    [
+     22.125,
+     17.625,
+     4.623,
+     null,
+     1.114,
+     -1.97
+    ],
+    [
+     20.875,
+     17.875,
+     5.974,
+     6.451,
+     1.067,
+     -0.73
+    ],
+    [
+     21.125,
+     17.875,
+     5.771,
+     6.797,
+     1.154,
+     -0.96
+    ],
+    [
+     21.375,
+     17.875,
+     5.54,
+     null,
+     1.163,
+     -1.18
+    ]
+   ]
+  }
+ }
+}

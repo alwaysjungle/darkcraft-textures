@@ -1,0 +1,288 @@
+04:01:04 | INFO: Data are loaded, start creating Blender stuff
+04:01:04 | INFO: Blender create Mesh node tripo_mesh_2a5d81bd-5f99-4b1f-a422-dc063b17c9e1
+04:01:04 | INFO: glTF import finished in 0.37s
+[kit] P01-E {"quarter_turns": 1, "rotation_deg": 179.9, "scale_xyz": [9.608, 8.07, 10.152], "stretch_xy": 1.19, "offset_from_piece_centre_m": [0.3, 0.3], "fit_score": 1.357, "floor_lift_m": 0.012, "floor_model_z": 0.0671, "top_model_z": 0.6581, "source_glb": "tripo_in/tripo_convert_2a5d81bd-5f99-4b1f-a422-dc063b17c9e1.glb", "tris_in": 98184, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+04:01:18 | INFO: Data are loaded, start creating Blender stuff
+04:01:18 | INFO: Blender create Mesh node tripo_mesh_3a6854a6-5403-4494-93fb-f6340a5559c5
+04:01:18 | INFO: glTF import finished in 0.16s
+[kit] P01-ROOF {"quarter_turns": 1, "rotation_deg": 123.12, "scale_xyz": [25.508, 28.059, 11.896], "stretch_xy": 1.1, "offset_from_piece_centre_m": [0.3, 1.5], "fit_score": 0.799, "floor_lift_m": 0.0, "floor_model_z": 0.0, "top_model_z": 0.4623, "source_glb": "tripo_in/tripo_convert_3a6854a6-5403-4494-93fb-f6340a5559c5.glb", "tris_in": 94662, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+04:01:28 | INFO: Data are loaded, start creating Blender stuff
+04:01:28 | INFO: Blender create Mesh node tripo_mesh_3b0506f3-070a-4d14-8bcd-3b0cf1bf264e
+04:01:28 | INFO: glTF import finished in 0.17s
+[kit] P01-N {"quarter_turns": 3, "rotation_deg": 270.0, "scale_xyz": [7.457, 8.948, 12.767], "stretch_xy": 1.2, "offset_from_piece_centre_m": [0.0, 0.6], "fit_score": 1.255, "floor_lift_m": 0.012, "floor_model_z": 0.0667, "top_model_z": 0.5367, "source_glb": "tripo_in/tripo_convert_3b0506f3-070a-4d14-8bcd-3b0cf1bf264e.glb", "tris_in": 94782, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+04:01:40 | INFO: Data are loaded, start creating Blender stuff
+04:01:40 | INFO: Blender create Mesh node tripo_mesh_45c1ac0e-faf0-48a4-9d8e-9adb889b7ad0
+04:01:40 | INFO: glTF import finished in 0.16s
+[kit] P01-SW {"quarter_turns": 3, "rotation_deg": 359.98, "scale_xyz": [9.816, 9.816, 10.719], "stretch_xy": 1.0, "offset_from_piece_centre_m": [0.0, 0.0], "fit_score": 1.456, "floor_lift_m": 0.0, "floor_model_z": 0.119, "top_model_z": 0.6788, "source_glb": "tripo_in/tripo_convert_45c1ac0e-faf0-48a4-9d8e-9adb889b7ad0.glb", "tris_in": 98768, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+04:01:50 | INFO: Data are loaded, start creating Blender stuff
+04:01:50 | INFO: Blender create Mesh node tripo_mesh_53cc6803-ea36-4d9a-9042-b501f8fd0aa9
+04:01:50 | INFO: glTF import finished in 0.16s
+[kit] P01-W {"quarter_turns": 2, "rotation_deg": 269.28, "scale_xyz": [9.525, 8.001, 11.752], "stretch_xy": 1.19, "offset_from_piece_centre_m": [-0.9, -0.3], "fit_score": 1.408, "floor_lift_m": 0.012, "floor_model_z": 0.1563, "top_model_z": 0.6668, "source_glb": "tripo_in/tripo_convert_53cc6803-ea36-4d9a-9042-b501f8fd0aa9.glb", "tris_in": 95948, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+04:02:01 | INFO: Data are loaded, start creating Blender stuff
+04:02:01 | INFO: Blender create Mesh node tripo_mesh_81df0e5e-5d3c-402d-8df6-83dede545d14
+04:02:01 | INFO: glTF import finished in 0.22s
+[kit] P01-C {"quarter_turns": 0, "rotation_deg": 0.01, "scale_xyz": [5.328, 5.608, 5.466], "stretch_xy": 1.053, "offset_from_piece_centre_m": [0.0, 0.0], "fit_score": 0.8, "floor_lift_m": 0.0, "floor_model_z": 0.126, "top_model_z": 0.2724, "source_glb": "tripo_in/tripo_convert_81df0e5e-5d3c-402d-8df6-83dede545d14.glb", "tris_in": 96996, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+04:02:10 | INFO: Data are loaded, start creating Blender stuff
+04:02:10 | INFO: Blender create Mesh node tripo_mesh_93c4a39c-de0e-4d89-b5f3-5216abf2b4df
+04:02:10 | INFO: glTF import finished in 0.17s
+[kit] P01-NE {"quarter_turns": 2, "rotation_deg": 180.06, "scale_xyz": [9.735, 8.924, 12.207], "stretch_xy": 1.091, "offset_from_piece_centre_m": [0.0, 0.0], "fit_score": 1.306, "floor_lift_m": 0.0, "floor_model_z": 0.0896, "top_model_z": 0.5811, "source_glb": "tripo_in/tripo_convert_93c4a39c-de0e-4d89-b5f3-5216abf2b4df.glb", "tris_in": 94726, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+04:02:22 | INFO: Data are loaded, start creating Blender stuff
+04:02:22 | INFO: Blender create Mesh node tripo_mesh_9a632cfd-dd67-495d-bc1e-48b99f3d04af
+04:02:22 | INFO: glTF import finished in 0.21s
+[kit] P01-S {"quarter_turns": 1, "rotation_deg": 90.03, "scale_xyz": [8.542, 9.318, 13.164], "stretch_xy": 1.091, "offset_from_piece_centre_m": [0.0, -0.3], "fit_score": 1.361, "floor_lift_m": 0.012, "floor_model_z": 0.1373, "top_model_z": 0.5931, "source_glb": "tripo_in/tripo_convert_9a632cfd-dd67-495d-bc1e-48b99f3d04af.glb", "tris_in": 97452, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+04:02:35 | INFO: Data are loaded, start creating Blender stuff
+04:02:35 | INFO: Blender create Mesh node tripo_mesh_b7117171-1cc2-4093-bc5d-1679f785bede
+04:02:35 | INFO: glTF import finished in 0.18s
+[kit] P01-NW {"quarter_turns": 3, "rotation_deg": 270.24, "scale_xyz": [10.307, 9.483, 11.893], "stretch_xy": 1.087, "offset_from_piece_centre_m": [0.0, 0.6], "fit_score": 1.526, "floor_lift_m": 0.0, "floor_model_z": 0.1488, "top_model_z": 0.6533, "source_glb": "tripo_in/tripo_convert_b7117171-1cc2-4093-bc5d-1679f785bede.glb", "tris_in": 95634, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+04:02:46 | INFO: Data are loaded, start creating Blender stuff
+04:02:46 | INFO: Blender create Mesh node tripo_mesh_d6535241-8f4d-49fa-b8e8-54352f8c737a
+04:02:47 | INFO: glTF import finished in 0.17s
+[kit] P01-SE {"quarter_turns": 0, "rotation_deg": 89.94, "scale_xyz": [9.78, 10.206, 10.419], "stretch_xy": 1.043, "offset_from_piece_centre_m": [-0.3, 0.0], "fit_score": 1.343, "floor_lift_m": 0.0, "floor_model_z": 0.0602, "top_model_z": 0.6361, "source_glb": "tripo_in/tripo_convert_d6535241-8f4d-49fa-b8e8-54352f8c737a.glb", "tris_in": 96690, "textures_in": [[4096, 4096], [8192, 8192], [4096, 4096]]}
+[kit] seams (m of disagreement) {'P01-NW|P01-N': 1.6, 'P01-N|P01-NE': 0.4, 'P01-W|P01-C': 0.0, 'P01-C|P01-E': 0.0, 'P01-SW|P01-S': 1.3, 'P01-S|P01-SE': 6.7, 'P01-SW|P01-W': 1.4, 'P01-W|P01-NW': 1.7, 'P01-S|P01-C': 0.6, 'P01-C|P01-N': 0.0, 'P01-SE|P01-E': 1.8, 'P01-E|P01-NE': 2.2}
+[kit] floor not covered by any piece (m2) 8.87 | floor covered twice (m2) 67.17 | room floor (m2) 276.3
+04:02:58 | INFO: Data are loaded, start creating Blender stuff
+04:02:58 | INFO: Blender create Mesh node meshes[0]
+04:02:58 | INFO: glTF import finished in 0.15s
+[kit] single floor {"source_glb": "floor/P01-FLOOR_tripo.glb", "tris_in": 98518, "scale_xyz": [19.19499969482422, 19.18199920654297, 3.964], "size_m": [19.0, 19.0, 0.3], "centre_m": [10.5, 11.82], "top_z": 0.03, "what": "one floor for the whole room (P01-SE style); its top sits 3 cm over the pieces own floors, walls, bench, lip and heap rise through it"}
+[kit] roof seated on the walls {"quarter_turn_deg": 0, "levelled_deg": 11.6, "grown_xy": 1.1, "lowered_m": 1.25, "before": {"gap_m_p25_p50_p75": [1.51, 3.44, 4.73], "no_roof_over_wall_faces": 0.304, "ceiling_over_floor_m_p1_p50": [6.5, 8.32]}, "after": {"gap_m_p25_p50_p75": [1.15, 1.42, 2.42], "no_roof_over_wall_faces": 0.194, "ceiling_over_floor_m_p1_p50": [6.28, 6.97]}, "turns_tried": {"0": {"score": 2.65, "gap_median_m": 1.41, "no_roof_over_wall_faces": 0.207, "plate_camera_sees_hole": 1.0, "hole_in_frame": true, "hole_frame_y": 0.674}, "90": {"score": 2.365, "gap_median_m": 1.11, "no_roof_over_wall_faces": 0.21, "plate_camera_sees_hole": 1.0, "hole_in_frame": true, "hole_frame_y": 0.649}, "180": {"score": 2.561, "gap_median_m": 0.91, "no_roof_over_wall_faces": 0.276, "plate_camera_sees_hole": 0.77, "hole_in_frame": true, "hole_frame_y": 0.61}, "270": {"score": 2.218, "gap_median_m": 1.12, "no_roof_over_wall_faces": 0.184, "plate_camera_sees_hole": 0.54, "hole_in_frame": true, "hole_frame_y": 0.63}}, "rule": "each quarter turn about the sky hole, its underside levelled at the walls, grown at most 1.1x and lowered until the gap to the wall tops (plus six times the share of wall faces with no roof: the wall raise closes gaps, not missing roof) is least; the fitted orientation stays unless another turn covers 3 points more wall and keeps 70% of the opening of the hole in the sight and frame of the plate camera, while the plate camera keeps 0.45 m under the ceiling and the room 5.9 m"}
+[kit] walls raised to meet the roof {'P01-E': 1.25, 'P01-N': 1.244, 'P01-SW': 1.25, 'P01-W': 1.25, 'P01-NE': 1.192, 'P01-S': 1.221, 'P01-NW': 1.25} {'gap_m_p25_p50_p75': [0.0, 0.1, 1.3], 'no_roof_over_wall_faces': 0.206, 'ceiling_over_floor_m_p1_p50': [6.28, 6.97]}
+[kit] wall at true proportions P01-N {'height_scale_before': 15.877, 'height_scale': 9.802, 'stretch_before': 1.944, 'stretch': 1.2, 'height_scaled_by': 0.6174, 'about': 'the floor (z 0), as the raise was', 'replaces': 'raised_to_the_roof', 'rule': 'the height scale at most 1.2 times the mean of the two plan scales (road plan v3, steps 6-12)'}
+[kit] wall at true proportions P01-S {'height_scale_before': 16.075, 'height_scale': 10.705, 'stretch_before': 1.802, 'stretch': 1.1999, 'height_scaled_by': 0.6659, 'about': 'the floor (z 0), as the raise was', 'replaces': 'raised_to_the_roof', 'rule': 'the height scale at most 1.2 times the mean of the two plan scales (road plan v3, steps 6-12)'}
+[kit] wall at true proportions P01-W {'height_scale_before': 14.69, 'height_scale': 10.475, 'stretch_before': 1.683, 'stretch': 1.1999, 'height_scaled_by': 0.7131, 'about': 'the floor (z 0), as the raise was', 'replaces': 'raised_to_the_roof', 'rule': 'the height scale at most 1.2 times the mean of the two plan scales (road plan v3, steps 6-12)'}
+[kit] wall at true proportions P01-NE {'height_scale_before': 14.545, 'height_scale': 11.184, 'stretch_before': 1.561, 'stretch': 1.1999, 'height_scaled_by': 0.7689, 'about': 'the floor (z 0), as the raise was', 'replaces': 'raised_to_the_roof', 'rule': 'the height scale at most 1.2 times the mean of the two plan scales (road plan v3, steps 6-12)'}
+[kit] roof rim drawn onto P01-NE {"rule": "rule 8 (plate01_roof_draw.py): the rim drawn out over the wall and down onto its top, as rigid as possible", "targets": {"rows_y": [12.47, 24.48], "wall_rows_y": [16.43, 21.73], "north_arm_rows_y": [21.77, 23.18], "channel_rows_y": [11.03, 16.38], "wall_top_m": 5.525, "need_draw_m_max": 1.9, "need_drop_m_max": 1.824, "draw_m_max": 1.717, "drop_m_max": 1.752}, "welded_vertices": 47331, "of_vertices": 52191, "handles": 1509, "held": 20587, "free": 25235, "seen": 19933, "sky_hole": {"cells": 7101, "x": [9.3, 14.45], "y": [9.45, 14.05]}, "floor_on": 8052, "solve": [{"iter": 0, "seen_edge_ratio_p1_p50_p99_max": [0.934, 1.008, 1.315, 2.606], "floor_held": 4}, {"iter": 10, "seen_edge_ratio_p1_p50_p99_max": [0.935, 1.008, 1.222, 1.839], "floor_held": 4}, {"iter": 20, "seen_edge_ratio_p1_p50_p99_max": [0.936, 1.008, 1.22, 1.852], "floor_held": 4}, {"iter": 30, "seen_edge_ratio_p1_p50_p99_max": [0.937, 1.007, 1.219, 1.853], "floor_held": 4}, {"iter": 39, "seen_edge_ratio_p1_p50_p99_max": [0.937, 1.007, 1.219, 1.853], "floor_held": 4}], "after_the_solve": {"seen_edges_moved": 65673, "their_length_after_over_before_p1_p50_p99_p999_max": [0.922, 1.008, 1.235, 1.383, 1.786], "over_1_3": 300, "turned_over_seen": 0, "turned_over_not_seen": 8}, "unfold_turned_over_by_round": [8, 0], "after_the_unfold": {"seen_edges_moved": 65673, "their_length_after_over_before_p1_p50_p99_p999_max": [0.922, 1.008, 1.235, 1.383, 1.786], "over_1_3": 300, "turned_over_seen": 0, "turned_over_not_seen": 0}, "moved_m_max": 2.434, "roof_vertices_written": 29545}
+[kit] roof rim bent onto P01-N {"wall": "P01-N", "outward": [0.0, 1.0], "span_along_m": [10.0, 15.65], "fade_m": 3.0, "S": {"arc_down_radius_m": 1.2, "arc_back_radius_m": 1.6, "angle_deg": 80.0, "tuck_m": 0.3}, "wall_top_m_p5_p50_p95": [4.62, 4.628, 4.899], "drop_at_face_m_p5_p50_p95": [2.403, 2.716, 2.804], "hinge_in_front_of_face_m_max": 1.51, "roof_vertices_moved": 8755, "roof_vertices": 52191, "roof_thickness_in_bend_m_p99_max": [1.203, 1.437], "span_plan_x_m": [10.0, 15.65], "face_line": {"what": "runs of columns along the wall, as plan x (m)", "held_in_from_the_plan_wall_line": [], "held_at_most_m": 1.25, "no_face_of_its_own": [], "no_face_past_m": 2.0, "onto_the_neighbours_top": [[15.65, 20.55]], "neighbours_top_m_min_max": [5.489, 5.514], "face_line_held_past_the_run_onto_the_neighbours_top_at_plan_y_m": [null, 21.98]}, "full_plan_x_m": [10.0, 20.55], "grid_widened_m": [0.0, 6.0], "skirt": {"what": "the droop where the roof edge stops short of the face line (the docstring)", "edge_points": 99, "edge_points_plan_x_m": [22.48, 22.63], "drop_still_needed_at_the_edge_m_max": 0.279, "width_m": 2.0, "roof_vertices_drooped": 1999, "droop_at_vertices_m_max": 0.279}, "reach_droop": {"what": "over the span, the droop where an edge behind the face line still runs out of underside before the face (the docstring)", "edge_points": 0, "edge_points_plan_x_m": null, "drop_still_needed_at_the_edge_m_max": 0.0, "ramp_m": 2.0, "along_m": 3.0, "roof_vertices_drooped": 0, "droop_at_vertices_m_max": 0.0}, "fade": {"kept": "smoothstep", "triangles_folded_by_fade": {"smoothstep": 16, "smoothstep squared": 17}, "rule": "of the fades in FADES, the one whose bend folds fewer roof triangles"}, "roof_vertices_written": 8756}
+[kit]   measured {"ceiling_1_5_m_or_more_in_from_the_wall_line": {"what": "grid cells over open floor (every piece top under 1.6 m) at least 1.5 m inside the plan wall line, every other cell of the grid", "before": {"cells": 11255, "roof_underside_m_min_p1": [6.24, 6.54], "no_roof_cells": 1240}, "after": {"cells": 11255, "roof_underside_m_min_p1": [6.24, 6.54], "no_roof_cells": 1240}}, "roof_underside_at_the_face_minus_wall_top_m_p5_p50_p95_max": [-1.079, -0.888, -0.388, -0.237], "face_columns": 113, "what": "the roof before and after the bend, where it is in the room: over the plan outline widened 0.6 m and above every piece top there", "underside_edges_moved_in_the_room": 8410, "their_length_after_over_before_p1_p50_p99_max": [0.888, 0.999, 1.13, 1.206], "underside_edges_moved_anywhere_length_ratio_p1_p50_p99": [0.78, 1.002, 2.341], "triangles_moved": 16661, "triangles_turned_over": 32, "triangles_turned_over_in_the_room": 0, "triangles_folded": 16, "triangles_folded_in_the_room": 0, "triangles_folded_within_0_6_m_of_the_outline_or_inside": 0, "folded_what": "a moved triangle whose normal after points against its normal before turned by the S at the triangle (about the wall axis)"}
+[kit] roof rim bent onto P01-S {"wall": "P01-S", "outward": [0.0, -1.0], "span_along_m": [-15.21, -9.71], "fade_m": 3.0, "S": {"arc_down_radius_m": 1.2, "arc_back_radius_m": 1.6, "angle_deg": 80.0, "tuck_m": 0.3}, "wall_top_m_p5_p50_p95": [4.889, 4.904, 5.206], "drop_at_face_m_p5_p50_p95": [2.438, 2.736, 2.803], "hinge_in_front_of_face_m_max": 1.501, "roof_vertices_moved": 5462, "roof_vertices": 52191, "roof_thickness_in_bend_m_p99_max": [0.884, 0.913], "span_plan_x_m": [9.71, 15.21], "face_line": {"what": "runs of columns along the wall, as plan x (m)", "held_in_from_the_plan_wall_line": [[10.96, 12.46], [19.66, 19.71]], "held_at_most_m": 1.25, "no_face_of_its_own": [[13.71, 15.21], [19.71, 20.01]], "no_face_past_m": 2.0, "onto_the_neighbours_top": [[6.86, 6.91], [15.21, 19.71]], "neighbours_top_m_min_max": [4.393, 6.072], "face_line_held_past_the_run_onto_the_neighbours_top_at_plan_y_m": [1.46, null]}, "full_plan_x_m": [9.71, 19.71], "grid_widened_m": [6.0, 0.0], "skirt": {"what": "the droop where the roof edge stops short of the face line (the docstring)", "edge_points": 100, "edge_points_plan_x_m": [20.54, 22.39], "drop_still_needed_at_the_edge_m_max": 1.52, "width_m": 2.0, "roof_vertices_drooped": 1834, "droop_at_vertices_m_max": 1.518}, "reach_droop": {"what": "over the span, the droop where an edge behind the face line still runs out of underside before the face (the docstring)", "edge_points": 0, "edge_points_plan_x_m": null, "drop_still_needed_at_the_edge_m_max": 0.0, "ramp_m": 2.0, "along_m": 3.0, "roof_vertices_drooped": 0, "droop_at_vertices_m_max": 0.0}, "fade": {"kept": "smoothstep squared", "triangles_folded_by_fade": {"smoothstep": 18, "smoothstep squared": 5}, "rule": "of the fades in FADES, the one whose bend folds fewer roof triangles"}, "roof_vertices_written": 5466}
+[kit]   measured {"ceiling_1_5_m_or_more_in_from_the_wall_line": {"what": "grid cells over open floor (every piece top under 1.6 m) at least 1.5 m inside the plan wall line, every other cell of the grid", "before": {"cells": 9894, "roof_underside_m_min_p1": [6.28, 6.46], "no_roof_cells": 1770}, "after": {"cells": 9894, "roof_underside_m_min_p1": [6.27, 6.46], "no_roof_cells": 1770}}, "roof_underside_at_the_face_minus_wall_top_m_p5_p50_p95_max": [-1.02, -0.6, -0.275, -0.22], "face_columns": 110, "what": "the roof before and after the bend, where it is in the room: over the plan outline widened 0.6 m and above every piece top there", "underside_edges_moved_in_the_room": 5581, "their_length_after_over_before_p1_p50_p99_max": [0.851, 1.001, 1.152, 1.434], "underside_edges_moved_anywhere_length_ratio_p1_p50_p99": [0.756, 1.004, 1.709], "triangles_moved": 10613, "triangles_turned_over": 1296, "triangles_turned_over_in_the_room": 188, "triangles_folded": 5, "triangles_folded_in_the_room": 0, "triangles_folded_within_0_6_m_of_the_outline_or_inside": 1, "folded_what": "a moved triangle whose normal after points against its normal before turned by the S at the triangle (about the wall axis)"}
+[kit] roof rim bent onto P01-W {"wall": "P01-W", "outward": [-1.0, 0.0], "span_along_m": [8.3, 15.7], "fade_m": 3.0, "S": {"arc_down_radius_m": 1.2, "arc_back_radius_m": 1.6, "angle_deg": 80.0, "tuck_m": 0.3}, "wall_top_m_p5_p50_p95": [5.23, 5.357, 5.396], "drop_at_face_m_p5_p50_p95": [1.314, 1.617, 1.896], "hinge_in_front_of_face_m_max": 1.377, "roof_vertices_moved": 6546, "roof_vertices": 52191, "roof_thickness_in_bend_m_p99_max": [1.168, 1.258], "span_plan_y_m": [8.3, 15.7], "face_line": {"what": "runs of columns along the wall, as plan y (m)", "held_in_from_the_plan_wall_line": [], "held_at_most_m": 1.25, "no_face_of_its_own": [], "no_face_past_m": 2.0, "onto_the_neighbours_top": [[17.1, 17.25]], "neighbours_top_m_min_max": [5.024, 5.337], "face_line_held_past_the_run_onto_the_neighbours_top_at_plan_x_m": [null, null]}, "full_plan_y_m": [8.3, 15.7], "grid_widened_m": [0.0, 0.0], "skirt": {"what": "the droop where the roof edge stops short of the face line (the docstring)", "edge_points": 0, "edge_points_plan_y_m": null, "drop_still_needed_at_the_edge_m_max": 0.0, "width_m": 2.0, "roof_vertices_drooped": 0, "droop_at_vertices_m_max": 0.0}, "rim_let_back_out": {"what": "behind the face line, each roof vertex the S pulled in goes back toward its own plan place before the bend (the docstring)", "share": 1.2, "span_limits_m": [0.3, 0.8], "along_m": 0.5, "span_m_min_p50_max": [0.3, 0.697, 0.8], "roof_vertices_let_back": 3293, "of_them_all_the_way_back": 1602, "pull_in_m_max": 1.685, "let_back_m_max": 1.535, "held_inside_the_back_face": {"back_in_m": 0.1, "top_margin_m": 0.05, "soft_m": 0.1, "vertices_held": 530, "of_them_that_would_have_passed_their_room": 395}}, "reach_droop": {"what": "over the span, the droop where an edge behind the face line still runs out of underside before the face (the docstring)", "edge_points": 12, "edge_points_plan_y_m": [15.12, 15.67], "drop_still_needed_at_the_edge_m_max": 0.527, "ramp_m": 2.0, "along_m": 3.0, "roof_vertices_drooped": 4015, "droop_at_vertices_m_max": 0.527}, "fade": {"kept": "smoothstep", "triangles_folded_by_fade": {"smoothstep": 34, "smoothstep squared": 37}, "rule": "of the fades in FADES, the one whose bend folds fewer roof triangles"}, "roof_vertices_written": 6550}
+[kit]   measured {"ceiling_1_5_m_or_more_in_from_the_wall_line": {"what": "grid cells over open floor (every piece top under 1.6 m) at least 1.5 m inside the plan wall line, every other cell of the grid", "before": {"cells": 10786, "roof_underside_m_min_p1": [6.24, 6.45], "no_roof_cells": 1488}, "after": {"cells": 10786, "roof_underside_m_min_p1": [6.24, 6.45], "no_roof_cells": 1488}}, "roof_underside_at_the_face_minus_wall_top_m_p5_p50_p95_max": [-1.072, -0.726, -0.473, -0.285], "face_columns": 148, "what": "the roof before and after the bend, where it is in the room: over the plan outline widened 0.6 m and above every piece top there", "underside_edges_moved_in_the_room": 9637, "their_length_after_over_before_p1_p50_p99_max": [0.846, 1.001, 1.177, 1.48], "underside_edges_moved_anywhere_length_ratio_p1_p50_p99": [0.697, 1.012, 2.861], "triangles_moved": 11988, "triangles_turned_over": 111, "triangles_turned_over_in_the_room": 1, "triangles_folded": 34, "triangles_folded_in_the_room": 0, "triangles_folded_within_0_6_m_of_the_outline_or_inside": 0, "folded_what": "a moved triangle whose normal after points against its normal before turned by the S at the triangle (about the wall axis)"}
+[kit] roof seal after the true walls {'gap_m_p25_p50_p75': [0.0, 0.22, 2.18], 'no_roof_over_wall_faces': 0.107, 'ceiling_over_floor_m_p1_p50': [4.82, 6.95]}
+04:03:56 | INFO: Data are loaded, start creating Blender stuff
+04:03:56 | INFO: Blender create Mesh node tripo_mesh_9d425f0d-5f66-4302-9577-3dc2e7edb190
+04:03:56 | INFO: glTF import finished in 0.08s
+[kit] dressing {'W1': {'objects': 30, 'dropped_m': -0.4, 'moved_xy_m': [0.0, 0.0], 'settled_m': -0.043}, 'R1 hanging roots': {'objects': 1, 'note': 'hangs from the sky hole, kept at its plan height'}, 'F2': {'objects': 6, 'dropped_m': 0.006, 'moved_xy_m': [0.0, 0.0]}, 'F1': {'objects': 6, 'dropped_m': 0.168, 'moved_xy_m': [0.0, 0.0]}, 'doll husk H2': {'model': 'dressing/husk_tripo.glb', 'length_m': 2.5, 'yaw_deg': 157.6, 'slope_deg': 20.4}, 'doll husk H1': {'model': 'dressing/husk_tripo.glb', 'length_m': 2.5, 'yaw_deg': 313.0, 'slope_deg': 21.5}, 'C3': {'objects': 9, 'dropped_m': 0.033, 'moved_xy_m': [0.0, 0.0]}, 'C2': {'objects': 9, 'dropped_m': 0.038, 'moved_xy_m': [0.0, 0.0]}, 'C1': {'objects': 9, 'dropped_m': -0.392, 'moved_xy_m': [0.0, 0.0]}}
+[kit] props kept on the rock of the walls at true proportions {'F2 amber fungus cap.002': {'gap_mm_to_the_rock_as_it_was': 6.67, 'gap_mm_before': 6.67, 'gap_mm_after_the_change': 8.58, 'gap_mm_after_the_move': 6.67, 'moved_mm': 1.9, 'moved_m_xyz': [0.0017, 0.0005, -0.0008], 'moves': 1}, 'F2 amber fungus cap.001': {'gap_mm_to_the_rock_as_it_was': 0.44, 'gap_mm_before': 0.44, 'gap_mm_after_the_change': 39.03, 'gap_mm_after_the_move': 0.44, 'moved_mm': 38.6, 'moved_m_xyz': [0.0244, -0.0047, -0.0295], 'moves': 1}, 'F2 amber fungus cap': {'gap_mm_to_the_rock_as_it_was': 0.0, 'gap_mm_before': 0.0, 'gap_mm_after_the_change': 5.29, 'gap_mm_after_the_move': 0.0, 'moved_mm': 5.29, 'moved_m_xyz': [0.0044, 0.001, -0.0027], 'moves': 1}}
+/home/user/darkcraft-textures/DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py:561: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w = bpy.data.worlds.new('World'); sc.world = w; w.use_nodes = True; bg = w.node_tree.nodes['Background']
+[kit] sky hole in the fitted roof {'centre': [11.76, 11.63], 'radius_m': 2.35, 'rim_top_z': 9.25}
+/home/user/darkcraft-textures/DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py:602: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  skc = bpy.data.objects.new('Sky card (daylight seen up the hole)', skc_me); sc.collection.objects.link(skc); skm = bpy.data.materials.new('Sky'); skm.use_nodes = True
+/home/user/darkcraft-textures/DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py:611: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  hz = bpy.data.objects.new('Room haze', hz_me); sc.collection.objects.link(hz); hm_ = bpy.data.materials.new('Haze'); hm_.use_nodes = True; nt_ = hm_.node_tree; nt_.nodes.remove(nt_.nodes['Principled BSDF'])
+/home/user/darkcraft-textures/DarkCraft/area2/tools/breakdown/plate01_tripo_kit.py:615: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  bmat = bpy.data.materials.new('Shaft haze'); bmat.use_nodes = True; nt3 = bmat.node_tree; nt3.nodes.remove(nt3.nodes['Principled BSDF']); pv3 = nt3.nodes.new('ShaderNodeVolumePrincipled'); pv3.inputs['Anisotropy'].default_value = 0.3
+08:35.193  render           | Saved: '/home/user/darkcraft-textures/DarkCraft/area2/breakdown/plate01/Map_Pieces/kit/renders/plate_camera.png'
+[kit] rendered kit/renders/plate_camera.png (1376, 768) 96
+08:38.091  render           | Saved: '/home/user/darkcraft-textures/DarkCraft/area2/breakdown/plate01/Map_Pieces/kit/renders/plate_camera_void.png'
+[kit] plate camera: share of the frame that sees out of the room 0.0018
+ERROR Draco is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_draco_bridge.so
+ERROR MeshOptimizer is not available because library could not be found at /usr/local/lib/python3.13/site-packages/bpy/lib/libbf_intern_meshopt_bridge.so
+04:09:43 | INFO: Starting glTF 2.0 export
+04:09:43 | INFO: Extracting primitive: P01-E
+04:09:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:09:48 | INFO: Primitives created: 1
+04:09:48 | INFO: Finished glTF 2.0 export in 5.369970321655273 s
+
+04:09:50 | INFO: Starting glTF 2.0 export
+04:09:50 | INFO: Extracting primitive: P01-ROOF
+04:09:54 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:09:54 | INFO: Primitives created: 1
+04:09:54 | INFO: Finished glTF 2.0 export in 4.364405870437622 s
+
+04:09:55 | INFO: Starting glTF 2.0 export
+04:09:55 | INFO: Extracting primitive: P01-N
+04:09:59 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:09:59 | INFO: Primitives created: 1
+04:09:59 | INFO: Finished glTF 2.0 export in 3.6790037155151367 s
+
+04:10:01 | INFO: Starting glTF 2.0 export
+04:10:01 | INFO: Extracting primitive: P01-SW
+04:10:05 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:05 | INFO: Primitives created: 1
+04:10:05 | INFO: Finished glTF 2.0 export in 4.784446954727173 s
+
+04:10:07 | INFO: Starting glTF 2.0 export
+04:10:07 | INFO: Extracting primitive: P01-W
+04:10:11 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:11 | INFO: Primitives created: 1
+04:10:11 | INFO: Finished glTF 2.0 export in 4.507484197616577 s
+
+04:10:14 | INFO: Starting glTF 2.0 export
+04:10:14 | INFO: Extracting primitive: P01-C
+04:10:19 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:19 | INFO: Primitives created: 1
+04:10:19 | INFO: Finished glTF 2.0 export in 5.439799070358276 s
+
+04:10:21 | INFO: Starting glTF 2.0 export
+04:10:21 | INFO: Extracting primitive: P01-NE
+04:10:26 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:26 | INFO: Primitives created: 1
+04:10:26 | INFO: Finished glTF 2.0 export in 5.6741156578063965 s
+
+04:10:28 | INFO: Starting glTF 2.0 export
+04:10:28 | INFO: Extracting primitive: P01-S
+04:10:34 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:34 | INFO: Primitives created: 1
+04:10:34 | INFO: Finished glTF 2.0 export in 6.01731538772583 s
+
+04:10:37 | INFO: Starting glTF 2.0 export
+04:10:37 | INFO: Extracting primitive: P01-NW
+04:10:42 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:42 | INFO: Primitives created: 1
+04:10:42 | INFO: Finished glTF 2.0 export in 4.800013065338135 s
+
+04:10:44 | INFO: Starting glTF 2.0 export
+04:10:44 | INFO: Extracting primitive: P01-SE
+04:10:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:48 | INFO: Primitives created: 1
+04:10:48 | INFO: Finished glTF 2.0 export in 4.657735586166382 s
+
+04:10:49 | INFO: Starting glTF 2.0 export
+04:10:49 | INFO: Extracting primitive: P01-FLOOR
+04:10:50 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:50 | INFO: Primitives created: 1
+04:10:50 | INFO: Finished glTF 2.0 export in 0.5171372890472412 s
+
+04:10:51 | INFO: Starting glTF 2.0 export
+04:10:51 | INFO: Extracting primitive: Cylinder
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.001
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.002
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.003
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.001
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.002
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.003
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.004
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.005
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.006
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.007
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.004
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.005
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.006
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.007
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.008
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.009
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.010
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Cylinder.011
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.008
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.009
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.010
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: Sphere.011
+04:10:52 | INFO: Primitives created: 1
+04:10:52 | INFO: Extracting primitive: tripo_mesh_9d425f0d-5f66-4302-9577-3dc2e7edb190
+04:10:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.012
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.013
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.014
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.015
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.016
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.017
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.018
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.019
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.020
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: Cylinder.021
+04:10:53 | INFO: Primitives created: 1
+04:10:53 | INFO: Extracting primitive: R1 hanging roots (traced strands)
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.022
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.023
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.024
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.025
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.026
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.027
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.028
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.029
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.030
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.031
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.032
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.033
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.034
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.035
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.036
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.037
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.038
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.039
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.040
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.041
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.042
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.043
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.044
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.045
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.046
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.047
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.048
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cylinder.049
+04:10:54 | INFO: Primitives created: 1
+04:10:54 | INFO: Extracting primitive: Cube
+04:10:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+04:10:55 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+04:10:55 | INFO: Primitives created: 1
+04:10:55 | INFO: Extracting primitive: Cube.001
+04:10:55 | WARNING: The active Vertex Color will not be exported, as it is not used in the node tree of the material
+04:10:55 | INFO: Primitives created: 1
+04:10:55 | INFO: Finished glTF 2.0 export in 3.739194869995117 s
+
+[kit] done {'P01-E': (98184, 4.35, 1.357, [9.608, 8.07, 12.69]), 'P01-ROOF': (94662, 4.11, 0.799, [25.508, 28.059, 11.896]), 'P01-N': (94782, 4.26, 1.255, [7.457, 8.948, 9.802]), 'P01-SW': (98768, 4.49, 1.456, [9.816, 9.816, 13.399]), 'P01-W': (95948, 4.72, 1.408, [9.525, 8.001, 10.475]), 'P01-C': (96996, 5.14, 0.8, [5.328, 5.608, 5.466]), 'P01-NE': (94726, 4.47, 1.306, [9.735, 8.924, 11.184]), 'P01-S': (97452, 4.68, 1.361, [8.542, 9.318, 10.705]), 'P01-NW': (95634, 4.36, 1.526, [10.307, 9.483, 14.866]), 'P01-SE': (96690, 4.32, 1.343, [9.78, 10.206, 10.419]), 'P01-FLOOR': (98518, 13.56, None, [np.float32(19.195), np.float32(19.182), 3.964]), 'P01-DRESSING': (None, 16.18, None, None)} watertight: every piece closed
+[memcap] peak 5377 MB of 14000 MB
+exit 0

@@ -1,0 +1,3231 @@
+{
+ "what": "Road step 9: did this step turn any roof triangle over, or fold the roof's surface, where a view can see it?\n\nThe roof's triangles keep their file order through the step (checked here: the same count, and the same TEXCOORD_0 at every corner), so\neach triangle of the roof after is compared with itself before:\n  - turned over by this step: its normal after points against its normal before (more than 90 degrees apart);\n  - turned against its neighbours (a fold in the surface, whatever the step's motion): the mean of the dot products of its unit normal\n    with those of the triangles sharing an edge with it is below 0. Counted in both kits; the ones new after this step are those that\n    were not so before.\nThe roof is single-sided in the viewer, so a turned-over or folded triangle seen from behind would show what is behind it. Every one of\nthem (turned over by this step, and every triangle turned against its neighbours after) is tested from every audit view (the 144 of\nshots.json) and from the plate camera: 7 points on it (the centroid, and the corners and edge midpoints pulled 15% toward it); a point\nis seen when it is in the frame and the first surface of the kit after along the ray from the camera to it, from the viewer's near\nplane on (0.05 m along the view axis, which the viewer clips; the plate camera's ray from the camera itself), is within 3 mm of it; and\nseen from behind when the camera is on its back side. For each one seen from behind in one of the 144 views, a ray goes through every\npixel of that view whose centre is in the triangle's screen box (1 px margin), from the near plane, and what each ray meets first is\ncounted: the triangle itself, and any roof triangle seen from behind (which the viewer leaves undrawn).\nThe builder's own records are copied beside: the draw's (rule 8, kit.json rim_bent_onto['P01-NE']: turned over after its solve and\nafter its unfold) and each S-bend's measure (folded and turned-over triangles, in the room), before and after.",
+ "roof_triangles": 94662,
+ "texcoord_same_at_every_corner_max_abs_diff": 0.0,
+ "triangles_moved_more_than_0_1_mm": 60516,
+ "turned_over_by_this_step": {
+  "triangles": 80,
+  "within_0_6_m_of_the_outline_or_inside": 0,
+  "centroids_x_y_z_min_max": [
+   [
+    7.37,
+    22.04,
+    3.63
+   ],
+   [
+    21.63,
+    25.09,
+    7.09
+   ]
+  ]
+ },
+ "turned_against_their_neighbours_before": {
+  "triangles": 148,
+  "within_0_6_m_of_the_outline_or_inside": 75,
+  "centroids_x_y_z_min_max": [
+   [
+    0.16,
+    2.62,
+    3.8
+   ],
+   [
+    21.48,
+    25.49,
+    8.35
+   ]
+  ]
+ },
+ "turned_against_their_neighbours_after": {
+  "triangles": 145,
+  "within_0_6_m_of_the_outline_or_inside": 73,
+  "centroids_x_y_z_min_max": [
+   [
+    0.16,
+    2.62,
+    3.63
+   ],
+   [
+    21.6,
+    25.49,
+    8.35
+   ]
+  ]
+ },
+ "turned_against_their_neighbours_new_after_this_step": {
+  "triangles": 15,
+  "within_0_6_m_of_the_outline_or_inside": 1,
+  "centroids_x_y_z_min_max": [
+   [
+    7.71,
+    13.01,
+    3.63
+   ],
+   [
+    21.6,
+    25.43,
+    7.22
+   ]
+  ]
+ },
+ "turned_against_their_neighbours_no_longer": {
+  "triangles": 18,
+  "within_0_6_m_of_the_outline_or_inside": 3,
+  "centroids_x_y_z_min_max": [
+   [
+    8.11,
+    10.1,
+    4.0
+   ],
+   [
+    20.39,
+    24.11,
+    7.46
+   ]
+  ]
+ },
+ "tested": 219,
+ "views": 145,
+ "points_in_frame": 33646,
+ "seen_from_any_view": {
+  "turned_over_by_this_step": 6,
+  "turned_against_their_neighbours_after": 61,
+  "of_them_new_after_this_step": 0
+ },
+ "seen_from_behind_from_any_view": {
+  "turned_over_by_this_step": 0,
+  "turned_against_their_neighbours_after": 26,
+  "of_them_new_after_this_step": 0
+ },
+ "views_that_see_one": {
+  "C02": 15,
+  "C20": 1,
+  "P_R1": 12,
+  "U1": 7,
+  "U2": 6,
+  "U3": 8,
+  "U4": 3,
+  "U5": 1,
+  "U6": 12,
+  "W01E": 5,
+  "W01N": 21,
+  "W02N": 15,
+  "W02W": 1,
+  "W03E": 15,
+  "W03N": 16,
+  "W04E": 2,
+  "W04N": 21,
+  "W05N": 22,
+  "W06N": 21,
+  "W06W": 1,
+  "W07N": 13,
+  "W08N": 19,
+  "W09E": 13,
+  "W09N": 15,
+  "W10E": 1,
+  "W10N": 20,
+  "W11N": 17,
+  "W11W": 1,
+  "W12N": 18,
+  "W12W": 2,
+  "W13E": 22,
+  "W14E": 15,
+  "W14N": 4,
+  "W14S": 3,
+  "W15E": 8,
+  "W15N": 11,
+  "W15S": 3,
+  "W16N": 12,
+  "W16S": 3,
+  "W16W": 2,
+  "W17N": 12,
+  "W17S": 3,
+  "W17W": 4,
+  "W18E": 26,
+  "W18S": 3,
+  "W19E": 18,
+  "W19S": 5,
+  "W20E": 8,
+  "W20N": 1,
+  "W20S": 4,
+  "W21E": 6,
+  "W21N": 7,
+  "W21S": 1,
+  "W21W": 1,
+  "W22N": 7,
+  "W22S": 4,
+  "W22W": 2,
+  "W23N": 7,
+  "W23S": 4,
+  "W23W": 4,
+  "W24E": 17,
+  "W24S": 8,
+  "W25E": 9,
+  "W25S": 8,
+  "W26E": 7,
+  "W26S": 3,
+  "W26W": 1,
+  "W27S": 5,
+  "W27W": 4,
+  "plate_camera": 44
+ },
+ "views_that_see_one_from_behind": {
+  "C02": 2,
+  "C20": 1,
+  "U1": 3,
+  "U2": 4,
+  "U3": 6,
+  "U4": 3,
+  "U5": 1,
+  "U6": 7,
+  "W01N": 6,
+  "W02N": 8,
+  "W02W": 1,
+  "W03E": 2,
+  "W03N": 5,
+  "W04N": 6,
+  "W05N": 7,
+  "W06N": 8,
+  "W06W": 1,
+  "W07N": 4,
+  "W08N": 9,
+  "W09E": 2,
+  "W09N": 5,
+  "W10E": 1,
+  "W10N": 7,
+  "W11N": 7,
+  "W11W": 1,
+  "W12N": 8,
+  "W12W": 1,
+  "W13E": 3,
+  "W14E": 3,
+  "W14N": 1,
+  "W14S": 1,
+  "W15E": 1,
+  "W15N": 1,
+  "W15S": 2,
+  "W16N": 4,
+  "W16S": 2,
+  "W16W": 1,
+  "W17N": 3,
+  "W17S": 3,
+  "W17W": 2,
+  "W18E": 4,
+  "W18S": 1,
+  "W19E": 3,
+  "W19S": 3,
+  "W20E": 1,
+  "W20N": 1,
+  "W20S": 2,
+  "W21E": 1,
+  "W21N": 1,
+  "W21W": 1,
+  "W22N": 1,
+  "W22S": 2,
+  "W22W": 1,
+  "W23N": 1,
+  "W23S": 3,
+  "W23W": 2,
+  "W24E": 3,
+  "W24S": 4,
+  "W25E": 2,
+  "W25S": 2,
+  "W26E": 1,
+  "W26W": 1,
+  "W27S": 4,
+  "W27W": 2,
+  "plate_camera": 5
+ },
+ "seen_from_behind_each": [
+  {
+   "view": "C02",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 30,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "C02",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 154,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "C20",
+   "triangle": 83049,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    4.1,
+    7.24,
+    7.03
+   ],
+   "area_cm2": 12.6,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U1",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 90,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U1",
+   "triangle": 54286,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    11.69,
+    14.69,
+    8.35
+   ],
+   "area_cm2": 5.76,
+   "pixels_in_its_screen_box": 130,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U1",
+   "triangle": 55974,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    9.53,
+    16.17,
+    7.08
+   ],
+   "area_cm2": 8.42,
+   "pixels_in_its_screen_box": 437,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U2",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U2",
+   "triangle": 31744,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.65,
+    17.89,
+    6.82
+   ],
+   "area_cm2": 40.41,
+   "pixels_in_its_screen_box": 132,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U2",
+   "triangle": 54286,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    11.69,
+    14.69,
+    8.35
+   ],
+   "area_cm2": 5.76,
+   "pixels_in_its_screen_box": 90,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U2",
+   "triangle": 55974,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    9.53,
+    16.17,
+    7.08
+   ],
+   "area_cm2": 8.42,
+   "pixels_in_its_screen_box": 280,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U3",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 125,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U3",
+   "triangle": 7254,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.12,
+    19.16,
+    7.1
+   ],
+   "area_cm2": 3.77,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U3",
+   "triangle": 7299,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.38,
+    19.66,
+    6.94
+   ],
+   "area_cm2": 18.24,
+   "pixels_in_its_screen_box": 168,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U3",
+   "triangle": 9623,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    17.61,
+    19.31,
+    7.2
+   ],
+   "area_cm2": 14.31,
+   "pixels_in_its_screen_box": 91,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U3",
+   "triangle": 9625,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    17.63,
+    19.27,
+    7.2
+   ],
+   "area_cm2": 12.42,
+   "pixels_in_its_screen_box": 96,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U3",
+   "triangle": 26950,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.72,
+    20.51,
+    7.01
+   ],
+   "area_cm2": 20.26,
+   "pixels_in_its_screen_box": 360,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U4",
+   "triangle": 67247,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    7.91,
+    12.26,
+    6.97
+   ],
+   "area_cm2": 17.39,
+   "pixels_in_its_screen_box": 128,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U4",
+   "triangle": 83049,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    4.1,
+    7.24,
+    7.03
+   ],
+   "area_cm2": 12.6,
+   "pixels_in_its_screen_box": 176,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U4",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 112,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U5",
+   "triangle": 49550,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.6,
+    4.74,
+    7.48
+   ],
+   "area_cm2": 33.2,
+   "pixels_in_its_screen_box": 399,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U6",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 143,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U6",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 156,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U6",
+   "triangle": 26950,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.72,
+    20.51,
+    7.01
+   ],
+   "area_cm2": 20.26,
+   "pixels_in_its_screen_box": 208,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U6",
+   "triangle": 30521,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.88,
+    15.7,
+    6.71
+   ],
+   "area_cm2": 6.07,
+   "pixels_in_its_screen_box": 165,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U6",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 85,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U6",
+   "triangle": 31744,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.65,
+    17.89,
+    6.82
+   ],
+   "area_cm2": 40.41,
+   "pixels_in_its_screen_box": 210,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "U6",
+   "triangle": 54286,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    11.69,
+    14.69,
+    8.35
+   ],
+   "area_cm2": 5.76,
+   "pixels_in_its_screen_box": 120,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W01N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W01N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 56,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W01N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W01N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 35,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W01N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 36,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W01N",
+   "triangle": 55974,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    9.53,
+    16.17,
+    7.08
+   ],
+   "area_cm2": 8.42,
+   "pixels_in_its_screen_box": 84,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W02N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W02N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W02N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 36,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W02N",
+   "triangle": 21075,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    13.54,
+    21.38,
+    5.49
+   ],
+   "area_cm2": 4.92,
+   "pixels_in_its_screen_box": 36,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W02N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 35,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W02N",
+   "triangle": 31151,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.74,
+    13.63,
+    7.12
+   ],
+   "area_cm2": 11.73,
+   "pixels_in_its_screen_box": 72,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W02N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W02N",
+   "triangle": 55974,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    9.53,
+    16.17,
+    7.08
+   ],
+   "area_cm2": 8.42,
+   "pixels_in_its_screen_box": 78,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W02W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 65,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W03E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 35,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W03E",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 60,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W03N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 72,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W03N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W03N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W03N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W03N",
+   "triangle": 55974,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    9.53,
+    16.17,
+    7.08
+   ],
+   "area_cm2": 8.42,
+   "pixels_in_its_screen_box": 56,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W04N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 50,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W04N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 64,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W04N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 49,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W04N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W04N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 49,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W04N",
+   "triangle": 55974,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    9.53,
+    16.17,
+    7.08
+   ],
+   "area_cm2": 8.42,
+   "pixels_in_its_screen_box": 90,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W05N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 60,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W05N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 56,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W05N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W05N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W05N",
+   "triangle": 26950,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.72,
+    20.51,
+    7.01
+   ],
+   "area_cm2": 20.26,
+   "pixels_in_its_screen_box": 66,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W05N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 49,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W05N",
+   "triangle": 55974,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    9.53,
+    16.17,
+    7.08
+   ],
+   "area_cm2": 8.42,
+   "pixels_in_its_screen_box": 112,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W06N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W06N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W06N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W06N",
+   "triangle": 21075,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    13.54,
+    21.38,
+    5.49
+   ],
+   "area_cm2": 4.92,
+   "pixels_in_its_screen_box": 36,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W06N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W06N",
+   "triangle": 26950,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.72,
+    20.51,
+    7.01
+   ],
+   "area_cm2": 20.26,
+   "pixels_in_its_screen_box": 55,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W06N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W06N",
+   "triangle": 55974,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    9.53,
+    16.17,
+    7.08
+   ],
+   "area_cm2": 8.42,
+   "pixels_in_its_screen_box": 80,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W06W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 72,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W07N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W07N",
+   "triangle": 7299,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.38,
+    19.66,
+    6.94
+   ],
+   "area_cm2": 18.24,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W07N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W07N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W08N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W08N",
+   "triangle": 7299,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.38,
+    19.66,
+    6.94
+   ],
+   "area_cm2": 18.24,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W08N",
+   "triangle": 9623,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    17.61,
+    19.31,
+    7.2
+   ],
+   "area_cm2": 14.31,
+   "pixels_in_its_screen_box": 36,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W08N",
+   "triangle": 9625,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    17.63,
+    19.27,
+    7.2
+   ],
+   "area_cm2": 12.42,
+   "pixels_in_its_screen_box": 36,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W08N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W08N",
+   "triangle": 21075,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    13.54,
+    21.38,
+    5.49
+   ],
+   "area_cm2": 4.92,
+   "pixels_in_its_screen_box": 36,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W08N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 56,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W08N",
+   "triangle": 26950,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.72,
+    20.51,
+    7.01
+   ],
+   "area_cm2": 20.26,
+   "pixels_in_its_screen_box": 66,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W08N",
+   "triangle": 55974,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    9.53,
+    16.17,
+    7.08
+   ],
+   "area_cm2": 8.42,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W09E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W09E",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 77,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W09N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 121,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W09N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W09N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W09N",
+   "triangle": 26950,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.72,
+    20.51,
+    7.01
+   ],
+   "area_cm2": 20.26,
+   "pixels_in_its_screen_box": 65,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W09N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 56,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W10E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 63,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W10N",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W10N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 72,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W10N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 90,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W10N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 56,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W10N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W10N",
+   "triangle": 26950,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.72,
+    20.51,
+    7.01
+   ],
+   "area_cm2": 20.26,
+   "pixels_in_its_screen_box": 78,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W10N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 72,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W11N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 66,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W11N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W11N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W11N",
+   "triangle": 21075,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    13.54,
+    21.38,
+    5.49
+   ],
+   "area_cm2": 4.92,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W11N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 63,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W11N",
+   "triangle": 26950,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.72,
+    20.51,
+    7.01
+   ],
+   "area_cm2": 20.26,
+   "pixels_in_its_screen_box": 72,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W11N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 88,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W11W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 55,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W12N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 84,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W12N",
+   "triangle": 7299,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.38,
+    19.66,
+    6.94
+   ],
+   "area_cm2": 18.24,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W12N",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 50,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W12N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W12N",
+   "triangle": 21075,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    13.54,
+    21.38,
+    5.49
+   ],
+   "area_cm2": 4.92,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W12N",
+   "triangle": 24064,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.94,
+    20.83,
+    6.77
+   ],
+   "area_cm2": 23.27,
+   "pixels_in_its_screen_box": 63,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W12N",
+   "triangle": 26950,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    12.72,
+    20.51,
+    7.01
+   ],
+   "area_cm2": 20.26,
+   "pixels_in_its_screen_box": 65,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W12N",
+   "triangle": 31637,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    10.91,
+    19.08,
+    6.84
+   ],
+   "area_cm2": 5.46,
+   "pixels_in_its_screen_box": 96,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W12W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W13E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 36,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W13E",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 60,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W13E",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W14E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W14E",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 84,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W14E",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 72,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W14N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 80,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W14S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 60,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W15E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 49,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W15N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 80,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W15S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W15S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 130,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W16N",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 50,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W16N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 104,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W16N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W16N",
+   "triangle": 21075,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    13.54,
+    21.38,
+    5.49
+   ],
+   "area_cm2": 4.92,
+   "pixels_in_its_screen_box": 49,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W16S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 80,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W16S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 168,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W16W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W17N",
+   "triangle": 3997,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    18.44,
+    22.02,
+    5.58
+   ],
+   "area_cm2": 9.75,
+   "pixels_in_its_screen_box": 126,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W17N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 60,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W17N",
+   "triangle": 21075,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    13.54,
+    21.38,
+    5.49
+   ],
+   "area_cm2": 4.92,
+   "pixels_in_its_screen_box": 56,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W17S",
+   "triangle": 67703,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.49,
+    2.62,
+    6.38
+   ],
+   "area_cm2": 6.48,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W17S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 80,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W17S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 182,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W17W",
+   "triangle": 67247,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    7.91,
+    12.26,
+    6.97
+   ],
+   "area_cm2": 17.39,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W17W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 35,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W18E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 25,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W18E",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W18E",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 40,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W18E",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 45,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W18S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W19E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 36,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W19E",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 77,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W19E",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 63,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W19S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W19S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 88,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W19S",
+   "triangle": 68074,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.48,
+    3.48,
+    5.16
+   ],
+   "area_cm2": 28.86,
+   "pixels_in_its_screen_box": 72,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W20E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W20N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 120,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W20S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 63,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W20S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 108,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W21E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 81,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W21N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 117,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W21W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W22N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 104,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W22S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 63,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W22S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 120,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W22W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 35,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W23N",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 91,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W23S",
+   "triangle": 67703,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.49,
+    2.62,
+    6.38
+   ],
+   "area_cm2": 6.48,
+   "pixels_in_its_screen_box": 30,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W23S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 63,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W23S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 121,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W23W",
+   "triangle": 67247,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    7.91,
+    12.26,
+    6.97
+   ],
+   "area_cm2": 17.39,
+   "pixels_in_its_screen_box": 90,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W23W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 35,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W24E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 30,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W24E",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W24E",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 54,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W24S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W24S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 70,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W24S",
+   "triangle": 68074,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.48,
+    3.48,
+    5.16
+   ],
+   "area_cm2": 28.86,
+   "pixels_in_its_screen_box": 60,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W24S",
+   "triangle": 83049,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    4.1,
+    7.24,
+    7.03
+   ],
+   "area_cm2": 12.6,
+   "pixels_in_its_screen_box": 35,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W25E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 42,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W25E",
+   "triangle": 12787,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.93,
+    21.66,
+    4.44
+   ],
+   "area_cm2": 6.92,
+   "pixels_in_its_screen_box": 96,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W25S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W25S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 80,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W26E",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": 63,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W26W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 35,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W27S",
+   "triangle": 40862,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    13.54,
+    8.47,
+    6.99
+   ],
+   "area_cm2": 25.13,
+   "pixels_in_its_screen_box": 126,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W27S",
+   "triangle": 67703,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.49,
+    2.62,
+    6.38
+   ],
+   "area_cm2": 6.48,
+   "pixels_in_its_screen_box": 30,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W27S",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": 48,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W27S",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": 90,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W27W",
+   "triangle": 67247,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    7.91,
+    12.26,
+    6.97
+   ],
+   "area_cm2": 17.39,
+   "pixels_in_its_screen_box": 110,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "W27W",
+   "triangle": 85399,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    3.45,
+    10.56,
+    6.33
+   ],
+   "area_cm2": 11.1,
+   "pixels_in_its_screen_box": 30,
+   "pixels_whose_first_surface_is_it": 0,
+   "pixels_whose_first_surface_is_a_roof_triangle_seen_from_behind": 0
+  },
+  {
+   "view": "plate_camera",
+   "triangle": 2091,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    21.03,
+    21.34,
+    5.74
+   ],
+   "area_cm2": 7.86,
+   "pixels_in_its_screen_box": null
+  },
+  {
+   "view": "plate_camera",
+   "triangle": 9492,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    16.51,
+    20.13,
+    7.02
+   ],
+   "area_cm2": 6.95,
+   "pixels_in_its_screen_box": null
+  },
+  {
+   "view": "plate_camera",
+   "triangle": 67716,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.46,
+    2.62,
+    6.2
+   ],
+   "area_cm2": 20.72,
+   "pixels_in_its_screen_box": null
+  },
+  {
+   "view": "plate_camera",
+   "triangle": 67731,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    15.37,
+    2.63,
+    6.17
+   ],
+   "area_cm2": 13.68,
+   "pixels_in_its_screen_box": null
+  },
+  {
+   "view": "plate_camera",
+   "triangle": 68074,
+   "kind": "turned against its neighbours",
+   "new_after_this_step": false,
+   "centroid_x_y_z": [
+    14.48,
+    3.48,
+    5.16
+   ],
+   "area_cm2": 28.86,
+   "pixels_in_its_screen_box": null
+  }
+ ],
+ "the_builders_records": {
+  "P01-N": {
+   "before": {
+    "triangles_folded": 32,
+    "triangles_folded_in_the_room": 0,
+    "triangles_turned_over": 40,
+    "triangles_turned_over_in_the_room": 0
+   },
+   "after": {
+    "triangles_folded": 16,
+    "triangles_folded_in_the_room": 0,
+    "triangles_turned_over": 32,
+    "triangles_turned_over_in_the_room": 0
+   }
+  },
+  "P01-S": {
+   "before": {
+    "triangles_folded": 5,
+    "triangles_folded_in_the_room": 0,
+    "triangles_turned_over": 1296,
+    "triangles_turned_over_in_the_room": 188
+   },
+   "after": {
+    "triangles_folded": 5,
+    "triangles_folded_in_the_room": 0,
+    "triangles_turned_over": 1296,
+    "triangles_turned_over_in_the_room": 188
+   }
+  },
+  "P01-W": {
+   "before": {
+    "triangles_folded": 34,
+    "triangles_folded_in_the_room": 0,
+    "triangles_turned_over": 111,
+    "triangles_turned_over_in_the_room": 1
+   },
+   "after": {
+    "triangles_folded": 34,
+    "triangles_folded_in_the_room": 0,
+    "triangles_turned_over": 111,
+    "triangles_turned_over_in_the_room": 1
+   }
+  },
+  "P01-NE (rule 8, the draw)": {
+   "after_the_solve": {
+    "seen_edges_moved": 65673,
+    "their_length_after_over_before_p1_p50_p99_p999_max": [
+     0.922,
+     1.008,
+     1.235,
+     1.383,
+     1.786
+    ],
+    "over_1_3": 300,
+    "turned_over_seen": 0,
+    "turned_over_not_seen": 8
+   },
+   "unfold_turned_over_by_round": [
+    8,
+    0
+   ],
+   "after_the_unfold": {
+    "seen_edges_moved": 65673,
+    "their_length_after_over_before_p1_p50_p99_p999_max": [
+     0.922,
+     1.008,
+     1.235,
+     1.383,
+     1.786
+    ],
+    "over_1_3": 300,
+    "turned_over_seen": 0,
+    "turned_over_not_seen": 0
+   }
+  }
+ }
+}

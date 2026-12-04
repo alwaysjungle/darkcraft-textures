@@ -1,0 +1,59 @@
+{
+ "what": "Road step 9 (as step 8 made it): do the shading normals of the pieces this step reshaped fit their new surfaces?\n\nP01-NE's height is scaled (the export applies the scale to its positions) and the roof's rim is drawn and bent, and the builder shades each\npiece on its shape in kit space (step 5's smoothing: plate01_creases.py), so their NORMAL attributes differ from the kit before\n(same_shape.json, other_data). This measures, per piece and kit, how well each triangle corner's shading normal fits its triangle: the normal as the\nviewer draws it (the NORMAL attribute through the inverse transpose of the node's world matrix, then normalised, in kit space)\nagainst the triangle's own normal in kit space (from its three corners). Reported over every corner of every primitive: the angle\nbetween them, p50, p90 and p99, the share over 60 degrees and the share over 90 degrees (a normal facing away from its triangle).\nEqual figures before and after: the normals were made for the shape they are drawn on. For P01-NE it also gives the same angles\nfor the normals of the kit before drawn on the shape after (each triangle corner's old normal kept, the triangles matched in file\norder), to show what the recompute changed.",
+ "pieces": {
+  "P01-NE": {
+   "before": {
+    "corners": 284178,
+    "angle_deg_p50_p90_p99": [
+     14.15,
+     52.33,
+     92.29
+    ],
+    "share_over_60_deg": 0.06956,
+    "share_over_90_deg": 0.011556
+   },
+   "after": {
+    "corners": 284178,
+    "angle_deg_p50_p90_p99": [
+     14.75,
+     50.38,
+     92.49
+    ],
+    "share_over_60_deg": 0.06215,
+    "share_over_90_deg": 0.011644
+   },
+   "normals_before_drawn_on_the_shape_after": {
+    "corners": 284178,
+    "angle_deg_p50_p90_p99": [
+     15.17,
+     50.35,
+     92.59
+    ],
+    "share_over_60_deg": 0.06205,
+    "share_over_90_deg": 0.011616
+   }
+  },
+  "P01-ROOF": {
+   "before": {
+    "corners": 283986,
+    "angle_deg_p50_p90_p99": [
+     7.95,
+     33.97,
+     73.69
+    ],
+    "share_over_60_deg": 0.02387,
+    "share_over_90_deg": 0.003307
+   },
+   "after": {
+    "corners": 283986,
+    "angle_deg_p50_p90_p99": [
+     7.89,
+     33.49,
+     72.37
+    ],
+    "share_over_60_deg": 0.02217,
+    "share_over_90_deg": 0.003148
+   }
+  }
+ }
+}

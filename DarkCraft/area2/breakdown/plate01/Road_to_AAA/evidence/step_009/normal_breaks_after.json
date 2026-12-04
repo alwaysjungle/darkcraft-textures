@@ -1,0 +1,1468 @@
+{
+ "what": "Plate 01 (road step 5): how each kit mesh is shaded, measured from the exported GLBs (pure numpy, no Blender).\n\nEach structural piece (every P01-*.glb but the dressing), and the dressing as one piece: every node in P01-DRESSING.glb that\ncarries a mesh (the two husks, the coded props and the roots), each instance as drawn, the counts summed over them (and again\nwith each mesh counted once), with a table per kind and the husk in full. Each mesh is read from its raw float32 attributes, in\nits own space when its node transform is a similarity (a rotation and one scale: angles unchanged), else with the node\ntransform applied (positions by the matrix, normals by its inverse transpose, tangents by the matrix). Vertices whose positions\nare bit-identical are joined (the export splits a surface into copies along its UV seams), and every edge\nof the joined surface that two triangles share is an interior edge. Per interior edge:\n  normal break   at each end of the edge, the angle between the normal one triangle carries there and the normal the other carries\n                 there (0 when both use the same vertex); the edge's break is the larger of its two ends. A break is a hard edge:\n                 the shading jumps across it. The acceptance counts edges with a break above 40 degrees.\n  normal turn    along each triangle's side of the edge, the angle between the normals at the edge's two ends; the larger side.\n                 Shading follows the normal, so when it turns by tens of degrees along one short edge, each triangle reads as a\n                 facet. The facet measure.\n  dihedral       the angle between the two triangles' planes: the shape itself (the normals do not change it).\nPer corner: the angle between the vertex normal and its triangle's plane normal (above 90 degrees the corner is shaded as facing away),\nand how large the triangles with such a corner are (their share of the surface area, their median area against all triangles').\nSeam edges: interior edges whose two triangles use different vertices at either end (a cut in the UV map, or a normal split).\nReal creases (structural pieces and the husk; plate01_creases.py: long, smooth lines of edges where the surface turns more than 40 degrees; the geometry decides\nthem, so they are the same edges whatever the normals): the facet measure again, apart for the edges with an end on a crease and\nthe edges away from them (the surfaces), and across each crease edge, the angle between the normals at the far corners of its two\ntriangles (how much of the crease's turn the shading keeps within one triangle each side), beside the crease's dihedral; apart\nfor the crease edges the builder's method shades hard (plate01_creases.pick_hard, within 1.9% of the interior edges, where one\nshared normal would shade worst; decided by the geometry, so the same edges in every export) and the soft ones, with the breaks\nfound on each and off them.\nTangents, where exported: their length, how far from perpendicular to the normal (MikkTSpace frames are; count above |t . n| 0.001),\nand the handedness w.",
+ "limit": "at most 2% of interior edges with a normal break above 40 degrees, per piece",
+ "pieces": {
+  "P01-C": {
+   "triangles": 96996,
+   "vertices": 58750,
+   "positions": 48154,
+   "interior_edges": 145494,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 10125,
+   "seam_edges_with_a_break_above_0.1_deg": 934,
+   "normal_break_above_1_deg": 934,
+   "normal_break_above_40_deg": 924,
+   "normal_break_above_40_deg_share": 0.00635,
+   "normal_break_max_deg": 167.76,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    7.34,
+    25.69,
+    51.82
+   ],
+   "normal_turn_above_20_deg_share": 0.16875,
+   "dihedral_deg_p50_p90_p99": [
+    15.82,
+    68.54,
+    123.93
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    22.0,
+    61.04,
+    104.58
+   ],
+   "corners_shaded_as_facing_away_share": 0.02303,
+   "real_creases": {
+    "interior_edges": 145494,
+    "candidate_edges_above_40_deg": 36230,
+    "crease_lines": 97,
+    "crease_edges": 934,
+    "crease_edge_share": 0.0064,
+    "crease_length_m": 52.4,
+    "crease_line_length_m_p50_max": [
+     0.5,
+     0.94
+    ],
+    "edges_with_an_end_on_a_crease": 5028,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     7.15,
+     24.73,
+     48.4
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.15875,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     17.12,
+     47.49,
+     92.38
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     61.03,
+     91.34
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     59.65,
+     96.36
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 934,
+     "share_of_interior_edges": 0.00642,
+     "dihedral_deg_p50_p90": [
+      61.03,
+      91.34
+     ],
+     "edges_with_a_break_above_1_deg": 934,
+     "normal_break_deg_p50_p90": [
+      64.37,
+      93.01
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      59.65,
+      96.36
+     ]
+    },
+    "soft_creases": {
+     "edges": 0,
+     "share_of_interior_edges": 0.0,
+     "dihedral_deg_p50_p90": null,
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": null,
+     "normal_turn_across_deg_p50_p90": null
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 3329,
+    "share_of_the_surface_area": 0.01418,
+    "median_area_vs_all_triangles_median": 0.668
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00014,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-DRESSING": {
+   "what": "the whole dressing as one piece: every node with a mesh, its node transform applied to positions and normals",
+   "instances": 67,
+   "meshes": 66,
+   "triangles": 83582,
+   "interior_edges": 122652,
+   "normal_break_above_40_deg": 0,
+   "normal_break_above_40_deg_share": 0.0,
+   "normal_break_above_1_deg": 0,
+   "normal_break_max_deg": 0.0,
+   "each_mesh_once": {
+    "interior_edges": 79890,
+    "normal_break_above_40_deg": 0,
+    "normal_break_above_40_deg_share": 0.0
+   },
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    10.75,
+    38.47,
+    66.96
+   ],
+   "normal_turn_above_20_deg_share": 0.28855,
+   "corners_shaded_as_facing_away_share": 0.00633,
+   "real_creases": {
+    "note": "crease analysis on the husk only (the props and roots carry one normal per position)",
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     10.75,
+     38.5,
+     66.96
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.28877
+   },
+   "by_kind": {
+    "amber fungus cap": {
+     "instances": 10,
+     "interior_edges": 13200,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 8800,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      9.5,
+      39.06,
+      53.84
+     ],
+     "normal_turn_above_20_deg_share": 0.30955
+    },
+    "brass peg": {
+     "instances": 14,
+     "interior_edges": 2016,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 1344,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      43.55,
+      57.98,
+      58.41
+     ],
+     "normal_turn_above_20_deg_share": 0.72222
+    },
+    "brass wire": {
+     "instances": 14,
+     "interior_edges": 1512,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 1008,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      43.29,
+      66.96,
+      67.67
+     ],
+     "normal_turn_above_20_deg_share": 0.72222
+    },
+    "candle stub": {
+     "instances": 12,
+     "interior_edges": 4608,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 3072,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      25.72,
+      33.19,
+      36.31
+     ],
+     "normal_turn_above_20_deg_share": 0.625
+    },
+    "clay post": {
+     "instances": 2,
+     "interior_edges": 564,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 376,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      29.66,
+      39.53,
+      41.15
+     ],
+     "normal_turn_above_20_deg_share": 0.80851
+    },
+    "flame": {
+     "instances": 12,
+     "interior_edges": 2520,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 1680,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      35.27,
+      37.17,
+      51.26
+     ],
+     "normal_turn_above_20_deg_share": 0.7381
+    },
+    "hanging roots": {
+     "instances": 1,
+     "interior_edges": 12708,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 10286,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      26.84,
+      56.06,
+      70.78
+     ],
+     "normal_turn_above_20_deg_share": 0.62929
+    },
+    "husk": {
+     "instances": 2,
+     "interior_edges": 85524,
+     "normal_break_above_40_deg": 0,
+     "normal_break_max_deg": 0.0,
+     "triangles": 57016,
+     "normal_break_above_40_deg_share": 0.0,
+     "normal_turn_along_an_edge_deg_p50_p90_p99": [
+      9.13,
+      27.9,
+      67.47
+     ],
+     "normal_turn_above_20_deg_share": 0.18198
+    }
+   },
+   "husk": {
+    "triangles": 28508,
+    "vertices": 17720,
+    "positions": 14162,
+    "interior_edges": 42762,
+    "edges_not_shared_by_exactly_two_triangles": 0,
+    "seam_edges": 3274,
+    "seam_edges_with_a_break_above_0.1_deg": 0,
+    "normal_break_above_1_deg": 0,
+    "normal_break_above_40_deg": 0,
+    "normal_break_above_40_deg_share": 0.0,
+    "normal_break_max_deg": 0.0,
+    "normal_turn_along_an_edge_deg_p50_p90_p99": [
+     9.13,
+     27.9,
+     67.44
+    ],
+    "normal_turn_above_20_deg_share": 0.18198,
+    "dihedral_deg_p50_p90_p99": [
+     9.64,
+     47.29,
+     99.51
+    ],
+    "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+     12.51,
+     48.85,
+     88.45
+    ],
+    "corners_shaded_as_facing_away_share": 0.00924,
+    "real_creases": {
+     "interior_edges": 42762,
+     "candidate_edges_above_40_deg": 5729,
+     "crease_lines": 0,
+     "crease_edges": 0,
+     "crease_edge_share": 0.0,
+     "crease_length_m": 0.0,
+     "crease_line_length_m_p50_max": null,
+     "edges_with_an_end_on_a_crease": 0,
+     "normal_turn_off_the_creases_deg_p50_p90_p99": [
+      9.13,
+      27.9,
+      67.44
+     ],
+     "normal_turn_off_the_creases_above_20_deg_share": 0.18198,
+     "normal_turn_at_the_creases_deg_p50_p90_p99": null,
+     "crease_dihedral_deg_p50_p90": null,
+     "normal_turn_across_a_crease_deg_p50_p90": null,
+     "breaks_above_1_deg_off_the_creases": 0,
+     "hard_creases": {
+      "edges": 0,
+      "share_of_interior_edges": 0.0,
+      "dihedral_deg_p50_p90": null,
+      "edges_with_a_break_above_1_deg": 0,
+      "normal_break_deg_p50_p90": null,
+      "normal_turn_across_deg_p50_p90": null
+     },
+     "soft_creases": {
+      "edges": 0,
+      "share_of_interior_edges": 0.0,
+      "dihedral_deg_p50_p90": null,
+      "edges_with_a_break_above_1_deg": 0,
+      "normal_break_deg_p50_p90": null,
+      "normal_turn_across_deg_p50_p90": null
+     }
+    },
+    "triangles_with_a_corner_facing_away": {
+     "count": 446,
+     "share_of_the_surface_area": 0.00432,
+     "median_area_vs_all_triangles_median": 0.306
+    },
+    "tangents": {
+     "length_error_max": 8e-05,
+     "tangent_dot_normal_max": 0.00014,
+     "not_perpendicular_above_0.001": 0,
+     "handedness_values": [
+      1.0
+     ]
+    },
+    "passes": true,
+    "node": "doll husk H1 (Tripo husk)",
+    "mesh": 24
+   },
+   "tangents": {
+    "meshes": 66,
+    "meshes_with_tangents": 65,
+    "meshes_without": [
+     "R1 hanging roots (traced strands)"
+    ],
+    "instances_with_tangents": 66,
+    "not_perpendicular_above_0.001": 0
+   },
+   "passes": true
+  },
+  "P01-E": {
+   "triangles": 98184,
+   "vertices": 58089,
+   "positions": 49024,
+   "interior_edges": 147276,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 9947,
+   "seam_edges_with_a_break_above_0.1_deg": 2798,
+   "normal_break_above_1_deg": 2798,
+   "normal_break_above_40_deg": 2772,
+   "normal_break_above_40_deg_share": 0.01882,
+   "normal_break_max_deg": 159.2,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    4.79,
+    22.24,
+    66.34
+   ],
+   "normal_turn_above_20_deg_share": 0.11791,
+   "dihedral_deg_p50_p90_p99": [
+    9.53,
+    52.85,
+    108.99
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    13.88,
+    43.94,
+    80.39
+   ],
+   "corners_shaded_as_facing_away_share": 0.00513,
+   "real_creases": {
+    "interior_edges": 147276,
+    "candidate_edges_above_40_deg": 22292,
+    "crease_lines": 552,
+    "crease_edges": 4644,
+    "crease_edge_share": 0.0315,
+    "crease_length_m": 397.2,
+    "crease_line_length_m_p50_max": [
+     0.62,
+     3.03
+    ],
+    "edges_with_an_end_on_a_crease": 21537,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     4.07,
+     15.99,
+     30.54
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.05567,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     18.57,
+     57.89,
+     93.53
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     74.91,
+     106.29
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     63.05,
+     111.75
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2798,
+     "share_of_interior_edges": 0.019,
+     "dihedral_deg_p50_p90": [
+      78.65,
+      110.15
+     ],
+     "edges_with_a_break_above_1_deg": 2798,
+     "normal_break_deg_p50_p90": [
+      82.07,
+      110.09
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      65.14,
+      109.53
+     ]
+    },
+    "soft_creases": {
+     "edges": 1846,
+     "share_of_interior_edges": 0.01253,
+     "dihedral_deg_p50_p90": [
+      67.87,
+      99.04
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      59.98,
+      114.5
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 888,
+    "share_of_the_surface_area": 0.00303,
+    "median_area_vs_all_triangles_median": 0.448
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00014,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-FLOOR": {
+   "triangles": 98518,
+   "vertices": 55668,
+   "positions": 49257,
+   "interior_edges": 147777,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 6635,
+   "seam_edges_with_a_break_above_0.1_deg": 2807,
+   "normal_break_above_1_deg": 2807,
+   "normal_break_above_40_deg": 2773,
+   "normal_break_above_40_deg_share": 0.01876,
+   "normal_break_max_deg": 162.7,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    2.94,
+    17.08,
+    61.09
+   ],
+   "normal_turn_above_20_deg_share": 0.0822,
+   "dihedral_deg_p50_p90_p99": [
+    2.66,
+    30.97,
+    110.59
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    6.12,
+    28.89,
+    85.11
+   ],
+   "corners_shaded_as_facing_away_share": 0.00769,
+   "real_creases": {
+    "interior_edges": 147777,
+    "candidate_edges_above_40_deg": 11024,
+    "crease_lines": 465,
+    "crease_edges": 3746,
+    "crease_edge_share": 0.0253,
+    "crease_length_m": 401.2,
+    "crease_line_length_m_p50_max": [
+     0.61,
+     7.77
+    ],
+    "edges_with_an_end_on_a_crease": 18913,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     2.38,
+     11.04,
+     25.21
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.02354,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     18.82,
+     57.43,
+     94.02
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     73.5,
+     119.55
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     68.72,
+     117.92
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2807,
+     "share_of_interior_edges": 0.01899,
+     "dihedral_deg_p50_p90": [
+      78.34,
+      124.37
+     ],
+     "edges_with_a_break_above_1_deg": 2807,
+     "normal_break_deg_p50_p90": [
+      88.64,
+      124.05
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      74.9,
+      123.73
+     ]
+    },
+    "soft_creases": {
+     "edges": 939,
+     "share_of_interior_edges": 0.00635,
+     "dihedral_deg_p50_p90": [
+      60.84,
+      96.66
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      51.02,
+      100.9
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 1226,
+    "share_of_the_surface_area": 0.0016,
+    "median_area_vs_all_triangles_median": 0.315
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00013,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-N": {
+   "triangles": 94782,
+   "vertices": 58270,
+   "positions": 47317,
+   "interior_edges": 142173,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 12807,
+   "seam_edges_with_a_break_above_0.1_deg": 2701,
+   "normal_break_above_1_deg": 2701,
+   "normal_break_above_40_deg": 2693,
+   "normal_break_above_40_deg_share": 0.01894,
+   "normal_break_max_deg": 162.34,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    3.42,
+    20.43,
+    58.26
+   ],
+   "normal_turn_above_20_deg_share": 0.10246,
+   "dihedral_deg_p50_p90_p99": [
+    7.92,
+    47.52,
+    105.34
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    11.62,
+    41.09,
+    76.76
+   ],
+   "corners_shaded_as_facing_away_share": 0.00408,
+   "real_creases": {
+    "interior_edges": 142173,
+    "candidate_edges_above_40_deg": 17938,
+    "crease_lines": 378,
+    "crease_edges": 4733,
+    "crease_edge_share": 0.0333,
+    "crease_length_m": 285.7,
+    "crease_line_length_m_p50_max": [
+     0.62,
+     5.01
+    ],
+    "edges_with_an_end_on_a_crease": 21705,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     2.78,
+     13.81,
+     28.46
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.03979,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     15.39,
+     50.98,
+     83.32
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     74.94,
+     99.19
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     58.18,
+     93.7
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2701,
+     "share_of_interior_edges": 0.019,
+     "dihedral_deg_p50_p90": [
+      77.38,
+      105.98
+     ],
+     "edges_with_a_break_above_1_deg": 2701,
+     "normal_break_deg_p50_p90": [
+      79.24,
+      106.64
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      65.16,
+      93.26
+     ]
+    },
+    "soft_creases": {
+     "edges": 2032,
+     "share_of_interior_edges": 0.01429,
+     "dihedral_deg_p50_p90": [
+      71.84,
+      92.98
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      51.55,
+      95.71
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 627,
+    "share_of_the_surface_area": 0.00283,
+    "median_area_vs_all_triangles_median": 0.51
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00013,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-NE": {
+   "triangles": 94726,
+   "vertices": 57868,
+   "positions": 47145,
+   "interior_edges": 142089,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 11211,
+   "seam_edges_with_a_break_above_0.1_deg": 2699,
+   "normal_break_above_1_deg": 2699,
+   "normal_break_above_40_deg": 2651,
+   "normal_break_above_40_deg_share": 0.01866,
+   "normal_break_max_deg": 169.69,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    4.36,
+    23.84,
+    59.81
+   ],
+   "normal_turn_above_20_deg_share": 0.1271,
+   "dihedral_deg_p50_p90_p99": [
+    10.27,
+    57.85,
+    121.62
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    14.75,
+    50.38,
+    92.49
+   ],
+   "corners_shaded_as_facing_away_share": 0.01164,
+   "real_creases": {
+    "interior_edges": 142089,
+    "candidate_edges_above_40_deg": 25072,
+    "crease_lines": 688,
+    "crease_edges": 5288,
+    "crease_edge_share": 0.0372,
+    "crease_length_m": 509.8,
+    "crease_line_length_m_p50_max": [
+     0.58,
+     6.43
+    ],
+    "edges_with_an_end_on_a_crease": 26999,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     3.42,
+     14.66,
+     33.34
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.05066,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     17.14,
+     48.92,
+     86.6
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     65.2,
+     98.44
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     48.07,
+     89.99
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2699,
+     "share_of_interior_edges": 0.019,
+     "dihedral_deg_p50_p90": [
+      67.06,
+      97.52
+     ],
+     "edges_with_a_break_above_1_deg": 2699,
+     "normal_break_deg_p50_p90": [
+      73.85,
+      98.32
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      57.38,
+      90.39
+     ]
+    },
+    "soft_creases": {
+     "edges": 2589,
+     "share_of_interior_edges": 0.01822,
+     "dihedral_deg_p50_p90": [
+      63.86,
+      99.97
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      38.36,
+      87.83
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 1742,
+    "share_of_the_surface_area": 0.00461,
+    "median_area_vs_all_triangles_median": 0.341
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00013,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-NW": {
+   "triangles": 95634,
+   "vertices": 57653,
+   "positions": 47737,
+   "interior_edges": 143451,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 11248,
+   "seam_edges_with_a_break_above_0.1_deg": 2725,
+   "normal_break_above_1_deg": 2725,
+   "normal_break_above_40_deg": 2686,
+   "normal_break_above_40_deg_share": 0.01872,
+   "normal_break_max_deg": 175.78,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    4.22,
+    20.49,
+    56.24
+   ],
+   "normal_turn_above_20_deg_share": 0.10332,
+   "dihedral_deg_p50_p90_p99": [
+    10.06,
+    59.18,
+    116.7
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    12.85,
+    46.93,
+    86.74
+   ],
+   "corners_shaded_as_facing_away_share": 0.00799,
+   "real_creases": {
+    "interior_edges": 143451,
+    "candidate_edges_above_40_deg": 24886,
+    "crease_lines": 621,
+    "crease_edges": 4411,
+    "crease_edge_share": 0.0307,
+    "crease_length_m": 480.1,
+    "crease_line_length_m_p50_max": [
+     0.59,
+     9.64
+    ],
+    "edges_with_an_end_on_a_crease": 22567,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     3.42,
+     13.4,
+     26.81
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.03302,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     18.77,
+     50.44,
+     83.89
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     72.29,
+     106.64
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     61.99,
+     97.17
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2725,
+     "share_of_interior_edges": 0.019,
+     "dihedral_deg_p50_p90": [
+      77.85,
+      110.67
+     ],
+     "edges_with_a_break_above_1_deg": 2725,
+     "normal_break_deg_p50_p90": [
+      81.72,
+      111.22
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      67.49,
+      103.93
+     ]
+    },
+    "soft_creases": {
+     "edges": 1686,
+     "share_of_interior_edges": 0.01175,
+     "dihedral_deg_p50_p90": [
+      62.36,
+      96.83
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      51.29,
+      87.5
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 1152,
+    "share_of_the_surface_area": 0.0041,
+    "median_area_vs_all_triangles_median": 0.503
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00014,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-ROOF": {
+   "triangles": 94662,
+   "vertices": 54374,
+   "positions": 47331,
+   "interior_edges": 141993,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 7928,
+   "seam_edges_with_a_break_above_0.1_deg": 2697,
+   "normal_break_above_1_deg": 2697,
+   "normal_break_above_40_deg": 2655,
+   "normal_break_above_40_deg_share": 0.0187,
+   "normal_break_max_deg": 175.13,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    4.73,
+    22.67,
+    63.49
+   ],
+   "normal_turn_above_20_deg_share": 0.11403,
+   "dihedral_deg_p50_p90_p99": [
+    5.13,
+    35.36,
+    116.95
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    7.89,
+    33.49,
+    72.37
+   ],
+   "corners_shaded_as_facing_away_share": 0.00315,
+   "real_creases": {
+    "interior_edges": 141993,
+    "candidate_edges_above_40_deg": 12236,
+    "crease_lines": 898,
+    "crease_edges": 6972,
+    "crease_edge_share": 0.0491,
+    "crease_length_m": 1089.5,
+    "crease_line_length_m_p50_max": [
+     0.83,
+     10.69
+    ],
+    "edges_with_an_end_on_a_crease": 31896,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     3.83,
+     11.3,
+     23.26
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.01781,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     16.68,
+     53.02,
+     79.81
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     71.33,
+     125.0
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     54.08,
+     114.62
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2697,
+     "share_of_interior_edges": 0.01899,
+     "dihedral_deg_p50_p90": [
+      89.08,
+      137.6
+     ],
+     "edges_with_a_break_above_1_deg": 2697,
+     "normal_break_deg_p50_p90": [
+      96.68,
+      138.73
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      76.37,
+      128.85
+     ]
+    },
+    "soft_creases": {
+     "edges": 4275,
+     "share_of_interior_edges": 0.03011,
+     "dihedral_deg_p50_p90": [
+      63.43,
+      107.21
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      44.31,
+      95.81
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 528,
+    "share_of_the_surface_area": 0.00117,
+    "median_area_vs_all_triangles_median": 0.246
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00014,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-S": {
+   "triangles": 97452,
+   "vertices": 62254,
+   "positions": 48602,
+   "interior_edges": 146178,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 15696,
+   "seam_edges_with_a_break_above_0.1_deg": 2777,
+   "normal_break_above_1_deg": 2777,
+   "normal_break_above_40_deg": 2719,
+   "normal_break_above_40_deg_share": 0.0186,
+   "normal_break_max_deg": 161.55,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    3.05,
+    16.09,
+    49.49
+   ],
+   "normal_turn_above_20_deg_share": 0.07171,
+   "dihedral_deg_p50_p90_p99": [
+    10.42,
+    69.31,
+    123.75
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    11.67,
+    53.21,
+    93.26
+   ],
+   "corners_shaded_as_facing_away_share": 0.01228,
+   "real_creases": {
+    "interior_edges": 146178,
+    "candidate_edges_above_40_deg": 31366,
+    "crease_lines": 465,
+    "crease_edges": 3424,
+    "crease_edge_share": 0.0234,
+    "crease_length_m": 362.6,
+    "crease_line_length_m_p50_max": [
+     0.6,
+     3.64
+    ],
+    "edges_with_an_end_on_a_crease": 17252,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     2.61,
+     11.69,
+     25.43
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.02615,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     14.79,
+     46.8,
+     82.16
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     73.99,
+     108.51
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     62.72,
+     101.8
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2777,
+     "share_of_interior_edges": 0.019,
+     "dihedral_deg_p50_p90": [
+      76.65,
+      109.89
+     ],
+     "edges_with_a_break_above_1_deg": 2777,
+     "normal_break_deg_p50_p90": [
+      78.66,
+      110.03
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      65.12,
+      102.89
+     ]
+    },
+    "soft_creases": {
+     "edges": 647,
+     "share_of_interior_edges": 0.00443,
+     "dihedral_deg_p50_p90": [
+      62.73,
+      97.74
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      49.35,
+      99.35
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 1564,
+    "share_of_the_surface_area": 0.00545,
+    "median_area_vs_all_triangles_median": 0.534
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00014,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-SE": {
+   "triangles": 96690,
+   "vertices": 57889,
+   "positions": 48283,
+   "interior_edges": 145035,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 10748,
+   "seam_edges_with_a_break_above_0.1_deg": 2755,
+   "normal_break_above_1_deg": 2755,
+   "normal_break_above_40_deg": 2720,
+   "normal_break_above_40_deg_share": 0.01875,
+   "normal_break_max_deg": 165.78,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    3.1,
+    22.31,
+    62.55
+   ],
+   "normal_turn_above_20_deg_share": 0.11184,
+   "dihedral_deg_p50_p90_p99": [
+    9.78,
+    66.97,
+    124.67
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    12.32,
+    51.78,
+    89.85
+   ],
+   "corners_shaded_as_facing_away_share": 0.00987,
+   "real_creases": {
+    "interior_edges": 145035,
+    "candidate_edges_above_40_deg": 29282,
+    "crease_lines": 829,
+    "crease_edges": 5268,
+    "crease_edge_share": 0.0363,
+    "crease_length_m": 640.9,
+    "crease_line_length_m_p50_max": [
+     0.6,
+     8.68
+    ],
+    "edges_with_an_end_on_a_crease": 27002,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     2.3,
+     10.97,
+     25.65
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.02424,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     19.7,
+     52.58,
+     86.67
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     74.2,
+     112.66
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     58.81,
+     99.27
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2755,
+     "share_of_interior_edges": 0.019,
+     "dihedral_deg_p50_p90": [
+      85.13,
+      119.24
+     ],
+     "edges_with_a_break_above_1_deg": 2755,
+     "normal_break_deg_p50_p90": [
+      89.07,
+      118.54
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      69.72,
+      105.7
+     ]
+    },
+    "soft_creases": {
+     "edges": 2513,
+     "share_of_interior_edges": 0.01733,
+     "dihedral_deg_p50_p90": [
+      64.35,
+      99.78
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      45.71,
+      88.36
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 1457,
+    "share_of_the_surface_area": 0.00673,
+    "median_area_vs_all_triangles_median": 0.584
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00013,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-SW": {
+   "triangles": 98768,
+   "vertices": 58494,
+   "positions": 49330,
+   "interior_edges": 148152,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 9942,
+   "seam_edges_with_a_break_above_0.1_deg": 2814,
+   "normal_break_above_1_deg": 2814,
+   "normal_break_above_40_deg": 2772,
+   "normal_break_above_40_deg_share": 0.01871,
+   "normal_break_max_deg": 170.5,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    3.99,
+    22.1,
+    60.25
+   ],
+   "normal_turn_above_20_deg_share": 0.11277,
+   "dihedral_deg_p50_p90_p99": [
+    11.36,
+    60.64,
+    121.43
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    13.85,
+    48.0,
+    83.79
+   ],
+   "corners_shaded_as_facing_away_share": 0.00599,
+   "real_creases": {
+    "interior_edges": 148152,
+    "candidate_edges_above_40_deg": 27452,
+    "crease_lines": 848,
+    "crease_edges": 5539,
+    "crease_edge_share": 0.0374,
+    "crease_length_m": 633.5,
+    "crease_line_length_m_p50_max": [
+     0.6,
+     3.93
+    ],
+    "edges_with_an_end_on_a_crease": 27764,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     3.15,
+     11.97,
+     26.3
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.02793,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     18.84,
+     50.24,
+     80.05
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     68.57,
+     115.69
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     54.88,
+     95.91
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2814,
+     "share_of_interior_edges": 0.01899,
+     "dihedral_deg_p50_p90": [
+      74.89,
+      124.36
+     ],
+     "edges_with_a_break_above_1_deg": 2814,
+     "normal_break_deg_p50_p90": [
+      80.03,
+      126.28
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      63.84,
+      101.25
+     ]
+    },
+    "soft_creases": {
+     "edges": 2725,
+     "share_of_interior_edges": 0.01839,
+     "dihedral_deg_p50_p90": [
+      64.17,
+      101.01
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      45.6,
+      88.94
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 893,
+    "share_of_the_surface_area": 0.00253,
+    "median_area_vs_all_triangles_median": 0.389
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00014,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  },
+  "P01-W": {
+   "triangles": 95948,
+   "vertices": 60363,
+   "positions": 47810,
+   "interior_edges": 143922,
+   "edges_not_shared_by_exactly_two_triangles": 0,
+   "seam_edges": 14231,
+   "seam_edges_with_a_break_above_0.1_deg": 2734,
+   "normal_break_above_1_deg": 2734,
+   "normal_break_above_40_deg": 2711,
+   "normal_break_above_40_deg_share": 0.01884,
+   "normal_break_max_deg": 170.47,
+   "normal_turn_along_an_edge_deg_p50_p90_p99": [
+    4.11,
+    20.27,
+    56.34
+   ],
+   "normal_turn_above_20_deg_share": 0.10195,
+   "dihedral_deg_p50_p90_p99": [
+    10.42,
+    64.92,
+    125.0
+   ],
+   "vertex_normal_vs_its_triangle_deg_p50_p90_p99": [
+    14.51,
+    50.5,
+    93.45
+   ],
+   "corners_shaded_as_facing_away_share": 0.01205,
+   "real_creases": {
+    "interior_edges": 143922,
+    "candidate_edges_above_40_deg": 28990,
+    "crease_lines": 476,
+    "crease_edges": 3899,
+    "crease_edge_share": 0.0271,
+    "crease_length_m": 345.4,
+    "crease_line_length_m_p50_max": [
+     0.59,
+     3.48
+    ],
+    "edges_with_an_end_on_a_crease": 20070,
+    "normal_turn_off_the_creases_deg_p50_p90_p99": [
+     3.51,
+     14.19,
+     31.29
+    ],
+    "normal_turn_off_the_creases_above_20_deg_share": 0.04569,
+    "normal_turn_at_the_creases_deg_p50_p90_p99": [
+     16.58,
+     50.16,
+     89.03
+    ],
+    "crease_dihedral_deg_p50_p90": [
+     74.58,
+     117.89
+    ],
+    "normal_turn_across_a_crease_deg_p50_p90": [
+     69.29,
+     109.16
+    ],
+    "breaks_above_1_deg_off_the_creases": 0,
+    "hard_creases": {
+     "edges": 2734,
+     "share_of_interior_edges": 0.019,
+     "dihedral_deg_p50_p90": [
+      81.04,
+      123.09
+     ],
+     "edges_with_a_break_above_1_deg": 2734,
+     "normal_break_deg_p50_p90": [
+      85.46,
+      122.98
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      74.8,
+      113.87
+     ]
+    },
+    "soft_creases": {
+     "edges": 1165,
+     "share_of_interior_edges": 0.00809,
+     "dihedral_deg_p50_p90": [
+      60.29,
+      98.2
+     ],
+     "edges_with_a_break_above_1_deg": 0,
+     "normal_break_deg_p50_p90": [
+      0.0,
+      0.0
+     ],
+     "normal_turn_across_deg_p50_p90": [
+      48.51,
+      93.94
+     ]
+    }
+   },
+   "triangles_with_a_corner_facing_away": {
+    "count": 1603,
+    "share_of_the_surface_area": 0.00584,
+    "median_area_vs_all_triangles_median": 0.424
+   },
+   "tangents": {
+    "length_error_max": 8e-05,
+    "tangent_dot_normal_max": 0.00013,
+    "not_perpendicular_above_0.001": 0,
+    "handedness_values": [
+     -1.0,
+     1.0
+    ]
+   },
+   "passes": true
+  }
+ },
+ "all_pass": true
+}

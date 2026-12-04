@@ -7,11 +7,12 @@
  "wall_top_z": 6.0,
  "budget_tris_per_piece": "none: each source at full density (LOD0)",
  "texture_px": 2048,
- "method": "adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added. Road step 6 on: the walls in KIT_TRUE_WALLS back at a height-to-width stretch of at most 1.2 and the roof's rim bent down onto their tops (plate01_roof_bend.py)",
+ "method": "adjustments only: quarter turn, one uniform x-y scale, wall height to 6 m, position searched so walls meet the plan; no geometry cut or added. Road step 6 on: the walls in KIT_TRUE_WALLS back at a height-to-width stretch of at most 1.2 and the roof's rim bent down onto their tops (plate01_roof_bend.py; over P01-NE drawn out over it and down onto its top first, plate01_roof_draw.py)",
  "true_walls": [
   "P01-N",
   "P01-S",
-  "P01-W"
+  "P01-W",
+  "P01-NE"
  ],
  "seam_disagreement_m": {
   "P01-NW|P01-N": 1.6,
@@ -33,7 +34,7 @@
   "x": 11.76,
   "y": 11.63,
   "r": 2.35,
-  "top": 9.27
+  "top": 9.25
  },
  "heap_centre": {
   "x": 12.0,
@@ -89,44 +90,44 @@
   "P01-ROOF": {
    "positions": 47331,
    "vertices": 52191,
-   "wedges": 49500,
+   "wedges": 49534,
    "passes": 2,
    "creases": {
     "interior_edges": 141993,
-    "candidate_edges_above_40_deg": 12416,
-    "crease_lines": 897,
-    "crease_edges": 7068,
-    "crease_edge_share": 0.0498,
-    "crease_length_m": 1106.1,
+    "candidate_edges_above_40_deg": 12236,
+    "crease_lines": 898,
+    "crease_edges": 6972,
+    "crease_edge_share": 0.0491,
+    "crease_length_m": 1089.5,
     "crease_line_length_m_p50_max": [
-     0.82,
+     0.83,
      10.69
     ],
     "hard_share_limit": 0.019,
     "hard_edges": 2697,
     "hard_edge_share": 0.019,
     "hard_dihedral_deg_p10_p50": [
-     51.1,
-     89.7
+     51.8,
+     89.1
     ],
-    "soft_edges": 4371,
+    "soft_edges": 4275,
     "soft_dihedral_deg_p50_p90": [
-     63.7,
-     108.0
+     63.4,
+     107.2
     ],
-    "positions_split": 2040,
-    "crease_shading_error_removed_share": 0.632
+    "positions_split": 2069,
+    "crease_shading_error_removed_share": 0.642
    },
    "normal_turn_along_a_triangle_side_deg_p50_p99": [
-    4.81,
-    63.78
+    4.71,
+    62.8
    ],
    "corners_facing_away_share": {
-    "unsmoothed": 0.00163,
-    "smoothed": 0.00331,
-    "exported": 0.00331
+    "unsmoothed": 0.00154,
+    "smoothed": 0.00315,
+    "exported": 0.00315
    },
-   "wedges_with_a_corner_facing_away": 657,
+   "wedges_with_a_corner_facing_away": 636,
    "guard": "off",
    "wedges_moved_by_the_guard": 0,
    "wedges_no_single_normal_can_face_all_their_triangles": 0
@@ -311,44 +312,44 @@
   "P01-NE": {
    "positions": 47145,
    "vertices": 55622,
-   "wedges": 49260,
+   "wedges": 49285,
    "passes": 2,
    "creases": {
     "interior_edges": 142089,
-    "candidate_edges_above_40_deg": 24776,
-    "crease_lines": 715,
-    "crease_edges": 5218,
-    "crease_edge_share": 0.0367,
-    "crease_length_m": 549.0,
+    "candidate_edges_above_40_deg": 25072,
+    "crease_lines": 688,
+    "crease_edges": 5288,
+    "crease_edge_share": 0.0372,
+    "crease_length_m": 509.8,
     "crease_line_length_m_p50_max": [
-     0.57,
-     12.15
+     0.58,
+     6.43
     ],
     "hard_share_limit": 0.019,
     "hard_edges": 2699,
     "hard_edge_share": 0.019,
     "hard_dihedral_deg_p10_p50": [
-     47.5,
-     66.4
+     46.2,
+     67.1
     ],
-    "soft_edges": 2519,
+    "soft_edges": 2589,
     "soft_dihedral_deg_p50_p90": [
-     66.4,
-     104.7
+     63.9,
+     100.0
     ],
-    "positions_split": 2070,
-    "crease_shading_error_removed_share": 0.762
+    "positions_split": 2096,
+    "crease_shading_error_removed_share": 0.77
    },
    "normal_turn_along_a_triangle_side_deg_p50_p99": [
-    4.28,
-    59.28
+    4.33,
+    59.48
    ],
    "corners_facing_away_share": {
-    "unsmoothed": 0.00681,
-    "smoothed": 0.01156,
-    "exported": 0.01156
+    "unsmoothed": 0.0063,
+    "smoothed": 0.01164,
+    "exported": 0.01164
    },
-   "wedges_with_a_corner_facing_away": 1865,
+   "wedges_with_a_corner_facing_away": 1838,
    "guard": "off",
    "wedges_moved_by_the_guard": 0,
    "wedges_no_single_normal_can_face_all_their_triangles": 0
@@ -1487,12 +1488,12 @@
   },
   "P01-ROOF": {
    "primitives_with_tangents": 1,
-   "vertices": 54345,
+   "vertices": 54374,
    "not_perpendicular": 0,
    "of_them_on_triangles_all_with_zero_uv_area": 0,
    "near_parallel": 0,
-   "max_abs_dot_before": 0.00013,
-   "max_abs_dot_after": 0.00013
+   "max_abs_dot_before": 0.00014,
+   "max_abs_dot_after": 0.00014
   },
   "P01-N": {
    "primitives_with_tangents": 1,
@@ -1532,11 +1533,11 @@
   },
   "P01-NE": {
    "primitives_with_tangents": 1,
-   "vertices": 57824,
+   "vertices": 57868,
    "not_perpendicular": 35,
    "of_them_on_triangles_all_with_zero_uv_area": 35,
    "near_parallel": 0,
-   "max_abs_dot_before": 0.92326,
+   "max_abs_dot_before": 0.90239,
    "max_abs_dot_after": 0.00013
   },
   "P01-S": {
@@ -1770,17 +1771,145 @@
     "after_true_walls": {
      "gap_m_p25_p50_p75": [
       0.0,
-      0.29,
-      2.27
+      0.22,
+      2.18
      ],
-     "no_roof_over_wall_faces": 0.2,
+     "no_roof_over_wall_faces": 0.107,
      "ceiling_over_floor_m_p1_p50": [
-      6.02,
+      4.82,
       6.95
      ]
     }
    },
    "rim_bent_onto": {
+    "P01-NE": {
+     "rule": "rule 8 (plate01_roof_draw.py): the rim drawn out over the wall and down onto its top, as rigid as possible",
+     "targets": {
+      "rows_y": [
+       12.47,
+       24.48
+      ],
+      "wall_rows_y": [
+       16.43,
+       21.73
+      ],
+      "north_arm_rows_y": [
+       21.77,
+       23.18
+      ],
+      "channel_rows_y": [
+       11.03,
+       16.38
+      ],
+      "wall_top_m": 5.525,
+      "need_draw_m_max": 1.9,
+      "need_drop_m_max": 1.824,
+      "draw_m_max": 1.717,
+      "drop_m_max": 1.752
+     },
+     "welded_vertices": 47331,
+     "of_vertices": 52191,
+     "handles": 1509,
+     "held": 20587,
+     "free": 25235,
+     "seen": 19933,
+     "sky_hole": {
+      "cells": 7101,
+      "x": [
+       9.3,
+       14.45
+      ],
+      "y": [
+       9.45,
+       14.05
+      ]
+     },
+     "floor_on": 8052,
+     "solve": [
+      {
+       "iter": 0,
+       "seen_edge_ratio_p1_p50_p99_max": [
+        0.934,
+        1.008,
+        1.315,
+        2.606
+       ],
+       "floor_held": 4
+      },
+      {
+       "iter": 10,
+       "seen_edge_ratio_p1_p50_p99_max": [
+        0.935,
+        1.008,
+        1.222,
+        1.839
+       ],
+       "floor_held": 4
+      },
+      {
+       "iter": 20,
+       "seen_edge_ratio_p1_p50_p99_max": [
+        0.936,
+        1.008,
+        1.22,
+        1.852
+       ],
+       "floor_held": 4
+      },
+      {
+       "iter": 30,
+       "seen_edge_ratio_p1_p50_p99_max": [
+        0.937,
+        1.007,
+        1.219,
+        1.853
+       ],
+       "floor_held": 4
+      },
+      {
+       "iter": 39,
+       "seen_edge_ratio_p1_p50_p99_max": [
+        0.937,
+        1.007,
+        1.219,
+        1.853
+       ],
+       "floor_held": 4
+      }
+     ],
+     "after_the_solve": {
+      "seen_edges_moved": 65673,
+      "their_length_after_over_before_p1_p50_p99_p999_max": [
+       0.922,
+       1.008,
+       1.235,
+       1.383,
+       1.786
+      ],
+      "over_1_3": 300,
+      "turned_over_seen": 0,
+      "turned_over_not_seen": 8
+     },
+     "unfold_turned_over_by_round": [
+      8,
+      0
+     ],
+     "after_the_unfold": {
+      "seen_edges_moved": 65673,
+      "their_length_after_over_before_p1_p50_p99_p999_max": [
+       0.922,
+       1.008,
+       1.235,
+       1.383,
+       1.786
+      ],
+      "over_1_3": 300,
+      "turned_over_seen": 0,
+      "turned_over_not_seen": 0
+     },
+     "moved_m_max": 2.434,
+     "roof_vertices_written": 29545
+    },
     "P01-N": {
      "wall": "P01-N",
      "outward": [
@@ -1801,19 +1930,19 @@
      "wall_top_m_p5_p50_p95": [
       4.62,
       4.628,
-      4.644
+      4.899
      ],
      "drop_at_face_m_p5_p50_p95": [
-      2.701,
-      2.728,
-      2.733
+      2.403,
+      2.716,
+      2.804
      ],
-     "hinge_in_front_of_face_m_max": 1.493,
-     "roof_vertices_moved": 6146,
+     "hinge_in_front_of_face_m_max": 1.51,
+     "roof_vertices_moved": 8755,
      "roof_vertices": 52191,
      "roof_thickness_in_bend_m_p99_max": [
-      1.126,
-      1.158
+      1.203,
+      1.437
      ],
      "span_plan_x_m": [
       10.0,
@@ -1825,29 +1954,40 @@
       "held_at_most_m": 1.25,
       "no_face_of_its_own": [],
       "no_face_past_m": 2.0,
-      "onto_the_neighbours_top": [],
-      "neighbours_top_m_min_max": null,
+      "onto_the_neighbours_top": [
+       [
+        15.65,
+        20.55
+       ]
+      ],
+      "neighbours_top_m_min_max": [
+       5.489,
+       5.514
+      ],
       "face_line_held_past_the_run_onto_the_neighbours_top_at_plan_y_m": [
        null,
-       null
+       21.98
       ]
      },
      "full_plan_x_m": [
       10.0,
-      15.65
+      20.55
      ],
      "grid_widened_m": [
       0.0,
-      0.0
+      6.0
      ],
      "skirt": {
       "what": "the droop where the roof edge stops short of the face line (the docstring)",
-      "edge_points": 0,
-      "edge_points_plan_x_m": null,
-      "drop_still_needed_at_the_edge_m_max": 0.0,
+      "edge_points": 99,
+      "edge_points_plan_x_m": [
+       22.48,
+       22.63
+      ],
+      "drop_still_needed_at_the_edge_m_max": 0.279,
       "width_m": 2.0,
-      "roof_vertices_drooped": 0,
-      "droop_at_vertices_m_max": 0.0
+      "roof_vertices_drooped": 1999,
+      "droop_at_vertices_m_max": 0.279
      },
      "reach_droop": {
       "what": "over the span, the droop where an edge behind the face line still runs out of underside before the face (the docstring)",
@@ -1862,8 +2002,8 @@
      "fade": {
       "kept": "smoothstep",
       "triangles_folded_by_fade": {
-       "smoothstep": 32,
-       "smoothstep squared": 80
+       "smoothstep": 16,
+       "smoothstep squared": 17
       },
       "rule": "of the fades in FADES, the one whose bend folds fewer roof triangles"
      },
@@ -1874,7 +2014,7 @@
         "cells": 11255,
         "roof_underside_m_min_p1": [
          6.24,
-         6.53
+         6.54
         ],
         "no_roof_cells": 1240
        },
@@ -1882,40 +2022,40 @@
         "cells": 11255,
         "roof_underside_m_min_p1": [
          6.24,
-         6.53
+         6.54
         ],
         "no_roof_cells": 1240
        }
       },
       "roof_underside_at_the_face_minus_wall_top_m_p5_p50_p95_max": [
-       -0.981,
+       -1.079,
        -0.888,
-       -0.384,
-       -0.308
+       -0.388,
+       -0.237
       ],
       "face_columns": 113,
       "what": "the roof before and after the bend, where it is in the room: over the plan outline widened 0.6 m and above every piece top there",
-      "underside_edges_moved_in_the_room": 6906,
+      "underside_edges_moved_in_the_room": 8410,
       "their_length_after_over_before_p1_p50_p99_max": [
-       0.893,
-       0.998,
-       1.09,
-       1.186
+       0.888,
+       0.999,
+       1.13,
+       1.206
       ],
       "underside_edges_moved_anywhere_length_ratio_p1_p50_p99": [
-       0.777,
-       1.005,
-       3.009
+       0.78,
+       1.002,
+       2.341
       ],
-      "triangles_moved": 11762,
-      "triangles_turned_over": 40,
+      "triangles_moved": 16661,
+      "triangles_turned_over": 32,
       "triangles_turned_over_in_the_room": 0,
-      "triangles_folded": 32,
+      "triangles_folded": 16,
       "triangles_folded_in_the_room": 0,
       "triangles_folded_within_0_6_m_of_the_outline_or_inside": 0,
       "folded_what": "a moved triangle whose normal after points against its normal before turned by the S at the triangle (about the wall axis)"
      },
-     "roof_vertices_written": 6146
+     "roof_vertices_written": 8756
     },
     "P01-S": {
      "wall": "P01-S",
@@ -2110,15 +2250,15 @@
      ],
      "drop_at_face_m_p5_p50_p95": [
       1.314,
-      1.616,
-      1.895
+      1.617,
+      1.896
      ],
      "hinge_in_front_of_face_m_max": 1.377,
-     "roof_vertices_moved": 6565,
+     "roof_vertices_moved": 6546,
      "roof_vertices": 52191,
      "roof_thickness_in_bend_m_p99_max": [
       1.168,
-      1.257
+      1.258
      ],
      "span_plan_y_m": [
       8.3,
@@ -2176,15 +2316,15 @@
        0.8
       ],
       "roof_vertices_let_back": 3293,
-      "of_them_all_the_way_back": 1601,
-      "pull_in_m_max": 1.684,
-      "let_back_m_max": 1.533,
+      "of_them_all_the_way_back": 1602,
+      "pull_in_m_max": 1.685,
+      "let_back_m_max": 1.535,
       "held_inside_the_back_face": {
        "back_in_m": 0.1,
        "top_margin_m": 0.05,
        "soft_m": 0.1,
        "vertices_held": 530,
-       "of_them_that_would_have_passed_their_room": 396
+       "of_them_that_would_have_passed_their_room": 395
       }
      },
      "reach_droop": {
@@ -2194,11 +2334,11 @@
        15.12,
        15.67
       ],
-      "drop_still_needed_at_the_edge_m_max": 0.526,
+      "drop_still_needed_at_the_edge_m_max": 0.527,
       "ramp_m": 2.0,
       "along_m": 3.0,
-      "roof_vertices_drooped": 4034,
-      "droop_at_vertices_m_max": 0.526
+      "roof_vertices_drooped": 4015,
+      "droop_at_vertices_m_max": 0.527
      },
      "fade": {
       "kept": "smoothstep",
@@ -2236,19 +2376,19 @@
       ],
       "face_columns": 148,
       "what": "the roof before and after the bend, where it is in the room: over the plan outline widened 0.6 m and above every piece top there",
-      "underside_edges_moved_in_the_room": 9691,
+      "underside_edges_moved_in_the_room": 9637,
       "their_length_after_over_before_p1_p50_p99_max": [
        0.846,
        1.001,
        1.177,
-       1.481
+       1.48
       ],
       "underside_edges_moved_anywhere_length_ratio_p1_p50_p99": [
        0.697,
        1.012,
-       2.86
+       2.861
       ],
-      "triangles_moved": 12018,
+      "triangles_moved": 11988,
       "triangles_turned_over": 111,
       "triangles_turned_over_in_the_room": 1,
       "triangles_folded": 34,
@@ -2256,7 +2396,7 @@
       "triangles_folded_within_0_6_m_of_the_outline_or_inside": 0,
       "folded_what": "a moved triangle whose normal after points against its normal before turned by the S at the triangle (about the wall axis)"
      },
-     "roof_vertices_written": 6568
+     "roof_vertices_written": 6550
     }
    }
   },
@@ -2485,7 +2625,7 @@
    "scale_xyz": [
     9.735,
     8.924,
-    14.545
+    11.184
    ],
    "stretch_xy": 1.091,
    "offset_from_piece_centre_m": [
@@ -2522,7 +2662,17 @@
      4096
     ]
    ],
-   "raised_to_the_roof": 1.192
+   "raised_to_the_roof": 1.192,
+   "true_proportions": {
+    "height_scale_before": 14.545,
+    "height_scale": 11.184,
+    "stretch_before": 1.561,
+    "stretch": 1.1999,
+    "height_scaled_by": 0.7689,
+    "about": "the floor (z 0), as the raise was",
+    "replaces": "raised_to_the_roof",
+    "rule": "the height scale at most 1.2 times the mean of the two plan scales (road plan v3, steps 6-12)"
+   }
   },
   "P01-S": {
    "glb": "kit/P01-S.glb",
@@ -2710,12 +2860,12 @@
    "groups": {
     "W1": {
      "objects": 30,
-     "dropped_m": -0.402,
+     "dropped_m": -0.4,
      "moved_xy_m": [
       0.0,
       0.0
      ],
-     "settled_m": -0.045
+     "settled_m": -0.043
     },
     "R1 hanging roots": {
      "objects": 1,
