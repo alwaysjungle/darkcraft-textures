@@ -1,0 +1,57 @@
+P_F1 {"changed_over_24_px": 2539, "largest_change_levels": 66, "changed": {"pixels": 2539, "hit_nothing": 0, "seen_through_a_beam": 0, "lit_by_the_sun_before_after": [0, 0], "lit_by_the_sun_in_one_kit_only": 0, "in_the_sun_cone_and_shadowed_in_both": 0, "lit_by_the_sky_before_after": [1553, 755], "lit_by_the_sky_in_one_kit_only": 2194, "in_the_sky_cone_and_shadowed_in_both": 288, "lit_by_a_sky_light_in_either_kit": 2251, "in_a_spot_cone_but_shadowed_in_both": 288, "in_a_beam_or_lit_by_a_sky_light": 2251, "in_a_beam_or_a_spot_cone": 2539, "none_of_these": 0, "hit_points_extent_m": {"x": [7.93, 8.2], "y": [7.85, 8.23], "z": [0.15, 0.18]}}, "control_every_4th_pixel": {"pixels": 57600, "hit_nothing": 0, "seen_through_a_beam": 0, "lit_by_the_sun_before_after": [0, 0], "lit_by_the_sun_in_one_kit_only": 0, "in_the_sun_cone_and_shadowed_in_both": 0, "lit_by_the_sky_before_after": [30377, 30221], "lit_by_the_sky_in_one_kit_only": 286, "in_the_sky_cone_and_shadowed_in_both": 1393, "lit_by_a_sky_light_in_either_kit": 30442, "in_a_spot_cone_but_shadowed_in_both": 1393, "in_a_beam_or_lit_by_a_sky_light": 30442, "in_a_beam_or_a_spot_cone": 31835, "none_of_these": 25765, "hit_points_extent_m": {"x": [1.44, 9.39], "y": [1.65, 8.68], "z": [0.01, 1.86]}}}
+P_doll_husk_H2 {"changed_over_24_px": 757, "largest_change_levels": 72, "changed": {"pixels": 757, "hit_nothing": 0, "seen_through_a_beam": 757, "lit_by_the_sun_before_after": [39, 20], "lit_by_the_sun_in_one_kit_only": 29, "in_the_sun_cone_and_shadowed_in_both": 479, "lit_by_the_sky_before_after": [148, 111], "lit_by_the_sky_in_one_kit_only": 143, "in_the_sky_cone_and_shadowed_in_both": 556, "lit_by_a_sky_light_in_either_kit": 224, "in_a_spot_cone_but_shadowed_in_both": 533, "in_a_beam_or_lit_by_a_sky_light": 757, "in_a_beam_or_a_spot_cone": 757, "none_of_these": 0, "hit_points_extent_m": {"x": [7.98, 12.01], "y": [8.03, 12.4], "z": [0.13, 1.54]}}, "control_every_4th_pixel": {"pixels": 57600, "hit_nothing": 0, "seen_through_a_beam": 57600, "lit_by_the_sun_before_after": [18159, 18155], "lit_by_the_sun_in_one_kit_only": 30, "in_the_sun_cone_and_shadowed_in_both": 6059, "lit_by_the_sky_before_after": [32273, 32236], "lit_by_the_sky_in_one_kit_only": 71, "in_the_sky_cone_and_shadowed_in_both": 6572, "lit_by_a_sky_light_in_either_kit": 32595, "in_a_spot_cone_but_shadowed_in_both": 6267, "in_a_beam_or_lit_by_a_sky_light": 57600, "in_a_beam_or_a_spot_cone": 57600, "none_of_these": 0, "hit_points_extent_m": {"x": [0.78, 12.08], "y": [1.75, 21.43], "z": [0.01, 2.69]}}}
+W13S {"changed_over_24_px": 113, "largest_change_levels": 60, "changed": {"pixels": 113, "hit_nothing": 0, "seen_through_a_beam": 0, "lit_by_the_sun_before_after": [0, 0], "lit_by_the_sun_in_one_kit_only": 0, "in_the_sun_cone_and_shadowed_in_both": 0, "lit_by_the_sky_before_after": [47, 33], "lit_by_the_sky_in_one_kit_only": 78, "in_the_sky_cone_and_shadowed_in_both": 34, "lit_by_a_sky_light_in_either_kit": 79, "in_a_spot_cone_but_shadowed_in_both": 34, "in_a_beam_or_lit_by_a_sky_light": 79, "in_a_beam_or_a_spot_cone": 113, "none_of_these": 0, "hit_points_extent_m": {"x": [7.97, 8.31], "y": [7.97, 8.37], "z": [0.12, 0.19]}}, "control_every_4th_pixel": {"pixels": 57600, "hit_nothing": 0, "seen_through_a_beam": 0, "lit_by_the_sun_before_after": [0, 0], "lit_by_the_sun_in_one_kit_only": 0, "in_the_sun_cone_and_shadowed_in_both": 0, "lit_by_the_sky_before_after": [5453, 5415], "lit_by_the_sky_in_one_kit_only": 48, "in_the_sky_cone_and_shadowed_in_both": 363, "lit_by_a_sky_light_in_either_kit": 5458, "in_a_spot_cone_but_shadowed_in_both": 363, "in_a_beam_or_lit_by_a_sky_light": 5458, "in_a_beam_or_a_spot_cone": 5821, "none_of_these": 51779, "hit_points_extent_m": {"x": [3.08, 14.01], "y": [1.04, 12.27], "z": [-0.0, 7.13]}}}
+W14S {"changed_over_24_px": 744, "largest_change_levels": 102, "changed": {"pixels": 744, "hit_nothing": 0, "seen_through_a_beam": 0, "lit_by_the_sun_before_after": [0, 0], "lit_by_the_sun_in_one_kit_only": 0, "in_the_sun_cone_and_shadowed_in_both": 0, "lit_by_the_sky_before_after": [255, 215], "lit_by_the_sky_in_one_kit_only": 388, "in_the_sky_cone_and_shadowed_in_both": 315, "lit_by_a_sky_light_in_either_kit": 429, "in_a_spot_cone_but_shadowed_in_both": 315, "in_a_beam_or_lit_by_a_sky_light": 429, "in_a_beam_or_a_spot_cone": 744, "none_of_these": 0, "hit_points_extent_m": {"x": [7.94, 9.64], "y": [7.91, 9.66], "z": [0.12, 0.22]}}, "control_every_4th_pixel": {"pixels": 57600, "hit_nothing": 0, "seen_through_a_beam": 0, "lit_by_the_sun_before_after": [0, 0], "lit_by_the_sun_in_one_kit_only": 0, "in_the_sun_cone_and_shadowed_in_both": 0, "lit_by_the_sky_before_after": [13226, 13160], "lit_by_the_sky_in_one_kit_only": 86, "in_the_sky_cone_and_shadowed_in_both": 972, "lit_by_a_sky_light_in_either_kit": 13236, "in_a_spot_cone_but_shadowed_in_both": 972, "in_a_beam_or_lit_by_a_sky_light": 13236, "in_a_beam_or_a_spot_cone": 14208, "none_of_these": 43392, "hit_points_extent_m": {"x": [1.45, 17.92], "y": [0.92, 10.3], "z": [-0.01, 7.23]}}}
+W15S {"changed_over_24_px": 1127, "largest_change_levels": 102, "changed": {"pixels": 1127, "hit_nothing": 0, "seen_through_a_beam": 20, "lit_by_the_sun_before_after": [0, 0], "lit_by_the_sun_in_one_kit_only": 0, "in_the_sun_cone_and_shadowed_in_both": 0, "lit_by_the_sky_before_after": [384, 318], "lit_by_the_sky_in_one_kit_only": 574, "in_the_sky_cone_and_shadowed_in_both": 489, "lit_by_a_sky_light_in_either_kit": 638, "in_a_spot_cone_but_shadowed_in_both": 489, "in_a_beam_or_lit_by_a_sky_light": 652, "in_a_beam_or_a_spot_cone": 1127, "none_of_these": 0, "hit_points_extent_m": {"x": [7.97, 10.15], "y": [7.96, 10.2], "z": [0.02, 0.22]}}, "control_every_4th_pixel": {"pixels": 57600, "hit_nothing": 0, "seen_through_a_beam": 22900, "lit_by_the_sun_before_after": [460, 459], "lit_by_the_sun_in_one_kit_only": 1, "in_the_sun_cone_and_shadowed_in_both": 16, "lit_by_the_sky_before_after": [20583, 20599], "lit_by_the_sky_in_one_kit_only": 124, "in_the_sky_cone_and_shadowed_in_both": 3095, "lit_by_a_sky_light_in_either_kit": 20654, "in_a_spot_cone_but_shadowed_in_both": 3094, "in_a_beam_or_lit_by_a_sky_light": 33345, "in_a_beam_or_a_spot_cone": 34127, "none_of_these": 23473, "hit_points_extent_m": {"x": [1.45, 16.93], "y": [0.92, 10.93], "z": [-0.01, 7.2]}}}
+W18S {"changed_over_24_px": 127, "largest_change_levels": 84, "changed": {"pixels": 127, "hit_nothing": 0, "seen_through_a_beam": 0, "lit_by_the_sun_before_after": [0, 0], "lit_by_the_sun_in_one_kit_only": 0, "in_the_sun_cone_and_shadowed_in_both": 0, "lit_by_the_sky_before_after": [48, 39], "lit_by_the_sky_in_one_kit_only": 73, "in_the_sky_cone_and_shadowed_in_both": 47, "lit_by_a_sky_light_in_either_kit": 80, "in_a_spot_cone_but_shadowed_in_both": 47, "in_a_beam_or_lit_by_a_sky_light": 80, "in_a_beam_or_a_spot_cone": 127, "none_of_these": 0, "hit_points_extent_m": {"x": [7.98, 9.84], "y": [7.98, 9.99], "z": [0.03, 0.22]}}, "control_every_4th_pixel": {"pixels": 57600, "hit_nothing": 0, "seen_through_a_beam": 0, "lit_by_the_sun_before_after": [0, 0], "lit_by_the_sun_in_one_kit_only": 0, "in_the_sun_cone_and_shadowed_in_both": 0, "lit_by_the_sky_before_after": [8210, 8167], "lit_by_the_sky_in_one_kit_only": 49, "in_the_sky_cone_and_shadowed_in_both": 358, "lit_by_a_sky_light_in_either_kit": 8213, "in_a_spot_cone_but_shadowed_in_both": 358, "in_a_beam_or_lit_by_a_sky_light": 8213, "in_a_beam_or_a_spot_cone": 8571, "none_of_these": 49029, "hit_points_extent_m": {"x": [2.26, 18.44], "y": [0.93, 15.3], "z": [-0.0, 7.53]}}}
+W21S {"changed_over_24_px": 319, "largest_change_levels": 83, "changed": {"pixels": 319, "hit_nothing": 0, "seen_through_a_beam": 293, "lit_by_the_sun_before_after": [99, 98], "lit_by_the_sun_in_one_kit_only": 11, "in_the_sun_cone_and_shadowed_in_both": 92, "lit_by_the_sky_before_after": [115, 99], "lit_by_the_sky_in_one_kit_only": 116, "in_the_sky_cone_and_shadowed_in_both": 154, "lit_by_a_sky_light_in_either_kit": 210, "in_a_spot_cone_but_shadowed_in_both": 109, "in_a_beam_or_lit_by_a_sky_light": 316, "in_a_beam_or_a_spot_cone": 319, "none_of_these": 0, "hit_points_extent_m": {"x": [7.98, 13.31], "y": [8.02, 13.93], "z": [0.15, 1.5]}}, "control_every_4th_pixel": {"pixels": 57600, "hit_nothing": 949, "seen_through_a_beam": 43520, "lit_by_the_sun_before_after": [7490, 7470], "lit_by_the_sun_in_one_kit_only": 26, "in_the_sun_cone_and_shadowed_in_both": 2550, "lit_by_the_sky_before_after": [20638, 20637], "lit_by_the_sky_in_one_kit_only": 83, "in_the_sky_cone_and_shadowed_in_both": 5353, "lit_by_a_sky_light_in_either_kit": 20876, "in_a_spot_cone_but_shadowed_in_both": 5156, "in_a_beam_or_lit_by_a_sky_light": 49057, "in_a_beam_or_a_spot_cone": 49887, "none_of_these": 7713, "hit_points_extent_m": {"x": [1.46, 22.47], "y": [0.92, 14.27], "z": [-0.09, 7.66]}}}
+W22S {"changed_over_24_px": 142, "largest_change_levels": 62, "changed": {"pixels": 142, "hit_nothing": 0, "seen_through_a_beam": 56, "lit_by_the_sun_before_after": [75, 77], "lit_by_the_sun_in_one_kit_only": 12, "in_the_sun_cone_and_shadowed_in_both": 43, "lit_by_the_sky_before_after": [50, 51], "lit_by_the_sky_in_one_kit_only": 27, "in_the_sky_cone_and_shadowed_in_both": 78, "lit_by_a_sky_light_in_either_kit": 106, "in_a_spot_cone_but_shadowed_in_both": 36, "in_a_beam_or_lit_by_a_sky_light": 129, "in_a_beam_or_a_spot_cone": 142, "none_of_these": 0, "hit_points_extent_m": {"x": [11.66, 14.37], "y": [11.39, 13.61], "z": [0.04, 1.53]}}, "control_every_4th_pixel": {"pixels": 57600, "hit_nothing": 755, "seen_through_a_beam": 15018, "lit_by_the_sun_before_after": [2352, 2337], "lit_by_the_sun_in_one_kit_only": 21, "in_the_sun_cone_and_shadowed_in_both": 1023, "lit_by_the_sky_before_after": [19010, 18969], "lit_by_the_sky_in_one_kit_only": 81, "in_the_sky_cone_and_shadowed_in_both": 4378, "lit_by_a_sky_light_in_either_kit": 19090, "in_a_spot_cone_but_shadowed_in_both": 4318, "in_a_beam_or_lit_by_a_sky_light": 31118, "in_a_beam_or_a_spot_cone": 34686, "none_of_these": 22914, "hit_points_extent_m": {"x": [1.82, 22.41], "y": [0.92, 13.79], "z": [-0.04, 7.66]}}}
+{
+ "sky_hole_top_m_before_after": [
+  9.27,
+  9.25
+ ],
+ "sun_position_before_after_m": [
+  [
+   11.59,
+   11.255,
+   15.256
+  ],
+  [
+   11.59,
+   11.255,
+   15.236
+  ]
+ ],
+ "sky_spot_position_before_after_m": [
+  [
+   11.76,
+   11.63,
+   9.87
+  ],
+  [
+   11.76,
+   11.63,
+   9.85
+  ]
+ ],
+ "views_never_seeing_P01-NE_or_the_moved_roof": 50,
+ "of_them_changed_over_24_levels": 8,
+ "changed_pixels_total": {
+  "pixels": 5868,
+  "hit_nothing": 0,
+  "seen_through_a_beam": 1126,
+  "lit_by_the_sun_in_one_kit_only": 52,
+  "in_the_sun_cone_and_shadowed_in_both": 614,
+  "lit_by_the_sky_in_one_kit_only": 3593,
+  "in_the_sky_cone_and_shadowed_in_both": 1961,
+  "lit_by_a_sky_light_in_either_kit": 4017,
+  "in_a_spot_cone_but_shadowed_in_both": 1851,
+  "in_a_beam_or_lit_by_a_sky_light": 4693,
+  "in_a_beam_or_a_spot_cone": 5868,
+  "none_of_these": 0
+ },
+ "the_others_largest_change_levels_max": 24,
+ "the_others_changed_over_8_levels_share_max": 0.0003
+}
+[memcap] peak 1904 MB of 8000 MB
