@@ -137,6 +137,9 @@ def main():
                       'area_on_screen_px': round(float(px_area[v](TR[i])), 3), 'screen_px': '344 x 192' if v == 'plate_camera' else '1280 x 720'}
                      for v, s_ in sorted(behind.items()) for i in sorted(s_) if nf <= i < nf + nt]
     TO = lambda i: nf <= i < nf + nt; AG = lambda i: i >= nf + nt
+    behind_ag = [{'view': v, 'centroid_x_y_z': np.round(cen[i], 2).tolist(), 'area_cm2': round(float(np.linalg.norm(np.cross(TR[i][1] - TR[i][0], TR[i][2] - TR[i][0])) / 2 * 1e4), 2),
+                  'area_on_screen_px': round(float(px_area[v](TR[i])), 3), 'screen_px': '344 x 192' if v == 'plate_camera' else '1280 x 720'}
+                 for v, s_ in sorted(behind.items()) for i in sorted(s_) if AG(i)]
     rep = {'what': __doc__.split('\n    python3')[0].strip(), 'wall': wall, 'fade': brep.get('fade'), 'folded_triangles': nf, 'area_m2': round(float(AREA.sum()), 4),
            'per_triangle_area_cm2_before_after': [[round(float(x_) * 1e4, 2), round(float(y_) * 1e4, 2)] for x_, y_ in zip(a0, a1)],
            'per_triangle_narrowest_width_mm_before_after': [[round(float(x_) * 1e3, 2), round(float(y_) * 1e3, 2)] for x_, y_ in zip(w0, w1)],
@@ -156,6 +159,9 @@ def main():
            'turned_against_their_neighbours': {**against, 'seen_from_any_view': len({i for s in seen.values() for i in s if AG(i)}),
                            'views_that_see_one': {v: len([i for i in s if AG(i)]) for v, s in sorted(seen.items()) if any(AG(i) for i in s)},
                            'seen_from_behind_from_any_view': len({i for s in behind.values() for i in s if AG(i)}),
+                           'views_that_see_one_from_behind': {v: len([i for i in s if AG(i)]) for v, s in sorted(behind.items()) if any(AG(i) for i in s)},
+                           'seen_from_behind_each': behind_ag,
+                           'seen_from_behind_area_on_screen_px_max': max([b['area_on_screen_px'] for b in behind_ag], default=0.0),
                            'centroids_x_y_z': np.round(cen[nf + nt:], 2).tolist()}}
     json.dump(rep, open(dest, 'w'), indent=0); print(json.dumps({k: v for k, v in rep.items() if k not in ('folded_centroids_x_y_z', 'what')})[:3000])
 

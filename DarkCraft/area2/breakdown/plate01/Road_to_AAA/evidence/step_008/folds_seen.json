@@ -547,6 +547,155 @@
 "W27W": 1
 },
 "seen_from_behind_from_any_view": 1,
+"views_that_see_one_from_behind": {
+"U4": 1,
+"W02W": 1,
+"W06W": 1,
+"W11W": 1,
+"W12W": 1,
+"W16W": 1,
+"W17W": 1,
+"W21W": 1,
+"W22W": 1,
+"W23W": 1,
+"W26W": 1,
+"W27W": 1
+},
+"seen_from_behind_each": [
+{
+"view": "U4",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 11.807,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W02W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 5.62,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W06W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 4.871,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W11W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 4.122,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W12W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 2.276,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W16W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 1.966,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W17W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 1.284,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W21W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 2.624,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W22W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 1.656,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W23W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 1.127,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W26W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 1.874,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W27W",
+"centroid_x_y_z": [
+3.45,
+10.56,
+6.33
+],
+"area_cm2": 11.11,
+"area_on_screen_px": 0.97,
+"screen_px": "1280 x 720"
+}
+],
+"seen_from_behind_area_on_screen_px_max": 11.807,
 "centroids_x_y_z": [
 [
 0.56,

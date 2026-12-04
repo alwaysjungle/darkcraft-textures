@@ -52,7 +52,7 @@ def main():
         hb, ha = [], []
         ON = o[None] + D * (T.NEAR / np.maximum(D @ cam['f'], 1e-6))[:, None]   # each ray from the viewer's near plane on
         for d, on in zip(D, ON):
-            h = BB.ray_cast(Vector(on), Vector(d), 500.0); hb.append((KB['names'][KB['piece'][h[2]]], h[0][0], h[0][1], h[0][2], h[3]) if h[0] is not None else ('nothing', np.nan, np.nan, np.nan, np.nan))
+            h = BB.ray_cast(Vector(on), Vector(d), 500.0); hb.append((KB['names'][KB['piece'][h[2]]], h[0][0], h[0][1], h[0][2], h[3] + float(np.linalg.norm(on - o))) if h[0] is not None else ('nothing', np.nan, np.nan, np.nan, np.nan))
             g = BA.ray_cast(Vector(on), Vector(d), 500.0); ha.append(KA['names'][KA['piece'][g[2]]] if g[0] is not None else 'nothing')
             nos.append(BBS.ray_cast(Vector(on), Vector(d), 500.0)[0] is None)
         t = SB.outline_crossing(o, D, O); X = o[None] + np.where(np.isfinite(t), t, 0)[:, None] * D

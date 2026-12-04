@@ -439,6 +439,47 @@
 "plate_camera": 1
 },
 "seen_from_behind_from_any_view": 1,
+"views_that_see_one_from_behind": {
+"W17S": 1,
+"W23S": 1,
+"W27S": 1
+},
+"seen_from_behind_each": [
+{
+"view": "W17S",
+"centroid_x_y_z": [
+15.49,
+2.62,
+6.38
+],
+"area_cm2": 6.48,
+"area_on_screen_px": 0.058,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W23S",
+"centroid_x_y_z": [
+15.49,
+2.62,
+6.38
+],
+"area_cm2": 6.48,
+"area_on_screen_px": 0.023,
+"screen_px": "1280 x 720"
+},
+{
+"view": "W27S",
+"centroid_x_y_z": [
+15.49,
+2.62,
+6.38
+],
+"area_cm2": 6.48,
+"area_on_screen_px": 0.011,
+"screen_px": "1280 x 720"
+}
+],
+"seen_from_behind_area_on_screen_px_max": 0.058,
 "centroids_x_y_z": [
 [
 21.1,
