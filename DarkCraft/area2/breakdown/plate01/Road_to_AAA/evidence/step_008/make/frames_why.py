@@ -5,7 +5,7 @@ what it sees changed piece, or where their light and shadow fall.
 
 For each of the 144 audit views (Road_to_AAA/audit/shots.json, the viewer's camera of plate01_pinhole_trace.py: 1280 x 720), a ray
 goes through the centre of every 4th pixel in x and y (320 x 180 rays) into every GLB of each kit (a mathutils BVH, no Blender
-scene). Reported per view: the share of rays that see P01-W, or P01-ROOF inside the box where the bend moved it (the plan extent
+scene), from the viewer's near plane on (0.05 m along the view axis: the viewer clips anything nearer). Reported per view: the share of rays that see P01-W, or P01-ROOF inside the box where the bend moved it (the plan extent
 of the roof's moved positions, same_shape.json's P01-ROOF moved_plan_extent_m), in either kit (the union), and the share whose first piece differs between the kits; with frames_changed.json's share of
 the frame changed by more than 24 levels, for comparison.
     python3 frames_why.py KIT_BEFORE KIT_AFTER FRAMES_CHANGED.json OUT.json
@@ -15,7 +15,7 @@ import numpy as np
 E = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REPO = os.path.abspath(os.path.join(E, *(['..'] * 7)))
 sys.path.insert(0, os.path.join(REPO, 'DarkCraft', 'area2', 'tools', 'breakdown')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import plate01_pinhole_trace as T
-from strata_in_view import load_kit
+from strata_in_view import load_kit, near_origin
 import bpy   # noqa: F401
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -31,7 +31,7 @@ def see(kit_dir, shots):
         cam = T.camera(s['pos'], s['at']); D = T.rays(cam, xs.ravel(), ys.ravel()); o = Vector(cam['pos'])
         pid = np.full(len(D), -1, np.int16); moved = np.zeros(len(D), bool)
         for i, d in enumerate(D.tolist()):
-            h = bvh.ray_cast(o, Vector(d), 200.0)
+            h = bvh.ray_cast(Vector(near_origin(cam, d)), Vector(d), 200.0)   # from the near plane on
             if h[2] is None: continue
             pid[i] = piece[h[2]]
             moved[i] = pid[i] == s_ or (pid[i] == r_ and BOX[0] <= h[0].x <= BOX[1] and BOX[2] <= h[0].y <= BOX[3])

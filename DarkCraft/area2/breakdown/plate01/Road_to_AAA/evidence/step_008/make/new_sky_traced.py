@@ -2,7 +2,8 @@
 """Road step 8: the background pixels that are new after this step, traced. A new pixel is one that is magenta in a kit-only capture
 of the kit after this step and not in the same view of the kit before (masks_144_before.npz, masks_144_after.npz: the 144 audit views,
 plate01_view_capture.js with MAGENTA=1 KIT_ONLY=1). Each new pixel's ray (the viewer's camera through the pixel's centre:
-plate01_pinhole_trace.camera and .rays) is cast into every GLB of each kit (a mathutils BVH, no Blender scene):
+plate01_pinhole_trace.camera and .rays) is cast into every GLB of each kit (a mathutils BVH, no Blender scene), from the viewer's
+near plane on (0.05 m along the view axis: the viewer clips anything nearer):
 - in the kit before: what it hit there (the piece, the point and the distance): the surface that covered the pixel before;
 - in the kit after: whether it hits anything (the capture's pixels are anti-aliased, so a pixel on a surface's edge can be magenta while
   the ray through its centre hits), and, by make/sky_by_piece.py's own rule, where it leaves the room: the point where it crosses the
@@ -49,10 +50,11 @@ def main():
         if not new.any(): continue
         qy, qx = np.nonzero(new); cam = T.camera(shots[v]['pos'], shots[v]['at']); D = T.rays(cam, qx, qy); o = cam['pos']
         hb, ha = [], []
-        for d in D:
-            h = BB.ray_cast(Vector(o), Vector(d), 500.0); hb.append((KB['names'][KB['piece'][h[2]]], h[0][0], h[0][1], h[0][2], h[3]) if h[0] is not None else ('nothing', np.nan, np.nan, np.nan, np.nan))
-            g = BA.ray_cast(Vector(o), Vector(d), 500.0); ha.append(KA['names'][KA['piece'][g[2]]] if g[0] is not None else 'nothing')
-            nos.append(BBS.ray_cast(Vector(o), Vector(d), 500.0)[0] is None)
+        ON = o[None] + D * (T.NEAR / np.maximum(D @ cam['f'], 1e-6))[:, None]   # each ray from the viewer's near plane on
+        for d, on in zip(D, ON):
+            h = BB.ray_cast(Vector(on), Vector(d), 500.0); hb.append((KB['names'][KB['piece'][h[2]]], h[0][0], h[0][1], h[0][2], h[3]) if h[0] is not None else ('nothing', np.nan, np.nan, np.nan, np.nan))
+            g = BA.ray_cast(Vector(on), Vector(d), 500.0); ha.append(KA['names'][KA['piece'][g[2]]] if g[0] is not None else 'nothing')
+            nos.append(BBS.ray_cast(Vector(on), Vector(d), 500.0)[0] is None)
         t = SB.outline_crossing(o, D, O); X = o[None] + np.where(np.isfinite(t), t, 0)[:, None] * D
         u = SB.under_at(R, X[:, 0], X[:, 1]); below = np.isfinite(t) & (np.isnan(u) | (X[:, 2] < u))
         near = np.argmin(np.hypot(RXY[None, :, 0] - X[:, None, 0], RXY[None, :, 1] - X[:, None, 1]), axis=1)

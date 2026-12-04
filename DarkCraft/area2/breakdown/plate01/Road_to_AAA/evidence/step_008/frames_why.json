@@ -1,5 +1,5 @@
 {
- "what": "Road step 8: why each frame changed. Only P01-W and the roof's west side moved in the GLBs, apart from what same_shape.json\nlists besides (EVIDENCE.md says what that is). So a view's frame can change where it sees P01-W or the moved part of the roof, where\nwhat it sees changed piece, or where their light and shadow fall.\n\nFor each of the 144 audit views (Road_to_AAA/audit/shots.json, the viewer's camera of plate01_pinhole_trace.py: 1280 x 720), a ray\ngoes through the centre of every 4th pixel in x and y (320 x 180 rays) into every GLB of each kit (a mathutils BVH, no Blender\nscene). Reported per view: the share of rays that see P01-W, or P01-ROOF inside the box where the bend moved it (the plan extent\nof the roof's moved positions, same_shape.json's P01-ROOF moved_plan_extent_m), in either kit (the union), and the share whose first piece differs between the kits; with frames_changed.json's share of\nthe frame changed by more than 24 levels, for comparison.",
+ "what": "Road step 8: why each frame changed. Only P01-W and the roof's west side moved in the GLBs, apart from what same_shape.json\nlists besides (EVIDENCE.md says what that is). So a view's frame can change where it sees P01-W or the moved part of the roof, where\nwhat it sees changed piece, or where their light and shadow fall.\n\nFor each of the 144 audit views (Road_to_AAA/audit/shots.json, the viewer's camera of plate01_pinhole_trace.py: 1280 x 720), a ray\ngoes through the centre of every 4th pixel in x and y (320 x 180 rays) into every GLB of each kit (a mathutils BVH, no Blender\nscene), from the viewer's near plane on (0.05 m along the view axis: the viewer clips anything nearer). Reported per view: the share of rays that see P01-W, or P01-ROOF inside the box where the bend moved it (the plan extent\nof the roof's moved positions, same_shape.json's P01-ROOF moved_plan_extent_m), in either kit (the union), and the share whose first piece differs between the kits; with frames_changed.json's share of\nthe frame changed by more than 24 levels, for comparison.",
  "views": {
   "W01N": {
    "share_on_P01-W_or_the_moved_roof": 0.1253,
@@ -83,7 +83,7 @@
   },
   "W05N": {
    "share_on_P01-W_or_the_moved_roof": 0.1633,
-   "share_whose_piece_changed": 0.0341,
+   "share_whose_piece_changed": 0.034,
    "frame_changed_over_24": 0.0161
   },
   "W05E": {
@@ -682,8 +682,8 @@
    "frame_changed_over_24": 0.0
   },
   "P_R1": {
-   "share_on_P01-W_or_the_moved_roof": 0.0,
-   "share_whose_piece_changed": 0.0,
+   "share_on_P01-W_or_the_moved_roof": 0.2064,
+   "share_whose_piece_changed": 0.0388,
    "frame_changed_over_24": 0.0156
   },
   "P_W1": {
@@ -728,6 +728,7 @@
   "C18",
   "C19",
   "C20",
+  "P_R1",
   "P_doll_husk_H2",
   "W02W",
   "W03N",
@@ -758,13 +759,7 @@
   "W25W",
   "W26W"
  ],
- "of_them_not": {
-  "P_R1": {
-   "share_on_P01-W_or_the_moved_roof": 0.0,
-   "share_whose_piece_changed": 0.0,
-   "frame_changed_over_24": 0.0156
-  }
- },
+ "of_them_not": {},
  "views_changed_on_under_0_1_percent_that_see_P01-W_or_the_moved_roof_on_1_percent_or_more": {
   "W18E": {
    "share_on_P01-W_or_the_moved_roof": 0.0102,

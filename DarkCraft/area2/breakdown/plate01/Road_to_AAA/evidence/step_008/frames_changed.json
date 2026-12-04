@@ -1261,6 +1261,17 @@
     720
    ]
   },
+  "P_R1": {
+   "over_8": 0.0809,
+   "over_24": 0.0316,
+   "max": 147,
+   "box_over_24_x0_y0_x1_y1": [
+    0,
+    0,
+    1280,
+    718
+   ]
+  },
   "P_doll_husk_H2": {
    "over_8": 0.0674,
    "over_24": 0.04,
@@ -1843,12 +1854,13 @@
   "views_over_24_on_under_0_1_percent": 98
  },
  "clay_summary": {
-  "views": 54,
+  "views": 55,
   "views_over_24_on_1_percent_or_more": [
    "C17",
    "C18",
    "C19",
    "C20",
+   "P_R1",
    "P_doll_husk_H2",
    "U4",
    "V_out",

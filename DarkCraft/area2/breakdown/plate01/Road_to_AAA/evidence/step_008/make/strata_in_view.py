@@ -4,7 +4,7 @@
 For each view (Road_to_AAA/audit/shots.json: its pos and at, with the viewer's camera of plate01_pinhole_trace.py: 1280 x 720,
 horizontal field of view 97.139 deg), a ray goes through the centre of every 4th pixel in x and y (320 x 180 rays) and finds the
 first triangle it hits among all the kit's GLBs (every primitive at its node transform, in kit space, Z up; a mathutils BVH tree,
-no Blender scene). A ray that hits P01-W on a wall face (a triangle whose normal is within 30 degrees of level) takes that
+no Blender scene), from the viewer's near plane on (0.05 m along the view axis: the viewer clips anything nearer). A ray that hits P01-W on a wall face (a triangle whose normal is within 30 degrees of level) takes that
 triangle's vertical texture stretch: the texture's scale along the face's horizontal over its scale along the face's vertical
 (UV units per metre each way, from the triangle's positions and TEXCOORD_0), as texel_stretch.py measures it per piece: 1 where a
 texel is drawn as tall as it is wide, 2 where it is drawn twice as tall. Reported per view and kit: the rays that hit P01-W, those
@@ -71,11 +71,17 @@ def tri_stretch(P, UV, F):
     return wall, np.where(good, sh / np.where(good, sv, 1.0), np.nan)
 
 
+def near_origin(cam, d):
+    """Where the ray through direction d (unit) crosses the viewer's near plane: the camera's position plus d times NEAR over d's
+    component along the view axis. The viewer clips everything nearer, so a ray is cast from there (as plate01_pinhole_trace counts)."""
+    d = np.asarray(d, float); return cam['pos'] + d * (T.NEAR / max(float(d @ cam['f']), 1e-6))
+
+
 def view_map(bvh, tri_piece, k_piece, wall, st, shot):
     cam = T.camera(shot['pos'], shot['at']); xs, ys = np.meshgrid(np.arange(0, T.W, STEP), np.arange(0, T.H, STEP)); D = T.rays(cam, xs.ravel(), ys.ravel())
     o = Vector(cam['pos']); out = np.full(xs.size, np.nan); on = np.zeros(xs.size, bool); onw = np.zeros(xs.size, bool); pid = np.full(xs.size, -1, np.int16)
     for i, d in enumerate(D):
-        hit = bvh.ray_cast(o, Vector(d), 200.0)
+        hit = bvh.ray_cast(Vector(near_origin(cam, d)), Vector(d), 200.0)   # from the near plane on
         if hit[2] is None: continue
         pid[i] = tri_piece[hit[2]]
         if pid[i] != k_piece: continue

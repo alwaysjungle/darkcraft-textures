@@ -1,5 +1,5 @@
 {
- "what": "Road step 8: which of the 144 audit views look at P01-W, so the clay captures and the picture sheets take those views.\n\nFor each view (Road_to_AAA/audit/shots.json, the viewer's camera of plate01_pinhole_trace.py: 1280 x 720), a ray goes through the\ncentre of every 8th pixel in x and y (160 x 90 rays) into every GLB of each kit (a mathutils BVH, no Blender scene; strata_in_view.py's\nload_kit). A view is taken when at least 1% of its rays see P01-W first, in the kit before or the kit after. Reported per view: the\nshare of rays on P01-W in each kit; and the list of views taken, ordered by the larger share.",
+ "what": "Road step 8: which of the 144 audit views look at P01-W, so the clay captures and the picture sheets take those views.\n\nFor each view (Road_to_AAA/audit/shots.json, the viewer's camera of plate01_pinhole_trace.py: 1280 x 720), a ray goes through the\ncentre of every 8th pixel in x and y (160 x 90 rays) into every GLB of each kit (a mathutils BVH, no Blender scene; strata_in_view.py's\nload_kit). A view is taken when at least 1% of its rays see P01-W first, in the kit before or the kit after. Reported per view: the\nshare of rays on P01-W in each kit; and the list of views taken, ordered by the larger share.\nEach ray starts at the viewer's near plane (plate01_pinhole_trace.NEAR, 0.05 m along the view axis), as the viewer draws and the\ntrace counts: a surface nearer than that is clipped. (P_R1's camera is 8 mm from a prop, which the viewer clips.)",
  "min_share": 0.01,
  "views_taken": [
   "W13W",
@@ -25,6 +25,7 @@
   "W09N",
   "W25W",
   "C17",
+  "P_R1",
   "W26W",
   "W06W",
   "W11W",
@@ -599,8 +600,8 @@
    "after": 0.0
   },
   "P_R1": {
-   "before": 0.0,
-   "after": 0.0
+   "before": 0.204,
+   "after": 0.1667
   },
   "P_W1": {
    "before": 0.0,

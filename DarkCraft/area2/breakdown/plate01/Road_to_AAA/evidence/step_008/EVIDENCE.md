@@ -197,10 +197,10 @@
 - It counts a gap where that underside is more than 0.15 m above the wall top.
 
 **Why it reads 9.75 m along P01-W after (5.25 m before).** It has 40 samples along P01-W in both kits (`leaks_*.json` `rim.samples`); 21 read a gap before, and 39 after:
-- **Before: 21 samples (5.25 m), at y 7.98-11.0 (17) and y 14.95-15.44 (4).** There the plan line runs in front of P01-W's face, round the two bulges (to x 4.35 at y 10.2, and to x 3.31 at y 15.2), and the highest top within 0.6 m of it is one of P01-W's ledges: 2.54-6.10 m before, 1.81-4.35 m after. The roof over the line there is the room's ceiling, 6.26-7.06 m before and 6.12-7.00 m after. These 21 samples read a gap in both kits. ⟪P:rim_face⟫
+- **Before: 21 samples (5.25 m), at y 7.98-11.0 (17) and y 14.95-15.44 (4).** There the plan line runs in front of P01-W's face, round the two bulges (to x 4.35 at y 10.2, and to x 3.31 at y 15.2), and the highest top within 0.6 m of it is one of P01-W's ledges: 2.54-6.10 m before, 1.81-4.35 m after. The roof over the line there is the room's ceiling, 6.26-7.06 m before and 6.12-7.00 m after. These 21 samples read a gap in both kits. Behind those ledges the wall goes up to its face's top, 5.36-5.41 m after (7.51-7.59 m before), and the roof comes down onto that top in every column of the dense seal test from y 8.1 to 15.65 (below).
 - **After, 18 more: 15 at y 11.16-14.75, and 3 at y 15.58-15.89.**
-  - **At y 11.16-14.75 the line is at x 2.73-3.19,** and the highest top within 0.6 m of it is the face's top, 5.02-5.40 m. The roof's underside on the line, or 0.5 m inside it, is 5.48-6.01 m: gaps of 0.14-0.97 m (15 of the 16 samples over 0.15 m). Before, the stretched wall's top (7.04-7.58 m) stood above the flat roof's underside there (6.32-6.78 m), so none of them had a gap. ⟪P:rim_s⟫
-  - **At y 15.58-15.89,** where the reach droop and the north fade meet, the top is P01-W's (4.82-5.07 m) and the roof on the line 5.65-6.16 m. Before, the stretched top (6.76-7.10 m) met it. ⟪P:rim_n⟫
+  - **At y 11.16-14.75 the line is at x 2.73-3.19,** and the highest top within 0.6 m of it is the face's top, 5.02-5.40 m. The roof's underside on the line, or 0.5 m inside it, is 5.48-6.01 m: gaps of 0.14-0.97 m (15 of the 16 samples over 0.15 m). Before, the stretched wall's top (7.04-7.58 m) stood above the flat roof's underside there (6.32-6.78 m), so none of them had a gap. The measure samples the roof on the plan line and 0.5 m in front of it. The roof meets the wall 0.12-0.45 m behind the line, at x 2.28-2.86, where the face's top is (x 2.14-2.76), and comes down 1.32-1.59 m below that top: between the line and the face the S is still coming down (the dense seal test, below).
+  - **At y 15.58-15.89,** where the reach droop and the north fade meet, the top is P01-W's (4.82-5.07 m) and the roof on the line 5.65-6.16 m. Before, the stretched top (6.76-7.10 m) met it. P01-W's top above 3 m ends at y 15.73. Here the plan line runs 0.84-0.91 m in front of the face's top, past the 0.6 m the measure looks behind the line, so it takes a point on the face's slope (4.82-5.07 m) for the wall's top; the face's top is 5.36 m. The dense seal test finds the roof down 0.52-0.54 m below that top at y 15.6 and 15.65. North of y 15.7 is the seam slot (below).
 - **The other pieces** (the 306 samples round the whole outline; 248 are identical in both kits):
   - **P01-SW reads 14.0 → 13.75 m**, one sample fewer: at (2.75, 7.49) the roof's underside came down 0.13 m (6.94 → 6.81 m), to within 0.15 m of P01-SW's top there (6.79 m). Its other 6 samples that changed, at y 6.24-7.74, have the roof 0.02-0.15 m lower and read as before. This is the bend's south fade over P01-SW (step 12).
   - **P01-NW reads 4.25 m in both.** Its 9 samples at y 16.1-17.85 have the roof 0.12-1.15 m lower, most at the south end (the north fade, 6.78 → 5.63 m at y 16.1). All 9 read a gap in both kits: P01-NW's top there is 3.71-5.93 m.
@@ -209,7 +209,37 @@
 
 **The question it stands for is answered directly by `make/west_rim_seal.py`** (`west_rim_seal.json`). Can anything get out between P01-W's top and the roof?
 
-⟪P:west_rim_seal⟫
+It has two parts (`make/west_rim_seal.py`; its docstring gives each in full).
+
+- **Ray fans.** For every 0.05 m of plan y from 5.3 to 18.7 m, rays go west in the vertical plane, at every 0.25° from −10° to +85°. That covers the south fade over P01-SW, P01-W's span and the north fade over P01-NW. The rays start from up to 12 origins in the room in front of the wall: 0.75-5.25 m from the plan line, at z 1.6, 3.0 and 4.5 m. An origin is used only where it stands in open air. Each column is counted once, in the span when it is in it (its two ends included), else in the fade that holds it.
+
+  | | Before | After |
+  |---|---|---|
+  | Origins used (skipped: not in open air) | 3,190 (38) | 3,183 (45) |
+  | Rays cast | 1,215,390 | 1,212,723 |
+  | Rays out | 32,386 | **6,865** |
+  | of them in the span, y 8.3-15.7 (149 columns) | 1,441, all at y 15.7 | **701, all at y 15.7** |
+  | in the south fade, y 5.3-8.25 (60 columns) | 0 | **0** |
+  | in the north fade, y 15.75-18.7 (60 columns) | 30,945, at y 15.75-17.75 | **6,164**, at y 15.75-16.65 |
+
+  - **Over the span, y 8.3-15.65, no ray gets out, before or after.**
+  - **Every ray out is at y 15.7 or north of it**: over P01-W's north end, whose top falls there (to 4.16 m at y 15.7, 5.84 m before), and on over P01-NW. This is the west slot at the P01-W | P01-NW seam, under the roof's notched edge: the same opening as the level rays (C3) and the west background (C4). Steps 10 and 30 own it. The bend's north fade cut the rays out there by 79%, and they now end at y 16.65 (17.75 before).
+  - **The skipped origins**, 38 → 45:
+    - 33 are the same in both kits: at x 9.40-9.60, y 10.0-10.5, at all three heights, 5.25 m in front of the south bulge. No surface stands over them: they are under the edge of the roof's sky hole.
+    - 12 are skipped only after (y 11.4-11.95) and 5 only before (y 12.0-12.2), all at z 1.6, 0.75 m in front of the line. The ledges at the face's foot came down with the wall. At y 11.6 a ledge that stood at 1.99-2.71 m, over the origin, now spans 1.42-1.93 m, around it. At y 12.1 a ledge's top came down from 1.81 to 1.29 m, under it.
+- **The roof over the wall's top, column by column.** The test steps every 0.05 m of y along P01-W's top above 3 m (156 columns, y 7.95-15.7), and every 0.02 m of x from 10 m down to 0. At each point it finds the wall's top and the lowest roof surface above 0.5 m.
+
+  | | Before | After |
+  |---|---|---|
+  | Columns where the roof reaches the wall's top | 152 of 156 | **152 of 156** |
+  | Over them: overlap min/p50/max (m) | 0.81/0.86/0.92 | 0.46/**1.40**/1.61 |
+  | the wall's top (m) | 7.51-7.59 | 5.36-5.41 |
+  | where the roof first reaches it, in front of the face's top (toward the room), min/p50/max (m) | 0.00/0.25/0.66 | −0.10/0.08/0.40 |
+  | the same, behind the plan line, min/p50/max (m) | −0.11/0.39/1.66 | 0.12/0.45/1.69 |
+
+  - **The 4 columns where it does not, in both kits:** y 7.95-8.05, south of the span, where P01-W's top falls away (1.72-4.57 m after, 2.41-6.41 m before) under the bend's south fade over P01-SW (step 12); and y 15.7, P01-W's last column, where its top falls to 4.16 m and the roof stays 2.13 m above it (5.84 m and 2.96 m before): the seam slot above.
+  - **Over the span the roof meets the wall where its face's top is:** from 0.1 m behind it to 0.4 m in front, and 0.12 m or more behind the plan line. Before, the flat roof met the stretched wall up to 0.66 m in front of its face's top, and in places 0.11 m in front of the line.
+  - **The lowest overlaps after are at y 15.1-15.65** (0.46-0.67 m), under the notch, where the reach droop brings the rim down. Over the rest of the span, y 8.1-15.05, the roof goes 0.75-1.61 m below the wall's top.
 
 #### C2c. The back of P01-W's top (`wall_top_cover.json`, `roof_reach.json`, `roof_reach.png`, `sections.png`)
 
@@ -277,9 +307,16 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
   | P01-SW | 4 → 4 | 0 → 0 |
   | P01-S, P01-N | none (0) → none (0) | 0 → 0 |
 
-⟪P:c3_same⟫
+**The same points in both kits** (`leaks_same_origins.json`, `make/leaks_same_origins.py`).
 
-**Level rays** (not in this step's acceptance; the plan's "slot at 4.5-5 m", step 30): **232 → 54**, all still through the west slot (P01-NW 30, P01-W 24). ⟪P:c3_level⟫
+- **The points.** Both kits have the same 116 walkable points; no point was added or lost. From them, the rays give each kit's own leak test figures: 297 upward out and 232 level in the kit before, **261** and **54** in the kit after.
+- **The changed upward rays.** 36 upward rays from the same points no longer get out, and none gets out only after. They are the falls in the table: P01-NW 25 and P01-W 11. They crossed the room's outline at x 2.35-3.21, y 14.99-17.52: at the P01-W | P01-NW seam and over P01-NW's south end, under the roof's notched edge, where the reach droop and the north fade lowered the roof.
+- The ground under the points moved by at most 0.17 m, at (3.0, 13.5), on P01-W's lowest ledge by the plan line (0.58 → 0.42 m). No point's ground crossed the test's 0.7 m.
+
+**Level rays** (not in this step's acceptance; the plan's "slot at 4.5-5 m", step 30): **232 → 54**, all still through the west slot (P01-NW 30, P01-W 24). From the same points, 180 level rays no longer get out, and 2 get out only after.
+- Both start 4.53 m up: from (4.5, 16.5) at 192°, crossing the outline at (2.35, 16.04), and from (18.0, 10.5) at 162°, crossing it at (3.21, 15.31).
+- Both graze P01-W's north end. In the kit before they hit it 4.53 m up, at (0.55, 15.66) and (2.1-2.3, 15.6-15.66). Rays 0.05-0.1° further from it get out in both kits (a bundle of ±0.2° and ±2 cm around each ray, cast in both kits by numpy).
+- So these two are rays at the slot's south edge, P01-W's north end, which came down with the wall: the slot is narrower, and its edge moved.
 
 **Maps:** `leaks_over_map_before.png` and `leaks_over_map_after.png`.
 

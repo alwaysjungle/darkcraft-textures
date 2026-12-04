@@ -4,7 +4,8 @@ as a see-through sliver. The bend is re-run on the kit before (plate01_roof_bend
 triangles are found and matched in the kit after by their corners, and each is tested from every audit view (the 144 of shots.json)
 and from the plate camera (the viewer's four overview presets are seen in the captures): 7 points on it (the centroid, and the
 corners and edge midpoints pulled 15% toward it); a point is seen when it is in the frame and the first surface of the kit after
-along the ray from the camera to it is within 3 mm of it. Each folded triangle's area and its narrowest width (twice its area over
+along the ray from the camera to it, from the viewer's near plane on (0.05 m along the view axis, which the viewer clips; the
+plate camera's ray from the camera itself), is within 3 mm of it. Each folded triangle's area and its narrowest width (twice its area over
 its longest edge), before and after, say whether it is a sliver.
 The same test is run on the bend's turned-over triangles (plate01_roof_bend.measure's 'triangles_turned_over': moved, with the normal
 after against the normal before). The S turns the surface down through 80 degrees, so a facet that already leaned more than 10 degrees
@@ -97,13 +98,14 @@ def main():
     S = np.concatenate([cen[:, None], 0.85 * np.einsum('kc,ncd->nkd', k, TR) + 0.15 * cen[:, None]], 1)   # n x 7 x 3
     shots = json.load(open(os.path.join(AUD, 'shots.json')))
     seen = {}; behind = {}; pts_in_frame = 0; pts_cast = 0
-    def test(name, o, inframe):
+    def test(name, o, inframe, f=None):   # f: the view axis; the ray then starts at the viewer's near plane (T.NEAR along f)
         nonlocal pts_in_frame, pts_cast
         for i in range(n):
             for q in S[i]:
                 if not inframe(q): continue
-                pts_in_frame += 1; v = q - o; L = float(np.linalg.norm(v)); h = B.ray_cast(Vector(o), Vector(v / L), L + 0.01); pts_cast += 1
-                if h[0] is not None and h[3] >= L - 0.003:
+                pts_in_frame += 1; v = q - o; L = float(np.linalg.norm(v)); u = v / L; s0 = T.NEAR / max(float(u @ f), 1e-6) if f is not None else 0.0
+                h = B.ray_cast(Vector(o + u * s0), Vector(u), L - s0 + 0.01); pts_cast += 1
+                if h[0] is not None and h[3] >= L - s0 - 0.003:
                     seen.setdefault(name, set()).add(i)
                     if float(np.dot(NRM[i], o - q)) <= 0: behind.setdefault(name, set()).add(i)
     px_area = {}   # view -> function giving a triangle's area on screen, in pixels
@@ -114,7 +116,7 @@ def main():
         def area(t3, cam=cam):
             sx, sy, _ = T.screen(cam, t3); return 0.5 * abs((sx[1] - sx[0]) * (sy[2] - sy[0]) - (sx[2] - sx[0]) * (sy[1] - sy[0]))
         px_area[s['id']] = area
-        test(s['id'], o, inf)
+        test(s['id'], o, inf, np.asarray(cam['f'], float))
     spec = importlib.util.spec_from_file_location('cam', os.path.join(BD, 'cam.py') if os.path.exists(os.path.join(BD, 'cam.py')) else os.path.join(REPO, 'DarkCraft', 'area2', 'tools', 'cam.py'))
     CAM = importlib.util.module_from_spec(spec); spec.loader.exec_module(CAM)
     MC = json.load(open(os.path.join(REPO, 'DarkCraft/area2/breakdown/plate01/Build/Source/data/matched_camera.json'))); bp = CAM.blender_params(MC)

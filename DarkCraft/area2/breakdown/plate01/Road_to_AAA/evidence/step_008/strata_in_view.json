@@ -1,11 +1,11 @@
 {
- "what": "Road step 8: how stretched P01-W's texture is where the camera sees it, view by view, before and after.\n\nFor each view (Road_to_AAA/audit/shots.json: its pos and at, with the viewer's camera of plate01_pinhole_trace.py: 1280 x 720,\nhorizontal field of view 97.139 deg), a ray goes through the centre of every 4th pixel in x and y (320 x 180 rays) and finds the\nfirst triangle it hits among all the kit's GLBs (every primitive at its node transform, in kit space, Z up; a mathutils BVH tree,\nno Blender scene). A ray that hits P01-W on a wall face (a triangle whose normal is within 30 degrees of level) takes that\ntriangle's vertical texture stretch: the texture's scale along the face's horizontal over its scale along the face's vertical\n(UV units per metre each way, from the triangle's positions and TEXCOORD_0), as texel_stretch.py measures it per piece: 1 where a\ntexel is drawn as tall as it is wide, 2 where it is drawn twice as tall. Reported per view and kit: the rays that hit P01-W, those\non its wall faces, and the stretch over them (p25, p50, p75: per ray, so each surface counts by how much of the frame it fills),\nagainst the source model's own (texel_stretch.py on tripo_in's GLB: area-weighted median 0.965). Writes a sheet per view: the\nviewer's colour capture of that view (before | after) with every P01-W wall pixel tinted by its stretch (blue under 1.1, green\n1.1-1.4, yellow 1.4-1.7, red over 1.7), and a JSON of the numbers.\nThe same rays also give, per view, which piece each one sees first, before and after: the share of the rays on each piece, and\nevery change of piece between the kits (for instance P01-W -> P01-ROOF where the roof's bent rim now fills what was the top of the\nwall). pieces_changed.jpg shows, for the views where at least 0.5% of the rays changed piece, the after frame with those rays\nmarked by the piece they see now (P01-ROOF blue, P01-W red, P01-NW orange, P01-SW yellow, anything else white), at half size.",
+ "what": "Road step 8: how stretched P01-W's texture is where the camera sees it, view by view, before and after.\n\nFor each view (Road_to_AAA/audit/shots.json: its pos and at, with the viewer's camera of plate01_pinhole_trace.py: 1280 x 720,\nhorizontal field of view 97.139 deg), a ray goes through the centre of every 4th pixel in x and y (320 x 180 rays) and finds the\nfirst triangle it hits among all the kit's GLBs (every primitive at its node transform, in kit space, Z up; a mathutils BVH tree,\nno Blender scene), from the viewer's near plane on (0.05 m along the view axis: the viewer clips anything nearer). A ray that hits P01-W on a wall face (a triangle whose normal is within 30 degrees of level) takes that\ntriangle's vertical texture stretch: the texture's scale along the face's horizontal over its scale along the face's vertical\n(UV units per metre each way, from the triangle's positions and TEXCOORD_0), as texel_stretch.py measures it per piece: 1 where a\ntexel is drawn as tall as it is wide, 2 where it is drawn twice as tall. Reported per view and kit: the rays that hit P01-W, those\non its wall faces, and the stretch over them (p25, p50, p75: per ray, so each surface counts by how much of the frame it fills),\nagainst the source model's own (texel_stretch.py on tripo_in's GLB: area-weighted median 0.965). Writes a sheet per view: the\nviewer's colour capture of that view (before | after) with every P01-W wall pixel tinted by its stretch (blue under 1.1, green\n1.1-1.4, yellow 1.4-1.7, red over 1.7), and a JSON of the numbers.\nThe same rays also give, per view, which piece each one sees first, before and after: the share of the rays on each piece, and\nevery change of piece between the kits (for instance P01-W -> P01-ROOF where the roof's bent rim now fills what was the top of the\nwall). pieces_changed.jpg shows, for the views where at least 0.5% of the rays changed piece, the after frame with those rays\nmarked by the piece they see now (P01-ROOF blue, P01-W red, P01-NW orange, P01-SW yellow, anything else white), at half size.",
  "views": {
   "W13W": {
    "before": {
     "rays": 57600,
     "rays_on_P01-W": 57600,
-    "rays_on_its_wall_faces": 42858,
+    "rays_on_its_wall_faces": 42857,
     "vertical_stretch_p25_p50_p75": [
      1.531,
      1.64,
@@ -296,7 +296,7 @@
    "after": {
     "rays": 57600,
     "rays_on_P01-W": 31843,
-    "rays_on_its_wall_faces": 16422,
+    "rays_on_its_wall_faces": 16423,
     "vertical_stretch_p25_p50_p75": [
      0.899,
      1.182,
@@ -1188,6 +1188,62 @@
     }
    }
   },
+  "P_R1": {
+   "before": {
+    "rays": 57600,
+    "rays_on_P01-W": 11662,
+    "rays_on_its_wall_faces": 7555,
+    "vertical_stretch_p25_p50_p75": [
+     1.423,
+     1.636,
+     1.881
+    ],
+    "share_over_1_4": 0.773,
+    "share_over_1_7": 0.423,
+    "share_of_rays_by_piece": {
+     "P01-DRESSING": 0.0481,
+     "P01-FLOOR": 0.164,
+     "P01-NW": 0.0017,
+     "P01-ROOF": 0.3005,
+     "P01-S": 0.1496,
+     "P01-SW": 0.1336,
+     "P01-W": 0.2025
+    }
+   },
+   "after": {
+    "rays": 57600,
+    "rays_on_P01-W": 9558,
+    "rays_on_its_wall_faces": 5220,
+    "vertical_stretch_p25_p50_p75": [
+     1.046,
+     1.202,
+     1.38
+    ],
+    "share_over_1_4": 0.227,
+    "share_over_1_7": 0.061,
+    "share_of_rays_by_piece": {
+     "P01-DRESSING": 0.0481,
+     "P01-FLOOR": 0.1701,
+     "P01-NW": 0.0021,
+     "P01-ROOF": 0.3311,
+     "P01-S": 0.1496,
+     "P01-SW": 0.1331,
+     "P01-W": 0.1659
+    }
+   },
+   "rays_that_see_another_piece": {
+    "rays": 2236,
+    "share": 0.0388,
+    "from_to": {
+     "P01-W -> P01-ROOF": 1725,
+     "P01-W -> P01-FLOOR": 347,
+     "P01-W -> P01-SW": 56,
+     "P01-SW -> P01-W": 47,
+     "P01-SW -> P01-ROOF": 38,
+     "P01-W -> P01-NW": 23
+    }
+   }
+  },
   "W26W": {
    "before": {
     "rays": 57600,
@@ -1629,7 +1685,7 @@
    },
    "after": {
     "rays": 57600,
-    "rays_on_P01-W": 6151,
+    "rays_on_P01-W": 6152,
     "rays_on_its_wall_faces": 4134,
     "vertical_stretch_p25_p50_p75": [
      1.043,
@@ -1653,11 +1709,11 @@
     }
    },
    "rays_that_see_another_piece": {
-    "rays": 1962,
-    "share": 0.0341,
+    "rays": 1961,
+    "share": 0.034,
     "from_to": {
      "P01-W -> P01-ROOF": 952,
-     "P01-W -> P01-FLOOR": 457,
+     "P01-W -> P01-FLOOR": 456,
      "P01-NW -> P01-ROOF": 309,
      "P01-W -> P01-NW": 174,
      "P01-NW -> P01-W": 64,
@@ -2690,7 +2746,7 @@
   "W18E": {
    "before": {
     "rays": 57600,
-    "rays_on_P01-W": 587,
+    "rays_on_P01-W": 588,
     "rays_on_its_wall_faces": 34,
     "vertical_stretch_p25_p50_p75": [
      1.477,
@@ -2704,7 +2760,7 @@
      "P01-C": 0.0196,
      "P01-DRESSING": 0.0165,
      "P01-E": 0.0646,
-     "P01-FLOOR": 0.2704,
+     "P01-FLOOR": 0.2703,
      "P01-N": 0.0568,
      "P01-NE": 0.0585,
      "P01-NW": 0.2045,
@@ -2743,10 +2799,10 @@
     }
    },
    "rays_that_see_another_piece": {
-    "rays": 217,
+    "rays": 218,
     "share": 0.0038,
     "from_to": {
-     "P01-W -> P01-FLOOR": 217
+     "P01-W -> P01-FLOOR": 218
     }
    }
   },
