@@ -1,0 +1,6 @@
+== before: python3 make/texel_stretch.py KB P01-NE DarkCraft/area2/breakdown/plate01/Map_Pieces/tripo_in/tripo_convert_93c4a39c-de0e-4d89-b5f3-5216abf2b4df.glb
+{"piece": "P01-NE", "scale_xyz": [9.735, 8.924, 14.545], "kit": {"wall_faces": 60638, "wall_area_m2": 311.69, "vertical_stretch_area_weighted_p25_p50_p75": [1.345, 1.497, 1.642]}, "source": {"wall_faces": 51526, "wall_area_m2": 2.1, "vertical_stretch_area_weighted_p25_p50_p75": [0.896, 0.978, 1.056]}, "source_glb": "DarkCraft/area2/breakdown/plate01/Map_Pieces/tripo_in/tripo_convert_93c4a39c-de0e-4d89-b5f3-5216abf2b4df.glb", "kit_over_source_p50": 1.531}
+[memcap] peak 1 MB of 6000 MB
+== after: python3 make/texel_stretch.py KA P01-NE
+{"piece": "P01-NE", "scale_xyz": [9.735, 8.924, 11.184], "kit": {"wall_faces": 55061, "wall_area_m2": 227.89, "vertical_stretch_area_weighted_p25_p50_p75": [1.054, 1.162, 1.27]}, "source": {"wall_faces": 51526, "wall_area_m2": 2.1, "vertical_stretch_area_weighted_p25_p50_p75": [0.896, 0.978, 1.056]}, "source_glb": "DarkCraft/area2/breakdown/plate01/Map_Pieces/tripo_in/tripo_convert_93c4a39c-de0e-4d89-b5f3-5216abf2b4df.glb", "kit_over_source_p50": 1.188}
+[memcap] peak 3 MB of 6000 MB

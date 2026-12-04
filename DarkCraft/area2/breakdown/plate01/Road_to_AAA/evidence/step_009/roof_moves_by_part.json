@@ -1,5 +1,5 @@
 {
- "what": "Road step 9: where the roof moved, by part: the ceiling players see (the underside over the room) and the roof's hidden top.\n\nThe draw (rule 8, plate01_roof_draw.py) pulls the roof's rim east over P01-NE and down onto its top, and the rest of the roof follows\nas rigidly as it can. Held are the roof west of x 4 or south of y 8, and within 0.45 m of the sky hole's opening. Nothing holds the\nrest in plan; the weak spring holds only the height of the ceiling's vertices. So where the roof is free, it slides east in plan\nrather than stretching. This measures that per triangle of P01-ROOF, between the two kits' GLBs (kit space; the triangles are the same\nand in the same file order in both, same_shape.json). A triangle's place is its centroid before the step. Its facing is its normal\nbefore: down (normal z below -0.3, the underside), up (above 0.3, the top), or steep (between). Its distance in from the plan wall\nline is the signed distance of its centroid before from the plan's outline (plate01_map_pieces.O; + inside).\n\n- by_part: per class of place and facing, the triangles and their area, how many moved more than 1 cm, the length of the centroid's\n  move (p50/p95/max), and the median and p5/p95 of its x and z moves.\n- ceiling_inside_the_outline_by_2_m_cell: the underside inside the outline (facing down, in from the line > 0), per 2 m cell of the\n  plan (by centroid before): the triangles, and the median x, y and z moves of their centroids.\n- ceiling_edges_inside_the_outline: every edge of those triangles, its length after over before (p1/p50/p99/max), how many are\n  stretched over 1.2 and 1.3, and where those over 1.3 are (their midpoints before, x and y extent, and in from the line).",
+ "what": "Road step 9: where the roof moved, by part: the ceiling players see (the underside over the room) and the roof's hidden top.\n\nThe draw (rule 8, plate01_roof_draw.py) pulls the roof's rim east over P01-NE and down onto its top, and the rest of the roof follows\nas rigidly as it can. Held are the roof west of x 4 or south of y 8, and within 0.45 m of the sky hole's opening. Nothing holds the\nrest in plan; the weak spring holds only the height of the ceiling's vertices. So where the roof is free, it slides east in plan\nrather than stretching. This measures that per triangle of P01-ROOF, between the two kits' GLBs (kit space; the triangles are the same\nand in the same file order in both, same_shape.json). A triangle's place is its centroid before the step. Its facing is its normal\nbefore: down (normal z below -0.3, the underside), up (above 0.3, the top), or steep (between). Its distance in from the plan wall\nline is the signed distance of its centroid before from the plan's outline (plate01_map_pieces.O; + inside).\n\n- by_part: per class of place and facing, the triangles and their area, how many moved more than 1 cm, the length of the centroid's\n  move (p50/p95/max), and the median and p5/p95 of its x and z moves.\n- ceiling_inside_the_outline_by_2_m_cell: the underside inside the outline (facing down, in from the line > 0), per 2 m cell of the\n  plan (by centroid before): the triangles, and the median x, y and z moves of their centroids.\n- ceiling_edges_inside_the_outline: every edge of those triangles, its length after over before (p1/p50/p99/max), how many are\n  stretched over 1.2 and 1.3, and where those over 1.3 are (their midpoints before, x and y extent, and in from the line).\n- ceiling_triangles_inside_the_outline_by_their_most_stretched_edge: the same triangles, each by its edge stretched the most (length\n  after over before); for 1.3, 1.5 and 2.0: how many have an edge stretched over it, their area before and after, where their\n  centroids are before (x, y and z extent, in from the line, distance in plan from kit.json's sky-hole centre), and how many lie at\n  x 17 m or more (each one over 2.0 is listed); and the most any triangle west of x 17 is stretched.",
  "triangles": 94662,
  "by_part": {
   "ceiling_inside_the_outline_1_5_m_or_more_in": {
@@ -868,5 +868,120 @@
    0.005,
    6.19
   ]
+ },
+ "ceiling_triangles_inside_the_outline_by_their_most_stretched_edge": {
+  "over_1.3": {
+   "triangles": 236,
+   "area_m2_before_after": [
+    2.57,
+    3.423
+   ],
+   "of_them_at_x_17_m_or_more": 217,
+   "centroids_before_extent_m": {
+    "x": [
+     9.53,
+     20.33
+    ],
+    "y": [
+     13.29,
+     20.44
+    ],
+    "z": [
+     6.33,
+     7.52
+    ]
+   },
+   "in_from_the_plan_wall_line_m_min_max": [
+    0.01,
+    6.19
+   ],
+   "from_the_sky_hole_centre_m_min_max": [
+    3.39,
+    11.06
+   ]
+  },
+  "over_1.5": {
+   "triangles": 21,
+   "area_m2_before_after": [
+    0.082,
+    0.148
+   ],
+   "of_them_at_x_17_m_or_more": 21,
+   "centroids_before_extent_m": {
+    "x": [
+     17.81,
+     19.87
+    ],
+    "y": [
+     14.56,
+     18.76
+    ],
+    "z": [
+     6.34,
+     6.53
+    ]
+   },
+   "in_from_the_plan_wall_line_m_min_max": [
+    0.04,
+    1.26
+   ],
+   "from_the_sky_hole_centre_m_min_max": [
+    7.21,
+    10.8
+   ]
+  },
+  "over_2.0": {
+   "triangles": 2,
+   "area_m2_before_after": [
+    0.002,
+    0.01
+   ],
+   "of_them_at_x_17_m_or_more": 2,
+   "centroids_before_extent_m": {
+    "x": [
+     18.38,
+     18.46
+    ],
+    "y": [
+     16.85,
+     16.92
+    ],
+    "z": [
+     6.35,
+     6.35
+    ]
+   },
+   "in_from_the_plan_wall_line_m_min_max": [
+    1.09,
+    1.13
+   ],
+   "from_the_sky_hole_centre_m_min_max": [
+    8.43,
+    8.54
+   ],
+   "each_stretch_area_cm2_before_after_centroid_before_m": [
+    [
+     2.35,
+     13.3,
+     57.8,
+     [
+      18.46,
+      16.92,
+      6.35
+     ]
+    ],
+    [
+     2.35,
+     10.7,
+     46.4,
+     [
+      18.38,
+      16.85,
+      6.35
+     ]
+    ]
+   ]
+  },
+  "most_stretched_edge_west_of_x_17": 1.474
  }
 }

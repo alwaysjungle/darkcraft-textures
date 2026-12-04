@@ -162,6 +162,7 @@
  }
 }
 {"edges": 79692, "length_after_over_before_p1_p50_p99_max": [0.94, 1.0, 1.214, 2.35], "over_1_2": 930, "over_1_3": 265, "over_1_3_at_x_m": [9.553, 20.253], "over_1_3_at_y_m": [13.343, 20.402], "over_1_3_in_from_the_plan_wall_line_m_min_max": [0.005, 6.19]}
+{"over_1.3": {"triangles": 236, "area_m2_before_after": [2.57, 3.423], "of_them_at_x_17_m_or_more": 217, "centroids_before_extent_m": {"x": [9.53, 20.33], "y": [13.29, 20.44], "z": [6.33, 7.52]}, "in_from_the_plan_wall_line_m_min_max": [0.01, 6.19], "from_the_sky_hole_centre_m_min_max": [3.39, 11.06]}, "over_1.5": {"triangles": 21, "area_m2_before_after": [0.082, 0.148], "of_them_at_x_17_m_or_more": 21, "centroids_before_extent_m": {"x": [17.81, 19.87], "y": [14.56, 18.76], "z": [6.34, 6.53]}, "in_from_the_plan_wall_line_m_min_max": [0.04, 1.26], "from_the_sky_hole_centre_m_min_max": [7.21, 10.8]}, "over_2.0": {"triangles": 2, "area_m2_before_after": [0.002, 0.01], "of_them_at_x_17_m_or_more": 2, "centroids_before_extent_m": {"x": [18.38, 18.46], "y": [16.85, 16.92], "z": [6.35, 6.35]}, "in_from_the_plan_wall_line_m_min_max": [1.09, 1.13], "from_the_sky_hole_centre_m_min_max": [8.43, 8.54], "each_stretch_area_cm2_before_after_centroid_before_m": [[2.35, 13.3, 57.8, [18.46, 16.92, 6.35]], [2.35, 10.7, 46.4, [18.38, 16.85, 6.35]]]}, "most_stretched_edge_west_of_x_17": 1.474}
 ceiling inside the outline: median x move per 2 m cell (rows y, top = north)
            0     2     4     6     8    10    12    14    16    18    20    22
 y 24     .     .     .     .     .     .     .     .     .     .     .     . 
@@ -192,4 +193,4 @@ y  6     .   0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00    .     .
 y  4     .   0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00  0.00    .     . 
 y  2     .   0.00  0.00    .     .   0.00  0.00    .     .     .     .     . 
 y  0     .     .     .     .     .     .     .     .     .     .     .     . 
-[memcap] peak 126 MB of 3000 MB
+[memcap] peak 125 MB of 3000 MB

@@ -15,6 +15,10 @@ line is the signed distance of its centroid before from the plan's outline (plat
   plan (by centroid before): the triangles, and the median x, y and z moves of their centroids.
 - ceiling_edges_inside_the_outline: every edge of those triangles, its length after over before (p1/p50/p99/max), how many are
   stretched over 1.2 and 1.3, and where those over 1.3 are (their midpoints before, x and y extent, and in from the line).
+- ceiling_triangles_inside_the_outline_by_their_most_stretched_edge: the same triangles, each by its edge stretched the most (length
+  after over before); for 1.3, 1.5 and 2.0: how many have an edge stretched over it, their area before and after, where their
+  centroids are before (x, y and z extent, in from the line, distance in plan from kit.json's sky-hole centre), and how many lie at
+  x 17 m or more (each one over 2.0 is listed); and the most any triangle west of x 17 is stretched.
 
     python3 roof_moves_by_part.py KIT_BEFORE KIT_AFTER OUT.json"""
 import json, os, sys
@@ -62,8 +66,28 @@ def main():
                                                'over_1_3_at_x_m': [r3(mid[over, 0].min()), r3(mid[over, 0].max())] if over.any() else None,
                                                'over_1_3_at_y_m': [r3(mid[over, 1].min()), r3(mid[over, 1].max())] if over.any() else None,
                                                'over_1_3_in_from_the_plan_wall_line_m_min_max': [r3(Dm[over].min()), r3(Dm[over].max())] if over.any() else None}
+    # the same triangles, each by its most stretched edge
+    ix = np.nonzero(ceil)[0]
+    rmax = np.stack([np.linalg.norm(Ta[ix][:, (i + 1) % 3] - Ta[ix][:, i], axis=1) / np.maximum(np.linalg.norm(Tb[ix][:, (i + 1) % 3] - Tb[ix][:, i], axis=1), 1e-9)
+                     for i in range(3)], 1).max(1)
+    Aa = 0.5 * np.linalg.norm(np.cross(Ta[:, 1] - Ta[:, 0], Ta[:, 2] - Ta[:, 0]), axis=1)
+    SH = json.load(open(os.path.join(kb, 'kit.json')))['sky_hole']; hole = np.array([SH['x'], SH['y']], float)
+    tri = {}
+    for thr in (1.3, 1.5, 2.0):
+        k = rmax > thr; c = Cb[ix][k]; r2 = lambda v: round(float(v), 2)
+        tri[f'over_{thr}'] = {'triangles': int(k.sum()), 'area_m2_before_after': [r3(A[ix][k].sum()), r3(Aa[ix][k].sum())],
+                              'of_them_at_x_17_m_or_more': int((c[:, 0] >= 17).sum()) if k.any() else 0,
+                              'centroids_before_extent_m': {n: [r2(c[:, j].min()), r2(c[:, j].max())] for j, n in enumerate('xyz')} if k.any() else None,
+                              'in_from_the_plan_wall_line_m_min_max': [r2(D[ix][k].min()), r2(D[ix][k].max())] if k.any() else None,
+                              'from_the_sky_hole_centre_m_min_max': [r2(np.linalg.norm(c[:, :2] - hole, axis=1).min()), r2(np.linalg.norm(c[:, :2] - hole, axis=1).max())] if k.any() else None}
+    k = np.nonzero(rmax > 2.0)[0]
+    tri['over_2.0']['each_stretch_area_cm2_before_after_centroid_before_m'] = [[r3(rmax[j]), round(float(A[ix[j]]) * 1e4, 1), round(float(Aa[ix[j]]) * 1e4, 1),
+                                                                                 [round(float(v), 2) for v in Cb[ix[j]]]] for j in k[np.argsort(-rmax[k])]]
+    west = Cb[ix][:, 0] < 17
+    tri['most_stretched_edge_west_of_x_17'] = r3(rmax[west].max()) if west.any() else None
+    rep['ceiling_triangles_inside_the_outline_by_their_most_stretched_edge'] = tri
     json.dump(rep, open(dest, 'w'), indent=1)
-    print(json.dumps(rep['by_part'], indent=1)); print(json.dumps(rep['ceiling_edges_inside_the_outline']))
+    print(json.dumps(rep['by_part'], indent=1)); print(json.dumps(rep['ceiling_edges_inside_the_outline'])); print(json.dumps(tri))
     xs = list(range(0, 24, 2))
     for comp, name in ((0, 'x'), (2, 'z')):
         print(f'ceiling inside the outline: median {name} move per 2 m cell (rows y, top = north)'); print('       ' + ' '.join(f'{x:>5}' for x in xs))
