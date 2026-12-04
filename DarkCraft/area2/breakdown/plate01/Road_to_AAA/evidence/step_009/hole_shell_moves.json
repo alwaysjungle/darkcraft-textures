@@ -1,0 +1,36 @@
+{
+ "what": "Road step 9: how far the draw moved the roof's shell round the sky hole.\n\nRule 8 (plate01_roof_draw.py) holds the roof within HOLE_PAD (0.45 m) of the sky hole's opening, the narrowest open area the roof's\nplan cover surrounds. The roof's shell round the hole flares out above the opening: its top, up to 9.3 m high, lies further out. This\ncompares the roof's positions in the two kits (corner by corner: the triangles are the same, in the same file order; same_shape.json)\nwithin 2.8 m (kit.json's sky-hole circle, r 2.35 m, widened by the pad), 3.5 m and 4.5 m of kit.json's sky-hole centre, in plan:\nhow many distinct positions there are, how many moved by more than 5 mm, the largest move, and the highest roof point there in each\nkit. No S-bend acts within 4.5 m of the centre (P01-N's, P01-S's and P01-W's bends move no position there: same_shape.json, steps 6-8),\nso these moves are the draw's.",
+ "sky_hole_centre_kit_json": [
+  11.76,
+  11.63
+ ],
+ "by_radius": {
+  "within_2.8_m": {
+   "positions": 1652,
+   "moved_over_5_mm": 78,
+   "largest_move_mm": 47.3,
+   "highest_roof_point_m_before_after": [
+    9.201,
+    9.197
+   ]
+  },
+  "within_3.5_m": {
+   "positions": 4568,
+   "moved_over_5_mm": 1350,
+   "largest_move_mm": 395.3,
+   "highest_roof_point_m_before_after": [
+    9.201,
+    9.197
+   ]
+  },
+  "within_4.5_m": {
+   "positions": 6873,
+   "moved_over_5_mm": 3234,
+   "largest_move_mm": 569.5,
+   "highest_roof_point_m_before_after": [
+    9.32,
+    9.299
+   ]
+  }
+ }
+}

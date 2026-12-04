@@ -1,0 +1,2 @@
+{"within_2.8_m": {"positions": 1652, "moved_over_5_mm": 78, "largest_move_mm": 47.3, "highest_roof_point_m_before_after": [9.201, 9.197]}, "within_3.5_m": {"positions": 4568, "moved_over_5_mm": 1350, "largest_move_mm": 395.3, "highest_roof_point_m_before_after": [9.201, 9.197]}, "within_4.5_m": {"positions": 6873, "moved_over_5_mm": 3234, "largest_move_mm": 569.5, "highest_roof_point_m_before_after": [9.32, 9.299]}}
+[memcap] peak 2 MB of 3000 MB

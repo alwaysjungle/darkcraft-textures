@@ -1,0 +1,401 @@
+{
+ "what": "Road step 9: where the plate camera's render changed, by the art match's own surfaces.\n\nThe scorecard's art match (plate01_road.art_match) compares the mean colour of the render with the painting's over each plan surface:\nthe painting's regions (Foundation/Regions/regions.npz, every 4th pixel), grouped by their plan surface, with the render resized onto\nthat grid (box filter). This takes the same grid and the same groups, and for each surface gives:\n  - its grid pixels, and the share of the frame they are;\n  - the render's mean Lab over them before and after, the painting's, and the art match's dL and dE for each kit (as the scorecard);\n  - per grid pixel, the change between the two renders (CIE76 delta-E): its mean, and the share of the surface's pixels that changed by\n    more than 5 and by more than 10;\n  - where those changed by more than 10 are: their box on the frame (fractions of its width and height, 0 at the top left) and the\n    share of them in each third of the frame across (left, middle, right);\n  - the change of mean L that the pixels changed by more than 10 make (their share times their mean dL), against the surface's whole\n    change of mean L.\nLast, the lit opening seen through the sky hole, on the full frame (1376 x 768): the pixels of the frame's top 30% whose L is over 65\n(and over 75), in each render: how many, their centroid and their box (pixels, and fractions of the frame's width and height). The\nshaft's sunlit far wall is the brightest surface there.\nThe plate camera looks south-east across the room from its north-west (the kit's renders/plate_camera.png); P01-NE and the drawn\nroof over it are at the left of its frame.",
+ "grid_px": [
+  688,
+  384
+ ],
+ "frame_pixel_dE_mean": 1.32,
+ "frame_changed_over_10_share": 0.0215,
+ "by_surface": {
+  "R01 opening": {
+   "grid_pixels": 9370,
+   "share_of_the_frame": 0.0355,
+   "render_mean_L_before_after": [
+    22.46,
+    22.48
+   ],
+   "painting_mean_L": 23.44,
+   "art_match_dL_dE_before": [
+    -0.98,
+    4.95
+   ],
+   "art_match_dL_dE_after": [
+    -0.96,
+    4.96
+   ],
+   "pixel_dE_mean": 0.5,
+   "changed_over_5_share": 0.0073,
+   "changed_over_10_share": 0.0054,
+   "changed_over_10_box_x_y_fraction_of_frame": [
+    [
+     0.36,
+     0.4
+    ],
+    [
+     0.37,
+     0.45
+    ]
+   ],
+   "changed_over_10_share_left_middle_right_third": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "mean_L_change_of_the_surface": 0.02,
+   "of_it_from_the_pixels_changed_over_10": 0.0
+  },
+  "alcove": {
+   "grid_pixels": 8959,
+   "share_of_the_frame": 0.0339,
+   "render_mean_L_before_after": [
+    15.44,
+    15.45
+   ],
+   "painting_mean_L": 3.3,
+   "art_match_dL_dE_before": [
+    12.14,
+    16.99
+   ],
+   "art_match_dL_dE_after": [
+    12.15,
+    17.0
+   ],
+   "pixel_dE_mean": 0.19,
+   "changed_over_5_share": 0.0,
+   "changed_over_10_share": 0.0
+  },
+  "bench": {
+   "grid_pixels": 5427,
+   "share_of_the_frame": 0.0205,
+   "render_mean_L_before_after": [
+    18.16,
+    18.29
+   ],
+   "painting_mean_L": 10.21,
+   "art_match_dL_dE_before": [
+    7.95,
+    18.02
+   ],
+   "art_match_dL_dE_after": [
+    8.08,
+    18.17
+   ],
+   "pixel_dE_mean": 0.44,
+   "changed_over_5_share": 0.0053,
+   "changed_over_10_share": 0.0006,
+   "changed_over_10_box_x_y_fraction_of_frame": [
+    [
+     0.07,
+     0.15
+    ],
+    [
+     0.61,
+     0.74
+    ]
+   ],
+   "changed_over_10_share_left_middle_right_third": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mean_L_change_of_the_surface": 0.13,
+   "of_it_from_the_pixels_changed_over_10": 0.0
+  },
+  "east wall": {
+   "grid_pixels": 58662,
+   "share_of_the_frame": 0.222,
+   "render_mean_L_before_after": [
+    8.04,
+    7.98
+   ],
+   "painting_mean_L": 13.93,
+   "art_match_dL_dE_before": [
+    -5.89,
+    5.9
+   ],
+   "art_match_dL_dE_after": [
+    -5.95,
+    5.96
+   ],
+   "pixel_dE_mean": 1.63,
+   "changed_over_5_share": 0.0776,
+   "changed_over_10_share": 0.0238,
+   "changed_over_10_box_x_y_fraction_of_frame": [
+    [
+     0.04,
+     0.41
+    ],
+    [
+     0.0,
+     0.68
+    ]
+   ],
+   "changed_over_10_share_left_middle_right_third": [
+    0.731,
+    0.269,
+    0.0
+   ],
+   "mean_L_change_of_the_surface": -0.05,
+   "of_it_from_the_pixels_changed_over_10": -0.1
+  },
+  "floor": {
+   "grid_pixels": 49388,
+   "share_of_the_frame": 0.1869,
+   "render_mean_L_before_after": [
+    45.59,
+    45.59
+   ],
+   "painting_mean_L": 33.69,
+   "art_match_dL_dE_before": [
+    11.9,
+    18.6
+   ],
+   "art_match_dL_dE_after": [
+    11.9,
+    18.6
+   ],
+   "pixel_dE_mean": 0.28,
+   "changed_over_5_share": 0.0001,
+   "changed_over_10_share": 0.0
+  },
+  "heap (N01)": {
+   "grid_pixels": 11798,
+   "share_of_the_frame": 0.0447,
+   "render_mean_L_before_after": [
+    47.56,
+    47.57
+   ],
+   "painting_mean_L": 45.93,
+   "art_match_dL_dE_before": [
+    1.63,
+    4.47
+   ],
+   "art_match_dL_dE_after": [
+    1.65,
+    4.47
+   ],
+   "pixel_dE_mean": 0.33,
+   "changed_over_5_share": 0.0,
+   "changed_over_10_share": 0.0
+  },
+  "north wall": {
+   "grid_pixels": 17669,
+   "share_of_the_frame": 0.0669,
+   "render_mean_L_before_after": [
+    6.05,
+    5.96
+   ],
+   "painting_mean_L": 13.78,
+   "art_match_dL_dE_before": [
+    -7.73,
+    10.19
+   ],
+   "art_match_dL_dE_after": [
+    -7.81,
+    10.33
+   ],
+   "pixel_dE_mean": 3.95,
+   "changed_over_5_share": 0.2403,
+   "changed_over_10_share": 0.0994,
+   "changed_over_10_box_x_y_fraction_of_frame": [
+    [
+     0.0,
+     0.16
+    ],
+    [
+     0.27,
+     0.79
+    ]
+   ],
+   "changed_over_10_share_left_middle_right_third": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "mean_L_change_of_the_surface": -0.17,
+   "of_it_from_the_pixels_changed_over_10": -0.43
+  },
+  "outcrop": {
+   "grid_pixels": 27846,
+   "share_of_the_frame": 0.1054,
+   "render_mean_L_before_after": [
+    15.89,
+    15.89
+   ],
+   "painting_mean_L": 11.46,
+   "art_match_dL_dE_before": [
+    4.43,
+    5.02
+   ],
+   "art_match_dL_dE_after": [
+    4.43,
+    5.02
+   ],
+   "pixel_dE_mean": 0.21,
+   "changed_over_5_share": 0.0,
+   "changed_over_10_share": 0.0
+  },
+  "roof": {
+   "grid_pixels": 51230,
+   "share_of_the_frame": 0.1939,
+   "render_mean_L_before_after": [
+    11.42,
+    11.27
+   ],
+   "painting_mean_L": 14.22,
+   "art_match_dL_dE_before": [
+    -2.8,
+    6.06
+   ],
+   "art_match_dL_dE_after": [
+    -2.95,
+    6.31
+   ],
+   "pixel_dE_mean": 2.24,
+   "changed_over_5_share": 0.1314,
+   "changed_over_10_share": 0.035,
+   "changed_over_10_box_x_y_fraction_of_frame": [
+    [
+     0.0,
+     0.83
+    ],
+    [
+     0.0,
+     0.21
+    ]
+   ],
+   "changed_over_10_share_left_middle_right_third": [
+    0.219,
+    0.655,
+    0.127
+   ],
+   "mean_L_change_of_the_surface": -0.17,
+   "of_it_from_the_pixels_changed_over_10": -0.14
+  },
+  "sky hole": {
+   "grid_pixels": 8013,
+   "share_of_the_frame": 0.0303,
+   "render_mean_L_before_after": [
+    45.0,
+    42.62
+   ],
+   "painting_mean_L": 46.4,
+   "art_match_dL_dE_before": [
+    -1.4,
+    4.33
+   ],
+   "art_match_dL_dE_after": [
+    -3.78,
+    5.62
+   ],
+   "pixel_dE_mean": 3.82,
+   "changed_over_5_share": 0.1337,
+   "changed_over_10_share": 0.0835,
+   "changed_over_10_box_x_y_fraction_of_frame": [
+    [
+     0.48,
+     0.75
+    ],
+    [
+     0.0,
+     0.18
+    ]
+   ],
+   "changed_over_10_share_left_middle_right_third": [
+    0.0,
+    0.848,
+    0.152
+   ],
+   "mean_L_change_of_the_surface": -2.37,
+   "of_it_from_the_pixels_changed_over_10": -2.25
+  },
+  "south wall": {
+   "grid_pixels": 15830,
+   "share_of_the_frame": 0.0599,
+   "render_mean_L_before_after": [
+    16.75,
+    16.78
+   ],
+   "painting_mean_L": 27.7,
+   "art_match_dL_dE_before": [
+    -10.95,
+    10.95
+   ],
+   "art_match_dL_dE_after": [
+    -10.92,
+    10.92
+   ],
+   "pixel_dE_mean": 0.27,
+   "changed_over_5_share": 0.0,
+   "changed_over_10_share": 0.0
+  }
+ },
+ "lit_opening_through_the_sky_hole": {
+  "L_over_65": {
+   "before": {
+    "pixels": 25246,
+    "centroid_x_y_fraction": [
+     0.6294,
+     0.1194
+    ],
+    "box_x_px": [
+     640,
+     1101
+    ],
+    "box_y_px": [
+     38,
+     220
+    ]
+   },
+   "after": {
+    "pixels": 23704,
+    "centroid_x_y_fraction": [
+     0.6313,
+     0.1225
+    ],
+    "box_x_px": [
+     668,
+     1101
+    ],
+    "box_y_px": [
+     43,
+     218
+    ]
+   },
+   "pixels_after_over_before": 0.9389
+  },
+  "L_over_75": {
+   "before": {
+    "pixels": 16784,
+    "centroid_x_y_fraction": [
+     0.6341,
+     0.1173
+    ],
+    "box_x_px": [
+     693,
+     1090
+    ],
+    "box_y_px": [
+     39,
+     163
+    ]
+   },
+   "after": {
+    "pixels": 15849,
+    "centroid_x_y_fraction": [
+     0.6346,
+     0.1206
+    ],
+    "box_x_px": [
+     693,
+     1090
+    ],
+    "box_y_px": [
+     44,
+     163
+    ]
+   },
+   "pixels_after_over_before": 0.9443
+  }
+ }
+}

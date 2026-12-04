@@ -1,0 +1,8 @@
+P01-NE scale [9.735, 8.924, 14.545] -> 11.184 k 0.7689 top 5.542
+draw {"none": true}
+droop {"edge_points": 107, "edge_y": [16.43, 21.73], "drop_m_max": 2.048, "verts": 5317}
+N: full [10.0, 19.6] under [[15.65, 19.6]] skirt 99 0.362 folded 17 0 room ratio [0.869, 1.001, 1.125, 1.186]
+stretch NE region (unbent -> final) {"edges": 13013, "ratio_p50_p99_p999_max": [1.036, 1.32, 1.364, 1.394], "over_1_3": 283, "turned_over_region": 2}
+headroom NE {"cells": 3304, "min_p1": [5.973, 6.132], "under_6m": 1}
+[memcap] peak 230 MB of 3000 MB
+[memcap] peak 144 MB of 2000 MB

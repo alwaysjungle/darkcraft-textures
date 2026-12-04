@@ -1,0 +1,6 @@
+P01-NE scale [9.735, 8.924, 14.545] -> 11.184 k 0.7689 top 5.542
+draw {"rows_y": [12.07, 23.38], "draw_m_max": 1.092, "need_m_max": 2.05, "stretch_factor_max": 1.199, "verts": 11972}
+N skirt 99 [22.03, 22.73] 2.052 folded 19 1 N measure room [0.807, 1.001, 1.458, 1.725]
+east skirt {"edge_points": 31, "edge_y": [15.28, 18.07], "drop_max": 0.957, "verts": 3359}
+stretch NE region (unbent -> final) {"edges": 18952, "ratio_p50_p99_p999_max": [1.045, 1.379, 1.681, 1.916], "over_1_3": 419, "turned_over_region": 66}
+[memcap] peak 224 MB of 3000 MB

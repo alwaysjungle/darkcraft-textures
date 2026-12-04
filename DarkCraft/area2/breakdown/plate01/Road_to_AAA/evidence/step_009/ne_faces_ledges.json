@@ -1,0 +1,83 @@
+{
+ "what": "Road step 9: where P01-NE's faces stand, and how high its ledges in the room are, in each kit.\n\nOn the 0.25 m grid of make/wall_top_cover.py (x and y 0-24 m; per cell, the highest surface of every piece but the roof and the\ndressing, and the piece it belongs to), with P01-NE's highest top in the kit:\n  - the north arm's face: per column of x from 15.5 to 22.2 m, the first cell going north from y 20 m that is P01-NE's and whose top is\n    within 0.6 m of that highest top (plate01_roof_bend's BAND), as cell centres: min, median, max of its y;\n  - the east arm's face: per row of y from 16 to 21.75 m, the first such cell going east from x 19 m: min, median, max of its x;\n  - the ledges: P01-NE's cells inside the plan's outline (plate01_map_pieces.O), all of them under 2.5 m high in both kits: how many,\n    where (x, y extent of the cell centres), and their tops' p10, p50 and p90.",
+ "before": {
+  "P01_NE_top_m_max": 7.188,
+  "north_arm_face_y_m_min_p50_max": [
+   22.125,
+   22.125,
+   22.375
+  ],
+  "north_arm_columns": 26,
+  "north_arm_face_behind_the_plan_line_m_min_max": [
+   0.86,
+   1.442
+  ],
+  "east_arm_face_x_m_min_p50_max": [
+   22.375,
+   22.625,
+   22.875
+  ],
+  "east_arm_rows": 23,
+  "east_arm_face_behind_the_plan_line_m_min_max": [
+   1.442,
+   3.282
+  ],
+  "ledges_inside_the_plan_outline": {
+   "cells": 101,
+   "x_m": [
+    14.375,
+    20.875
+   ],
+   "y_m": [
+    17.875,
+    21.125
+   ],
+   "top_m_max": 1.585,
+   "top_m_p10_p50_p90": [
+    -0.051,
+    1.45,
+    1.561
+   ]
+  }
+ },
+ "after": {
+  "P01_NE_top_m_max": 5.527,
+  "north_arm_face_y_m_min_p50_max": [
+   22.125,
+   22.125,
+   22.375
+  ],
+  "north_arm_columns": 26,
+  "north_arm_face_behind_the_plan_line_m_min_max": [
+   0.86,
+   1.442
+  ],
+  "east_arm_face_x_m_min_p50_max": [
+   22.375,
+   22.625,
+   22.875
+  ],
+  "east_arm_rows": 23,
+  "east_arm_face_behind_the_plan_line_m_min_max": [
+   1.329,
+   3.282
+  ],
+  "ledges_inside_the_plan_outline": {
+   "cells": 97,
+   "x_m": [
+    14.375,
+    20.875
+   ],
+   "y_m": [
+    17.875,
+    21.125
+   ],
+   "top_m_max": 1.218,
+   "top_m_p10_p50_p90": [
+    -0.041,
+    1.127,
+    1.201
+   ]
+  }
+ }
+}

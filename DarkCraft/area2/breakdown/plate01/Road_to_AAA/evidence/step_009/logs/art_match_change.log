@@ -1,0 +1,13 @@
+{"L_over_65": {"before": {"pixels": 25246, "centroid_x_y_fraction": [0.6294, 0.1194], "box_x_px": [640, 1101], "box_y_px": [38, 220]}, "after": {"pixels": 23704, "centroid_x_y_fraction": [0.6313, 0.1225], "box_x_px": [668, 1101], "box_y_px": [43, 218]}, "pixels_after_over_before": 0.9389}, "L_over_75": {"before": {"pixels": 16784, "centroid_x_y_fraction": [0.6341, 0.1173], "box_x_px": [693, 1090], "box_y_px": [39, 163]}, "after": {"pixels": 15849, "centroid_x_y_fraction": [0.6346, 0.1206], "box_x_px": [693, 1090], "box_y_px": [44, 163]}, "pixels_after_over_before": 0.9443}}
+R01 opening    0.035  L [22.46, 22.48]  dE [-0.98, 4.95]->[-0.96, 4.96]  chg>10 0.0054  box [[0.36, 0.4], [0.37, 0.45]]  thirds [0.0, 1.0, 0.0]  dL 0.02 from>10 0.0
+alcove         0.034  L [15.44, 15.45]  dE [12.14, 16.99]->[12.15, 17.0]  chg>10 0.0  box None  thirds None  dL None from>10 None
+bench          0.021  L [18.16, 18.29]  dE [7.95, 18.02]->[8.08, 18.17]  chg>10 0.0006  box [[0.07, 0.15], [0.61, 0.74]]  thirds [1.0, 0.0, 0.0]  dL 0.13 from>10 0.0
+east wall      0.222  L [8.04, 7.98]  dE [-5.89, 5.9]->[-5.95, 5.96]  chg>10 0.0238  box [[0.04, 0.41], [0.0, 0.68]]  thirds [0.731, 0.269, 0.0]  dL -0.05 from>10 -0.1
+floor          0.187  L [45.59, 45.59]  dE [11.9, 18.6]->[11.9, 18.6]  chg>10 0.0  box None  thirds None  dL None from>10 None
+heap (N01)     0.045  L [47.56, 47.57]  dE [1.63, 4.47]->[1.65, 4.47]  chg>10 0.0  box None  thirds None  dL None from>10 None
+north wall     0.067  L [6.05, 5.96]  dE [-7.73, 10.19]->[-7.81, 10.33]  chg>10 0.0994  box [[0.0, 0.16], [0.27, 0.79]]  thirds [1.0, 0.0, 0.0]  dL -0.17 from>10 -0.43
+outcrop        0.105  L [15.89, 15.89]  dE [4.43, 5.02]->[4.43, 5.02]  chg>10 0.0  box None  thirds None  dL None from>10 None
+roof           0.194  L [11.42, 11.27]  dE [-2.8, 6.06]->[-2.95, 6.31]  chg>10 0.035  box [[0.0, 0.83], [0.0, 0.21]]  thirds [0.219, 0.655, 0.127]  dL -0.17 from>10 -0.14
+sky hole       0.030  L [45.0, 42.62]  dE [-1.4, 4.33]->[-3.78, 5.62]  chg>10 0.0835  box [[0.48, 0.75], [0.0, 0.18]]  thirds [0.0, 0.848, 0.152]  dL -2.37 from>10 -2.25
+south wall     0.060  L [16.75, 16.78]  dE [-10.95, 10.95]->[-10.92, 10.92]  chg>10 0.0  box None  thirds None  dL None from>10 None
+[memcap] peak 232 MB of 3000 MB

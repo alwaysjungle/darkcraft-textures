@@ -1,0 +1,16 @@
+P01-NE scale [9.735, 8.924, 11.184] -> 11.184 k 1.0 top 5.542
+targets {"need_x_max": 1.9, "need_z_max": 1.824, "rows_y": [12.47, 24.48], "DX_max": 1.717, "DZ_max": 1.752}
+  sky hole: 7101 cells of 0.05 m, x 9.30-14.45, y 9.45-14.05
+welded 47331; handles 1509; held 22868; free 22954; visible 19933; z floor on 8052
+  iter 0: visible edge ratio p1 p50 p99 max [0.936, 1.009, 1.337] 2.604; z floor held at 10
+  iter 10: visible edge ratio p1 p50 p99 max [0.936, 1.01, 1.252] 1.927; z floor held at 10
+  iter 20: visible edge ratio p1 p50 p99 max [0.936, 1.009, 1.252] 1.941; z floor held at 10
+  iter 30: visible edge ratio p1 p50 p99 max [0.936, 1.009, 1.252] 1.943; z floor held at 10
+  iter 39: visible edge ratio p1 p50 p99 max [0.936, 1.009, 1.252] 1.943; z floor held at 10
+ARAP report {"visible_edges_moved": 60384, "ratio_p1_p50_p99_p999_max": [0.92, 1.009, 1.263, 1.42, 1.852], "over_1_3": 361, "turned_over_visible": 0, "turned_over_hidden": 8, "worst_at": [[19.0, 15.41, 6.43], [18.58, 15.37, 6.35], [18.58, 15.37, 6.35], [18.58, 15.38, 6.37], [18.58, 15.38, 6.37]]}
+unfold: {'turned_over_by_round': [8, 0]}
+ARAP only: stretch NE region {"edges": 16339, "ratio_p50_p99_p999_max": [1.032, 1.33, 1.747, 2.868], "over_1_3": 220, "turned_over_region": 0}
+N: full [10.0, 20.4] under [[15.65, 20.4]] skirt 99 0.213 folded 15 0 room ratio [0.891, 1.0, 1.124, 1.203]
+stretch NE region (unbent -> final) {"edges": 17647, "ratio_p50_p99_p999_max": [1.034, 1.323, 1.711, 2.868], "over_1_3": 220, "turned_over_region": 36}
+headroom NE {"cells": 3304, "min_p1": [6.482, 6.547], "under_6m": 0}
+22 s
