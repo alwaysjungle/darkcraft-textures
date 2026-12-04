@@ -1,0 +1,872 @@
+{
+ "what": "Road step 9: where the roof moved, by part: the ceiling players see (the underside over the room) and the roof's hidden top.\n\nThe draw (rule 8, plate01_roof_draw.py) pulls the roof's rim east over P01-NE and down onto its top, and the rest of the roof follows\nas rigidly as it can. Held are the roof west of x 4 or south of y 8, and within 0.45 m of the sky hole's opening. Nothing holds the\nrest in plan; the weak spring holds only the height of the ceiling's vertices. So where the roof is free, it slides east in plan\nrather than stretching. This measures that per triangle of P01-ROOF, between the two kits' GLBs (kit space; the triangles are the same\nand in the same file order in both, same_shape.json). A triangle's place is its centroid before the step. Its facing is its normal\nbefore: down (normal z below -0.3, the underside), up (above 0.3, the top), or steep (between). Its distance in from the plan wall\nline is the signed distance of its centroid before from the plan's outline (plate01_map_pieces.O; + inside).\n\n- by_part: per class of place and facing, the triangles and their area, how many moved more than 1 cm, the length of the centroid's\n  move (p50/p95/max), and the median and p5/p95 of its x and z moves.\n- ceiling_inside_the_outline_by_2_m_cell: the underside inside the outline (facing down, in from the line > 0), per 2 m cell of the\n  plan (by centroid before): the triangles, and the median x, y and z moves of their centroids.\n- ceiling_edges_inside_the_outline: every edge of those triangles, its length after over before (p1/p50/p99/max), how many are\n  stretched over 1.2 and 1.3, and where those over 1.3 are (their midpoints before, x and y extent, and in from the line).",
+ "triangles": 94662,
+ "by_part": {
+  "ceiling_inside_the_outline_1_5_m_or_more_in": {
+   "triangles": 16268,
+   "area_m2": 182.6,
+   "moved_over_1_cm": 10774,
+   "move_m_p50_p95_max": [
+    0.067,
+    1.019,
+    1.31
+   ],
+   "median_move_x_y_z_m": [
+    0.059,
+    0.0,
+    0.0
+   ],
+   "x_move_m_p5_p95": [
+    0.0,
+    1.014
+   ],
+   "z_move_m_p5_p95": [
+    -0.052,
+    0.03
+   ]
+  },
+  "ceiling_inside_the_outline_0_to_1_5_m_in": {
+   "triangles": 10296,
+   "area_m2": 114.8,
+   "moved_over_1_cm": 5045,
+   "move_m_p50_p95_max": [
+    0.007,
+    1.394,
+    1.936
+   ],
+   "median_move_x_y_z_m": [
+    0.004,
+    0.0,
+    0.0
+   ],
+   "x_move_m_p5_p95": [
+    -0.0,
+    1.31
+   ],
+   "z_move_m_p5_p95": [
+    -0.616,
+    0.045
+   ]
+  },
+  "underside_outside_the_outline": {
+   "triangles": 21266,
+   "area_m2": 233.8,
+   "moved_over_1_cm": 8557,
+   "move_m_p50_p95_max": [
+    0.0,
+    2.01,
+    3.0
+   ],
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "x_move_m_p5_p95": [
+    0.0,
+    0.822
+   ],
+   "z_move_m_p5_p95": [
+    -1.671,
+    0.108
+   ]
+  },
+  "top_inside_the_outline": {
+   "triangles": 17701,
+   "area_m2": 292.5,
+   "moved_over_1_cm": 10683,
+   "move_m_p50_p95_max": [
+    0.07,
+    1.275,
+    1.96
+   ],
+   "median_move_x_y_z_m": [
+    0.034,
+    -0.001,
+    -0.017
+   ],
+   "x_move_m_p5_p95": [
+    0.0,
+    1.221
+   ],
+   "z_move_m_p5_p95": [
+    -0.572,
+    0.001
+   ]
+  },
+  "top_outside_the_outline": {
+   "triangles": 15906,
+   "area_m2": 237.6,
+   "moved_over_1_cm": 6772,
+   "move_m_p50_p95_max": [
+    0.001,
+    2.294,
+    2.996
+   ],
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "x_move_m_p5_p95": [
+    -0.0,
+    0.829
+   ],
+   "z_move_m_p5_p95": [
+    -1.953,
+    0.075
+   ]
+  },
+  "steep_inside_the_outline": {
+   "triangles": 4403,
+   "area_m2": 33.7,
+   "moved_over_1_cm": 1638,
+   "move_m_p50_p95_max": [
+    0.0,
+    1.109,
+    1.913
+   ],
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "x_move_m_p5_p95": [
+    0.0,
+    1.063
+   ],
+   "z_move_m_p5_p95": [
+    -0.114,
+    0.062
+   ]
+  },
+  "steep_outside_the_outline": {
+   "triangles": 8822,
+   "area_m2": 91.7,
+   "moved_over_1_cm": 4070,
+   "move_m_p50_p95_max": [
+    0.001,
+    1.482,
+    2.998
+   ],
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "x_move_m_p5_p95": [
+    -0.0,
+    0.823
+   ],
+   "z_move_m_p5_p95": [
+    -1.15,
+    0.306
+   ]
+  }
+ },
+ "ceiling_inside_the_outline_by_2_m_cell": {
+  "x 2-4, y 2-4": {
+   "triangles": 101,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 2-4, y 4-6": {
+   "triangles": 173,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 2-4, y 6-8": {
+   "triangles": 215,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 2-4, y 8-10": {
+   "triangles": 76,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 2-4, y 10-12": {
+   "triangles": 154,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.001
+   ]
+  },
+  "x 2-4, y 12-14": {
+   "triangles": 463,
+   "median_move_x_y_z_m": [
+    -0.0,
+    0.0,
+    -0.001
+   ]
+  },
+  "x 2-4, y 14-16": {
+   "triangles": 215,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    -0.001
+   ]
+  },
+  "x 2-4, y 16-18": {
+   "triangles": 238,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "x 2-4, y 18-20": {
+   "triangles": 39,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "x 4-6, y 2-4": {
+   "triangles": 77,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 4-6, y 4-6": {
+   "triangles": 438,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 4-6, y 6-8": {
+   "triangles": 227,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 4-6, y 8-10": {
+   "triangles": 384,
+   "median_move_x_y_z_m": [
+    0.001,
+    0.002,
+    0.001
+   ]
+  },
+  "x 4-6, y 10-12": {
+   "triangles": 365,
+   "median_move_x_y_z_m": [
+    0.005,
+    0.01,
+    0.004
+   ]
+  },
+  "x 4-6, y 12-14": {
+   "triangles": 200,
+   "median_move_x_y_z_m": [
+    0.015,
+    0.013,
+    -0.005
+   ]
+  },
+  "x 4-6, y 14-16": {
+   "triangles": 408,
+   "median_move_x_y_z_m": [
+    0.03,
+    0.016,
+    0.014
+   ]
+  },
+  "x 4-6, y 16-18": {
+   "triangles": 451,
+   "median_move_x_y_z_m": [
+    0.054,
+    0.019,
+    0.009
+   ]
+  },
+  "x 4-6, y 18-20": {
+   "triangles": 332,
+   "median_move_x_y_z_m": [
+    0.072,
+    0.018,
+    -0.004
+   ]
+  },
+  "x 4-6, y 20-22": {
+   "triangles": 61,
+   "median_move_x_y_z_m": [
+    0.117,
+    0.025,
+    -0.06
+   ]
+  },
+  "x 6-8, y 4-6": {
+   "triangles": 214,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 6-8, y 6-8": {
+   "triangles": 288,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 6-8, y 8-10": {
+   "triangles": 359,
+   "median_move_x_y_z_m": [
+    0.002,
+    0.003,
+    0.001
+   ]
+  },
+  "x 6-8, y 10-12": {
+   "triangles": 382,
+   "median_move_x_y_z_m": [
+    0.018,
+    0.015,
+    -0.001
+   ]
+  },
+  "x 6-8, y 12-14": {
+   "triangles": 315,
+   "median_move_x_y_z_m": [
+    0.048,
+    0.023,
+    0.001
+   ]
+  },
+  "x 6-8, y 14-16": {
+   "triangles": 307,
+   "median_move_x_y_z_m": [
+    0.121,
+    0.039,
+    -0.008
+   ]
+  },
+  "x 6-8, y 16-18": {
+   "triangles": 318,
+   "median_move_x_y_z_m": [
+    0.144,
+    0.036,
+    -0.014
+   ]
+  },
+  "x 6-8, y 18-20": {
+   "triangles": 318,
+   "median_move_x_y_z_m": [
+    0.205,
+    0.034,
+    -0.042
+   ]
+  },
+  "x 6-8, y 20-22": {
+   "triangles": 80,
+   "median_move_x_y_z_m": [
+    0.225,
+    0.024,
+    -0.211
+   ]
+  },
+  "x 8-10, y 4-6": {
+   "triangles": 69,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 8-10, y 6-8": {
+   "triangles": 413,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 8-10, y 8-10": {
+   "triangles": 397,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 8-10, y 10-12": {
+   "triangles": 662,
+   "median_move_x_y_z_m": [
+    0.001,
+    0.0,
+    0.0
+   ]
+  },
+  "x 8-10, y 12-14": {
+   "triangles": 764,
+   "median_move_x_y_z_m": [
+    0.026,
+    0.007,
+    -0.004
+   ]
+  },
+  "x 8-10, y 14-16": {
+   "triangles": 443,
+   "median_move_x_y_z_m": [
+    0.159,
+    0.002,
+    -0.019
+   ]
+  },
+  "x 8-10, y 16-18": {
+   "triangles": 367,
+   "median_move_x_y_z_m": [
+    0.268,
+    0.016,
+    -0.007
+   ]
+  },
+  "x 8-10, y 18-20": {
+   "triangles": 347,
+   "median_move_x_y_z_m": [
+    0.364,
+    0.031,
+    -0.006
+   ]
+  },
+  "x 8-10, y 20-22": {
+   "triangles": 77,
+   "median_move_x_y_z_m": [
+    0.505,
+    0.041,
+    0.063
+   ]
+  },
+  "x 10-12, y 2-4": {
+   "triangles": 517,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 10-12, y 4-6": {
+   "triangles": 289,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 10-12, y 6-8": {
+   "triangles": 458,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 10-12, y 8-10": {
+   "triangles": 479,
+   "median_move_x_y_z_m": [
+    0.0,
+    -0.0,
+    0.0
+   ]
+  },
+  "x 10-12, y 12-14": {
+   "triangles": 157,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 10-12, y 14-16": {
+   "triangles": 631,
+   "median_move_x_y_z_m": [
+    0.078,
+    -0.003,
+    0.0
+   ]
+  },
+  "x 10-12, y 16-18": {
+   "triangles": 274,
+   "median_move_x_y_z_m": [
+    0.394,
+    -0.017,
+    -0.005
+   ]
+  },
+  "x 10-12, y 18-20": {
+   "triangles": 338,
+   "median_move_x_y_z_m": [
+    0.536,
+    -0.024,
+    0.023
+   ]
+  },
+  "x 10-12, y 20-22": {
+   "triangles": 298,
+   "median_move_x_y_z_m": [
+    0.654,
+    -0.029,
+    0.042
+   ]
+  },
+  "x 12-14, y 2-4": {
+   "triangles": 313,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 12-14, y 4-6": {
+   "triangles": 300,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 12-14, y 6-8": {
+   "triangles": 389,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 12-14, y 8-10": {
+   "triangles": 557,
+   "median_move_x_y_z_m": [
+    0.001,
+    0.0,
+    0.0
+   ]
+  },
+  "x 12-14, y 10-12": {
+   "triangles": 91,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 12-14, y 12-14": {
+   "triangles": 48,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 12-14, y 14-16": {
+   "triangles": 706,
+   "median_move_x_y_z_m": [
+    0.075,
+    0.005,
+    0.001
+   ]
+  },
+  "x 12-14, y 16-18": {
+   "triangles": 350,
+   "median_move_x_y_z_m": [
+    0.558,
+    -0.034,
+    0.011
+   ]
+  },
+  "x 12-14, y 18-20": {
+   "triangles": 362,
+   "median_move_x_y_z_m": [
+    0.655,
+    -0.062,
+    0.003
+   ]
+  },
+  "x 12-14, y 20-22": {
+   "triangles": 326,
+   "median_move_x_y_z_m": [
+    0.737,
+    -0.072,
+    0.048
+   ]
+  },
+  "x 14-16, y 4-6": {
+   "triangles": 129,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 14-16, y 6-8": {
+   "triangles": 299,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 14-16, y 8-10": {
+   "triangles": 300,
+   "median_move_x_y_z_m": [
+    0.031,
+    0.019,
+    -0.004
+   ]
+  },
+  "x 14-16, y 10-12": {
+   "triangles": 554,
+   "median_move_x_y_z_m": [
+    0.004,
+    0.007,
+    -0.0
+   ]
+  },
+  "x 14-16, y 12-14": {
+   "triangles": 487,
+   "median_move_x_y_z_m": [
+    0.001,
+    0.0,
+    0.0
+   ]
+  },
+  "x 14-16, y 14-16": {
+   "triangles": 436,
+   "median_move_x_y_z_m": [
+    0.549,
+    0.008,
+    0.035
+   ]
+  },
+  "x 14-16, y 16-18": {
+   "triangles": 408,
+   "median_move_x_y_z_m": [
+    0.773,
+    -0.035,
+    -0.008
+   ]
+  },
+  "x 14-16, y 18-20": {
+   "triangles": 270,
+   "median_move_x_y_z_m": [
+    0.85,
+    -0.096,
+    -0.01
+   ]
+  },
+  "x 14-16, y 20-22": {
+   "triangles": 156,
+   "median_move_x_y_z_m": [
+    0.849,
+    -0.104,
+    0.009
+   ]
+  },
+  "x 16-18, y 4-6": {
+   "triangles": 133,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 16-18, y 6-8": {
+   "triangles": 181,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 16-18, y 8-10": {
+   "triangles": 401,
+   "median_move_x_y_z_m": [
+    0.064,
+    0.02,
+    0.012
+   ]
+  },
+  "x 16-18, y 10-12": {
+   "triangles": 414,
+   "median_move_x_y_z_m": [
+    0.2,
+    0.055,
+    -0.015
+   ]
+  },
+  "x 16-18, y 12-14": {
+   "triangles": 285,
+   "median_move_x_y_z_m": [
+    0.458,
+    0.064,
+    -0.088
+   ]
+  },
+  "x 16-18, y 14-16": {
+   "triangles": 572,
+   "median_move_x_y_z_m": [
+    0.926,
+    -0.019,
+    -0.084
+   ]
+  },
+  "x 16-18, y 16-18": {
+   "triangles": 560,
+   "median_move_x_y_z_m": [
+    1.075,
+    -0.087,
+    -0.034
+   ]
+  },
+  "x 16-18, y 18-20": {
+   "triangles": 444,
+   "median_move_x_y_z_m": [
+    1.028,
+    -0.11,
+    -0.009
+   ]
+  },
+  "x 16-18, y 20-22": {
+   "triangles": 219,
+   "median_move_x_y_z_m": [
+    0.972,
+    -0.107,
+    -0.068
+   ]
+  },
+  "x 18-20, y 4-6": {
+   "triangles": 48,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 18-20, y 6-8": {
+   "triangles": 89,
+   "median_move_x_y_z_m": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 18-20, y 8-10": {
+   "triangles": 186,
+   "median_move_x_y_z_m": [
+    0.098,
+    -0.002,
+    -0.016
+   ]
+  },
+  "x 18-20, y 10-12": {
+   "triangles": 373,
+   "median_move_x_y_z_m": [
+    0.255,
+    -0.033,
+    -0.07
+   ]
+  },
+  "x 18-20, y 12-14": {
+   "triangles": 381,
+   "median_move_x_y_z_m": [
+    0.548,
+    0.026,
+    -0.131
+   ]
+  },
+  "x 18-20, y 14-16": {
+   "triangles": 286,
+   "median_move_x_y_z_m": [
+    1.191,
+    -0.0,
+    -0.768
+   ]
+  },
+  "x 18-20, y 16-18": {
+   "triangles": 401,
+   "median_move_x_y_z_m": [
+    1.416,
+    -0.14,
+    -0.179
+   ]
+  },
+  "x 18-20, y 18-20": {
+   "triangles": 412,
+   "median_move_x_y_z_m": [
+    1.263,
+    -0.115,
+    -0.122
+   ]
+  },
+  "x 18-20, y 20-22": {
+   "triangles": 241,
+   "median_move_x_y_z_m": [
+    1.036,
+    -0.062,
+    -0.284
+   ]
+  },
+  "x 20-22, y 18-20": {
+   "triangles": 120,
+   "median_move_x_y_z_m": [
+    1.102,
+    -0.083,
+    -0.786
+   ]
+  },
+  "x 20-22, y 20-22": {
+   "triangles": 151,
+   "median_move_x_y_z_m": [
+    0.929,
+    -0.037,
+    -0.726
+   ]
+  }
+ },
+ "ceiling_edges_inside_the_outline": {
+  "edges": 79692,
+  "length_after_over_before_p1_p50_p99_max": [
+   0.94,
+   1.0,
+   1.214,
+   2.35
+  ],
+  "over_1_2": 930,
+  "over_1_3": 265,
+  "over_1_3_at_x_m": [
+   9.553,
+   20.253
+  ],
+  "over_1_3_at_y_m": [
+   13.343,
+   20.402
+  ],
+  "over_1_3_in_from_the_plan_wall_line_m_min_max": [
+   0.005,
+   6.19
+  ]
+ }
+}

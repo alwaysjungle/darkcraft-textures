@@ -9,7 +9,11 @@ where (x and y extent), the piece whose top the cell is, and the signed distance
 The floor cells 1.5 m or more inside the plan line (the plan's room
 height rule, road step 34: 6 m once 1.5 m in from the wall line) are reported the same way.
 Between the kits: the cells that are floor in one kit only, and the floor cells whose ceiling moved by more than 1 cm, with the same
-split.
+split. Those inside the outline are also split by how far in from the plan wall line they are (0-0.5, 0.5-1.5, 1.5-3 and 3 m or
+more): per band, how many went down and up by more than 1 cm, the move (min, median, max; down < 0), the lowest ceiling after, the
+cells with the largest rise and drop (x, y, ceiling before, after), and where the cells that rose more than 5 cm are. Last, the floor
+cells whose ceiling is under 6 m in this kit and was not before (listed with x, y, ceiling after and before, the top there, and the
+distance in from the line).
     python3 ceiling_over_floor.py KIT_BEFORE KIT_AFTER OUT.json"""
 import json, os, sys
 import numpy as np, cv2
@@ -53,6 +57,20 @@ def main():
                 'ceiling_before_m_min': round(float(np.nanmin(Ub[m])), 3), 'ceiling_after_m_min': round(float(np.nanmin(Ua[m])), 3),
                 'moved_m_min_max': [round(float(np.nanmin(d)), 3), round(float(np.nanmax(d)), 3)] if np.isfinite(d).any() else None,
                 'roof_over_them_before_after': [int((~np.isnan(Ub[m])).sum()), int((~np.isnan(Ua[m])).sum())]})
+    # inside the outline, by how far in from the plan wall line the cell is: how the ceiling moved (down < 0, up > 0)
+    bands = {}
+    for lab, lo, hi in (('0_to_0_5_m_in', 0.0, 0.5), ('0_5_to_1_5_m_in', 0.5, 1.5), ('1_5_to_3_m_in', 1.5, 3.0), ('3_m_or_more_in', 3.0, 99.0)):
+        m = mv & IN & (D > lo) & (D <= hi) & ~np.isnan(Ub) & ~np.isnan(Ua)
+        if not m.any(): bands[lab] = None; continue
+        d = Ua[m] - Ub[m]; jj, ii = np.where(m); k_up, k_dn = int(np.argmax(d)), int(np.argmin(d))
+        bands[lab] = {'cells': int(m.sum()), 'down_over_1_cm': int((d < -0.01).sum()), 'up_over_1_cm': int((d > 0.01).sum()),
+                      'moved_m_min_p50_max': [round(float(d.min()), 3), round(float(np.median(d)), 3), round(float(d.max()), 3)],
+                      'ceiling_after_m_min': round(float(Ua[m].min()), 3),
+                      'largest_rise_at_x_y_before_after_m': [round(float(X[jj[k_up], ii[k_up]]), 3), round(float(Y[jj[k_up], ii[k_up]]), 3), round(float(Ub[jj[k_up], ii[k_up]]), 3), round(float(Ua[jj[k_up], ii[k_up]]), 3)],
+                      'largest_drop_at_x_y_before_after_m': [round(float(X[jj[k_dn], ii[k_dn]]), 3), round(float(Y[jj[k_dn], ii[k_dn]]), 3), round(float(Ub[jj[k_dn], ii[k_dn]]), 3), round(float(Ua[jj[k_dn], ii[k_dn]]), 3)]}
+        up5 = d > 0.05
+        if up5.any(): bands[lab]['up_over_5_cm'] = {'cells': int(up5.sum()), 'x_m': [round(float(X[m][up5].min()), 3), round(float(X[m][up5].max()), 3)], 'y_m': [round(float(Y[m][up5].min()), 3), round(float(Y[m][up5].max()), 3)]}
+    ch['floor_in_both_ceiling_moved_over_1_cm']['inside_the_plan_outline_by_how_far_in_from_the_plan_wall_line'] = bands
     new_low = Fa & ~np.isnan(Ua) & (Ua < 6.0) & ~(Fb & ~np.isnan(Ub) & (Ub < 6.0))
     ch['floor_cells_under_6_m_after_and_not_before'] = {'inside_the_plan_outline': place(new_low & IN, X, Y, D), 'outside_it': place(new_low & ~IN, X, Y, D),
                                                         'list_x_y_ceiling_after_before_top_after_in_from_the_line': [

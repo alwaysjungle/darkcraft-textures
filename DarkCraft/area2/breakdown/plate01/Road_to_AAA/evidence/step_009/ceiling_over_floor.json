@@ -1,5 +1,5 @@
 {
- "what": "Road step 9 (as step 8 made it): the builder's \"ceiling over the floor\" (kit.json seated_on_walls, after_true_walls: ceiling_over_floor_m_p1_p50; the\nkit README's table), made again with numpy and split by where the cells are. The builder's grid (plate01_tripo_kit.py, seal_grids) is\n0.25 m cells over x and y 0-24 m. A cell is floor when the highest surface of every piece but the roof there is under 1.6 m, and its\nceiling is the roof's lowest surface above z = -1 (made again here as make/wall_top_cover.py does, with plate01_roof_bend's rasteriser\nat the cell centres; the dressing is left out, as the leak test leaves it out). Per kit: the floor cells inside the plan's outline\n(plate01_map_pieces.O) and outside it, the 1st and 50th percentiles of the ceiling over each, and the cells under 6 m: how many,\nwhere (x and y extent), the piece whose top the cell is, and the signed distance from the plan wall line (+ inside the outline).\nThe floor cells 1.5 m or more inside the plan line (the plan's room\nheight rule, road step 34: 6 m once 1.5 m in from the wall line) are reported the same way.\nBetween the kits: the cells that are floor in one kit only, and the floor cells whose ceiling moved by more than 1 cm, with the same\nsplit.",
+ "what": "Road step 9 (as step 8 made it): the builder's \"ceiling over the floor\" (kit.json seated_on_walls, after_true_walls: ceiling_over_floor_m_p1_p50; the\nkit README's table), made again with numpy and split by where the cells are. The builder's grid (plate01_tripo_kit.py, seal_grids) is\n0.25 m cells over x and y 0-24 m. A cell is floor when the highest surface of every piece but the roof there is under 1.6 m, and its\nceiling is the roof's lowest surface above z = -1 (made again here as make/wall_top_cover.py does, with plate01_roof_bend's rasteriser\nat the cell centres; the dressing is left out, as the leak test leaves it out). Per kit: the floor cells inside the plan's outline\n(plate01_map_pieces.O) and outside it, the 1st and 50th percentiles of the ceiling over each, and the cells under 6 m: how many,\nwhere (x and y extent), the piece whose top the cell is, and the signed distance from the plan wall line (+ inside the outline).\nThe floor cells 1.5 m or more inside the plan line (the plan's room\nheight rule, road step 34: 6 m once 1.5 m in from the wall line) are reported the same way.\nBetween the kits: the cells that are floor in one kit only, and the floor cells whose ceiling moved by more than 1 cm, with the same\nsplit. Those inside the outline are also split by how far in from the plan wall line they are (0-0.5, 0.5-1.5, 1.5-3 and 3 m or\nmore): per band, how many went down and up by more than 1 cm, the move (min, median, max; down < 0), the lowest ceiling after, the\ncells with the largest rise and drop (x, y, ceiling before, after), and where the cells that rose more than 5 cm are. Last, the floor\ncells whose ceiling is under 6 m in this kit and was not before (listed with x, y, ceiling after and before, the top there, and the\ndistance in from the line).",
  "before": {
   "all": {
    "floor_cells": 4898,
@@ -282,6 +282,144 @@
      221,
      306
     ]
+   },
+   "inside_the_plan_outline_by_how_far_in_from_the_plan_wall_line": {
+    "0_to_0_5_m_in": {
+     "cells": 199,
+     "down_over_1_cm": 121,
+     "up_over_1_cm": 78,
+     "moved_m_min_p50_max": [
+      -1.448,
+      -0.032,
+      0.385
+     ],
+     "ceiling_after_m_min": 5.733,
+     "largest_rise_at_x_y_before_after_m": [
+      19.375,
+      17.125,
+      6.345,
+      6.73
+     ],
+     "largest_drop_at_x_y_before_after_m": [
+      19.375,
+      15.125,
+      7.255,
+      5.806
+     ],
+     "up_over_5_cm": {
+      "cells": 58,
+      "x_m": [
+       9.625,
+       20.625
+      ],
+      "y_m": [
+       12.875,
+       21.125
+      ]
+     }
+    },
+    "0_5_to_1_5_m_in": {
+     "cells": 441,
+     "down_over_1_cm": 184,
+     "up_over_1_cm": 257,
+     "moved_m_min_p50_max": [
+      -0.444,
+      0.021,
+      0.551
+     ],
+     "ceiling_after_m_min": 6.023,
+     "largest_rise_at_x_y_before_after_m": [
+      18.125,
+      16.375,
+      6.317,
+      6.868
+     ],
+     "largest_drop_at_x_y_before_after_m": [
+      18.875,
+      14.625,
+      6.467,
+      6.023
+     ],
+     "up_over_5_cm": {
+      "cells": 176,
+      "x_m": [
+       8.875,
+       20.375
+      ],
+      "y_m": [
+       12.125,
+       20.625
+      ]
+     }
+    },
+    "1_5_to_3_m_in": {
+     "cells": 636,
+     "down_over_1_cm": 386,
+     "up_over_1_cm": 250,
+     "moved_m_min_p50_max": [
+      -0.212,
+      -0.019,
+      0.326
+     ],
+     "ceiling_after_m_min": 6.384,
+     "largest_rise_at_x_y_before_after_m": [
+      18.375,
+      18.125,
+      6.714,
+      7.04
+     ],
+     "largest_drop_at_x_y_before_after_m": [
+      14.625,
+      18.375,
+      7.248,
+      7.036
+     ],
+     "up_over_5_cm": {
+      "cells": 141,
+      "x_m": [
+       8.375,
+       19.125
+      ],
+      "y_m": [
+       12.875,
+       19.625
+      ]
+     }
+    },
+    "3_m_or_more_in": {
+     "cells": 703,
+     "down_over_1_cm": 422,
+     "up_over_1_cm": 281,
+     "moved_m_min_p50_max": [
+      -0.365,
+      -0.019,
+      0.492
+     ],
+     "ceiling_after_m_min": 6.583,
+     "largest_rise_at_x_y_before_after_m": [
+      12.625,
+      15.125,
+      7.25,
+      7.742
+     ],
+     "largest_drop_at_x_y_before_after_m": [
+      11.125,
+      15.125,
+      7.782,
+      7.416
+     ],
+     "up_over_5_cm": {
+      "cells": 171,
+      "x_m": [
+       7.375,
+       16.875
+      ],
+      "y_m": [
+       10.125,
+       18.125
+      ]
+     }
+    }
    }
   },
   "floor_cells_under_6_m_after_and_not_before": {
