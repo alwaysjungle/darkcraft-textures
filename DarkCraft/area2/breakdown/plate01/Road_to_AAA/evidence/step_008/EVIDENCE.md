@@ -35,10 +35,10 @@
   - Its height-to-width stretch is **1.20** (1.19991), down from 1.68. `kit.json` `scale_xyz` went from [9.525, 8.001, 14.69] to [9.525, 8.001, 10.475].
   - Its top came down from 7.59 m to 5.41 m.
   - Its UVs and images are untouched. Its mesh is the same full-density mesh, drawn 0.7131 times as tall.
-- **The roof's rim is bent down onto it**, with steps 6 and 7's S (`plate01_roof_bend.py`), and two new rules this wall needed:
+- **The roof's rim is bent down onto it**, with steps 6 and 7's S (`plate01_roof_bend.py`), and three new rules this wall needed:
   - **the reach droop.** Where the roof's notched edge runs out of underside before the face's drop (y 15.12-15.67), the roof droops the rest of the way down: at most 0.53 m.
   - **the rim let back out.** Behind P01-W's face, the rim that the S pulled in goes back toward where it ended before the bend. P01-W's top runs 2-2.5 m back from its face to the kit's west edge, and the plain bend left the back of it bare. That plain bend was built and measured first and not kept: the builder's seal read 0.232 of wall faces with no roof over them (0.202 before).
-  - **the let-back held inside the wall's back face.** Let back freely, the rim's end came out of P01-W's back face, outside the level: up to 0.2 m past it, 3.7-4.3 m up, along y 10.1-14.2 (0.61 m² of roof in open air behind the wall). That build was not kept. Now a vertex let back that has wall at its height outward stops more than 0.1 m short of where the wall's body ends, and none of the roof stands past the back face: over y 9-15 its westmost point is 0.05-0.15 m inside it (C2d).
+  - **the let-back held inside the wall's back face.** Let back freely, the rim's end came out of P01-W's back face, outside the level: 0.15-0.25 m past it (on a 5 cm grid), 3.7-4.3 m up, along y 10.1-14.2 (0.61 m² of roof in open air behind the wall). That build was not kept. Now a vertex let back that has wall at its height outward stops more than 0.1 m short of where the wall's body ends, and none of the roof stands past the back face: over y 9-15 its westmost point is 0.05-0.15 m inside it (C2d).
   - At P01-W's face the roof comes down 1.62 m (median). In every one of the 148 face columns, the roof's underside reaches at least 0.29 m *below* the wall's top (0.73 m at the median) within 25 cm behind the face.
   - The ceiling 1.5 m or more in from the wall line: its lowest point is 6.24 m before and after (the plan asks for 6 m). Inside the plan outline, the builder's grid has the same 13 floor cells under 6 m before and after (`ceiling_over_floor.json`).
   - 34 roof triangles fold, none in the room and none within 0.6 m of it. No view sees one of them (`folds_seen.json`). No ray through every 2nd pixel of the 144 views meets a roof triangle from behind, before or after (`backfaces_in_view.json`).
@@ -73,7 +73,7 @@
    - The builder shades every piece on its shape in kit space (step 5), so P01-W's normals were made again for the new shape (`normals_fit.json`).
    - Its top went from 7.59 m to 5.41 m.
 2. **The roof's rim is bent down onto it.**
-   - The code is `plate01_roof_bend.py`, run by the builder; this step added two rules to it (its docstring gives each). The record is in `kit.json` `pieces.P01-ROOF.rim_bent_onto['P01-W']`, copied into `roof_bend_record.json`.
+   - The code is `plate01_roof_bend.py`, run by the builder; this step added three rules to it, 5, 6 and 7 (its docstring gives each). The record is in `kit.json` `pieces.P01-ROOF.rim_bent_onto['P01-W']`, copied into `roof_bend_record.json`.
    - **The S** is steps 6 and 7's. Over P01-W's span, y 8.3-15.7, it is full; it fades out over y 5.3-8.3 and y 15.7-18.7.
    - **Step 7's rules over P01-W.**
      - The face line (held near the plan line): P01-W's face stands within 1.25 m of the plan line along the whole span, so no column is held, and none has no face of its own (`face_line.held_in_from_the_plan_wall_line` and `no_face_of_its_own` are empty).
