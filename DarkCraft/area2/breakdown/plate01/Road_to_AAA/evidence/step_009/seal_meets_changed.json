@@ -1,0 +1,1188 @@
+{
+ "what": "Road step 9: which of the leak test's inner wall cells changed between \"the roof meets the wall\" and not, piece by piece.\n\nThe leak test (plate01_kit_leaks.py, its roof seal) counts an inner wall cell as meeting the roof when the roof's underside over it is\nno more than 0.25 m above the wall's top (gap = underside minus top <= 0.25; a cell with no roof over it does not meet). The grid, the\ntops, the underside and the inner cells are made again from the GLBs with make/roof_seal_room.py's functions (its counts equal the leak\ntest's in both kits: roof_seal_room.json). For each piece: its inner cells and those that meet, in each kit; and every cell that is an\ninner wall cell in either kit and meets in one kit but not the other: its place, its top, the underside and the gap in each kit, and its\ndistance from the plan's room outline (negative inside).",
+ "by_piece": {
+  "P01-E": {
+   "inner_cells_before_after": [
+    44,
+    45
+   ],
+   "meet_before_after": [
+    5,
+    18
+   ],
+   "meet_only_before": 1,
+   "meet_only_after": 14,
+   "cells_that_changed_x_y_top_underside_gap_before_and_after_in_from_the_line": [
+    {
+     "x": 21.125,
+     "y": 8.625,
+     "meets": {
+      "before": true,
+      "after": false
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.38,
+      7.38
+     ],
+     "underside_m": [
+      7.6,
+      7.65
+     ],
+     "gap_m": [
+      0.22,
+      0.27
+     ],
+     "distance_from_the_room_outline_m": 1.55
+    },
+    {
+     "x": 20.375,
+     "y": 14.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.53,
+      7.53
+     ],
+     "underside_m": [
+      null,
+      5.92
+     ],
+     "gap_m": [
+      null,
+      -1.61
+     ],
+     "distance_from_the_room_outline_m": 0.38
+    },
+    {
+     "x": 20.375,
+     "y": 14.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.54,
+      7.54
+     ],
+     "underside_m": [
+      null,
+      5.77
+     ],
+     "gap_m": [
+      null,
+      -1.77
+     ],
+     "distance_from_the_room_outline_m": 0.43
+    },
+    {
+     "x": 20.375,
+     "y": 14.625,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.54,
+      7.54
+     ],
+     "underside_m": [
+      null,
+      5.63
+     ],
+     "gap_m": [
+      null,
+      -1.91
+     ],
+     "distance_from_the_room_outline_m": 0.59
+    },
+    {
+     "x": 20.375,
+     "y": 14.875,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.52,
+      7.52
+     ],
+     "underside_m": [
+      null,
+      6.26
+     ],
+     "gap_m": [
+      null,
+      -1.26
+     ],
+     "distance_from_the_room_outline_m": 0.77
+    },
+    {
+     "x": 20.625,
+     "y": 15.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.54,
+      7.54
+     ],
+     "underside_m": [
+      null,
+      6.03
+     ],
+     "gap_m": [
+      null,
+      -1.51
+     ],
+     "distance_from_the_room_outline_m": 1.02
+    },
+    {
+     "x": 20.875,
+     "y": 15.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.5,
+      7.5
+     ],
+     "underside_m": [
+      null,
+      5.81
+     ],
+     "gap_m": [
+      null,
+      -1.69
+     ],
+     "distance_from_the_room_outline_m": 1.29
+    },
+    {
+     "x": 20.875,
+     "y": 15.625,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.5,
+      7.5
+     ],
+     "underside_m": [
+      null,
+      5.33
+     ],
+     "gap_m": [
+      null,
+      -2.17
+     ],
+     "distance_from_the_room_outline_m": 1.36
+    },
+    {
+     "x": 20.875,
+     "y": 15.875,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.5,
+      7.5
+     ],
+     "underside_m": [
+      null,
+      5.15
+     ],
+     "gap_m": [
+      null,
+      -2.35
+     ],
+     "distance_from_the_room_outline_m": 1.46
+    },
+    {
+     "x": 21.125,
+     "y": 15.875,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.51,
+      7.51
+     ],
+     "underside_m": [
+      null,
+      5.11
+     ],
+     "gap_m": [
+      null,
+      -2.4
+     ],
+     "distance_from_the_room_outline_m": 1.68
+    },
+    {
+     "x": 21.125,
+     "y": 16.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.51,
+      7.51
+     ],
+     "underside_m": [
+      null,
+      5.08
+     ],
+     "gap_m": [
+      null,
+      -2.42
+     ],
+     "distance_from_the_room_outline_m": 1.68
+    },
+    {
+     "x": 21.125,
+     "y": 16.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.34,
+      7.34
+     ],
+     "underside_m": [
+      null,
+      5.18
+     ],
+     "gap_m": [
+      null,
+      -2.16
+     ],
+     "distance_from_the_room_outline_m": 1.58
+    },
+    {
+     "x": 21.375,
+     "y": 16.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.1,
+      7.1
+     ],
+     "underside_m": [
+      null,
+      4.97
+     ],
+     "gap_m": [
+      null,
+      -2.14
+     ],
+     "distance_from_the_room_outline_m": 1.81
+    },
+    {
+     "x": 21.875,
+     "y": 16.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.88,
+      6.88
+     ],
+     "underside_m": [
+      null,
+      5.07
+     ],
+     "gap_m": [
+      null,
+      -1.81
+     ],
+     "distance_from_the_room_outline_m": 2.27
+    },
+    {
+     "x": 22.125,
+     "y": 16.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.92,
+      6.92
+     ],
+     "underside_m": [
+      null,
+      5.33
+     ],
+     "gap_m": [
+      null,
+      -1.59
+     ],
+     "distance_from_the_room_outline_m": 2.5
+    }
+   ]
+  },
+  "P01-N": {
+   "inner_cells_before_after": [
+    30,
+    30
+   ],
+   "meet_before_after": [
+    23,
+    21
+   ],
+   "meet_only_before": 3,
+   "meet_only_after": 1,
+   "cells_that_changed_x_y_top_underside_gap_before_and_after_in_from_the_line": [
+    {
+     "x": 12.625,
+     "y": 21.625,
+     "meets": {
+      "before": true,
+      "after": false
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      3.81,
+      3.81
+     ],
+     "underside_m": [
+      3.86,
+      4.44
+     ],
+     "gap_m": [
+      0.05,
+      0.63
+     ],
+     "distance_from_the_room_outline_m": 0.35
+    },
+    {
+     "x": 14.125,
+     "y": 21.625,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      4.02,
+      4.02
+     ],
+     "underside_m": [
+      4.31,
+      4.17
+     ],
+     "gap_m": [
+      0.29,
+      0.15
+     ],
+     "distance_from_the_room_outline_m": 0.36
+    },
+    {
+     "x": 15.125,
+     "y": 21.625,
+     "meets": {
+      "before": true,
+      "after": false
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      4.15,
+      4.15
+     ],
+     "underside_m": [
+      4.32,
+      4.7
+     ],
+     "gap_m": [
+      0.17,
+      0.55
+     ],
+     "distance_from_the_room_outline_m": 0.36
+    },
+    {
+     "x": 15.375,
+     "y": 21.625,
+     "meets": {
+      "before": true,
+      "after": false
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      4.23,
+      4.23
+     ],
+     "underside_m": [
+      4.41,
+      4.91
+     ],
+     "gap_m": [
+      0.19,
+      0.68
+     ],
+     "distance_from_the_room_outline_m": 0.36
+    }
+   ]
+  },
+  "P01-NE": {
+   "inner_cells_before_after": [
+    53,
+    55
+   ],
+   "meet_before_after": [
+    23,
+    34
+   ],
+   "meet_only_before": 4,
+   "meet_only_after": 15,
+   "cells_that_changed_x_y_top_underside_gap_before_and_after_in_from_the_line": [
+    {
+     "x": 22.375,
+     "y": 16.875,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.9,
+      5.31
+     ],
+     "underside_m": [
+      null,
+      5.05
+     ],
+     "gap_m": [
+      null,
+      -0.26
+     ],
+     "distance_from_the_room_outline_m": 2.51
+    },
+    {
+     "x": 22.375,
+     "y": 17.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.85,
+      5.26
+     ],
+     "underside_m": [
+      null,
+      4.92
+     ],
+     "gap_m": [
+      null,
+      -0.34
+     ],
+     "distance_from_the_room_outline_m": 2.41
+    },
+    {
+     "x": 22.375,
+     "y": 18.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.73,
+      5.18
+     ],
+     "underside_m": [
+      null,
+      4.87
+     ],
+     "gap_m": [
+      null,
+      -0.3
+     ],
+     "distance_from_the_room_outline_m": 1.88
+    },
+    {
+     "x": 22.375,
+     "y": 18.625,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.8,
+      5.23
+     ],
+     "underside_m": [
+      null,
+      4.91
+     ],
+     "gap_m": [
+      null,
+      -0.31
+     ],
+     "distance_from_the_room_outline_m": 1.78
+    },
+    {
+     "x": 22.375,
+     "y": 18.875,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.69,
+      5.14
+     ],
+     "underside_m": [
+      null,
+      4.95
+     ],
+     "gap_m": [
+      null,
+      -0.2
+     ],
+     "distance_from_the_room_outline_m": 1.69
+    },
+    {
+     "x": 22.375,
+     "y": 19.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.72,
+      5.17
+     ],
+     "underside_m": [
+      null,
+      4.97
+     ],
+     "gap_m": [
+      null,
+      -0.19
+     ],
+     "distance_from_the_room_outline_m": 1.6
+    },
+    {
+     "x": 22.375,
+     "y": 19.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.81,
+      5.24
+     ],
+     "underside_m": [
+      null,
+      5.0
+     ],
+     "gap_m": [
+      null,
+      -0.24
+     ],
+     "distance_from_the_room_outline_m": 1.52
+    },
+    {
+     "x": 22.375,
+     "y": 19.625,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.81,
+      5.24
+     ],
+     "underside_m": [
+      null,
+      5.0
+     ],
+     "gap_m": [
+      null,
+      -0.24
+     ],
+     "distance_from_the_room_outline_m": 1.44
+    },
+    {
+     "x": 22.375,
+     "y": 19.875,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.5,
+      4.99
+     ],
+     "underside_m": [
+      null,
+      4.98
+     ],
+     "gap_m": [
+      null,
+      -0.01
+     ],
+     "distance_from_the_room_outline_m": 1.38
+    },
+    {
+     "x": 22.375,
+     "y": 20.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.48,
+      4.99
+     ],
+     "underside_m": [
+      null,
+      4.95
+     ],
+     "gap_m": [
+      null,
+      -0.03
+     ],
+     "distance_from_the_room_outline_m": 1.33
+    },
+    {
+     "x": 22.375,
+     "y": 20.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.23,
+      4.79
+     ],
+     "underside_m": [
+      null,
+      4.94
+     ],
+     "gap_m": [
+      null,
+      0.15
+     ],
+     "distance_from_the_room_outline_m": 1.3
+    },
+    {
+     "x": 15.875,
+     "y": 21.875,
+     "meets": {
+      "before": true,
+      "after": false
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      4.58,
+      3.52
+     ],
+     "underside_m": [
+      4.06,
+      4.73
+     ],
+     "gap_m": [
+      -0.52,
+      1.21
+     ],
+     "distance_from_the_room_outline_m": 0.61
+    },
+    {
+     "x": 16.125,
+     "y": 21.875,
+     "meets": {
+      "before": true,
+      "after": false
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      4.59,
+      3.53
+     ],
+     "underside_m": [
+      4.23,
+      4.91
+     ],
+     "gap_m": [
+      -0.36,
+      1.38
+     ],
+     "distance_from_the_room_outline_m": 0.61
+    },
+    {
+     "x": 16.375,
+     "y": 21.875,
+     "meets": {
+      "before": true,
+      "after": false
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      4.54,
+      3.49
+     ],
+     "underside_m": [
+      4.47,
+      5.63
+     ],
+     "gap_m": [
+      -0.07,
+      2.13
+     ],
+     "distance_from_the_room_outline_m": 0.61
+    },
+    {
+     "x": 16.625,
+     "y": 21.875,
+     "meets": {
+      "before": true,
+      "after": false
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      4.48,
+      3.45
+     ],
+     "underside_m": [
+      4.7,
+      5.86
+     ],
+     "gap_m": [
+      0.22,
+      2.41
+     ],
+     "distance_from_the_room_outline_m": 0.61
+    },
+    {
+     "x": 18.375,
+     "y": 22.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.14,
+      4.72
+     ],
+     "underside_m": [
+      6.53,
+      4.76
+     ],
+     "gap_m": [
+      0.39,
+      0.04
+     ],
+     "distance_from_the_room_outline_m": 0.86
+    },
+    {
+     "x": 18.625,
+     "y": 22.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.24,
+      4.8
+     ],
+     "underside_m": [
+      6.55,
+      4.75
+     ],
+     "gap_m": [
+      0.31,
+      -0.04
+     ],
+     "distance_from_the_room_outline_m": 0.87
+    },
+    {
+     "x": 22.125,
+     "y": 22.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.87,
+      5.28
+     ],
+     "underside_m": [
+      null,
+      4.5
+     ],
+     "gap_m": [
+      null,
+      -0.78
+     ],
+     "distance_from_the_room_outline_m": 1.62
+    },
+    {
+     "x": 22.375,
+     "y": 22.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.93,
+      5.33
+     ],
+     "underside_m": [
+      null,
+      4.61
+     ],
+     "gap_m": [
+      null,
+      -0.72
+     ],
+     "distance_from_the_room_outline_m": 1.8
+    }
+   ]
+  },
+  "P01-NW": {
+   "inner_cells_before_after": [
+    92,
+    92
+   ],
+   "meet_before_after": [
+    42,
+    47
+   ],
+   "meet_only_before": 0,
+   "meet_only_after": 5,
+   "cells_that_changed_x_y_top_underside_gap_before_and_after_in_from_the_line": [
+    {
+     "x": 5.375,
+     "y": 20.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.97,
+      6.97
+     ],
+     "underside_m": [
+      7.23,
+      7.13
+     ],
+     "gap_m": [
+      0.26,
+      0.16
+     ],
+     "distance_from_the_room_outline_m": -0.08
+    },
+    {
+     "x": 5.625,
+     "y": 20.625,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.88,
+      6.88
+     ],
+     "underside_m": [
+      7.24,
+      7.05
+     ],
+     "gap_m": [
+      0.36,
+      0.18
+     ],
+     "distance_from_the_room_outline_m": 0.27
+    },
+    {
+     "x": 5.875,
+     "y": 20.875,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.89,
+      6.89
+     ],
+     "underside_m": [
+      7.26,
+      7.06
+     ],
+     "gap_m": [
+      0.37,
+      0.17
+     ],
+     "distance_from_the_room_outline_m": 0.33
+    },
+    {
+     "x": 6.125,
+     "y": 21.125,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      6.99,
+      6.99
+     ],
+     "underside_m": [
+      7.28,
+      7.07
+     ],
+     "gap_m": [
+      0.3,
+      0.09
+     ],
+     "distance_from_the_room_outline_m": 0.4
+    },
+    {
+     "x": 6.375,
+     "y": 21.375,
+     "meets": {
+      "before": false,
+      "after": true
+     },
+     "inner": {
+      "before": true,
+      "after": true
+     },
+     "top_m": [
+      7.02,
+      7.02
+     ],
+     "underside_m": [
+      7.3,
+      7.07
+     ],
+     "gap_m": [
+      0.28,
+      0.04
+     ],
+     "distance_from_the_room_outline_m": 0.48
+    }
+   ]
+  },
+  "P01-S": {
+   "inner_cells_before_after": [
+    90,
+    90
+   ],
+   "meet_before_after": [
+    24,
+    24
+   ],
+   "meet_only_before": 0,
+   "meet_only_after": 0,
+   "cells_that_changed_x_y_top_underside_gap_before_and_after_in_from_the_line": []
+  },
+  "P01-SE": {
+   "inner_cells_before_after": [
+    1,
+    1
+   ],
+   "meet_before_after": [
+    0,
+    0
+   ],
+   "meet_only_before": 0,
+   "meet_only_after": 0,
+   "cells_that_changed_x_y_top_underside_gap_before_and_after_in_from_the_line": []
+  },
+  "P01-SW": {
+   "inner_cells_before_after": [
+    43,
+    43
+   ],
+   "meet_before_after": [
+    18,
+    18
+   ],
+   "meet_only_before": 0,
+   "meet_only_after": 0,
+   "cells_that_changed_x_y_top_underside_gap_before_and_after_in_from_the_line": []
+  },
+  "P01-W": {
+   "inner_cells_before_after": [
+    27,
+    27
+   ],
+   "meet_before_after": [
+    11,
+    11
+   ],
+   "meet_only_before": 0,
+   "meet_only_after": 0,
+   "cells_that_changed_x_y_top_underside_gap_before_and_after_in_from_the_line": []
+  }
+ }
+}

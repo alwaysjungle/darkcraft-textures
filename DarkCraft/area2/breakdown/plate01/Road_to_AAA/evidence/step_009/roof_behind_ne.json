@@ -1,0 +1,1059 @@
+{
+ "what": "Road step 9 (as step 8's make/roof_behind_west_wall.py does it for P01-W): the roof behind P01-NE's faces, before and after: where the\nroof's surface stands in open air behind the walls rather than inside their rock. Rule 8 (plate01_roof_draw.py) draws the roof's rim out\nover P01-NE and down into its body, held 0.1 m short of the wall's far side; this finds where any of it is in open air behind the faces:\nout through a wall's back, or under an overhang.\n\nOn a 0.05 m grid over x 14.0 to 24.5 and y 10.0 to 24.5 (vertical lines through the cell centres; plate01_roof_bend.hits, every\nprimitive at its node transform, kit space), every crossing of a P01-ROOF triangle with a cell's line is tested against every other\npiece but P01-DRESSING (every crossing of its triangles with the same line), piece by piece, since the pieces overlap one another: it is\ninside rock when an odd number of that piece's crossings lie above it (the meshes are closed: watertight.json), else in open air.\n\"Behind the faces\" is east of x 22.4 m (behind P01-NE's east face, whose 5 cm cells stand at x 22.18-22.38: rule 8's record; and well\nbehind P01-E's, at x 20.2-21.0 where the roof met it, y 14.5-16.4) or north of y 22.4 m (behind P01-NE's north face, at y 22.125-22.375\non the 0.25 m grid: ne_faces_ledges.json). Reported per kit, for the roof crossings behind the faces: those in rock; those above every\nother piece's crossing in their line (the roof over the walls' tops); and those in open air, split into those with no other piece in\ntheir line at all (past a wall's back face, or where no piece stands) and those with rock above them in their line (under an overhang):\ncells, area, x, y and z extent, and the same per part (behind the east face, behind the north face, and behind both at the corner), and\nthe open-air crossings per 1 m band along the face (of y behind the east face, of x behind the north face). Also, per 1 m band of y from 14 to\n22, the roof's eastmost crossing, and per 1 m band of x from 15 to 23, its northmost, with P01-NE's own eastmost (northmost) cell at that\ncrossing's height (a cell whose line has an odd number of P01-NE crossings above that height).",
+ "before": {
+  "in_rock": {
+   "cells": 1657,
+   "area_m2": 4.143,
+   "x_m": [
+    14.025,
+    22.675
+   ],
+   "y_m": [
+    10.025,
+    23.075
+   ],
+   "z_m": [
+    3.768,
+    7.493
+   ]
+  },
+  "over_the_walls_tops": {
+   "cells": 715,
+   "area_m2": 1.788,
+   "x_m": [
+    14.025,
+    23.275
+   ],
+   "y_m": [
+    10.025,
+    23.075
+   ],
+   "z_m": [
+    4.641,
+    8.206
+   ]
+  },
+  "open_air_no_piece_in_its_line": {
+   "cells": 1867,
+   "area_m2": 4.668,
+   "x_m": [
+    17.025,
+    23.725
+   ],
+   "y_m": [
+    10.025,
+    24.475
+   ],
+   "z_m": [
+    4.141,
+    8.197
+   ]
+  },
+  "open_air_under_rock": {
+   "cells": 22,
+   "area_m2": 0.055,
+   "x_m": [
+    20.375,
+    22.675
+   ],
+   "y_m": [
+    10.075,
+    23.075
+   ],
+   "z_m": [
+    6.205,
+    7.172
+   ]
+  },
+  "by_part": {
+   "behind_the_east_face": {
+    "over_the_walls_tops": {
+     "cells": 409,
+     "area_m2": 1.023,
+     "x_m": [
+      22.425,
+      23.275
+     ],
+     "y_m": [
+      10.025,
+      11.725
+     ],
+     "z_m": [
+      7.123,
+      8.206
+     ]
+    },
+    "in_rock": {
+     "cells": 193,
+     "area_m2": 0.483,
+     "x_m": [
+      22.425,
+      22.675
+     ],
+     "y_m": [
+      10.025,
+      11.975
+     ],
+     "z_m": [
+      7.065,
+      7.493
+     ]
+    },
+    "open_air_no_piece_in_its_line": {
+     "cells": 178,
+     "area_m2": 0.445,
+     "x_m": [
+      23.075,
+      23.725
+     ],
+     "y_m": [
+      10.025,
+      11.175
+     ],
+     "z_m": [
+      7.207,
+      8.197
+     ]
+    },
+    "open_air_under_rock": {
+     "cells": 6,
+     "area_m2": 0.015,
+     "x_m": [
+      22.675,
+      22.675
+     ],
+     "y_m": [
+      10.075,
+      11.675
+     ],
+     "z_m": [
+      7.131,
+      7.172
+     ]
+    }
+   },
+   "behind_the_north_face": {
+    "open_air_no_piece_in_its_line": {
+     "cells": 1689,
+     "area_m2": 4.223,
+     "x_m": [
+      17.025,
+      21.575
+     ],
+     "y_m": [
+      23.125,
+      24.475
+     ],
+     "z_m": [
+      4.141,
+      7.224
+     ]
+    },
+    "in_rock": {
+     "cells": 1464,
+     "area_m2": 3.66,
+     "x_m": [
+      14.025,
+      21.875
+     ],
+     "y_m": [
+      22.425,
+      23.075
+     ],
+     "z_m": [
+      3.768,
+      7.161
+     ]
+    },
+    "over_the_walls_tops": {
+     "cells": 306,
+     "area_m2": 0.765,
+     "x_m": [
+      14.025,
+      21.375
+     ],
+     "y_m": [
+      22.425,
+      23.075
+     ],
+     "z_m": [
+      4.641,
+      7.257
+     ]
+    },
+    "open_air_under_rock": {
+     "cells": 16,
+     "area_m2": 0.04,
+     "x_m": [
+      20.375,
+      21.125
+     ],
+     "y_m": [
+      23.075,
+      23.075
+     ],
+     "z_m": [
+      6.205,
+      6.264
+     ]
+    }
+   }
+  },
+  "open_air_by_1_m_band_along_the_face": {
+   "open_air_no_piece_in_its_line": {
+    "behind_the_east_face": {
+     "y_10_to_11": {
+      "cells": 171,
+      "area_m2": 0.428,
+      "x_m": [
+       23.075,
+       23.725
+      ],
+      "y_m": [
+       10.025,
+       10.975
+      ],
+      "z_m": [
+       7.207,
+       8.197
+      ]
+     },
+     "y_11_to_12": {
+      "cells": 7,
+      "area_m2": 0.018,
+      "x_m": [
+       23.075,
+       23.175
+      ],
+      "y_m": [
+       11.025,
+       11.175
+      ],
+      "z_m": [
+       7.209,
+       7.475
+      ]
+     }
+    },
+    "behind_the_north_face": {
+     "x_17_to_18": {
+      "cells": 276,
+      "area_m2": 0.69,
+      "x_m": [
+       17.025,
+       17.975
+      ],
+      "y_m": [
+       23.125,
+       24.375
+      ],
+      "z_m": [
+       4.141,
+       6.824
+      ]
+     },
+     "x_18_to_19": {
+      "cells": 535,
+      "area_m2": 1.338,
+      "x_m": [
+       18.025,
+       18.975
+      ],
+      "y_m": [
+       23.125,
+       24.475
+      ],
+      "z_m": [
+       5.912,
+       7.224
+      ]
+     },
+     "x_19_to_20": {
+      "cells": 464,
+      "area_m2": 1.16,
+      "x_m": [
+       19.025,
+       19.975
+      ],
+      "y_m": [
+       23.125,
+       24.325
+      ],
+      "z_m": [
+       6.104,
+       7.145
+      ]
+     },
+     "x_20_to_21": {
+      "cells": 330,
+      "area_m2": 0.825,
+      "x_m": [
+       20.025,
+       20.975
+      ],
+      "y_m": [
+       23.125,
+       24.075
+      ],
+      "z_m": [
+       6.158,
+       7.112
+      ]
+     },
+     "x_21_to_22": {
+      "cells": 84,
+      "area_m2": 0.21,
+      "x_m": [
+       21.025,
+       21.575
+      ],
+      "y_m": [
+       23.125,
+       23.625
+      ],
+      "z_m": [
+       6.259,
+       6.917
+      ]
+     }
+    }
+   },
+   "open_air_under_rock": {
+    "behind_the_east_face": {
+     "y_10_to_11": {
+      "cells": 4,
+      "area_m2": 0.01,
+      "x_m": [
+       22.675,
+       22.675
+      ],
+      "y_m": [
+       10.075,
+       10.225
+      ],
+      "z_m": [
+       7.145,
+       7.157
+      ]
+     },
+     "y_11_to_12": {
+      "cells": 2,
+      "area_m2": 0.005,
+      "x_m": [
+       22.675,
+       22.675
+      ],
+      "y_m": [
+       11.275,
+       11.675
+      ],
+      "z_m": [
+       7.131,
+       7.172
+      ]
+     }
+    },
+    "behind_the_north_face": {
+     "x_20_to_21": {
+      "cells": 13,
+      "area_m2": 0.033,
+      "x_m": [
+       20.375,
+       20.975
+      ],
+      "y_m": [
+       23.075,
+       23.075
+      ],
+      "z_m": [
+       6.205,
+       6.254
+      ]
+     },
+     "x_21_to_22": {
+      "cells": 3,
+      "area_m2": 0.008,
+      "x_m": [
+       21.025,
+       21.125
+      ],
+      "y_m": [
+       23.075,
+       23.075
+      ],
+      "z_m": [
+       6.257,
+       6.264
+      ]
+     }
+    }
+   }
+  },
+  "roof_furthest_out_by_1_m_band": {
+   "y_14_to_15": {
+    "roof_eastmost_x_m": 20.125,
+    "roof_z_there_m": [
+     6.694,
+     6.729
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_15_to_16": {
+    "roof_eastmost_x_m": 20.075,
+    "roof_z_there_m": [
+     7.181,
+     7.327
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 22.675
+   },
+   "y_16_to_17": {
+    "roof_eastmost_x_m": 20.875,
+    "roof_z_there_m": [
+     7.155,
+     7.303
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_17_to_18": {
+    "roof_eastmost_x_m": 21.375,
+    "roof_z_there_m": [
+     7.095,
+     7.267
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_18_to_19": {
+    "roof_eastmost_x_m": 21.675,
+    "roof_z_there_m": [
+     7.023,
+     7.239
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_19_to_20": {
+    "roof_eastmost_x_m": 21.925,
+    "roof_z_there_m": [
+     7.074,
+     7.119
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_20_to_21": {
+    "roof_eastmost_x_m": 22.075,
+    "roof_z_there_m": [
+     7.042,
+     7.081
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_21_to_22": {
+    "roof_eastmost_x_m": 22.075,
+    "roof_z_there_m": [
+     7.026,
+     7.096
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "x_15_to_16": {
+    "roof_northmost_y_m": 22.525,
+    "roof_z_there_m": [
+     4.99,
+     5.328
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_16_to_17": {
+    "roof_northmost_y_m": 23.075,
+    "roof_z_there_m": [
+     4.099,
+     4.14
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_17_to_18": {
+    "roof_northmost_y_m": 24.375,
+    "roof_z_there_m": [
+     5.927,
+     5.964
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_18_to_19": {
+    "roof_northmost_y_m": 24.475,
+    "roof_z_there_m": [
+     6.293,
+     6.305
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_19_to_20": {
+    "roof_northmost_y_m": 24.325,
+    "roof_z_there_m": [
+     6.229,
+     6.238
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_20_to_21": {
+    "roof_northmost_y_m": 24.075,
+    "roof_z_there_m": [
+     6.238,
+     6.273
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.025
+   },
+   "x_21_to_22": {
+    "roof_northmost_y_m": 23.625,
+    "roof_z_there_m": [
+     6.278,
+     6.296
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_22_to_23": {
+    "roof_northmost_y_m": 21.625,
+    "roof_z_there_m": [
+     7.0,
+     7.066
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.025
+   }
+  }
+ },
+ "after": {
+  "in_rock": {
+   "cells": 1989,
+   "area_m2": 4.973,
+   "x_m": [
+    14.025,
+    22.675
+   ],
+   "y_m": [
+    10.025,
+    23.075
+   ],
+   "z_m": [
+    3.584,
+    7.499
+   ]
+  },
+  "over_the_walls_tops": {
+   "cells": 1531,
+   "area_m2": 3.828,
+   "x_m": [
+    14.025,
+    23.275
+   ],
+   "y_m": [
+    10.025,
+    22.775
+   ],
+   "z_m": [
+    4.656,
+    8.211
+   ]
+  },
+  "open_air_no_piece_in_its_line": {
+   "cells": 265,
+   "area_m2": 0.663,
+   "x_m": [
+    14.025,
+    23.825
+   ],
+   "y_m": [
+    10.025,
+    23.175
+   ],
+   "z_m": [
+    3.949,
+    8.205
+   ]
+  },
+  "open_air_under_rock": {
+   "cells": 124,
+   "area_m2": 0.31,
+   "x_m": [
+    22.425,
+    22.675
+   ],
+   "y_m": [
+    10.075,
+    21.625
+   ],
+   "z_m": [
+    4.647,
+    7.27
+   ]
+  },
+  "by_part": {
+   "behind_both_the_corner": {
+    "in_rock": {
+     "cells": 40,
+     "area_m2": 0.1,
+     "x_m": [
+      22.425,
+      22.625
+     ],
+     "y_m": [
+      22.425,
+      22.975
+     ],
+     "z_m": [
+      4.525,
+      5.368
+     ]
+    }
+   },
+   "behind_the_east_face": {
+    "over_the_walls_tops": {
+     "cells": 737,
+     "area_m2": 1.843,
+     "x_m": [
+      22.425,
+      23.275
+     ],
+     "y_m": [
+      10.025,
+      22.125
+     ],
+     "z_m": [
+      4.656,
+      8.211
+     ]
+    },
+    "in_rock": {
+     "cells": 502,
+     "area_m2": 1.255,
+     "x_m": [
+      22.425,
+      22.675
+     ],
+     "y_m": [
+      10.025,
+      22.375
+     ],
+     "z_m": [
+      4.566,
+      7.499
+     ]
+    },
+    "open_air_under_rock": {
+     "cells": 124,
+     "area_m2": 0.31,
+     "x_m": [
+      22.425,
+      22.675
+     ],
+     "y_m": [
+      10.075,
+      21.625
+     ],
+     "z_m": [
+      4.647,
+      7.27
+     ]
+    },
+    "open_air_no_piece_in_its_line": {
+     "cells": 243,
+     "area_m2": 0.608,
+     "x_m": [
+      23.075,
+      23.825
+     ],
+     "y_m": [
+      10.025,
+      11.375
+     ],
+     "z_m": [
+      7.222,
+      8.205
+     ]
+    }
+   },
+   "behind_the_north_face": {
+    "in_rock": {
+     "cells": 1447,
+     "area_m2": 3.618,
+     "x_m": [
+      14.025,
+      22.375
+     ],
+     "y_m": [
+      22.425,
+      23.075
+     ],
+     "z_m": [
+      3.584,
+      5.513
+     ]
+    },
+    "over_the_walls_tops": {
+     "cells": 794,
+     "area_m2": 1.985,
+     "x_m": [
+      14.025,
+      21.725
+     ],
+     "y_m": [
+      22.425,
+      22.775
+     ],
+     "z_m": [
+      4.719,
+      6.546
+     ]
+    },
+    "open_air_no_piece_in_its_line": {
+     "cells": 22,
+     "area_m2": 0.055,
+     "x_m": [
+      14.025,
+      22.225
+     ],
+     "y_m": [
+      22.625,
+      23.175
+     ],
+     "z_m": [
+      3.949,
+      4.575
+     ]
+    }
+   }
+  },
+  "open_air_by_1_m_band_along_the_face": {
+   "open_air_no_piece_in_its_line": {
+    "behind_the_east_face": {
+     "y_10_to_11": {
+      "cells": 217,
+      "area_m2": 0.543,
+      "x_m": [
+       23.075,
+       23.825
+      ],
+      "y_m": [
+       10.025,
+       10.975
+      ],
+      "z_m": [
+       7.231,
+       8.205
+      ]
+     },
+     "y_11_to_12": {
+      "cells": 26,
+      "area_m2": 0.065,
+      "x_m": [
+       23.075,
+       23.325
+      ],
+      "y_m": [
+       11.025,
+       11.375
+      ],
+      "z_m": [
+       7.222,
+       7.616
+      ]
+     }
+    },
+    "behind_the_north_face": {
+     "x_14_to_15": {
+      "cells": 9,
+      "area_m2": 0.023,
+      "x_m": [
+       14.025,
+       14.225
+      ],
+      "y_m": [
+       22.625,
+       22.675
+      ],
+      "z_m": [
+       4.374,
+       4.575
+      ]
+     },
+     "x_21_to_22": {
+      "cells": 7,
+      "area_m2": 0.018,
+      "x_m": [
+       21.775,
+       21.975
+      ],
+      "y_m": [
+       23.125,
+       23.175
+      ],
+      "z_m": [
+       3.949,
+       4.193
+      ]
+     },
+     "x_22_to_23": {
+      "cells": 6,
+      "area_m2": 0.015,
+      "x_m": [
+       22.025,
+       22.225
+      ],
+      "y_m": [
+       23.125,
+       23.175
+      ],
+      "z_m": [
+       4.189,
+       4.386
+      ]
+     }
+    }
+   },
+   "open_air_under_rock": {
+    "behind_the_east_face": {
+     "y_10_to_11": {
+      "cells": 2,
+      "area_m2": 0.005,
+      "x_m": [
+       22.675,
+       22.675
+      ],
+      "y_m": [
+       10.075,
+       10.125
+      ],
+      "z_m": [
+       7.206,
+       7.211
+      ]
+     },
+     "y_11_to_12": {
+      "cells": 2,
+      "area_m2": 0.005,
+      "x_m": [
+       22.675,
+       22.675
+      ],
+      "y_m": [
+       11.275,
+       11.675
+      ],
+      "z_m": [
+       7.15,
+       7.27
+      ]
+     },
+     "y_17_to_18": {
+      "cells": 27,
+      "area_m2": 0.068,
+      "x_m": [
+       22.475,
+       22.575
+      ],
+      "y_m": [
+       17.325,
+       17.975
+      ],
+      "z_m": [
+       4.968,
+       5.378
+      ]
+     },
+     "y_18_to_19": {
+      "cells": 31,
+      "area_m2": 0.078,
+      "x_m": [
+       22.425,
+       22.575
+      ],
+      "y_m": [
+       18.025,
+       18.975
+      ],
+      "z_m": [
+       5.045,
+       5.384
+      ]
+     },
+     "y_19_to_20": {
+      "cells": 23,
+      "area_m2": 0.058,
+      "x_m": [
+       22.425,
+       22.525
+      ],
+      "y_m": [
+       19.025,
+       19.975
+      ],
+      "z_m": [
+       5.323,
+       5.376
+      ]
+     },
+     "y_20_to_21": {
+      "cells": 8,
+      "area_m2": 0.02,
+      "x_m": [
+       22.425,
+       22.625
+      ],
+      "y_m": [
+       20.775,
+       20.975
+      ],
+      "z_m": [
+       4.647,
+       5.278
+      ]
+     },
+     "y_21_to_22": {
+      "cells": 31,
+      "area_m2": 0.078,
+      "x_m": [
+       22.425,
+       22.525
+      ],
+      "y_m": [
+       21.025,
+       21.625
+      ],
+      "z_m": [
+       4.651,
+       5.111
+      ]
+     }
+    }
+   }
+  },
+  "roof_furthest_out_by_1_m_band": {
+   "y_14_to_15": {
+    "roof_eastmost_x_m": 20.925,
+    "roof_z_there_m": [
+     6.076,
+     6.108
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": null
+   },
+   "y_15_to_16": {
+    "roof_eastmost_x_m": 21.725,
+    "roof_z_there_m": [
+     5.583,
+     5.687
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": null
+   },
+   "y_16_to_17": {
+    "roof_eastmost_x_m": 22.525,
+    "roof_z_there_m": [
+     5.175,
+     5.283
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_17_to_18": {
+    "roof_eastmost_x_m": 22.625,
+    "roof_z_there_m": [
+     5.192,
+     5.306
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_18_to_19": {
+    "roof_eastmost_x_m": 22.625,
+    "roof_z_there_m": [
+     5.226,
+     5.333
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_19_to_20": {
+    "roof_eastmost_x_m": 22.525,
+    "roof_z_there_m": [
+     5.218,
+     5.308
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_20_to_21": {
+    "roof_eastmost_x_m": 22.625,
+    "roof_z_there_m": [
+     5.278,
+     5.439
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "y_21_to_22": {
+    "roof_eastmost_x_m": 22.625,
+    "roof_z_there_m": [
+     4.839,
+     4.845
+    ],
+    "P01-NE_eastmost_x_m_at_that_height": 23.475
+   },
+   "x_15_to_16": {
+    "roof_northmost_y_m": 22.575,
+    "roof_z_there_m": [
+     5.245,
+     5.772
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_16_to_17": {
+    "roof_northmost_y_m": 22.775,
+    "roof_z_there_m": [
+     5.209,
+     5.447
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_17_to_18": {
+    "roof_northmost_y_m": 23.025,
+    "roof_z_there_m": [
+     3.955,
+     3.964
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_18_to_19": {
+    "roof_northmost_y_m": 23.075,
+    "roof_z_there_m": [
+     3.935,
+     3.939
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_19_to_20": {
+    "roof_northmost_y_m": 22.975,
+    "roof_z_there_m": [
+     4.025,
+     4.059
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_20_to_21": {
+    "roof_northmost_y_m": 22.875,
+    "roof_z_there_m": [
+     3.923,
+     3.932
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.025
+   },
+   "x_21_to_22": {
+    "roof_northmost_y_m": 23.175,
+    "roof_z_there_m": [
+     4.15,
+     4.154
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   },
+   "x_22_to_23": {
+    "roof_northmost_y_m": 23.175,
+    "roof_z_there_m": [
+     4.198,
+     4.204
+    ],
+    "P01-NE_northmost_y_m_at_that_height": 23.075
+   }
+  }
+ }
+}

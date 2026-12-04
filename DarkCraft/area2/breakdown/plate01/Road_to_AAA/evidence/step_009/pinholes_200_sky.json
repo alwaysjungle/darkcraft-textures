@@ -1,0 +1,361 @@
+{
+ "what": "Road step 9: the pinholes of the 200 more random views (step 4's extra_shots.json) that are new or gone between step 8's kit and this\none: are their pixels sky seen through the sky hole?\n\nThe traces (step 8's trace_200_after.json, this step's trace_200_after.json: plate01_pinhole_trace.py --all-pixels --check 200\n--kit-only) list each view's pinholes (background blobs under 30 px) by their first pixel. A pinhole is new when no pinhole of the same\nview starts at the same pixel in step 8's trace, and gone the other way round. For each, its blob is found again in its kit's mask\n(masks_200_after.npz of step 8 or of this step; plate01_pinhole_trace.blobs, 8-connected), and each of its pixels is tested with the\ntrace's own sky-hole rule (plate01_pinhole_trace.roof_openings and .sky_share, on that kit: the ray crosses the lid's height inside the\nlid). Reported per pinhole: view, first pixel, size, nearest pieces (from the trace), and how many of its pixels leave through the sky\nhole.",
+ "new": {
+  "kit": "DarkCraft/area2/breakdown/plate01/Map_Pieces/kit",
+  "sky_hole_lid_z_m": 7.36,
+  "pinholes": [
+   {
+    "view": "X097",
+    "at": [
+     518,
+     0
+    ],
+    "px": 1,
+    "blob_px_found_again": 1,
+    "through_the_sky_hole_px": 1,
+    "touches_frame_edge": true,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-ROOF",
+      2.8,
+      12.08
+     ]
+    ]
+   },
+   {
+    "view": "X097",
+    "at": [
+     526,
+     1
+    ],
+    "px": 21,
+    "blob_px_found_again": 21,
+    "through_the_sky_hole_px": 21,
+    "touches_frame_edge": true,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-DRESSING",
+      2.9,
+      7.2
+     ],
+     [
+      "P01-ROOF",
+      43.7,
+      12.11
+     ]
+    ]
+   },
+   {
+    "view": "X097",
+    "at": [
+     535,
+     2
+    ],
+    "px": 21,
+    "blob_px_found_again": 21,
+    "through_the_sky_hole_px": 21,
+    "touches_frame_edge": true,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-DRESSING",
+      3.0,
+      7.2
+     ],
+     [
+      "P01-ROOF",
+      20.8,
+      12.11
+     ]
+    ]
+   },
+   {
+    "view": "X097",
+    "at": [
+     606,
+     0
+    ],
+    "px": 6,
+    "blob_px_found_again": 6,
+    "through_the_sky_hole_px": 6,
+    "touches_frame_edge": true,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-ROOF",
+      4.3,
+      10.78
+     ],
+     [
+      "P01-DRESSING",
+      26.0,
+      6.48
+     ]
+    ]
+   },
+   {
+    "view": "X114",
+    "at": [
+     1073,
+     500
+    ],
+    "px": 1,
+    "blob_px_found_again": 1,
+    "through_the_sky_hole_px": 1,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-ROOF",
+      6.1,
+      13.76
+     ],
+     [
+      "P01-DRESSING",
+      8.5,
+      9.87
+     ]
+    ]
+   },
+   {
+    "view": "X119",
+    "at": [
+     113,
+     217
+    ],
+    "px": 5,
+    "blob_px_found_again": 5,
+    "through_the_sky_hole_px": 5,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-ROOF",
+      7.2,
+      12.79
+     ],
+     [
+      "P01-DRESSING",
+      10.7,
+      9.14
+     ]
+    ]
+   }
+  ],
+  "count": 6,
+  "px": 55,
+  "px_through_the_sky_hole": 55
+ },
+ "gone": {
+  "kit": "/tmp/claude-0/-home-user-darkcraft-textures/8232184d-4148-5bed-b014-1f22b620416c/scratchpad/st/step9/serve_before/kit",
+  "sky_hole_lid_z_m": 7.58,
+  "pinholes": [
+   {
+    "view": "X013",
+    "at": [
+     778,
+     33
+    ],
+    "px": 26,
+    "blob_px_found_again": 26,
+    "through_the_sky_hole_px": 0,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-ROOF",
+      5.9,
+      5.26
+     ],
+     [
+      "P01-E",
+      10.1,
+      6.03
+     ]
+    ]
+   },
+   {
+    "view": "X021",
+    "at": [
+     1250,
+     153
+    ],
+    "px": 1,
+    "blob_px_found_again": 1,
+    "through_the_sky_hole_px": 0,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-ROOF",
+      6.1,
+      16.06
+     ],
+     [
+      "P01-NE",
+      9.8,
+      18.28
+     ]
+    ]
+   },
+   {
+    "view": "X028",
+    "at": [
+     266,
+     671
+    ],
+    "px": 2,
+    "blob_px_found_again": 2,
+    "through_the_sky_hole_px": 0,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-ROOF",
+      5.3,
+      10.68
+     ],
+     [
+      "P01-NE",
+      10.6,
+      12.29
+     ]
+    ]
+   },
+   {
+    "view": "X055",
+    "at": [
+     1070,
+     224
+    ],
+    "px": 1,
+    "blob_px_found_again": 1,
+    "through_the_sky_hole_px": 0,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-NE",
+      6.7,
+      13.33
+     ],
+     [
+      "P01-ROOF",
+      10.6,
+      11.61
+     ]
+    ]
+   },
+   {
+    "view": "X112",
+    "at": [
+     733,
+     225
+    ],
+    "px": 1,
+    "blob_px_found_again": 1,
+    "through_the_sky_hole_px": 0,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-ROOF",
+      16.5,
+      16.26
+     ],
+     [
+      "P01-NE",
+      17.1,
+      18.79
+     ]
+    ]
+   },
+   {
+    "view": "X119",
+    "at": [
+     132,
+     228
+    ],
+    "px": 9,
+    "blob_px_found_again": 9,
+    "through_the_sky_hole_px": 9,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-DRESSING",
+      10.6,
+      9.14
+     ],
+     [
+      "P01-ROOF",
+      27.3,
+      13.07
+     ]
+    ]
+   },
+   {
+    "view": "X133",
+    "at": [
+     781,
+     6
+    ],
+    "px": 3,
+    "blob_px_found_again": 3,
+    "through_the_sky_hole_px": 0,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-ROOF",
+      5.4,
+      10.03
+     ],
+     [
+      "P01-E",
+      12.3,
+      12.05
+     ]
+    ]
+   },
+   {
+    "view": "X176",
+    "at": [
+     938,
+     44
+    ],
+    "px": 1,
+    "blob_px_found_again": 1,
+    "through_the_sky_hole_px": 0,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-NE",
+      7.4,
+      15.64
+     ],
+     [
+      "P01-ROOF",
+      11.1,
+      13.64
+     ]
+    ]
+   },
+   {
+    "view": "X185",
+    "at": [
+     539,
+     2
+    ],
+    "px": 1,
+    "blob_px_found_again": 1,
+    "through_the_sky_hole_px": 0,
+    "touches_frame_edge": false,
+    "nearest_pieces_mm_at_m": [
+     [
+      "P01-NE",
+      7.7,
+      16.66
+     ],
+     [
+      "P01-ROOF",
+      10.1,
+      14.62
+     ]
+    ]
+   }
+  ],
+  "count": 9,
+  "px": 45,
+  "px_through_the_sky_hole": 9
+ }
+}
