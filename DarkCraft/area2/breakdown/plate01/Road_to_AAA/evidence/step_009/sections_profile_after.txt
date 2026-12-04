@@ -1,0 +1,396 @@
+== x = 15.0
+ 19.52 in  1.74  roof 7.19,7.61  NE top -0.02  N top 0.63
+ 19.62 in  1.64  roof 7.19,7.61  NE top -0.03  N top 0.63
+ 19.73 in  1.54  roof 7.17,7.61  NE top -0.06  N top 0.64
+ 19.82 in  1.44  roof 7.16,7.61  NE top -0.00  N top 0.64
+ 19.93 in  1.34  roof 7.14,7.60  NE top -0.02  N top 0.64
+ 20.02 in  1.24  roof 7.11,7.59  NE top -0.06  N top 0.64
+ 20.12 in  1.14  roof 7.09,7.59  NE top -0.08  N top 0.64
+ 20.23 in  1.04  roof 7.08,7.58  NE top -0.07  N top 0.64
+ 20.32 in  0.94  roof 7.06,7.57  NE top -0.07  N top 0.64
+ 20.43 in  0.84  roof 7.04,7.56  NE top 0.63  N top 0.64
+ 20.52 in  0.74  roof 7.02,7.56  NE top 0.97  N top 0.65
+ 20.62 in  0.64  roof 6.98,7.54  NE top 1.07  N top 0.65
+ 20.73 in  0.54  roof 6.93,7.51  NE top 1.18  N top 0.66
+ 20.82 in  0.44  roof 6.87,7.49  NE top 1.20  N top 0.65
+ 20.93 in  0.34  roof 6.79,7.46  NE top 1.21  N top 0.64
+ 21.02 in  0.24  roof 6.68,7.43  NE top 1.19  N top 0.64
+ 21.12 in  0.14  roof 6.57,7.38  NE top 1.21  N top 0.65
+ 21.23 in  0.04  roof 6.39,7.33  NE top 1.21  N top 0.65
+ 21.32 in -0.06  roof 6.17,7.28  NE top 1.20  N top 0.64
+ 21.43 in -0.16  roof 5.19,5.20,5.62,7.21  NE top 1.20  N top 3.29
+ 21.52 in -0.26  roof 4.90,7.12  NE top 1.21  N top 4.01
+ 21.62 in -0.36  roof 4.61,7.01  NE top 1.21  N top 4.27
+ 21.73 in -0.46  roof 4.57,6.90  NE top 1.21  N top 4.65
+ 21.82 in -0.56  roof 4.61,6.77  NE top 1.22  N top 4.64
+ 21.93 in -0.66  roof 4.87,6.65  NE top 1.23  N top 4.64
+ 22.02 in -0.76  roof 4.93,6.47  NE top 5.07  N top 4.64
+ 22.12 in -0.86  roof 4.94,6.23  NE top 5.27  N top 4.63
+ 22.23 in -0.96  roof 4.96,5.92  NE top 5.48  N top 4.63
+ 22.32 in -1.06  roof 5.14,5.62  NE top 5.49  N top 4.63
+ 22.43 in -1.16  roof 5.25,5.31  NE top 5.49  N top 4.63
+ 22.52 in -1.26  roof   NE top 5.49  N top 4.63
+ 22.62 in -1.36  roof   NE top 5.49
+ 22.73 in -1.46  roof   NE top 5.49
+ 22.82 in -1.56  roof   NE top 5.49
+ 22.93 in -1.66  roof   NE top 5.49
+ 23.02 in -1.76  roof   NE top 5.49
+ 23.12 in -1.86  roof 
+ 23.23 in -1.96  roof 
+== x = 16.6
+ 19.52 in  1.74  roof 7.24,7.64  NE top -0.01
+ 19.62 in  1.64  roof 7.22,7.64  NE top -0.02
+ 19.73 in  1.54  roof 7.18,7.63  NE top -0.00
+ 19.82 in  1.44  roof 7.14,7.62  NE top -0.00
+ 19.93 in  1.34  roof 7.10,7.61  NE top -0.01
+ 20.02 in  1.24  roof 7.06,7.60  NE top -0.01
+ 20.12 in  1.14  roof 7.01,7.58  NE top -0.03
+ 20.23 in  1.04  roof 6.96,7.56  NE top -0.00
+ 20.32 in  0.94  roof 6.93,7.55  NE top -0.00
+ 20.43 in  0.84  roof 6.90,7.53  NE top -0.00
+ 20.52 in  0.74  roof 6.88,7.52  NE top -0.00
+ 20.62 in  0.64  roof 6.85,7.51  NE top -0.00
+ 20.73 in  0.54  roof 6.83,7.49  NE top 0.65
+ 20.82 in  0.44  roof 6.82,7.48  NE top 1.13
+ 20.93 in  0.34  roof 6.81,7.46  NE top 1.20
+ 21.02 in  0.24  roof 6.78,7.45  NE top 1.23
+ 21.12 in  0.14  roof 6.74,7.44  NE top 1.20
+ 21.23 in  0.04  roof 6.69,7.42  NE top 1.21
+ 21.32 in -0.06  roof 6.63,7.39  NE top 1.20
+ 21.43 in -0.16  roof 6.56,7.35  NE top 1.20
+ 21.52 in -0.26  roof 6.47,7.32  NE top 1.20
+ 21.62 in -0.36  roof 6.38,7.27  NE top 1.18
+ 21.73 in -0.46  roof 6.24,7.22  NE top 1.18
+ 21.82 in -0.56  roof 6.01,7.16  NE top 1.19
+ 21.93 in -0.66  roof 5.54,7.09  NE top 3.56
+ 22.02 in -0.76  roof 4.85,7.01  NE top 4.75
+ 22.12 in -0.86  roof 4.68,6.91  NE top 5.29
+ 22.23 in -0.96  roof 4.54,6.80  NE top 5.50
+ 22.32 in -1.06  roof 4.43,6.69  NE top 5.50
+ 22.43 in -1.16  roof 4.34,6.54  NE top 5.49
+ 22.52 in -1.26  roof 4.26,6.37  NE top 5.49
+ 22.62 in -1.36  roof 4.32,4.38,4.76,6.10  NE top 5.49
+ 22.73 in -1.46  roof 5.03,5.79  NE top 5.49
+ 22.82 in -1.56  roof   NE top 5.49
+ 22.93 in -1.66  roof   NE top 5.49
+ 23.02 in -1.76  roof   NE top 5.49
+ 23.12 in -1.86  roof 
+ 23.23 in -1.96  roof 
+== y = 15.0
+ 17.52 in  1.50  roof 6.71,8.10  NE top -0.01  E top 0.03
+ 17.62 in  1.41  roof 6.70,8.05  NE top -0.01  E top 0.03
+ 17.73 in  1.31  roof 6.69,7.99  NE top -0.01  E top 0.03
+ 17.82 in  1.21  roof 6.68,7.94  NE top -0.01  E top 0.03
+ 17.93 in  1.11  roof 6.66,7.91  NE top -0.01  E top 0.02
+ 18.02 in  1.01  roof 6.64,7.88  NE top -0.01  E top 0.00
+ 18.12 in  0.91  roof 6.61,7.84  NE top -0.01  E top 0.02
+ 18.23 in  0.82  roof 6.59,7.81  NE top -0.01  E top 0.02
+ 18.32 in  0.72  roof 6.57,7.77  NE top -0.01  E top 0.02
+ 18.43 in  0.62  roof 6.53,7.73  NE top -0.01  E top 0.03
+ 18.52 in  0.53  roof 6.46,7.70  NE top -0.01  E top 0.02
+ 18.62 in  0.44  roof 6.37,7.66  NE top -0.01  E top 0.03
+ 18.73 in  0.35  roof 6.29,7.63  NE top -0.03  E top 0.03
+ 18.82 in  0.27  roof 6.18,7.60  NE top -0.01  E top 0.03
+ 18.93 in  0.21  roof 6.10,7.57  NE top -0.01  E top 0.04
+ 19.02 in  0.19  roof 6.03,7.54  NE top -0.01  E top 0.01
+ 19.12 in  0.19  roof 5.96,7.51  NE top -0.02  E top 0.04
+ 19.23 in  0.18  roof 5.88,7.48  NE top 0.01  E top 0.04
+ 19.32 in  0.18  roof 5.80,7.45  NE top 0.01  E top 0.04
+ 19.43 in  0.17  roof 5.72,7.41  NE top 0.00  E top 0.02
+ 19.52 in  0.08  roof 5.65,7.34  NE top -0.05  E top 0.02
+ 19.62 in -0.02  roof 5.58,7.21  NE top -0.03  E top 0.02
+ 19.73 in -0.12  roof 5.51,7.05  NE top -0.05  E top 0.03
+ 19.82 in -0.23  roof 5.46,6.84  NE top -0.08  E top 0.03
+ 19.93 in -0.32  roof 5.41,6.63  NE top -0.07  E top 0.03
+ 20.02 in -0.42  roof 5.37,6.44  NE top -0.05  E top 0.04
+ 20.12 in -0.52  roof 5.34,6.37  NE top -0.06  E top 0.03
+ 20.23 in -0.62  roof 5.36,6.30  NE top -0.02  E top 0.03
+ 20.32 in -0.73  roof 5.39,5.57,5.82,6.28  NE top -0.03  E top 7.51
+ 20.43 in -0.82  roof 6.04,6.25  NE top -0.03  E top 7.53
+ 20.52 in -0.92  roof   NE top -0.01  E top 7.53
+ 20.62 in -1.02  roof   NE top -0.01  E top 7.53
+ 20.73 in -1.10  roof   NE top -0.07  E top 7.53
+ 20.82 in -1.17  roof   NE top -0.04  E top 7.53
+ 20.93 in -1.24  roof   NE top 1.05  E top 7.52
+ 21.02 in -1.32  roof   NE top 1.19  E top 7.51
+ 21.12 in -1.40  roof   NE top 1.20  E top 7.51
+ 21.23 in -1.48  roof   NE top 1.18  E top 7.51
+ 21.32 in -1.56  roof   NE top 1.18  E top 7.51
+ 21.43 in -1.65  roof   NE top 1.19  E top 7.50
+ 21.52 in -1.74  roof   NE top 1.20  E top 7.51
+ 21.62 in -1.82  roof   NE top 1.19  E top 7.51
+ 21.73 in -1.91  roof   NE top 1.18  E top 7.51
+ 21.82 in -2.00  roof   NE top 1.17  E top 7.50
+ 21.93 in -2.10  roof   NE top 1.16  E top 7.50
+ 22.02 in -2.19  roof   NE top 1.14  E top 7.51
+ 22.12 in -2.28  roof   NE top 1.14  E top 7.51
+ 22.23 in -2.37  roof   NE top 3.74  E top 7.51
+ 22.32 in -2.47  roof   NE top 5.29  E top 7.51
+ 22.43 in -2.56  roof   NE top 5.42  E top 7.51
+ 22.52 in -2.66  roof   NE top 5.50  E top 7.51
+ 22.62 in -2.75  roof   NE top 5.50  E top 7.51
+ 22.73 in -2.85  roof   NE top 5.49
+ 22.82 in -2.94  roof   NE top 5.49
+ 22.93 in -3.04  roof   NE top 5.49
+ 23.02 in -3.14  roof   NE top 5.49
+ 23.12 in -3.23  roof   NE top 5.49
+ 23.23 in -3.33  roof   NE top 5.50
+ 23.32 in -3.43  roof   NE top 5.50
+ 23.43 in -3.52  roof   NE top 5.50
+ 23.52 in -3.62  roof 
+== y = 16.5
+ 17.52 in  1.78  roof 6.95,7.66  NE top -0.07
+ 17.62 in  1.69  roof 6.94,7.66  NE top -0.04
+ 17.73 in  1.60  roof 6.94,7.65  NE top -0.03
+ 17.82 in  1.50  roof 6.93,7.64  NE top -0.03
+ 17.93 in  1.41  roof 6.91,7.64  NE top -0.02
+ 18.02 in  1.32  roof 6.90,7.63  NE top -0.02
+ 18.12 in  1.23  roof 6.88,7.62  NE top -0.03
+ 18.23 in  1.13  roof 6.87,7.62  NE top -0.04
+ 18.32 in  1.04  roof 6.84,7.61  NE top -0.02
+ 18.43 in  0.95  roof 6.82,7.61  NE top 0.01
+ 18.52 in  0.86  roof 6.80,7.60  NE top -0.02
+ 18.62 in  0.76  roof 6.77,7.59  NE top -0.01
+ 18.73 in  0.67  roof 6.73,7.58  NE top -0.01
+ 18.82 in  0.58  roof 6.71,7.57  NE top -0.01
+ 18.93 in  0.49  roof 6.69,7.56  NE top -0.01
+ 19.02 in  0.40  roof 6.64,7.55  NE top -0.01
+ 19.12 in  0.30  roof 6.63,7.53  NE top -0.01
+ 19.23 in  0.21  roof 6.61,7.51  NE top -0.01
+ 19.32 in  0.12  roof 6.57,7.49  NE top -0.01
+ 19.43 in  0.03  roof 6.52,7.47  NE top -0.01
+ 19.52 in -0.06  roof 6.47,7.44  NE top -0.03
+ 19.62 in -0.16  roof 6.45,7.41  NE top -0.01
+ 19.73 in -0.25  roof 6.36,7.38  NE top -0.01
+ 19.82 in -0.34  roof 6.32,7.35  NE top -0.01
+ 19.93 in -0.43  roof 6.25,7.30  NE top -0.01
+ 20.02 in -0.52  roof 6.18,7.25  NE top -0.07
+ 20.12 in -0.62  roof 6.09,7.19  NE top -0.03
+ 20.23 in -0.71  roof 6.01,7.12  NE top -0.02
+ 20.32 in -0.80  roof 5.93,7.04  NE top -0.03
+ 20.43 in -0.89  roof 5.85,6.95  NE top -0.03
+ 20.52 in -0.98  roof 5.75,6.85  NE top -0.05
+ 20.62 in -1.07  roof 5.66,6.75  NE top -0.04
+ 20.73 in -1.17  roof 5.57,6.65  NE top -0.04
+ 20.82 in -1.26  roof 5.48,6.54  NE top 0.06
+ 20.93 in -1.35  roof 5.39,6.44  NE top 1.03
+ 21.02 in -1.44  roof 5.31,6.33  NE top 1.18
+ 21.12 in -1.53  roof 5.23,6.21  NE top 1.20
+ 21.23 in -1.62  roof 5.14,6.10  NE top 1.21
+ 21.32 in -1.71  roof 5.06,5.99  NE top 1.20
+ 21.43 in -1.81  roof 4.97,5.88  NE top 1.20
+ 21.52 in -1.90  roof 4.87,5.79  NE top 1.20
+ 21.62 in -1.99  roof 4.78,5.69  NE top 1.19
+ 21.73 in -2.08  roof 4.73,5.62  NE top 1.19
+ 21.82 in -2.17  roof 4.87,5.54  NE top 1.19
+ 21.93 in -2.26  roof 4.97,5.52  NE top 1.19
+ 22.02 in -2.35  roof 5.06,5.49  NE top 1.19
+ 22.12 in -2.44  roof 5.14,5.45  NE top 1.17
+ 22.23 in -2.53  roof 5.25,5.40  NE top 3.93
+ 22.32 in -2.63  roof   NE top 5.52
+ 22.43 in -2.72  roof   NE top 5.51
+ 22.52 in -2.81  roof   NE top 5.51
+ 22.62 in -2.90  roof   NE top 5.50
+ 22.73 in -2.99  roof   NE top 5.49
+ 22.82 in -3.08  roof   NE top 5.49
+ 22.93 in -3.17  roof   NE top 5.49
+ 23.02 in -3.26  roof   NE top 5.50
+ 23.12 in -3.35  roof   NE top 5.50
+ 23.23 in -3.44  roof   NE top 5.51
+ 23.32 in -3.53  roof   NE top 5.51
+ 23.43 in -3.62  roof   NE top 5.51
+ 23.52 in -3.71  roof 
+== y = 18.0
+ 17.52 in  2.37  roof 7.20,7.57  NE top -0.04
+ 17.62 in  2.28  roof 7.19,7.57  NE top -0.03
+ 17.73 in  2.18  roof 7.17,7.57  NE top -0.03
+ 17.82 in  2.09  roof 7.12,7.57  NE top -0.02
+ 17.93 in  2.00  roof 7.11,7.57  NE top -0.03
+ 18.02 in  1.91  roof 7.09,7.58  NE top -0.02
+ 18.12 in  1.82  roof 7.08,7.58  NE top -0.01
+ 18.23 in  1.73  roof 7.05,7.58  NE top -0.01
+ 18.32 in  1.64  roof 7.04,7.58  NE top -0.01
+ 18.43 in  1.54  roof 7.02,7.57  NE top -0.01
+ 18.52 in  1.45  roof 7.01,7.57  NE top -0.01
+ 18.62 in  1.36  roof 7.00,7.58  NE top -0.01
+ 18.73 in  1.27  roof 6.98,7.58  NE top -0.01
+ 18.82 in  1.18  roof 6.96,7.59  NE top -0.01
+ 18.93 in  1.09  roof 6.94,7.59  NE top -0.01
+ 19.02 in  1.00  roof 6.91,7.59  NE top -0.02
+ 19.12 in  0.91  roof 6.89,7.58  NE top 0.02
+ 19.23 in  0.82  roof 6.83,7.57  NE top 0.02
+ 19.32 in  0.73  roof 6.82,7.55  NE top 0.02
+ 19.43 in  0.64  roof 6.81,7.54  NE top 0.02
+ 19.52 in  0.54  roof 6.74,7.53  NE top 0.02
+ 19.62 in  0.45  roof 6.70,7.52  NE top 0.01
+ 19.73 in  0.36  roof 6.66,7.50  NE top 0.02
+ 19.82 in  0.27  roof 6.65,7.48  NE top 0.02
+ 19.93 in  0.18  roof 6.61,7.46  NE top 0.02
+ 20.02 in  0.09  roof 6.57,7.44  NE top 0.02
+ 20.12 in  0.00  roof 6.53,7.41  NE top -0.09
+ 20.23 in -0.09  roof 6.50,7.38  NE top -0.07
+ 20.32 in -0.18  roof 6.45,7.35  NE top -0.10
+ 20.43 in -0.27  roof 6.40,7.31  NE top -0.08
+ 20.52 in -0.36  roof 6.35,7.27  NE top -0.02
+ 20.62 in -0.45  roof 6.27,7.22  NE top -0.00
+ 20.73 in -0.54  roof 6.19,7.17  NE top 0.32
+ 20.82 in -0.63  roof 6.12,7.09  NE top 0.99
+ 20.93 in -0.72  roof 5.96,7.02  NE top 1.11
+ 21.02 in -0.81  roof 5.87,6.96  NE top 1.14
+ 21.12 in -0.90  roof 5.80,6.86  NE top 1.16
+ 21.23 in -0.99  roof 5.71,6.71  NE top 1.17
+ 21.32 in -1.08  roof 5.62,6.59  NE top 1.17
+ 21.43 in -1.17  roof 5.51,6.46  NE top 1.16
+ 21.52 in -1.26  roof 5.39,6.33  NE top 1.16
+ 21.62 in -1.35  roof 5.28,6.20  NE top 1.16
+ 21.73 in -1.45  roof 5.15,6.06  NE top 1.16
+ 21.82 in -1.54  roof 5.01,5.93  NE top 1.15
+ 21.93 in -1.63  roof 4.87,5.81  NE top 1.15
+ 22.02 in -1.72  roof 4.71,5.68  NE top 1.13
+ 22.12 in -1.81  roof 4.62,5.54  NE top 1.13
+ 22.23 in -1.90  roof 4.57,5.46  NE top 1.12
+ 22.32 in -1.99  roof 4.77,5.44  NE top 1.57
+ 22.43 in -2.08  roof 4.90,5.41  NE top 4.72
+ 22.52 in -2.17  roof 5.04,5.39  NE top 5.29
+ 22.62 in -2.26  roof 5.20,5.35  NE top 5.50
+ 22.73 in -2.35  roof   NE top 5.51
+ 22.82 in -2.45  roof   NE top 5.51
+ 22.93 in -2.54  roof   NE top 5.50
+ 23.02 in -2.63  roof   NE top 5.51
+ 23.12 in -2.72  roof   NE top 5.51
+ 23.23 in -2.81  roof   NE top 5.50
+ 23.32 in -2.90  roof   NE top 5.51
+ 23.43 in -2.99  roof   NE top 5.51
+ 23.52 in -3.09  roof 
+== y = 20.0
+ 17.52 in  1.26  roof 6.94,7.58  NE top -0.02
+ 17.62 in  1.26  roof 6.93,7.57  NE top -0.02
+ 17.73 in  1.26  roof 6.93,7.57  NE top -0.01
+ 17.82 in  1.26  roof 6.92,7.56  NE top -0.01
+ 17.93 in  1.26  roof 6.91,7.56  NE top -0.00
+ 18.02 in  1.26  roof 6.90,7.55  NE top -0.01
+ 18.12 in  1.26  roof 6.90,7.55  NE top -0.03
+ 18.23 in  1.26  roof 6.89,7.54  NE top -0.02
+ 18.32 in  1.26  roof 6.88,7.53  NE top 0.01
+ 18.43 in  1.26  roof 6.87,7.52  NE top 0.01
+ 18.52 in  1.26  roof 6.86,7.51  NE top 0.02
+ 18.62 in  1.26  roof 6.86,7.50  NE top 0.02
+ 18.73 in  1.26  roof 6.85,7.49  NE top 0.01
+ 18.82 in  1.26  roof 6.84,7.47  NE top 0.01
+ 18.93 in  1.26  roof 6.88,7.46  NE top 0.00
+ 19.02 in  1.26  roof 6.82,7.44  NE top 0.00
+ 19.12 in  1.26  roof 6.81,7.43  NE top -0.00
+ 19.23 in  1.26  roof 6.79,7.42  NE top -0.00
+ 19.32 in  1.26  roof 6.77,7.41  NE top -0.00
+ 19.43 in  1.26  roof 6.75,7.40  NE top -0.01
+ 19.52 in  1.26  roof 6.73,7.39  NE top -0.04
+ 19.62 in  1.26  roof 6.71,7.38  NE top -0.00
+ 19.73 in  1.19  roof 6.69,7.36  NE top -0.00
+ 19.82 in  1.10  roof 6.66,7.35  NE top -0.00
+ 19.93 in  1.00  roof 6.64,7.33  NE top -0.01
+ 20.02 in  0.91  roof 6.62,7.32  NE top -0.01
+ 20.12 in  0.81  roof 6.59,7.31  NE top -0.02
+ 20.23 in  0.72  roof 6.57,7.30  NE top -0.02
+ 20.32 in  0.63  roof 6.55,7.28  NE top -0.01
+ 20.43 in  0.53  roof 6.51,7.27  NE top -0.01
+ 20.52 in  0.44  roof 6.45,7.25  NE top -0.02
+ 20.62 in  0.34  roof 6.38,7.24  NE top -0.01
+ 20.73 in  0.25  roof 6.30,7.22  NE top -0.03
+ 20.82 in  0.15  roof 6.21,7.21  NE top -0.01
+ 20.93 in  0.06  roof 6.13,7.20  NE top 0.95
+ 21.02 in -0.04  roof 6.05,7.17  NE top 1.05
+ 21.12 in -0.14  roof 5.96,7.13  NE top 1.12
+ 21.23 in -0.23  roof 5.89,7.08  NE top 1.12
+ 21.32 in -0.33  roof 5.75,7.02  NE top 1.12
+ 21.43 in -0.43  roof 5.46,6.94  NE top 1.11
+ 21.52 in -0.52  roof 5.31,6.81  NE top 1.10
+ 21.62 in -0.62  roof 5.14,6.46  NE top 1.09
+ 21.73 in -0.72  roof 4.96,6.08  NE top 1.11
+ 21.82 in -0.81  roof 4.80,5.85  NE top 1.10
+ 21.93 in -0.91  roof 4.66,5.71  NE top 1.09
+ 22.02 in -1.01  roof 4.57,5.60  NE top 1.08
+ 22.12 in -1.11  roof 4.53,5.49  NE top 1.06
+ 22.23 in -1.20  roof 4.61,4.69,4.72,5.46  NE top 1.05
+ 22.32 in -1.30  roof 4.91,5.43  NE top 4.91
+ 22.43 in -1.40  roof 5.05,5.41  NE top 5.07
+ 22.52 in -1.50  roof 5.23,5.36  NE top 5.50
+ 22.62 in -1.60  roof   NE top 5.51
+ 22.73 in -1.70  roof   NE top 5.51
+ 22.82 in -1.79  roof   NE top 5.51
+ 22.93 in -1.89  roof   NE top 5.51
+ 23.02 in -1.99  roof   NE top 5.50
+ 23.12 in -2.09  roof   NE top 5.50
+ 23.23 in -2.19  roof   NE top 5.50
+ 23.32 in -2.29  roof   NE top 5.50
+ 23.43 in -2.39  roof   NE top 5.50
+ 23.52 in -2.48  roof 
+== y = 21.0
+ 17.52 in  0.26  roof 6.69,7.42  NE top 1.20
+ 17.62 in  0.26  roof 6.68,7.41  NE top 1.20
+ 17.73 in  0.26  roof 6.66,7.39  NE top 1.20
+ 17.82 in  0.26  roof 6.65,7.38  NE top 1.20
+ 17.93 in  0.26  roof 6.64,7.37  NE top 1.17
+ 18.02 in  0.26  roof 6.62,7.36  NE top 1.15
+ 18.12 in  0.26  roof 6.61,7.36  NE top 1.13
+ 18.23 in  0.26  roof 6.60,7.36  NE top 1.14
+ 18.32 in  0.26  roof 6.59,7.35  NE top 1.14
+ 18.43 in  0.26  roof 6.58,7.34  NE top 1.14
+ 18.52 in  0.26  roof 6.56,7.32  NE top 1.14
+ 18.62 in  0.26  roof 6.55,7.31  NE top 1.16
+ 18.73 in  0.26  roof 6.54,7.30  NE top 1.18
+ 18.82 in  0.26  roof 6.54,7.30  NE top 1.18
+ 18.93 in  0.26  roof 6.57,7.28  NE top 1.17
+ 19.02 in  0.26  roof 6.58,7.26  NE top 1.18
+ 19.12 in  0.26  roof 6.58,7.26  NE top 1.19
+ 19.23 in  0.26  roof 6.57,7.25  NE top 1.19
+ 19.32 in  0.26  roof 6.56,7.23  NE top 1.20
+ 19.43 in  0.26  roof 6.55,7.23  NE top 1.19
+ 19.52 in  0.26  roof 6.53,7.22  NE top 1.19
+ 19.62 in  0.26  roof 6.51,7.21  NE top 1.19
+ 19.73 in  0.26  roof 6.49,7.21  NE top 1.18
+ 19.82 in  0.26  roof 6.46,7.20  NE top 1.17
+ 19.93 in  0.26  roof 6.44,7.19  NE top 1.17
+ 20.02 in  0.25  roof 6.41,7.18  NE top 1.16
+ 20.12 in  0.25  roof 6.38,7.17  NE top 1.17
+ 20.23 in  0.25  roof 6.35,7.16  NE top 1.17
+ 20.32 in  0.24  roof 6.35,7.15  NE top 1.17
+ 20.43 in  0.23  roof 6.33,7.14  NE top 1.16
+ 20.52 in  0.21  roof 6.21,6.27,6.29,7.12  NE top 1.16
+ 20.62 in  0.18  roof 6.16,7.10  NE top 1.16
+ 20.73 in  0.15  roof 6.11,7.09  NE top 1.16
+ 20.82 in  0.09  roof 6.04,7.06  NE top 1.16
+ 20.93 in  0.03  roof 5.97,7.03  NE top 1.16
+ 21.02 in -0.05  roof 5.88,7.00  NE top 1.15
+ 21.12 in -0.13  roof 5.79,6.95  NE top 1.14
+ 21.23 in -0.22  roof 5.67,6.88  NE top 1.14
+ 21.32 in -0.31  roof 5.63,6.80  NE top 1.13
+ 21.43 in -0.41  roof 5.36,5.49,5.63,6.66  NE top 1.12
+ 21.52 in -0.50  roof 5.25,6.51  NE top 1.12
+ 21.62 in -0.60  roof 5.14,6.33  NE top 1.11
+ 21.73 in -0.69  roof 5.04,6.14  NE top 1.11
+ 21.82 in -0.79  roof 4.93,5.96  NE top 1.11
+ 21.93 in -0.89  roof 4.83,5.83  NE top 1.10
+ 22.02 in -0.98  roof 4.73,5.71  NE top 1.07
+ 22.12 in -1.08  roof 4.67,5.64  NE top 1.07
+ 22.23 in -1.18  roof 4.66,5.58  NE top 3.32
+ 22.32 in -1.28  roof 4.64,5.56  NE top 3.55
+ 22.43 in -1.37  roof 4.65,4.72,4.98,5.54  NE top 4.70
+ 22.52 in -1.47  roof 5.08,5.52  NE top 5.33
+ 22.62 in -1.57  roof 5.28,5.48  NE top 5.46
+ 22.73 in -1.67  roof   NE top 5.50
+ 22.82 in -1.77  roof   NE top 5.50
+ 22.93 in -1.87  roof   NE top 5.50
+ 23.02 in -1.97  roof   NE top 5.50
+ 23.12 in -2.07  roof   NE top 5.50
+ 23.23 in -2.16  roof   NE top 5.50
+ 23.32 in -2.26  roof   NE top 5.50
+ 23.43 in -2.36  roof   NE top 5.50
+ 23.52 in -2.46  roof 
+== the plan line and the line 1.5 m in, per cut: where the cut crosses the plan line; the underside at the sample nearest it; the sample nearest 1.5 m back and its underside
+x = 15.0: plan line at 21.27, underside 6.39; 1.5 m in at 19.73, underside 7.17
+x = 16.6: plan line at 21.26, underside 6.69; 1.5 m in at 19.73, underside 7.18
+y = 15.0: plan line at 19.60, underside 5.58; 1.5 m in at 18.12, underside 6.61
+y = 16.5: plan line at 19.46, underside 6.52; 1.5 m in at 17.93, underside 6.91
+y = 18.0: plan line at 20.13, underside 6.53; 1.5 m in at 18.62, underside 7.00
+y = 20.0: plan line at 20.98, underside 6.05; 1.5 m in at 19.52, underside 6.73
+y = 21.0: plan line at 20.96, underside 5.97; 1.5 m in at 19.43, underside 6.55

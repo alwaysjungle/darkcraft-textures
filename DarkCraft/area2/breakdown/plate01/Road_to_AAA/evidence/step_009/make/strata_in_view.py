@@ -9,7 +9,7 @@ triangle's vertical texture stretch: the texture's scale along the face's horizo
 (UV units per metre each way, from the triangle's positions and TEXCOORD_0), as texel_stretch.py measures it per piece: 1 where a
 texel is drawn as tall as it is wide, 2 where it is drawn twice as tall. Reported per view and kit: the rays that hit P01-NE, those
 on its wall faces, and the stretch over them (p25, p50, p75: per ray, so each surface counts by how much of the frame it fills),
-against the source model's own (texel_stretch.py on tripo_in's GLB: area-weighted median 0.965). Writes a sheet per view: the
+against the source model's own (texel_stretch.py on tripo_in's GLB: area-weighted median 0.978). Writes a sheet per view: the
 viewer's colour capture of that view (before | after) with every P01-NE wall pixel tinted by its stretch (blue under 1.1, green
 1.1-1.4, yellow 1.4-1.7, red over 1.7), and a JSON of the numbers.
 The same rays also give, per view, which piece each one sees first, before and after: the share of the rays on each piece, and
