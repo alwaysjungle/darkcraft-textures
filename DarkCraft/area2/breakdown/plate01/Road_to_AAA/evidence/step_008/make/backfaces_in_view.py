@@ -13,7 +13,8 @@ ray is followed on to the first triangle met from the front, which is what the v
 the back face it lies; a ray that meets no front face within 200 m shows the empty background, which the captures' magenta masks
 (sky_by_piece.py, plate01_pinhole_trace.py) already count.
 Reported per kit and per view: the rays seen from behind, by piece (and for P01-ROOF those inside the box where the bend moved the
-roof, x 6.7-23.6, y 0.6-7.9: same_shape.json), and what shows through them: the piece and the distance behind (p50, p95, max).
+roof: the plan extent of the roof's moved positions, same_shape.json's P01-ROOF moved_plan_extent_m), and what shows through them:
+the piece and the distance behind (p50, p95, max).
     python3 backfaces_in_view.py KIT_BEFORE KIT_AFTER OUT.json
 """
 import json, os, sys
@@ -25,7 +26,8 @@ from strata_in_view import load_kit
 import bpy   # noqa: F401  (the bpy module provides mathutils)
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
-STEP = 2; BOX = (6.7, 23.6, 0.6, 7.9)
+STEP = 2
+_ext = json.load(open(os.path.join(E, 'same_shape.json')))['pieces']['P01-ROOF']['moved_plan_extent_m']; BOX = (*_ext['x'], *_ext['y'])
 SHOTS = os.path.join(REPO, 'DarkCraft', 'area2', 'breakdown', 'plate01', 'Road_to_AAA', 'audit', 'shots.json')
 
 

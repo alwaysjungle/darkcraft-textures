@@ -1,0 +1,274 @@
+{
+ "what": "Road step 8: the 200 more random views (step 4's extra_shots.json), traced on this kit, against the same views traced at step 4 and step 7.",
+ "now": {
+  "views": 200,
+  "views_with_magenta": 105,
+  "magenta_px": 2207048,
+  "traced_px": 2207048,
+  "through": 0,
+  "edge": 895,
+  "back": 0,
+  "between": 2206153,
+  "between_through_sky_hole": 1482324,
+  "pinholes": 100,
+  "pinhole_px": 511,
+  "pinholes_through_a_piece": 0,
+  "pinholes_at_a_surface_edge": 1,
+  "pinholes_back_faces_only": 0,
+  "pinholes_between_pieces": 99,
+  "check_px": 40000,
+  "check_px_hitting_a_surface": 39997,
+  "check_px_inside_a_surface": 39982
+ },
+ "step_4": {
+  "pinholes": 100,
+  "pinholes_through_a_piece": 0,
+  "pinholes_at_a_surface_edge": 1,
+  "pinholes_back_faces_only": 0,
+  "pinholes_between_pieces": 99,
+  "magenta_px": 2712900,
+  "through": 0
+ },
+ "step_7": {
+  "pinholes": 102,
+  "pinholes_through_a_piece": 0,
+  "pinholes_at_a_surface_edge": 1,
+  "pinholes_back_faces_only": 0,
+  "pinholes_between_pieces": 101,
+  "magenta_px": 2336373,
+  "through": 0
+ },
+ "against_step_4": {
+  "against": "step 4 (../step_004/trace_200_more_views.json)",
+  "views_whose_pinhole_count_changed": [
+   {
+    "view": "X043",
+    "before": 0,
+    "after": 1
+   },
+   {
+    "view": "X086",
+    "before": 3,
+    "after": 0
+   },
+   {
+    "view": "X098",
+    "before": 1,
+    "after": 0
+   },
+   {
+    "view": "X109",
+    "before": 1,
+    "after": 0
+   },
+   {
+    "view": "X123",
+    "before": 0,
+    "after": 1
+   },
+   {
+    "view": "X142",
+    "before": 1,
+    "after": 0
+   },
+   {
+    "view": "X143",
+    "before": 0,
+    "after": 1
+   },
+   {
+    "view": "X162",
+    "before": 0,
+    "after": 1
+   },
+   {
+    "view": "X174",
+    "before": 1,
+    "after": 3
+   }
+  ],
+  "views_whose_magenta_px_changed": 90,
+  "magenta_px_change_min_max": [
+   -66244,
+   5047
+  ],
+  "magenta_px_change_by_view": {
+   "X003": -13,
+   "X005": -4711,
+   "X009": -14829,
+   "X010": -15327,
+   "X017": -27,
+   "X019": -2776,
+   "X020": -7962,
+   "X022": 2,
+   "X023": -726,
+   "X025": -8538,
+   "X028": -25,
+   "X030": -15036,
+   "X032": -2,
+   "X033": -3030,
+   "X036": -10933,
+   "X037": -2991,
+   "X039": -16140,
+   "X041": 380,
+   "X043": 1,
+   "X044": -716,
+   "X045": -17,
+   "X046": -2777,
+   "X049": -49,
+   "X051": -31,
+   "X052": -1686,
+   "X058": -9,
+   "X060": -24063,
+   "X062": -516,
+   "X065": -20,
+   "X070": 44,
+   "X072": -395,
+   "X073": -3208,
+   "X079": -3782,
+   "X081": -10928,
+   "X086": -6319,
+   "X087": -1853,
+   "X088": -6569,
+   "X090": -3094,
+   "X096": -11200,
+   "X097": 21,
+   "X098": -6973,
+   "X100": -13741,
+   "X102": -10987,
+   "X103": -6989,
+   "X105": -4412,
+   "X106": -17600,
+   "X107": -1,
+   "X109": -29,
+   "X111": -154,
+   "X113": -21,
+   "X114": 1,
+   "X115": -3176,
+   "X118": -1451,
+   "X119": -1512,
+   "X120": -45560,
+   "X121": -66244,
+   "X123": -4758,
+   "X127": -77,
+   "X131": -1298,
+   "X135": -425,
+   "X136": -13507,
+   "X139": -280,
+   "X140": -4139,
+   "X141": -5,
+   "X142": -1041,
+   "X143": 1,
+   "X145": -14375,
+   "X147": -16842,
+   "X148": 2187,
+   "X150": -3205,
+   "X151": -1232,
+   "X153": -118,
+   "X155": -136,
+   "X158": 5047,
+   "X159": -2483,
+   "X160": -11774,
+   "X162": -4026,
+   "X163": -6962,
+   "X164": -209,
+   "X167": -1942,
+   "X170": -623,
+   "X172": -6756,
+   "X174": -1788,
+   "X178": -24,
+   "X184": -9776,
+   "X186": -15957,
+   "X191": -8503,
+   "X194": -3565,
+   "X197": -3170,
+   "X199": -15392
+  }
+ },
+ "against_step_7": {
+  "against": "step 7 (../step_007/trace_200_after.json)",
+  "views_whose_pinhole_count_changed": [
+   {
+    "view": "X086",
+    "before": 3,
+    "after": 0
+   },
+   {
+    "view": "X098",
+    "before": 1,
+    "after": 0
+   },
+   {
+    "view": "X109",
+    "before": 1,
+    "after": 0
+   },
+   {
+    "view": "X123",
+    "before": 0,
+    "after": 1
+   },
+   {
+    "view": "X143",
+    "before": 0,
+    "after": 1
+   },
+   {
+    "view": "X162",
+    "before": 0,
+    "after": 1
+   }
+  ],
+  "views_whose_magenta_px_changed": 44,
+  "magenta_px_change_min_max": [
+   -15392,
+   11
+  ],
+  "magenta_px_change_by_view": {
+   "X003": 1,
+   "X019": -2775,
+   "X025": -8538,
+   "X028": 1,
+   "X033": -3030,
+   "X036": -10933,
+   "X045": 2,
+   "X046": 3,
+   "X049": 3,
+   "X062": -515,
+   "X072": -395,
+   "X073": -3208,
+   "X079": -3782,
+   "X086": -6315,
+   "X087": 2,
+   "X088": -6569,
+   "X098": -6973,
+   "X100": -6177,
+   "X105": -4411,
+   "X106": 1,
+   "X107": -1,
+   "X109": -29,
+   "X111": -154,
+   "X119": -458,
+   "X123": -4758,
+   "X130": 1,
+   "X131": -1298,
+   "X139": 11,
+   "X140": -4139,
+   "X141": 6,
+   "X142": 3,
+   "X143": 1,
+   "X145": -14375,
+   "X148": 7,
+   "X150": -3201,
+   "X153": 7,
+   "X155": -132,
+   "X159": -2483,
+   "X160": -11774,
+   "X162": -4026,
+   "X186": 6,
+   "X194": -3541,
+   "X197": 2,
+   "X199": -15392
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+"what": "Road step 8: the plate camera's void, traced. The builder's void render (renders/plate_camera_void.png; the scorecard's\nplate_camera_void_share is its share of pixels with alpha under 128) is a Cycles render; this traces the same camera\n(Build/Source/data/matched_camera.json, as the builder sets it: 60 m up, its lens and shift, 344 x 192 pixels) with one ray through\neach pixel's centre into every GLB of a kit (a mathutils BVH, no Blender scene), and counts the rays that hit nothing within 500 m.\nRun on the kit before and the kit after; the pixels void in one kit and not the other are listed, with the plan point where each new\nvoid ray leaves the roof's cover (the last point along it with the roof above it), and what each changed pixel's ray hits in the\nother kit (the piece and the point, by piece), and how many of the new void rays hit nothing in the kit before with P01-W taken out:\nsuch a ray looks through a gap that was already open in the kit before, which P01-W covered from this camera.",
+"pixels": 66048,
+"camera_m": [
+4.907,
+18.396,
+5.651
+],
+"void_before": {
+"pixels": 131,
+"share": 0.00198
+},
+"void_after": {
+"pixels": 131,
+"share": 0.00198
+},
+"void_in_both": 131,
+"void_only_after": 0,
+"void_only_before": 0,
+"only_after": [],
+"only_after_hit_in_the_kit_before_by_piece": {},
+"only_after_void_in_the_kit_before_with_P01-W_taken_out": 0,
+"only_before_px": [],
+"only_before_hit_in_the_kit_after_by_piece": {}
+}

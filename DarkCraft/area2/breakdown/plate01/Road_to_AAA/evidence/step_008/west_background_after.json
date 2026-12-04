@@ -1,0 +1,230 @@
+{
+ "what": "Road step 8: where the walking views' background past P01-W and P01-NW leaves the room, followed on behind the plan line.\n\nsky_by_piece.py gives every background pixel of a kit-only capture to the wall piece whose rim sample is nearest to where its ray\ncrosses the plan outline, with the crossings' height and plan extent. This takes the walking views' pixels it gives to P01-W and\nP01-NW in one kit, with the same rays (plate01_pinhole_trace.py: the viewer's camera through each pixel's centre; the same masks and\nthe same classification), and follows each ray on west to the planes x = 1.4, 1.0, 0.6 and 0.0 m (behind the plan line, over the\nwalls' tops, to the kit's west edge). At each plane it reports the rays' y and z, and the roof there (sky_by_piece.roof_underside:\nthe lowest roof surface above 0.5 m on a 5 cm grid): how many rays pass under the roof's underside, and how many have no roof over\nthem (out from under its cover).",
+ "masks": "masks_144_after.npz",
+ "sky_by_piece": "sky_144_after.json",
+ "kit": "DarkCraft/area2/breakdown/plate01/Map_Pieces/kit",
+ "views": {
+  "W11W": {
+   "P01-W": 6
+  },
+  "W12W": {
+   "P01-W": 85
+  },
+  "W15W": {
+   "P01-W": 359
+  },
+  "W16W": {
+   "P01-W": 437,
+   "P01-NW": 82
+  },
+  "W17W": {
+   "P01-W": 337,
+   "P01-NW": 101
+  },
+  "W19W": {
+   "P01-W": 5637,
+   "P01-NW": 1248
+  },
+  "W20W": {
+   "P01-W": 2273,
+   "P01-NW": 948
+  },
+  "W21W": {
+   "P01-W": 1169,
+   "P01-NW": 609
+  },
+  "W22W": {
+   "P01-W": 716,
+   "P01-NW": 400
+  },
+  "W23W": {
+   "P01-W": 476,
+   "P01-NW": 288
+  },
+  "W24W": {
+   "P01-NW": 868
+  },
+  "W25W": {
+   "P01-NW": 1477
+  },
+  "W26W": {
+   "P01-NW": 1111
+  },
+  "W27W": {
+   "P01-W": 46,
+   "P01-NW": 561
+  }
+ },
+ "pieces": {
+  "P01-W": {
+   "px": 11541,
+   "plan_crossing_x_m": [
+    2.38,
+    3.31
+   ],
+   "plan_crossing_y_m": [
+    15.11,
+    15.98
+   ],
+   "plan_crossing_z_m": [
+    2.77,
+    4.55
+   ],
+   "behind_the_plan_line": {
+    "x_1.4": {
+     "rays": 11541,
+     "y_m": [
+      15.66,
+      16.39
+     ],
+     "y_m_p5_p95": [
+      15.7,
+      16.09
+     ],
+     "z_m": [
+      3.1,
+      4.78
+     ],
+     "no_roof_over_them": 0,
+     "under_the_roofs_underside": 11541
+    },
+    "x_1.0": {
+     "rays": 11541,
+     "y_m": [
+      15.67,
+      16.58
+     ],
+     "y_m_p5_p95": [
+      15.72,
+      16.21
+     ],
+     "z_m": [
+      3.16,
+      4.92
+     ],
+     "no_roof_over_them": 8825,
+     "under_the_roofs_underside": 2704
+    },
+    "x_0.6": {
+     "rays": 11541,
+     "y_m": [
+      15.68,
+      16.77
+     ],
+     "y_m_p5_p95": [
+      15.72,
+      16.32
+     ],
+     "z_m": [
+      3.21,
+      5.06
+     ],
+     "no_roof_over_them": 11443,
+     "under_the_roofs_underside": 98
+    },
+    "x_0.0": {
+     "rays": 11541,
+     "y_m": [
+      15.59,
+      17.12
+     ],
+     "y_m_p5_p95": [
+      15.74,
+      16.47
+     ],
+     "z_m": [
+      3.29,
+      5.38
+     ],
+     "no_roof_over_them": 11541,
+     "under_the_roofs_underside": 0
+    }
+   }
+  },
+  "P01-NW": {
+   "px": 7693,
+   "plan_crossing_x_m": [
+    2.37,
+    2.78
+   ],
+   "plan_crossing_y_m": [
+    15.98,
+    16.92
+   ],
+   "plan_crossing_z_m": [
+    3.29,
+    4.52
+   ],
+   "behind_the_plan_line": {
+    "x_1.4": {
+     "rays": 7693,
+     "y_m": [
+      15.84,
+      16.69
+     ],
+     "y_m_p5_p95": [
+      15.94,
+      16.44
+     ],
+     "z_m": [
+      3.39,
+      4.69
+     ],
+     "no_roof_over_them": 0,
+     "under_the_roofs_underside": 7693
+    },
+    "x_1.0": {
+     "rays": 7693,
+     "y_m": [
+      15.78,
+      16.65
+     ],
+     "y_m_p5_p95": [
+      15.84,
+      16.45
+     ],
+     "z_m": [
+      3.43,
+      4.79
+     ],
+     "no_roof_over_them": 2144,
+     "under_the_roofs_underside": 5535
+    },
+    "x_0.6": {
+     "rays": 7693,
+     "y_m": [
+      15.68,
+      16.76
+     ],
+     "y_m_p5_p95": [
+      15.72,
+      16.5
+     ],
+     "z_m": [
+      3.47,
+      4.97
+     ],
+     "no_roof_over_them": 7573,
+     "under_the_roofs_underside": 120
+    },
+    "x_0.0": {
+     "rays": 7693,
+     "y_m": [
+      15.42,
+      16.93
+     ],
+     "y_m_p5_p95": [
+      15.49,
+      16.58
+     ],
+     "z_m": [
+      3.53,
+      5.3
+     ],
+     "no_roof_over_them": 7693,
+     "under_the_roofs_underside": 0
+    }
+   }
+  }
+ }
+}

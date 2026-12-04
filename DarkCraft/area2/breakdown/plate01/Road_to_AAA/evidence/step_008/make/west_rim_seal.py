@@ -7,7 +7,8 @@ its span (span_plan_y_m), the run where the bend stays full (full_plan_y_m: the 
 neighbour's top), and its fade (fade_m) past each end of that run.
 1. Ray fans. For every plan y from the fade's south end to its north end every 0.05 m, rays in the vertical plane y = const (no y
    component) from origins in the room in front of the wall (0.75, 2.25, 3.75 and 5.25 m east of the plan's wall line at that y, at z
-   1.6, 3.0 and 4.5 m), toward the west at every 0.25 deg of elevation from -10 to +85 deg. An origin is used when it is in open air:
+   1.6, 3.0 and 4.5 m), toward the west at every 0.25 deg of elevation from -10 to +85 deg. In the count by run, each column counts once:
+   in the span when it is in it (its two ends included), else in the run past the span that holds it. An origin is used when it is in open air:
    the first surface straight below it faces up and the first surface straight above it faces down. Each ray is cast against every
    triangle of every GLB of the kit (a mathutils BVH, no Blender scene); a ray that hits nothing within 60 m leaves the room. Reported
    per kit: rays cast, rays out, by run (the span, the full run past it, the fades), and for each ray out its origin, its elevation,
@@ -90,10 +91,15 @@ def fans(bvh, runs):
                         out.append({'from': [x0, float(y), z0], 'elevation_deg': float(e), 'z_at_the_plan_wall_line': round(z0 + d.z * t_line, 2), 'plan_wall_line_x': round(lx, 2)})
     by_y = {}
     for r in out: by_y.setdefault(r['from'][1], 0); by_y[r['from'][1]] += 1
-    span = lambda a, b: sum(n for y, n in by_y.items() if a - 1e-6 <= y <= b + 1e-6)
+    owner = {}   # each column counts once: in the span when it is in it (its ends included), else in the run past it that holds it
+    for k in ('span', 'full_south_of_the_span', 'full_north_of_the_span', 'fade_south', 'fade_north'):
+        a, b = runs[k]
+        for y in ys:
+            if float(y) not in owner and a - 1e-6 <= y <= b + 1e-6: owner[float(y)] = k
+    by_run = {k: {'plan_y_m': v, 'columns': sum(1 for o in owner.values() if o == k), 'rays_out': sum(n for y, n in by_y.items() if owner.get(y) == k)} for k, v in runs.items()}
     return {'columns': len(ys), 'origins_used': used, 'origins_skipped_not_in_open_air': len(skipped), 'rays': cast, 'rays_out': len(out),
-            'rays_out_by_run': {k: {'plan_y_m': v, 'rays_out': span(*v)} for k, v in runs.items()},
-            'rays_out_by_y': {f'{y:g}': n for y, n in sorted(by_y.items())}, 'rays_out_first_20': out[:20], 'origins_skipped': skipped[:40]}
+            'rays_out_by_run': by_run,
+            'rays_out_by_y': {f'{y:g}': n for y, n in sorted(by_y.items())}, 'rays_out_first_20': out[:20], 'origins_skipped': skipped}
 
 
 def columns(bs, br, ys):
@@ -119,7 +125,7 @@ def columns(bs, br, ys):
             'columns_where_the_roof_does_not_reach_the_wall_top': [r['y'] for r in rows if not (r['overlap_m_max'] is not None and r['overlap_m_max'] >= 0)],
             'columns_with_no_top_of_the_piece_between_x_0_and_10': [r['y'] for r in rows if r['top_of_the_face_x'] is None],
             'top_of_the_face_x_min_max': [min(fx), max(fx)] if fx else None, 'roof_reaches_the_wall_top_from_x_min_max': [min(mx), max(mx)] if mx else None,
-            'by_column_every_0_25_m': rows[::5]}
+            'by_column_every_0_25_m': rows[::5], 'by_column': rows}
 
 
 def main():
@@ -140,13 +146,13 @@ def main():
         rows = rep['roof_over_the_wall_top'][tag]
         rows['columns_past_the_span_south_and_north'] = [int(np.sum(ys_w < span[0] - 1e-6)), int(np.sum(ys_w > span[1] + 1e-6))]
         rows['of_them_where_the_roof_does_not_reach_the_wall_top'] = [y for y in rows['columns_where_the_roof_does_not_reach_the_wall_top'] if y < span[0] - 1e-6 or y > span[1] + 1e-6]
-        print(tag, 'roof_over_the_wall_top', json.dumps({k2: v for k2, v in rep['roof_over_the_wall_top'][tag].items() if k2 != 'by_column_every_0_25_m'}), flush=True)
+        print(tag, 'roof_over_the_wall_top', json.dumps({k2: v for k2, v in rep['roof_over_the_wall_top'][tag].items() if k2 not in ('by_column_every_0_25_m', 'by_column')}), flush=True)
         for a, b in onto:   # the runs where the bend stays full onto a neighbour's top
             nb = 'P01-SW' if b <= TILE_SPLIT[0] + 1e-6 else 'P01-NW' if a >= TILE_SPLIT[1] - 1e-6 else None
             if nb is None: continue
             k = f'roof_over_{nb}_top_along_the_run_y_{a:g}_{b:g}'
             rep.setdefault(k, {})[tag] = columns(load(kd, nb), br, np.round(np.arange(a, b + 1e-9, 0.05), 3))
-            print(tag, k, json.dumps({k2: v for k2, v in rep[k][tag].items() if k2 != 'by_column_every_0_25_m'}), flush=True)
+            print(tag, k, json.dumps({k2: v for k2, v in rep[k][tag].items() if k2 not in ('by_column_every_0_25_m', 'by_column')}), flush=True)
     json.dump(rep, open(dest, 'w'), indent=1)
 
 

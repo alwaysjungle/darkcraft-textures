@@ -1,0 +1,688 @@
+{
+"what": "Road step 8 (as step 7 made it): can any view see a roof triangle the bend folds over? The roof's material is single-sided, so a folded triangle (its\nnormal after against its normal before turned by the S at the triangle, about the wall's axis: plate01_roof_bend.measure) would show\nas a see-through sliver. The bend is re-run on the kit before (plate01_roof_bend.bend_roof, as the builder runs it), the folded\ntriangles are found and matched in the kit after by their corners, and each is tested from every audit view (the 144 of shots.json)\nand from the plate camera (the viewer's four overview presets are seen in the captures): 7 points on it (the centroid, and the\ncorners and edge midpoints pulled 15% toward it); a point is seen when it is in the frame and the first surface of the kit after\nalong the ray from the camera to it is within 3 mm of it. Each folded triangle's area and its narrowest width (twice its area over\nits longest edge), before and after, say whether it is a sliver.\nThe same test is run on the bend's turned-over triangles (plate01_roof_bend.measure's 'triangles_turned_over': moved, with the normal\nafter against the normal before). The S turns the surface down through 80 degrees, so a facet that already leaned more than 10 degrees\nthe same way turns past 90 degrees with the surface around it; that is not a fold. For each turned-over triangle: the S's turn at it\n(theta, degrees), the angle between its normal after and its normal before turned by theta (under 90 degrees unless it is folded), and\nthe angle between its normal after and the mean normal after of the roof surface within 0.3 m of it (area-weighted). For every point\nof one seen from a view, whether the camera is in front of it (its normal after toward the camera) or behind it: the viewer draws the\nroof single-sided, so a triangle seen from behind would not be drawn and would show what is behind it; for each one seen from behind,\nits area and its area on that view's screen (in pixels) are listed.\nThe same test again on the triangles that turn against their neighbours (moved, with the mean of the dot products of its unit normal\nwith those of the triangles sharing an edge with it under 0 after and over 0 before): a fold in the surface whatever the S's turn.",
+"wall": "P01-W",
+"fade": {
+"kept": "smoothstep",
+"triangles_folded_by_fade": {
+"smoothstep": 34,
+"smoothstep squared": 37
+},
+"rule": "of the fades in FADES, the one whose bend folds fewer roof triangles"
+},
+"folded_triangles": 34,
+"area_m2": 0.0599,
+"per_triangle_area_cm2_before_after": [
+[
+10.22,
+5.96
+],
+[
+58.39,
+25.26
+],
+[
+28.14,
+11.86
+],
+[
+19.51,
+7.6
+],
+[
+41.47,
+25.43
+],
+[
+21.59,
+4.92
+],
+[
+8.47,
+8.58
+],
+[
+9.17,
+6.71
+],
+[
+76.72,
+66.42
+],
+[
+12.3,
+5.09
+],
+[
+77.1,
+26.15
+],
+[
+4.08,
+1.44
+],
+[
+19.4,
+4.1
+],
+[
+95.85,
+44.65
+],
+[
+7.59,
+6.84
+],
+[
+76.33,
+43.58
+],
+[
+5.93,
+7.23
+],
+[
+96.68,
+109.34
+],
+[
+17.34,
+7.25
+],
+[
+18.71,
+8.58
+],
+[
+12.46,
+4.33
+],
+[
+21.04,
+11.85
+],
+[
+16.86,
+12.48
+],
+[
+12.72,
+4.78
+],
+[
+24.11,
+14.46
+],
+[
+20.17,
+10.02
+],
+[
+9.33,
+5.94
+],
+[
+12.92,
+4.03
+],
+[
+12.76,
+6.65
+],
+[
+25.34,
+18.5
+],
+[
+26.54,
+16.75
+],
+[
+24.44,
+17.43
+],
+[
+55.19,
+18.25
+],
+[
+23.71,
+26.6
+]
+],
+"per_triangle_narrowest_width_mm_before_after": [
+[
+10.35,
+3.72
+],
+[
+28.8,
+10.79
+],
+[
+18.02,
+6.53
+],
+[
+29.81,
+11.07
+],
+[
+30.3,
+17.78
+],
+[
+24.99,
+5.37
+],
+[
+14.81,
+13.55
+],
+[
+15.33,
+9.3
+],
+[
+83.61,
+73.17
+],
+[
+18.57,
+7.69
+],
+[
+36.14,
+12.07
+],
+[
+8.04,
+1.84
+],
+[
+16.56,
+3.35
+],
+[
+76.28,
+34.74
+],
+[
+10.61,
+7.04
+],
+[
+55.95,
+32.04
+],
+[
+9.68,
+10.94
+],
+[
+51.24,
+47.16
+],
+[
+28.25,
+11.55
+],
+[
+33.02,
+14.28
+],
+[
+24.66,
+7.99
+],
+[
+18.52,
+10.0
+],
+[
+41.73,
+29.16
+],
+[
+22.73,
+8.5
+],
+[
+30.83,
+18.46
+],
+[
+28.88,
+14.36
+],
+[
+14.51,
+9.28
+],
+[
+32.37,
+10.09
+],
+[
+29.06,
+14.7
+],
+[
+32.67,
+22.12
+],
+[
+31.26,
+18.04
+],
+[
+40.83,
+29.46
+],
+[
+31.62,
+6.46
+],
+[
+22.54,
+19.72
+]
+],
+"matched_in_the_kit_after_centroid_m_max": 8e-05,
+"matched_corner_m_max": 0.0001,
+"views": 145,
+"points_in_frame": 31298,
+"rays_cast": 31298,
+"views_that_see_a_folded_triangle": {},
+"folded_triangles_seen_from_any_view": 0,
+"folded_triangles_seen_from_behind_from_any_view": 0,
+"folded_centroids_x_y_z": [
+[
+0.15,
+18.16,
+6.36
+],
+[
+1.38,
+14.6,
+4.77
+],
+[
+1.46,
+14.67,
+4.83
+],
+[
+1.58,
+14.8,
+4.94
+],
+[
+1.59,
+14.87,
+4.95
+],
+[
+1.13,
+9.13,
+5.2
+],
+[
+1.15,
+9.09,
+5.23
+],
+[
+1.15,
+9.0,
+5.27
+],
+[
+1.1,
+9.0,
+5.22
+],
+[
+0.74,
+16.46,
+4.64
+],
+[
+0.89,
+16.28,
+4.73
+],
+[
+0.24,
+17.14,
+4.47
+],
+[
+1.62,
+15.12,
+5.03
+],
+[
+1.62,
+15.17,
+5.04
+],
+[
+0.4,
+6.84,
+4.96
+],
+[
+0.55,
+11.74,
+3.81
+],
+[
+0.55,
+11.69,
+3.79
+],
+[
+1.02,
+6.96,
+5.76
+],
+[
+0.95,
+7.61,
+5.4
+],
+[
+1.06,
+7.49,
+5.52
+],
+[
+1.06,
+7.55,
+5.49
+],
+[
+0.95,
+7.75,
+5.36
+],
+[
+0.95,
+7.82,
+5.33
+],
+[
+1.07,
+7.71,
+5.46
+],
+[
+1.07,
+7.76,
+5.46
+],
+[
+1.07,
+7.85,
+5.45
+],
+[
+1.08,
+7.9,
+5.45
+],
+[
+1.2,
+8.15,
+5.56
+],
+[
+1.22,
+8.18,
+5.57
+],
+[
+1.06,
+7.43,
+5.54
+],
+[
+1.06,
+7.34,
+5.58
+],
+[
+0.95,
+7.89,
+5.32
+],
+[
+0.49,
+6.73,
+5.26
+],
+[
+0.91,
+6.86,
+5.71
+]
+],
+"turned_over": {
+"triangles": 111,
+"in_the_room": 1,
+"of_them_folded": 8,
+"theta_deg_p5_p50_p95": [
+31.1,
+63.4,
+80.0
+],
+"normal_after_to_the_normal_before_turned_by_theta_deg_p50_p99_max_not_folded": [
+34.6,
+77.8,
+85.4
+],
+"normal_after_to_the_normal_before_deg_p50_min": [
+95.3,
+90.0
+],
+"normal_after_to_the_surface_around_it_after_deg_p50_p99_max": [
+34.6,
+162.0,
+170.6
+],
+"the_builders_record_in_the_kit_after": {
+"triangles_turned_over": 111,
+"triangles_turned_over_in_the_room": 1,
+"triangles_folded": 34,
+"triangles_folded_in_the_room": 0
+},
+"seen_from_any_view": 5,
+"views_that_see_one": {
+"W16W": 1,
+"W17W": 1,
+"W19W": 2,
+"W20W": 1,
+"W21W": 1,
+"W22W": 1,
+"W23W": 1,
+"W25W": 3,
+"W26W": 1,
+"W27W": 1
+},
+"seen_from_behind_from_any_view": 0,
+"views_that_see_one_from_behind": {},
+"seen_from_behind_each": [],
+"seen_from_behind_area_on_screen_px_max": 0.0,
+"centroids_x_y_z_min_max": [
+[
+0.15,
+6.73,
+3.79
+],
+[
+2.27,
+18.16,
+6.36
+]
+]
+},
+"turned_against_their_neighbours": {
+"triangles": 27,
+"of_them_folded": 2,
+"of_them_turned_over": 14,
+"within_0_6_m_of_the_outline_or_inside": 1,
+"seen_from_any_view": 1,
+"views_that_see_one": {
+"U4": 1,
+"W02W": 1,
+"W06W": 1,
+"W11W": 1,
+"W12W": 1,
+"W16W": 1,
+"W17W": 1,
+"W21W": 1,
+"W22W": 1,
+"W23W": 1,
+"W26W": 1,
+"W27W": 1
+},
+"seen_from_behind_from_any_view": 1,
+"centroids_x_y_z": [
+[
+0.56,
+13.91,
+3.81
+],
+[
+0.57,
+13.94,
+3.82
+],
+[
+0.56,
+13.79,
+3.83
+],
+[
+0.56,
+13.76,
+3.83
+],
+[
+0.56,
+13.15,
+3.93
+],
+[
+0.72,
+13.82,
+4.56
+],
+[
+1.55,
+14.76,
+4.9
+],
+[
+0.74,
+16.46,
+4.64
+],
+[
+0.97,
+16.15,
+4.73
+],
+[
+0.16,
+17.36,
+4.76
+],
+[
+0.24,
+17.14,
+4.47
+],
+[
+3.45,
+10.56,
+6.33
+],
+[
+1.6,
+15.15,
+5.02
+],
+[
+0.56,
+13.78,
+3.98
+],
+[
+0.56,
+13.43,
+4.01
+],
+[
+0.56,
+13.64,
+3.99
+],
+[
+0.56,
+13.95,
+3.85
+],
+[
+0.56,
+14.02,
+3.83
+],
+[
+0.56,
+14.27,
+3.83
+],
+[
+0.56,
+14.25,
+3.89
+],
+[
+0.56,
+14.31,
+3.83
+],
+[
+0.57,
+14.3,
+3.9
+],
+[
+0.7,
+14.34,
+3.82
+],
+[
+0.56,
+11.74,
+3.8
+],
+[
+1.19,
+8.12,
+5.55
+],
+[
+0.74,
+7.27,
+5.15
+],
+[
+0.47,
+6.89,
+5.0
+]
+]
+}
+}

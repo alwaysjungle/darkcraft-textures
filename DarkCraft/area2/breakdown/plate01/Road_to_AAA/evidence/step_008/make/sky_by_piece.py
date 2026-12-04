@@ -14,7 +14,7 @@ first crossing when the camera is inside the outline, the last when it is outsid
     crossing (the rim samples of the leak test of the same kit, Map_Pieces/kit/leaks.json: every 0.25 m along the outline, the
     wall piece whose top is highest there);
   - when it crosses above the roof's underside, it went through or over the roof: it is given to P01-ROOF.
-Sky through the hole is given to no piece. The walking views are the 108 views W01N to W27W of Road_to_AAA/audit/shots.json; the
+Per view and piece, the crossings' height (min, median, max) and their plan x and y extent are reported. Sky through the hole is given to no piece. The walking views are the 108 views W01N to W27W of Road_to_AAA/audit/shots.json; the
 other views of a shots file are reported apart.
 
     python3 sky_by_piece.py MASKS.npz|CAPTURE_DIR SHOTS.json LEAKS.json KIT_DIR OUT.json
@@ -87,7 +87,9 @@ def main():
                 rec['outside_by_piece'] = {}
                 for p_ in sorted(set(who)):
                     k = who == p_; z = X[k, 2]
-                    rec['outside_by_piece'][p_] = {'px': int(k.sum()), 'crossing_height_m_min_p50_max': [round(float(z.min()), 2), round(float(np.median(z)), 2), round(float(z.max()), 2)] if np.isfinite(t[k]).any() else None}
+                    f = np.isfinite(t[k]).any(); r2 = lambda a: [round(float(a.min()), 2), round(float(a.max()), 2)]
+                    rec['outside_by_piece'][p_] = {'px': int(k.sum()), 'crossing_height_m_min_p50_max': [round(float(z.min()), 2), round(float(np.median(z)), 2), round(float(z.max()), 2)] if f else None,
+                                                   'crossing_x_m_min_max': r2(X[k, 0]) if f else None, 'crossing_y_m_min_max': r2(X[k, 1]) if f else None}
         views[v] = rec
         print(v, json.dumps(rec), flush=True)
 

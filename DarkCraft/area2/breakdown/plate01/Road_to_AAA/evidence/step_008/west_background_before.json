@@ -1,0 +1,258 @@
+{
+ "what": "Road step 8: where the walking views' background past P01-W and P01-NW leaves the room, followed on behind the plan line.\n\nsky_by_piece.py gives every background pixel of a kit-only capture to the wall piece whose rim sample is nearest to where its ray\ncrosses the plan outline, with the crossings' height and plan extent. This takes the walking views' pixels it gives to P01-W and\nP01-NW in one kit, with the same rays (plate01_pinhole_trace.py: the viewer's camera through each pixel's centre; the same masks and\nthe same classification), and follows each ray on west to the planes x = 1.4, 1.0, 0.6 and 0.0 m (behind the plan line, over the\nwalls' tops, to the kit's west edge). At each plane it reports the rays' y and z, and the roof there (sky_by_piece.roof_underside:\nthe lowest roof surface above 0.5 m on a 5 cm grid): how many rays pass under the roof's underside, and how many have no roof over\nthem (out from under its cover).",
+ "masks": "masks_144_before.npz",
+ "sky_by_piece": "sky_144_before.json",
+ "kit": "/tmp/claude-0/-home-user-darkcraft-textures/8232184d-4148-5bed-b014-1f22b620416c/scratchpad/st/step8/kit_before",
+ "views": {
+  "W02N": {
+   "P01-W": 243
+  },
+  "W05N": {
+   "P01-W": 107
+  },
+  "W06N": {
+   "P01-W": 2023,
+   "P01-NW": 299
+  },
+  "W06W": {
+   "P01-W": 1928,
+   "P01-NW": 260
+  },
+  "W10N": {
+   "P01-W": 616,
+   "P01-NW": 798
+  },
+  "W10W": {
+   "P01-W": 3675,
+   "P01-NW": 653
+  },
+  "W11W": {
+   "P01-W": 2253,
+   "P01-NW": 2500
+  },
+  "W12W": {
+   "P01-W": 1540,
+   "P01-NW": 2359
+  },
+  "W14W": {
+   "P01-W": 1241
+  },
+  "W15W": {
+   "P01-W": 4717,
+   "P01-NW": 6082
+  },
+  "W16W": {
+   "P01-W": 1768,
+   "P01-NW": 3510
+  },
+  "W17W": {
+   "P01-W": 1192,
+   "P01-NW": 2639
+  },
+  "W19W": {
+   "P01-W": 5980,
+   "P01-NW": 5162
+  },
+  "W20W": {
+   "P01-W": 5524,
+   "P01-NW": 12457
+  },
+  "W21W": {
+   "P01-W": 2961,
+   "P01-NW": 7235
+  },
+  "W22W": {
+   "P01-W": 1775,
+   "P01-NW": 4702
+  },
+  "W23W": {
+   "P01-W": 1173,
+   "P01-NW": 3296
+  },
+  "W24W": {
+   "P01-NW": 1181
+  },
+  "W25W": {
+   "P01-NW": 12224
+  },
+  "W26W": {
+   "P01-NW": 8111
+  },
+  "W27W": {
+   "P01-W": 99,
+   "P01-NW": 3870
+  }
+ },
+ "pieces": {
+  "P01-W": {
+   "px": 38815,
+   "plan_crossing_x_m": [
+    2.38,
+    3.31
+   ],
+   "plan_crossing_y_m": [
+    14.85,
+    15.98
+   ],
+   "plan_crossing_z_m": [
+    2.84,
+    6.34
+   ],
+   "behind_the_plan_line": {
+    "x_1.4": {
+     "rays": 38815,
+     "y_m": [
+      15.66,
+      17.11
+     ],
+     "y_m_p5_p95": [
+      15.73,
+      16.89
+     ],
+     "z_m": [
+      3.17,
+      6.66
+     ],
+     "no_roof_over_them": 0,
+     "under_the_roofs_underside": 38815
+    },
+    "x_1.0": {
+     "rays": 38815,
+     "y_m": [
+      15.67,
+      17.6
+     ],
+     "y_m_p5_p95": [
+      15.74,
+      17.27
+     ],
+     "z_m": [
+      3.21,
+      6.83
+     ],
+     "no_roof_over_them": 15011,
+     "under_the_roofs_underside": 23803
+    },
+    "x_0.6": {
+     "rays": 38815,
+     "y_m": [
+      15.67,
+      18.1
+     ],
+     "y_m_p5_p95": [
+      15.75,
+      17.65
+     ],
+     "z_m": [
+      3.26,
+      7.01
+     ],
+     "no_roof_over_them": 21220,
+     "under_the_roofs_underside": 17595
+    },
+    "x_0.0": {
+     "rays": 38815,
+     "y_m": [
+      15.58,
+      18.86
+     ],
+     "y_m_p5_p95": [
+      15.77,
+      18.2
+     ],
+     "z_m": [
+      3.32,
+      7.28
+     ],
+     "no_roof_over_them": 38815,
+     "under_the_roofs_underside": 0
+    }
+   }
+  },
+  "P01-NW": {
+   "px": 77338,
+   "plan_crossing_x_m": [
+    2.37,
+    3.31
+   ],
+   "plan_crossing_y_m": [
+    15.98,
+    17.8
+   ],
+   "plan_crossing_z_m": [
+    3.29,
+    6.35
+   ],
+   "behind_the_plan_line": {
+    "x_1.4": {
+     "rays": 77338,
+     "y_m": [
+      15.83,
+      17.81
+     ],
+     "y_m_p5_p95": [
+      16.04,
+      17.27
+     ],
+     "z_m": [
+      3.39,
+      6.63
+     ],
+     "no_roof_over_them": 0,
+     "under_the_roofs_underside": 77338
+    },
+    "x_1.0": {
+     "rays": 77338,
+     "y_m": [
+      15.77,
+      17.93
+     ],
+     "y_m_p5_p95": [
+      15.94,
+      17.47
+     ],
+     "z_m": [
+      3.43,
+      6.77
+     ],
+     "no_roof_over_them": 5391,
+     "under_the_roofs_underside": 71947
+    },
+    "x_0.6": {
+     "rays": 77338,
+     "y_m": [
+      15.68,
+      18.17
+     ],
+     "y_m_p5_p95": [
+      15.83,
+      17.73
+     ],
+     "z_m": [
+      3.47,
+      6.95
+     ],
+     "no_roof_over_them": 28146,
+     "under_the_roofs_underside": 49192
+    },
+    "x_0.0": {
+     "rays": 77338,
+     "y_m": [
+      15.42,
+      18.74
+     ],
+     "y_m_p5_p95": [
+      15.66,
+      18.05
+     ],
+     "z_m": [
+      3.53,
+      7.21
+     ],
+     "no_roof_over_them": 77338,
+     "under_the_roofs_underside": 0
+    }
+   }
+  }
+ }
+}

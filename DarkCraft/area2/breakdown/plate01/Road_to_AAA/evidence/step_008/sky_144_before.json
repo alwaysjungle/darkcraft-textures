@@ -1,8 +1,8 @@
 {
- "what": "Road step 7 (as step 6 made it): the empty background in the views, overall and by the piece it leaves the room past.\n\nEvery magenta pixel of a set of kit-only captures (plate01_view_capture.js with KIT_ONLY=1 MAGENTA=1: every pixel the kit's GLBs do\nnot cover is magenta) is traced as plate01_pinhole_trace.py traces it: a float64 ray through the pixel's centre, with the viewer's\ncamera, tested exactly against every triangle of every kit GLB. A pixel whose ray hits nothing is background; it is sky when the ray\nleaves through the sky hole (the trace's lid rule), and otherwise it is background outside the sky hole: the room seen out of.\n(Pixels whose ray hits a surface, or only back faces, are reported apart: they are the trace's 'through' and 'back' classes.)\n\nEach background ray is then followed to where it crosses the room's outline in plan (plate01_map_pieces.O, the plan's wall line; the\nfirst crossing when the camera is inside the outline, the last when it is outside) and given to a piece:\n  - when it crosses below the roof's underside there (the lowest roof surface above 0.5 m on a 5 cm grid, or no roof there), it\n    leaves between a wall's top and the roof or through a wall, and it is given to the wall piece whose rim sample is nearest to the\n    crossing (the rim samples of the leak test of the same kit, Map_Pieces/kit/leaks.json: every 0.25 m along the outline, the\n    wall piece whose top is highest there);\n  - when it crosses above the roof's underside, it went through or over the roof: it is given to P01-ROOF.\nSky through the hole is given to no piece. The walking views are the 108 views W01N to W27W of Road_to_AAA/audit/shots.json; the\nother views of a shots file are reported apart.",
- "captures": "masks_144_after.npz",
+ "what": "Road step 8 (as step 6 made it): the empty background in the views, overall and by the piece it leaves the room past.\n\nEvery magenta pixel of a set of kit-only captures (plate01_view_capture.js with KIT_ONLY=1 MAGENTA=1: every pixel the kit's GLBs do\nnot cover is magenta) is traced as plate01_pinhole_trace.py traces it: a float64 ray through the pixel's centre, with the viewer's\ncamera, tested exactly against every triangle of every kit GLB. A pixel whose ray hits nothing is background; it is sky when the ray\nleaves through the sky hole (the trace's lid rule), and otherwise it is background outside the sky hole: the room seen out of.\n(Pixels whose ray hits a surface, or only back faces, are reported apart: they are the trace's 'through' and 'back' classes.)\n\nEach background ray is then followed to where it crosses the room's outline in plan (plate01_map_pieces.O, the plan's wall line; the\nfirst crossing when the camera is inside the outline, the last when it is outside) and given to a piece:\n  - when it crosses below the roof's underside there (the lowest roof surface above 0.5 m on a 5 cm grid, or no roof there), it\n    leaves between a wall's top and the roof or through a wall, and it is given to the wall piece whose rim sample is nearest to the\n    crossing (the rim samples of the leak test of the same kit, Map_Pieces/kit/leaks.json: every 0.25 m along the outline, the\n    wall piece whose top is highest there);\n  - when it crosses above the roof's underside, it went through or over the roof: it is given to P01-ROOF.\nPer view and piece, the crossings' height (min, median, max) and their plan x and y extent are reported. Sky through the hole is given to no piece. The walking views are the 108 views W01N to W27W of Road_to_AAA/audit/shots.json; the\nother views of a shots file are reported apart.",
+ "captures": "masks_144_before.npz",
  "shots": "DarkCraft/area2/breakdown/plate01/Road_to_AAA/audit/shots.json",
- "leaks": "leaks_after.json",
+ "leaks": "leaks_before.json",
  "sky_hole_lid_z_m": 7.58,
  "walking_views": {
   "views": 108,
@@ -236,6 +236,14 @@
       2.66,
       2.9,
       3.03
+     ],
+     "crossing_x_m_min_max": [
+      18.01,
+      18.71
+     ],
+     "crossing_y_m_min_max": [
+      5.25,
+      5.72
      ]
     }
    }
@@ -327,6 +335,14 @@
       4.75,
       5.75,
       6.41
+     ],
+     "crossing_x_m_min_max": [
+      19.02,
+      19.48
+     ],
+     "crossing_y_m_min_max": [
+      15.19,
+      16.57
      ]
     },
     "P01-FLOOR": {
@@ -335,6 +351,14 @@
       4.53,
       5.07,
       5.89
+     ],
+     "crossing_x_m_min_max": [
+      19.48,
+      20.2
+     ],
+     "crossing_y_m_min_max": [
+      16.57,
+      18.16
      ]
     },
     "P01-NE": {
@@ -343,6 +367,14 @@
       4.87,
       5.34,
       5.61
+     ],
+     "crossing_x_m_min_max": [
+      20.2,
+      21.03
+     ],
+     "crossing_y_m_min_max": [
+      18.17,
+      20.18
      ]
     },
     "P01-ROOF": {
@@ -351,6 +383,14 @@
       7.04,
       8.19,
       8.4
+     ],
+     "crossing_x_m_min_max": [
+      19.6,
+      20.0
+     ],
+     "crossing_y_m_min_max": [
+      13.66,
+      14.38
      ]
     }
    }
@@ -375,6 +415,14 @@
       3.18,
       3.25,
       3.37
+     ],
+     "crossing_x_m_min_max": [
+      18.75,
+      18.76
+     ],
+     "crossing_y_m_min_max": [
+      6.34,
+      6.65
      ]
     },
     "P01-SE": {
@@ -383,6 +431,14 @@
       2.71,
       3.22,
       3.86
+     ],
+     "crossing_x_m_min_max": [
+      17.84,
+      18.75
+     ],
+     "crossing_y_m_min_max": [
+      5.25,
+      6.33
      ]
     }
    }
@@ -400,6 +456,14 @@
       6.25,
       6.42,
       6.49
+     ],
+     "crossing_x_m_min_max": [
+      19.07,
+      19.42
+     ],
+     "crossing_y_m_min_max": [
+      15.53,
+      16.41
      ]
     },
     "P01-ROOF": {
@@ -408,6 +472,14 @@
       6.46,
       6.47,
       6.47
+     ],
+     "crossing_x_m_min_max": [
+      19.09,
+      19.1
+     ],
+     "crossing_y_m_min_max": [
+      15.6,
+      15.61
      ]
     }
    }
@@ -425,6 +497,14 @@
       6.17,
       6.31,
       6.55
+     ],
+     "crossing_x_m_min_max": [
+      19.02,
+      19.44
+     ],
+     "crossing_y_m_min_max": [
+      15.17,
+      15.99
      ]
     }
    }
@@ -454,6 +534,14 @@
       4.89,
       5.36,
       5.57
+     ],
+     "crossing_x_m_min_max": [
+      2.94,
+      3.1
+     ],
+     "crossing_y_m_min_max": [
+      14.87,
+      15.03
      ]
     }
    }
@@ -477,6 +565,14 @@
       6.14,
       6.29,
       6.44
+     ],
+     "crossing_x_m_min_max": [
+      19.02,
+      19.36
+     ],
+     "crossing_y_m_min_max": [
+      15.22,
+      16.27
      ]
     }
    }
@@ -503,6 +599,14 @@
       5.95,
       6.19,
       6.5
+     ],
+     "crossing_x_m_min_max": [
+      19.02,
+      19.37
+     ],
+     "crossing_y_m_min_max": [
+      15.18,
+      16.3
      ]
     }
    }
@@ -529,6 +633,14 @@
       5.73,
       6.1,
       6.7
+     ],
+     "crossing_x_m_min_max": [
+      19.02,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      15.08,
+      16.01
      ]
     }
    }
@@ -546,6 +658,14 @@
       5.73,
       5.96,
       6.37
+     ],
+     "crossing_x_m_min_max": [
+      19.02,
+      19.26
+     ],
+     "crossing_y_m_min_max": [
+      15.19,
+      16.04
      ]
     },
     "P01-W": {
@@ -554,6 +674,14 @@
       4.89,
       5.2,
       5.28
+     ],
+     "crossing_x_m_min_max": [
+      2.92,
+      3.01
+     ],
+     "crossing_y_m_min_max": [
+      14.85,
+      14.94
      ]
     }
    }
@@ -580,6 +708,14 @@
       5.27,
       5.27,
       5.27
+     ],
+     "crossing_x_m_min_max": [
+      19.17,
+      19.17
+     ],
+     "crossing_y_m_min_max": [
+      15.82,
+      15.82
      ]
     },
     "P01-NW": {
@@ -588,6 +724,14 @@
       5.17,
       5.63,
       5.8
+     ],
+     "crossing_x_m_min_max": [
+      2.39,
+      2.48
+     ],
+     "crossing_y_m_min_max": [
+      16.11,
+      16.31
      ]
     },
     "P01-W": {
@@ -596,6 +740,14 @@
       4.14,
       4.98,
       5.49
+     ],
+     "crossing_x_m_min_max": [
+      3.07,
+      3.31
+     ],
+     "crossing_y_m_min_max": [
+      15.0,
+      15.31
      ]
     }
    }
@@ -616,6 +768,14 @@
       5.19,
       5.64,
       5.81
+     ],
+     "crossing_x_m_min_max": [
+      2.39,
+      2.48
+     ],
+     "crossing_y_m_min_max": [
+      16.11,
+      16.31
      ]
     },
     "P01-W": {
@@ -624,6 +784,14 @@
       4.13,
       4.97,
       5.51
+     ],
+     "crossing_x_m_min_max": [
+      3.02,
+      3.31
+     ],
+     "crossing_y_m_min_max": [
+      14.96,
+      15.31
      ]
     }
    }
@@ -644,6 +812,14 @@
       4.8,
       5.24,
       6.21
+     ],
+     "crossing_x_m_min_max": [
+      19.53,
+      19.98
+     ],
+     "crossing_y_m_min_max": [
+      14.14,
+      15.17
      ]
     },
     "P01-FLOOR": {
@@ -652,6 +828,14 @@
       4.8,
       5.47,
       6.13
+     ],
+     "crossing_x_m_min_max": [
+      19.6,
+      19.7
+     ],
+     "crossing_y_m_min_max": [
+      14.25,
+      14.46
      ]
     }
    }
@@ -678,6 +862,14 @@
       2.31,
       2.32,
       2.34
+     ],
+     "crossing_x_m_min_max": [
+      18.76,
+      18.76
+     ],
+     "crossing_y_m_min_max": [
+      7.67,
+      7.71
      ]
     }
    }
@@ -701,6 +893,14 @@
       5.97,
       6.19,
       6.45
+     ],
+     "crossing_x_m_min_max": [
+      19.04,
+      19.47
+     ],
+     "crossing_y_m_min_max": [
+      15.42,
+      16.54
      ]
     },
     "P01-FLOOR": {
@@ -709,6 +909,14 @@
       6.14,
       6.14,
       6.15
+     ],
+     "crossing_x_m_min_max": [
+      19.49,
+      19.52
+     ],
+     "crossing_y_m_min_max": [
+      16.57,
+      16.66
      ]
     }
    }
@@ -735,6 +943,14 @@
       5.72,
       6.03,
       6.44
+     ],
+     "crossing_x_m_min_max": [
+      19.02,
+      19.48
+     ],
+     "crossing_y_m_min_max": [
+      15.19,
+      16.55
      ]
     },
     "P01-FLOOR": {
@@ -743,6 +959,14 @@
       5.95,
       5.96,
       5.98
+     ],
+     "crossing_x_m_min_max": [
+      19.49,
+      19.53
+     ],
+     "crossing_y_m_min_max": [
+      16.57,
+      16.67
      ]
     }
    }
@@ -760,6 +984,14 @@
       4.91,
       5.33,
       5.55
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      2.48
+     ],
+     "crossing_y_m_min_max": [
+      16.09,
+      16.3
      ]
     },
     "P01-W": {
@@ -768,6 +1000,14 @@
       4.42,
       4.74,
       5.09
+     ],
+     "crossing_x_m_min_max": [
+      3.23,
+      3.31
+     ],
+     "crossing_y_m_min_max": [
+      15.14,
+      15.31
      ]
     }
    }
@@ -788,6 +1028,14 @@
       4.91,
       5.34,
       5.55
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      2.48
+     ],
+     "crossing_y_m_min_max": [
+      16.09,
+      16.3
      ]
     },
     "P01-W": {
@@ -796,6 +1044,14 @@
       3.89,
       4.67,
       5.17
+     ],
+     "crossing_x_m_min_max": [
+      3.04,
+      3.31
+     ],
+     "crossing_y_m_min_max": [
+      14.97,
+      15.31
      ]
     }
    }
@@ -813,6 +1069,14 @@
       5.25,
       5.4,
       5.64
+     ],
+     "crossing_x_m_min_max": [
+      19.02,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      15.12,
+      16.56
      ]
     },
     "P01-FLOOR": {
@@ -821,6 +1085,14 @@
       5.53,
       5.55,
       5.58
+     ],
+     "crossing_x_m_min_max": [
+      19.48,
+      19.76
+     ],
+     "crossing_y_m_min_max": [
+      16.57,
+      17.2
      ]
     }
    }
@@ -838,6 +1110,14 @@
       5.47,
       5.52,
       5.55
+     ],
+     "crossing_x_m_min_max": [
+      19.37,
+      19.48
+     ],
+     "crossing_y_m_min_max": [
+      16.31,
+      16.55
      ]
     },
     "P01-FLOOR": {
@@ -846,6 +1126,14 @@
       5.53,
       5.55,
       5.58
+     ],
+     "crossing_x_m_min_max": [
+      19.48,
+      19.75
+     ],
+     "crossing_y_m_min_max": [
+      16.57,
+      17.18
      ]
     }
    }
@@ -866,6 +1154,14 @@
       4.16,
       5.27,
       5.79
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      2.65
+     ],
+     "crossing_y_m_min_max": [
+      15.98,
+      16.66
      ]
     },
     "P01-W": {
@@ -874,6 +1170,14 @@
       3.77,
       4.72,
       5.78
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      3.31
+     ],
+     "crossing_y_m_min_max": [
+      15.07,
+      15.98
      ]
     }
    }
@@ -894,6 +1198,14 @@
       4.4,
       4.66,
       4.88
+     ],
+     "crossing_x_m_min_max": [
+      19.02,
+      19.52
+     ],
+     "crossing_y_m_min_max": [
+      15.17,
+      15.38
      ]
     }
    }
@@ -911,6 +1223,14 @@
       3.99,
       4.01,
       4.05
+     ],
+     "crossing_x_m_min_max": [
+      18.28,
+      18.51
+     ],
+     "crossing_y_m_min_max": [
+      5.29,
+      5.39
      ]
     }
    }
@@ -928,6 +1248,14 @@
       4.11,
       5.35,
       6.0
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      2.77
+     ],
+     "crossing_y_m_min_max": [
+      15.98,
+      16.9
      ]
     },
     "P01-W": {
@@ -936,6 +1264,14 @@
       3.75,
       4.93,
       6.01
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      3.31
+     ],
+     "crossing_y_m_min_max": [
+      15.12,
+      15.98
      ]
     }
    }
@@ -953,6 +1289,14 @@
       5.26,
       5.92,
       6.42
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.47
+     ],
+     "crossing_y_m_min_max": [
+      8.83,
+      16.54
      ]
     },
     "P01-FLOOR": {
@@ -961,6 +1305,14 @@
       5.27,
       5.8,
       6.32
+     ],
+     "crossing_x_m_min_max": [
+      18.76,
+      19.51
+     ],
+     "crossing_y_m_min_max": [
+      8.01,
+      16.63
      ]
     },
     "P01-SE": {
@@ -969,6 +1321,14 @@
       5.26,
       5.65,
       6.06
+     ],
+     "crossing_x_m_min_max": [
+      18.77,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      8.6,
+      8.81
      ]
     }
    }
@@ -995,6 +1355,14 @@
       5.11,
       6.11,
       6.41
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.48
+     ],
+     "crossing_y_m_min_max": [
+      8.83,
+      16.56
      ]
     },
     "P01-FLOOR": {
@@ -1003,6 +1371,14 @@
       5.12,
       5.54,
       6.25
+     ],
+     "crossing_x_m_min_max": [
+      18.76,
+      19.63
+     ],
+     "crossing_y_m_min_max": [
+      7.97,
+      16.9
      ]
     },
     "P01-SE": {
@@ -1011,6 +1387,14 @@
       5.11,
       5.48,
       5.85
+     ],
+     "crossing_x_m_min_max": [
+      18.77,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      8.59,
+      8.82
      ]
     }
    }
@@ -1034,6 +1418,14 @@
       3.28,
       3.42,
       3.54
+     ],
+     "crossing_x_m_min_max": [
+      3.11,
+      3.3
+     ],
+     "crossing_y_m_min_max": [
+      15.03,
+      15.14
      ]
     }
    }
@@ -1051,6 +1443,14 @@
       4.92,
       5.9,
       6.42
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.48
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      16.57
      ]
     },
     "P01-FLOOR": {
@@ -1059,6 +1459,14 @@
       4.87,
       5.31,
       6.13
+     ],
+     "crossing_x_m_min_max": [
+      18.76,
+      19.76
+     ],
+     "crossing_y_m_min_max": [
+      7.27,
+      17.2
      ]
     },
     "P01-SE": {
@@ -1067,6 +1475,14 @@
       4.9,
       5.26,
       5.62
+     ],
+     "crossing_x_m_min_max": [
+      18.77,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      8.59,
+      8.82
      ]
     }
    }
@@ -1090,6 +1506,14 @@
       3.91,
       4.96,
       5.55
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      2.71
+     ],
+     "crossing_y_m_min_max": [
+      15.98,
+      16.79
      ]
     },
     "P01-W": {
@@ -1098,6 +1522,14 @@
       3.34,
       4.5,
       5.56
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      3.31
+     ],
+     "crossing_y_m_min_max": [
+      15.17,
+      15.98
      ]
     }
    }
@@ -1121,6 +1553,14 @@
       3.72,
       4.09,
       4.56
+     ],
+     "crossing_x_m_min_max": [
+      18.75,
+      18.77
+     ],
+     "crossing_y_m_min_max": [
+      6.34,
+      8.59
      ]
     },
     "P01-SE": {
@@ -1129,6 +1569,14 @@
       3.73,
       4.29,
       4.47
+     ],
+     "crossing_x_m_min_max": [
+      18.72,
+      18.8
+     ],
+     "crossing_y_m_min_max": [
+      5.77,
+      8.75
      ]
     }
    }
@@ -1146,6 +1594,14 @@
       3.87,
       5.25,
       6.14
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      2.93
+     ],
+     "crossing_y_m_min_max": [
+      15.98,
+      17.2
      ]
     },
     "P01-W": {
@@ -1154,6 +1610,14 @@
       3.24,
       4.85,
       6.15
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      3.09
+     ],
+     "crossing_y_m_min_max": [
+      15.43,
+      15.98
      ]
     }
    }
@@ -1177,6 +1641,14 @@
       3.0,
       3.3,
       3.69
+     ],
+     "crossing_x_m_min_max": [
+      19.22,
+      19.63
+     ],
+     "crossing_y_m_min_max": [
+      8.9,
+      9.68
      ]
     }
    }
@@ -1194,6 +1666,14 @@
       3.85,
       5.32,
       6.26
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      3.0
+     ],
+     "crossing_y_m_min_max": [
+      15.98,
+      17.31
      ]
     },
     "P01-W": {
@@ -1202,6 +1682,14 @@
       3.2,
       4.9,
       6.26
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      3.03
+     ],
+     "crossing_y_m_min_max": [
+      15.47,
+      15.98
      ]
     }
    }
@@ -1219,6 +1707,14 @@
       5.29,
       5.77,
       6.38
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.5
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      16.54
      ]
     },
     "P01-FLOOR": {
@@ -1227,6 +1723,14 @@
       5.28,
       5.7,
       6.33
+     ],
+     "crossing_x_m_min_max": [
+      18.76,
+      19.51
+     ],
+     "crossing_y_m_min_max": [
+      7.24,
+      16.63
      ]
     },
     "P01-SE": {
@@ -1235,6 +1739,14 @@
       5.28,
       5.7,
       6.14
+     ],
+     "crossing_x_m_min_max": [
+      18.77,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      8.59,
+      8.82
      ]
     }
    }
@@ -1261,6 +1773,14 @@
       5.16,
       5.69,
       6.36
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      16.55
      ]
     },
     "P01-FLOOR": {
@@ -1269,6 +1789,14 @@
       5.05,
       5.51,
       6.31
+     ],
+     "crossing_x_m_min_max": [
+      18.76,
+      19.72
+     ],
+     "crossing_y_m_min_max": [
+      6.75,
+      17.12
      ]
     },
     "P01-SE": {
@@ -1277,6 +1805,14 @@
       5.14,
       5.56,
       5.99
+     ],
+     "crossing_x_m_min_max": [
+      18.77,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      8.59,
+      8.82
      ]
     }
    }
@@ -1300,6 +1836,14 @@
       3.45,
       3.83,
       4.06
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      2.64
+     ],
+     "crossing_y_m_min_max": [
+      15.98,
+      16.65
      ]
     },
     "P01-W": {
@@ -1308,6 +1852,14 @@
       2.84,
       3.55,
       4.05
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      2.8
+     ],
+     "crossing_y_m_min_max": [
+      15.62,
+      15.98
      ]
     }
    }
@@ -1325,6 +1877,14 @@
       4.99,
       5.56,
       6.33
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      16.56
      ]
     },
     "P01-FLOOR": {
@@ -1333,6 +1893,14 @@
       4.84,
       5.3,
       6.26
+     ],
+     "crossing_x_m_min_max": [
+      18.75,
+      19.87
+     ],
+     "crossing_y_m_min_max": [
+      6.34,
+      17.44
      ]
     },
     "P01-SE": {
@@ -1341,6 +1909,14 @@
       4.92,
       5.24,
       5.76
+     ],
+     "crossing_x_m_min_max": [
+      18.63,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      5.53,
+      8.82
      ]
     }
    }
@@ -1361,6 +1937,14 @@
       4.85,
       5.23,
       5.64
+     ],
+     "crossing_x_m_min_max": [
+      18.75,
+      18.76
+     ],
+     "crossing_y_m_min_max": [
+      6.34,
+      7.14
      ]
     },
     "P01-SE": {
@@ -1369,6 +1953,14 @@
       4.92,
       5.21,
       5.54
+     ],
+     "crossing_x_m_min_max": [
+      18.64,
+      18.76
+     ],
+     "crossing_y_m_min_max": [
+      5.53,
+      6.33
      ]
     }
    }
@@ -1386,6 +1978,14 @@
       3.6,
       4.84,
       5.85
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      2.94
+     ],
+     "crossing_y_m_min_max": [
+      15.98,
+      17.21
      ]
     },
     "P01-W": {
@@ -1394,6 +1994,14 @@
       2.97,
       4.47,
       5.84
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      2.78
+     ],
+     "crossing_y_m_min_max": [
+      15.63,
+      15.98
      ]
     }
    }
@@ -1411,6 +2019,14 @@
       4.52,
       5.13,
       5.66
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      16.56
      ]
     },
     "P01-FLOOR": {
@@ -1419,6 +2035,14 @@
       5.51,
       5.69,
       5.89
+     ],
+     "crossing_x_m_min_max": [
+      19.48,
+      20.13
+     ],
+     "crossing_y_m_min_max": [
+      16.57,
+      18.01
      ]
     },
     "P01-SE": {
@@ -1427,6 +2051,14 @@
       4.47,
       4.83,
       5.22
+     ],
+     "crossing_x_m_min_max": [
+      18.77,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      8.59,
+      8.82
      ]
     }
    }
@@ -1447,6 +2079,14 @@
       4.52,
       5.07,
       5.38
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      9.03
      ]
     },
     "P01-FLOOR": {
@@ -1455,6 +2095,14 @@
       4.42,
       4.89,
       5.4
+     ],
+     "crossing_x_m_min_max": [
+      18.75,
+      18.77
+     ],
+     "crossing_y_m_min_max": [
+      6.34,
+      8.59
      ]
     },
     "P01-SE": {
@@ -1463,6 +2111,14 @@
       4.46,
       4.89,
       5.28
+     ],
+     "crossing_x_m_min_max": [
+      18.54,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      5.42,
+      8.82
      ]
     }
    }
@@ -1480,6 +2136,14 @@
       3.62,
       5.02,
       6.1
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      3.02
+     ],
+     "crossing_y_m_min_max": [
+      15.98,
+      17.34
      ]
     },
     "P01-W": {
@@ -1488,6 +2152,14 @@
       3.01,
       4.67,
       6.11
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      2.77
+     ],
+     "crossing_y_m_min_max": [
+      15.64,
+      15.98
      ]
     }
    }
@@ -1511,6 +2183,14 @@
       3.93,
       4.62,
       5.21
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.64
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      9.69
      ]
     },
     "P01-FLOOR": {
@@ -1519,6 +2199,14 @@
       3.96,
       4.33,
       4.58
+     ],
+     "crossing_x_m_min_max": [
+      18.76,
+      18.77
+     ],
+     "crossing_y_m_min_max": [
+      6.83,
+      8.59
      ]
     },
     "P01-SE": {
@@ -1527,6 +2215,14 @@
       3.93,
       4.28,
       4.65
+     ],
+     "crossing_x_m_min_max": [
+      18.77,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      8.59,
+      8.82
      ]
     }
    }
@@ -1544,6 +2240,14 @@
       3.66,
       5.15,
       6.23
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      3.11
+     ],
+     "crossing_y_m_min_max": [
+      15.99,
+      17.49
      ]
     },
     "P01-W": {
@@ -1552,6 +2256,14 @@
       3.04,
       4.73,
       6.22
+     ],
+     "crossing_x_m_min_max": [
+      2.39,
+      2.74
+     ],
+     "crossing_y_m_min_max": [
+      15.67,
+      15.97
      ]
     }
    }
@@ -1575,6 +2287,14 @@
       3.53,
       3.8,
       4.19
+     ],
+     "crossing_x_m_min_max": [
+      19.54,
+      19.73
+     ],
+     "crossing_y_m_min_max": [
+      8.91,
+      9.79
      ]
     }
    }
@@ -1592,6 +2312,14 @@
       3.68,
       5.24,
       6.3
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      3.16
+     ],
+     "crossing_y_m_min_max": [
+      15.99,
+      17.57
      ]
     },
     "P01-W": {
@@ -1600,6 +2328,14 @@
       3.09,
       4.79,
       6.31
+     ],
+     "crossing_x_m_min_max": [
+      2.39,
+      2.72
+     ],
+     "crossing_y_m_min_max": [
+      15.68,
+      15.97
      ]
     }
    }
@@ -1617,6 +2353,14 @@
       5.16,
       5.69,
       6.24
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      9.15
      ]
     },
     "P01-FLOOR": {
@@ -1625,6 +2369,14 @@
       5.03,
       5.43,
       6.31
+     ],
+     "crossing_x_m_min_max": [
+      18.75,
+      19.74
+     ],
+     "crossing_y_m_min_max": [
+      6.34,
+      17.16
      ]
     },
     "P01-SE": {
@@ -1633,6 +2385,14 @@
       5.11,
       5.41,
       5.95
+     ],
+     "crossing_x_m_min_max": [
+      18.67,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      5.6,
+      8.82
      ]
     }
    }
@@ -1653,6 +2413,14 @@
       5.02,
       5.4,
       5.88
+     ],
+     "crossing_x_m_min_max": [
+      18.75,
+      18.76
+     ],
+     "crossing_y_m_min_max": [
+      6.34,
+      7.46
      ]
     },
     "P01-SE": {
@@ -1661,6 +2429,14 @@
       5.1,
       5.37,
       5.67
+     ],
+     "crossing_x_m_min_max": [
+      18.68,
+      18.76
+     ],
+     "crossing_y_m_min_max": [
+      5.61,
+      6.33
      ]
     }
    }
@@ -1678,6 +2454,14 @@
       3.36,
       3.68,
       3.82
+     ],
+     "crossing_x_m_min_max": [
+      2.66,
+      2.82
+     ],
+     "crossing_y_m_min_max": [
+      16.68,
+      16.99
      ]
     }
    }
@@ -1695,6 +2479,14 @@
       4.91,
       5.49,
       6.06
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      9.33
      ]
     },
     "P01-FLOOR": {
@@ -1703,6 +2495,14 @@
       4.81,
       5.36,
       6.26
+     ],
+     "crossing_x_m_min_max": [
+      18.76,
+      20.03
+     ],
+     "crossing_y_m_min_max": [
+      8.24,
+      17.78
      ]
     },
     "P01-SE": {
@@ -1711,6 +2511,14 @@
       4.85,
       5.26,
       5.67
+     ],
+     "crossing_x_m_min_max": [
+      18.77,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      8.59,
+      8.82
      ]
     }
    }
@@ -1731,6 +2539,14 @@
       4.9,
       5.51,
       6.07
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      9.33
      ]
     },
     "P01-FLOOR": {
@@ -1739,6 +2555,14 @@
       4.81,
       5.23,
       5.73
+     ],
+     "crossing_x_m_min_max": [
+      18.75,
+      18.77
+     ],
+     "crossing_y_m_min_max": [
+      6.34,
+      8.59
      ]
     },
     "P01-SE": {
@@ -1747,6 +2571,14 @@
       4.85,
       5.22,
       5.66
+     ],
+     "crossing_x_m_min_max": [
+      18.48,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      5.37,
+      8.82
      ]
     }
    }
@@ -1764,6 +2596,14 @@
       3.48,
       4.74,
       5.68
+     ],
+     "crossing_x_m_min_max": [
+      2.46,
+      3.15
+     ],
+     "crossing_y_m_min_max": [
+      16.27,
+      17.56
      ]
     }
    }
@@ -1781,6 +2621,14 @@
       5.71,
       5.82,
       5.97
+     ],
+     "crossing_x_m_min_max": [
+      19.74,
+      20.2
+     ],
+     "crossing_y_m_min_max": [
+      17.16,
+      18.16
      ]
     },
     "P01-NE": {
@@ -1789,6 +2637,14 @@
       5.9,
       5.95,
       5.98
+     ],
+     "crossing_x_m_min_max": [
+      20.21,
+      20.36
+     ],
+     "crossing_y_m_min_max": [
+      18.18,
+      18.49
      ]
     }
    }
@@ -1809,6 +2665,14 @@
       4.48,
       5.16,
       5.72
+     ],
+     "crossing_x_m_min_max": [
+      18.82,
+      19.6
+     ],
+     "crossing_y_m_min_max": [
+      8.82,
+      9.61
      ]
     },
     "P01-FLOOR": {
@@ -1817,6 +2681,14 @@
       4.5,
       4.91,
       5.32
+     ],
+     "crossing_x_m_min_max": [
+      18.75,
+      18.77
+     ],
+     "crossing_y_m_min_max": [
+      6.34,
+      8.59
      ]
     },
     "P01-SE": {
@@ -1825,6 +2697,14 @@
       4.49,
       4.94,
       5.41
+     ],
+     "crossing_x_m_min_max": [
+      18.73,
+      18.82
+     ],
+     "crossing_y_m_min_max": [
+      5.83,
+      8.82
      ]
     }
    }
@@ -1842,6 +2722,14 @@
       3.35,
       4.95,
       6.15
+     ],
+     "crossing_x_m_min_max": [
+      2.39,
+      3.16
+     ],
+     "crossing_y_m_min_max": [
+      16.1,
+      17.57
      ]
     }
    }
@@ -1865,6 +2753,14 @@
       3.95,
       4.02,
       4.19
+     ],
+     "crossing_x_m_min_max": [
+      19.64,
+      19.73
+     ],
+     "crossing_y_m_min_max": [
+      9.69,
+      9.79
      ]
     }
    }
@@ -1882,6 +2778,14 @@
       3.29,
       5.15,
       6.35
+     ],
+     "crossing_x_m_min_max": [
+      2.37,
+      3.31
+     ],
+     "crossing_y_m_min_max": [
+      15.98,
+      17.8
      ]
     },
     "P01-W": {
@@ -1890,6 +2794,14 @@
       3.29,
       4.66,
       6.34
+     ],
+     "crossing_x_m_min_max": [
+      2.38,
+      2.4
+     ],
+     "crossing_y_m_min_max": [
+      15.96,
+      15.98
      ]
     }
    }

@@ -60,7 +60,7 @@
 | 1 | P01-W: height-to-width stretch at most 1.2 | s_z/√(s_x·s_y) from `kit.json` `pieces.P01-W.scale_xyz`. The scorecard's `pieces.P01-W.height_to_width_scale` (`scorecard_*.json`) | 1.683 (scorecard 1.68) | **1.19991** (scorecard 1.2) | yes |
 | 2 | Wall faces with no roof over them: no worse, over P01-W and overall | `leaks_*.json` `roof_seal.no_roof_over_the_wall` and `roof_seal.by_piece['P01-W']`. The scorecard's `structure.wall_faces_without_roof` | 0.202 of 376 cells; P01-W 0.087 of 23 | **0.200** of 380 cells; P01-W **0.074** of 27 (the same 76 and 2 cells) | yes |
 | 3 | Upward leak rays: no worse, over P01-W and overall | `leaks_*.json` `rays_out_by_piece`. The scorecard's `structure.upward_leak_rays`. Same points in both kits: `leaks_same_origins.json` | 297; P01-W 13 | **261**; P01-W **2** | yes |
-| 4 | Sky pixels in the walking views: no worse, over P01-W and overall | `sky_144_*.json` `walking_views` (`magenta_px`, `outside_by_piece`) | ⟪P:c4b⟫ | ⟪P:c4a⟫ | ⟪P:c4m⟫ |
+| 4 | Sky pixels in the walking views: no worse, over P01-W and overall | `sky_144_*.json` `walking_views` (`magenta_px`, `outside_by_piece`) | 249,061 px in 53 of the 108 views; P01-W 38,815 | **152,142** in 48; P01-W **11,541** | yes |
 | 5 | Its strata no longer smeared in its close-ups (critic) | `closeup_C19.jpg`, `closeup_C20.jpg` (colour and clay, before and after); `strata_C19.jpg`, `strata_C20.jpg`; `texel_stretch_P01-W.json`; `strata_in_view.json` (per view, the median over its rays); `elevation_P01-W.jpg` (the colour drawn flat) | stretch median 1.644; ⟪P:c5b⟫ | stretch median **1.192**; ⟪P:c5a⟫ | for the critic |
 
 ## What this step did
@@ -285,7 +285,34 @@ Rule 6 is about the part of P01-W's top that no one in the room sees: from its f
 
 ### C4. Sky pixels in the walking views (`sky_144_before.json`, `sky_144_after.json`; captures `masks_144_*.npz`)
 
-⟪P:c4⟫
+**The 108 walking views.**
+- 53 of them have background before, and **48** after. W02N, W06W, W10N, W10W and W14W have none left; no view that had none gained any.
+- Background pixels: **249,061 → 152,142**. None hit a surface and none are sky through the hole, in either kit: all are outside the sky hole.
+
+| Background outside the sky hole, by piece | Before (px) | After (px) |
+|---|---|---|
+| P01-NW | 77,338 (18 views) | **7,693** (11 views) |
+| P01-E | 59,708 | 59,708 |
+| P01-FLOOR | 55,410 | 55,410 |
+| **P01-W** | **38,815** (18 views) | **11,541** (11 views) |
+| P01-SE | 17,703 | 17,703 |
+| P01-NE | 87 | 87 |
+| P01-N, P01-ROOF, P01-S, P01-SW | 0 | 0 |
+
+- The west wall's background is the room's upper west side: what the walking views see over P01-W's top and P01-NW's, between them and the roof. The roof's rim, bent down onto P01-W's top and fading out over P01-NW, now covers most of it.
+
+**The other 36 views** (close-ups, props, up views): 393,569 → 393,576 px. Sky through the hole 272,833 → 272,840: U1, which looks up through the hole, has 7 more (151,091 → 151,098). Outside the hole 120,717 → 120,717, by piece the same in both kits (P01-SE 76,488, P01-FLOOR 21,981, P01-E 16,089, P01-NE 5,939, P01-ROOF 220). 7 of these views have background, in both kits.
+
+**Pixel by pixel** (`masks_144_before.npz` against `masks_144_after.npz`, packed by `plate01_pinhole_trace.py --pack`):
+- 122 of the 144 views have the same mask before and after.
+- 97,548 background pixels are gone, in 21 views: W20W 14,861, W25W 10,758, W15W 10,455, W21W 8,471, W26W 7,009, W22W 5,395, W16W 4,785, W11W 4,753, W19W 4,527, W10W 4,328, and fewer in W12W, W23W, W17W, W27W, W06N, W06W, W10N, W14W, W24W, W02N and W05N.
+- **636 pixels are new**, in 14 views: W19W 270, W20W 101, W21W 53, W12W 35, W22W 34, W24W 34, W16W 26, W23W 21, W15W 15, W17W 14, W25W 11, W26W 9, U1 7 and W11W 6. Each of these views loses more background than it gains, except U1, whose 7 are the sky through the hole above.
+
+⟪P:c4_newsky⟫
+
+⟪P:c4_trace⟫
+
+⟪P:c4_aerial⟫
 
 ### C5. The strata (`texel_stretch_P01-W.json`, `strata_in_view.json`, the close-ups)
 
