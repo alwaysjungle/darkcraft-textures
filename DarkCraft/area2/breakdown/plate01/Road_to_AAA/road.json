@@ -355,7 +355,7 @@
   {
    "from_step": 8,
    "for_step": 51,
-   "note": "The step 8 critic found P01-W's close-ups (C19, C20) still soft from magnification: that is texel density, not stretch. About 16% of P01-W's wall area is still stretched over 1.4 in vertical texture stretch after step 8 (median 1.192), against 4% in its source model (median 0.965): the 1.2 height-to-width allowance lifts the source's own taller texels past 1.4 (evidence/step_008/texel_stretch_P01-W.json, make/texel_stretch.py). When the detail layer and the baked normal maps are made, measure the walls' close-ups against this."
+   "note": "The step 8 critic found P01-W's close-ups (C19, C20) still soft from magnification: texel density, not stretch. About 16% of P01-W's wall area is still stretched over 1.4 in vertical texture stretch after step 8, against 4% in its source model: the true-proportion scale multiplies the source's own stretch by about 1.24 (area-weighted median 0.965 -> 1.192; evidence/step_008/texel_stretch_P01-W.json, make/texel_stretch.py), which lifts the source's taller texels past 1.4. When the detail layer and the baked normal maps are made, measure the walls' close-ups against this."
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
