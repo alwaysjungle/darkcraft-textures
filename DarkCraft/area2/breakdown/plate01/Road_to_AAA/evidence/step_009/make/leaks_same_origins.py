@@ -87,12 +87,13 @@ def main():
            'points_only_in_the_before_kit': [{'x': x, 'y': y, 'ground_m_before': round(g, 3)} for x, y, g in gone],
            'rays_out_from_the_new_points': {'level': Ln, 'upward': Un},
            'ground_moved_at_the_before_points_m_max': round(max(abs(groundb[(x, y)] - g) for x, y, g in Oa if (x, y) in groundb), 4)}
-    # the same before points: which level rays out differ between the kits
-    key = lambda r: (tuple(r['from']), tuple(r['leaves_at'][:2]))
-    sb, sa = {key(r) for r in Lbb}, {key(r) for r in Lab}
-    rep['before_points_level_rays_out_only_before'] = [list(k) for k in sorted(sb - sa)]; rep['before_points_level_rays_out_only_after'] = [list(k) for k in sorted(sa - sb)]
-    ub, ua = {key(r) for r in Ubb}, {key(r) for r in Uab}
-    rep['before_points_upward_rays_out_only_before'] = [list(k) for k in sorted(ub - ua)]; rep['before_points_upward_rays_out_only_after'] = [list(k) for k in sorted(ua - ub)]
+    # the same before points: which rays out differ between the kits, as multisets (two rays from one point can leave at the same
+    # rounded place, so a set would count them once): a ray is its point and where it leaves the outline (x, y; and z for upward rays)
+    from collections import Counter
+    key = lambda r: (tuple(r['from']), tuple(r['leaves_at']))
+    diff = lambda A, B: [list(k) for k in sorted((Counter(map(key, A)) - Counter(map(key, B))).elements())]
+    rep['before_points_level_rays_out_only_before'] = diff(Lbb, Lab); rep['before_points_level_rays_out_only_after'] = diff(Lab, Lbb)
+    rep['before_points_upward_rays_out_only_before'] = diff(Ubb, Uab); rep['before_points_upward_rays_out_only_after'] = diff(Uab, Ubb)
     json.dump(rep, open(dest, 'w'), indent=1)
     for k in ('before_points_in_the_before_kit', 'before_points_in_the_after_kit', 'after_points_in_the_after_kit'): print(k, rep[k])
     print('new points', rep['points_only_in_the_after_kit'], 'gone', rep['points_only_in_the_before_kit'])

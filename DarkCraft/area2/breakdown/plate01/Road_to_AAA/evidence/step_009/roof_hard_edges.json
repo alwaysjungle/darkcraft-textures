@@ -1,5 +1,5 @@
 {
- "what": "Road step 9 (as step 8 made it): the roof's shading away from the bend. Why P01-ROOF's normals differ at corners the bend did not move.\n\nThe builder shades every piece on its shape (road step 5: plate01_tripo_kit.shading_normals, plate01_creases.shade). Some crease\nedges are shaded hard (a normal per side), within one budget per piece: plate01_creases.HARD_SHARE of the piece's interior edges,\nspent where splitting a crease removes the most shading error (plate01_creases.pick_hard). The budget is the whole piece's, so new\nsharp creases in one part of the roof can take hard edges from another. Each wedge's normal (the corners at a position that no hard\nedge separates) is then averaged twice with its neighbours' (plate01_tripo_kit.SHADE_PASSES = 2, plate01_creases.smooth): where a\nposition's hard edges change, normals can change up to two edges away; where a position moves, its triangles' own normals change,\nand normals can change up to three edges away.\n\nThis reads P01-ROOF.glb of two kits (every primitive at its node transform, in kit space, Z up; the triangles are kept in file order,\nsame_shape.json; the positions are the distinct corner positions rounded to 1 micrometre, and each position of one kit is one\nposition of the other), and reports:\n  - the normals: per triangle corner, the angle between its shading normal before and after (as the viewer draws them), and whether\n    the corner moved (more than 0.1 mm); for the corners that did not move, how many turned by more than 0.1, 1 and 5 degrees, where,\n    and how many of them lie east of x 6.5 m (the bend moved no position east of x 5.82: same_shape.json);\n  - the hard edges as each file has them: an interior edge is hard where its two triangles' normals differ at one of its ends or\n    both (a hard edge splits the normals at an end where the hard edges cut the triangles round it into groups; nothing else does).\n    The interior edges, the budget, the hard edges west and east of x 6.5 (an edge is east when both its ends are), and the edges\n    east of x 6.5 that are hard in one kit only, with their extent and their distance from the sky hole's centre (kit.json's circle);\n  - a check, the creases found again from each file's triangles with the builder's own functions (plate01_creases.find_creases and\n    pick_hard on the positions above): how many of its hard edges are the file's, and the crease edges east of x 6.5 in each kit;\n  - for every corner that did not move and turned by more than 0.1, 1 or 5 degrees: how many edges (through the triangles) its\n    position is from the nearest end of an edge hard in one kit only (0, 1, 2, 3 or more), and of those 3 or more away, how many\n    are within three edges of a position that moved, or (on the whole roof) within two of a crease edge found in one kit only; and\n    how many are none of these.",
+ "what": "Road step 9 (as step 8 made it): the roof's shading away from the bend. Why P01-ROOF's normals differ at corners the bend did not move.\n\nThe builder shades every piece on its shape (road step 5: plate01_tripo_kit.shading_normals, plate01_creases.shade). Some crease\nedges are shaded hard (a normal per side), within one budget per piece: plate01_creases.HARD_SHARE of the piece's interior edges,\nspent where splitting a crease removes the most shading error (plate01_creases.pick_hard). The budget is the whole piece's, so new\nsharp creases in one part of the roof can take hard edges from another. Each wedge's normal (the corners at a position that no hard\nedge separates) is then averaged twice with its neighbours' (plate01_tripo_kit.SHADE_PASSES = 2, plate01_creases.smooth): where a\nposition's hard edges change, normals can change up to two edges away; where a position moves, its triangles' own normals change,\nand normals can change up to three edges away.\n\nThis reads P01-ROOF.glb of two kits (every primitive at its node transform, in kit space, Z up; the triangles are kept in file order,\nsame_shape.json; the positions are the distinct corner positions rounded to 1 micrometre, and each position of one kit is one\nposition of the other), and reports:\n  - the normals: per triangle corner, the angle between its shading normal before and after (as the viewer draws them), and whether\n    the corner moved (more than 0.1 mm); for the corners that did not move, how many turned by more than 0.1, 1 and 5 degrees, where,\n    and how many of them lie east of x 6.5 m (the bend moved no position east of x 5.82: same_shape.json);\n  - the hard edges as each file has them: an interior edge is hard where its two triangles' normals differ at one of its ends or\n    both (a hard edge splits the normals at an end where the hard edges cut the triangles round it into groups; nothing else does).\n    The interior edges, the budget, the hard edges west and east of x 6.5 (an edge is east when both its ends are), and the edges\n    east of x 6.5 that are hard in one kit only, with their extent and their distance from the sky hole's centre (kit.json's circle);\n  - a check, the creases found again from each file's triangles with the builder's own functions (plate01_creases.find_creases and\n    pick_hard on the positions above): how many of its hard edges are the file's, and the crease edges east of x 6.5 in each kit;\n  - for every corner that did not move and turned by more than 0.1, 1 or 5 degrees: how many edges (through the triangles) its\n    position is from the nearest end of an edge hard in one kit only (0, 1, 2, 3 or more), and of those 3 or more away, how many\n    are within three edges of a position that moved, or (on the whole roof) within two of a crease edge found in one kit only, or\n    within three edges of a position that moved by less than the 0.1 mm above but more than 1 micrometre (the draw of road step 9\n    moves the free part of the roof by a little everywhere, as rigidly as it can); and how many are none of these (listed, with\n    their places and turns, for the 0.1 degree count, with how many edges each is from those four: the caps are 4, 5, 4 and 5,\n    meaning none nearer).",
  "corners": 283986,
  "corners_moved_over_0_1_mm": 178375,
  "positions": 47331,
@@ -97,6 +97,7 @@
   ],
   "crease_edges_east_of_x_6_5_in_one_kit_only": 1032
  },
+ "positions_moved_by_1_um_to_0_1_mm": 1580,
  "positions_on_an_edge_hard_in_one_kit_only": 864,
  "normals": {
   "turned_over_0.1_deg": {
@@ -144,7 +145,8 @@
    ],
    "not_moved_east_of_x_6_5_of_the_3plus_within_3_edges_of_a_moved_position": 2955,
    "not_moved_east_of_x_6_5_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 26,
-   "not_moved_east_of_x_6_5_none_of_these": 18,
+   "not_moved_east_of_x_6_5_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 11,
+   "not_moved_east_of_x_6_5_none_of_these": 7,
    "not_moved_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
     320,
     433,
@@ -153,7 +155,80 @@
    ],
    "not_moved_of_the_3plus_within_3_edges_of_a_moved_position": 4045,
    "not_moved_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 26,
-   "not_moved_none_of_these": 18
+   "not_moved_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 11,
+   "not_moved_none_of_these": 7,
+   "none_of_these_each_x_y_z_turn_deg_and_edges_from_a_hard_edge_change_a_move_a_crease_change_a_small_move": [
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ]
+   ]
   },
   "turned_over_1.0_deg": {
    "corners": 137451,
@@ -200,7 +275,8 @@
    ],
    "not_moved_east_of_x_6_5_of_the_3plus_within_3_edges_of_a_moved_position": 799,
    "not_moved_east_of_x_6_5_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 17,
-   "not_moved_east_of_x_6_5_none_of_these": 18,
+   "not_moved_east_of_x_6_5_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 11,
+   "not_moved_east_of_x_6_5_none_of_these": 7,
    "not_moved_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
     301,
     350,
@@ -209,7 +285,8 @@
    ],
    "not_moved_of_the_3plus_within_3_edges_of_a_moved_position": 1111,
    "not_moved_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 17,
-   "not_moved_none_of_these": 18
+   "not_moved_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 11,
+   "not_moved_none_of_these": 7
   },
   "turned_over_5.0_deg": {
    "corners": 86625,
@@ -256,6 +333,7 @@
    ],
    "not_moved_east_of_x_6_5_of_the_3plus_within_3_edges_of_a_moved_position": 237,
    "not_moved_east_of_x_6_5_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 13,
+   "not_moved_east_of_x_6_5_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 0,
    "not_moved_east_of_x_6_5_none_of_these": 0,
    "not_moved_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
     248,
@@ -265,6 +343,7 @@
    ],
    "not_moved_of_the_3plus_within_3_edges_of_a_moved_position": 290,
    "not_moved_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 13,
+   "not_moved_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 0,
    "not_moved_none_of_these": 0
   }
  }

@@ -96,6 +96,7 @@
   ],
   "crease_edges_east_of_x_6_5_in_one_kit_only": 1032
  },
+ "positions_moved_by_1_um_to_0_1_mm": 1580,
  "positions_on_an_edge_hard_in_one_kit_only": 864,
  "normals": {
   "turned_over_0.1_deg": {
@@ -143,7 +144,8 @@
    ],
    "not_moved_east_of_x_6_5_of_the_3plus_within_3_edges_of_a_moved_position": 2955,
    "not_moved_east_of_x_6_5_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 26,
-   "not_moved_east_of_x_6_5_none_of_these": 18,
+   "not_moved_east_of_x_6_5_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 11,
+   "not_moved_east_of_x_6_5_none_of_these": 7,
    "not_moved_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
     320,
     433,
@@ -152,7 +154,80 @@
    ],
    "not_moved_of_the_3plus_within_3_edges_of_a_moved_position": 4045,
    "not_moved_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 26,
-   "not_moved_none_of_these": 18
+   "not_moved_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 11,
+   "not_moved_none_of_these": 7,
+   "none_of_these_each_x_y_z_turn_deg_and_edges_from_a_hard_edge_change_a_move_a_crease_change_a_small_move": [
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     14.505,
+     12.963,
+     8.22,
+     1.97,
+     3,
+     5,
+     4,
+     5
+    ]
+   ]
   },
   "turned_over_1.0_deg": {
    "corners": 137451,
@@ -199,7 +274,8 @@
    ],
    "not_moved_east_of_x_6_5_of_the_3plus_within_3_edges_of_a_moved_position": 799,
    "not_moved_east_of_x_6_5_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 17,
-   "not_moved_east_of_x_6_5_none_of_these": 18,
+   "not_moved_east_of_x_6_5_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 11,
+   "not_moved_east_of_x_6_5_none_of_these": 7,
    "not_moved_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
     301,
     350,
@@ -208,7 +284,8 @@
    ],
    "not_moved_of_the_3plus_within_3_edges_of_a_moved_position": 1111,
    "not_moved_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 17,
-   "not_moved_none_of_these": 18
+   "not_moved_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 11,
+   "not_moved_none_of_these": 7
   },
   "turned_over_5.0_deg": {
    "corners": 86625,
@@ -255,6 +332,7 @@
    ],
    "not_moved_east_of_x_6_5_of_the_3plus_within_3_edges_of_a_moved_position": 237,
    "not_moved_east_of_x_6_5_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 13,
+   "not_moved_east_of_x_6_5_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 0,
    "not_moved_east_of_x_6_5_none_of_these": 0,
    "not_moved_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus": [
     248,
@@ -264,8 +342,9 @@
    ],
    "not_moved_of_the_3plus_within_3_edges_of_a_moved_position": 290,
    "not_moved_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only": 13,
+   "not_moved_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm": 0,
    "not_moved_none_of_these": 0
   }
  }
 }
-[memcap] peak 159 MB of 7000 MB
+[memcap] peak 157 MB of 4000 MB

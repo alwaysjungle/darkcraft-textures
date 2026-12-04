@@ -7,9 +7,22 @@ on other props: brass wire {'objects': 14, 'rests_on': 'brass peg', 'contacts': 
 came loose: []
 {"by_kind": {"amber fungus cap": {"objects": 10, "gap_mm_before_max": 358.11, "gap_mm_after_max": 358.11, "gap_grew_by_mm_max": 0.0, "gap_shrank_by_mm_max": 0.0, "touching_before": 3, "touching_after": 3, "came_loose": []}, "candle stub": {"objects": 12, "gap_mm_before_max": 5.8, "gap_mm_after_max": 5.8, "gap_grew_by_mm_max": 0.0, "gap_shrank_by_mm_max": 0.0, "touching_before": 0, "touching_after": 0, "came_loose": []}, "clay post": {"objects": 2, "gap_mm_before_max": 0.0, "gap_mm_after_max": 0.0, "gap_grew_by_mm_max": 0.0, "gap_shrank_by_mm_max": 0.0, "touching_before": 2, "touching_after": 2, "came_loose": []}}, "came_loose": []}
 {
- "what": "2. props_moves.json: why each prop moved, from the builder's records in kit.json, against the move measured between the two GLBs\n   (same_shape.json, which make/same_shape9.py writes). The builder (plate01_tripo_kit.py) places the dressing as before, then\n   (a) moves each prop that stood on a wall at true proportions (P01-N since step 6, P01-S since step 7, P01-W since step 8, P01-NE at this step) back to the gap it had to that\n   wall's rock before the rescale, when the rescale opened that gap by more than 0.5 mm (kit.json pieces.P01-DRESSING.props_kept_on_the_rock_of_true_walls), then (b) remakes each fungus cap\n   with a rounded rim and moves it back toward the rock by what the remake added to its gap (kit.json\n   shading_normals.props.kinds['amber fungus cap'].remade[].contact, as at step 5). (b) is along the line to the nearest rock point,\n   so it differs between the two kits where the rock under a cap moved. The kit before already has steps 6, 7 and 8's (a) moves (onto\n   P01-N, P01-S and P01-W), so the move between the kits is (a, this kit) - (a, the kit before) + (b, this kit) - (b, the kit before); each is a translation\n   (no turn), so the vectors add.\n",
+ "what": "2. props_moves.json: why each prop moved, from the builder's records in kit.json, against the move measured between the two GLBs\n   (same_shape.json, which make/same_shape9.py writes). The builder (plate01_tripo_kit.py) places the dressing as before, then\n   (a) moves each prop that stood on a wall at true proportions (P01-N since step 6, P01-S since step 7, P01-W since step 8, P01-NE at this step) back to the gap it had to that\n   wall's rock before the rescale, when the rescale opened that gap by more than 0.5 mm (kit.json pieces.P01-DRESSING.props_kept_on_the_rock_of_true_walls), then (b) remakes each fungus cap\n   with a rounded rim and moves it back toward the rock by what the remake added to its gap (kit.json\n   shading_normals.props.kinds['amber fungus cap'].remade[].contact, as at step 5). (b) is along the line to the nearest rock point,\n   so it differs between the two kits where the rock under a cap moved. Before both, (c) drops each group of props (C1, C2, C3, F1,\n   F2, W1, each husk) onto the kit: its foot onto the floor or bench under its centre, then a settle that closes the gap where it bears\n   on the kit (the 1st percentile of the clearance under its vertices, the roof left out), recorded per group in kit.json\n   pieces.P01-DRESSING.groups[group] as moved_xy_m (to the cm) and dropped_m (the drop and the settle, to the mm). The settle reads\n   the rock under the prop's vertices, so (c) differs between the two kits where that rock moved. The kit before already has steps 6,\n   7 and 8's (a) moves (onto P01-N, P01-S and P01-W), so the move between the kits is (a, this kit) - (a, the kit before) +\n   (b, this kit) - (b, the kit before) + (c, this kit) - (c, the kit before); each is a translation (no turn), so the vectors add.\n   The records are rounded (c's drop to the mm in each kit), so they and the measured move can differ by up to about 1 mm.\n",
  "props": {
   "W1 brass peg": {
+   "group": "W1",
+   "c_dropped_onto_the_kit_mm_xyz": {
+    "before": [
+     0.0,
+     0.0,
+     -402.0
+    ],
+    "after": [
+     0.0,
+     0.0,
+     -400.0
+    ]
+   },
    "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
     "before": [
      0.0,
@@ -42,12 +55,12 @@ came loose: []
     "before": null,
     "after": null
    },
-   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
+   "a_b_and_c_after_minus_before_mm_xyz": [
     0.0,
     0.0,
-    0.0
+    2.0
    ],
-   "its_length_mm": 0.0,
+   "its_length_mm": 2.0,
    "measured_between_the_GLBs": {
     "moved_mm_max": 1.9,
     "move_mm_xyz_at_the_largest": [
@@ -63,58 +76,5 @@ came loose: []
      1.85
     ],
     "mean_move_mm": 1.85,
-    "largest_departure_from_the_mean_move_mm": 0.0,
-    "best_fit_turn_deg": 0.0
-   }
-  },
-  "W1 brass peg.001": {
-   "a_moved_back_onto_the_rock_of_a_true_wall_mm_xyz": {
-    "before": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "after": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "b_moved_back_after_the_remake_mm_xyz": {
-    "before": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "after": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "gap_mm_before_the_remake": {
-    "before": null,
-    "after": null
-   },
-   "the_remake_added_mm": {
-    "before": null,
-    "after": null
-   },
-   "a_after_minus_a_before_plus_b_after_minus_b_before_mm_xyz": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "its_length_mm": 0.0,
-   "measured_between_the_GLBs": {
-    "moved_mm_max": 1.9,
-    "move_mm_xyz_at_the_largest": [
-     0.0,
-     0.0,
-     1.9
-    ],
-    "vertices_moved": 70,
-    "of": 70,
-    "mean_move_mm_xyz": [
-     0.0,
-[memcap] peak 540 MB of 7000 MB
+    "largest_departure_from_the_mean_move_mm": 0.
+[memcap] peak 535 MB of 3000 MB

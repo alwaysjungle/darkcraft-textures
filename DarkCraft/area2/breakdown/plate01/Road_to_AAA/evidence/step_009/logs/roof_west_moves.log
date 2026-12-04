@@ -1,0 +1,114 @@
+{
+ "positions": 47331,
+ "sky_hole_circle_kit_json": {
+  "x": 11.76,
+  "y": 11.63,
+  "r": 2.35,
+  "top": 9.25
+ },
+ "west_of_x_4_m": {
+  "positions": 8716,
+  "moved_k8_to_k9_over_0_1_mm": 3373,
+  "their_move_mm_p50_p95_max": [
+   0.54,
+   1.72,
+   5.26
+  ],
+  "of_them_moved_by_P01_W_bend_at_step_8": 3373,
+  "their_extent_m": {
+   "x": [
+    0.07,
+    4.0
+   ],
+   "y": [
+    8.33,
+    17.83
+   ],
+   "z": [
+    3.71,
+    7.61
+   ]
+  }
+ },
+ "south_of_y_8_m": {
+  "positions": 12159,
+  "moved_k8_to_k9_over_0_1_mm": 0
+ },
+ "sky_hole_opening_rule_8": {
+  "cells_5_cm": 7101,
+  "area_m2": 17.75,
+  "x": [
+   9.3,
+   14.45
+  ],
+  "y": [
+   9.45,
+   14.05
+  ]
+ },
+ "within_0_45_m_of_the_opening_held_by_rule_8": {
+  "positions": 1898,
+  "moved_k8_to_k9_over_0_1_mm": 0
+ },
+ "within_kit_json_circle_widened_0_45_m": {
+  "positions": 1652,
+  "moved_k8_to_k9_over_0_1_mm": 345,
+  "their_move_mm_p50_p95_max": [
+   1.08,
+   15.39,
+   47.25
+  ],
+  "of_them_moved_by_P01_W_bend_at_step_8": 0,
+  "their_extent_m": {
+   "x": [
+    8.97,
+    14.5
+   ],
+   "y": [
+    8.84,
+    14.42
+   ],
+   "z": [
+    6.61,
+    9.2
+   ]
+  },
+  "not_moved_at_step_8_move_mm_max": 47.254,
+  "not_moved_at_step_8_extent_m": {
+   "x": [
+    8.97,
+    14.5
+   ],
+   "y": [
+    8.84,
+    14.42
+   ]
+  },
+  "their_distance_from_the_opening_m_min_p50": [
+   0.453,
+   0.61
+  ],
+  "moved_over_5_mm": {
+   "positions": 78,
+   "distance_from_the_opening_m_min": 0.461,
+   "height_m_min_max": [
+    6.79,
+    9.2
+   ]
+  }
+ },
+ "moved_anywhere": {
+  "positions": 29730,
+  "least_distance_from_the_opening_m": 0.453
+ },
+ "P01_W_bend_moved_at_step_8": {
+  "positions": 5826,
+  "extent_m": {
+   "x": [
+    0.06,
+    5.82
+   ]
+  }
+ }
+}
+[memcap] peak 132 MB of 3000 MB

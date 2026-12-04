@@ -6,6 +6,8 @@ ceiling is the roof's lowest surface above z = -1 (made again here as make/wall_
 at the cell centres; the dressing is left out, as the leak test leaves it out). Per kit: the floor cells inside the plan's outline
 (plate01_map_pieces.O) and outside it, the 1st and 50th percentiles of the ceiling over each, and the cells under 6 m: how many,
 where (x and y extent), the piece whose top the cell is, and the signed distance from the plan wall line (+ inside the outline).
+The floor cells 1.5 m or more inside the plan line (the plan's room
+height rule, road step 34: 6 m once 1.5 m in from the wall line) are reported the same way.
 Between the kits: the cells that are floor in one kit only, and the floor cells whose ceiling moved by more than 1 cm, with the same
 split.
     python3 ceiling_over_floor.py KIT_BEFORE KIT_AFTER OUT.json"""
@@ -28,7 +30,7 @@ def place(m, X, Y, D):
 
 def kit(kd, X, Y, D, IN):
     TOP, OWN, UND, RT, INNER = W.grid(kd); FLO = (TOP < 1.6) & ~np.isnan(TOP); r = {}
-    for lab, m in (('all', FLO), ('inside_the_plan_outline', FLO & IN), ('outside_it', FLO & ~IN)):
+    for lab, m in (('all', FLO), ('inside_the_plan_outline', FLO & IN), ('outside_it', FLO & ~IN), ('1_5_m_or_more_inside_the_plan_line', FLO & (D >= 1.5))):
         u = UND[m & ~np.isnan(UND)]
         low = m & ~np.isnan(UND) & (UND < 6.0)
         r[lab] = {'floor_cells': int(m.sum()), 'with_roof_over_them': int(len(u)), 'ceiling_m_p1_p50': [round(float(v), 2) for v in np.percentile(u, [1, 50])] if len(u) else None,

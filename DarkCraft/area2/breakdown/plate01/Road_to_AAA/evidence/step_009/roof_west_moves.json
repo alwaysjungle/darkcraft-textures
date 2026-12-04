@@ -1,0 +1,114 @@
+{
+ "what": "Road step 9: the roof's moves where rule 8 holds it, and why they are there.\n\nRule 8 (plate01_roof_draw.py) holds the roof where it is west of x 4 m (HOLD_X) or south of y 8 m (HOLD_Y), and within 0.45 m of\nthe sky hole (HOLE_PAD; the opening is the largest open area the roof's plan cover surrounds, on a 5 cm raster: its hole_rim). The S-bends of plate01_roof_bend.py run after it (P01-N, P01-S, P01-W) on the drawn roof. So a roof position\nin a held part can still move between the kit before this step and this kit if a bend that acts there came out differently on the\ndrawn roof. P01-W's bend acts at x 0-6 m (its S, the rim let back out, the reach droop), and it reads the roof's underside along each\ncolumn across the S; the draw moved the roof east of x 4 m over y 8-26 m.\n\nThe roof's triangles keep their file order in all three kits (same_shape.json, here and at step 8: the same triangle count and the\nsame TEXCOORD_0 at every corner; the corner counts are checked again here), so each corner is compared with itself:\n  K7: the kit before step 8 (no P01-W bend), K8: the kit before this step (step 8's), K9: this kit.\nFor the roof positions (distinct corners, by their place in K8) in each held part: how many moved from K8 to K9 by more than 0.1 mm\n(and how far: p50, p95, max, in mm), and of those how many P01-W's bend moved at step 8 (moved from K7 to K8 by more than 0.1 mm).\nAlso the positions south of y 8, and the positions within 0.45 m of the sky hole's opening, found with the rule's own hole_rim on\nthe roof of K8 (no bend acts near the hole); and, for the roof that moved near the hole, its distance from the opening: the positions\nthat moved within kit.json's sky-hole circle widened by 0.45 m (r + 0.45 m about its centre, in plan), and the least distance from the\nopening of any position that moved.",
+ "positions": 47331,
+ "sky_hole_circle_kit_json": {
+  "x": 11.76,
+  "y": 11.63,
+  "r": 2.35,
+  "top": 9.25
+ },
+ "west_of_x_4_m": {
+  "positions": 8716,
+  "moved_k8_to_k9_over_0_1_mm": 3373,
+  "their_move_mm_p50_p95_max": [
+   0.54,
+   1.72,
+   5.26
+  ],
+  "of_them_moved_by_P01_W_bend_at_step_8": 3373,
+  "their_extent_m": {
+   "x": [
+    0.07,
+    4.0
+   ],
+   "y": [
+    8.33,
+    17.83
+   ],
+   "z": [
+    3.71,
+    7.61
+   ]
+  }
+ },
+ "south_of_y_8_m": {
+  "positions": 12159,
+  "moved_k8_to_k9_over_0_1_mm": 0
+ },
+ "sky_hole_opening_rule_8": {
+  "cells_5_cm": 7101,
+  "area_m2": 17.75,
+  "x": [
+   9.3,
+   14.45
+  ],
+  "y": [
+   9.45,
+   14.05
+  ]
+ },
+ "within_0_45_m_of_the_opening_held_by_rule_8": {
+  "positions": 1898,
+  "moved_k8_to_k9_over_0_1_mm": 0
+ },
+ "within_kit_json_circle_widened_0_45_m": {
+  "positions": 1652,
+  "moved_k8_to_k9_over_0_1_mm": 345,
+  "their_move_mm_p50_p95_max": [
+   1.08,
+   15.39,
+   47.25
+  ],
+  "of_them_moved_by_P01_W_bend_at_step_8": 0,
+  "their_extent_m": {
+   "x": [
+    8.97,
+    14.5
+   ],
+   "y": [
+    8.84,
+    14.42
+   ],
+   "z": [
+    6.61,
+    9.2
+   ]
+  },
+  "not_moved_at_step_8_move_mm_max": 47.254,
+  "not_moved_at_step_8_extent_m": {
+   "x": [
+    8.97,
+    14.5
+   ],
+   "y": [
+    8.84,
+    14.42
+   ]
+  },
+  "their_distance_from_the_opening_m_min_p50": [
+   0.453,
+   0.61
+  ],
+  "moved_over_5_mm": {
+   "positions": 78,
+   "distance_from_the_opening_m_min": 0.461,
+   "height_m_min_max": [
+    6.79,
+    9.2
+   ]
+  }
+ },
+ "moved_anywhere": {
+  "positions": 29730,
+  "least_distance_from_the_opening_m": 0.453
+ },
+ "P01_W_bend_moved_at_step_8": {
+  "positions": 5826,
+  "extent_m": {
+   "x": [
+    0.06,
+    5.82
+   ]
+  }
+ }
+}

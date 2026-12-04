@@ -1,5 +1,5 @@
 {
- "what": "Road step 9 (as step 8 made it): the builder's \"ceiling over the floor\" (kit.json seated_on_walls, after_true_walls: ceiling_over_floor_m_p1_p50; the\nkit README's table), made again with numpy and split by where the cells are. The builder's grid (plate01_tripo_kit.py, seal_grids) is\n0.25 m cells over x and y 0-24 m. A cell is floor when the highest surface of every piece but the roof there is under 1.6 m, and its\nceiling is the roof's lowest surface above z = -1 (made again here as make/wall_top_cover.py does, with plate01_roof_bend's rasteriser\nat the cell centres; the dressing is left out, as the leak test leaves it out). Per kit: the floor cells inside the plan's outline\n(plate01_map_pieces.O) and outside it, the 1st and 50th percentiles of the ceiling over each, and the cells under 6 m: how many,\nwhere (x and y extent), the piece whose top the cell is, and the signed distance from the plan wall line (+ inside the outline).\nBetween the kits: the cells that are floor in one kit only, and the floor cells whose ceiling moved by more than 1 cm, with the same\nsplit.",
+ "what": "Road step 9 (as step 8 made it): the builder's \"ceiling over the floor\" (kit.json seated_on_walls, after_true_walls: ceiling_over_floor_m_p1_p50; the\nkit README's table), made again with numpy and split by where the cells are. The builder's grid (plate01_tripo_kit.py, seal_grids) is\n0.25 m cells over x and y 0-24 m. A cell is floor when the highest surface of every piece but the roof there is under 1.6 m, and its\nceiling is the roof's lowest surface above z = -1 (made again here as make/wall_top_cover.py does, with plate01_roof_bend's rasteriser\nat the cell centres; the dressing is left out, as the leak test leaves it out). Per kit: the floor cells inside the plan's outline\n(plate01_map_pieces.O) and outside it, the 1st and 50th percentiles of the ceiling over each, and the cells under 6 m: how many,\nwhere (x and y extent), the piece whose top the cell is, and the signed distance from the plan wall line (+ inside the outline).\nThe floor cells 1.5 m or more inside the plan line (the plan's room\nheight rule, road step 34: 6 m once 1.5 m in from the wall line) are reported the same way.\nBetween the kits: the cells that are floor in one kit only, and the floor cells whose ceiling moved by more than 1 cm, with the same\nsplit.",
  "before": {
   "all": {
    "floor_cells": 4898,
@@ -93,6 +93,17 @@
     "P01-SW": 1,
     "P01-W": 4
    }
+  },
+  "1_5_m_or_more_inside_the_plan_line": {
+   "floor_cells": 2678,
+   "with_roof_over_them": 2393,
+   "ceiling_m_p1_p50": [
+    6.47,
+    6.99
+   ],
+   "ceiling_m_min": 6.271,
+   "under_6_m": null,
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {}
   }
  },
  "after": {
@@ -191,6 +202,17 @@
     "P01-SW": 1,
     "P01-W": 4
    }
+  },
+  "1_5_m_or_more_inside_the_plan_line": {
+   "floor_cells": 2678,
+   "with_roof_over_them": 2393,
+   "ceiling_m_p1_p50": [
+    6.47,
+    6.99
+   ],
+   "ceiling_m_min": 6.272,
+   "under_6_m": null,
+   "under_6_m_by_the_piece_whose_top_the_cell_is": {}
   }
  },
  "between_the_kits": {

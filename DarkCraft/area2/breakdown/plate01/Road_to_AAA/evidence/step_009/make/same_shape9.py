@@ -7,7 +7,8 @@
     corners are compared, not vertices), with its triangle, vertex and UV-set counts; a vertex position moved is counted once (the
     distinct positions of the moved corners);
   - P01-NE: the after corners against the before ones with their height scaled by the step's factor about the floor (z 0), the
-    rescale this step makes (any changed piece with a true_proportions record in the kit after): the largest difference, in metres;
+    rescale this step makes (any changed piece with a true_proportions record in the kit after whose kit.json scale_xyz changed
+    between the kits): the largest difference, in metres;
   - P01-ROOF: how many positions moved (by more than 0.1 mm), how far (p50, p99, max), and where (their plan extent); and the moves
     over the plan, 2 m cells by the position's place before: per cell with 10 or more moved positions, the median move (x, y, z) and
     the 95th percentile of its length, in metres (roof_moves_by_2_m_cell);
@@ -104,7 +105,7 @@ def parts(kb, ka, f):
 
 
 def main():
-    kb, ka, dest = sys.argv[1:4]; ja = json.load(open(os.path.join(ka, 'kit.json'))); rep = {'what': __doc__.split('\n    python3')[0].strip(), 'pieces': {}}
+    kb, ka, dest = sys.argv[1:4]; ja = json.load(open(os.path.join(ka, 'kit.json'))); jb = json.load(open(os.path.join(kb, 'kit.json'))); rep = {'what': __doc__.split('\n    python3')[0].strip(), 'pieces': {}}
     for f in sorted(os.listdir(ka)):
         if not (f.startswith('P01-') and f.endswith('.glb')): continue
         pid = f[:-4]; r = {'sha1_before': sha(os.path.join(kb, f)), 'sha1_after': sha(os.path.join(ka, f))}; r['byte_identical'] = r['sha1_before'] == r['sha1_after']
@@ -126,7 +127,8 @@ def main():
                                                                                                          'move_length_m_p95': round(float(np.percentile(np.linalg.norm(Dm[m_], axis=1), 95)), 3)}
                     r['roof_moves_by_2_m_cell'] = cells
                 tp = ja['pieces'].get(pid, {}).get('true_proportions')
-                if tp:
+                sb_ = jb['pieces'].get(pid, {}).get('scale_xyz'); sa_ = ja['pieces'].get(pid, {}).get('scale_xyz')
+                if tp and sb_ != sa_:   # rescaled by this step (a wall rescaled at an earlier step keeps its scale_xyz)
                     k_exact = tp['height_scaled_by']; Q = Cb.copy(); Q[:, 2] *= k_exact
                     r['rescaled_about_the_floor'] = {'factor_recorded_4_decimals': k_exact, 'factor_fitted': round(float((Ca[:, 2] @ Cb[:, 2]) / (Cb[:, 2] @ Cb[:, 2])), 6),
                                                      'largest_difference_from_the_recorded_factor_m': round(float(np.abs(Ca - Q).max()), 5),

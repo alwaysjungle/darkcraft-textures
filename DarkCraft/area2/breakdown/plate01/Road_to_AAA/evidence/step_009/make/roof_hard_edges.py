@@ -23,8 +23,11 @@ position of the other), and reports:
     pick_hard on the positions above): how many of its hard edges are the file's, and the crease edges east of x 6.5 in each kit;
   - for every corner that did not move and turned by more than 0.1, 1 or 5 degrees: how many edges (through the triangles) its
     position is from the nearest end of an edge hard in one kit only (0, 1, 2, 3 or more), and of those 3 or more away, how many
-    are within three edges of a position that moved, or (on the whole roof) within two of a crease edge found in one kit only; and
-    how many are none of these.
+    are within three edges of a position that moved, or (on the whole roof) within two of a crease edge found in one kit only, or
+    within three edges of a position that moved by less than the 0.1 mm above but more than 1 micrometre (the draw of road step 9
+    moves the free part of the roof by a little everywhere, as rigidly as it can); and how many are none of these (listed, with
+    their places and turns, for the 0.1 degree count, with how many edges each is from those four: the caps are 4, 5, 4 and 5,
+    meaning none nearer).
     python3 roof_hard_edges.py KIT_BEFORE KIT_AFTER OUT.json"""
 import json, os, sys
 import numpy as np
@@ -127,6 +130,8 @@ def main():
     # how far each corner is, in edges, from an end of an edge hard in one kit only, from a moved position, and from a crease found in one kit only
     ends = lambda S: {q // k for q in S} | {q % k for q in S}
     ds = hops(G, ends(Hb ^ Ha), 4)[gb]; dm = hops(G, set(np.unique(gb[moved]).tolist()), 5)[gb]; dc = hops(G, ends(Cb ^ Ca), 4)[gb]
+    tiny = (np.linalg.norm(Pa - Pb, axis=1) > 1e-6) & ~moved; dt = hops(G, set(np.unique(gb[tiny]).tolist()), 5)[gb]
+    rep['positions_moved_by_1_um_to_0_1_mm'] = int(len(np.unique(gb[tiny])))
     rep['positions_on_an_edge_hard_in_one_kit_only'] = len(ends(Hb ^ Ha)); rep['normals'] = {}
     for thr in (0.1, 1.0, 5.0):
         d = ang > thr; still = d & ~moved; se = still & east
@@ -138,7 +143,12 @@ def main():
             rec[lab + '_edges_from_an_edge_hard_in_one_kit_only_0_1_2_3plus'] = [int((m & (ds == h)).sum()) for h in (0, 1, 2)] + [int(far.sum())]
             rec[lab + '_of_the_3plus_within_3_edges_of_a_moved_position'] = int(near_m.sum())
             rec[lab + '_of_the_rest_within_2_edges_of_a_crease_found_in_one_kit_only'] = int(near_c.sum())
-            rec[lab + '_none_of_these'] = int((far & (dm > 3) & (dc > 2)).sum())
+            near_t = far & (dm > 3) & (dc > 2) & (dt <= 3); none = far & (dm > 3) & (dc > 2) & (dt > 3)
+            rec[lab + '_of_the_rest_within_3_edges_of_a_position_moved_by_1_um_to_0_1_mm'] = int(near_t.sum())
+            rec[lab + '_none_of_these'] = int(none.sum())
+            if lab == 'not_moved' and thr == 0.1 and none.any():
+                rec['none_of_these_each_x_y_z_turn_deg_and_edges_from_a_hard_edge_change_a_move_a_crease_change_a_small_move'] = [
+                    [round(float(v), 3) for v in Pb[i]] + [round(float(ang[i]), 2), int(ds[i]), int(dm[i]), int(dc[i]), int(dt[i])] for i in np.nonzero(none)[0][:40]]
         rep['normals'][f'turned_over_{thr}_deg'] = rec
     json.dump(rep, open(dest, 'w'), indent=1); print(json.dumps({k_: v for k_, v in rep.items() if k_ != 'what'}, indent=1))
 
