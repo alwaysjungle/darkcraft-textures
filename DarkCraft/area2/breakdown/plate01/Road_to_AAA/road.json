@@ -351,10 +351,15 @@
    "from_step": 8,
    "for_step": 27,
    "note": "Step 7's note on the 10 turned-over roof triangles over P01-SE's south back rim that are seen from behind: since step 8, make/folds_seen.py also casts a ray through every pixel round each triangle the point test sees from behind (its screen box with a 1 px margin). In the 9 views that see one, none of them is the first surface at any of the 3,554 pixels round them, and no roof triangle is met from behind at any (evidence/step_008/folds_seen_P01-S.json): the viewer shows no hole there. Run it again when P01-S and P01-SE are bent to meet."
+  },
+  {
+   "from_step": 8,
+   "for_step": 51,
+   "note": "The step 8 critic found P01-W's close-ups (C19, C20) still soft from magnification: that is texel density, not stretch. About 16% of P01-W's wall area is still stretched over 1.4 in vertical texture stretch after step 8 (median 1.192), against 4% in its source model (median 0.965): the 1.2 height-to-width allowance lifts the source's own taller texels past 1.4 (evidence/step_008/texel_stretch_P01-W.json, make/texel_stretch.py). When the detail layer and the baked normal maps are made, measure the walls' close-ups against this."
   }
  ],
  "rule": "0% is today's level, 100% is full AAA. Each step is 1%. A step counts only when a fresh, blind critic passes it; if it fails, we stay at that percent and fix it.",
- "percent": 7,
+ "percent": 8,
  "steps": [
   {
    "id": 1,
@@ -511,8 +516,15 @@
    "work": "Rescale P01-W from its full-density source with its height-to-width stretch at most 1.2, and bend the roof's rim down over it so its wall top still meets the roof.",
    "accept": "P01-W: height-to-width stretch at most 1.2 (now 1.68). Wall faces with no roof over them, upward leak rays and sky pixels in the walking views no worse than before this step, over P01-W and overall. Its strata no longer smeared in its close-ups (critic).",
    "needs": "here",
-   "status": "pending",
-   "attempts": []
+   "status": "passed",
+   "attempts": [
+    {
+     "when": "2026-12-04 01:23 UTC",
+     "verdict": "PASS",
+     "file": "verdicts/step_008_try_1.json",
+     "summary": "I re-measured every criterion with my own tools and every one is met. P01-W is an exact rescale of its full-density source at a stretch of 1.19991. The roof seal, the upward leak rays and the walking-view sky pixels are equal or better, overall and over P01-W. In the close-ups the vertical smears are gone and the rock reads as level strata."
+    }
+   ]
   },
   {
    "id": 9,
